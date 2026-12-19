@@ -17,7 +17,7 @@ import (
 // checks if the SnrDistributionVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SnrDistributionVO{}
 
-// SnrDistributionVO Clients SNR distribution trend
+// SnrDistributionVO struct for SnrDistributionVO
 type SnrDistributionVO struct {
 	// SNR distribution: [>=15, [10,15), <10]
 	SnrDistribution []int32 `json:"snrDistribution,omitempty"`

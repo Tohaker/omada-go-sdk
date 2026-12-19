@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ConnectStatus** | Pointer to **int32** | Connect status of the wired client | [optional] 
+**ConnectStatus** | Pointer to **int32** | Wired client connection status. 1: Offline, 2: Online but no IP, 3: Online with IP but authentication failed, 4: Online. | [optional] 
 **Incidents** | Pointer to [**[]AnomalyBriefCountVO**](AnomalyBriefCountVO.md) | Incident information for this health dimension, null if no incidents | [optional] 
 **SummaryScore** | Pointer to **int32** | Sub dimension health score | [optional] 
 **Support** | Pointer to **bool** | Sub dimension support | [optional] 

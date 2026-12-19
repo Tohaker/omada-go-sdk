@@ -21,8 +21,10 @@ var _ MappedNullable = &SdWanGroupTunnelStatus{}
 type SdWanGroupTunnelStatus struct {
 	// Whether the first check has been completed.
 	FirstCheck *bool `json:"firstCheck,omitempty"`
+	// A list of linked-spokes of the sdWan group
+	LinkedSpokes []SdWanLinkedSpoke `json:"linkedSpokes,omitempty"`
 	// A list of hub-spokes of the sdWan group
-	LinkedSpokes []SdWanLinksToHub `json:"linkedSpokes,omitempty"`
+	LinksToHub []SdWanLinksToHub `json:"linksToHub,omitempty"`
 }
 
 // NewSdWanGroupTunnelStatus instantiates a new SdWanGroupTunnelStatus object
@@ -75,9 +77,9 @@ func (o *SdWanGroupTunnelStatus) SetFirstCheck(v bool) {
 }
 
 // GetLinkedSpokes returns the LinkedSpokes field value if set, zero value otherwise.
-func (o *SdWanGroupTunnelStatus) GetLinkedSpokes() []SdWanLinksToHub {
+func (o *SdWanGroupTunnelStatus) GetLinkedSpokes() []SdWanLinkedSpoke {
 	if o == nil || IsNil(o.LinkedSpokes) {
-		var ret []SdWanLinksToHub
+		var ret []SdWanLinkedSpoke
 		return ret
 	}
 	return o.LinkedSpokes
@@ -85,7 +87,7 @@ func (o *SdWanGroupTunnelStatus) GetLinkedSpokes() []SdWanLinksToHub {
 
 // GetLinkedSpokesOk returns a tuple with the LinkedSpokes field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *SdWanGroupTunnelStatus) GetLinkedSpokesOk() ([]SdWanLinksToHub, bool) {
+func (o *SdWanGroupTunnelStatus) GetLinkedSpokesOk() ([]SdWanLinkedSpoke, bool) {
 	if o == nil || IsNil(o.LinkedSpokes) {
 		return nil, false
 	}
@@ -101,9 +103,41 @@ func (o *SdWanGroupTunnelStatus) HasLinkedSpokes() bool {
 	return false
 }
 
-// SetLinkedSpokes gets a reference to the given []SdWanLinksToHub and assigns it to the LinkedSpokes field.
-func (o *SdWanGroupTunnelStatus) SetLinkedSpokes(v []SdWanLinksToHub) {
+// SetLinkedSpokes gets a reference to the given []SdWanLinkedSpoke and assigns it to the LinkedSpokes field.
+func (o *SdWanGroupTunnelStatus) SetLinkedSpokes(v []SdWanLinkedSpoke) {
 	o.LinkedSpokes = v
+}
+
+// GetLinksToHub returns the LinksToHub field value if set, zero value otherwise.
+func (o *SdWanGroupTunnelStatus) GetLinksToHub() []SdWanLinksToHub {
+	if o == nil || IsNil(o.LinksToHub) {
+		var ret []SdWanLinksToHub
+		return ret
+	}
+	return o.LinksToHub
+}
+
+// GetLinksToHubOk returns a tuple with the LinksToHub field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SdWanGroupTunnelStatus) GetLinksToHubOk() ([]SdWanLinksToHub, bool) {
+	if o == nil || IsNil(o.LinksToHub) {
+		return nil, false
+	}
+	return o.LinksToHub, true
+}
+
+// HasLinksToHub returns a boolean if a field has been set.
+func (o *SdWanGroupTunnelStatus) HasLinksToHub() bool {
+	if o != nil && !IsNil(o.LinksToHub) {
+		return true
+	}
+
+	return false
+}
+
+// SetLinksToHub gets a reference to the given []SdWanLinksToHub and assigns it to the LinksToHub field.
+func (o *SdWanGroupTunnelStatus) SetLinksToHub(v []SdWanLinksToHub) {
+	o.LinksToHub = v
 }
 
 func (o SdWanGroupTunnelStatus) MarshalJSON() ([]byte, error) {
@@ -121,6 +155,9 @@ func (o SdWanGroupTunnelStatus) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.LinkedSpokes) {
 		toSerialize["linkedSpokes"] = o.LinkedSpokes
+	}
+	if !IsNil(o.LinksToHub) {
+		toSerialize["linksToHub"] = o.LinksToHub
 	}
 	return toSerialize, nil
 }

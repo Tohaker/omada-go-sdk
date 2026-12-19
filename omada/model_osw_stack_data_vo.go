@@ -17,16 +17,29 @@ import (
 // checks if the OswStackDataVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswStackDataVO{}
 
-// OswStackDataVO oswStackData
+// OswStackDataVO struct for OswStackDataVO
 type OswStackDataVO struct {
+	// Reason for an abnormal stack state; see StackAbnormalReasonEnum and StackLicenseStatusEnum.
 	AbnormalReason *int32 `json:"abnormalReason,omitempty"`
 	// The lag ids that has some vlan not included in port vlan.
 	CustomLagIds []int32 `json:"customLagIds,omitempty"`
 	// The standard ports that has some vlan not included in port vlan.
 	CustomStandardPorts []string `json:"customStandardPorts,omitempty"`
+	// Capabilities reported by the stack device.
 	DevCap *OswDevCapVO `json:"devCap,omitempty"`
+	// The preset DHCP options available for the stack.
+	DhcpPresetOptions []DhcpOptionAppVO `json:"dhcpPresetOptions,omitempty"`
+	// Number of addresses available in the DHCP range pool.
+	DhcpRangePoolSize *int32 `json:"dhcpRangePoolSize,omitempty"`
+	// Stack ID.
+	Id *string `json:"id,omitempty"`
+	// Link aggregation group status for the stack.
 	Lags []OswLagStatusVO `json:"lags,omitempty"`
+	// MAC address of the stack master device.
 	MasterMac *string `json:"masterMac,omitempty"`
+	// Maximum length, in characters, of a custom DHCP option string.
+	MaxCustomDhcpOptionStringLength *int32 `json:"maxCustomDhcpOptionStringLength,omitempty"`
+	// Devices that belong to the stack.
 	Member []map[string]interface{} `json:"member,omitempty"`
 	// Model of device,for example:EAP225
 	Model *string `json:"model,omitempty"`
@@ -34,14 +47,26 @@ type OswStackDataVO struct {
 	ModelVersion *string `json:"modelVersion,omitempty"`
 	// Model complex shown in the front end.Ap：model+(country)+modelVersion,EAP225(EU) v3.0  Gateway/Switch：model+modelVersion,Osg v3.0
 	ShowModel *string `json:"showModel,omitempty"`
+	// kept for backward compatibility and equivalent to id. This field will be removed in a future release; use id instead
+	// Deprecated
 	StackId *string `json:"stackId,omitempty"`
+	// Name of the stack group.
 	StackName *string `json:"stackName,omitempty"`
+	// Stack status code; see StackStatusEnum.
 	StackStatus *int32 `json:"stackStatus,omitempty"`
+	// Whether the stack supports automatically adding VLANs.
 	SupportAutoAddVlan *bool `json:"supportAutoAddVlan,omitempty"`
+	// Whether the stack supports custom DHCP options.
 	SupportCustomDhcpOption *bool `json:"supportCustomDhcpOption,omitempty"`
+	// Whether the stack supports DHCP ranges.
 	SupportDhcpRange *bool `json:"supportDhcpRange,omitempty"`
+	// Whether the device supports getting interface information
+	SupportGetInterfaceInfo *bool `json:"supportGetInterfaceInfo,omitempty"`
 	// Whether the device supports reporting port layout information.
 	SupportLayout *bool `json:"supportLayout,omitempty"`
+	// Whether VLAN interface on this stack support IPv6 configuration.
+	SupportVlanIfIpv6 *bool `json:"supportVlanIfIpv6,omitempty"`
+	// Whether the stack supports VRF.
 	SupportVrf *bool `json:"supportVrf,omitempty"`
 	// The unSelectedable ports of the device.
 	UnSelectedablePorts []PortVO `json:"unSelectedablePorts,omitempty"`
@@ -192,6 +217,102 @@ func (o *OswStackDataVO) SetDevCap(v OswDevCapVO) {
 	o.DevCap = &v
 }
 
+// GetDhcpPresetOptions returns the DhcpPresetOptions field value if set, zero value otherwise.
+func (o *OswStackDataVO) GetDhcpPresetOptions() []DhcpOptionAppVO {
+	if o == nil || IsNil(o.DhcpPresetOptions) {
+		var ret []DhcpOptionAppVO
+		return ret
+	}
+	return o.DhcpPresetOptions
+}
+
+// GetDhcpPresetOptionsOk returns a tuple with the DhcpPresetOptions field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswStackDataVO) GetDhcpPresetOptionsOk() ([]DhcpOptionAppVO, bool) {
+	if o == nil || IsNil(o.DhcpPresetOptions) {
+		return nil, false
+	}
+	return o.DhcpPresetOptions, true
+}
+
+// HasDhcpPresetOptions returns a boolean if a field has been set.
+func (o *OswStackDataVO) HasDhcpPresetOptions() bool {
+	if o != nil && !IsNil(o.DhcpPresetOptions) {
+		return true
+	}
+
+	return false
+}
+
+// SetDhcpPresetOptions gets a reference to the given []DhcpOptionAppVO and assigns it to the DhcpPresetOptions field.
+func (o *OswStackDataVO) SetDhcpPresetOptions(v []DhcpOptionAppVO) {
+	o.DhcpPresetOptions = v
+}
+
+// GetDhcpRangePoolSize returns the DhcpRangePoolSize field value if set, zero value otherwise.
+func (o *OswStackDataVO) GetDhcpRangePoolSize() int32 {
+	if o == nil || IsNil(o.DhcpRangePoolSize) {
+		var ret int32
+		return ret
+	}
+	return *o.DhcpRangePoolSize
+}
+
+// GetDhcpRangePoolSizeOk returns a tuple with the DhcpRangePoolSize field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswStackDataVO) GetDhcpRangePoolSizeOk() (*int32, bool) {
+	if o == nil || IsNil(o.DhcpRangePoolSize) {
+		return nil, false
+	}
+	return o.DhcpRangePoolSize, true
+}
+
+// HasDhcpRangePoolSize returns a boolean if a field has been set.
+func (o *OswStackDataVO) HasDhcpRangePoolSize() bool {
+	if o != nil && !IsNil(o.DhcpRangePoolSize) {
+		return true
+	}
+
+	return false
+}
+
+// SetDhcpRangePoolSize gets a reference to the given int32 and assigns it to the DhcpRangePoolSize field.
+func (o *OswStackDataVO) SetDhcpRangePoolSize(v int32) {
+	o.DhcpRangePoolSize = &v
+}
+
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *OswStackDataVO) GetId() string {
+	if o == nil || IsNil(o.Id) {
+		var ret string
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswStackDataVO) GetIdOk() (*string, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *OswStackDataVO) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given string and assigns it to the Id field.
+func (o *OswStackDataVO) SetId(v string) {
+	o.Id = &v
+}
+
 // GetLags returns the Lags field value if set, zero value otherwise.
 func (o *OswStackDataVO) GetLags() []OswLagStatusVO {
 	if o == nil || IsNil(o.Lags) {
@@ -254,6 +375,38 @@ func (o *OswStackDataVO) HasMasterMac() bool {
 // SetMasterMac gets a reference to the given string and assigns it to the MasterMac field.
 func (o *OswStackDataVO) SetMasterMac(v string) {
 	o.MasterMac = &v
+}
+
+// GetMaxCustomDhcpOptionStringLength returns the MaxCustomDhcpOptionStringLength field value if set, zero value otherwise.
+func (o *OswStackDataVO) GetMaxCustomDhcpOptionStringLength() int32 {
+	if o == nil || IsNil(o.MaxCustomDhcpOptionStringLength) {
+		var ret int32
+		return ret
+	}
+	return *o.MaxCustomDhcpOptionStringLength
+}
+
+// GetMaxCustomDhcpOptionStringLengthOk returns a tuple with the MaxCustomDhcpOptionStringLength field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswStackDataVO) GetMaxCustomDhcpOptionStringLengthOk() (*int32, bool) {
+	if o == nil || IsNil(o.MaxCustomDhcpOptionStringLength) {
+		return nil, false
+	}
+	return o.MaxCustomDhcpOptionStringLength, true
+}
+
+// HasMaxCustomDhcpOptionStringLength returns a boolean if a field has been set.
+func (o *OswStackDataVO) HasMaxCustomDhcpOptionStringLength() bool {
+	if o != nil && !IsNil(o.MaxCustomDhcpOptionStringLength) {
+		return true
+	}
+
+	return false
+}
+
+// SetMaxCustomDhcpOptionStringLength gets a reference to the given int32 and assigns it to the MaxCustomDhcpOptionStringLength field.
+func (o *OswStackDataVO) SetMaxCustomDhcpOptionStringLength(v int32) {
+	o.MaxCustomDhcpOptionStringLength = &v
 }
 
 // GetMember returns the Member field value if set, zero value otherwise.
@@ -385,6 +538,7 @@ func (o *OswStackDataVO) SetShowModel(v string) {
 }
 
 // GetStackId returns the StackId field value if set, zero value otherwise.
+// Deprecated
 func (o *OswStackDataVO) GetStackId() string {
 	if o == nil || IsNil(o.StackId) {
 		var ret string
@@ -395,6 +549,7 @@ func (o *OswStackDataVO) GetStackId() string {
 
 // GetStackIdOk returns a tuple with the StackId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *OswStackDataVO) GetStackIdOk() (*string, bool) {
 	if o == nil || IsNil(o.StackId) {
 		return nil, false
@@ -412,6 +567,7 @@ func (o *OswStackDataVO) HasStackId() bool {
 }
 
 // SetStackId gets a reference to the given string and assigns it to the StackId field.
+// Deprecated
 func (o *OswStackDataVO) SetStackId(v string) {
 	o.StackId = &v
 }
@@ -576,6 +732,38 @@ func (o *OswStackDataVO) SetSupportDhcpRange(v bool) {
 	o.SupportDhcpRange = &v
 }
 
+// GetSupportGetInterfaceInfo returns the SupportGetInterfaceInfo field value if set, zero value otherwise.
+func (o *OswStackDataVO) GetSupportGetInterfaceInfo() bool {
+	if o == nil || IsNil(o.SupportGetInterfaceInfo) {
+		var ret bool
+		return ret
+	}
+	return *o.SupportGetInterfaceInfo
+}
+
+// GetSupportGetInterfaceInfoOk returns a tuple with the SupportGetInterfaceInfo field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswStackDataVO) GetSupportGetInterfaceInfoOk() (*bool, bool) {
+	if o == nil || IsNil(o.SupportGetInterfaceInfo) {
+		return nil, false
+	}
+	return o.SupportGetInterfaceInfo, true
+}
+
+// HasSupportGetInterfaceInfo returns a boolean if a field has been set.
+func (o *OswStackDataVO) HasSupportGetInterfaceInfo() bool {
+	if o != nil && !IsNil(o.SupportGetInterfaceInfo) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportGetInterfaceInfo gets a reference to the given bool and assigns it to the SupportGetInterfaceInfo field.
+func (o *OswStackDataVO) SetSupportGetInterfaceInfo(v bool) {
+	o.SupportGetInterfaceInfo = &v
+}
+
 // GetSupportLayout returns the SupportLayout field value if set, zero value otherwise.
 func (o *OswStackDataVO) GetSupportLayout() bool {
 	if o == nil || IsNil(o.SupportLayout) {
@@ -606,6 +794,38 @@ func (o *OswStackDataVO) HasSupportLayout() bool {
 // SetSupportLayout gets a reference to the given bool and assigns it to the SupportLayout field.
 func (o *OswStackDataVO) SetSupportLayout(v bool) {
 	o.SupportLayout = &v
+}
+
+// GetSupportVlanIfIpv6 returns the SupportVlanIfIpv6 field value if set, zero value otherwise.
+func (o *OswStackDataVO) GetSupportVlanIfIpv6() bool {
+	if o == nil || IsNil(o.SupportVlanIfIpv6) {
+		var ret bool
+		return ret
+	}
+	return *o.SupportVlanIfIpv6
+}
+
+// GetSupportVlanIfIpv6Ok returns a tuple with the SupportVlanIfIpv6 field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswStackDataVO) GetSupportVlanIfIpv6Ok() (*bool, bool) {
+	if o == nil || IsNil(o.SupportVlanIfIpv6) {
+		return nil, false
+	}
+	return o.SupportVlanIfIpv6, true
+}
+
+// HasSupportVlanIfIpv6 returns a boolean if a field has been set.
+func (o *OswStackDataVO) HasSupportVlanIfIpv6() bool {
+	if o != nil && !IsNil(o.SupportVlanIfIpv6) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportVlanIfIpv6 gets a reference to the given bool and assigns it to the SupportVlanIfIpv6 field.
+func (o *OswStackDataVO) SetSupportVlanIfIpv6(v bool) {
+	o.SupportVlanIfIpv6 = &v
 }
 
 // GetSupportVrf returns the SupportVrf field value if set, zero value otherwise.
@@ -694,11 +914,23 @@ func (o OswStackDataVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.DevCap) {
 		toSerialize["devCap"] = o.DevCap
 	}
+	if !IsNil(o.DhcpPresetOptions) {
+		toSerialize["dhcpPresetOptions"] = o.DhcpPresetOptions
+	}
+	if !IsNil(o.DhcpRangePoolSize) {
+		toSerialize["dhcpRangePoolSize"] = o.DhcpRangePoolSize
+	}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
+	}
 	if !IsNil(o.Lags) {
 		toSerialize["lags"] = o.Lags
 	}
 	if !IsNil(o.MasterMac) {
 		toSerialize["masterMac"] = o.MasterMac
+	}
+	if !IsNil(o.MaxCustomDhcpOptionStringLength) {
+		toSerialize["maxCustomDhcpOptionStringLength"] = o.MaxCustomDhcpOptionStringLength
 	}
 	if !IsNil(o.Member) {
 		toSerialize["member"] = o.Member
@@ -730,8 +962,14 @@ func (o OswStackDataVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.SupportDhcpRange) {
 		toSerialize["supportDhcpRange"] = o.SupportDhcpRange
 	}
+	if !IsNil(o.SupportGetInterfaceInfo) {
+		toSerialize["supportGetInterfaceInfo"] = o.SupportGetInterfaceInfo
+	}
 	if !IsNil(o.SupportLayout) {
 		toSerialize["supportLayout"] = o.SupportLayout
+	}
+	if !IsNil(o.SupportVlanIfIpv6) {
+		toSerialize["supportVlanIfIpv6"] = o.SupportVlanIfIpv6
 	}
 	if !IsNil(o.SupportVrf) {
 		toSerialize["supportVrf"] = o.SupportVrf

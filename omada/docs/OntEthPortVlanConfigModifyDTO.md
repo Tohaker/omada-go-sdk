@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ConfigItemAddList** | Pointer to [**[]OntPortVlanConfigAddItemDTO**](OntPortVlanConfigAddItemDTO.md) |  | [optional] 
+**ConfigItemAddList** | Pointer to [**[]OntPortVlanConfigAddItemDTO**](OntPortVlanConfigAddItemDTO.md) | Config item add list | [optional] 
 **ConfigItemDeleteList** | Pointer to **[]int32** |  | [optional] 
-**ConfigItemEditList** | Pointer to [**[]OntPortVlanConfigItemDTO**](OntPortVlanConfigItemDTO.md) |  | [optional] 
-**VlanConfigMode** | **string** |  | 
+**ConfigItemEditList** | Pointer to [**[]OntPortVlanConfigItemDTO**](OntPortVlanConfigItemDTO.md) | Config item edit list | [optional] 
+**VlanConfigMode** | **string** | VLAN configuration mode should be a value as follows: TRANSPARENT, OTHERS. | 
 
 ## Methods
 

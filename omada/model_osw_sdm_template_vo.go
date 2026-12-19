@@ -17,7 +17,7 @@ import (
 // checks if the OswSdmTemplateVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswSdmTemplateVO{}
 
-// OswSdmTemplateVO Sdm template
+// OswSdmTemplateVO struct for OswSdmTemplateVO
 type OswSdmTemplateVO struct {
 	// Sdm template currently in use.
 	InUse *string `json:"inUse,omitempty"`

@@ -35,7 +35,7 @@ type AuditLogOpenApiVO struct {
 	OldValue map[string]interface{} `json:"oldValue,omitempty"`
 	// Operator
 	Operator *string `json:"operator,omitempty"`
-	// Log Creation Resource. It should be a value as follows: WEB、Open API
+	// Log Creation Resource. It should be a value as follows: WEB、OpenAPI
 	Resource *string `json:"resource,omitempty"`
 	// Operation Result, it should be a value as follows: Succeed、Failed
 	Result *string `json:"result,omitempty"`

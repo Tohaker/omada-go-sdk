@@ -19,8 +19,9 @@ var _ MappedNullable = &VirtualWanInfoOpenApiVO{}
 
 // VirtualWanInfoOpenApiVO VirtualWanInfo
 type VirtualWanInfoOpenApiVO struct {
+	// Virtual WAN DSL setting.
 	DslSetting *VirtualWanDslOpenApiVO `json:"dslSetting,omitempty"`
-	// Virtual WAN ID.
+	// Virtual WAN ID, unified primary ID
 	Id *string `json:"id,omitempty"`
 	// Virtual WAN name. 
 	Name *string `json:"name,omitempty"`
@@ -32,6 +33,10 @@ type VirtualWanInfoOpenApiVO struct {
 	PhysicalWanPortId *int32 `json:"physicalWanPortId,omitempty"`
 	// Virtual WAN status.
 	Status *bool `json:"status,omitempty"`
+	// Virtual WAN ID, kept for backward compatibility and equivalent to id. This field will be removed in a future release; use id instead.
+	// Deprecated
+	VirtualWanId *string `json:"virtualWanId,omitempty"`
+	// Virtual WAN port IPv4 setting.
 	WanPortIpv4Setting *VirtualWanIpv4SettingInfoOpenApiVO `json:"wanPortIpv4Setting,omitempty"`
 }
 
@@ -276,6 +281,41 @@ func (o *VirtualWanInfoOpenApiVO) SetStatus(v bool) {
 	o.Status = &v
 }
 
+// GetVirtualWanId returns the VirtualWanId field value if set, zero value otherwise.
+// Deprecated
+func (o *VirtualWanInfoOpenApiVO) GetVirtualWanId() string {
+	if o == nil || IsNil(o.VirtualWanId) {
+		var ret string
+		return ret
+	}
+	return *o.VirtualWanId
+}
+
+// GetVirtualWanIdOk returns a tuple with the VirtualWanId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// Deprecated
+func (o *VirtualWanInfoOpenApiVO) GetVirtualWanIdOk() (*string, bool) {
+	if o == nil || IsNil(o.VirtualWanId) {
+		return nil, false
+	}
+	return o.VirtualWanId, true
+}
+
+// HasVirtualWanId returns a boolean if a field has been set.
+func (o *VirtualWanInfoOpenApiVO) HasVirtualWanId() bool {
+	if o != nil && !IsNil(o.VirtualWanId) {
+		return true
+	}
+
+	return false
+}
+
+// SetVirtualWanId gets a reference to the given string and assigns it to the VirtualWanId field.
+// Deprecated
+func (o *VirtualWanInfoOpenApiVO) SetVirtualWanId(v string) {
+	o.VirtualWanId = &v
+}
+
 // GetWanPortIpv4Setting returns the WanPortIpv4Setting field value if set, zero value otherwise.
 func (o *VirtualWanInfoOpenApiVO) GetWanPortIpv4Setting() VirtualWanIpv4SettingInfoOpenApiVO {
 	if o == nil || IsNil(o.WanPortIpv4Setting) {
@@ -338,6 +378,9 @@ func (o VirtualWanInfoOpenApiVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Status) {
 		toSerialize["status"] = o.Status
+	}
+	if !IsNil(o.VirtualWanId) {
+		toSerialize["virtualWanId"] = o.VirtualWanId
 	}
 	if !IsNil(o.WanPortIpv4Setting) {
 		toSerialize["wanPortIpv4Setting"] = o.WanPortIpv4Setting

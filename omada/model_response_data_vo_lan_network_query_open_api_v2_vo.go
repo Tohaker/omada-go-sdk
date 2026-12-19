@@ -19,6 +19,7 @@ var _ MappedNullable = &ResponseDataVOLanNetworkQueryOpenApiV2VO{}
 
 // ResponseDataVOLanNetworkQueryOpenApiV2VO struct for ResponseDataVOLanNetworkQueryOpenApiV2VO
 type ResponseDataVOLanNetworkQueryOpenApiV2VO struct {
+	// List of data objects returned by this operation.
 	Data []LanNetworkQueryOpenApiV2VO `json:"data,omitempty"`
 }
 

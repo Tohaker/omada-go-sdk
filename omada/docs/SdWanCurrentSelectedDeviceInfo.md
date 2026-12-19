@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Port** | Pointer to [**[]SdWanCandidateDevice**](SdWanCandidateDevice.md) | The port sequence number of the device. | [optional] 
+**DeviceInfoList** | Pointer to [**[]SdWanCandidateDevice**](SdWanCandidateDevice.md) | The port sequence number of the device. | [optional] 
 
 ## Methods
 
@@ -25,30 +25,30 @@ NewSdWanCurrentSelectedDeviceInfoWithDefaults instantiates a new SdWanCurrentSel
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
 
-### GetPort
+### GetDeviceInfoList
 
-`func (o *SdWanCurrentSelectedDeviceInfo) GetPort() []SdWanCandidateDevice`
+`func (o *SdWanCurrentSelectedDeviceInfo) GetDeviceInfoList() []SdWanCandidateDevice`
 
-GetPort returns the Port field if non-nil, zero value otherwise.
+GetDeviceInfoList returns the DeviceInfoList field if non-nil, zero value otherwise.
 
-### GetPortOk
+### GetDeviceInfoListOk
 
-`func (o *SdWanCurrentSelectedDeviceInfo) GetPortOk() (*[]SdWanCandidateDevice, bool)`
+`func (o *SdWanCurrentSelectedDeviceInfo) GetDeviceInfoListOk() (*[]SdWanCandidateDevice, bool)`
 
-GetPortOk returns a tuple with the Port field if it's non-nil, zero value otherwise
+GetDeviceInfoListOk returns a tuple with the DeviceInfoList field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetPort
+### SetDeviceInfoList
 
-`func (o *SdWanCurrentSelectedDeviceInfo) SetPort(v []SdWanCandidateDevice)`
+`func (o *SdWanCurrentSelectedDeviceInfo) SetDeviceInfoList(v []SdWanCandidateDevice)`
 
-SetPort sets Port field to given value.
+SetDeviceInfoList sets DeviceInfoList field to given value.
 
-### HasPort
+### HasDeviceInfoList
 
-`func (o *SdWanCurrentSelectedDeviceInfo) HasPort() bool`
+`func (o *SdWanCurrentSelectedDeviceInfo) HasDeviceInfoList() bool`
 
-HasPort returns a boolean if a field has been set.
+HasDeviceInfoList returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

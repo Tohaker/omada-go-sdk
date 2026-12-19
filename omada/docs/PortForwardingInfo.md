@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**DMZ** | **bool** | With DMZ enabled, all ports are open and the traffic from external network will be forwarded to the specific destination IP in the LAN. | 
+**Dmz** | **bool** | With DMZ enabled, all ports are open and the traffic from external network will be forwarded to the specific destination IP in the LAN. | 
 **ExistVirtualWan** | Pointer to **bool** | true: exist virtual WAN config | [optional] 
 **ExistWanIp** | Pointer to **bool** | true: exist WAN IP config | [optional] 
 **ExternalPort** | Pointer to **string** | External port corresponds with source port in web. ExternalPort should be within the range of 1–65535. | [optional] 
@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 **LimitedAddresses** | Pointer to **[]string** | Only for limited address | [optional] 
 **Name** | **string** | Name, name should contain 1 to 64 characters. | 
 **Protocol** | Pointer to **int32** | Protocol should be a value as follows: 0: ALL; 1: TCP; 2: UDP. | [optional] 
-**SiteId** | Pointer to **string** | Site ID | [optional] 
+**Site** | Pointer to **string** | Site ID | [optional] 
 **Status** | **bool** | Port-forwarding enable status. | 
 **VirtualWanId** | Pointer to **[]string** | This field represents VirtualWan ID. VirtualWan ID can be obtained from &#39;Query available virtual WAN list&#39; interface | [optional] 
 **WanIps** | Pointer to [**[]PortIpOpenApiVO**](PortIpOpenApiVO.md) | WAN IPs | [optional] 
@@ -26,7 +26,7 @@ Name | Type | Description | Notes
 
 ### NewPortForwardingInfo
 
-`func NewPortForwardingInfo(dMZ bool, forwardIp string, from int32, interfaceWanPortId []string, name string, status bool, ) *PortForwardingInfo`
+`func NewPortForwardingInfo(dmz bool, forwardIp string, from int32, interfaceWanPortId []string, name string, status bool, ) *PortForwardingInfo`
 
 NewPortForwardingInfo instantiates a new PortForwardingInfo object
 This constructor will assign default values to properties that have it defined,
@@ -41,24 +41,24 @@ NewPortForwardingInfoWithDefaults instantiates a new PortForwardingInfo object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
 
-### GetDMZ
+### GetDmz
 
-`func (o *PortForwardingInfo) GetDMZ() bool`
+`func (o *PortForwardingInfo) GetDmz() bool`
 
-GetDMZ returns the DMZ field if non-nil, zero value otherwise.
+GetDmz returns the Dmz field if non-nil, zero value otherwise.
 
-### GetDMZOk
+### GetDmzOk
 
-`func (o *PortForwardingInfo) GetDMZOk() (*bool, bool)`
+`func (o *PortForwardingInfo) GetDmzOk() (*bool, bool)`
 
-GetDMZOk returns a tuple with the DMZ field if it's non-nil, zero value otherwise
+GetDmzOk returns a tuple with the Dmz field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetDMZ
+### SetDmz
 
-`func (o *PortForwardingInfo) SetDMZ(v bool)`
+`func (o *PortForwardingInfo) SetDmz(v bool)`
 
-SetDMZ sets DMZ field to given value.
+SetDmz sets Dmz field to given value.
 
 
 ### GetExistVirtualWan
@@ -341,30 +341,30 @@ SetProtocol sets Protocol field to given value.
 
 HasProtocol returns a boolean if a field has been set.
 
-### GetSiteId
+### GetSite
 
-`func (o *PortForwardingInfo) GetSiteId() string`
+`func (o *PortForwardingInfo) GetSite() string`
 
-GetSiteId returns the SiteId field if non-nil, zero value otherwise.
+GetSite returns the Site field if non-nil, zero value otherwise.
 
-### GetSiteIdOk
+### GetSiteOk
 
-`func (o *PortForwardingInfo) GetSiteIdOk() (*string, bool)`
+`func (o *PortForwardingInfo) GetSiteOk() (*string, bool)`
 
-GetSiteIdOk returns a tuple with the SiteId field if it's non-nil, zero value otherwise
+GetSiteOk returns a tuple with the Site field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetSiteId
+### SetSite
 
-`func (o *PortForwardingInfo) SetSiteId(v string)`
+`func (o *PortForwardingInfo) SetSite(v string)`
 
-SetSiteId sets SiteId field to given value.
+SetSite sets Site field to given value.
 
-### HasSiteId
+### HasSite
 
-`func (o *PortForwardingInfo) HasSiteId() bool`
+`func (o *PortForwardingInfo) HasSite() bool`
 
-HasSiteId returns a boolean if a field has been set.
+HasSite returns a boolean if a field has been set.
 
 ### GetStatus
 

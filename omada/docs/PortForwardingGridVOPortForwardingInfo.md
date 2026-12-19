@@ -6,10 +6,10 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **CurrentPage** | Pointer to **int32** | Current page number. | [optional] 
 **CurrentSize** | Pointer to **int32** | Number of entries per page. | [optional] 
-**Data** | Pointer to [**[]PortForwardingInfo**](PortForwardingInfo.md) |  | [optional] 
-**SupportByDsLiteAndMapE** | Pointer to **bool** |  | [optional] 
-**SupportVirtualWan** | Pointer to **bool** |  | [optional] 
-**SupportWanIp** | Pointer to **bool** |  | [optional] 
+**Data** | Pointer to [**[]PortForwardingInfo**](PortForwardingInfo.md) | Items on the current page. | [optional] 
+**SupportByDsLiteAndMapE** | Pointer to **bool** | Whether this feature is supported when the WAN port uses DS-Lite or MAP-E dial-up. | [optional] 
+**SupportVirtualWan** | Pointer to **bool** | Whether virtual WAN is supported. | [optional] 
+**SupportWanIp** | Pointer to **bool** | Whether WAN IP configuration is supported. | [optional] 
 **TotalRows** | Pointer to **int64** | Total rows of all items. | [optional] 
 
 ## Methods

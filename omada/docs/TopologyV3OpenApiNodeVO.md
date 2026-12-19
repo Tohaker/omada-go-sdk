@@ -4,78 +4,82 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AbnormalReason** | Pointer to **int32** | Stack Abnormal Reason. 0: Not All Connected. 2: Not All Activated. | [optional] 
-**Active** | Pointer to **bool** | Whether The Device Is License Active Or Not | [optional] 
-**Capability** | Pointer to **string** | Other Device Capability | [optional] 
-**Channel2g** | Pointer to **int32** | channel2g | [optional] 
-**Channel5g** | Pointer to **int32** | channel5g | [optional] 
-**Channel5g2** | Pointer to **int32** | channel5g2 | [optional] 
-**Channel6g** | Pointer to **int32** | channel6g | [optional] 
-**ChannelNum** | Pointer to **int32** | ChannelNum Of IPC/NVR | [optional] 
-**ClientCount** | Pointer to **int32** | Directly Connected Client Count | [optional] 
-**ClientHealth** | Pointer to [**ClientAggHealthDTO**](ClientAggHealthDTO.md) |  | [optional] 
-**ClientType** | Pointer to **string** | Type of Third Party Device, if type is other | [optional] 
-**ClientVlanId** | Pointer to **int32** | Vlan Id Of Client That Exists In Topology As Other Device | [optional] 
-**Compatible** | Pointer to **int32** | The Compatibility Type Of Device Firmware And Controller | [optional] 
-**ConnectedChannel** | Pointer to **int32** | Connected Channel Of IPC/NVR | [optional] 
-**DadLink** | Pointer to [**[]WiredPortV3DTO**](WiredPortV3DTO.md) | DadLink for mlag node | [optional] 
-**Description** | Pointer to **string** | Other Device Description | [optional] 
-**DevRxRate** | Pointer to **int64** | Device RxRate | [optional] 
-**DevTxRate** | Pointer to **int64** | Device TxRate | [optional] 
-**DeviceSeriesType** | Pointer to **int32** | Device Series Type | [optional] 
-**Disconnected** | Pointer to **bool** | Whether The Device Is Disconnected Or Not | [optional] 
-**EcspFirstVersion** | Pointer to **int32** | Device Protocol First Version | [optional] 
-**ExistStpLoop** | Pointer to **bool** | Exist Stp Loop Or Not | [optional] 
-**FilterClientCount** | Pointer to [**TopologyFilterClientCountDTO**](TopologyFilterClientCountDTO.md) |  | [optional] 
-**FirmwareVersion** | Pointer to **string** | FirmwareVersion Of IPC/NVR | [optional] 
-**HealthScore** | Pointer to **int32** | Health Score | [optional] 
-**Ip** | Pointer to **string** | Device Ip | [optional] 
-**IpcCount** | Pointer to **int32** | Directly Connected IPC Client Count | [optional] 
-**Ippt** | Pointer to **bool** | If Gateway Is Ippt Mode | [optional] 
-**IsAllClients** | Pointer to **bool** | Whether The Client Group Is All Clients Or Just Other Clients | [optional] 
-**LanPorts** | Pointer to [**[]LanPort**](LanPort.md) | Gateway Lan Port List | [optional] 
-**Mac** | Pointer to **string** | Device Mac | [optional] 
-**MacList** | Pointer to **[]string** | Device Macs | [optional] 
-**MlagId** | Pointer to **string** | Mlag group id | [optional] 
-**Model** | Pointer to **string** | Device Model | [optional] 
-**ModelVersion** | Pointer to **string** | Device ModelVersion | [optional] 
-**MultiSwitchDownlinkClient** | Pointer to [**[]ClientsQueryMacAndFilterType**](ClientsQueryMacAndFilterType.md) | Mlag Or Vrrp Group All Members Client Query Parameter | [optional] 
-**MultiSwitchList** | Pointer to [**[]TopologyV3OpenApiNodeVO**](TopologyV3OpenApiNodeVO.md) | All members for multiSwitchNode including mlag and vrrp node | [optional] 
-**MultiSwitchNum** | Pointer to **int32** | Serial number for mlag and vrrp node members, which is unique | [optional] 
-**MultiSwitchRole** | Pointer to **int32** | Role for mlag and vrrp node members | [optional] 
-**Name** | Pointer to **string** | Device Name | [optional] 
-**OmadaDeviceType** | Pointer to **string** | Type of Omada Device, if type is other | [optional] 
-**PeerLink** | Pointer to [**[]WiredPortV3DTO**](WiredPortV3DTO.md) | PeerLink for mlag node | [optional] 
-**PortLabels** | Pointer to [**PortLabelDTO**](PortLabelDTO.md) |  | [optional] 
-**RdMode2g** | Pointer to **string** | rdMode2g | [optional] 
-**RdMode5g** | Pointer to **string** | rdMode5g | [optional] 
-**RdMode5g2** | Pointer to **string** | rdMode5g2 | [optional] 
-**RdMode6g** | Pointer to **string** | rdMode6g | [optional] 
-**Role** | Pointer to **int32** | Identify Device Role In P2P Scenarios | [optional] 
-**ShowModel** | Pointer to **string** | Device Show Model | [optional] 
-**SpecialModel** | Pointer to **string** | Special device model,for example:EAP225-Outdoor-1a20a950b8d950e8 | [optional] 
-**SpecificOtherType** | Pointer to **string** | SpecificOtherType for other device | [optional] 
-**SpecificType** | Pointer to **int32** | SpecificType for multiSwitchNode, 0 means mlag node and 1 means vrrp node | [optional] 
-**StackGroup** | Pointer to **bool** | Whether The Switch Device Is Stack Group Or Not | [optional] 
-**StackId** | Pointer to **string** | StackGroup Switch Device Id | [optional] 
-**StackStatus** | Pointer to **int32** | Status of the Stack Group. 0: normal; 1: abnormal; 2: stack not ready. | [optional] 
-**Status** | Pointer to **int32** | Device Status | [optional] 
-**StatusCategory** | Pointer to **int32** | Device Status Category | [optional] 
-**Successors** | Pointer to [**[]TopologyV3OpenApiNodeVO**](TopologyV3OpenApiNodeVO.md) | Device Successors | [optional] 
-**Support5g2** | Pointer to **bool** | Whether The Device Supports 5g2 Or Not | [optional] 
-**Type** | Pointer to **string** | Device Type | [optional] 
-**UplinkMacList** | Pointer to **[]string** | Mlag Or Vrrp Group All Members Mac List | [optional] 
-**VigiManaged** | Pointer to **bool** | If Vigi Is Managed By Vms | [optional] 
-**VigiWirelessUpInfo** | Pointer to [**VigiWirelessUpInfoDTO**](VigiWirelessUpInfoDTO.md) |  | [optional] 
-**VlansAsMaster** | Pointer to **string** | All vlans that vrrp member act as master | [optional] 
-**VrrpGroupList** | Pointer to [**[]VrrpGroupDTO**](VrrpGroupDTO.md) | Vrrp node member&#39;s vrrp group information | [optional] 
-**VrrpLink** | Pointer to [**[]VrrpLinkDTO**](VrrpLinkDTO.md) | Vrrp members internal link | [optional] 
-**WanPorts** | Pointer to [**[]WanPort**](WanPort.md) | Gateway Wan Port List | [optional] 
-**WarnNvrFirmware** | Pointer to **bool** | Whether IPC/NVR Needs To Upgrade Firmware To Support Lldp Feature | [optional] 
-**WiredUpInfo** | Pointer to [**WiredUpInfoDTO**](WiredUpInfoDTO.md) |  | [optional] 
-**WiredUpInfos** | Pointer to [**[]WiredUpInfoDTO**](WiredUpInfoDTO.md) | Multi wiredUpInfo for mlag and vrrp member or downlink device | [optional] 
-**WirelessUpInfo** | Pointer to [**WirelessUpInfoDTO**](WirelessUpInfoDTO.md) |  | [optional] 
-**WirelessUplink** | Pointer to **bool** | Whether The IPC/NVR Is Wireless Connected Or Not | [optional] 
+**AbnormalReason** | Pointer to **int32** | Reason for stack abnormality: 0 when not all devices are connected and 2 when not all devices are activated. | [optional] 
+**Active** | Pointer to **bool** | Whether the device is activated by its license. | [optional] 
+**Capability** | Pointer to **string** | Capabilities reported by a third-party device. | [optional] 
+**Channel2g** | Pointer to **int32** | Channel used by the 2 GHz radio. | [optional] 
+**Channel5g** | Pointer to **int32** | Channel used by the 5 GHz radio. | [optional] 
+**Channel5g2** | Pointer to **int32** | Channel used by the second 5 GHz radio. | [optional] 
+**Channel6g** | Pointer to **int32** | Channel used by the 6 GHz radio. | [optional] 
+**ChannelNum** | Pointer to **int32** | Number of channels on an IPC or NVR device. | [optional] 
+**ClientCount** | Pointer to **int32** | Number of directly connected clients. | [optional] 
+**ClientHealth** | Pointer to [**ClientAggHealthDTO**](ClientAggHealthDTO.md) | Aggregated health status of clients connected to the device. | [optional] 
+**ClientType** | Pointer to **string** | Type of the third-party device when type is other. | [optional] 
+**ClientVlanId** | Pointer to **int32** | VLAN ID of the client represented as a third-party device in the topology. | [optional] 
+**Compatible** | Pointer to **int32** | Compatibility type between the device firmware and the controller. | [optional] 
+**ConnectedChannel** | Pointer to **int32** | Channel connected to an IPC or NVR device. | [optional] 
+**DadLink** | Pointer to [**[]WiredPortV3DTO**](WiredPortV3DTO.md) | DAD link ports for an MLAG node. | [optional] 
+**DataFromDb** | Pointer to **bool** | Whether the VIGI device data is from the database. | [optional] 
+**Description** | Pointer to **string** | Description reported by a third-party device. | [optional] 
+**DevRxRate** | Pointer to **int64** | Device receive rate in bps. | [optional] 
+**DevTxRate** | Pointer to **int64** | Device transmit rate in bps. | [optional] 
+**DeviceId** | Pointer to **int64** | VIGI device ID. | [optional] 
+**DeviceSeriesType** | Pointer to **int32** | Device series type: 0 for advanced and 1 for pro. | [optional] 
+**Disconnected** | Pointer to **bool** | Whether the device is disconnected. | [optional] 
+**EcspFirstVersion** | Pointer to **int32** | First protocol version supported by the device. | [optional] 
+**ExistStpLoop** | Pointer to **bool** | Whether the node is in an STP loop. | [optional] 
+**FilterClientCount** | Pointer to [**TopologyFilterClientCountDTO**](TopologyFilterClientCountDTO.md) | Client counts by connection type. | [optional] 
+**FirmwareVersion** | Pointer to **string** | Firmware version of an IPC or NVR device. | [optional] 
+**HealthScore** | Pointer to **int32** | Device health score. | [optional] 
+**Ip** | Pointer to **string** | Device IP address. | [optional] 
+**IpcCount** | Pointer to **int32** | Number of directly connected IPC clients. | [optional] 
+**Ippt** | Pointer to **bool** | Whether the gateway uses IPPT mode. | [optional] 
+**IsAllClients** | Pointer to **bool** | Whether the client group contains all clients or only regular clients. | [optional] 
+**LanPorts** | Pointer to [**[]LanPort**](LanPort.md) | List of gateway LAN ports and their link information. | [optional] 
+**Mac** | Pointer to **string** | MAC address. | [optional] 
+**MacList** | Pointer to **[]string** | MAC addresses of the device. | [optional] 
+**MlagId** | Pointer to **string** | ID of the MLAG group. | [optional] 
+**Model** | Pointer to **string** | Device model. | [optional] 
+**ModelVersion** | Pointer to **string** | Device model version. | [optional] 
+**MultiSwitchDownlinkClient** | Pointer to [**[]ClientsQueryMacAndFilterType**](ClientsQueryMacAndFilterType.md) | Client query parameters for all members of an MLAG or VRRP group. | [optional] 
+**MultiSwitchList** | Pointer to [**[]TopologyV3OpenApiNodeVO**](TopologyV3OpenApiNodeVO.md) | List of members in an MLAG or VRRP multi-switch node. | [optional] 
+**MultiSwitchNum** | Pointer to **int32** | Unique member number within an MLAG or VRRP multi-switch node. | [optional] 
+**MultiSwitchRole** | Pointer to **int32** | Role of a member in an MLAG or VRRP multi-switch node: 1 for primary, 2 for secondary, and 3 for master. | [optional] 
+**Name** | Pointer to **string** | Device name. | [optional] 
+**OmadaDeviceType** | Pointer to **string** | Omada device type identified for a third-party device. | [optional] 
+**PeerLink** | Pointer to [**[]WiredPortV3DTO**](WiredPortV3DTO.md) | Peer link ports for an MLAG node. | [optional] 
+**PortLabels** | Pointer to [**PortLabelDTO**](PortLabelDTO.md) | LLDP port labels reported by a third-party device. | [optional] 
+**RdMode2g** | Pointer to **string** | Regulatory domain mode for the 2 GHz radio. | [optional] 
+**RdMode5g** | Pointer to **string** | Regulatory domain mode for the 5 GHz radio. | [optional] 
+**RdMode5g2** | Pointer to **string** | Regulatory domain mode for the second 5 GHz radio. | [optional] 
+**RdMode6g** | Pointer to **string** | Regulatory domain mode for the 6 GHz radio. | [optional] 
+**Role** | Pointer to **int32** | Device role in P2P scenarios: 1 for main AP and 2 for client AP. | [optional] 
+**ShowModel** | Pointer to **string** | Displayed device model. | [optional] 
+**SpecialModel** | Pointer to **string** | Special device model, for example, EAP225-Outdoor-1a20a950b8d950e8. | [optional] 
+**SpecificOtherType** | Pointer to **string** | Specific type of a third-party device, such as gateway or switch. | [optional] 
+**SpecificType** | Pointer to **int32** | Type of a multi-switch node: 0 for an MLAG node and 1 for a VRRP node. | [optional] 
+**StackGroup** | Pointer to **bool** | Whether the switch device is a stack group. | [optional] 
+**StackId** | Pointer to **string** | ID of the stack group switch device. | [optional] 
+**StackStatus** | Pointer to **int32** | Stack group status: 0 for normal, 1 for abnormal, and 2 when the stack is not ready. | [optional] 
+**Status** | Pointer to **int32** | Device status code. | [optional] 
+**StatusCategory** | Pointer to **int32** | Device status category code. | [optional] 
+**Successors** | Pointer to [**[]TopologyV3OpenApiNodeVO**](TopologyV3OpenApiNodeVO.md) | List of successor topology nodes. | [optional] 
+**Support5g2** | Pointer to **bool** | Whether the device supports the second 5 GHz radio. | [optional] 
+**SupportEsHealth** | Pointer to **bool** | Whether the device firmware supports health scoring for an easy switch. | [optional] 
+**SupportHealth** | Pointer to **bool** | Whether the device supports health scoring. | [optional] 
+**Type** | Pointer to **string** | Device type. | [optional] 
+**UplinkMacList** | Pointer to **[]string** | MAC addresses of all members in an MLAG or VRRP group. | [optional] 
+**VigiManaged** | Pointer to **bool** | Whether the VIGI device is managed by VMS. | [optional] 
+**VigiWirelessUpInfo** | Pointer to [**VigiWirelessUpInfoDTO**](VigiWirelessUpInfoDTO.md) | Wireless VIGI uplink information. | [optional] 
+**VlansAsMaster** | Pointer to **string** | VLANs for which the VRRP member acts as master. | [optional] 
+**VrrpGroupList** | Pointer to [**[]VrrpGroupDTO**](VrrpGroupDTO.md) | VRRP group information for a VRRP node member. | [optional] 
+**VrrpLink** | Pointer to [**[]VrrpLinkDTO**](VrrpLinkDTO.md) | Internal links between VRRP members. | [optional] 
+**WanPorts** | Pointer to [**[]WanPort**](WanPort.md) | List of gateway WAN ports and their link information. | [optional] 
+**WarnNvrFirmware** | Pointer to **bool** | Whether an IPC or NVR device needs a firmware upgrade to support LLDP identification. | [optional] 
+**WiredUpInfo** | Pointer to [**WiredUpInfoDTO**](WiredUpInfoDTO.md) | Wired uplink information for the device. | [optional] 
+**WiredUpInfos** | Pointer to [**[]WiredUpInfoDTO**](WiredUpInfoDTO.md) | Wired uplink information for MLAG or VRRP members and downlink devices. | [optional] 
+**WirelessUpInfo** | Pointer to [**WirelessUpInfoDTO**](WirelessUpInfoDTO.md) | Wireless uplink information for the device. | [optional] 
+**WirelessUplink** | Pointer to **bool** | Whether the IPC or NVR device uses a wireless uplink. | [optional] 
 
 ## Methods
 
@@ -471,6 +475,31 @@ SetDadLink sets DadLink field to given value.
 
 HasDadLink returns a boolean if a field has been set.
 
+### GetDataFromDb
+
+`func (o *TopologyV3OpenApiNodeVO) GetDataFromDb() bool`
+
+GetDataFromDb returns the DataFromDb field if non-nil, zero value otherwise.
+
+### GetDataFromDbOk
+
+`func (o *TopologyV3OpenApiNodeVO) GetDataFromDbOk() (*bool, bool)`
+
+GetDataFromDbOk returns a tuple with the DataFromDb field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDataFromDb
+
+`func (o *TopologyV3OpenApiNodeVO) SetDataFromDb(v bool)`
+
+SetDataFromDb sets DataFromDb field to given value.
+
+### HasDataFromDb
+
+`func (o *TopologyV3OpenApiNodeVO) HasDataFromDb() bool`
+
+HasDataFromDb returns a boolean if a field has been set.
+
 ### GetDescription
 
 `func (o *TopologyV3OpenApiNodeVO) GetDescription() string`
@@ -545,6 +574,31 @@ SetDevTxRate sets DevTxRate field to given value.
 `func (o *TopologyV3OpenApiNodeVO) HasDevTxRate() bool`
 
 HasDevTxRate returns a boolean if a field has been set.
+
+### GetDeviceId
+
+`func (o *TopologyV3OpenApiNodeVO) GetDeviceId() int64`
+
+GetDeviceId returns the DeviceId field if non-nil, zero value otherwise.
+
+### GetDeviceIdOk
+
+`func (o *TopologyV3OpenApiNodeVO) GetDeviceIdOk() (*int64, bool)`
+
+GetDeviceIdOk returns a tuple with the DeviceId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDeviceId
+
+`func (o *TopologyV3OpenApiNodeVO) SetDeviceId(v int64)`
+
+SetDeviceId sets DeviceId field to given value.
+
+### HasDeviceId
+
+`func (o *TopologyV3OpenApiNodeVO) HasDeviceId() bool`
+
+HasDeviceId returns a boolean if a field has been set.
 
 ### GetDeviceSeriesType
 
@@ -1570,6 +1624,56 @@ SetSupport5g2 sets Support5g2 field to given value.
 `func (o *TopologyV3OpenApiNodeVO) HasSupport5g2() bool`
 
 HasSupport5g2 returns a boolean if a field has been set.
+
+### GetSupportEsHealth
+
+`func (o *TopologyV3OpenApiNodeVO) GetSupportEsHealth() bool`
+
+GetSupportEsHealth returns the SupportEsHealth field if non-nil, zero value otherwise.
+
+### GetSupportEsHealthOk
+
+`func (o *TopologyV3OpenApiNodeVO) GetSupportEsHealthOk() (*bool, bool)`
+
+GetSupportEsHealthOk returns a tuple with the SupportEsHealth field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSupportEsHealth
+
+`func (o *TopologyV3OpenApiNodeVO) SetSupportEsHealth(v bool)`
+
+SetSupportEsHealth sets SupportEsHealth field to given value.
+
+### HasSupportEsHealth
+
+`func (o *TopologyV3OpenApiNodeVO) HasSupportEsHealth() bool`
+
+HasSupportEsHealth returns a boolean if a field has been set.
+
+### GetSupportHealth
+
+`func (o *TopologyV3OpenApiNodeVO) GetSupportHealth() bool`
+
+GetSupportHealth returns the SupportHealth field if non-nil, zero value otherwise.
+
+### GetSupportHealthOk
+
+`func (o *TopologyV3OpenApiNodeVO) GetSupportHealthOk() (*bool, bool)`
+
+GetSupportHealthOk returns a tuple with the SupportHealth field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSupportHealth
+
+`func (o *TopologyV3OpenApiNodeVO) SetSupportHealth(v bool)`
+
+SetSupportHealth sets SupportHealth field to given value.
+
+### HasSupportHealth
+
+`func (o *TopologyV3OpenApiNodeVO) HasSupportHealth() bool`
+
+HasSupportHealth returns a boolean if a field has been set.
 
 ### GetType
 

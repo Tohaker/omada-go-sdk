@@ -19,9 +19,9 @@ var _ MappedNullable = &ClientAccessTimeInfoVO{}
 
 // ClientAccessTimeInfoVO struct for ClientAccessTimeInfoVO
 type ClientAccessTimeInfoVO struct {
-	// Association time
+	// Association time. unit: millisecond
 	AssociationTime *int32 `json:"associationTime,omitempty"`
-	// Authorization time
+	// Authorization time. unit: millisecond
 	AuthTime *int32 `json:"authTime,omitempty"`
 	// Client model for icon display
 	ClientModel *string `json:"clientModel,omitempty"`
@@ -31,9 +31,9 @@ type ClientAccessTimeInfoVO struct {
 	ClientType *string `json:"clientType,omitempty"`
 	// Client-connected device type
 	DeviceType *string `json:"deviceType,omitempty"`
-	// DHCP time
+	// DHCP time. unit: millisecond
 	DhcpTime *int32 `json:"dhcpTime,omitempty"`
-	// DNS time
+	// DNS time. unit: millisecond
 	DnsTime *int32 `json:"dnsTime,omitempty"`
 	// Incident counts
 	Incidents *int32 `json:"incidents,omitempty"`
@@ -41,7 +41,7 @@ type ClientAccessTimeInfoVO struct {
 	Ip *string `json:"ip,omitempty"`
 	// Mac address
 	Mac *string `json:"mac,omitempty"`
-	// Total access time, only including associationTime now
+	// Total access time, only including associationTime now. unit: millisecond
 	TotalTime *int32 `json:"totalTime,omitempty"`
 }
 

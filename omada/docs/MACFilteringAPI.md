@@ -1,6 +1,6 @@
 # MACFilteringAPI
 
-All URIs are relative to *https://use1-omada-northbound.tplinkcloud.com*
+All URIs are relative to *http://localhost:8088*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
@@ -188,8 +188,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -221,8 +221,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -265,8 +265,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -298,8 +298,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 

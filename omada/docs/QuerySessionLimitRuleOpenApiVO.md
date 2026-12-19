@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **Id** | Pointer to **string** | ID of the session limit rule. | [optional] 
 **Index** | Pointer to **int32** | Index of the session limit rule. When the [sourceType] is 0 or 1, the index is counted in order, when the sourceType is 2, the index is always -1 | [optional] 
 **Ip** | Pointer to **string** | IP of the session limit rule. | [optional] 
-**MaxSession** | **int32** | Max sessions should be within the range of 1–999999. | 
+**MaxSession** | **int32** | Max sessions should be within the range of 1–2147483647. | 
 **Name** | **string** | Name should contain 1 to 64 characters. | 
 **SourceIds** | Pointer to **[]string** | Source IDs of the session limit rule, only for network and IP group type.Network can be created using &#39;Create LAN network&#39; interface, and network ID can be obtained from &#39;Get LAN network list&#39; interface. IP group can be created using &#39;Create a new group profile&#39; interface, and IP group ID can be obtained from &#39;Get group profile list&#39; interface. | [optional] 
 **SourceType** | **int32** | Source type should be a value as follows: 0: network; 1: IP group; 2: IP. | 

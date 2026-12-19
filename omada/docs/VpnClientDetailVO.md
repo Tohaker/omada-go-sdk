@@ -15,6 +15,7 @@ Name | Type | Description | Notes
 **FeatureDescription** | Pointer to [**[]FeatureInfoVO**](FeatureInfoVO.md) | Gateway Feature Description | [optional] 
 **Id** | Pointer to **string** | ID of the VPN. | [optional] 
 **KeepAlive** | Pointer to **int32** | The keepalive second of WireGuard peer should be within the range of 0-65535. | [optional] 
+**KillSwitch** | Pointer to **bool** | Prevents the client device from connecting to the internet if the VPN connection drops. | [optional] 
 **Mtu** | Pointer to **int32** | The MTU of WireGuard VPN should be within the range of 576-1440. | [optional] 
 **Name** | Pointer to **string** | VPN name. | [optional] 
 **NetworkList** | Pointer to **[]string** | Network list of the VPN.  | [optional] 
@@ -30,7 +31,7 @@ Name | Type | Description | Notes
 **Setup** | Pointer to **int32** | Wire Guard setup should be a value as follows: 0: file; 1: manual. | [optional] 
 **Status** | Pointer to **bool** | Status of the VPN. | [optional] 
 **TunnelIp** | Pointer to **string** | The local IP address of WireGuard VPN. | [optional] 
-**VpnConfiguration** | Pointer to [**VpnCertificateOpenApiVO**](VpnCertificateOpenApiVO.md) |  | [optional] 
+**VpnConfiguration** | Pointer to [**VpnCertificateOpenApiVO**](VpnCertificateOpenApiVO.md) | VPN configuration of the VPN | [optional] 
 **VpnType** | Pointer to **int32** | Client Vpn type. 0: L2TP; 1: PPTP; 3: OpenVPN; 4: WireGuard. | [optional] 
 **Wans** | Pointer to **[]string** | WAN port ID. | [optional] 
 **WorkingMode** | Pointer to **int32** | Working mode should be a value as follows: 0: NAT; 1: Routing. | [optional] 
@@ -328,6 +329,31 @@ SetKeepAlive sets KeepAlive field to given value.
 `func (o *VpnClientDetailVO) HasKeepAlive() bool`
 
 HasKeepAlive returns a boolean if a field has been set.
+
+### GetKillSwitch
+
+`func (o *VpnClientDetailVO) GetKillSwitch() bool`
+
+GetKillSwitch returns the KillSwitch field if non-nil, zero value otherwise.
+
+### GetKillSwitchOk
+
+`func (o *VpnClientDetailVO) GetKillSwitchOk() (*bool, bool)`
+
+GetKillSwitchOk returns a tuple with the KillSwitch field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetKillSwitch
+
+`func (o *VpnClientDetailVO) SetKillSwitch(v bool)`
+
+SetKillSwitch sets KillSwitch field to given value.
+
+### HasKillSwitch
+
+`func (o *VpnClientDetailVO) HasKillSwitch() bool`
+
+HasKillSwitch returns a boolean if a field has been set.
 
 ### GetMtu
 

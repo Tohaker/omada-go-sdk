@@ -17,7 +17,7 @@ import (
 // checks if the TransmissionSubHealthInfoDetailVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &TransmissionSubHealthInfoDetailVO{}
 
-// TransmissionSubHealthInfoDetailVO wireless transmission quality health info and score
+// TransmissionSubHealthInfoDetailVO struct for TransmissionSubHealthInfoDetailVO
 type TransmissionSubHealthInfoDetailVO struct {
 	// Average value of tx drop
 	AverageNumTxDrop *int32 `json:"averageNumTxDrop,omitempty"`

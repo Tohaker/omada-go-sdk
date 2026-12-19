@@ -24,9 +24,9 @@ import (
 type StackAPI interface {
 
 	/*
-	BatchApplyStackNetworks Batch modify stack vlan interface status
+	BatchApplyStackNetworks Batch modify stack VLAN interface status
 
-	Batch modify stack vlan interface status.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+	Batch modify stack VLAN interface status.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -43,7 +43,7 @@ type StackAPI interface {
 	/*
 	BatchModifyOswStackPorts Batch modify stack port
 
-	Batch modify stack port. This interface has been deprecated. Please use the following interface instead: Batch modify stack port V2<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+	Batch modify stack port.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -63,24 +63,44 @@ type StackAPI interface {
 	/*
 	BatchModifySwitchStackPortSetting Batch modify stack port V2
 
-	Batch modify stack port V2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+	Batch modify stack port V2.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param stackId Stack ID
 	@return StackAPIBatchModifySwitchStackPortSettingRequest
+
+	Deprecated
 	*/
 	BatchModifySwitchStackPortSetting(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIBatchModifySwitchStackPortSettingRequest
 
 	// BatchModifySwitchStackPortSettingExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	BatchModifySwitchStackPortSettingExecute(r StackAPIBatchModifySwitchStackPortSettingRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	BatchModifySwitchStackPortSettingByVersionHeader Batch modify stack port V2
+
+	Batch modify stack port. The request must carry the api-version header set to v2.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param stackId Stack ID
+	@return StackAPIBatchModifySwitchStackPortSettingByVersionHeaderRequest
+	*/
+	BatchModifySwitchStackPortSettingByVersionHeader(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIBatchModifySwitchStackPortSettingByVersionHeaderRequest
+
+	// BatchModifySwitchStackPortSettingByVersionHeaderExecute executes the request
+	//  @return OperationResponseWithoutResult
+	BatchModifySwitchStackPortSettingByVersionHeaderExecute(r StackAPIBatchModifySwitchStackPortSettingByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	CancelStackCableTest Cancel stack cable test
 
-	Cancel stack cable test.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39753  -  This switch does not support the cable test.<br/>-40200  -  This switch stack is not existed.
+	Cancel stack cable test.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39753  -  This device does not support the cable test.<br/>-40200  -  This switch stack is not existed.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -95,26 +115,80 @@ type StackAPI interface {
 	CancelStackCableTestExecute(r StackAPICancelStackCableTestRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	CreateLoopbackInterface1 Create Stack Loopback Interface
+	CreateForceProvision Force provision stack
 
-	Create Stack Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+	Force provision stack.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param stackId Stack ID
-	@return StackAPICreateLoopbackInterface1Request
+	@return StackAPICreateForceProvisionRequest
 	*/
-	CreateLoopbackInterface1(ctx context.Context, omadacId string, siteId string, stackId string) StackAPICreateLoopbackInterface1Request
+	CreateForceProvision(ctx context.Context, omadacId string, siteId string, stackId string) StackAPICreateForceProvisionRequest
 
-	// CreateLoopbackInterface1Execute executes the request
-	//  @return OperationResponseOswLoopbackInterfaceResultOpenApiVO
-	CreateLoopbackInterface1Execute(r StackAPICreateLoopbackInterface1Request) (*OperationResponseOswLoopbackInterfaceResultOpenApiVO, *http.Response, error)
+	// CreateForceProvisionExecute executes the request
+	//  @return OperationResponseWithoutResult
+	CreateForceProvisionExecute(r StackAPICreateForceProvisionRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	CreateOswStack Create Switch Stack
+	CreateForget Forget stack
 
-	Create Switch Stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34686  -  This service port is already in use, please choose another port.<br/>-39093  -  The length of the device name exceeds the limit.<br/>-39098  -  The number of members exceeds the maximum member limit allowed by the controller.<br/>-39700  -  Switch does not exist<br/>-39715  -  The member port in the LAG is invalid.<br/>-40201  -  Incompatible stack device exists. Please check the stack compatibility.
+	Forget stack.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param stackId Stack ID
+	@return StackAPICreateForgetRequest
+	*/
+	CreateForget(ctx context.Context, omadacId string, siteId string, stackId string) StackAPICreateForgetRequest
+
+	// CreateForgetExecute executes the request
+	//  @return OperationResponseWithoutResult
+	CreateForgetExecute(r StackAPICreateForgetRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	CreateInstanceDetail Query stack STP Instance details
+
+	Query Stack STP instance details based on the request parameters.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param stackId Stack ID
+	@return StackAPICreateInstanceDetailRequest
+	*/
+	CreateInstanceDetail(ctx context.Context, omadacId string, siteId string, stackId string) StackAPICreateInstanceDetailRequest
+
+	// CreateInstanceDetailExecute executes the request
+	//  @return OperationResponseStpInstanceDetailResponseVO
+	CreateInstanceDetailExecute(r StackAPICreateInstanceDetailRequest) (*OperationResponseStpInstanceDetailResponseVO, *http.Response, error)
+
+	/*
+	CreateLoopbackInterfaceDeprecated Create Stack Loopback Interface
+
+	Create Stack Loopback Interface.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param stackId Stack ID
+	@return StackAPICreateLoopbackInterfaceDeprecatedRequest
+
+	Deprecated
+	*/
+	CreateLoopbackInterfaceDeprecated(ctx context.Context, omadacId string, siteId string, stackId string) StackAPICreateLoopbackInterfaceDeprecatedRequest
+
+	// CreateLoopbackInterfaceDeprecatedExecute executes the request
+	//  @return OperationResponseOswLoopbackInterfaceResultOpenApiVO
+	// Deprecated
+	CreateLoopbackInterfaceDeprecatedExecute(r StackAPICreateLoopbackInterfaceDeprecatedRequest) (*OperationResponseOswLoopbackInterfaceResultOpenApiVO, *http.Response, error)
+
+	/*
+	CreateOswStack Create switch stack
+
+	Create Switch Stack. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34686  -  This service port is already in use, please choose another port.<br/>-39093  -  The length of the device name exceeds the limit.<br/>-39098  -  The number of members exceeds the maximum member limit allowed by the controller.<br/>-39700  -  Switch does not exist.<br/>-39715  -  The member port in the LAG is invalid.<br/>-40201  -  Incompatible stack device exists. Please check the stack compatibility.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -128,26 +202,63 @@ type StackAPI interface {
 	CreateOswStackExecute(r StackAPICreateOswStackRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
+	CreateStackLoopbackInterface Create stack loopback interface
+
+	Create Stack Loopback Interface. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param stackId Stack ID
+	@return StackAPICreateStackLoopbackInterfaceRequest
+	*/
+	CreateStackLoopbackInterface(ctx context.Context, omadacId string, siteId string, stackId string) StackAPICreateStackLoopbackInterfaceRequest
+
+	// CreateStackLoopbackInterfaceExecute executes the request
+	//  @return OperationResponseOswLoopbackInterfaceResultOpenApiVO
+	CreateStackLoopbackInterfaceExecute(r StackAPICreateStackLoopbackInterfaceRequest) (*OperationResponseOswLoopbackInterfaceResultOpenApiVO, *http.Response, error)
+
+	/*
 	CreateStackStaticRouting Create stack staticRouting
 
-	Create stack staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+	Create stack staticRouting.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param stackId Stack ID
 	@return StackAPICreateStackStaticRoutingRequest
+
+	Deprecated
 	*/
 	CreateStackStaticRouting(ctx context.Context, omadacId string, siteId string, stackId string) StackAPICreateStackStaticRoutingRequest
 
 	// CreateStackStaticRoutingExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	CreateStackStaticRoutingExecute(r StackAPICreateStackStaticRoutingRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	CreateStackStaticRoutingNew Create stack static routing
+
+	Create stack static routing. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param stackId Stack ID
+	@return StackAPICreateStackStaticRoutingNewRequest
+	*/
+	CreateStackStaticRoutingNew(ctx context.Context, omadacId string, siteId string, stackId string) StackAPICreateStackStaticRoutingNewRequest
+
+	// CreateStackStaticRoutingNewExecute executes the request
+	//  @return OperationResponseWithoutResult
+	CreateStackStaticRoutingNewExecute(r StackAPICreateStackStaticRoutingNewRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	CreateStackVrf Create new stack vrf
 
-	Create new stack vrf<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39970  -  The number of VRF entries in this switch has reached the limit.<br/>-39971  -  This switch VRF Name already exists.<br/>-40200  -  This switch stack is not existed.
+	Create new stack vrf. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-39970  -  The number of VRF entries in this switch has reached the limit.<br/>-39971  -  This switch VRF Name already exists.<br/>-40200  -  This switch stack is not existed.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -162,27 +273,30 @@ type StackAPI interface {
 	CreateStackVrfExecute(r StackAPICreateStackVrfRequest) (*OperationResponseResponseIdVO, *http.Response, error)
 
 	/*
-	DeleteLoopbackInterface1 Delete Stack Loopback Interface
+	DeleteLoopbackInterfaceDeprecated Delete Stack Loopback Interface
 
-	Delete Stack Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+	Delete Stack Loopback Interface.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param stackId Stack ID
 	@param loopbackInterfaceId Loopback Interface ID
-	@return StackAPIDeleteLoopbackInterface1Request
-	*/
-	DeleteLoopbackInterface1(ctx context.Context, omadacId string, siteId string, stackId string, loopbackInterfaceId string) StackAPIDeleteLoopbackInterface1Request
+	@return StackAPIDeleteLoopbackInterfaceDeprecatedRequest
 
-	// DeleteLoopbackInterface1Execute executes the request
-	//  @return OperationResponse
-	DeleteLoopbackInterface1Execute(r StackAPIDeleteLoopbackInterface1Request) (*OperationResponse, *http.Response, error)
+	Deprecated
+	*/
+	DeleteLoopbackInterfaceDeprecated(ctx context.Context, omadacId string, siteId string, stackId string, loopbackInterfaceId string) StackAPIDeleteLoopbackInterfaceDeprecatedRequest
+
+	// DeleteLoopbackInterfaceDeprecatedExecute executes the request
+	//  @return OperationResponseWithoutResult
+	// Deprecated
+	DeleteLoopbackInterfaceDeprecatedExecute(r StackAPIDeleteLoopbackInterfaceDeprecatedRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	DeleteOswStack Delete Switch Stack
+	DeleteOswStack Delete switch stack
 
-	Delete Switch Stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
+	Delete Switch Stack.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -197,30 +311,27 @@ type StackAPI interface {
 	DeleteOswStackExecute(r StackAPIDeleteOswStackRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	DeleteOswStackLag Delete stack lag
+	DeleteStackLoopbackInterface Delete stack loopback interface
 
-	Delete stack lag. This interface has been deprecated. Please use the following interface instead: Delete stack lag V2<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+	Delete Stack Loopback Interface.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param stackId Stack ID
-	@param lagId LAG ID
-	@return StackAPIDeleteOswStackLagRequest
-
-	Deprecated
+	@param loopbackInterfaceId Loopback Interface ID
+	@return StackAPIDeleteStackLoopbackInterfaceRequest
 	*/
-	DeleteOswStackLag(ctx context.Context, omadacId string, siteId string, stackId string, lagId string) StackAPIDeleteOswStackLagRequest
+	DeleteStackLoopbackInterface(ctx context.Context, omadacId string, siteId string, stackId string, loopbackInterfaceId string) StackAPIDeleteStackLoopbackInterfaceRequest
 
-	// DeleteOswStackLagExecute executes the request
+	// DeleteStackLoopbackInterfaceExecute executes the request
 	//  @return OperationResponseWithoutResult
-	// Deprecated
-	DeleteOswStackLagExecute(r StackAPIDeleteOswStackLagRequest) (*OperationResponseWithoutResult, *http.Response, error)
+	DeleteStackLoopbackInterfaceExecute(r StackAPIDeleteStackLoopbackInterfaceRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	DeleteStackStaticRouting Delete stack staticRouting
 
-	Delete stack staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+	Delete stack staticRouting.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -228,17 +339,38 @@ type StackAPI interface {
 	@param stackId Stack ID
 	@param staticRoutingId Static routing ID
 	@return StackAPIDeleteStackStaticRoutingRequest
+
+	Deprecated
 	*/
 	DeleteStackStaticRouting(ctx context.Context, omadacId string, siteId string, stackId string, staticRoutingId string) StackAPIDeleteStackStaticRoutingRequest
 
 	// DeleteStackStaticRoutingExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	DeleteStackStaticRoutingExecute(r StackAPIDeleteStackStaticRoutingRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	DeleteStackStaticRoutingNew Delete stack static routing
+
+	Delete stack static routing.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param stackId Stack ID
+	@param staticRoutingId Static routing ID
+	@return StackAPIDeleteStackStaticRoutingNewRequest
+	*/
+	DeleteStackStaticRoutingNew(ctx context.Context, omadacId string, siteId string, stackId string, staticRoutingId string) StackAPIDeleteStackStaticRoutingNewRequest
+
+	// DeleteStackStaticRoutingNewExecute executes the request
+	//  @return OperationResponseWithoutResult
+	DeleteStackStaticRoutingNewExecute(r StackAPIDeleteStackStaticRoutingNewRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	DeleteStackVrf Delete an existing stack vrf
 
-	Delete an existing stack vrf<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39947  -  The default VRF cannot be deleted.<br/>-39972  -  This VRF in use cannot be deleted.<br/>-39975  -  Switch VRF does not exist.<br/>-40200  -  This switch stack is not existed.
+	Delete an existing stack vrf<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-39947  -  The default VRF cannot be deleted.<br/>-39972  -  This VRF in use cannot be deleted.<br/>-39975  -  Switch VRF does not exist.<br/>-40200  -  This switch stack is not existed.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -256,25 +388,46 @@ type StackAPI interface {
 	/*
 	DeleteSwitchStackLagSetting Delete stack lag V2
 
-	Delete stack lag V2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+	Delete stack lag V2.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param stackId Stack ID
-	@param lagId Lag ID
+	@param lagId LAG ID
 	@return StackAPIDeleteSwitchStackLagSettingRequest
+
+	Deprecated
 	*/
 	DeleteSwitchStackLagSetting(ctx context.Context, omadacId string, siteId string, stackId string, lagId string) StackAPIDeleteSwitchStackLagSettingRequest
 
 	// DeleteSwitchStackLagSettingExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	DeleteSwitchStackLagSettingExecute(r StackAPIDeleteSwitchStackLagSettingRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	DeleteSwitchStackLagSettingByVersionHeader Delete stack LAG V2
+
+	Delete stack lag. The request must carry the api-version header set to v2.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param stackId Stack ID
+	@param lagId LAG ID
+	@return StackAPIDeleteSwitchStackLagSettingByVersionHeaderRequest
+	*/
+	DeleteSwitchStackLagSettingByVersionHeader(ctx context.Context, omadacId string, siteId string, stackId string, lagId string) StackAPIDeleteSwitchStackLagSettingByVersionHeaderRequest
+
+	// DeleteSwitchStackLagSettingByVersionHeaderExecute executes the request
+	//  @return OperationResponseWithoutResult
+	DeleteSwitchStackLagSettingByVersionHeaderExecute(r StackAPIDeleteSwitchStackLagSettingByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	DetectSwitchStackMembers Detect switch stack members
 
-	Detect switch stack members.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+	Detect switch stack members.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -291,7 +444,7 @@ type StackAPI interface {
 	/*
 	DetectSwitchStackMembersForAllStacks Detect switch stacks members for all stacks
 
-	Detect switch stacks members for all stacks.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
+	Detect switch stacks members for all stacks.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -307,58 +460,101 @@ type StackAPI interface {
 	/*
 	DownloadStackDeviceInfo Download stack device info.
 
-	Download stack device info.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+	Download stack device info. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param stackId Stack ID
 	@return StackAPIDownloadStackDeviceInfoRequest
+
+	Deprecated
 	*/
 	DownloadStackDeviceInfo(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIDownloadStackDeviceInfoRequest
 
 	// DownloadStackDeviceInfoExecute executes the request
-	//  @return map[string]interface{}
-	DownloadStackDeviceInfoExecute(r StackAPIDownloadStackDeviceInfoRequest) (map[string]interface{}, *http.Response, error)
+	//  @return OperationResponseWithoutResult
+	// Deprecated
+	DownloadStackDeviceInfoExecute(r StackAPIDownloadStackDeviceInfoRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	ForceProvisionStack Force provision stack
 
-	Force provision stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+	Force provision stack.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param stackId Stack ID
 	@return StackAPIForceProvisionStackRequest
+
+	Deprecated
 	*/
 	ForceProvisionStack(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIForceProvisionStackRequest
 
 	// ForceProvisionStackExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	ForceProvisionStackExecute(r StackAPIForceProvisionStackRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	ForgetStack Forget stack
 
-	Forget stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+	Forget stack.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param stackId Stack ID
 	@return StackAPIForgetStackRequest
+
+	Deprecated
 	*/
 	ForgetStack(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIForgetStackRequest
 
 	// ForgetStackExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	ForgetStackExecute(r StackAPIForgetStackRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	GetBrief List stack brief interfaces
+
+	List Stack Brief Interfaces for OSPF Configurations, include VLAN Interface and Loopback Interface.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param stackId Stack ID
+	@return StackAPIGetBriefRequest
+	*/
+	GetBrief(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIGetBriefRequest
+
+	// GetBriefExecute executes the request
+	//  @return OperationResponseListOswInterfaceBriefVO
+	GetBriefExecute(r StackAPIGetBriefRequest) (*OperationResponseListOswInterfaceBriefVO, *http.Response, error)
+
+	/*
+	GetDownloadDeviceInfo Download stack device information
+
+	Download a ZIP archive containing stack device information. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param stackId Stack ID
+	@return StackAPIGetDownloadDeviceInfoRequest
+	*/
+	GetDownloadDeviceInfo(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIGetDownloadDeviceInfoRequest
+
+	// GetDownloadDeviceInfoExecute executes the request
+	//  @return OperationResponseWithoutResult
+	GetDownloadDeviceInfoExecute(r StackAPIGetDownloadDeviceInfoRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	GetGridDiscoveryStackList Get discovery stack list
 
-	Get discovery stack list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+	Get discovery stack list.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -374,7 +570,7 @@ type StackAPI interface {
 	/*
 	GetGridOswStackList Get stack list
 
-	Get stack list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+	Get stack list.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -390,58 +586,67 @@ type StackAPI interface {
 	/*
 	GetGridStackDhcpUserList Get stack dhcp user list
 
-	Get stack dhcp user list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get stack dhcp user list.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param stackId Stack ID
 	@return StackAPIGetGridStackDhcpUserListRequest
+
+	Deprecated
 	*/
 	GetGridStackDhcpUserList(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIGetGridStackDhcpUserListRequest
 
 	// GetGridStackDhcpUserListExecute executes the request
 	//  @return OperationResponseDhcpUserGridVODhcpUserVO
+	// Deprecated
 	GetGridStackDhcpUserListExecute(r StackAPIGetGridStackDhcpUserListRequest) (*OperationResponseDhcpUserGridVODhcpUserVO, *http.Response, error)
 
 	/*
 	GetGridStackLldpNeighborTable Get stack lldp neighbor table
 
-	Get stack lldp neighbor table.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+	Get stack lldp neighbor table.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param stackId Stack ID
 	@return StackAPIGetGridStackLldpNeighborTableRequest
+
+	Deprecated
 	*/
 	GetGridStackLldpNeighborTable(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIGetGridStackLldpNeighborTableRequest
 
 	// GetGridStackLldpNeighborTableExecute executes the request
 	//  @return OperationResponseGridVOOswLldpNeighborVO
+	// Deprecated
 	GetGridStackLldpNeighborTableExecute(r StackAPIGetGridStackLldpNeighborTableRequest) (*OperationResponseGridVOOswLldpNeighborVO, *http.Response, error)
 
 	/*
 	GetGridStackOspfNeighborTable Get stack ospf neighbor table
 
-	Get stack ospf neighbor table.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+	Get stack ospf neighbor table.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param stackId Stack ID
 	@return StackAPIGetGridStackOspfNeighborTableRequest
+
+	Deprecated
 	*/
 	GetGridStackOspfNeighborTable(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIGetGridStackOspfNeighborTableRequest
 
 	// GetGridStackOspfNeighborTableExecute executes the request
 	//  @return OperationResponseOswOspfNeighborGridVOOswOspfNeighborVO
+	// Deprecated
 	GetGridStackOspfNeighborTableExecute(r StackAPIGetGridStackOspfNeighborTableRequest) (*OperationResponseOswOspfNeighborGridVOOswOspfNeighborVO, *http.Response, error)
 
 	/*
-	GetGridStackPortAndLagNetworks Get the networks used on stack's ports and LAGs
+	GetGridStackPortAndLagNetworks Get the networks used on stack's ports and lags
 
-	Get the networks used on stack's ports and LAGs.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+	Get the networks used on stack's ports and LAGs.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -452,13 +657,13 @@ type StackAPI interface {
 	GetGridStackPortAndLagNetworks(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIGetGridStackPortAndLagNetworksRequest
 
 	// GetGridStackPortAndLagNetworksExecute executes the request
-	//  @return GridVOOswNetworkBriefInfoOpenApiVO
-	GetGridStackPortAndLagNetworksExecute(r StackAPIGetGridStackPortAndLagNetworksRequest) (*GridVOOswNetworkBriefInfoOpenApiVO, *http.Response, error)
+	//  @return OperationResponseGridVOOswNetworkBriefInfoOpenApiVO
+	GetGridStackPortAndLagNetworksExecute(r StackAPIGetGridStackPortAndLagNetworksRequest) (*OperationResponseGridVOOswNetworkBriefInfoOpenApiVO, *http.Response, error)
 
 	/*
-	GetGridStackPortAndLagNetworksDetail Get the networks detail (including the vlan related ports and lags info) used on stack's ports and LAGs
+	GetGridStackPortAndLagNetworksDetail Get the networks detail (including the VLAN related ports and lags info) used on stack's ports and lags
 
-	Get the networks detail (including the vlan related ports and lags info) used on stack's ports and LAGs.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+	Get the networks detail (including the VLAN related ports and lags info) used on stack's ports and LAGs.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -469,80 +674,138 @@ type StackAPI interface {
 	GetGridStackPortAndLagNetworksDetail(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIGetGridStackPortAndLagNetworksDetailRequest
 
 	// GetGridStackPortAndLagNetworksDetailExecute executes the request
-	//  @return GridVOOswNetworkDetailInfoOpenApiVO
-	GetGridStackPortAndLagNetworksDetailExecute(r StackAPIGetGridStackPortAndLagNetworksDetailRequest) (*GridVOOswNetworkDetailInfoOpenApiVO, *http.Response, error)
+	//  @return OperationResponseGridVOOswNetworkDetailInfoOpenApiVO
+	GetGridStackPortAndLagNetworksDetailExecute(r StackAPIGetGridStackPortAndLagNetworksDetailRequest) (*OperationResponseGridVOOswNetworkDetailInfoOpenApiVO, *http.Response, error)
 
 	/*
 	GetGridStackStaticRouting Get grid stack staticRouting
 
-	Get grid stack staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+	Get grid stack staticRouting.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param stackId Stack ID
 	@return StackAPIGetGridStackStaticRoutingRequest
+
+	Deprecated
 	*/
 	GetGridStackStaticRouting(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIGetGridStackStaticRoutingRequest
 
 	// GetGridStackStaticRoutingExecute executes the request
 	//  @return OperationResponseOswStaticRoutingGridVOOswStaticRoutingVO
+	// Deprecated
 	GetGridStackStaticRoutingExecute(r StackAPIGetGridStackStaticRoutingRequest) (*OperationResponseOswStaticRoutingGridVOOswStaticRoutingVO, *http.Response, error)
 
 	/*
-	GetMspOswStackDetail Get msp stack detail
+	GetGridStackStaticRoutingNew Get stack static routing list
 
-	Get msp stack detail.<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+	Get the paged stack static routing list.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param mspId MSP ID
-	@param customerId customerId
+	@param omadacId Omada ID
 	@param siteId Site ID
 	@param stackId Stack ID
-	@return StackAPIGetMspOswStackDetailRequest
+	@return StackAPIGetGridStackStaticRoutingNewRequest
 	*/
-	GetMspOswStackDetail(ctx context.Context, mspId string, customerId string, siteId string, stackId string) StackAPIGetMspOswStackDetailRequest
+	GetGridStackStaticRoutingNew(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIGetGridStackStaticRoutingNewRequest
 
-	// GetMspOswStackDetailExecute executes the request
-	//  @return OperationResponseWithoutResult
-	GetMspOswStackDetailExecute(r StackAPIGetMspOswStackDetailRequest) (*OperationResponseWithoutResult, *http.Response, error)
+	// GetGridStackStaticRoutingNewExecute executes the request
+	//  @return OperationResponseOswStaticRoutingGridVOOswStaticRoutingVO
+	GetGridStackStaticRoutingNewExecute(r StackAPIGetGridStackStaticRoutingNewRequest) (*OperationResponseOswStaticRoutingGridVOOswStaticRoutingVO, *http.Response, error)
 
 	/*
-	GetMspOswStackList Get msp stack List
+	GetInfo Get stack DDM info
 
-	Get msp stack List.<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only
+	Get stack DDM info.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param mspId MSP ID
-	@return StackAPIGetMspOswStackListRequest
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param stackId Stack ID
+	@return StackAPIGetInfoRequest
 	*/
-	GetMspOswStackList(ctx context.Context, mspId string) StackAPIGetMspOswStackListRequest
+	GetInfo(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIGetInfoRequest
 
-	// GetMspOswStackListExecute executes the request
-	//  @return OperationResponseWithoutResult
-	GetMspOswStackListExecute(r StackAPIGetMspOswStackListRequest) (*OperationResponseWithoutResult, *http.Response, error)
+	// GetInfoExecute executes the request
+	//  @return OperationResponseListOswDDMInfoOpenApiVO
+	GetInfoExecute(r StackAPIGetInfoRequest) (*OperationResponseListOswDDMInfoOpenApiVO, *http.Response, error)
+
+	/*
+	GetInterfaces List stack interfaces
+
+	List Stack Interfaces, include VLAN Interface and Loopback Interface.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param stackId Stack ID
+	@return StackAPIGetInterfacesRequest
+	*/
+	GetInterfaces(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIGetInterfacesRequest
+
+	// GetInterfacesExecute executes the request
+	//  @return OperationResponseOswInterfaceGridOswInterfaceOpenApi
+	GetInterfacesExecute(r StackAPIGetInterfacesRequest) (*OperationResponseOswInterfaceGridOswInterfaceOpenApi, *http.Response, error)
+
+	/*
+	GetLldpNeighbors Get stack LLDP neighbor table
+
+	Get stack lldp neighbor table.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param stackId Stack ID
+	@return StackAPIGetLldpNeighborsRequest
+	*/
+	GetLldpNeighbors(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIGetLldpNeighborsRequest
+
+	// GetLldpNeighborsExecute executes the request
+	//  @return OperationResponseGridVOOswLldpNeighborVO
+	GetLldpNeighborsExecute(r StackAPIGetLldpNeighborsRequest) (*OperationResponseGridVOOswLldpNeighborVO, *http.Response, error)
+
+	/*
+	GetOspfNeighbors Get stack OSPF neighbor table
+
+	Get stack OSPF neighbor table.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param stackId Stack ID
+	@return StackAPIGetOspfNeighborsRequest
+	*/
+	GetOspfNeighbors(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIGetOspfNeighborsRequest
+
+	// GetOspfNeighborsExecute executes the request
+	//  @return OperationResponseOswOspfNeighborGridVOOswOspfNeighborVO
+	GetOspfNeighborsExecute(r StackAPIGetOspfNeighborsRequest) (*OperationResponseOswOspfNeighborGridVOOswOspfNeighborVO, *http.Response, error)
 
 	/*
 	GetOswStackDDMInfo Get stack ddm info.
 
-	Get stack ddm info.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+	Get stack ddm info.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param stackId Stack ID
 	@return StackAPIGetOswStackDDMInfoRequest
+
+	Deprecated
 	*/
 	GetOswStackDDMInfo(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIGetOswStackDDMInfoRequest
 
 	// GetOswStackDDMInfoExecute executes the request
 	//  @return OperationResponseListOswDDMInfoOpenApiVO
+	// Deprecated
 	GetOswStackDDMInfoExecute(r StackAPIGetOswStackDDMInfoRequest) (*OperationResponseListOswDDMInfoOpenApiVO, *http.Response, error)
 
 	/*
 	GetOswStackDetail Get stack detail
 
-	Get stack detail.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+	Get stack detail.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -557,9 +820,9 @@ type StackAPI interface {
 	GetOswStackDetailExecute(r StackAPIGetOswStackDetailRequest) (*OperationResponseOswStackDetailVO, *http.Response, error)
 
 	/*
-	GetOswStackLag Get stack lag
+	GetOswStackLag Get stack LAG
 
-	Get stack lag.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+	Get stack lag.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -575,9 +838,9 @@ type StackAPI interface {
 	GetOswStackLagExecute(r StackAPIGetOswStackLagRequest) (*OperationResponseOswStackMemberLagVO, *http.Response, error)
 
 	/*
-	GetOswStackLagList Get stack lag List
+	GetOswStackLagList Get stack LAG list
 
-	Get stack lag List.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+	Get stack lag List.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -592,9 +855,9 @@ type StackAPI interface {
 	GetOswStackLagListExecute(r StackAPIGetOswStackLagListRequest) (*OperationResponseListOswStackMemberLagVO, *http.Response, error)
 
 	/*
-	GetOswStackPortList Get stack port List
+	GetOswStackPortList Get stack port list
 
-	Get stack port List.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+	Get stack port List.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -611,24 +874,44 @@ type StackAPI interface {
 	/*
 	GetRpvstInstancesDetail Get Stack StpInstanceDetail
 
-	Get Stack StpInstanceDetail.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+	Get Stack StpInstanceDetail.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param stackId Stack ID
 	@return StackAPIGetRpvstInstancesDetailRequest
+
+	Deprecated
 	*/
 	GetRpvstInstancesDetail(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIGetRpvstInstancesDetailRequest
 
 	// GetRpvstInstancesDetailExecute executes the request
-	//  @return OperationResponse
-	GetRpvstInstancesDetailExecute(r StackAPIGetRpvstInstancesDetailRequest) (*OperationResponse, *http.Response, error)
+	//  @return OperationResponseStpInstanceDetailResponseVO
+	// Deprecated
+	GetRpvstInstancesDetailExecute(r StackAPIGetRpvstInstancesDetailRequest) (*OperationResponseStpInstanceDetailResponseVO, *http.Response, error)
+
+	/*
+	GetSdmUsed Get the used sdm template num on the stack
+
+	Get the used template num on the stack.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param stackId Stack ID
+	@return StackAPIGetSdmUsedRequest
+	*/
+	GetSdmUsed(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIGetSdmUsedRequest
+
+	// GetSdmUsedExecute executes the request
+	//  @return OperationResponseOswStackSdmApplicationVO
+	GetSdmUsedExecute(r StackAPIGetSdmUsedRequest) (*OperationResponseOswStackSdmApplicationVO, *http.Response, error)
 
 	/*
 	GetStackCableTestFullResults Get stack cable test full results
 
-	Get stack cable test full results.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+	Get stack cable test full results.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -645,7 +928,7 @@ type StackAPI interface {
 	/*
 	GetStackCableTestIncrementResults Get stack cable test increment results
 
-	Get stack cable test increment results.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+	Get stack cable test increment results.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -662,7 +945,7 @@ type StackAPI interface {
 	/*
 	GetStackCableTestLogs Get stack cable test logs
 
-	Get stack cable test logs.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+	Get stack cable test logs.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -679,7 +962,7 @@ type StackAPI interface {
 	/*
 	GetStackCableTestPorts Get the port list of stack used for cable test
 
-	Get the port list of stack used for cable test.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+	Get the port list of stack used for cable test.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -696,7 +979,7 @@ type StackAPI interface {
 	/*
 	GetStackGridVrf Get stack vrf page
 
-	Get stack vrf page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+	Get stack vrf page<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -707,13 +990,31 @@ type StackAPI interface {
 	GetStackGridVrf(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIGetStackGridVrfRequest
 
 	// GetStackGridVrfExecute executes the request
-	//  @return GridVOOswVrfOpenApiVO
-	GetStackGridVrfExecute(r StackAPIGetStackGridVrfRequest) (*GridVOOswVrfOpenApiVO, *http.Response, error)
+	//  @return OperationResponseGridVOOswVrfOpenApiVO
+	GetStackGridVrfExecute(r StackAPIGetStackGridVrfRequest) (*OperationResponseGridVOOswVrfOpenApiVO, *http.Response, error)
 
 	/*
-	GetStackNetworkList Get stack vlan interface List
+	GetStackLagUsedFunctions List functions using the specified stack LAG
 
-	Get stack vlan interface List.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+	Get stack lag used functions, for example: [SWITCH-ACL, SWITCH-QOS]<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39700  -  Switch does not exist.<br/>-39704  -  Invalid LAG ID.<br/>-40200  -  This switch stack is not existed.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param stackId Stack ID
+	@param lagId LAG ID
+	@return StackAPIGetStackLagUsedFunctionsRequest
+	*/
+	GetStackLagUsedFunctions(ctx context.Context, omadacId string, siteId string, stackId string, lagId string) StackAPIGetStackLagUsedFunctionsRequest
+
+	// GetStackLagUsedFunctionsExecute executes the request
+	//  @return OperationResponseListString
+	GetStackLagUsedFunctionsExecute(r StackAPIGetStackLagUsedFunctionsRequest) (*OperationResponseListString, *http.Response, error)
+
+	/*
+	GetStackNetworkList Get stack VLAN interface list
+
+	Get stack VLAN interface List.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -728,28 +1029,28 @@ type StackAPI interface {
 	GetStackNetworkListExecute(r StackAPIGetStackNetworkListRequest) (*OperationResponseOswNetworkGridOswNetworkOpenApi, *http.Response, error)
 
 	/*
-	GetStackPortAndLagNetwork Get the stack's ports and LAGs that the network affects
+	GetStackPortAndLagNetwork Get the stack's ports and lags that the network affects
 
-	Get the stack's ports and LAGs that the network affects.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33503  -  This network does not exist.<br/>-40200  -  This switch stack is not existed.
+	Get the stack's ports and LAGs that the network affects.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33503  -  This network does not exist.<br/>-40200  -  This switch stack is not existed.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param stackId Stack ID
-	@param networkId Switch network ID.
-	@param vlan VLAN.
+	@param networkId Network ID
+	@param vlan VLAN ID
 	@return StackAPIGetStackPortAndLagNetworkRequest
 	*/
 	GetStackPortAndLagNetwork(ctx context.Context, omadacId string, siteId string, stackId string, networkId string, vlan string) StackAPIGetStackPortAndLagNetworkRequest
 
 	// GetStackPortAndLagNetworkExecute executes the request
-	//  @return OswPortAndLagNetworkVO
-	GetStackPortAndLagNetworkExecute(r StackAPIGetStackPortAndLagNetworkRequest) (*OswPortAndLagNetworkVO, *http.Response, error)
+	//  @return OperationResponseOswPortAndLagNetworkVO
+	GetStackPortAndLagNetworkExecute(r StackAPIGetStackPortAndLagNetworkRequest) (*OperationResponseOswPortAndLagNetworkVO, *http.Response, error)
 
 	/*
-	GetStackRememberMe Get stack remember Config
+	GetStackRememberMe Get stack remember config
 
-	Get stack remember Config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+	Get stack remember Config.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -766,41 +1067,64 @@ type StackAPI interface {
 	/*
 	GetStackRpvstInstances Get Stack Rpvst Instances
 
-	Get Stack Rpvst Instances.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+	Get Stack Rpvst Instances.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param stackId Stack ID
 	@return StackAPIGetStackRpvstInstancesRequest
+
+	Deprecated
 	*/
 	GetStackRpvstInstances(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIGetStackRpvstInstancesRequest
 
 	// GetStackRpvstInstancesExecute executes the request
-	//  @return OperationResponse
-	GetStackRpvstInstancesExecute(r StackAPIGetStackRpvstInstancesRequest) (*OperationResponse, *http.Response, error)
+	//  @return OperationResponseListOswRpvstInstanceVO
+	// Deprecated
+	GetStackRpvstInstancesExecute(r StackAPIGetStackRpvstInstancesRequest) (*OperationResponseListOswRpvstInstanceVO, *http.Response, error)
+
+	/*
+	GetStackTopology Get stack topology
+
+	Get the uplink and downlink Omada devices of the stack.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param stackId Stack ID
+	@return StackAPIGetStackTopologyRequest
+	*/
+	GetStackTopology(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIGetStackTopologyRequest
+
+	// GetStackTopologyExecute executes the request
+	//  @return OperationResponseOswTopologyOpenApiVO
+	GetStackTopologyExecute(r StackAPIGetStackTopologyRequest) (*OperationResponseOswTopologyOpenApiVO, *http.Response, error)
 
 	/*
 	GetStackUsedSdmNum Get the used sdm template num on the stack
 
-	Get the used template num on the stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+	Get the used template num on the stack.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param stackId Stack ID
 	@return StackAPIGetStackUsedSdmNumRequest
+
+	Deprecated
 	*/
 	GetStackUsedSdmNum(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIGetStackUsedSdmNumRequest
 
 	// GetStackUsedSdmNumExecute executes the request
 	//  @return OperationResponseOswStackSdmApplicationVO
+	// Deprecated
 	GetStackUsedSdmNumExecute(r StackAPIGetStackUsedSdmNumRequest) (*OperationResponseOswStackSdmApplicationVO, *http.Response, error)
 
 	/*
 	GetStackableSwitches Get stackable switches
 
-	Get stackable switches.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+	Get stackable switches.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -814,43 +1138,100 @@ type StackAPI interface {
 	GetStackableSwitchesExecute(r StackAPIGetStackableSwitchesRequest) (*OperationResponseOswStackSwitchVO, *http.Response, error)
 
 	/*
+	GetStacksRpvstInstances Get stack Rpvst Instances
+
+	Get Stack Rpvst Instances.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param stackId Stack ID
+	@return StackAPIGetStacksRpvstInstancesRequest
+	*/
+	GetStacksRpvstInstances(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIGetStacksRpvstInstancesRequest
+
+	// GetStacksRpvstInstancesExecute executes the request
+	//  @return OperationResponseListOswRpvstInstanceVO
+	GetStacksRpvstInstancesExecute(r StackAPIGetStacksRpvstInstancesRequest) (*OperationResponseListOswRpvstInstanceVO, *http.Response, error)
+
+	/*
+	GetUserList Get stack DHCP user list
+
+	Get stack DHCP user list.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Site Network Config Page View Only<br/>Network Config Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param stackId Stack ID
+	@return StackAPIGetUserListRequest
+	*/
+	GetUserList(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIGetUserListRequest
+
+	// GetUserListExecute executes the request
+	//  @return OperationResponseDhcpUserGridVODhcpUserVO
+	GetUserListExecute(r StackAPIGetUserListRequest) (*OperationResponseDhcpUserGridVODhcpUserVO, *http.Response, error)
+
+	/*
 	ListStackBriefInterfaces List Stack Brief Interfaces
 
-	List Stack Brief Interfaces for OSPF Configurations, include VLAN Interface and Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+	List Stack Brief Interfaces for OSPF Configurations, include VLAN Interface and Loopback Interface.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param stackId Stack ID
 	@return StackAPIListStackBriefInterfacesRequest
+
+	Deprecated
 	*/
 	ListStackBriefInterfaces(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIListStackBriefInterfacesRequest
 
 	// ListStackBriefInterfacesExecute executes the request
 	//  @return OperationResponseListOswInterfaceBriefVO
+	// Deprecated
 	ListStackBriefInterfacesExecute(r StackAPIListStackBriefInterfacesRequest) (*OperationResponseListOswInterfaceBriefVO, *http.Response, error)
+
+	/*
+	ListStackInterfaceRuntime List stack interface runtime information
+
+	List runtime information for Stack VLAN Interfaces and Loopback Interfaces.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-40200  -  This switch stack is not existed.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param stackId Stack ID
+	@return StackAPIListStackInterfaceRuntimeRequest
+	*/
+	ListStackInterfaceRuntime(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIListStackInterfaceRuntimeRequest
+
+	// ListStackInterfaceRuntimeExecute executes the request
+	//  @return OperationResponseListOswInterfaceOpenApi
+	ListStackInterfaceRuntimeExecute(r StackAPIListStackInterfaceRuntimeRequest) (*OperationResponseListOswInterfaceOpenApi, *http.Response, error)
 
 	/*
 	ListStackInterfaces List Stack Interfaces
 
-	List Stack Interfaces, include VLAN Interface and Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+	List Stack Interfaces, include VLAN Interface and Loopback Interface.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param stackId Stack ID
 	@return StackAPIListStackInterfacesRequest
+
+	Deprecated
 	*/
 	ListStackInterfaces(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIListStackInterfacesRequest
 
 	// ListStackInterfacesExecute executes the request
 	//  @return OperationResponseOswInterfaceGridOswInterfaceOpenApi
+	// Deprecated
 	ListStackInterfacesExecute(r StackAPIListStackInterfacesRequest) (*OperationResponseOswInterfaceGridOswInterfaceOpenApi, *http.Response, error)
 
 	/*
 	LocateOswStack Locate switch stack
 
-	Locate switch stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40204  -  The primary device is not connected, cannot locate.
+	Locate switch stack.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/>Site Clients Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40204  -  The master device is not connected, cannot locate.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -865,27 +1246,48 @@ type StackAPI interface {
 	LocateOswStackExecute(r StackAPILocateOswStackRequest) (*OperationResponseLocateResultVO, *http.Response, error)
 
 	/*
-	ModfiyLoopbackInterface1 Modify Stack Loopback Interface
+	ModifyLoopbackInterface Modify stack loopback interface
 
-	Modify Stack Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+	Modify Stack Loopback Interface.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param stackId Stack ID
 	@param loopbackInterfaceId Loopback Interface ID
-	@return StackAPIModfiyLoopbackInterface1Request
+	@return StackAPIModifyLoopbackInterfaceRequest
 	*/
-	ModfiyLoopbackInterface1(ctx context.Context, omadacId string, siteId string, stackId string, loopbackInterfaceId string) StackAPIModfiyLoopbackInterface1Request
+	ModifyLoopbackInterface(ctx context.Context, omadacId string, siteId string, stackId string, loopbackInterfaceId string) StackAPIModifyLoopbackInterfaceRequest
 
-	// ModfiyLoopbackInterface1Execute executes the request
-	//  @return OperationResponse
-	ModfiyLoopbackInterface1Execute(r StackAPIModfiyLoopbackInterface1Request) (*OperationResponse, *http.Response, error)
+	// ModifyLoopbackInterfaceExecute executes the request
+	//  @return OperationResponseWithoutResult
+	ModifyLoopbackInterfaceExecute(r StackAPIModifyLoopbackInterfaceRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	ModifyOswStack Modify Switch Stack
+	ModifyLoopbackInterfaceDeprecated Modify Stack Loopback Interface
 
-	Modify Switch Stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34686  -  This service port is already in use, please choose another port.<br/>-39093  -  The length of the device name exceeds the limit.<br/>-39098  -  The number of members exceeds the maximum member limit allowed by the controller.<br/>-39101  -  The device has been adopted at another site. Please access the site and forget the device first.<br/>-39102  -  The primary device is applying configurations. Please adopt the member device later.<br/>-39103  -  There are stack unit conflicts.<br/>-39700  -  Switch does not exist<br/>-39715  -  The member port in the LAG is invalid.<br/>-40201  -  Incompatible stack device exists. Please check the stack compatibility.
+	Modify Stack Loopback Interface.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param stackId Stack ID
+	@param loopbackInterfaceId Loopback Interface ID
+	@return StackAPIModifyLoopbackInterfaceDeprecatedRequest
+
+	Deprecated
+	*/
+	ModifyLoopbackInterfaceDeprecated(ctx context.Context, omadacId string, siteId string, stackId string, loopbackInterfaceId string) StackAPIModifyLoopbackInterfaceDeprecatedRequest
+
+	// ModifyLoopbackInterfaceDeprecatedExecute executes the request
+	//  @return OperationResponseWithoutResult
+	// Deprecated
+	ModifyLoopbackInterfaceDeprecatedExecute(r StackAPIModifyLoopbackInterfaceDeprecatedRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	ModifyOswStack Modify switch stack
+
+	Modify Switch Stack.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34686  -  This service port is already in use, please choose another port.<br/>-39093  -  The length of the device name exceeds the limit.<br/>-39098  -  The number of members exceeds the maximum member limit allowed by the controller.<br/>-39101  -  The device has been adopted at another site. Please access the site and forget the device first.<br/>-39102  -  The primary device is applying configurations. Please adopt the member device later.<br/>-39103  -  There are stack unit conflicts.<br/>-39700  -  Switch does not exist.<br/>-39715  -  The member port in the LAG is invalid.<br/>-40201  -  Incompatible stack device exists. Please check the stack compatibility.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -902,7 +1304,7 @@ type StackAPI interface {
 	/*
 	ModifyOswStackDetail Modify stack detail
 
-	Modify stack detail.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+	Modify stack detail.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -917,68 +1319,29 @@ type StackAPI interface {
 	ModifyOswStackDetailExecute(r StackAPIModifyOswStackDetailRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	ModifyOswStackLag Modify stack lag
+	ModifyPmtudStatusDeprecated Modify Stack Path MTU Discovery
 
-	Modify stack lag. This interface has been deprecated. Please use the following interface instead: Modify stack lag V2<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+	modify Stack Path MTU Discovery.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param stackId Stack ID
-	@param lagId LAG ID
-	@return StackAPIModifyOswStackLagRequest
+	@return StackAPIModifyPmtudStatusDeprecatedRequest
 
 	Deprecated
 	*/
-	ModifyOswStackLag(ctx context.Context, omadacId string, siteId string, stackId string, lagId string) StackAPIModifyOswStackLagRequest
+	ModifyPmtudStatusDeprecated(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIModifyPmtudStatusDeprecatedRequest
 
-	// ModifyOswStackLagExecute executes the request
+	// ModifyPmtudStatusDeprecatedExecute executes the request
 	//  @return OperationResponseWithoutResult
 	// Deprecated
-	ModifyOswStackLagExecute(r StackAPIModifyOswStackLagRequest) (*OperationResponseWithoutResult, *http.Response, error)
-
-	/*
-	ModifyOswStackPort Modify stack port
-
-	Modify stack port. This interface has been deprecated. Please use the following interface instead: Modify stack port V2<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param omadacId Omada ID
-	@param siteId Site ID
-	@param stackId Stack ID
-	@param port Port
-	@return StackAPIModifyOswStackPortRequest
-
-	Deprecated
-	*/
-	ModifyOswStackPort(ctx context.Context, omadacId string, siteId string, stackId string, port string) StackAPIModifyOswStackPortRequest
-
-	// ModifyOswStackPortExecute executes the request
-	//  @return OperationResponseWithoutResult
-	// Deprecated
-	ModifyOswStackPortExecute(r StackAPIModifyOswStackPortRequest) (*OperationResponseWithoutResult, *http.Response, error)
-
-	/*
-	ModifyPmtudStatus2 Modify Stack Path MTU Discovery
-
-	modify Stack Path MTU Discovery.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param omadacId Omada ID
-	@param siteId Site ID
-	@param stackId Stack ID
-	@return StackAPIModifyPmtudStatus2Request
-	*/
-	ModifyPmtudStatus2(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIModifyPmtudStatus2Request
-
-	// ModifyPmtudStatus2Execute executes the request
-	//  @return OperationResponse
-	ModifyPmtudStatus2Execute(r StackAPIModifyPmtudStatus2Request) (*OperationResponse, *http.Response, error)
+	ModifyPmtudStatusDeprecatedExecute(r StackAPIModifyPmtudStatusDeprecatedRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	ModifyStackLoopbackControl Modify stack loopback control
 
-	Modify stack loopback control.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+	Modify stack loopback control.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -993,9 +1356,9 @@ type StackAPI interface {
 	ModifyStackLoopbackControlExecute(r StackAPIModifyStackLoopbackControlRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	ModifyStackNetwork Modify stack vlan interface
+	ModifyStackNetwork Modify stack VLAN interface
 
-	Modify stack vlan interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+	Modify stack VLAN interface.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1011,9 +1374,26 @@ type StackAPI interface {
 	ModifyStackNetworkExecute(r StackAPIModifyStackNetworkRequest) (*OperationResponseOswStackNetworkModifyRespOpenApiVO, *http.Response, error)
 
 	/*
-	ModifyStackRememberMe Modify stack remember Config
+	ModifyStackPmtudStatus Modify stack Path MTU discovery
 
-	Modify stack remember Config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
+	Modify Stack Path MTU Discovery.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param stackId Stack ID
+	@return StackAPIModifyStackPmtudStatusRequest
+	*/
+	ModifyStackPmtudStatus(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIModifyStackPmtudStatusRequest
+
+	// ModifyStackPmtudStatusExecute executes the request
+	//  @return OperationResponseWithoutResult
+	ModifyStackPmtudStatusExecute(r StackAPIModifyStackPmtudStatusRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	ModifyStackRememberMe Modify stack remember config
+
+	Modify stack remember Config.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1030,7 +1410,7 @@ type StackAPI interface {
 	/*
 	ModifyStackStaticRouting Modify stack staticRouting
 
-	Modify stack staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+	Modify stack staticRouting.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1038,17 +1418,38 @@ type StackAPI interface {
 	@param stackId Stack ID
 	@param staticRoutingId Static routing ID
 	@return StackAPIModifyStackStaticRoutingRequest
+
+	Deprecated
 	*/
 	ModifyStackStaticRouting(ctx context.Context, omadacId string, siteId string, stackId string, staticRoutingId string) StackAPIModifyStackStaticRoutingRequest
 
 	// ModifyStackStaticRoutingExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	ModifyStackStaticRoutingExecute(r StackAPIModifyStackStaticRoutingRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	ModifyStackStaticRoutingNew Modify stack static routing
+
+	Modify stack static routing.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param stackId Stack ID
+	@param staticRoutingId Static routing ID
+	@return StackAPIModifyStackStaticRoutingNewRequest
+	*/
+	ModifyStackStaticRoutingNew(ctx context.Context, omadacId string, siteId string, stackId string, staticRoutingId string) StackAPIModifyStackStaticRoutingNewRequest
+
+	// ModifyStackStaticRoutingNewExecute executes the request
+	//  @return OperationResponseWithoutResult
+	ModifyStackStaticRoutingNewExecute(r StackAPIModifyStackStaticRoutingNewRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	ModifyStackVrf Modify an existing stack vrf
 
-	Modify an existing stack vrf<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39948  -  The default VRF cannot be edited.<br/>-39971  -  This switch VRF Name already exists.<br/>-39973  -  This VRF is being used by other IPv6 functions and the IPv6 address-family cannot be disabled.<br/>-39975  -  Switch VRF does not exist.<br/>-40200  -  This switch stack is not existed.
+	Modify an existing stack vrf<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-39948  -  The default VRF cannot be edited.<br/>-39971  -  This switch VRF Name already exists.<br/>-39973  -  This VRF is being used by other IPv6 functions and the IPv6 address-family cannot be disabled.<br/>-39975  -  Switch VRF does not exist.<br/>-40200  -  This switch stack is not existed.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1066,43 +1467,85 @@ type StackAPI interface {
 	/*
 	ModifySwitchStackLagSetting Modify stack lag V2
 
-	Modify stack lag V2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+	Modify stack lag V2.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param stackId Stack ID
-	@param lagId Lag ID
+	@param lagId LAG ID
 	@return StackAPIModifySwitchStackLagSettingRequest
+
+	Deprecated
 	*/
 	ModifySwitchStackLagSetting(ctx context.Context, omadacId string, siteId string, stackId string, lagId string) StackAPIModifySwitchStackLagSettingRequest
 
 	// ModifySwitchStackLagSettingExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	ModifySwitchStackLagSettingExecute(r StackAPIModifySwitchStackLagSettingRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	ModifySwitchStackPortSetting Modify stack port V2
+	ModifySwitchStackLagSettingByVersionHeader Modify stack LAG V2
 
-	Modify stack port V2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+	Modify stack lag. The request must carry the api-version header set to v2.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param stackId Stack ID
-	@param port Port
+	@param lagId LAG ID
+	@return StackAPIModifySwitchStackLagSettingByVersionHeaderRequest
+	*/
+	ModifySwitchStackLagSettingByVersionHeader(ctx context.Context, omadacId string, siteId string, stackId string, lagId string) StackAPIModifySwitchStackLagSettingByVersionHeaderRequest
+
+	// ModifySwitchStackLagSettingByVersionHeaderExecute executes the request
+	//  @return OperationResponseWithoutResult
+	ModifySwitchStackLagSettingByVersionHeaderExecute(r StackAPIModifySwitchStackLagSettingByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	ModifySwitchStackPortSetting Modify stack port V2
+
+	Modify stack port V2.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param stackId Stack ID
+	@param port Port ID
 	@return StackAPIModifySwitchStackPortSettingRequest
+
+	Deprecated
 	*/
 	ModifySwitchStackPortSetting(ctx context.Context, omadacId string, siteId string, stackId string, port string) StackAPIModifySwitchStackPortSettingRequest
 
 	// ModifySwitchStackPortSettingExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	ModifySwitchStackPortSettingExecute(r StackAPIModifySwitchStackPortSettingRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	ModifySwitchStackPortSettingByVersionHeader Modify stack port V2
+
+	Modify stack port. The request must carry the api-version header set to v2.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param stackId Stack ID
+	@param port Port ID
+	@return StackAPIModifySwitchStackPortSettingByVersionHeaderRequest
+	*/
+	ModifySwitchStackPortSettingByVersionHeader(ctx context.Context, omadacId string, siteId string, stackId string, port string) StackAPIModifySwitchStackPortSettingByVersionHeaderRequest
+
+	// ModifySwitchStackPortSettingByVersionHeaderExecute executes the request
+	//  @return OperationResponseWithoutResult
+	ModifySwitchStackPortSettingByVersionHeaderExecute(r StackAPIModifySwitchStackPortSettingByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	RebootOswStack Reboot switch stack
 
-	Reboot switch stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39012  -  Failed to send the reboot command to the device.<br/>-40203  -  The primary device is not connected, cannot reboot.
+	Reboot switch stack.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39012  -  Failed to send the reboot command to the device.<br/>-40203  -  The master device is not connected, cannot reboot.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1119,7 +1562,7 @@ type StackAPI interface {
 	/*
 	StartStackCableTest Start stack cable test
 
-	Start stack cable test.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-39753  -  This switch does not support the cable test.<br/>-39754  -  SFP port cannot be selected.<br/>-39755  -  Disabled port cannot be selected.<br/>-39756  -  Uplink port cannot be selected.<br/>-39757  -  This switch is running a cable test.<br/>-39810  -  Stacking port cannot be selected.<br/>-40200  -  This switch stack is not existed.
+	Start stack cable test.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  Port does not exist.<br/>-39753  -  This device does not support the cable test.<br/>-39754  -  SFP port cannot be selected.<br/>-39755  -  Disabled port cannot be selected.<br/>-39756  -  Uplink port cannot be selected.<br/>-39757  -  This device is running a cable test.<br/>-39810  -  Stacking port cannot be selected.<br/>-40200  -  This switch stack is not existed.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1156,9 +1599,9 @@ func (r StackAPIBatchApplyStackNetworksRequest) Execute() (*OperationResponseWit
 }
 
 /*
-BatchApplyStackNetworks Batch modify stack vlan interface status
+BatchApplyStackNetworks Batch modify stack VLAN interface status
 
-Batch modify stack vlan interface status.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+Batch modify stack VLAN interface status.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1294,7 +1737,7 @@ func (r StackAPIBatchModifyOswStackPortsRequest) Execute() (*OperationResponseWi
 /*
 BatchModifyOswStackPorts Batch modify stack port
 
-Batch modify stack port. This interface has been deprecated. Please use the following interface instead: Batch modify stack port V2<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+Batch modify stack port.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1433,13 +1876,15 @@ func (r StackAPIBatchModifySwitchStackPortSettingRequest) Execute() (*OperationR
 /*
 BatchModifySwitchStackPortSetting Batch modify stack port V2
 
-Batch modify stack port V2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+Batch modify stack port V2.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param stackId Stack ID
  @return StackAPIBatchModifySwitchStackPortSettingRequest
+
+Deprecated
 */
 func (a *StackAPIService) BatchModifySwitchStackPortSetting(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIBatchModifySwitchStackPortSettingRequest {
 	return StackAPIBatchModifySwitchStackPortSettingRequest{
@@ -1453,6 +1898,7 @@ func (a *StackAPIService) BatchModifySwitchStackPortSetting(ctx context.Context,
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *StackAPIService) BatchModifySwitchStackPortSettingExecute(r StackAPIBatchModifySwitchStackPortSettingRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPatch
@@ -1548,6 +1994,153 @@ func (a *StackAPIService) BatchModifySwitchStackPortSettingExecute(r StackAPIBat
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type StackAPIBatchModifySwitchStackPortSettingByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService StackAPI
+	omadacId string
+	siteId string
+	stackId string
+	apiVersion *string
+	batchStackPortSettingVO *BatchStackPortSettingVO
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r StackAPIBatchModifySwitchStackPortSettingByVersionHeaderRequest) ApiVersion(apiVersion string) StackAPIBatchModifySwitchStackPortSettingByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r StackAPIBatchModifySwitchStackPortSettingByVersionHeaderRequest) BatchStackPortSettingVO(batchStackPortSettingVO BatchStackPortSettingVO) StackAPIBatchModifySwitchStackPortSettingByVersionHeaderRequest {
+	r.batchStackPortSettingVO = &batchStackPortSettingVO
+	return r
+}
+
+func (r StackAPIBatchModifySwitchStackPortSettingByVersionHeaderRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.BatchModifySwitchStackPortSettingByVersionHeaderExecute(r)
+}
+
+/*
+BatchModifySwitchStackPortSettingByVersionHeader Batch modify stack port V2
+
+Batch modify stack port. The request must carry the api-version header set to v2.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param stackId Stack ID
+ @return StackAPIBatchModifySwitchStackPortSettingByVersionHeaderRequest
+*/
+func (a *StackAPIService) BatchModifySwitchStackPortSettingByVersionHeader(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIBatchModifySwitchStackPortSettingByVersionHeaderRequest {
+	return StackAPIBatchModifySwitchStackPortSettingByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		stackId: stackId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *StackAPIService) BatchModifySwitchStackPortSettingByVersionHeaderExecute(r StackAPIBatchModifySwitchStackPortSettingByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPatch
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StackAPIService.BatchModifySwitchStackPortSettingByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/multi-ports/config"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"stackId"+"}", url.PathEscape(parameterValueToString(r.stackId, "stackId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+	if r.batchStackPortSettingVO == nil {
+		return localVarReturnValue, nil, reportError("batchStackPortSettingVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	// body params
+	localVarPostBody = r.batchStackPortSettingVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type StackAPICancelStackCableTestRequest struct {
 	ctx context.Context
 	ApiService StackAPI
@@ -1563,7 +2156,7 @@ func (r StackAPICancelStackCableTestRequest) Execute() (*OperationResponseWithou
 /*
 CancelStackCableTest Cancel stack cable test
 
-Cancel stack cable test.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39753  -  This switch does not support the cable test.<br/>-40200  -  This switch stack is not existed.
+Cancel stack cable test.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39753  -  This device does not support the cable test.<br/>-40200  -  This switch stack is not existed.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1673,7 +2266,401 @@ func (a *StackAPIService) CancelStackCableTestExecute(r StackAPICancelStackCable
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type StackAPICreateLoopbackInterface1Request struct {
+type StackAPICreateForceProvisionRequest struct {
+	ctx context.Context
+	ApiService StackAPI
+	omadacId string
+	siteId string
+	stackId string
+}
+
+func (r StackAPICreateForceProvisionRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.CreateForceProvisionExecute(r)
+}
+
+/*
+CreateForceProvision Force provision stack
+
+Force provision stack.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param stackId Stack ID
+ @return StackAPICreateForceProvisionRequest
+*/
+func (a *StackAPIService) CreateForceProvision(ctx context.Context, omadacId string, siteId string, stackId string) StackAPICreateForceProvisionRequest {
+	return StackAPICreateForceProvisionRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		stackId: stackId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *StackAPIService) CreateForceProvisionExecute(r StackAPICreateForceProvisionRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StackAPIService.CreateForceProvision")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/cmd/stacks/{stackId}/force-provision"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"stackId"+"}", url.PathEscape(parameterValueToString(r.stackId, "stackId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type StackAPICreateForgetRequest struct {
+	ctx context.Context
+	ApiService StackAPI
+	omadacId string
+	siteId string
+	stackId string
+	forgetDeviceOpenApiVO *ForgetDeviceOpenApiVO
+}
+
+func (r StackAPICreateForgetRequest) ForgetDeviceOpenApiVO(forgetDeviceOpenApiVO ForgetDeviceOpenApiVO) StackAPICreateForgetRequest {
+	r.forgetDeviceOpenApiVO = &forgetDeviceOpenApiVO
+	return r
+}
+
+func (r StackAPICreateForgetRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.CreateForgetExecute(r)
+}
+
+/*
+CreateForget Forget stack
+
+Forget stack.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param stackId Stack ID
+ @return StackAPICreateForgetRequest
+*/
+func (a *StackAPIService) CreateForget(ctx context.Context, omadacId string, siteId string, stackId string) StackAPICreateForgetRequest {
+	return StackAPICreateForgetRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		stackId: stackId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *StackAPIService) CreateForgetExecute(r StackAPICreateForgetRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StackAPIService.CreateForget")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/cmd/stacks/{stackId}/forget"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"stackId"+"}", url.PathEscape(parameterValueToString(r.stackId, "stackId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.forgetDeviceOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type StackAPICreateInstanceDetailRequest struct {
+	ctx context.Context
+	ApiService StackAPI
+	omadacId string
+	siteId string
+	stackId string
+	stpInstanceDetailVO *StpInstanceDetailVO
+}
+
+func (r StackAPICreateInstanceDetailRequest) StpInstanceDetailVO(stpInstanceDetailVO StpInstanceDetailVO) StackAPICreateInstanceDetailRequest {
+	r.stpInstanceDetailVO = &stpInstanceDetailVO
+	return r
+}
+
+func (r StackAPICreateInstanceDetailRequest) Execute() (*OperationResponseStpInstanceDetailResponseVO, *http.Response, error) {
+	return r.ApiService.CreateInstanceDetailExecute(r)
+}
+
+/*
+CreateInstanceDetail Query stack STP Instance details
+
+Query Stack STP instance details based on the request parameters.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param stackId Stack ID
+ @return StackAPICreateInstanceDetailRequest
+*/
+func (a *StackAPIService) CreateInstanceDetail(ctx context.Context, omadacId string, siteId string, stackId string) StackAPICreateInstanceDetailRequest {
+	return StackAPICreateInstanceDetailRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		stackId: stackId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseStpInstanceDetailResponseVO
+func (a *StackAPIService) CreateInstanceDetailExecute(r StackAPICreateInstanceDetailRequest) (*OperationResponseStpInstanceDetailResponseVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseStpInstanceDetailResponseVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StackAPIService.CreateInstanceDetail")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/stp/instance-detail"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"stackId"+"}", url.PathEscape(parameterValueToString(r.stackId, "stackId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.stpInstanceDetailVO == nil {
+		return localVarReturnValue, nil, reportError("stpInstanceDetailVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.stpInstanceDetailVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type StackAPICreateLoopbackInterfaceDeprecatedRequest struct {
 	ctx context.Context
 	ApiService StackAPI
 	omadacId string
@@ -1682,28 +2669,30 @@ type StackAPICreateLoopbackInterface1Request struct {
 	oswLoopbackInterfaceVO *OswLoopbackInterfaceVO
 }
 
-func (r StackAPICreateLoopbackInterface1Request) OswLoopbackInterfaceVO(oswLoopbackInterfaceVO OswLoopbackInterfaceVO) StackAPICreateLoopbackInterface1Request {
+func (r StackAPICreateLoopbackInterfaceDeprecatedRequest) OswLoopbackInterfaceVO(oswLoopbackInterfaceVO OswLoopbackInterfaceVO) StackAPICreateLoopbackInterfaceDeprecatedRequest {
 	r.oswLoopbackInterfaceVO = &oswLoopbackInterfaceVO
 	return r
 }
 
-func (r StackAPICreateLoopbackInterface1Request) Execute() (*OperationResponseOswLoopbackInterfaceResultOpenApiVO, *http.Response, error) {
-	return r.ApiService.CreateLoopbackInterface1Execute(r)
+func (r StackAPICreateLoopbackInterfaceDeprecatedRequest) Execute() (*OperationResponseOswLoopbackInterfaceResultOpenApiVO, *http.Response, error) {
+	return r.ApiService.CreateLoopbackInterfaceDeprecatedExecute(r)
 }
 
 /*
-CreateLoopbackInterface1 Create Stack Loopback Interface
+CreateLoopbackInterfaceDeprecated Create Stack Loopback Interface
 
-Create Stack Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+Create Stack Loopback Interface.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param stackId Stack ID
- @return StackAPICreateLoopbackInterface1Request
+ @return StackAPICreateLoopbackInterfaceDeprecatedRequest
+
+Deprecated
 */
-func (a *StackAPIService) CreateLoopbackInterface1(ctx context.Context, omadacId string, siteId string, stackId string) StackAPICreateLoopbackInterface1Request {
-	return StackAPICreateLoopbackInterface1Request{
+func (a *StackAPIService) CreateLoopbackInterfaceDeprecated(ctx context.Context, omadacId string, siteId string, stackId string) StackAPICreateLoopbackInterfaceDeprecatedRequest {
+	return StackAPICreateLoopbackInterfaceDeprecatedRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -1714,7 +2703,8 @@ func (a *StackAPIService) CreateLoopbackInterface1(ctx context.Context, omadacId
 
 // Execute executes the request
 //  @return OperationResponseOswLoopbackInterfaceResultOpenApiVO
-func (a *StackAPIService) CreateLoopbackInterface1Execute(r StackAPICreateLoopbackInterface1Request) (*OperationResponseOswLoopbackInterfaceResultOpenApiVO, *http.Response, error) {
+// Deprecated
+func (a *StackAPIService) CreateLoopbackInterfaceDeprecatedExecute(r StackAPICreateLoopbackInterfaceDeprecatedRequest) (*OperationResponseOswLoopbackInterfaceResultOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
@@ -1722,7 +2712,7 @@ func (a *StackAPIService) CreateLoopbackInterface1Execute(r StackAPICreateLoopba
 		localVarReturnValue  *OperationResponseOswLoopbackInterfaceResultOpenApiVO
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StackAPIService.CreateLoopbackInterface1")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StackAPIService.CreateLoopbackInterfaceDeprecated")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -1827,9 +2817,9 @@ func (r StackAPICreateOswStackRequest) Execute() (*OperationResponseWithoutResul
 }
 
 /*
-CreateOswStack Create Switch Stack
+CreateOswStack Create switch stack
 
-Create Switch Stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34686  -  This service port is already in use, please choose another port.<br/>-39093  -  The length of the device name exceeds the limit.<br/>-39098  -  The number of members exceeds the maximum member limit allowed by the controller.<br/>-39700  -  Switch does not exist<br/>-39715  -  The member port in the LAG is invalid.<br/>-40201  -  Incompatible stack device exists. Please check the stack compatibility.
+Create Switch Stack. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34686  -  This service port is already in use, please choose another port.<br/>-39093  -  The length of the device name exceeds the limit.<br/>-39098  -  The number of members exceeds the maximum member limit allowed by the controller.<br/>-39700  -  Switch does not exist.<br/>-39715  -  The member port in the LAG is invalid.<br/>-40201  -  Incompatible stack device exists. Please check the stack compatibility.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1941,6 +2931,142 @@ func (a *StackAPIService) CreateOswStackExecute(r StackAPICreateOswStackRequest)
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type StackAPICreateStackLoopbackInterfaceRequest struct {
+	ctx context.Context
+	ApiService StackAPI
+	omadacId string
+	siteId string
+	stackId string
+	oswLoopbackInterfaceVO *OswLoopbackInterfaceVO
+}
+
+func (r StackAPICreateStackLoopbackInterfaceRequest) OswLoopbackInterfaceVO(oswLoopbackInterfaceVO OswLoopbackInterfaceVO) StackAPICreateStackLoopbackInterfaceRequest {
+	r.oswLoopbackInterfaceVO = &oswLoopbackInterfaceVO
+	return r
+}
+
+func (r StackAPICreateStackLoopbackInterfaceRequest) Execute() (*OperationResponseOswLoopbackInterfaceResultOpenApiVO, *http.Response, error) {
+	return r.ApiService.CreateStackLoopbackInterfaceExecute(r)
+}
+
+/*
+CreateStackLoopbackInterface Create stack loopback interface
+
+Create Stack Loopback Interface. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param stackId Stack ID
+ @return StackAPICreateStackLoopbackInterfaceRequest
+*/
+func (a *StackAPIService) CreateStackLoopbackInterface(ctx context.Context, omadacId string, siteId string, stackId string) StackAPICreateStackLoopbackInterfaceRequest {
+	return StackAPICreateStackLoopbackInterfaceRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		stackId: stackId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseOswLoopbackInterfaceResultOpenApiVO
+func (a *StackAPIService) CreateStackLoopbackInterfaceExecute(r StackAPICreateStackLoopbackInterfaceRequest) (*OperationResponseOswLoopbackInterfaceResultOpenApiVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseOswLoopbackInterfaceResultOpenApiVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StackAPIService.CreateStackLoopbackInterface")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/loopback-interface"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"stackId"+"}", url.PathEscape(parameterValueToString(r.stackId, "stackId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.oswLoopbackInterfaceVO == nil {
+		return localVarReturnValue, nil, reportError("oswLoopbackInterfaceVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.oswLoopbackInterfaceVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type StackAPICreateStackStaticRoutingRequest struct {
 	ctx context.Context
 	ApiService StackAPI
@@ -1962,13 +3088,15 @@ func (r StackAPICreateStackStaticRoutingRequest) Execute() (*OperationResponseWi
 /*
 CreateStackStaticRouting Create stack staticRouting
 
-Create stack staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+Create stack staticRouting.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param stackId Stack ID
  @return StackAPICreateStackStaticRoutingRequest
+
+Deprecated
 */
 func (a *StackAPIService) CreateStackStaticRouting(ctx context.Context, omadacId string, siteId string, stackId string) StackAPICreateStackStaticRoutingRequest {
 	return StackAPICreateStackStaticRoutingRequest{
@@ -1982,6 +3110,7 @@ func (a *StackAPIService) CreateStackStaticRouting(ctx context.Context, omadacId
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *StackAPIService) CreateStackStaticRoutingExecute(r StackAPICreateStackStaticRoutingRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -1996,6 +3125,142 @@ func (a *StackAPIService) CreateStackStaticRoutingExecute(r StackAPICreateStackS
 	}
 
 	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/staticRoutings"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"stackId"+"}", url.PathEscape(parameterValueToString(r.stackId, "stackId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.oswStaticRoutingConfigOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("oswStaticRoutingConfigOpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.oswStaticRoutingConfigOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type StackAPICreateStackStaticRoutingNewRequest struct {
+	ctx context.Context
+	ApiService StackAPI
+	omadacId string
+	siteId string
+	stackId string
+	oswStaticRoutingConfigOpenApiVO *OswStaticRoutingConfigOpenApiVO
+}
+
+func (r StackAPICreateStackStaticRoutingNewRequest) OswStaticRoutingConfigOpenApiVO(oswStaticRoutingConfigOpenApiVO OswStaticRoutingConfigOpenApiVO) StackAPICreateStackStaticRoutingNewRequest {
+	r.oswStaticRoutingConfigOpenApiVO = &oswStaticRoutingConfigOpenApiVO
+	return r
+}
+
+func (r StackAPICreateStackStaticRoutingNewRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.CreateStackStaticRoutingNewExecute(r)
+}
+
+/*
+CreateStackStaticRoutingNew Create stack static routing
+
+Create stack static routing. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param stackId Stack ID
+ @return StackAPICreateStackStaticRoutingNewRequest
+*/
+func (a *StackAPIService) CreateStackStaticRoutingNew(ctx context.Context, omadacId string, siteId string, stackId string) StackAPICreateStackStaticRoutingNewRequest {
+	return StackAPICreateStackStaticRoutingNewRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		stackId: stackId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *StackAPIService) CreateStackStaticRoutingNewExecute(r StackAPICreateStackStaticRoutingNewRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StackAPIService.CreateStackStaticRoutingNew")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/static-routings"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"stackId"+"}", url.PathEscape(parameterValueToString(r.stackId, "stackId")), -1)
@@ -2098,7 +3363,7 @@ func (r StackAPICreateStackVrfRequest) Execute() (*OperationResponseResponseIdVO
 /*
 CreateStackVrf Create new stack vrf
 
-Create new stack vrf<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39970  -  The number of VRF entries in this switch has reached the limit.<br/>-39971  -  This switch VRF Name already exists.<br/>-40200  -  This switch stack is not existed.
+Create new stack vrf. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-39970  -  The number of VRF entries in this switch has reached the limit.<br/>-39971  -  This switch VRF Name already exists.<br/>-40200  -  This switch stack is not existed.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2213,7 +3478,7 @@ func (a *StackAPIService) CreateStackVrfExecute(r StackAPICreateStackVrfRequest)
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type StackAPIDeleteLoopbackInterface1Request struct {
+type StackAPIDeleteLoopbackInterfaceDeprecatedRequest struct {
 	ctx context.Context
 	ApiService StackAPI
 	omadacId string
@@ -2222,24 +3487,26 @@ type StackAPIDeleteLoopbackInterface1Request struct {
 	loopbackInterfaceId string
 }
 
-func (r StackAPIDeleteLoopbackInterface1Request) Execute() (*OperationResponse, *http.Response, error) {
-	return r.ApiService.DeleteLoopbackInterface1Execute(r)
+func (r StackAPIDeleteLoopbackInterfaceDeprecatedRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.DeleteLoopbackInterfaceDeprecatedExecute(r)
 }
 
 /*
-DeleteLoopbackInterface1 Delete Stack Loopback Interface
+DeleteLoopbackInterfaceDeprecated Delete Stack Loopback Interface
 
-Delete Stack Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+Delete Stack Loopback Interface.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param stackId Stack ID
  @param loopbackInterfaceId Loopback Interface ID
- @return StackAPIDeleteLoopbackInterface1Request
+ @return StackAPIDeleteLoopbackInterfaceDeprecatedRequest
+
+Deprecated
 */
-func (a *StackAPIService) DeleteLoopbackInterface1(ctx context.Context, omadacId string, siteId string, stackId string, loopbackInterfaceId string) StackAPIDeleteLoopbackInterface1Request {
-	return StackAPIDeleteLoopbackInterface1Request{
+func (a *StackAPIService) DeleteLoopbackInterfaceDeprecated(ctx context.Context, omadacId string, siteId string, stackId string, loopbackInterfaceId string) StackAPIDeleteLoopbackInterfaceDeprecatedRequest {
+	return StackAPIDeleteLoopbackInterfaceDeprecatedRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -2250,16 +3517,17 @@ func (a *StackAPIService) DeleteLoopbackInterface1(ctx context.Context, omadacId
 }
 
 // Execute executes the request
-//  @return OperationResponse
-func (a *StackAPIService) DeleteLoopbackInterface1Execute(r StackAPIDeleteLoopbackInterface1Request) (*OperationResponse, *http.Response, error) {
+//  @return OperationResponseWithoutResult
+// Deprecated
+func (a *StackAPIService) DeleteLoopbackInterfaceDeprecatedExecute(r StackAPIDeleteLoopbackInterfaceDeprecatedRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponse
+		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StackAPIService.DeleteLoopbackInterface1")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StackAPIService.DeleteLoopbackInterfaceDeprecated")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -2355,9 +3623,9 @@ func (r StackAPIDeleteOswStackRequest) Execute() (*OperationResponseWithoutResul
 }
 
 /*
-DeleteOswStack Delete Switch Stack
+DeleteOswStack Delete switch stack
 
-Delete Switch Stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
+Delete Switch Stack.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2467,48 +3735,45 @@ func (a *StackAPIService) DeleteOswStackExecute(r StackAPIDeleteOswStackRequest)
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type StackAPIDeleteOswStackLagRequest struct {
+type StackAPIDeleteStackLoopbackInterfaceRequest struct {
 	ctx context.Context
 	ApiService StackAPI
 	omadacId string
 	siteId string
 	stackId string
-	lagId string
+	loopbackInterfaceId string
 }
 
-func (r StackAPIDeleteOswStackLagRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.DeleteOswStackLagExecute(r)
+func (r StackAPIDeleteStackLoopbackInterfaceRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.DeleteStackLoopbackInterfaceExecute(r)
 }
 
 /*
-DeleteOswStackLag Delete stack lag
+DeleteStackLoopbackInterface Delete stack loopback interface
 
-Delete stack lag. This interface has been deprecated. Please use the following interface instead: Delete stack lag V2<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+Delete Stack Loopback Interface.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param stackId Stack ID
- @param lagId LAG ID
- @return StackAPIDeleteOswStackLagRequest
-
-Deprecated
+ @param loopbackInterfaceId Loopback Interface ID
+ @return StackAPIDeleteStackLoopbackInterfaceRequest
 */
-func (a *StackAPIService) DeleteOswStackLag(ctx context.Context, omadacId string, siteId string, stackId string, lagId string) StackAPIDeleteOswStackLagRequest {
-	return StackAPIDeleteOswStackLagRequest{
+func (a *StackAPIService) DeleteStackLoopbackInterface(ctx context.Context, omadacId string, siteId string, stackId string, loopbackInterfaceId string) StackAPIDeleteStackLoopbackInterfaceRequest {
+	return StackAPIDeleteStackLoopbackInterfaceRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
 		siteId: siteId,
 		stackId: stackId,
-		lagId: lagId,
+		loopbackInterfaceId: loopbackInterfaceId,
 	}
 }
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
-// Deprecated
-func (a *StackAPIService) DeleteOswStackLagExecute(r StackAPIDeleteOswStackLagRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+func (a *StackAPIService) DeleteStackLoopbackInterfaceExecute(r StackAPIDeleteStackLoopbackInterfaceRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
 		localVarPostBody     interface{}
@@ -2516,16 +3781,16 @@ func (a *StackAPIService) DeleteOswStackLagExecute(r StackAPIDeleteOswStackLagRe
 		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StackAPIService.DeleteOswStackLag")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StackAPIService.DeleteStackLoopbackInterface")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/lags/{lagId}"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/loopback-interface/{loopbackInterfaceId}"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"stackId"+"}", url.PathEscape(parameterValueToString(r.stackId, "stackId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"lagId"+"}", url.PathEscape(parameterValueToString(r.lagId, "lagId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"loopbackInterfaceId"+"}", url.PathEscape(parameterValueToString(r.loopbackInterfaceId, "loopbackInterfaceId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -2615,7 +3880,7 @@ func (r StackAPIDeleteStackStaticRoutingRequest) Execute() (*OperationResponseWi
 /*
 DeleteStackStaticRouting Delete stack staticRouting
 
-Delete stack staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+Delete stack staticRouting.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2623,6 +3888,8 @@ Delete stack staticRouting.<br/><br/>The interface requires one of the permissio
  @param stackId Stack ID
  @param staticRoutingId Static routing ID
  @return StackAPIDeleteStackStaticRoutingRequest
+
+Deprecated
 */
 func (a *StackAPIService) DeleteStackStaticRouting(ctx context.Context, omadacId string, siteId string, stackId string, staticRoutingId string) StackAPIDeleteStackStaticRoutingRequest {
 	return StackAPIDeleteStackStaticRoutingRequest{
@@ -2637,6 +3904,7 @@ func (a *StackAPIService) DeleteStackStaticRouting(ctx context.Context, omadacId
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *StackAPIService) DeleteStackStaticRoutingExecute(r StackAPIDeleteStackStaticRoutingRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
@@ -2651,6 +3919,135 @@ func (a *StackAPIService) DeleteStackStaticRoutingExecute(r StackAPIDeleteStackS
 	}
 
 	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/staticRoutings/{staticRoutingId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"stackId"+"}", url.PathEscape(parameterValueToString(r.stackId, "stackId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"staticRoutingId"+"}", url.PathEscape(parameterValueToString(r.staticRoutingId, "staticRoutingId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type StackAPIDeleteStackStaticRoutingNewRequest struct {
+	ctx context.Context
+	ApiService StackAPI
+	omadacId string
+	siteId string
+	stackId string
+	staticRoutingId string
+}
+
+func (r StackAPIDeleteStackStaticRoutingNewRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.DeleteStackStaticRoutingNewExecute(r)
+}
+
+/*
+DeleteStackStaticRoutingNew Delete stack static routing
+
+Delete stack static routing.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param stackId Stack ID
+ @param staticRoutingId Static routing ID
+ @return StackAPIDeleteStackStaticRoutingNewRequest
+*/
+func (a *StackAPIService) DeleteStackStaticRoutingNew(ctx context.Context, omadacId string, siteId string, stackId string, staticRoutingId string) StackAPIDeleteStackStaticRoutingNewRequest {
+	return StackAPIDeleteStackStaticRoutingNewRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		stackId: stackId,
+		staticRoutingId: staticRoutingId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *StackAPIService) DeleteStackStaticRoutingNewExecute(r StackAPIDeleteStackStaticRoutingNewRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodDelete
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StackAPIService.DeleteStackStaticRoutingNew")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/static-routings/{staticRoutingId}"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"stackId"+"}", url.PathEscape(parameterValueToString(r.stackId, "stackId")), -1)
@@ -2744,7 +4141,7 @@ func (r StackAPIDeleteStackVrfRequest) Execute() (*OperationResponseWithoutResul
 /*
 DeleteStackVrf Delete an existing stack vrf
 
-Delete an existing stack vrf<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39947  -  The default VRF cannot be deleted.<br/>-39972  -  This VRF in use cannot be deleted.<br/>-39975  -  Switch VRF does not exist.<br/>-40200  -  This switch stack is not existed.
+Delete an existing stack vrf<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-39947  -  The default VRF cannot be deleted.<br/>-39972  -  This VRF in use cannot be deleted.<br/>-39975  -  Switch VRF does not exist.<br/>-40200  -  This switch stack is not existed.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2873,14 +4270,16 @@ func (r StackAPIDeleteSwitchStackLagSettingRequest) Execute() (*OperationRespons
 /*
 DeleteSwitchStackLagSetting Delete stack lag V2
 
-Delete stack lag V2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+Delete stack lag V2.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param stackId Stack ID
- @param lagId Lag ID
+ @param lagId LAG ID
  @return StackAPIDeleteSwitchStackLagSettingRequest
+
+Deprecated
 */
 func (a *StackAPIService) DeleteSwitchStackLagSetting(ctx context.Context, omadacId string, siteId string, stackId string, lagId string) StackAPIDeleteSwitchStackLagSettingRequest {
 	return StackAPIDeleteSwitchStackLagSettingRequest{
@@ -2895,6 +4294,7 @@ func (a *StackAPIService) DeleteSwitchStackLagSetting(ctx context.Context, omada
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *StackAPIService) DeleteSwitchStackLagSettingExecute(r StackAPIDeleteSwitchStackLagSettingRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
@@ -2986,6 +4386,146 @@ func (a *StackAPIService) DeleteSwitchStackLagSettingExecute(r StackAPIDeleteSwi
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type StackAPIDeleteSwitchStackLagSettingByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService StackAPI
+	omadacId string
+	siteId string
+	stackId string
+	lagId string
+	apiVersion *string
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r StackAPIDeleteSwitchStackLagSettingByVersionHeaderRequest) ApiVersion(apiVersion string) StackAPIDeleteSwitchStackLagSettingByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r StackAPIDeleteSwitchStackLagSettingByVersionHeaderRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.DeleteSwitchStackLagSettingByVersionHeaderExecute(r)
+}
+
+/*
+DeleteSwitchStackLagSettingByVersionHeader Delete stack LAG V2
+
+Delete stack lag. The request must carry the api-version header set to v2.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param stackId Stack ID
+ @param lagId LAG ID
+ @return StackAPIDeleteSwitchStackLagSettingByVersionHeaderRequest
+*/
+func (a *StackAPIService) DeleteSwitchStackLagSettingByVersionHeader(ctx context.Context, omadacId string, siteId string, stackId string, lagId string) StackAPIDeleteSwitchStackLagSettingByVersionHeaderRequest {
+	return StackAPIDeleteSwitchStackLagSettingByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		stackId: stackId,
+		lagId: lagId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *StackAPIService) DeleteSwitchStackLagSettingByVersionHeaderExecute(r StackAPIDeleteSwitchStackLagSettingByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodDelete
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StackAPIService.DeleteSwitchStackLagSettingByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/lags/{lagId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"stackId"+"}", url.PathEscape(parameterValueToString(r.stackId, "stackId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"lagId"+"}", url.PathEscape(parameterValueToString(r.lagId, "lagId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type StackAPIDetectSwitchStackMembersRequest struct {
 	ctx context.Context
 	ApiService StackAPI
@@ -3001,7 +4541,7 @@ func (r StackAPIDetectSwitchStackMembersRequest) Execute() (*OperationResponseWi
 /*
 DetectSwitchStackMembers Detect switch stack members
 
-Detect switch stack members.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+Detect switch stack members.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3125,7 +4665,7 @@ func (r StackAPIDetectSwitchStackMembersForAllStacksRequest) Execute() (*Operati
 /*
 DetectSwitchStackMembersForAllStacks Detect switch stacks members for all stacks
 
-Detect switch stacks members for all stacks.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
+Detect switch stacks members for all stacks.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3240,20 +4780,22 @@ type StackAPIDownloadStackDeviceInfoRequest struct {
 	stackId string
 }
 
-func (r StackAPIDownloadStackDeviceInfoRequest) Execute() (map[string]interface{}, *http.Response, error) {
+func (r StackAPIDownloadStackDeviceInfoRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
 	return r.ApiService.DownloadStackDeviceInfoExecute(r)
 }
 
 /*
 DownloadStackDeviceInfo Download stack device info.
 
-Download stack device info.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+Download stack device info. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param stackId Stack ID
  @return StackAPIDownloadStackDeviceInfoRequest
+
+Deprecated
 */
 func (a *StackAPIService) DownloadStackDeviceInfo(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIDownloadStackDeviceInfoRequest {
 	return StackAPIDownloadStackDeviceInfoRequest{
@@ -3266,13 +4808,14 @@ func (a *StackAPIService) DownloadStackDeviceInfo(ctx context.Context, omadacId 
 }
 
 // Execute executes the request
-//  @return map[string]interface{}
-func (a *StackAPIService) DownloadStackDeviceInfoExecute(r StackAPIDownloadStackDeviceInfoRequest) (map[string]interface{}, *http.Response, error) {
+//  @return OperationResponseWithoutResult
+// Deprecated
+func (a *StackAPIService) DownloadStackDeviceInfoExecute(r StackAPIDownloadStackDeviceInfoRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  map[string]interface{}
+		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StackAPIService.DownloadStackDeviceInfo")
@@ -3299,7 +4842,7 @@ func (a *StackAPIService) DownloadStackDeviceInfoExecute(r StackAPIDownloadStack
 	}
 
 	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
+	localVarHTTPHeaderAccepts := []string{"application/json", "application/octet-stream"}
 
 	// set Accept header
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
@@ -3372,13 +4915,15 @@ func (r StackAPIForceProvisionStackRequest) Execute() (*OperationResponseWithout
 /*
 ForceProvisionStack Force provision stack
 
-Force provision stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+Force provision stack.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param stackId Stack ID
  @return StackAPIForceProvisionStackRequest
+
+Deprecated
 */
 func (a *StackAPIService) ForceProvisionStack(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIForceProvisionStackRequest {
 	return StackAPIForceProvisionStackRequest{
@@ -3392,6 +4937,7 @@ func (a *StackAPIService) ForceProvisionStack(ctx context.Context, omadacId stri
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *StackAPIService) ForceProvisionStackExecute(r StackAPIForceProvisionStackRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -3488,6 +5034,12 @@ type StackAPIForgetStackRequest struct {
 	omadacId string
 	siteId string
 	stackId string
+	forgetDeviceOpenApiVO *ForgetDeviceOpenApiVO
+}
+
+func (r StackAPIForgetStackRequest) ForgetDeviceOpenApiVO(forgetDeviceOpenApiVO ForgetDeviceOpenApiVO) StackAPIForgetStackRequest {
+	r.forgetDeviceOpenApiVO = &forgetDeviceOpenApiVO
+	return r
 }
 
 func (r StackAPIForgetStackRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
@@ -3497,13 +5049,15 @@ func (r StackAPIForgetStackRequest) Execute() (*OperationResponseWithoutResult, 
 /*
 ForgetStack Forget stack
 
-Forget stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+Forget stack.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param stackId Stack ID
  @return StackAPIForgetStackRequest
+
+Deprecated
 */
 func (a *StackAPIService) ForgetStack(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIForgetStackRequest {
 	return StackAPIForgetStackRequest{
@@ -3517,6 +5071,7 @@ func (a *StackAPIService) ForgetStack(ctx context.Context, omadacId string, site
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *StackAPIService) ForgetStackExecute(r StackAPIForgetStackRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -3531,6 +5086,133 @@ func (a *StackAPIService) ForgetStackExecute(r StackAPIForgetStackRequest) (*Ope
 	}
 
 	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/cmd/stack/{stackId}/forget"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"stackId"+"}", url.PathEscape(parameterValueToString(r.stackId, "stackId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.forgetDeviceOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type StackAPIGetBriefRequest struct {
+	ctx context.Context
+	ApiService StackAPI
+	omadacId string
+	siteId string
+	stackId string
+}
+
+func (r StackAPIGetBriefRequest) Execute() (*OperationResponseListOswInterfaceBriefVO, *http.Response, error) {
+	return r.ApiService.GetBriefExecute(r)
+}
+
+/*
+GetBrief List stack brief interfaces
+
+List Stack Brief Interfaces for OSPF Configurations, include VLAN Interface and Loopback Interface.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param stackId Stack ID
+ @return StackAPIGetBriefRequest
+*/
+func (a *StackAPIService) GetBrief(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIGetBriefRequest {
+	return StackAPIGetBriefRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		stackId: stackId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseListOswInterfaceBriefVO
+func (a *StackAPIService) GetBriefExecute(r StackAPIGetBriefRequest) (*OperationResponseListOswInterfaceBriefVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseListOswInterfaceBriefVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StackAPIService.GetBrief")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/interfaces/brief"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"stackId"+"}", url.PathEscape(parameterValueToString(r.stackId, "stackId")), -1)
@@ -3607,25 +5289,136 @@ func (a *StackAPIService) ForgetStackExecute(r StackAPIForgetStackRequest) (*Ope
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type StackAPIGetDownloadDeviceInfoRequest struct {
+	ctx context.Context
+	ApiService StackAPI
+	omadacId string
+	siteId string
+	stackId string
+}
+
+func (r StackAPIGetDownloadDeviceInfoRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.GetDownloadDeviceInfoExecute(r)
+}
+
+/*
+GetDownloadDeviceInfo Download stack device information
+
+Download a ZIP archive containing stack device information. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param stackId Stack ID
+ @return StackAPIGetDownloadDeviceInfoRequest
+*/
+func (a *StackAPIService) GetDownloadDeviceInfo(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIGetDownloadDeviceInfoRequest {
+	return StackAPIGetDownloadDeviceInfoRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		stackId: stackId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *StackAPIService) GetDownloadDeviceInfoExecute(r StackAPIGetDownloadDeviceInfoRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StackAPIService.GetDownloadDeviceInfo")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/download-device-info"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"stackId"+"}", url.PathEscape(parameterValueToString(r.stackId, "stackId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json", "application/octet-stream"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type StackAPIGetGridDiscoveryStackListRequest struct {
 	ctx context.Context
 	ApiService StackAPI
 	omadacId string
 	siteId string
-	page *int32
-	pageSize *int32
-}
-
-// Start page number. Start from 1.
-func (r StackAPIGetGridDiscoveryStackListRequest) Page(page int32) StackAPIGetGridDiscoveryStackListRequest {
-	r.page = &page
-	return r
-}
-
-// Number of entries per page. It should be within the range of 1–1000.
-func (r StackAPIGetGridDiscoveryStackListRequest) PageSize(pageSize int32) StackAPIGetGridDiscoveryStackListRequest {
-	r.pageSize = &pageSize
-	return r
 }
 
 func (r StackAPIGetGridDiscoveryStackListRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
@@ -3635,7 +5428,7 @@ func (r StackAPIGetGridDiscoveryStackListRequest) Execute() (*OperationResponseW
 /*
 GetGridDiscoveryStackList Get discovery stack list
 
-Get discovery stack list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+Get discovery stack list.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3673,15 +5466,7 @@ func (a *StackAPIService) GetGridDiscoveryStackListExecute(r StackAPIGetGridDisc
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -3759,13 +5544,13 @@ type StackAPIGetGridOswStackListRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r StackAPIGetGridOswStackListRequest) Page(page int32) StackAPIGetGridOswStackListRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r StackAPIGetGridOswStackListRequest) PageSize(pageSize int32) StackAPIGetGridOswStackListRequest {
 	r.pageSize = &pageSize
 	return r
@@ -3778,7 +5563,7 @@ func (r StackAPIGetGridOswStackListRequest) Execute() (*OperationResponseGridVOO
 /*
 GetGridOswStackList Get stack list
 
-Get stack list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+Get stack list.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3816,15 +5601,21 @@ func (a *StackAPIService) GetGridOswStackListExecute(r StackAPIGetGridOswStackLi
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -3903,13 +5694,13 @@ type StackAPIGetGridStackDhcpUserListRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r StackAPIGetGridStackDhcpUserListRequest) Page(page int32) StackAPIGetGridStackDhcpUserListRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r StackAPIGetGridStackDhcpUserListRequest) PageSize(pageSize int32) StackAPIGetGridStackDhcpUserListRequest {
 	r.pageSize = &pageSize
 	return r
@@ -3922,13 +5713,15 @@ func (r StackAPIGetGridStackDhcpUserListRequest) Execute() (*OperationResponseDh
 /*
 GetGridStackDhcpUserList Get stack dhcp user list
 
-Get stack dhcp user list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get stack dhcp user list.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param stackId Stack ID
  @return StackAPIGetGridStackDhcpUserListRequest
+
+Deprecated
 */
 func (a *StackAPIService) GetGridStackDhcpUserList(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIGetGridStackDhcpUserListRequest {
 	return StackAPIGetGridStackDhcpUserListRequest{
@@ -3942,6 +5735,7 @@ func (a *StackAPIService) GetGridStackDhcpUserList(ctx context.Context, omadacId
 
 // Execute executes the request
 //  @return OperationResponseDhcpUserGridVODhcpUserVO
+// Deprecated
 func (a *StackAPIService) GetGridStackDhcpUserListExecute(r StackAPIGetGridStackDhcpUserListRequest) (*OperationResponseDhcpUserGridVODhcpUserVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -3963,15 +5757,21 @@ func (a *StackAPIService) GetGridStackDhcpUserListExecute(r StackAPIGetGridStack
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -4052,13 +5852,13 @@ type StackAPIGetGridStackLldpNeighborTableRequest struct {
 	searchKey *string
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r StackAPIGetGridStackLldpNeighborTableRequest) Page(page int32) StackAPIGetGridStackLldpNeighborTableRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r StackAPIGetGridStackLldpNeighborTableRequest) PageSize(pageSize int32) StackAPIGetGridStackLldpNeighborTableRequest {
 	r.pageSize = &pageSize
 	return r
@@ -4083,13 +5883,15 @@ func (r StackAPIGetGridStackLldpNeighborTableRequest) Execute() (*OperationRespo
 /*
 GetGridStackLldpNeighborTable Get stack lldp neighbor table
 
-Get stack lldp neighbor table.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+Get stack lldp neighbor table.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param stackId Stack ID
  @return StackAPIGetGridStackLldpNeighborTableRequest
+
+Deprecated
 */
 func (a *StackAPIService) GetGridStackLldpNeighborTable(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIGetGridStackLldpNeighborTableRequest {
 	return StackAPIGetGridStackLldpNeighborTableRequest{
@@ -4103,6 +5905,7 @@ func (a *StackAPIService) GetGridStackLldpNeighborTable(ctx context.Context, oma
 
 // Execute executes the request
 //  @return OperationResponseGridVOOswLldpNeighborVO
+// Deprecated
 func (a *StackAPIService) GetGridStackLldpNeighborTableExecute(r StackAPIGetGridStackLldpNeighborTableRequest) (*OperationResponseGridVOOswLldpNeighborVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -4124,15 +5927,21 @@ func (a *StackAPIService) GetGridStackLldpNeighborTableExecute(r StackAPIGetGrid
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.sortsStandardPort != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.standardPort", r.sortsStandardPort, "form", "")
 	}
@@ -4221,13 +6030,13 @@ type StackAPIGetGridStackOspfNeighborTableRequest struct {
 	searchKey *string
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r StackAPIGetGridStackOspfNeighborTableRequest) Page(page int32) StackAPIGetGridStackOspfNeighborTableRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r StackAPIGetGridStackOspfNeighborTableRequest) PageSize(pageSize int32) StackAPIGetGridStackOspfNeighborTableRequest {
 	r.pageSize = &pageSize
 	return r
@@ -4264,13 +6073,15 @@ func (r StackAPIGetGridStackOspfNeighborTableRequest) Execute() (*OperationRespo
 /*
 GetGridStackOspfNeighborTable Get stack ospf neighbor table
 
-Get stack ospf neighbor table.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+Get stack ospf neighbor table.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param stackId Stack ID
  @return StackAPIGetGridStackOspfNeighborTableRequest
+
+Deprecated
 */
 func (a *StackAPIService) GetGridStackOspfNeighborTable(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIGetGridStackOspfNeighborTableRequest {
 	return StackAPIGetGridStackOspfNeighborTableRequest{
@@ -4284,6 +6095,7 @@ func (a *StackAPIService) GetGridStackOspfNeighborTable(ctx context.Context, oma
 
 // Execute executes the request
 //  @return OperationResponseOswOspfNeighborGridVOOswOspfNeighborVO
+// Deprecated
 func (a *StackAPIService) GetGridStackOspfNeighborTableExecute(r StackAPIGetGridStackOspfNeighborTableRequest) (*OperationResponseOswOspfNeighborGridVOOswOspfNeighborVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -4305,15 +6117,21 @@ func (a *StackAPIService) GetGridStackOspfNeighborTableExecute(r StackAPIGetGrid
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.sortsNeighborInterface != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.neighborInterface", r.sortsNeighborInterface, "form", "")
 	}
@@ -4412,26 +6230,26 @@ type StackAPIGetGridStackPortAndLagNetworksRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r StackAPIGetGridStackPortAndLagNetworksRequest) Page(page int32) StackAPIGetGridStackPortAndLagNetworksRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r StackAPIGetGridStackPortAndLagNetworksRequest) PageSize(pageSize int32) StackAPIGetGridStackPortAndLagNetworksRequest {
 	r.pageSize = &pageSize
 	return r
 }
 
-func (r StackAPIGetGridStackPortAndLagNetworksRequest) Execute() (*GridVOOswNetworkBriefInfoOpenApiVO, *http.Response, error) {
+func (r StackAPIGetGridStackPortAndLagNetworksRequest) Execute() (*OperationResponseGridVOOswNetworkBriefInfoOpenApiVO, *http.Response, error) {
 	return r.ApiService.GetGridStackPortAndLagNetworksExecute(r)
 }
 
 /*
-GetGridStackPortAndLagNetworks Get the networks used on stack's ports and LAGs
+GetGridStackPortAndLagNetworks Get the networks used on stack's ports and lags
 
-Get the networks used on stack's ports and LAGs.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+Get the networks used on stack's ports and LAGs.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4450,13 +6268,13 @@ func (a *StackAPIService) GetGridStackPortAndLagNetworks(ctx context.Context, om
 }
 
 // Execute executes the request
-//  @return GridVOOswNetworkBriefInfoOpenApiVO
-func (a *StackAPIService) GetGridStackPortAndLagNetworksExecute(r StackAPIGetGridStackPortAndLagNetworksRequest) (*GridVOOswNetworkBriefInfoOpenApiVO, *http.Response, error) {
+//  @return OperationResponseGridVOOswNetworkBriefInfoOpenApiVO
+func (a *StackAPIService) GetGridStackPortAndLagNetworksExecute(r StackAPIGetGridStackPortAndLagNetworksRequest) (*OperationResponseGridVOOswNetworkBriefInfoOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *GridVOOswNetworkBriefInfoOpenApiVO
+		localVarReturnValue  *OperationResponseGridVOOswNetworkBriefInfoOpenApiVO
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StackAPIService.GetGridStackPortAndLagNetworks")
@@ -4472,15 +6290,21 @@ func (a *StackAPIService) GetGridStackPortAndLagNetworksExecute(r StackAPIGetGri
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -4559,26 +6383,26 @@ type StackAPIGetGridStackPortAndLagNetworksDetailRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r StackAPIGetGridStackPortAndLagNetworksDetailRequest) Page(page int32) StackAPIGetGridStackPortAndLagNetworksDetailRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r StackAPIGetGridStackPortAndLagNetworksDetailRequest) PageSize(pageSize int32) StackAPIGetGridStackPortAndLagNetworksDetailRequest {
 	r.pageSize = &pageSize
 	return r
 }
 
-func (r StackAPIGetGridStackPortAndLagNetworksDetailRequest) Execute() (*GridVOOswNetworkDetailInfoOpenApiVO, *http.Response, error) {
+func (r StackAPIGetGridStackPortAndLagNetworksDetailRequest) Execute() (*OperationResponseGridVOOswNetworkDetailInfoOpenApiVO, *http.Response, error) {
 	return r.ApiService.GetGridStackPortAndLagNetworksDetailExecute(r)
 }
 
 /*
-GetGridStackPortAndLagNetworksDetail Get the networks detail (including the vlan related ports and lags info) used on stack's ports and LAGs
+GetGridStackPortAndLagNetworksDetail Get the networks detail (including the VLAN related ports and lags info) used on stack's ports and lags
 
-Get the networks detail (including the vlan related ports and lags info) used on stack's ports and LAGs.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+Get the networks detail (including the VLAN related ports and lags info) used on stack's ports and LAGs.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4597,13 +6421,13 @@ func (a *StackAPIService) GetGridStackPortAndLagNetworksDetail(ctx context.Conte
 }
 
 // Execute executes the request
-//  @return GridVOOswNetworkDetailInfoOpenApiVO
-func (a *StackAPIService) GetGridStackPortAndLagNetworksDetailExecute(r StackAPIGetGridStackPortAndLagNetworksDetailRequest) (*GridVOOswNetworkDetailInfoOpenApiVO, *http.Response, error) {
+//  @return OperationResponseGridVOOswNetworkDetailInfoOpenApiVO
+func (a *StackAPIService) GetGridStackPortAndLagNetworksDetailExecute(r StackAPIGetGridStackPortAndLagNetworksDetailRequest) (*OperationResponseGridVOOswNetworkDetailInfoOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *GridVOOswNetworkDetailInfoOpenApiVO
+		localVarReturnValue  *OperationResponseGridVOOswNetworkDetailInfoOpenApiVO
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StackAPIService.GetGridStackPortAndLagNetworksDetail")
@@ -4619,15 +6443,21 @@ func (a *StackAPIService) GetGridStackPortAndLagNetworksDetailExecute(r StackAPI
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -4706,13 +6536,13 @@ type StackAPIGetGridStackStaticRoutingRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r StackAPIGetGridStackStaticRoutingRequest) Page(page int32) StackAPIGetGridStackStaticRoutingRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r StackAPIGetGridStackStaticRoutingRequest) PageSize(pageSize int32) StackAPIGetGridStackStaticRoutingRequest {
 	r.pageSize = &pageSize
 	return r
@@ -4725,13 +6555,15 @@ func (r StackAPIGetGridStackStaticRoutingRequest) Execute() (*OperationResponseO
 /*
 GetGridStackStaticRouting Get grid stack staticRouting
 
-Get grid stack staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+Get grid stack staticRouting.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param stackId Stack ID
  @return StackAPIGetGridStackStaticRoutingRequest
+
+Deprecated
 */
 func (a *StackAPIService) GetGridStackStaticRouting(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIGetGridStackStaticRoutingRequest {
 	return StackAPIGetGridStackStaticRoutingRequest{
@@ -4745,6 +6577,7 @@ func (a *StackAPIService) GetGridStackStaticRouting(ctx context.Context, omadacI
 
 // Execute executes the request
 //  @return OperationResponseOswStaticRoutingGridVOOswStaticRoutingVO
+// Deprecated
 func (a *StackAPIService) GetGridStackStaticRoutingExecute(r StackAPIGetGridStackStaticRoutingRequest) (*OperationResponseOswStaticRoutingGridVOOswStaticRoutingVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -4766,15 +6599,21 @@ func (a *StackAPIService) GetGridStackStaticRoutingExecute(r StackAPIGetGridStac
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -4843,60 +6682,209 @@ func (a *StackAPIService) GetGridStackStaticRoutingExecute(r StackAPIGetGridStac
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type StackAPIGetMspOswStackDetailRequest struct {
+type StackAPIGetGridStackStaticRoutingNewRequest struct {
 	ctx context.Context
 	ApiService StackAPI
-	mspId string
-	customerId string
+	omadacId string
 	siteId string
 	stackId string
+	page *int32
+	pageSize *int32
 }
 
-func (r StackAPIGetMspOswStackDetailRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.GetMspOswStackDetailExecute(r)
+// Start page number. Start from 1. Defaults to 1.
+func (r StackAPIGetGridStackStaticRoutingNewRequest) Page(page int32) StackAPIGetGridStackStaticRoutingNewRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
+func (r StackAPIGetGridStackStaticRoutingNewRequest) PageSize(pageSize int32) StackAPIGetGridStackStaticRoutingNewRequest {
+	r.pageSize = &pageSize
+	return r
+}
+
+func (r StackAPIGetGridStackStaticRoutingNewRequest) Execute() (*OperationResponseOswStaticRoutingGridVOOswStaticRoutingVO, *http.Response, error) {
+	return r.ApiService.GetGridStackStaticRoutingNewExecute(r)
 }
 
 /*
-GetMspOswStackDetail Get msp stack detail
+GetGridStackStaticRoutingNew Get stack static routing list
 
-Get msp stack detail.<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+Get the paged stack static routing list.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param mspId MSP ID
- @param customerId customerId
+ @param omadacId Omada ID
  @param siteId Site ID
  @param stackId Stack ID
- @return StackAPIGetMspOswStackDetailRequest
+ @return StackAPIGetGridStackStaticRoutingNewRequest
 */
-func (a *StackAPIService) GetMspOswStackDetail(ctx context.Context, mspId string, customerId string, siteId string, stackId string) StackAPIGetMspOswStackDetailRequest {
-	return StackAPIGetMspOswStackDetailRequest{
+func (a *StackAPIService) GetGridStackStaticRoutingNew(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIGetGridStackStaticRoutingNewRequest {
+	return StackAPIGetGridStackStaticRoutingNewRequest{
 		ApiService: a,
 		ctx: ctx,
-		mspId: mspId,
-		customerId: customerId,
+		omadacId: omadacId,
 		siteId: siteId,
 		stackId: stackId,
 	}
 }
 
 // Execute executes the request
-//  @return OperationResponseWithoutResult
-func (a *StackAPIService) GetMspOswStackDetailExecute(r StackAPIGetMspOswStackDetailRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+//  @return OperationResponseOswStaticRoutingGridVOOswStaticRoutingVO
+func (a *StackAPIService) GetGridStackStaticRoutingNewExecute(r StackAPIGetGridStackStaticRoutingNewRequest) (*OperationResponseOswStaticRoutingGridVOOswStaticRoutingVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponseWithoutResult
+		localVarReturnValue  *OperationResponseOswStaticRoutingGridVOOswStaticRoutingVO
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StackAPIService.GetMspOswStackDetail")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StackAPIService.GetGridStackStaticRoutingNew")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/stack/{stackId}"
-	localVarPath = strings.Replace(localVarPath, "{"+"mspId"+"}", url.PathEscape(parameterValueToString(r.mspId, "mspId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"customerId"+"}", url.PathEscape(parameterValueToString(r.customerId, "customerId")), -1)
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/static-routings"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"stackId"+"}", url.PathEscape(parameterValueToString(r.stackId, "stackId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type StackAPIGetInfoRequest struct {
+	ctx context.Context
+	ApiService StackAPI
+	omadacId string
+	siteId string
+	stackId string
+}
+
+func (r StackAPIGetInfoRequest) Execute() (*OperationResponseListOswDDMInfoOpenApiVO, *http.Response, error) {
+	return r.ApiService.GetInfoExecute(r)
+}
+
+/*
+GetInfo Get stack DDM info
+
+Get stack DDM info.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param stackId Stack ID
+ @return StackAPIGetInfoRequest
+*/
+func (a *StackAPIService) GetInfo(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIGetInfoRequest {
+	return StackAPIGetInfoRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		stackId: stackId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseListOswDDMInfoOpenApiVO
+func (a *StackAPIService) GetInfoExecute(r StackAPIGetInfoRequest) (*OperationResponseListOswDDMInfoOpenApiVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseListOswDDMInfoOpenApiVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StackAPIService.GetInfo")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/ddm/info"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"stackId"+"}", url.PathEscape(parameterValueToString(r.stackId, "stackId")), -1)
 
@@ -4972,77 +6960,465 @@ func (a *StackAPIService) GetMspOswStackDetailExecute(r StackAPIGetMspOswStackDe
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type StackAPIGetMspOswStackListRequest struct {
+type StackAPIGetInterfacesRequest struct {
 	ctx context.Context
 	ApiService StackAPI
-	mspId string
+	omadacId string
+	siteId string
+	stackId string
 	page *int32
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
-func (r StackAPIGetMspOswStackListRequest) Page(page int32) StackAPIGetMspOswStackListRequest {
+// Start page number. Start from 1. Defaults to 1.
+func (r StackAPIGetInterfacesRequest) Page(page int32) StackAPIGetInterfacesRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
-func (r StackAPIGetMspOswStackListRequest) PageSize(pageSize int32) StackAPIGetMspOswStackListRequest {
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
+func (r StackAPIGetInterfacesRequest) PageSize(pageSize int32) StackAPIGetInterfacesRequest {
 	r.pageSize = &pageSize
 	return r
 }
 
-func (r StackAPIGetMspOswStackListRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.GetMspOswStackListExecute(r)
+func (r StackAPIGetInterfacesRequest) Execute() (*OperationResponseOswInterfaceGridOswInterfaceOpenApi, *http.Response, error) {
+	return r.ApiService.GetInterfacesExecute(r)
 }
 
 /*
-GetMspOswStackList Get msp stack List
+GetInterfaces List stack interfaces
 
-Get msp stack List.<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only
+List Stack Interfaces, include VLAN Interface and Loopback Interface.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param mspId MSP ID
- @return StackAPIGetMspOswStackListRequest
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param stackId Stack ID
+ @return StackAPIGetInterfacesRequest
 */
-func (a *StackAPIService) GetMspOswStackList(ctx context.Context, mspId string) StackAPIGetMspOswStackListRequest {
-	return StackAPIGetMspOswStackListRequest{
+func (a *StackAPIService) GetInterfaces(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIGetInterfacesRequest {
+	return StackAPIGetInterfacesRequest{
 		ApiService: a,
 		ctx: ctx,
-		mspId: mspId,
+		omadacId: omadacId,
+		siteId: siteId,
+		stackId: stackId,
 	}
 }
 
 // Execute executes the request
-//  @return OperationResponseWithoutResult
-func (a *StackAPIService) GetMspOswStackListExecute(r StackAPIGetMspOswStackListRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+//  @return OperationResponseOswInterfaceGridOswInterfaceOpenApi
+func (a *StackAPIService) GetInterfacesExecute(r StackAPIGetInterfacesRequest) (*OperationResponseOswInterfaceGridOswInterfaceOpenApi, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponseWithoutResult
+		localVarReturnValue  *OperationResponseOswInterfaceGridOswInterfaceOpenApi
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StackAPIService.GetMspOswStackList")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StackAPIService.GetInterfaces")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/msp/{mspId}/stack"
-	localVarPath = strings.Replace(localVarPath, "{"+"mspId"+"}", url.PathEscape(parameterValueToString(r.mspId, "mspId")), -1)
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/interfaces"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"stackId"+"}", url.PathEscape(parameterValueToString(r.stackId, "stackId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
+
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
 	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
 	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type StackAPIGetLldpNeighborsRequest struct {
+	ctx context.Context
+	ApiService StackAPI
+	omadacId string
+	siteId string
+	stackId string
+	page *int32
+	pageSize *int32
+	sortsStandardPort *string
+	searchKey *string
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r StackAPIGetLldpNeighborsRequest) Page(page int32) StackAPIGetLldpNeighborsRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
+func (r StackAPIGetLldpNeighborsRequest) PageSize(pageSize int32) StackAPIGetLldpNeighborsRequest {
+	r.pageSize = &pageSize
+	return r
+}
+
+// Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect
+func (r StackAPIGetLldpNeighborsRequest) SortsStandardPort(sortsStandardPort string) StackAPIGetLldpNeighborsRequest {
+	r.sortsStandardPort = &sortsStandardPort
+	return r
+}
+
+// Fuzzy query parameters, support field portId,standardPort,deviceId,systemName
+func (r StackAPIGetLldpNeighborsRequest) SearchKey(searchKey string) StackAPIGetLldpNeighborsRequest {
+	r.searchKey = &searchKey
+	return r
+}
+
+func (r StackAPIGetLldpNeighborsRequest) Execute() (*OperationResponseGridVOOswLldpNeighborVO, *http.Response, error) {
+	return r.ApiService.GetLldpNeighborsExecute(r)
+}
+
+/*
+GetLldpNeighbors Get stack LLDP neighbor table
+
+Get stack lldp neighbor table.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param stackId Stack ID
+ @return StackAPIGetLldpNeighborsRequest
+*/
+func (a *StackAPIService) GetLldpNeighbors(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIGetLldpNeighborsRequest {
+	return StackAPIGetLldpNeighborsRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		stackId: stackId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseGridVOOswLldpNeighborVO
+func (a *StackAPIService) GetLldpNeighborsExecute(r StackAPIGetLldpNeighborsRequest) (*OperationResponseGridVOOswLldpNeighborVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseGridVOOswLldpNeighborVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StackAPIService.GetLldpNeighbors")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/lldp-neighbors"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"stackId"+"}", url.PathEscape(parameterValueToString(r.stackId, "stackId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	if r.sortsStandardPort != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.standardPort", r.sortsStandardPort, "form", "")
+	}
+	if r.searchKey != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "searchKey", r.searchKey, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type StackAPIGetOspfNeighborsRequest struct {
+	ctx context.Context
+	ApiService StackAPI
+	omadacId string
+	siteId string
+	stackId string
+	page *int32
+	pageSize *int32
+	sortsNeighborInterface *string
+	filtersNeighborInterface *[]string
+	filtersProcessId *string
+	searchKey *string
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r StackAPIGetOspfNeighborsRequest) Page(page int32) StackAPIGetOspfNeighborsRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
+func (r StackAPIGetOspfNeighborsRequest) PageSize(pageSize int32) StackAPIGetOspfNeighborsRequest {
+	r.pageSize = &pageSize
+	return r
+}
+
+// Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect
+func (r StackAPIGetOspfNeighborsRequest) SortsNeighborInterface(sortsNeighborInterface string) StackAPIGetOspfNeighborsRequest {
+	r.sortsNeighborInterface = &sortsNeighborInterface
+	return r
+}
+
+// Filter query parameters, support field neighborInterface
+func (r StackAPIGetOspfNeighborsRequest) FiltersNeighborInterface(filtersNeighborInterface []string) StackAPIGetOspfNeighborsRequest {
+	r.filtersNeighborInterface = &filtersNeighborInterface
+	return r
+}
+
+// Filter query parameters, support field processId
+func (r StackAPIGetOspfNeighborsRequest) FiltersProcessId(filtersProcessId string) StackAPIGetOspfNeighborsRequest {
+	r.filtersProcessId = &filtersProcessId
+	return r
+}
+
+// Fuzzy query parameters, support field neighborIp
+func (r StackAPIGetOspfNeighborsRequest) SearchKey(searchKey string) StackAPIGetOspfNeighborsRequest {
+	r.searchKey = &searchKey
+	return r
+}
+
+func (r StackAPIGetOspfNeighborsRequest) Execute() (*OperationResponseOswOspfNeighborGridVOOswOspfNeighborVO, *http.Response, error) {
+	return r.ApiService.GetOspfNeighborsExecute(r)
+}
+
+/*
+GetOspfNeighbors Get stack OSPF neighbor table
+
+Get stack OSPF neighbor table.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param stackId Stack ID
+ @return StackAPIGetOspfNeighborsRequest
+*/
+func (a *StackAPIService) GetOspfNeighbors(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIGetOspfNeighborsRequest {
+	return StackAPIGetOspfNeighborsRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		stackId: stackId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseOswOspfNeighborGridVOOswOspfNeighborVO
+func (a *StackAPIService) GetOspfNeighborsExecute(r StackAPIGetOspfNeighborsRequest) (*OperationResponseOswOspfNeighborGridVOOswOspfNeighborVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseOswOspfNeighborGridVOOswOspfNeighborVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StackAPIService.GetOspfNeighbors")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/ospf-neighbors"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"stackId"+"}", url.PathEscape(parameterValueToString(r.stackId, "stackId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	if r.sortsNeighborInterface != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.neighborInterface", r.sortsNeighborInterface, "form", "")
+	}
+	if r.filtersNeighborInterface != nil {
+		t := *r.filtersNeighborInterface
+		if reflect.TypeOf(t).Kind() == reflect.Slice {
+			s := reflect.ValueOf(t)
+			for i := 0; i < s.Len(); i++ {
+				parameterAddToHeaderOrQuery(localVarQueryParams, "filters.neighborInterface", s.Index(i).Interface(), "form", "multi")
+			}
+		} else {
+			parameterAddToHeaderOrQuery(localVarQueryParams, "filters.neighborInterface", t, "form", "multi")
+		}
+	}
+	if r.filtersProcessId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "filters.processId", r.filtersProcessId, "form", "")
+	}
+	if r.searchKey != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "searchKey", r.searchKey, "form", "")
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -5126,13 +7502,15 @@ func (r StackAPIGetOswStackDDMInfoRequest) Execute() (*OperationResponseListOswD
 /*
 GetOswStackDDMInfo Get stack ddm info.
 
-Get stack ddm info.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+Get stack ddm info.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param stackId Stack ID
  @return StackAPIGetOswStackDDMInfoRequest
+
+Deprecated
 */
 func (a *StackAPIService) GetOswStackDDMInfo(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIGetOswStackDDMInfoRequest {
 	return StackAPIGetOswStackDDMInfoRequest{
@@ -5146,6 +7524,7 @@ func (a *StackAPIService) GetOswStackDDMInfo(ctx context.Context, omadacId strin
 
 // Execute executes the request
 //  @return OperationResponseListOswDDMInfoOpenApiVO
+// Deprecated
 func (a *StackAPIService) GetOswStackDDMInfoExecute(r StackAPIGetOswStackDDMInfoRequest) (*OperationResponseListOswDDMInfoOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -5251,7 +7630,7 @@ func (r StackAPIGetOswStackDetailRequest) Execute() (*OperationResponseOswStackD
 /*
 GetOswStackDetail Get stack detail
 
-Get stack detail.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+Get stack detail.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -5375,9 +7754,9 @@ func (r StackAPIGetOswStackLagRequest) Execute() (*OperationResponseOswStackMemb
 }
 
 /*
-GetOswStackLag Get stack lag
+GetOswStackLag Get stack LAG
 
-Get stack lag.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+Get stack lag.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -5503,9 +7882,9 @@ func (r StackAPIGetOswStackLagListRequest) Execute() (*OperationResponseListOswS
 }
 
 /*
-GetOswStackLagList Get stack lag List
+GetOswStackLagList Get stack LAG list
 
-Get stack lag List.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+Get stack lag List.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -5628,9 +8007,9 @@ func (r StackAPIGetOswStackPortListRequest) Execute() (*OperationResponseListOsw
 }
 
 /*
-GetOswStackPortList Get stack port List
+GetOswStackPortList Get stack port list
 
-Get stack port List.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+Get stack port List.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -5754,20 +8133,22 @@ func (r StackAPIGetRpvstInstancesDetailRequest) StpInstanceDetailVO(stpInstanceD
 	return r
 }
 
-func (r StackAPIGetRpvstInstancesDetailRequest) Execute() (*OperationResponse, *http.Response, error) {
+func (r StackAPIGetRpvstInstancesDetailRequest) Execute() (*OperationResponseStpInstanceDetailResponseVO, *http.Response, error) {
 	return r.ApiService.GetRpvstInstancesDetailExecute(r)
 }
 
 /*
 GetRpvstInstancesDetail Get Stack StpInstanceDetail
 
-Get Stack StpInstanceDetail.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+Get Stack StpInstanceDetail.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param stackId Stack ID
  @return StackAPIGetRpvstInstancesDetailRequest
+
+Deprecated
 */
 func (a *StackAPIService) GetRpvstInstancesDetail(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIGetRpvstInstancesDetailRequest {
 	return StackAPIGetRpvstInstancesDetailRequest{
@@ -5780,13 +8161,14 @@ func (a *StackAPIService) GetRpvstInstancesDetail(ctx context.Context, omadacId 
 }
 
 // Execute executes the request
-//  @return OperationResponse
-func (a *StackAPIService) GetRpvstInstancesDetailExecute(r StackAPIGetRpvstInstancesDetailRequest) (*OperationResponse, *http.Response, error) {
+//  @return OperationResponseStpInstanceDetailResponseVO
+// Deprecated
+func (a *StackAPIService) GetRpvstInstancesDetailExecute(r StackAPIGetRpvstInstancesDetailRequest) (*OperationResponseStpInstanceDetailResponseVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponse
+		localVarReturnValue  *OperationResponseStpInstanceDetailResponseVO
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StackAPIService.GetRpvstInstancesDetail")
@@ -5876,6 +8258,131 @@ func (a *StackAPIService) GetRpvstInstancesDetailExecute(r StackAPIGetRpvstInsta
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type StackAPIGetSdmUsedRequest struct {
+	ctx context.Context
+	ApiService StackAPI
+	omadacId string
+	siteId string
+	stackId string
+}
+
+func (r StackAPIGetSdmUsedRequest) Execute() (*OperationResponseOswStackSdmApplicationVO, *http.Response, error) {
+	return r.ApiService.GetSdmUsedExecute(r)
+}
+
+/*
+GetSdmUsed Get the used sdm template num on the stack
+
+Get the used template num on the stack.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param stackId Stack ID
+ @return StackAPIGetSdmUsedRequest
+*/
+func (a *StackAPIService) GetSdmUsed(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIGetSdmUsedRequest {
+	return StackAPIGetSdmUsedRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		stackId: stackId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseOswStackSdmApplicationVO
+func (a *StackAPIService) GetSdmUsedExecute(r StackAPIGetSdmUsedRequest) (*OperationResponseOswStackSdmApplicationVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseOswStackSdmApplicationVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StackAPIService.GetSdmUsed")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/sdm-used"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"stackId"+"}", url.PathEscape(parameterValueToString(r.stackId, "stackId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type StackAPIGetStackCableTestFullResultsRequest struct {
 	ctx context.Context
 	ApiService StackAPI
@@ -5891,7 +8398,7 @@ func (r StackAPIGetStackCableTestFullResultsRequest) Execute() (*OperationRespon
 /*
 GetStackCableTestFullResults Get stack cable test full results
 
-Get stack cable test full results.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+Get stack cable test full results.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -6016,7 +8523,7 @@ func (r StackAPIGetStackCableTestIncrementResultsRequest) Execute() (*OperationR
 /*
 GetStackCableTestIncrementResults Get stack cable test increment results
 
-Get stack cable test increment results.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+Get stack cable test increment results.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -6141,7 +8648,7 @@ func (r StackAPIGetStackCableTestLogsRequest) Execute() (*OperationResponseListO
 /*
 GetStackCableTestLogs Get stack cable test logs
 
-Get stack cable test logs.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+Get stack cable test logs.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -6266,7 +8773,7 @@ func (r StackAPIGetStackCableTestPortsRequest) Execute() (*OperationResponseOswS
 /*
 GetStackCableTestPorts Get the port list of stack used for cable test
 
-Get the port list of stack used for cable test.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+Get the port list of stack used for cable test.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -6386,26 +8893,26 @@ type StackAPIGetStackGridVrfRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r StackAPIGetStackGridVrfRequest) Page(page int32) StackAPIGetStackGridVrfRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r StackAPIGetStackGridVrfRequest) PageSize(pageSize int32) StackAPIGetStackGridVrfRequest {
 	r.pageSize = &pageSize
 	return r
 }
 
-func (r StackAPIGetStackGridVrfRequest) Execute() (*GridVOOswVrfOpenApiVO, *http.Response, error) {
+func (r StackAPIGetStackGridVrfRequest) Execute() (*OperationResponseGridVOOswVrfOpenApiVO, *http.Response, error) {
 	return r.ApiService.GetStackGridVrfExecute(r)
 }
 
 /*
 GetStackGridVrf Get stack vrf page
 
-Get stack vrf page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+Get stack vrf page<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -6424,13 +8931,13 @@ func (a *StackAPIService) GetStackGridVrf(ctx context.Context, omadacId string, 
 }
 
 // Execute executes the request
-//  @return GridVOOswVrfOpenApiVO
-func (a *StackAPIService) GetStackGridVrfExecute(r StackAPIGetStackGridVrfRequest) (*GridVOOswVrfOpenApiVO, *http.Response, error) {
+//  @return OperationResponseGridVOOswVrfOpenApiVO
+func (a *StackAPIService) GetStackGridVrfExecute(r StackAPIGetStackGridVrfRequest) (*OperationResponseGridVOOswVrfOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *GridVOOswVrfOpenApiVO
+		localVarReturnValue  *OperationResponseGridVOOswVrfOpenApiVO
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StackAPIService.GetStackGridVrf")
@@ -6446,15 +8953,150 @@ func (a *StackAPIService) GetStackGridVrfExecute(r StackAPIGetStackGridVrfReques
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
+
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
 	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
 	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type StackAPIGetStackLagUsedFunctionsRequest struct {
+	ctx context.Context
+	ApiService StackAPI
+	omadacId string
+	siteId string
+	stackId string
+	lagId string
+}
+
+func (r StackAPIGetStackLagUsedFunctionsRequest) Execute() (*OperationResponseListString, *http.Response, error) {
+	return r.ApiService.GetStackLagUsedFunctionsExecute(r)
+}
+
+/*
+GetStackLagUsedFunctions List functions using the specified stack LAG
+
+Get stack lag used functions, for example: [SWITCH-ACL, SWITCH-QOS]<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39700  -  Switch does not exist.<br/>-39704  -  Invalid LAG ID.<br/>-40200  -  This switch stack is not existed.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param stackId Stack ID
+ @param lagId LAG ID
+ @return StackAPIGetStackLagUsedFunctionsRequest
+*/
+func (a *StackAPIService) GetStackLagUsedFunctions(ctx context.Context, omadacId string, siteId string, stackId string, lagId string) StackAPIGetStackLagUsedFunctionsRequest {
+	return StackAPIGetStackLagUsedFunctionsRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		stackId: stackId,
+		lagId: lagId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseListString
+func (a *StackAPIService) GetStackLagUsedFunctionsExecute(r StackAPIGetStackLagUsedFunctionsRequest) (*OperationResponseListString, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseListString
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StackAPIService.GetStackLagUsedFunctions")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/lags/{lagId}/used-functions"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"stackId"+"}", url.PathEscape(parameterValueToString(r.stackId, "stackId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"lagId"+"}", url.PathEscape(parameterValueToString(r.lagId, "lagId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -6533,13 +9175,13 @@ type StackAPIGetStackNetworkListRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r StackAPIGetStackNetworkListRequest) Page(page int32) StackAPIGetStackNetworkListRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r StackAPIGetStackNetworkListRequest) PageSize(pageSize int32) StackAPIGetStackNetworkListRequest {
 	r.pageSize = &pageSize
 	return r
@@ -6550,9 +9192,9 @@ func (r StackAPIGetStackNetworkListRequest) Execute() (*OperationResponseOswNetw
 }
 
 /*
-GetStackNetworkList Get stack vlan interface List
+GetStackNetworkList Get stack VLAN interface list
 
-Get stack vlan interface List.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+Get stack VLAN interface List.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -6593,15 +9235,21 @@ func (a *StackAPIService) GetStackNetworkListExecute(r StackAPIGetStackNetworkLi
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -6680,21 +9328,21 @@ type StackAPIGetStackPortAndLagNetworkRequest struct {
 	vlan string
 }
 
-func (r StackAPIGetStackPortAndLagNetworkRequest) Execute() (*OswPortAndLagNetworkVO, *http.Response, error) {
+func (r StackAPIGetStackPortAndLagNetworkRequest) Execute() (*OperationResponseOswPortAndLagNetworkVO, *http.Response, error) {
 	return r.ApiService.GetStackPortAndLagNetworkExecute(r)
 }
 
 /*
-GetStackPortAndLagNetwork Get the stack's ports and LAGs that the network affects
+GetStackPortAndLagNetwork Get the stack's ports and lags that the network affects
 
-Get the stack's ports and LAGs that the network affects.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33503  -  This network does not exist.<br/>-40200  -  This switch stack is not existed.
+Get the stack's ports and LAGs that the network affects.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33503  -  This network does not exist.<br/>-40200  -  This switch stack is not existed.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param stackId Stack ID
- @param networkId Switch network ID.
- @param vlan VLAN.
+ @param networkId Network ID
+ @param vlan VLAN ID
  @return StackAPIGetStackPortAndLagNetworkRequest
 */
 func (a *StackAPIService) GetStackPortAndLagNetwork(ctx context.Context, omadacId string, siteId string, stackId string, networkId string, vlan string) StackAPIGetStackPortAndLagNetworkRequest {
@@ -6710,13 +9358,13 @@ func (a *StackAPIService) GetStackPortAndLagNetwork(ctx context.Context, omadacI
 }
 
 // Execute executes the request
-//  @return OswPortAndLagNetworkVO
-func (a *StackAPIService) GetStackPortAndLagNetworkExecute(r StackAPIGetStackPortAndLagNetworkRequest) (*OswPortAndLagNetworkVO, *http.Response, error) {
+//  @return OperationResponseOswPortAndLagNetworkVO
+func (a *StackAPIService) GetStackPortAndLagNetworkExecute(r StackAPIGetStackPortAndLagNetworkRequest) (*OperationResponseOswPortAndLagNetworkVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OswPortAndLagNetworkVO
+		localVarReturnValue  *OperationResponseOswPortAndLagNetworkVO
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StackAPIService.GetStackPortAndLagNetwork")
@@ -6816,9 +9464,9 @@ func (r StackAPIGetStackRememberMeRequest) Execute() (*OperationResponseDeviceRe
 }
 
 /*
-GetStackRememberMe Get stack remember Config
+GetStackRememberMe Get stack remember config
 
-Get stack remember Config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+Get stack remember Config.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -6936,20 +9584,22 @@ type StackAPIGetStackRpvstInstancesRequest struct {
 	stackId string
 }
 
-func (r StackAPIGetStackRpvstInstancesRequest) Execute() (*OperationResponse, *http.Response, error) {
+func (r StackAPIGetStackRpvstInstancesRequest) Execute() (*OperationResponseListOswRpvstInstanceVO, *http.Response, error) {
 	return r.ApiService.GetStackRpvstInstancesExecute(r)
 }
 
 /*
 GetStackRpvstInstances Get Stack Rpvst Instances
 
-Get Stack Rpvst Instances.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+Get Stack Rpvst Instances.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param stackId Stack ID
  @return StackAPIGetStackRpvstInstancesRequest
+
+Deprecated
 */
 func (a *StackAPIService) GetStackRpvstInstances(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIGetStackRpvstInstancesRequest {
 	return StackAPIGetStackRpvstInstancesRequest{
@@ -6962,13 +9612,14 @@ func (a *StackAPIService) GetStackRpvstInstances(ctx context.Context, omadacId s
 }
 
 // Execute executes the request
-//  @return OperationResponse
-func (a *StackAPIService) GetStackRpvstInstancesExecute(r StackAPIGetStackRpvstInstancesRequest) (*OperationResponse, *http.Response, error) {
+//  @return OperationResponseListOswRpvstInstanceVO
+// Deprecated
+func (a *StackAPIService) GetStackRpvstInstancesExecute(r StackAPIGetStackRpvstInstancesRequest) (*OperationResponseListOswRpvstInstanceVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponse
+		localVarReturnValue  *OperationResponseListOswRpvstInstanceVO
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StackAPIService.GetStackRpvstInstances")
@@ -6977,6 +9628,131 @@ func (a *StackAPIService) GetStackRpvstInstancesExecute(r StackAPIGetStackRpvstI
 	}
 
 	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/stack/{stackId}/rpvst-instances"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"stackId"+"}", url.PathEscape(parameterValueToString(r.stackId, "stackId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type StackAPIGetStackTopologyRequest struct {
+	ctx context.Context
+	ApiService StackAPI
+	omadacId string
+	siteId string
+	stackId string
+}
+
+func (r StackAPIGetStackTopologyRequest) Execute() (*OperationResponseOswTopologyOpenApiVO, *http.Response, error) {
+	return r.ApiService.GetStackTopologyExecute(r)
+}
+
+/*
+GetStackTopology Get stack topology
+
+Get the uplink and downlink Omada devices of the stack.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param stackId Stack ID
+ @return StackAPIGetStackTopologyRequest
+*/
+func (a *StackAPIService) GetStackTopology(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIGetStackTopologyRequest {
+	return StackAPIGetStackTopologyRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		stackId: stackId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseOswTopologyOpenApiVO
+func (a *StackAPIService) GetStackTopologyExecute(r StackAPIGetStackTopologyRequest) (*OperationResponseOswTopologyOpenApiVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseOswTopologyOpenApiVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StackAPIService.GetStackTopology")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/topology"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"stackId"+"}", url.PathEscape(parameterValueToString(r.stackId, "stackId")), -1)
@@ -7068,13 +9844,15 @@ func (r StackAPIGetStackUsedSdmNumRequest) Execute() (*OperationResponseOswStack
 /*
 GetStackUsedSdmNum Get the used sdm template num on the stack
 
-Get the used template num on the stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+Get the used template num on the stack.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param stackId Stack ID
  @return StackAPIGetStackUsedSdmNumRequest
+
+Deprecated
 */
 func (a *StackAPIService) GetStackUsedSdmNum(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIGetStackUsedSdmNumRequest {
 	return StackAPIGetStackUsedSdmNumRequest{
@@ -7088,6 +9866,7 @@ func (a *StackAPIService) GetStackUsedSdmNum(ctx context.Context, omadacId strin
 
 // Execute executes the request
 //  @return OperationResponseOswStackSdmApplicationVO
+// Deprecated
 func (a *StackAPIService) GetStackUsedSdmNumExecute(r StackAPIGetStackUsedSdmNumRequest) (*OperationResponseOswStackSdmApplicationVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -7199,7 +9978,7 @@ func (r StackAPIGetStackableSwitchesRequest) Execute() (*OperationResponseOswSta
 /*
 GetStackableSwitches Get stackable switches
 
-Get stackable switches.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+Get stackable switches.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -7310,6 +10089,284 @@ func (a *StackAPIService) GetStackableSwitchesExecute(r StackAPIGetStackableSwit
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type StackAPIGetStacksRpvstInstancesRequest struct {
+	ctx context.Context
+	ApiService StackAPI
+	omadacId string
+	siteId string
+	stackId string
+}
+
+func (r StackAPIGetStacksRpvstInstancesRequest) Execute() (*OperationResponseListOswRpvstInstanceVO, *http.Response, error) {
+	return r.ApiService.GetStacksRpvstInstancesExecute(r)
+}
+
+/*
+GetStacksRpvstInstances Get stack Rpvst Instances
+
+Get Stack Rpvst Instances.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param stackId Stack ID
+ @return StackAPIGetStacksRpvstInstancesRequest
+*/
+func (a *StackAPIService) GetStacksRpvstInstances(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIGetStacksRpvstInstancesRequest {
+	return StackAPIGetStacksRpvstInstancesRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		stackId: stackId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseListOswRpvstInstanceVO
+func (a *StackAPIService) GetStacksRpvstInstancesExecute(r StackAPIGetStacksRpvstInstancesRequest) (*OperationResponseListOswRpvstInstanceVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseListOswRpvstInstanceVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StackAPIService.GetStacksRpvstInstances")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/rpvst-instances"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"stackId"+"}", url.PathEscape(parameterValueToString(r.stackId, "stackId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type StackAPIGetUserListRequest struct {
+	ctx context.Context
+	ApiService StackAPI
+	omadacId string
+	siteId string
+	stackId string
+	page *int32
+	pageSize *int32
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r StackAPIGetUserListRequest) Page(page int32) StackAPIGetUserListRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
+func (r StackAPIGetUserListRequest) PageSize(pageSize int32) StackAPIGetUserListRequest {
+	r.pageSize = &pageSize
+	return r
+}
+
+func (r StackAPIGetUserListRequest) Execute() (*OperationResponseDhcpUserGridVODhcpUserVO, *http.Response, error) {
+	return r.ApiService.GetUserListExecute(r)
+}
+
+/*
+GetUserList Get stack DHCP user list
+
+Get stack DHCP user list.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Site Network Config Page View Only<br/>Network Config Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param stackId Stack ID
+ @return StackAPIGetUserListRequest
+*/
+func (a *StackAPIService) GetUserList(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIGetUserListRequest {
+	return StackAPIGetUserListRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		stackId: stackId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseDhcpUserGridVODhcpUserVO
+func (a *StackAPIService) GetUserListExecute(r StackAPIGetUserListRequest) (*OperationResponseDhcpUserGridVODhcpUserVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseDhcpUserGridVODhcpUserVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StackAPIService.GetUserList")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/dhcp/user-list"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"stackId"+"}", url.PathEscape(parameterValueToString(r.stackId, "stackId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type StackAPIListStackBriefInterfacesRequest struct {
 	ctx context.Context
 	ApiService StackAPI
@@ -7325,13 +10382,15 @@ func (r StackAPIListStackBriefInterfacesRequest) Execute() (*OperationResponseLi
 /*
 ListStackBriefInterfaces List Stack Brief Interfaces
 
-List Stack Brief Interfaces for OSPF Configurations, include VLAN Interface and Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+List Stack Brief Interfaces for OSPF Configurations, include VLAN Interface and Loopback Interface.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param stackId Stack ID
  @return StackAPIListStackBriefInterfacesRequest
+
+Deprecated
 */
 func (a *StackAPIService) ListStackBriefInterfaces(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIListStackBriefInterfacesRequest {
 	return StackAPIListStackBriefInterfacesRequest{
@@ -7345,6 +10404,7 @@ func (a *StackAPIService) ListStackBriefInterfaces(ctx context.Context, omadacId
 
 // Execute executes the request
 //  @return OperationResponseListOswInterfaceBriefVO
+// Deprecated
 func (a *StackAPIService) ListStackBriefInterfacesExecute(r StackAPIListStackBriefInterfacesRequest) (*OperationResponseListOswInterfaceBriefVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -7435,6 +10495,142 @@ func (a *StackAPIService) ListStackBriefInterfacesExecute(r StackAPIListStackBri
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type StackAPIListStackInterfaceRuntimeRequest struct {
+	ctx context.Context
+	ApiService StackAPI
+	omadacId string
+	siteId string
+	stackId string
+	interfaceRelatedIdsRequestVO *InterfaceRelatedIdsRequestVO
+}
+
+func (r StackAPIListStackInterfaceRuntimeRequest) InterfaceRelatedIdsRequestVO(interfaceRelatedIdsRequestVO InterfaceRelatedIdsRequestVO) StackAPIListStackInterfaceRuntimeRequest {
+	r.interfaceRelatedIdsRequestVO = &interfaceRelatedIdsRequestVO
+	return r
+}
+
+func (r StackAPIListStackInterfaceRuntimeRequest) Execute() (*OperationResponseListOswInterfaceOpenApi, *http.Response, error) {
+	return r.ApiService.ListStackInterfaceRuntimeExecute(r)
+}
+
+/*
+ListStackInterfaceRuntime List stack interface runtime information
+
+List runtime information for Stack VLAN Interfaces and Loopback Interfaces.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-40200  -  This switch stack is not existed.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param stackId Stack ID
+ @return StackAPIListStackInterfaceRuntimeRequest
+*/
+func (a *StackAPIService) ListStackInterfaceRuntime(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIListStackInterfaceRuntimeRequest {
+	return StackAPIListStackInterfaceRuntimeRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		stackId: stackId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseListOswInterfaceOpenApi
+func (a *StackAPIService) ListStackInterfaceRuntimeExecute(r StackAPIListStackInterfaceRuntimeRequest) (*OperationResponseListOswInterfaceOpenApi, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseListOswInterfaceOpenApi
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StackAPIService.ListStackInterfaceRuntime")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/stack/{stackId}/interfaces/runtime"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"stackId"+"}", url.PathEscape(parameterValueToString(r.stackId, "stackId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.interfaceRelatedIdsRequestVO == nil {
+		return localVarReturnValue, nil, reportError("interfaceRelatedIdsRequestVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.interfaceRelatedIdsRequestVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type StackAPIListStackInterfacesRequest struct {
 	ctx context.Context
 	ApiService StackAPI
@@ -7445,13 +10641,13 @@ type StackAPIListStackInterfacesRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r StackAPIListStackInterfacesRequest) Page(page int32) StackAPIListStackInterfacesRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r StackAPIListStackInterfacesRequest) PageSize(pageSize int32) StackAPIListStackInterfacesRequest {
 	r.pageSize = &pageSize
 	return r
@@ -7464,13 +10660,15 @@ func (r StackAPIListStackInterfacesRequest) Execute() (*OperationResponseOswInte
 /*
 ListStackInterfaces List Stack Interfaces
 
-List Stack Interfaces, include VLAN Interface and Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+List Stack Interfaces, include VLAN Interface and Loopback Interface.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param stackId Stack ID
  @return StackAPIListStackInterfacesRequest
+
+Deprecated
 */
 func (a *StackAPIService) ListStackInterfaces(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIListStackInterfacesRequest {
 	return StackAPIListStackInterfacesRequest{
@@ -7484,6 +10682,7 @@ func (a *StackAPIService) ListStackInterfaces(ctx context.Context, omadacId stri
 
 // Execute executes the request
 //  @return OperationResponseOswInterfaceGridOswInterfaceOpenApi
+// Deprecated
 func (a *StackAPIService) ListStackInterfacesExecute(r StackAPIListStackInterfacesRequest) (*OperationResponseOswInterfaceGridOswInterfaceOpenApi, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -7505,15 +10704,21 @@ func (a *StackAPIService) ListStackInterfacesExecute(r StackAPIListStackInterfac
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -7603,7 +10808,7 @@ func (r StackAPILocateOswStackRequest) Execute() (*OperationResponseLocateResult
 /*
 LocateOswStack Locate switch stack
 
-Locate switch stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Site Clients Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40204  -  The primary device is not connected, cannot locate.
+Locate switch stack.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/>Site Clients Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40204  -  The master device is not connected, cannot locate.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -7718,7 +10923,7 @@ func (a *StackAPIService) LocateOswStackExecute(r StackAPILocateOswStackRequest)
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type StackAPIModfiyLoopbackInterface1Request struct {
+type StackAPIModifyLoopbackInterfaceRequest struct {
 	ctx context.Context
 	ApiService StackAPI
 	omadacId string
@@ -7728,29 +10933,29 @@ type StackAPIModfiyLoopbackInterface1Request struct {
 	oswLoopbackInterfaceVO *OswLoopbackInterfaceVO
 }
 
-func (r StackAPIModfiyLoopbackInterface1Request) OswLoopbackInterfaceVO(oswLoopbackInterfaceVO OswLoopbackInterfaceVO) StackAPIModfiyLoopbackInterface1Request {
+func (r StackAPIModifyLoopbackInterfaceRequest) OswLoopbackInterfaceVO(oswLoopbackInterfaceVO OswLoopbackInterfaceVO) StackAPIModifyLoopbackInterfaceRequest {
 	r.oswLoopbackInterfaceVO = &oswLoopbackInterfaceVO
 	return r
 }
 
-func (r StackAPIModfiyLoopbackInterface1Request) Execute() (*OperationResponse, *http.Response, error) {
-	return r.ApiService.ModfiyLoopbackInterface1Execute(r)
+func (r StackAPIModifyLoopbackInterfaceRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.ModifyLoopbackInterfaceExecute(r)
 }
 
 /*
-ModfiyLoopbackInterface1 Modify Stack Loopback Interface
+ModifyLoopbackInterface Modify stack loopback interface
 
-Modify Stack Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+Modify Stack Loopback Interface.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param stackId Stack ID
  @param loopbackInterfaceId Loopback Interface ID
- @return StackAPIModfiyLoopbackInterface1Request
+ @return StackAPIModifyLoopbackInterfaceRequest
 */
-func (a *StackAPIService) ModfiyLoopbackInterface1(ctx context.Context, omadacId string, siteId string, stackId string, loopbackInterfaceId string) StackAPIModfiyLoopbackInterface1Request {
-	return StackAPIModfiyLoopbackInterface1Request{
+func (a *StackAPIService) ModifyLoopbackInterface(ctx context.Context, omadacId string, siteId string, stackId string, loopbackInterfaceId string) StackAPIModifyLoopbackInterfaceRequest {
+	return StackAPIModifyLoopbackInterfaceRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -7761,16 +10966,159 @@ func (a *StackAPIService) ModfiyLoopbackInterface1(ctx context.Context, omadacId
 }
 
 // Execute executes the request
-//  @return OperationResponse
-func (a *StackAPIService) ModfiyLoopbackInterface1Execute(r StackAPIModfiyLoopbackInterface1Request) (*OperationResponse, *http.Response, error) {
+//  @return OperationResponseWithoutResult
+func (a *StackAPIService) ModifyLoopbackInterfaceExecute(r StackAPIModifyLoopbackInterfaceRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponse
+		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StackAPIService.ModfiyLoopbackInterface1")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StackAPIService.ModifyLoopbackInterface")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/loopback-interface/{loopbackInterfaceId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"stackId"+"}", url.PathEscape(parameterValueToString(r.stackId, "stackId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"loopbackInterfaceId"+"}", url.PathEscape(parameterValueToString(r.loopbackInterfaceId, "loopbackInterfaceId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.oswLoopbackInterfaceVO == nil {
+		return localVarReturnValue, nil, reportError("oswLoopbackInterfaceVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.oswLoopbackInterfaceVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type StackAPIModifyLoopbackInterfaceDeprecatedRequest struct {
+	ctx context.Context
+	ApiService StackAPI
+	omadacId string
+	siteId string
+	stackId string
+	loopbackInterfaceId string
+	oswLoopbackInterfaceVO *OswLoopbackInterfaceVO
+}
+
+func (r StackAPIModifyLoopbackInterfaceDeprecatedRequest) OswLoopbackInterfaceVO(oswLoopbackInterfaceVO OswLoopbackInterfaceVO) StackAPIModifyLoopbackInterfaceDeprecatedRequest {
+	r.oswLoopbackInterfaceVO = &oswLoopbackInterfaceVO
+	return r
+}
+
+func (r StackAPIModifyLoopbackInterfaceDeprecatedRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.ModifyLoopbackInterfaceDeprecatedExecute(r)
+}
+
+/*
+ModifyLoopbackInterfaceDeprecated Modify Stack Loopback Interface
+
+Modify Stack Loopback Interface.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param stackId Stack ID
+ @param loopbackInterfaceId Loopback Interface ID
+ @return StackAPIModifyLoopbackInterfaceDeprecatedRequest
+
+Deprecated
+*/
+func (a *StackAPIService) ModifyLoopbackInterfaceDeprecated(ctx context.Context, omadacId string, siteId string, stackId string, loopbackInterfaceId string) StackAPIModifyLoopbackInterfaceDeprecatedRequest {
+	return StackAPIModifyLoopbackInterfaceDeprecatedRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		stackId: stackId,
+		loopbackInterfaceId: loopbackInterfaceId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+// Deprecated
+func (a *StackAPIService) ModifyLoopbackInterfaceDeprecatedExecute(r StackAPIModifyLoopbackInterfaceDeprecatedRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPut
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StackAPIService.ModifyLoopbackInterfaceDeprecated")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -7877,9 +11225,9 @@ func (r StackAPIModifyOswStackRequest) Execute() (*OperationResponseWithoutResul
 }
 
 /*
-ModifyOswStack Modify Switch Stack
+ModifyOswStack Modify switch stack
 
-Modify Switch Stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34686  -  This service port is already in use, please choose another port.<br/>-39093  -  The length of the device name exceeds the limit.<br/>-39098  -  The number of members exceeds the maximum member limit allowed by the controller.<br/>-39101  -  The device has been adopted at another site. Please access the site and forget the device first.<br/>-39102  -  The primary device is applying configurations. Please adopt the member device later.<br/>-39103  -  There are stack unit conflicts.<br/>-39700  -  Switch does not exist<br/>-39715  -  The member port in the LAG is invalid.<br/>-40201  -  Incompatible stack device exists. Please check the stack compatibility.
+Modify Switch Stack.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34686  -  This service port is already in use, please choose another port.<br/>-39093  -  The length of the device name exceeds the limit.<br/>-39098  -  The number of members exceeds the maximum member limit allowed by the controller.<br/>-39101  -  The device has been adopted at another site. Please access the site and forget the device first.<br/>-39102  -  The primary device is applying configurations. Please adopt the member device later.<br/>-39103  -  There are stack unit conflicts.<br/>-39700  -  Switch does not exist.<br/>-39715  -  The member port in the LAG is invalid.<br/>-40201  -  Incompatible stack device exists. Please check the stack compatibility.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -8015,7 +11363,7 @@ func (r StackAPIModifyOswStackDetailRequest) Execute() (*OperationResponseWithou
 /*
 ModifyOswStackDetail Modify stack detail
 
-Modify stack detail.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+Modify stack detail.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -8130,293 +11478,7 @@ func (a *StackAPIService) ModifyOswStackDetailExecute(r StackAPIModifyOswStackDe
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type StackAPIModifyOswStackLagRequest struct {
-	ctx context.Context
-	ApiService StackAPI
-	omadacId string
-	siteId string
-	stackId string
-	lagId string
-	oswStackMemberLagOpenApiVO *OswStackMemberLagOpenApiVO
-}
-
-func (r StackAPIModifyOswStackLagRequest) OswStackMemberLagOpenApiVO(oswStackMemberLagOpenApiVO OswStackMemberLagOpenApiVO) StackAPIModifyOswStackLagRequest {
-	r.oswStackMemberLagOpenApiVO = &oswStackMemberLagOpenApiVO
-	return r
-}
-
-func (r StackAPIModifyOswStackLagRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.ModifyOswStackLagExecute(r)
-}
-
-/*
-ModifyOswStackLag Modify stack lag
-
-Modify stack lag. This interface has been deprecated. Please use the following interface instead: Modify stack lag V2<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param omadacId Omada ID
- @param siteId Site ID
- @param stackId Stack ID
- @param lagId LAG ID
- @return StackAPIModifyOswStackLagRequest
-
-Deprecated
-*/
-func (a *StackAPIService) ModifyOswStackLag(ctx context.Context, omadacId string, siteId string, stackId string, lagId string) StackAPIModifyOswStackLagRequest {
-	return StackAPIModifyOswStackLagRequest{
-		ApiService: a,
-		ctx: ctx,
-		omadacId: omadacId,
-		siteId: siteId,
-		stackId: stackId,
-		lagId: lagId,
-	}
-}
-
-// Execute executes the request
-//  @return OperationResponseWithoutResult
-// Deprecated
-func (a *StackAPIService) ModifyOswStackLagExecute(r StackAPIModifyOswStackLagRequest) (*OperationResponseWithoutResult, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodPatch
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OperationResponseWithoutResult
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StackAPIService.ModifyOswStackLag")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/lags/{lagId}"
-	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"stackId"+"}", url.PathEscape(parameterValueToString(r.stackId, "stackId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"lagId"+"}", url.PathEscape(parameterValueToString(r.lagId, "lagId")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.oswStackMemberLagOpenApiVO == nil {
-		return localVarReturnValue, nil, reportError("oswStackMemberLagOpenApiVO is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.oswStackMemberLagOpenApiVO
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type StackAPIModifyOswStackPortRequest struct {
-	ctx context.Context
-	ApiService StackAPI
-	omadacId string
-	siteId string
-	stackId string
-	port string
-	oswPortSettingOpenApiVO *OswPortSettingOpenApiVO
-}
-
-func (r StackAPIModifyOswStackPortRequest) OswPortSettingOpenApiVO(oswPortSettingOpenApiVO OswPortSettingOpenApiVO) StackAPIModifyOswStackPortRequest {
-	r.oswPortSettingOpenApiVO = &oswPortSettingOpenApiVO
-	return r
-}
-
-func (r StackAPIModifyOswStackPortRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.ModifyOswStackPortExecute(r)
-}
-
-/*
-ModifyOswStackPort Modify stack port
-
-Modify stack port. This interface has been deprecated. Please use the following interface instead: Modify stack port V2<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param omadacId Omada ID
- @param siteId Site ID
- @param stackId Stack ID
- @param port Port
- @return StackAPIModifyOswStackPortRequest
-
-Deprecated
-*/
-func (a *StackAPIService) ModifyOswStackPort(ctx context.Context, omadacId string, siteId string, stackId string, port string) StackAPIModifyOswStackPortRequest {
-	return StackAPIModifyOswStackPortRequest{
-		ApiService: a,
-		ctx: ctx,
-		omadacId: omadacId,
-		siteId: siteId,
-		stackId: stackId,
-		port: port,
-	}
-}
-
-// Execute executes the request
-//  @return OperationResponseWithoutResult
-// Deprecated
-func (a *StackAPIService) ModifyOswStackPortExecute(r StackAPIModifyOswStackPortRequest) (*OperationResponseWithoutResult, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodPatch
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OperationResponseWithoutResult
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StackAPIService.ModifyOswStackPort")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/ports/{port}"
-	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"stackId"+"}", url.PathEscape(parameterValueToString(r.stackId, "stackId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"port"+"}", url.PathEscape(parameterValueToString(r.port, "port")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.oswPortSettingOpenApiVO == nil {
-		return localVarReturnValue, nil, reportError("oswPortSettingOpenApiVO is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.oswPortSettingOpenApiVO
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type StackAPIModifyPmtudStatus2Request struct {
+type StackAPIModifyPmtudStatusDeprecatedRequest struct {
 	ctx context.Context
 	ApiService StackAPI
 	omadacId string
@@ -8425,28 +11487,30 @@ type StackAPIModifyPmtudStatus2Request struct {
 	oswPmtudVO *OswPmtudVO
 }
 
-func (r StackAPIModifyPmtudStatus2Request) OswPmtudVO(oswPmtudVO OswPmtudVO) StackAPIModifyPmtudStatus2Request {
+func (r StackAPIModifyPmtudStatusDeprecatedRequest) OswPmtudVO(oswPmtudVO OswPmtudVO) StackAPIModifyPmtudStatusDeprecatedRequest {
 	r.oswPmtudVO = &oswPmtudVO
 	return r
 }
 
-func (r StackAPIModifyPmtudStatus2Request) Execute() (*OperationResponse, *http.Response, error) {
-	return r.ApiService.ModifyPmtudStatus2Execute(r)
+func (r StackAPIModifyPmtudStatusDeprecatedRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.ModifyPmtudStatusDeprecatedExecute(r)
 }
 
 /*
-ModifyPmtudStatus2 Modify Stack Path MTU Discovery
+ModifyPmtudStatusDeprecated Modify Stack Path MTU Discovery
 
-modify Stack Path MTU Discovery.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+modify Stack Path MTU Discovery.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param stackId Stack ID
- @return StackAPIModifyPmtudStatus2Request
+ @return StackAPIModifyPmtudStatusDeprecatedRequest
+
+Deprecated
 */
-func (a *StackAPIService) ModifyPmtudStatus2(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIModifyPmtudStatus2Request {
-	return StackAPIModifyPmtudStatus2Request{
+func (a *StackAPIService) ModifyPmtudStatusDeprecated(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIModifyPmtudStatusDeprecatedRequest {
+	return StackAPIModifyPmtudStatusDeprecatedRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -8456,16 +11520,17 @@ func (a *StackAPIService) ModifyPmtudStatus2(ctx context.Context, omadacId strin
 }
 
 // Execute executes the request
-//  @return OperationResponse
-func (a *StackAPIService) ModifyPmtudStatus2Execute(r StackAPIModifyPmtudStatus2Request) (*OperationResponse, *http.Response, error) {
+//  @return OperationResponseWithoutResult
+// Deprecated
+func (a *StackAPIService) ModifyPmtudStatusDeprecatedExecute(r StackAPIModifyPmtudStatusDeprecatedRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponse
+		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StackAPIService.ModifyPmtudStatus2")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StackAPIService.ModifyPmtudStatusDeprecated")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -8573,7 +11638,7 @@ func (r StackAPIModifyStackLoopbackControlRequest) Execute() (*OperationResponse
 /*
 ModifyStackLoopbackControl Modify stack loopback control
 
-Modify stack loopback control.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+Modify stack loopback control.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -8708,9 +11773,9 @@ func (r StackAPIModifyStackNetworkRequest) Execute() (*OperationResponseOswStack
 }
 
 /*
-ModifyStackNetwork Modify stack vlan interface
+ModifyStackNetwork Modify stack VLAN interface
 
-Modify stack vlan interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+Modify stack VLAN interface.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -8828,6 +11893,142 @@ func (a *StackAPIService) ModifyStackNetworkExecute(r StackAPIModifyStackNetwork
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type StackAPIModifyStackPmtudStatusRequest struct {
+	ctx context.Context
+	ApiService StackAPI
+	omadacId string
+	siteId string
+	stackId string
+	oswPmtudVO *OswPmtudVO
+}
+
+func (r StackAPIModifyStackPmtudStatusRequest) OswPmtudVO(oswPmtudVO OswPmtudVO) StackAPIModifyStackPmtudStatusRequest {
+	r.oswPmtudVO = &oswPmtudVO
+	return r
+}
+
+func (r StackAPIModifyStackPmtudStatusRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.ModifyStackPmtudStatusExecute(r)
+}
+
+/*
+ModifyStackPmtudStatus Modify stack Path MTU discovery
+
+Modify Stack Path MTU Discovery.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param stackId Stack ID
+ @return StackAPIModifyStackPmtudStatusRequest
+*/
+func (a *StackAPIService) ModifyStackPmtudStatus(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIModifyStackPmtudStatusRequest {
+	return StackAPIModifyStackPmtudStatusRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		stackId: stackId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *StackAPIService) ModifyStackPmtudStatusExecute(r StackAPIModifyStackPmtudStatusRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StackAPIService.ModifyStackPmtudStatus")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/interfaces/pmtud"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"stackId"+"}", url.PathEscape(parameterValueToString(r.stackId, "stackId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.oswPmtudVO == nil {
+		return localVarReturnValue, nil, reportError("oswPmtudVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.oswPmtudVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type StackAPIModifyStackRememberMeRequest struct {
 	ctx context.Context
 	ApiService StackAPI
@@ -8847,9 +12048,9 @@ func (r StackAPIModifyStackRememberMeRequest) Execute() (*OperationResponseWitho
 }
 
 /*
-ModifyStackRememberMe Modify stack remember Config
+ModifyStackRememberMe Modify stack remember config
 
-Modify stack remember Config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
+Modify stack remember Config.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -8986,7 +12187,7 @@ func (r StackAPIModifyStackStaticRoutingRequest) Execute() (*OperationResponseWi
 /*
 ModifyStackStaticRouting Modify stack staticRouting
 
-Modify stack staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+Modify stack staticRouting.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -8994,6 +12195,8 @@ Modify stack staticRouting.<br/><br/>The interface requires one of the permissio
  @param stackId Stack ID
  @param staticRoutingId Static routing ID
  @return StackAPIModifyStackStaticRoutingRequest
+
+Deprecated
 */
 func (a *StackAPIService) ModifyStackStaticRouting(ctx context.Context, omadacId string, siteId string, stackId string, staticRoutingId string) StackAPIModifyStackStaticRoutingRequest {
 	return StackAPIModifyStackStaticRoutingRequest{
@@ -9008,6 +12211,7 @@ func (a *StackAPIService) ModifyStackStaticRouting(ctx context.Context, omadacId
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *StackAPIService) ModifyStackStaticRoutingExecute(r StackAPIModifyStackStaticRoutingRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
@@ -9022,6 +12226,146 @@ func (a *StackAPIService) ModifyStackStaticRoutingExecute(r StackAPIModifyStackS
 	}
 
 	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/staticRoutings/{staticRoutingId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"stackId"+"}", url.PathEscape(parameterValueToString(r.stackId, "stackId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"staticRoutingId"+"}", url.PathEscape(parameterValueToString(r.staticRoutingId, "staticRoutingId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.oswStaticRoutingConfigOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("oswStaticRoutingConfigOpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.oswStaticRoutingConfigOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type StackAPIModifyStackStaticRoutingNewRequest struct {
+	ctx context.Context
+	ApiService StackAPI
+	omadacId string
+	siteId string
+	stackId string
+	staticRoutingId string
+	oswStaticRoutingConfigOpenApiVO *OswStaticRoutingConfigOpenApiVO
+}
+
+func (r StackAPIModifyStackStaticRoutingNewRequest) OswStaticRoutingConfigOpenApiVO(oswStaticRoutingConfigOpenApiVO OswStaticRoutingConfigOpenApiVO) StackAPIModifyStackStaticRoutingNewRequest {
+	r.oswStaticRoutingConfigOpenApiVO = &oswStaticRoutingConfigOpenApiVO
+	return r
+}
+
+func (r StackAPIModifyStackStaticRoutingNewRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.ModifyStackStaticRoutingNewExecute(r)
+}
+
+/*
+ModifyStackStaticRoutingNew Modify stack static routing
+
+Modify stack static routing.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param stackId Stack ID
+ @param staticRoutingId Static routing ID
+ @return StackAPIModifyStackStaticRoutingNewRequest
+*/
+func (a *StackAPIService) ModifyStackStaticRoutingNew(ctx context.Context, omadacId string, siteId string, stackId string, staticRoutingId string) StackAPIModifyStackStaticRoutingNewRequest {
+	return StackAPIModifyStackStaticRoutingNewRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		stackId: stackId,
+		staticRoutingId: staticRoutingId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *StackAPIService) ModifyStackStaticRoutingNewExecute(r StackAPIModifyStackStaticRoutingNewRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPut
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StackAPIService.ModifyStackStaticRoutingNew")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/static-routings/{staticRoutingId}"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"stackId"+"}", url.PathEscape(parameterValueToString(r.stackId, "stackId")), -1)
@@ -9126,7 +12470,7 @@ func (r StackAPIModifyStackVrfRequest) Execute() (*OperationResponseWithoutResul
 /*
 ModifyStackVrf Modify an existing stack vrf
 
-Modify an existing stack vrf<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39948  -  The default VRF cannot be edited.<br/>-39971  -  This switch VRF Name already exists.<br/>-39973  -  This VRF is being used by other IPv6 functions and the IPv6 address-family cannot be disabled.<br/>-39975  -  Switch VRF does not exist.<br/>-40200  -  This switch stack is not existed.
+Modify an existing stack vrf<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-39948  -  The default VRF cannot be edited.<br/>-39971  -  This switch VRF Name already exists.<br/>-39973  -  This VRF is being used by other IPv6 functions and the IPv6 address-family cannot be disabled.<br/>-39975  -  Switch VRF does not exist.<br/>-40200  -  This switch stack is not existed.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -9266,14 +12610,16 @@ func (r StackAPIModifySwitchStackLagSettingRequest) Execute() (*OperationRespons
 /*
 ModifySwitchStackLagSetting Modify stack lag V2
 
-Modify stack lag V2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+Modify stack lag V2.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param stackId Stack ID
- @param lagId Lag ID
+ @param lagId LAG ID
  @return StackAPIModifySwitchStackLagSettingRequest
+
+Deprecated
 */
 func (a *StackAPIService) ModifySwitchStackLagSetting(ctx context.Context, omadacId string, siteId string, stackId string, lagId string) StackAPIModifySwitchStackLagSettingRequest {
 	return StackAPIModifySwitchStackLagSettingRequest{
@@ -9288,6 +12634,7 @@ func (a *StackAPIService) ModifySwitchStackLagSetting(ctx context.Context, omada
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *StackAPIService) ModifySwitchStackLagSettingExecute(r StackAPIModifySwitchStackLagSettingRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPatch
@@ -9384,6 +12731,157 @@ func (a *StackAPIService) ModifySwitchStackLagSettingExecute(r StackAPIModifySwi
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type StackAPIModifySwitchStackLagSettingByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService StackAPI
+	omadacId string
+	siteId string
+	stackId string
+	lagId string
+	apiVersion *string
+	stackLagSettingVO *StackLagSettingVO
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r StackAPIModifySwitchStackLagSettingByVersionHeaderRequest) ApiVersion(apiVersion string) StackAPIModifySwitchStackLagSettingByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r StackAPIModifySwitchStackLagSettingByVersionHeaderRequest) StackLagSettingVO(stackLagSettingVO StackLagSettingVO) StackAPIModifySwitchStackLagSettingByVersionHeaderRequest {
+	r.stackLagSettingVO = &stackLagSettingVO
+	return r
+}
+
+func (r StackAPIModifySwitchStackLagSettingByVersionHeaderRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.ModifySwitchStackLagSettingByVersionHeaderExecute(r)
+}
+
+/*
+ModifySwitchStackLagSettingByVersionHeader Modify stack LAG V2
+
+Modify stack lag. The request must carry the api-version header set to v2.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param stackId Stack ID
+ @param lagId LAG ID
+ @return StackAPIModifySwitchStackLagSettingByVersionHeaderRequest
+*/
+func (a *StackAPIService) ModifySwitchStackLagSettingByVersionHeader(ctx context.Context, omadacId string, siteId string, stackId string, lagId string) StackAPIModifySwitchStackLagSettingByVersionHeaderRequest {
+	return StackAPIModifySwitchStackLagSettingByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		stackId: stackId,
+		lagId: lagId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *StackAPIService) ModifySwitchStackLagSettingByVersionHeaderExecute(r StackAPIModifySwitchStackLagSettingByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPatch
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StackAPIService.ModifySwitchStackLagSettingByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/lags/{lagId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"stackId"+"}", url.PathEscape(parameterValueToString(r.stackId, "stackId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"lagId"+"}", url.PathEscape(parameterValueToString(r.lagId, "lagId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+	if r.stackLagSettingVO == nil {
+		return localVarReturnValue, nil, reportError("stackLagSettingVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	// body params
+	localVarPostBody = r.stackLagSettingVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type StackAPIModifySwitchStackPortSettingRequest struct {
 	ctx context.Context
 	ApiService StackAPI
@@ -9406,14 +12904,16 @@ func (r StackAPIModifySwitchStackPortSettingRequest) Execute() (*OperationRespon
 /*
 ModifySwitchStackPortSetting Modify stack port V2
 
-Modify stack port V2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+Modify stack port V2.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param stackId Stack ID
- @param port Port
+ @param port Port ID
  @return StackAPIModifySwitchStackPortSettingRequest
+
+Deprecated
 */
 func (a *StackAPIService) ModifySwitchStackPortSetting(ctx context.Context, omadacId string, siteId string, stackId string, port string) StackAPIModifySwitchStackPortSettingRequest {
 	return StackAPIModifySwitchStackPortSettingRequest{
@@ -9428,6 +12928,7 @@ func (a *StackAPIService) ModifySwitchStackPortSetting(ctx context.Context, omad
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *StackAPIService) ModifySwitchStackPortSettingExecute(r StackAPIModifySwitchStackPortSettingRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPatch
@@ -9524,6 +13025,157 @@ func (a *StackAPIService) ModifySwitchStackPortSettingExecute(r StackAPIModifySw
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type StackAPIModifySwitchStackPortSettingByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService StackAPI
+	omadacId string
+	siteId string
+	stackId string
+	port string
+	apiVersion *string
+	stackPortSettingVO *StackPortSettingVO
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r StackAPIModifySwitchStackPortSettingByVersionHeaderRequest) ApiVersion(apiVersion string) StackAPIModifySwitchStackPortSettingByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r StackAPIModifySwitchStackPortSettingByVersionHeaderRequest) StackPortSettingVO(stackPortSettingVO StackPortSettingVO) StackAPIModifySwitchStackPortSettingByVersionHeaderRequest {
+	r.stackPortSettingVO = &stackPortSettingVO
+	return r
+}
+
+func (r StackAPIModifySwitchStackPortSettingByVersionHeaderRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.ModifySwitchStackPortSettingByVersionHeaderExecute(r)
+}
+
+/*
+ModifySwitchStackPortSettingByVersionHeader Modify stack port V2
+
+Modify stack port. The request must carry the api-version header set to v2.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param stackId Stack ID
+ @param port Port ID
+ @return StackAPIModifySwitchStackPortSettingByVersionHeaderRequest
+*/
+func (a *StackAPIService) ModifySwitchStackPortSettingByVersionHeader(ctx context.Context, omadacId string, siteId string, stackId string, port string) StackAPIModifySwitchStackPortSettingByVersionHeaderRequest {
+	return StackAPIModifySwitchStackPortSettingByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		stackId: stackId,
+		port: port,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *StackAPIService) ModifySwitchStackPortSettingByVersionHeaderExecute(r StackAPIModifySwitchStackPortSettingByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPatch
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StackAPIService.ModifySwitchStackPortSettingByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/ports/{port}"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"stackId"+"}", url.PathEscape(parameterValueToString(r.stackId, "stackId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"port"+"}", url.PathEscape(parameterValueToString(r.port, "port")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+	if r.stackPortSettingVO == nil {
+		return localVarReturnValue, nil, reportError("stackPortSettingVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	// body params
+	localVarPostBody = r.stackPortSettingVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type StackAPIRebootOswStackRequest struct {
 	ctx context.Context
 	ApiService StackAPI
@@ -9545,7 +13197,7 @@ func (r StackAPIRebootOswStackRequest) Execute() (*OperationResponseListRebootRe
 /*
 RebootOswStack Reboot switch stack
 
-Reboot switch stack.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39012  -  Failed to send the reboot command to the device.<br/>-40203  -  The primary device is not connected, cannot reboot.
+Reboot switch stack.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39012  -  Failed to send the reboot command to the device.<br/>-40203  -  The master device is not connected, cannot reboot.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -9681,7 +13333,7 @@ func (r StackAPIStartStackCableTestRequest) Execute() (*OperationResponseWithout
 /*
 StartStackCableTest Start stack cable test
 
-Start stack cable test.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  This port does not exist<br/>-39753  -  This switch does not support the cable test.<br/>-39754  -  SFP port cannot be selected.<br/>-39755  -  Disabled port cannot be selected.<br/>-39756  -  Uplink port cannot be selected.<br/>-39757  -  This switch is running a cable test.<br/>-39810  -  Stacking port cannot be selected.<br/>-40200  -  This switch stack is not existed.
+Start stack cable test.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39701  -  Port does not exist.<br/>-39753  -  This device does not support the cable test.<br/>-39754  -  SFP port cannot be selected.<br/>-39755  -  Disabled port cannot be selected.<br/>-39756  -  Uplink port cannot be selected.<br/>-39757  -  This device is running a cable test.<br/>-39810  -  Stacking port cannot be selected.<br/>-40200  -  This switch stack is not existed.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID

@@ -21,9 +21,11 @@ var _ MappedNullable = &LogNotificationSettingEditOpenApiVO{}
 
 // LogNotificationSettingEditOpenApiVO struct for LogNotificationSettingEditOpenApiVO
 type LogNotificationSettingEditOpenApiVO struct {
+	// Log Alert Email (This config applies to the log site view). MSP/Global Alert is not supported on [CBC, Windows software controllers]. For unsupported controller models, these fields should not be provided.
 	AlertEmailSetting *LogAlertEmailOpenApiVO `json:"alertEmailSetting,omitempty"`
 	// Log Notification List
 	LogNotifications []LogNotificationEditOpenApiVO `json:"logNotifications"`
+	// Log Notification Webhook Config
 	WebhookConfig *WebhookConfigEditOpenApiVO `json:"webhookConfig,omitempty"`
 }
 

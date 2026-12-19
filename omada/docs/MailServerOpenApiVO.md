@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **AuthCode** | Pointer to **string** | When Authentication is enabled, enter the authorization code that enables a third party to log in to the mailbox. Note that the authorization code is not the mailbox&#39;s password. | [optional] 
 **Id** | Pointer to **string** | Mail server ID. | [optional] 
 **Receiver** | **string** | The email address of the receiver, which can be the same as or different from the sender&#39;s email address. | 
-**Resource** | Pointer to **int32** | Mail server setting creation resource, such as: 0: new created, 1: from template, 2: override. | [optional] 
+**Resource** | Pointer to **int32** | Resource should be a value as follows: 0: New created; 1: From template; 2: Override. | [optional] 
 **Sender** | **string** | The email address of the sender. | 
 **SmtpPort** | Pointer to **int32** | Enter the port used by the SMTP server according to the instructions of your email service provider. | [optional] 
 **SmtpServer** | Pointer to **string** | Enter the domain name or IP address of the SMTP server. | [optional] 

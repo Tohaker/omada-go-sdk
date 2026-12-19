@@ -19,7 +19,9 @@ var _ MappedNullable = &TopSwitchVO{}
 
 // TopSwitchVO struct for TopSwitchVO
 type TopSwitchVO struct {
+	// Top switches by PoE power
 	TopSwitchByPoePower []TopModelBaseVO `json:"topSwitchByPoePower,omitempty"`
+	// Top switches by traffic
 	TopSwitchByTraffic []TopModelBaseVO `json:"topSwitchByTraffic,omitempty"`
 }
 

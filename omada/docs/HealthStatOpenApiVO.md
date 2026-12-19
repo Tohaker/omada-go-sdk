@@ -4,10 +4,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Fair** | Pointer to **int32** | device health stat is fair | [optional] 
-**Good** | Pointer to **int32** | device health stat is good | [optional] 
-**NoData** | Pointer to **int32** | no health stat data | [optional] 
-**Poor** | Pointer to **int32** | device health stat is poor | [optional] 
+**Calculating** | Pointer to **int32** | The number of devices whose health status is being calculated | [optional] 
+**Disconnected** | Pointer to **int32** | The number of disconnected devices | [optional] 
+**Fair** | Pointer to **int32** | The number of devices whose health status is fair | [optional] 
+**Good** | Pointer to **int32** | The number of devices whose health status is good | [optional] 
+**NoData** | Pointer to **int32** | The number of devices whose health status is noData | [optional] 
+**Poor** | Pointer to **int32** | The number of devices whose health status is poor | [optional] 
 
 ## Methods
 
@@ -27,6 +29,56 @@ will change when the set of required properties is changed
 NewHealthStatOpenApiVOWithDefaults instantiates a new HealthStatOpenApiVO object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetCalculating
+
+`func (o *HealthStatOpenApiVO) GetCalculating() int32`
+
+GetCalculating returns the Calculating field if non-nil, zero value otherwise.
+
+### GetCalculatingOk
+
+`func (o *HealthStatOpenApiVO) GetCalculatingOk() (*int32, bool)`
+
+GetCalculatingOk returns a tuple with the Calculating field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCalculating
+
+`func (o *HealthStatOpenApiVO) SetCalculating(v int32)`
+
+SetCalculating sets Calculating field to given value.
+
+### HasCalculating
+
+`func (o *HealthStatOpenApiVO) HasCalculating() bool`
+
+HasCalculating returns a boolean if a field has been set.
+
+### GetDisconnected
+
+`func (o *HealthStatOpenApiVO) GetDisconnected() int32`
+
+GetDisconnected returns the Disconnected field if non-nil, zero value otherwise.
+
+### GetDisconnectedOk
+
+`func (o *HealthStatOpenApiVO) GetDisconnectedOk() (*int32, bool)`
+
+GetDisconnectedOk returns a tuple with the Disconnected field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDisconnected
+
+`func (o *HealthStatOpenApiVO) SetDisconnected(v int32)`
+
+SetDisconnected sets Disconnected field to given value.
+
+### HasDisconnected
+
+`func (o *HealthStatOpenApiVO) HasDisconnected() bool`
+
+HasDisconnected returns a boolean if a field has been set.
 
 ### GetFair
 

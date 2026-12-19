@@ -8,9 +8,9 @@ Name | Type | Description | Notes
 **ErrCode** | Pointer to **int32** | The error code of last afc status | [optional] 
 **ErrDetail** | Pointer to **int32** | The error detail | [optional] 
 **ErrMain** | Pointer to **int32** | The error main reason | [optional] 
-**ExpirationTimeSec** | Pointer to **int64** | The expiration timestamp of the current AFC information of the AP | [optional] 
+**ExpirationTimeSec** | Pointer to **int64** | The expiration timestamp of the current AFC information of the AP, unit: second. | [optional] 
 **LastResponse** | Pointer to **bool** | The status of the last AFC information obtained by the AP | [optional] 
-**LastResponseTimeSec** | Pointer to **int64** | The timestamp of the last AFC information obtained by the AP | [optional] 
+**LastResponseTimeSec** | Pointer to **int64** | The timestamp when the last AFC information was obtained by the AP, unit: second. | [optional] 
 **Processing** | Pointer to **bool** | Whether the afc status is being retrieved | [optional] 
 **Status** | Pointer to **bool** | Ap AFC working status | [optional] 
 

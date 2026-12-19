@@ -1,6 +1,6 @@
 # SNMPAPI
 
-All URIs are relative to *https://use1-omada-northbound.tplinkcloud.com*
+All URIs are relative to *http://localhost:8088*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
@@ -12,7 +12,7 @@ Method | HTTP request | Description
 
 ## GetSnmpIncompatibleDevices
 
-> OperationResponseGridVODeviceVO GetSnmpIncompatibleDevices(ctx, omadacId, siteId).Page(page).PageSize(pageSize).Execute()
+> OperationResponseAdoptedDeviceGridVODeviceVO GetSnmpIncompatibleDevices(ctx, omadacId, siteId).Page(page).PageSize(pageSize).Execute()
 
 Get the list of site devices that do not support SNMP v3 enhanced configuration
 
@@ -33,8 +33,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–100. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -43,7 +43,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `SNMPAPI.GetSnmpIncompatibleDevices``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetSnmpIncompatibleDevices`: OperationResponseGridVODeviceVO
+	// response from `GetSnmpIncompatibleDevices`: OperationResponseAdoptedDeviceGridVODeviceVO
 	fmt.Fprintf(os.Stdout, "Response from `SNMPAPI.GetSnmpIncompatibleDevices`: %v\n", resp)
 }
 ```
@@ -66,12 +66,12 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–100. Defaults to 20. | [default to 20]
 
 ### Return type
 
-[**OperationResponseGridVODeviceVO**](OperationResponseGridVODeviceVO.md)
+[**OperationResponseAdoptedDeviceGridVODeviceVO**](OperationResponseAdoptedDeviceGridVODeviceVO.md)
 
 ### Authorization
 

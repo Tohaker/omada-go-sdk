@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **LocateEnable** | Pointer to **bool** | Indicates whether the locate function is enabled | [optional] 
 **Mac** | Pointer to **string** | Mac | [optional] 
-**RestTime** | Pointer to **int64** | The remaining time that the device locate switch is valid | [optional] 
+**RestTime** | Pointer to **int64** | The remaining time that the device locate switch is valid. Unit: second. | [optional] 
 
 ## Methods
 

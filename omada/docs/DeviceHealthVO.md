@@ -4,8 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**Calculating** | Pointer to **int32** | Number of devices with calculating health status | [optional] 
+**Disconnected** | Pointer to **int32** | Number of devices with disconnected health status | [optional] 
 **Good** | Pointer to **int32** | Number of devices with good health status | [optional] 
-**IncidentDetail** | Pointer to [**IncidentVO**](IncidentVO.md) |  | [optional] 
+**IncidentDetail** | Pointer to [**IncidentVO**](IncidentVO.md) | Incident statistics | [optional] 
 **NoData** | Pointer to **int32** | Number of devices with no health data | [optional] 
 **Poor** | Pointer to **int32** | Number of devices with poor health status | [optional] 
 **Time** | Pointer to **int64** | Timestamp | [optional] 
@@ -29,6 +31,56 @@ will change when the set of required properties is changed
 NewDeviceHealthVOWithDefaults instantiates a new DeviceHealthVO object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetCalculating
+
+`func (o *DeviceHealthVO) GetCalculating() int32`
+
+GetCalculating returns the Calculating field if non-nil, zero value otherwise.
+
+### GetCalculatingOk
+
+`func (o *DeviceHealthVO) GetCalculatingOk() (*int32, bool)`
+
+GetCalculatingOk returns a tuple with the Calculating field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCalculating
+
+`func (o *DeviceHealthVO) SetCalculating(v int32)`
+
+SetCalculating sets Calculating field to given value.
+
+### HasCalculating
+
+`func (o *DeviceHealthVO) HasCalculating() bool`
+
+HasCalculating returns a boolean if a field has been set.
+
+### GetDisconnected
+
+`func (o *DeviceHealthVO) GetDisconnected() int32`
+
+GetDisconnected returns the Disconnected field if non-nil, zero value otherwise.
+
+### GetDisconnectedOk
+
+`func (o *DeviceHealthVO) GetDisconnectedOk() (*int32, bool)`
+
+GetDisconnectedOk returns a tuple with the Disconnected field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDisconnected
+
+`func (o *DeviceHealthVO) SetDisconnected(v int32)`
+
+SetDisconnected sets Disconnected field to given value.
+
+### HasDisconnected
+
+`func (o *DeviceHealthVO) HasDisconnected() bool`
+
+HasDisconnected returns a boolean if a field has been set.
 
 ### GetGood
 

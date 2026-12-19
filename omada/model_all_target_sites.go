@@ -19,6 +19,7 @@ var _ MappedNullable = &AllTargetSites{}
 
 // AllTargetSites struct for AllTargetSites
 type AllTargetSites struct {
+	// List of target sites.
 	TargetSites []SiteBasicInfo `json:"targetSites,omitempty"`
 }
 

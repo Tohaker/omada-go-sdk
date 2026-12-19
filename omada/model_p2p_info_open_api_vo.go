@@ -17,7 +17,7 @@ import (
 // checks if the P2pInfoOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &P2pInfoOpenApiVO{}
 
-// P2pInfoOpenApiVO Child aps info
+// P2pInfoOpenApiVO struct for P2pInfoOpenApiVO
 type P2pInfoOpenApiVO struct {
 	// Device MAC.
 	DeviceMac *string `json:"deviceMac,omitempty"`

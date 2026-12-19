@@ -21,11 +21,13 @@ var _ MappedNullable = &LanProfileInfoOpenApiVO{}
 
 // LanProfileInfoOpenApiVO struct for LanProfileInfoOpenApiVO
 type LanProfileInfoOpenApiVO struct {
+	// BandCtrl
 	BandCtrl *BandCtrlVO `json:"bandCtrl,omitempty"`
 	// BandWidthCtrlType should be a value as follows: 0: off, 1: rate limit, 2: storming control
 	BandWidthCtrlType int32 `json:"bandWidthCtrlType"`
 	// Mark whether the profile is created by the new UI
 	CreateByNewUI *bool `json:"createByNewUI,omitempty"`
+	// DHCPL2 Relay Settings
 	DhcpL2RelaySettings *DhcpL2RelayVO `json:"dhcpL2RelaySettings,omitempty"`
 	// 802.1p Priority
 	Dot1pPriority *int32 `json:"dot1pPriority,omitempty"`
@@ -35,8 +37,8 @@ type LanProfileInfoOpenApiVO struct {
 	EeeEnable *bool `json:"eeeEnable,omitempty"`
 	// ES enable status
 	EsEnable *bool `json:"esEnable,omitempty"`
-	// Es enable tagged bridge vlan map
-	EsEnableTagBridgeVlanMap *map[string][]int32 `json:"esEnableTagBridgeVlanMap,omitempty"`
+	// Networks on which ES enable tagging is configured. The map key is the network ID, and the map value is the set of VLAN IDs enabled with ES tagging.
+	EsEnableTaggedBridgeVlanMap *map[string][]int32 `json:"esEnableTaggedBridgeVlanMap,omitempty"`
 	// ES enable tagged network ids
 	EsEnableTaggedNetworkIds []string `json:"esEnableTaggedNetworkIds,omitempty"`
 	// Indicates whether ES Tagged is modified
@@ -71,15 +73,21 @@ type LanProfileInfoOpenApiVO struct {
 	Poe int32 `json:"poe"`
 	// Port-isolation enable status
 	PortIsolationEnable bool `json:"portIsolationEnable"`
+	// Port security lldp setting
+	PortSecurityLldpSetting *PortSecurityLldpVO `json:"portSecurityLldpSetting,omitempty"`
+	// Port security mac learning setting
+	PortSecurityMacLearningSetting *PortSecurityLearnModeVO `json:"portSecurityMacLearningSetting,omitempty"`
 	// Marks profiles that cannot be modified
 	ProhibitModify *bool `json:"prohibitModify,omitempty"`
 	// resource
 	Resource *int32 `json:"resource,omitempty"`
 	// SpanningTree enable status
 	SpanningTreeEnable bool `json:"spanningTreeEnable"`
+	// SpanningTree Settings
 	SpanningTreeSetting *SpanningTreeSettingVO `json:"spanningTreeSetting,omitempty"`
+	// StormCtrl
 	StormCtrl *StormCtrlVO `json:"stormCtrl,omitempty"`
-	// Tag Network Bridge Vlan Map
+	// Tagged VLANs configured on each bridge VLAN. The map key is the bridge VLAN ID, and the map value is the set of tagged VLAN IDs.
 	TagBridgeVlanMap *map[string][]int32 `json:"tagBridgeVlanMap,omitempty"`
 	// Tag Network IDs
 	TagNetworkIds []string `json:"tagNetworkIds,omitempty"`
@@ -89,7 +97,7 @@ type LanProfileInfoOpenApiVO struct {
 	TrustMode *int32 `json:"trustMode,omitempty"`
 	// Type should be a value as follows: 0: LAN profile-ALL, 1: LAN profile-Disable, 2: LAN Profile except ALL and Disable
 	Type *int32 `json:"type,omitempty"`
-	// Untag Network Bridge Vlan Map
+	// Untagged VLANs configured on each bridge VLAN. The map key is the bridge VLAN ID, and the map value is the set of untagged VLAN IDs.
 	UntagBridgeVlanMap *map[string][]int32 `json:"untagBridgeVlanMap,omitempty"`
 	// Untag Network IDs
 	UntagNetworkIds []string `json:"untagNetworkIds,omitempty"`
@@ -376,36 +384,36 @@ func (o *LanProfileInfoOpenApiVO) SetEsEnable(v bool) {
 	o.EsEnable = &v
 }
 
-// GetEsEnableTagBridgeVlanMap returns the EsEnableTagBridgeVlanMap field value if set, zero value otherwise.
-func (o *LanProfileInfoOpenApiVO) GetEsEnableTagBridgeVlanMap() map[string][]int32 {
-	if o == nil || IsNil(o.EsEnableTagBridgeVlanMap) {
+// GetEsEnableTaggedBridgeVlanMap returns the EsEnableTaggedBridgeVlanMap field value if set, zero value otherwise.
+func (o *LanProfileInfoOpenApiVO) GetEsEnableTaggedBridgeVlanMap() map[string][]int32 {
+	if o == nil || IsNil(o.EsEnableTaggedBridgeVlanMap) {
 		var ret map[string][]int32
 		return ret
 	}
-	return *o.EsEnableTagBridgeVlanMap
+	return *o.EsEnableTaggedBridgeVlanMap
 }
 
-// GetEsEnableTagBridgeVlanMapOk returns a tuple with the EsEnableTagBridgeVlanMap field value if set, nil otherwise
+// GetEsEnableTaggedBridgeVlanMapOk returns a tuple with the EsEnableTaggedBridgeVlanMap field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *LanProfileInfoOpenApiVO) GetEsEnableTagBridgeVlanMapOk() (*map[string][]int32, bool) {
-	if o == nil || IsNil(o.EsEnableTagBridgeVlanMap) {
+func (o *LanProfileInfoOpenApiVO) GetEsEnableTaggedBridgeVlanMapOk() (*map[string][]int32, bool) {
+	if o == nil || IsNil(o.EsEnableTaggedBridgeVlanMap) {
 		return nil, false
 	}
-	return o.EsEnableTagBridgeVlanMap, true
+	return o.EsEnableTaggedBridgeVlanMap, true
 }
 
-// HasEsEnableTagBridgeVlanMap returns a boolean if a field has been set.
-func (o *LanProfileInfoOpenApiVO) HasEsEnableTagBridgeVlanMap() bool {
-	if o != nil && !IsNil(o.EsEnableTagBridgeVlanMap) {
+// HasEsEnableTaggedBridgeVlanMap returns a boolean if a field has been set.
+func (o *LanProfileInfoOpenApiVO) HasEsEnableTaggedBridgeVlanMap() bool {
+	if o != nil && !IsNil(o.EsEnableTaggedBridgeVlanMap) {
 		return true
 	}
 
 	return false
 }
 
-// SetEsEnableTagBridgeVlanMap gets a reference to the given map[string][]int32 and assigns it to the EsEnableTagBridgeVlanMap field.
-func (o *LanProfileInfoOpenApiVO) SetEsEnableTagBridgeVlanMap(v map[string][]int32) {
-	o.EsEnableTagBridgeVlanMap = &v
+// SetEsEnableTaggedBridgeVlanMap gets a reference to the given map[string][]int32 and assigns it to the EsEnableTaggedBridgeVlanMap field.
+func (o *LanProfileInfoOpenApiVO) SetEsEnableTaggedBridgeVlanMap(v map[string][]int32) {
+	o.EsEnableTaggedBridgeVlanMap = &v
 }
 
 // GetEsEnableTaggedNetworkIds returns the EsEnableTaggedNetworkIds field value if set, zero value otherwise.
@@ -902,6 +910,70 @@ func (o *LanProfileInfoOpenApiVO) GetPortIsolationEnableOk() (*bool, bool) {
 // SetPortIsolationEnable sets field value
 func (o *LanProfileInfoOpenApiVO) SetPortIsolationEnable(v bool) {
 	o.PortIsolationEnable = v
+}
+
+// GetPortSecurityLldpSetting returns the PortSecurityLldpSetting field value if set, zero value otherwise.
+func (o *LanProfileInfoOpenApiVO) GetPortSecurityLldpSetting() PortSecurityLldpVO {
+	if o == nil || IsNil(o.PortSecurityLldpSetting) {
+		var ret PortSecurityLldpVO
+		return ret
+	}
+	return *o.PortSecurityLldpSetting
+}
+
+// GetPortSecurityLldpSettingOk returns a tuple with the PortSecurityLldpSetting field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *LanProfileInfoOpenApiVO) GetPortSecurityLldpSettingOk() (*PortSecurityLldpVO, bool) {
+	if o == nil || IsNil(o.PortSecurityLldpSetting) {
+		return nil, false
+	}
+	return o.PortSecurityLldpSetting, true
+}
+
+// HasPortSecurityLldpSetting returns a boolean if a field has been set.
+func (o *LanProfileInfoOpenApiVO) HasPortSecurityLldpSetting() bool {
+	if o != nil && !IsNil(o.PortSecurityLldpSetting) {
+		return true
+	}
+
+	return false
+}
+
+// SetPortSecurityLldpSetting gets a reference to the given PortSecurityLldpVO and assigns it to the PortSecurityLldpSetting field.
+func (o *LanProfileInfoOpenApiVO) SetPortSecurityLldpSetting(v PortSecurityLldpVO) {
+	o.PortSecurityLldpSetting = &v
+}
+
+// GetPortSecurityMacLearningSetting returns the PortSecurityMacLearningSetting field value if set, zero value otherwise.
+func (o *LanProfileInfoOpenApiVO) GetPortSecurityMacLearningSetting() PortSecurityLearnModeVO {
+	if o == nil || IsNil(o.PortSecurityMacLearningSetting) {
+		var ret PortSecurityLearnModeVO
+		return ret
+	}
+	return *o.PortSecurityMacLearningSetting
+}
+
+// GetPortSecurityMacLearningSettingOk returns a tuple with the PortSecurityMacLearningSetting field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *LanProfileInfoOpenApiVO) GetPortSecurityMacLearningSettingOk() (*PortSecurityLearnModeVO, bool) {
+	if o == nil || IsNil(o.PortSecurityMacLearningSetting) {
+		return nil, false
+	}
+	return o.PortSecurityMacLearningSetting, true
+}
+
+// HasPortSecurityMacLearningSetting returns a boolean if a field has been set.
+func (o *LanProfileInfoOpenApiVO) HasPortSecurityMacLearningSetting() bool {
+	if o != nil && !IsNil(o.PortSecurityMacLearningSetting) {
+		return true
+	}
+
+	return false
+}
+
+// SetPortSecurityMacLearningSetting gets a reference to the given PortSecurityLearnModeVO and assigns it to the PortSecurityMacLearningSetting field.
+func (o *LanProfileInfoOpenApiVO) SetPortSecurityMacLearningSetting(v PortSecurityLearnModeVO) {
+	o.PortSecurityMacLearningSetting = &v
 }
 
 // GetProhibitModify returns the ProhibitModify field value if set, zero value otherwise.
@@ -1494,8 +1566,8 @@ func (o LanProfileInfoOpenApiVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.EsEnable) {
 		toSerialize["esEnable"] = o.EsEnable
 	}
-	if !IsNil(o.EsEnableTagBridgeVlanMap) {
-		toSerialize["esEnableTagBridgeVlanMap"] = o.EsEnableTagBridgeVlanMap
+	if !IsNil(o.EsEnableTaggedBridgeVlanMap) {
+		toSerialize["esEnableTaggedBridgeVlanMap"] = o.EsEnableTaggedBridgeVlanMap
 	}
 	if !IsNil(o.EsEnableTaggedNetworkIds) {
 		toSerialize["esEnableTaggedNetworkIds"] = o.EsEnableTaggedNetworkIds
@@ -1536,6 +1608,12 @@ func (o LanProfileInfoOpenApiVO) ToMap() (map[string]interface{}, error) {
 	toSerialize["networkTagsSetting"] = o.NetworkTagsSetting
 	toSerialize["poe"] = o.Poe
 	toSerialize["portIsolationEnable"] = o.PortIsolationEnable
+	if !IsNil(o.PortSecurityLldpSetting) {
+		toSerialize["portSecurityLldpSetting"] = o.PortSecurityLldpSetting
+	}
+	if !IsNil(o.PortSecurityMacLearningSetting) {
+		toSerialize["portSecurityMacLearningSetting"] = o.PortSecurityMacLearningSetting
+	}
 	if !IsNil(o.ProhibitModify) {
 		toSerialize["prohibitModify"] = o.ProhibitModify
 	}

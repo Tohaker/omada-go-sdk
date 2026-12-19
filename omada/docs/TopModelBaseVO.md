@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **Ip** | Pointer to **string** | Device IP | [optional] 
 **Mac** | Pointer to **string** | Device mac | [optional] 
 **Model** | Pointer to **string** | Device model | [optional] 
-**ModelType** | Pointer to **string** |  | [optional] 
+**ModelType** | Pointer to **string** | Device model type | [optional] 
 **ModelVersion** | Pointer to **string** | Device model version | [optional] 
 **PoePower** | Pointer to **int64** | POE power | [optional] 
 **Ratio** | Pointer to **int64** | Percent | [optional] 

@@ -4,10 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ApplicationId** | Pointer to **int32** | Application ID | [optional] 
-**ApplicationName** | Pointer to **string** | Application name | [optional] 
+**Application** | Pointer to **string** | Application name | [optional] 
+**ApplicationId** | Pointer to **int32** | The id of the application. This field will be removed in a future release; use id instead. | [optional] 
 **Description** | Pointer to **string** | Description of application | [optional] 
 **Family** | Pointer to **string** | Family of application | [optional] 
+**Id** | Pointer to **int32** | The id of the application, unified primary ID. | [optional] 
 
 ## Methods
 
@@ -27,6 +28,31 @@ will change when the set of required properties is changed
 NewApplicationEntityWithDefaults instantiates a new ApplicationEntity object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetApplication
+
+`func (o *ApplicationEntity) GetApplication() string`
+
+GetApplication returns the Application field if non-nil, zero value otherwise.
+
+### GetApplicationOk
+
+`func (o *ApplicationEntity) GetApplicationOk() (*string, bool)`
+
+GetApplicationOk returns a tuple with the Application field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetApplication
+
+`func (o *ApplicationEntity) SetApplication(v string)`
+
+SetApplication sets Application field to given value.
+
+### HasApplication
+
+`func (o *ApplicationEntity) HasApplication() bool`
+
+HasApplication returns a boolean if a field has been set.
 
 ### GetApplicationId
 
@@ -52,31 +78,6 @@ SetApplicationId sets ApplicationId field to given value.
 `func (o *ApplicationEntity) HasApplicationId() bool`
 
 HasApplicationId returns a boolean if a field has been set.
-
-### GetApplicationName
-
-`func (o *ApplicationEntity) GetApplicationName() string`
-
-GetApplicationName returns the ApplicationName field if non-nil, zero value otherwise.
-
-### GetApplicationNameOk
-
-`func (o *ApplicationEntity) GetApplicationNameOk() (*string, bool)`
-
-GetApplicationNameOk returns a tuple with the ApplicationName field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetApplicationName
-
-`func (o *ApplicationEntity) SetApplicationName(v string)`
-
-SetApplicationName sets ApplicationName field to given value.
-
-### HasApplicationName
-
-`func (o *ApplicationEntity) HasApplicationName() bool`
-
-HasApplicationName returns a boolean if a field has been set.
 
 ### GetDescription
 
@@ -127,6 +128,31 @@ SetFamily sets Family field to given value.
 `func (o *ApplicationEntity) HasFamily() bool`
 
 HasFamily returns a boolean if a field has been set.
+
+### GetId
+
+`func (o *ApplicationEntity) GetId() int32`
+
+GetId returns the Id field if non-nil, zero value otherwise.
+
+### GetIdOk
+
+`func (o *ApplicationEntity) GetIdOk() (*int32, bool)`
+
+GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetId
+
+`func (o *ApplicationEntity) SetId(v int32)`
+
+SetId sets Id field to given value.
+
+### HasId
+
+`func (o *ApplicationEntity) HasId() bool`
+
+HasId returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Exist** | Pointer to **bool** | Whether there exists devices that do not support the RadSec feature. | [optional] 
+**Exist** | Pointer to **bool** | Whether there exists devices that do not support the RadSec feature. true: Devices exist that do not support RadSec; false: No such devices exist. | [optional] 
 
 ## Methods
 

@@ -17,7 +17,7 @@ import (
 // checks if the ApWirelessUplink type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ApWirelessUplink{}
 
-// ApWirelessUplink Wireless uplink info
+// ApWirelessUplink struct for ApWirelessUplink
 type ApWirelessUplink struct {
 	// Uplink AP activity: (change of(downBytes+upBytes))/time
 	Activity *int64 `json:"activity,omitempty"`
@@ -29,6 +29,8 @@ type ApWirelessUplink struct {
 	DownPackets *int64 `json:"downPackets,omitempty"`
 	// Device IP.
 	Ip *string `json:"ip,omitempty"`
+	// Ipv6 address List
+	Ipv6List []string `json:"ipv6List,omitempty"`
 	// Device model.(Used to display the device model diagram)
 	Model *string `json:"model,omitempty"`
 	// Device model version.(Used to display the device model diagram)
@@ -238,6 +240,38 @@ func (o *ApWirelessUplink) HasIp() bool {
 // SetIp gets a reference to the given string and assigns it to the Ip field.
 func (o *ApWirelessUplink) SetIp(v string) {
 	o.Ip = &v
+}
+
+// GetIpv6List returns the Ipv6List field value if set, zero value otherwise.
+func (o *ApWirelessUplink) GetIpv6List() []string {
+	if o == nil || IsNil(o.Ipv6List) {
+		var ret []string
+		return ret
+	}
+	return o.Ipv6List
+}
+
+// GetIpv6ListOk returns a tuple with the Ipv6List field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ApWirelessUplink) GetIpv6ListOk() ([]string, bool) {
+	if o == nil || IsNil(o.Ipv6List) {
+		return nil, false
+	}
+	return o.Ipv6List, true
+}
+
+// HasIpv6List returns a boolean if a field has been set.
+func (o *ApWirelessUplink) HasIpv6List() bool {
+	if o != nil && !IsNil(o.Ipv6List) {
+		return true
+	}
+
+	return false
+}
+
+// SetIpv6List gets a reference to the given []string and assigns it to the Ipv6List field.
+func (o *ApWirelessUplink) SetIpv6List(v []string) {
+	o.Ipv6List = v
 }
 
 // GetModel returns the Model field value if set, zero value otherwise.
@@ -776,6 +810,9 @@ func (o ApWirelessUplink) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Ip) {
 		toSerialize["ip"] = o.Ip
+	}
+	if !IsNil(o.Ipv6List) {
+		toSerialize["ipv6List"] = o.Ipv6List
 	}
 	if !IsNil(o.Model) {
 		toSerialize["model"] = o.Model

@@ -4,13 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ArpCastEnable** | **bool** | Whether to enable ARP cast to unicast, which is disabled by default; true: enable, false: disable | 
-**ChannelUtil** | **int32** | This item indicates that when the channel utilization reaches the threshold, multicast will no longer be converted to unicast, the default threshold is 100, and the value should be within the range of 0-100. | 
-**FilterEnable** | **bool** | Whether to enable the multicast filter switch, which is disabled by default; true: enable, false: disable | 
-**FilterMode** | Pointer to **int32** | This item indicates the status of the filtering protocol, the lowest low bit indicates whether IGMP is enabled, the second low bit indicates whether MDNS is enabled, and the third low bit indicates whether Others is enabled; 1 means enable while 0 means disable. For example, 7(111) means that all are enabled, 1(001) means that only IGMP is enabled.  | [optional] 
-**Ipv6CastEnable** | **bool** | Whether to enable IPv6 multicast to unicast, which is enabled by default; true: enable, false: disable | 
+**ArpCastEnable** | **bool** | Whether to enable ARP cast to unicast, which is disabled by default; true: enabled, false: disabled. Required. | 
+**ChannelUtil** | **int32** | This item indicates that when the channel utilization reaches the threshold, multicast will no longer be converted to unicast, the default threshold is 100, and the value should be within the range of 0-100. Required. | 
+**FilterEnable** | **bool** | Whether to enable the multicast filter switch, which is disabled by default; true: enabled, false: disabled. Required. | 
+**FilterMode** | Pointer to **int32** | This item indicates the status of the filtering protocol, the lowest low bit indicates whether IGMP is enabled, the second low bit indicates whether MDNS is enabled, the third low bit indicates whether Others is enabled, and the fourth low bit indicates whether ND is enabled; 1 means enable while 0 means disable. For example, 15(1111) means that all are enabled, 1(0001) means that only IGMP is enabled.  | [optional] 
+**Ipv6CastEnable** | **bool** | Whether to enable IPv6 multicast to unicast, which is enabled by default; true: enabled, false: disabled. Required. | 
 **MacGroupId** | Pointer to **string** | This field represents MAC Group Profile ID. MAC Group Profile can be created using Create a new group profile interface, and MAC Group Profile ID can be obtained from Get group profile list by type interface. | [optional] 
-**MultiCastEnable** | **bool** | Whether to enable multicast to unicast, which is disabled by default; true: enable, false: disable | 
+**MultiCastEnable** | **bool** | Whether to enable multicast to unicast, which is disabled by default; true: enabled, false: disabled. Required. | 
 
 ## Methods
 

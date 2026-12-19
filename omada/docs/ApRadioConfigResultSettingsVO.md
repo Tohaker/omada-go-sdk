@@ -4,13 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ChannelSetting** | Pointer to [**ApConfigResultBaseSettingVO**](ApConfigResultBaseSettingVO.md) |  | [optional] 
-**ChannelRangeSetting** | Pointer to [**ApConfigResultBaseSettingVO**](ApConfigResultBaseSettingVO.md) |  | [optional] 
-**ChannelWidthSetting** | Pointer to [**ApConfigResultBaseSettingVO**](ApConfigResultBaseSettingVO.md) |  | [optional] 
-**FreqSetting** | Pointer to [**ApConfigResultBaseSettingVO**](ApConfigResultBaseSettingVO.md) |  | [optional] 
-**StatusSetting** | Pointer to [**ApConfigResultBaseSettingVO**](ApConfigResultBaseSettingVO.md) |  | [optional] 
-**TxPowerSetting** | Pointer to [**ApConfigResultBaseSettingVO**](ApConfigResultBaseSettingVO.md) |  | [optional] 
-**WirelessModeSetting** | Pointer to [**ApConfigResultBaseSettingVO**](ApConfigResultBaseSettingVO.md) |  | [optional] 
+**ChannelRangeSetting** | Pointer to [**ApConfigResultBaseSettingVO**](ApConfigResultBaseSettingVO.md) | channel range setting config result | [optional] 
+**ChannelSetting** | Pointer to [**ApConfigResultBaseSettingVO**](ApConfigResultBaseSettingVO.md) | channel setting config result | [optional] 
+**ChannelWidthSetting** | Pointer to [**ApConfigResultBaseSettingVO**](ApConfigResultBaseSettingVO.md) | channel width setting config result | [optional] 
+**FreqSetting** | Pointer to [**ApConfigResultBaseSettingVO**](ApConfigResultBaseSettingVO.md) | Freq setting config result | [optional] 
+**StatusSetting** | Pointer to [**ApConfigResultBaseSettingVO**](ApConfigResultBaseSettingVO.md) | status setting config result | [optional] 
+**TxPowerSetting** | Pointer to [**ApConfigResultBaseSettingVO**](ApConfigResultBaseSettingVO.md) | tx power setting config result | [optional] 
+**WirelessModeSetting** | Pointer to [**ApConfigResultBaseSettingVO**](ApConfigResultBaseSettingVO.md) | wireless mode setting config result | [optional] 
 
 ## Methods
 
@@ -30,31 +30,6 @@ will change when the set of required properties is changed
 NewApRadioConfigResultSettingsVOWithDefaults instantiates a new ApRadioConfigResultSettingsVO object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
-
-### GetChannelSetting
-
-`func (o *ApRadioConfigResultSettingsVO) GetChannelSetting() ApConfigResultBaseSettingVO`
-
-GetChannelSetting returns the ChannelSetting field if non-nil, zero value otherwise.
-
-### GetChannelSettingOk
-
-`func (o *ApRadioConfigResultSettingsVO) GetChannelSettingOk() (*ApConfigResultBaseSettingVO, bool)`
-
-GetChannelSettingOk returns a tuple with the ChannelSetting field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetChannelSetting
-
-`func (o *ApRadioConfigResultSettingsVO) SetChannelSetting(v ApConfigResultBaseSettingVO)`
-
-SetChannelSetting sets ChannelSetting field to given value.
-
-### HasChannelSetting
-
-`func (o *ApRadioConfigResultSettingsVO) HasChannelSetting() bool`
-
-HasChannelSetting returns a boolean if a field has been set.
 
 ### GetChannelRangeSetting
 
@@ -80,6 +55,31 @@ SetChannelRangeSetting sets ChannelRangeSetting field to given value.
 `func (o *ApRadioConfigResultSettingsVO) HasChannelRangeSetting() bool`
 
 HasChannelRangeSetting returns a boolean if a field has been set.
+
+### GetChannelSetting
+
+`func (o *ApRadioConfigResultSettingsVO) GetChannelSetting() ApConfigResultBaseSettingVO`
+
+GetChannelSetting returns the ChannelSetting field if non-nil, zero value otherwise.
+
+### GetChannelSettingOk
+
+`func (o *ApRadioConfigResultSettingsVO) GetChannelSettingOk() (*ApConfigResultBaseSettingVO, bool)`
+
+GetChannelSettingOk returns a tuple with the ChannelSetting field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetChannelSetting
+
+`func (o *ApRadioConfigResultSettingsVO) SetChannelSetting(v ApConfigResultBaseSettingVO)`
+
+SetChannelSetting sets ChannelSetting field to given value.
+
+### HasChannelSetting
+
+`func (o *ApRadioConfigResultSettingsVO) HasChannelSetting() bool`
+
+HasChannelSetting returns a boolean if a field has been set.
 
 ### GetChannelWidthSetting
 

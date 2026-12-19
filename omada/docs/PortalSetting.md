@@ -4,29 +4,30 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AuthTimeout** | [**AuthTimeoutSetting**](AuthTimeoutSetting.md) |  | 
+**AuthTimeout** | [**AuthTimeoutSetting**](AuthTimeoutSetting.md) | Portal auth timeout setting.Not null when auth type is [No Authentication, Simple Password, RADIUS Server]. | 
 **AuthType** | **int32** | Auth Type, should be a value as follows: &lt;br/&gt;0：No Authentication; 1：Simple Password;&lt;br/&gt;2: External RADIUS Server; 4：External Portal Server;&lt;br/&gt;11：Hotspot; 15: Ldap; 16: Social Login | 
+**Email** | Pointer to [**EmailSetting**](EmailSetting.md) | Email Portal setting, required when [authType] is 24. | [optional] 
 **Enable** | **bool** | Portal Enable | 
-**ExternalPortal** | Pointer to [**ExternalServerPortalSetting**](ExternalServerPortalSetting.md) |  | [optional] 
-**ExternalRadius** | Pointer to [**ExternalRadiusSetting**](ExternalRadiusSetting.md) |  | [optional] 
-**Google** | Pointer to [**GoogleOAuthSettingOpenApiVO**](GoogleOAuthSettingOpenApiVO.md) |  | [optional] 
-**Hotspot** | Pointer to [**HotspotSetting**](HotspotSetting.md) |  | [optional] 
-**HotspotRadius** | Pointer to [**HotspotRadiusSetting**](HotspotRadiusSetting.md) |  | [optional] 
+**ExternalPortal** | Pointer to [**ExternalServerPortalSetting**](ExternalServerPortalSetting.md) | External Server Portal setting, required when [authType] is 4. | [optional] 
+**ExternalRadius** | Pointer to [**ExternalRadiusSetting**](ExternalRadiusSetting.md) | External RADIUS Portal setting, required when [authType] is 2. | [optional] 
+**Google** | Pointer to [**GoogleOAuthSettingOpenApiVO**](GoogleOAuthSettingOpenApiVO.md) | Google OAuth setting, required when [authType] is 16 and social auth [enabledTypes] contains 17. | [optional] 
+**Hotspot** | Pointer to [**HotspotSetting**](HotspotSetting.md) | Hotspot enabled type setting, required when Parameter[authType] is 11. | [optional] 
+**HotspotRadius** | Pointer to [**HotspotRadiusSetting**](HotspotRadiusSetting.md) | Hotspot: RADIUS Portal setting, required when [authType] is 11 and hotspot [enabledTypes] contains 8. | [optional] 
 **HttpsRedirectEnable** | **bool** | With this option enabled, unauthenticated clients will be redirected to the Portal page when they are trying to browse HTTPS websites. | 
-**ImportedPortalPage** | Pointer to [**ImportedPortalPageOpenApiVO**](ImportedPortalPageOpenApiVO.md) |  | [optional] 
+**ImportedPortalPage** | Pointer to [**ImportedPortalPageOpenApiVO**](ImportedPortalPageOpenApiVO.md) | Imported portal page, required when parameter [pageType] is 2 | [optional] 
 **LandingPage** | **int32** | LandingPage enum: 1: Redirect to the original URL, 2: Redirect to Promotional URL, 3: Redirect to Logout Page. &lt;br/&gt;With The Original URL selected, clients are directed to the URL they request for after they pass Portal authentication. &lt;br/&gt;With The Promotional URL selected, clients are directed to the specified URL here after they pass Portal authentication. &lt;br/&gt;With The Logout Page selected, clients are directed to the Portal Logout Page after they pass Portal authentication.  | 
 **LandingUrl** | Pointer to **string** | If Parameter [landingPage] is 2(Redirect to Promotional URL),this Parameter is requested. | [optional] 
 **LandingUrlScheme** | Pointer to **string** | If Parameter [landingPage] is 2(Redirect to Promotional URL),this Parameter is requested, content is http or https. | [optional] 
-**Ldap** | Pointer to [**LdapSetting**](LdapSetting.md) |  | [optional] 
+**Ldap** | Pointer to [**LdapSetting**](LdapSetting.md) | LDAP Portal setting, required when [authType] is 15. | [optional] 
 **Name** | **string** | Portal Name, should contain 1 to 128 characters | 
 **NetworkList** | Pointer to **[]string** | Lan network ID list bound with this Portal. LAN Network can be created using &#39;Create LAN network&#39; (&#39;Create LAN network template&#39;) interface, and LAN Network ID can be obtained from &#39;Get LAN network list&#39; (&#39;Get LAN network template list&#39;) interface | [optional] 
-**NoAuth** | Pointer to [**NoAuthSetting**](NoAuthSetting.md) |  | [optional] 
+**NoAuth** | Pointer to [**NoAuthSetting**](NoAuthSetting.md) | No Auth Portal setting, required when Parameter[authType] is 0. | [optional] 
 **PageType** | Pointer to **int32** | Page type, should be a value as follows: 1: Use default page, 2: use uploaded page. When [pageType] is null, it defaults to 1 | [optional] 
-**PortalCustomize** | Pointer to [**PortalCustomizeOpenApiVO**](PortalCustomizeOpenApiVO.md) |  | [optional] 
+**PortalCustomize** | Pointer to [**PortalCustomizeOpenApiVO**](PortalCustomizeOpenApiVO.md) | Portal Customize, required when parameter [pageType] is 1 or null | [optional] 
 **PortalFormId** | Pointer to **string** | Portal form ID, required when [authType] is 11 and hotspot [enabledTypes] contains 12. | [optional] 
-**SimplePassword** | Pointer to [**SimplePasswordSetting**](SimplePasswordSetting.md) |  | [optional] 
-**Sms** | Pointer to [**SmsSetting**](SmsSetting.md) |  | [optional] 
-**SocialLogin** | Pointer to [**SocialLoginSettingOpenApiVO**](SocialLoginSettingOpenApiVO.md) |  | [optional] 
+**SimplePassword** | Pointer to [**SimplePasswordSetting**](SimplePasswordSetting.md) | Simple Password Portal setting, required when Parameter[authType] is 1. | [optional] 
+**Sms** | Pointer to [**SmsSetting**](SmsSetting.md) | Hotspot: SMS Portal setting, required when [authType] is 11 and hotspot [enabledTypes] contains 6. | [optional] 
+**SocialLogin** | Pointer to [**SocialLoginSettingOpenApiVO**](SocialLoginSettingOpenApiVO.md) | Social login setting, required when Parameter[authType] is 16. Should be a value as follows:&lt;br/&gt;17: Google | [optional] 
 **SsidList** | Pointer to **[]string** | SSID ID list bound with this Portal. SSID can be created using &#39;Create new SSID&#39; (&#39;Create new SSID template&#39;) interface, and SSID ID can be obtained from &#39;Get SSID list&#39; (&#39;Get SSID template list&#39;) interface | [optional] 
 
 ## Methods
@@ -87,6 +88,31 @@ and a boolean to check if the value has been set.
 
 SetAuthType sets AuthType field to given value.
 
+
+### GetEmail
+
+`func (o *PortalSetting) GetEmail() EmailSetting`
+
+GetEmail returns the Email field if non-nil, zero value otherwise.
+
+### GetEmailOk
+
+`func (o *PortalSetting) GetEmailOk() (*EmailSetting, bool)`
+
+GetEmailOk returns a tuple with the Email field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEmail
+
+`func (o *PortalSetting) SetEmail(v EmailSetting)`
+
+SetEmail sets Email field to given value.
+
+### HasEmail
+
+`func (o *PortalSetting) HasEmail() bool`
+
+HasEmail returns a boolean if a field has been set.
 
 ### GetEnable
 

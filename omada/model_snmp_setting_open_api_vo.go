@@ -23,7 +23,7 @@ var _ MappedNullable = &SnmpSettingOpenApiVO{}
 type SnmpSettingOpenApiVO struct {
 	// Authentication Mode should be a value as follows: 1: MD5; 2: SHA. When Security Level is AuthNoPriv or AuthPriv, this field is required
 	AuthMode *int32 `json:"authMode,omitempty"`
-	// Community string, valid when parameter [snmpV1V2CEnable] is true. The communityString should contain at least 10 characters, using a combination of numbers, letters or special characters.  The communityString should not contain consecutive identical characters.
+	// Community string, required and valid when parameter [snmpV1V2CEnable] is true. The communityString should contain at least 10 characters, using a combination of numbers, letters or special characters.  Symbols `~!@#$%^&*()_-+={}[]:;'|<>,./ are supported.The communityString should not contain consecutive identical characters.
 	CommunityString *string `json:"communityString,omitempty"`
 	// Contact
 	Contact *string `json:"contact,omitempty"`

@@ -5,8 +5,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **SkipConfirm** | **bool** | skipConfirm indicates whether to skip the query of \&quot;#&#39;s conflict\&quot; of voip device settings. false: Not to skip the query. true: Skip the query and the device will give priority to the \&quot;end with #\&quot; configuration.  | 
-**TelephoneNumberAdvancedSetting** | Pointer to [**TelephoneNumberAdvancedSettingApOpenApiVO**](TelephoneNumberAdvancedSettingApOpenApiVO.md) |  | [optional] 
-**VoipDeviceApConfiguration** | Pointer to [**VoipDeviceApConfigurationOpenApiVO**](VoipDeviceApConfigurationOpenApiVO.md) |  | [optional] 
+**TelephoneNumberAdvancedSetting** | Pointer to [**TelephoneNumberAdvancedSettingApOpenApiVO**](TelephoneNumberAdvancedSettingApOpenApiVO.md) | Advanced settings. | [optional] 
+**VoipDeviceConfiguration** | Pointer to [**VoipDeviceApConfigurationOpenApiVO**](VoipDeviceApConfigurationOpenApiVO.md) | Telephony settings. | [optional] 
 
 ## Methods
 
@@ -72,30 +72,30 @@ SetTelephoneNumberAdvancedSetting sets TelephoneNumberAdvancedSetting field to g
 
 HasTelephoneNumberAdvancedSetting returns a boolean if a field has been set.
 
-### GetVoipDeviceApConfiguration
+### GetVoipDeviceConfiguration
 
-`func (o *ModifyVoipDeviceApSettingEntity) GetVoipDeviceApConfiguration() VoipDeviceApConfigurationOpenApiVO`
+`func (o *ModifyVoipDeviceApSettingEntity) GetVoipDeviceConfiguration() VoipDeviceApConfigurationOpenApiVO`
 
-GetVoipDeviceApConfiguration returns the VoipDeviceApConfiguration field if non-nil, zero value otherwise.
+GetVoipDeviceConfiguration returns the VoipDeviceConfiguration field if non-nil, zero value otherwise.
 
-### GetVoipDeviceApConfigurationOk
+### GetVoipDeviceConfigurationOk
 
-`func (o *ModifyVoipDeviceApSettingEntity) GetVoipDeviceApConfigurationOk() (*VoipDeviceApConfigurationOpenApiVO, bool)`
+`func (o *ModifyVoipDeviceApSettingEntity) GetVoipDeviceConfigurationOk() (*VoipDeviceApConfigurationOpenApiVO, bool)`
 
-GetVoipDeviceApConfigurationOk returns a tuple with the VoipDeviceApConfiguration field if it's non-nil, zero value otherwise
+GetVoipDeviceConfigurationOk returns a tuple with the VoipDeviceConfiguration field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetVoipDeviceApConfiguration
+### SetVoipDeviceConfiguration
 
-`func (o *ModifyVoipDeviceApSettingEntity) SetVoipDeviceApConfiguration(v VoipDeviceApConfigurationOpenApiVO)`
+`func (o *ModifyVoipDeviceApSettingEntity) SetVoipDeviceConfiguration(v VoipDeviceApConfigurationOpenApiVO)`
 
-SetVoipDeviceApConfiguration sets VoipDeviceApConfiguration field to given value.
+SetVoipDeviceConfiguration sets VoipDeviceConfiguration field to given value.
 
-### HasVoipDeviceApConfiguration
+### HasVoipDeviceConfiguration
 
-`func (o *ModifyVoipDeviceApSettingEntity) HasVoipDeviceApConfiguration() bool`
+`func (o *ModifyVoipDeviceApSettingEntity) HasVoipDeviceConfiguration() bool`
 
-HasVoipDeviceApConfiguration returns a boolean if a field has been set.
+HasVoipDeviceConfiguration returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

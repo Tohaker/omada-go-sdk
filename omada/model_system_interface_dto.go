@@ -19,7 +19,7 @@ import (
 // checks if the SystemInterfaceDTO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SystemInterfaceDTO{}
 
-// SystemInterfaceDTO Management System Interfaces.
+// SystemInterfaceDTO struct for SystemInterfaceDTO
 type SystemInterfaceDTO struct {
 	// Management System Interface ID, its value should be within the range of 0-3.
 	InterfaceId *int32 `json:"interfaceId,omitempty"`

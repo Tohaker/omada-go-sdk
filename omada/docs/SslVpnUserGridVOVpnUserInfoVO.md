@@ -4,15 +4,15 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Available** | Pointer to **int32** |  | [optional] 
+**Available** | Pointer to **int32** | Number of unexpired items. | [optional] 
 **CurrentPage** | Pointer to **int32** | Current page number. | [optional] 
 **CurrentSize** | Pointer to **int32** | Number of entries per page. | [optional] 
-**Data** | Pointer to [**[]VpnUserInfoVO**](VpnUserInfoVO.md) |  | [optional] 
-**Expired** | Pointer to **int32** |  | [optional] 
-**SslVpnMaxConUserNum** | Pointer to **int32** |  | [optional] 
-**SubnetsLimitSize** | Pointer to **int32** |  | [optional] 
-**Total** | Pointer to **int32** |  | [optional] 
-**TotalRows** | Pointer to **int64** | Total rows of all items. | [optional] 
+**Data** | Pointer to [**[]VpnUserInfoVO**](VpnUserInfoVO.md) | Items on the current page. | [optional] 
+**Expired** | Pointer to **int32** | Number of expired items. | [optional] 
+**SslVpnMaxConUserNum** | Pointer to **int32** | Maximum number of concurrent users supported. | [optional] 
+**SubnetsLimitSize** | Pointer to **int32** | Limit on the number of subnets in user. | [optional] 
+**Total** | Pointer to **int32** | Number of total items. | [optional] 
+**TotalRows** | Pointer to **int64** | The data depends on filters.valid, 0: equal to total, 1: equal to available, 2: equal to expired. | [optional] 
 
 ## Methods
 

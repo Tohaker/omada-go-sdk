@@ -5,10 +5,10 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Description** | Pointer to **string** | The description of static routing. It may contain 0 to 128 characters, including digits (0–9), uppercase and lowercase letters (A–Z, a–z), spaces, and -_@:/.+# . | [optional] 
-**Destinations** | **[]string** | IP address/SubNet, up to 16 entries are allowed for the destinations list. | 
+**Destinations** | **[]string** | IP address/SubNet, up to 16 entries are allowed for the destinations list. When ipVersion is 0, each entry should be an IPv4 subnet (prefix length 0-32), like 192.168.0.0/24; when ipVersion is 1, each entry should be an IPv6 subnet (prefix length 0-128), like 2001:db8::/64. Duplicate entries are not allowed. | 
 **Distance** | **int32** | Distance should be within the range of 1–255. | 
 **IpVersion** | **int32** | The IP Version of class rule should be a value as follows: 0: IPv4; 1: IPv6. | 
-**NextHopIp** | **string** | NextHopIp | 
+**NextHopIp** | **string** | Next hop IP. It should be an IPv4 address when ipVersion is 0, and an IPv6 address when ipVersion is 1. | 
 **NextHopVrfId** | Pointer to **string** | NextHopVrfId | [optional] 
 **Status** | **bool** | StaticRouting status | 
 **VrfId** | Pointer to **string** | VrfId | [optional] 

@@ -19,7 +19,7 @@ import (
 // checks if the IptvDslOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &IptvDslOpenApiVO{}
 
-// IptvDslOpenApiVO Configurations that appear only when DSL WAN port is selected.
+// IptvDslOpenApiVO struct for IptvDslOpenApiVO
 type IptvDslOpenApiVO struct {
 	// IP Phone VCI should be a number between 0 and 35535.
 	IpPhoneVci *int32 `json:"ipPhoneVci,omitempty"`

@@ -17,7 +17,7 @@ import (
 // checks if the PortStatVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &PortStatVO{}
 
-// PortStatVO Port total traffic map
+// PortStatVO struct for PortStatVO
 type PortStatVO struct {
 	// Total traffic of the port, in bytes
 	All *int64 `json:"all,omitempty"`

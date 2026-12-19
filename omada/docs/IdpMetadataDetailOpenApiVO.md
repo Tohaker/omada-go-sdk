@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **Description** | Pointer to **string** | Description. | [optional] 
 **EntityId** | Pointer to **string** | The IdP entity ID which must be unique in same Omadac. | [optional] 
 **EntityUrl** | Pointer to **string** | Entity url. | [optional] 
-**IdpId** | Pointer to **string** | IdP ID(resource ID). | [optional] 
+**Id** | Pointer to **string** | IdP ID(resource ID). | [optional] 
 **LoginUrl** | Pointer to **string** | Login url. | [optional] 
 **Name** | Pointer to **string** | IdP name. | [optional] 
 **SignOnUrl** | Pointer to **string** | Sign On url. | [optional] 
@@ -107,30 +107,30 @@ SetEntityUrl sets EntityUrl field to given value.
 
 HasEntityUrl returns a boolean if a field has been set.
 
-### GetIdpId
+### GetId
 
-`func (o *IdpMetadataDetailOpenApiVO) GetIdpId() string`
+`func (o *IdpMetadataDetailOpenApiVO) GetId() string`
 
-GetIdpId returns the IdpId field if non-nil, zero value otherwise.
+GetId returns the Id field if non-nil, zero value otherwise.
 
-### GetIdpIdOk
+### GetIdOk
 
-`func (o *IdpMetadataDetailOpenApiVO) GetIdpIdOk() (*string, bool)`
+`func (o *IdpMetadataDetailOpenApiVO) GetIdOk() (*string, bool)`
 
-GetIdpIdOk returns a tuple with the IdpId field if it's non-nil, zero value otherwise
+GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetIdpId
+### SetId
 
-`func (o *IdpMetadataDetailOpenApiVO) SetIdpId(v string)`
+`func (o *IdpMetadataDetailOpenApiVO) SetId(v string)`
 
-SetIdpId sets IdpId field to given value.
+SetId sets Id field to given value.
 
-### HasIdpId
+### HasId
 
-`func (o *IdpMetadataDetailOpenApiVO) HasIdpId() bool`
+`func (o *IdpMetadataDetailOpenApiVO) HasId() bool`
 
-HasIdpId returns a boolean if a field has been set.
+HasId returns a boolean if a field has been set.
 
 ### GetLoginUrl
 

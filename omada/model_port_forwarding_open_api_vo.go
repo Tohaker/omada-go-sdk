@@ -33,7 +33,7 @@ type PortForwardingOpenApiVO struct {
 	InternalIp *string `json:"internalIp,omitempty"`
 	// Internal Port.
 	InternalPort *string `json:"internalPort,omitempty"`
-	// Displays the duration of the UPnP port forwarding in seconds.
+	// Displays the duration of the UPnP port forwarding in seconds. Unit: second.
 	LeaseDuration *int64 `json:"leaseDuration,omitempty"`
 	// If the field from is 1,limitedAddresses includes limited addresses.
 	LimitedAddresses []string `json:"limitedAddresses,omitempty"`

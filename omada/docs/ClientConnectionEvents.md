@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Attributes** | Pointer to **map[string]string** | Client connect event attributes map, such as [{dev_mac}:{AA-BB-CC-DD-EE-FF}]. | [optional] 
+**Attributes** | Pointer to **map[string]string** | Client connect event attributes. The map key is the attribute name (for example dev_mac), and the map value is the attribute value. | [optional] 
 **Content** | Pointer to **string** | Client connect event description, such as: Connected to [ap:{dev_mac}] with SSID {ssid_name}. | [optional] 
 **EventType** | Pointer to **int32** | Event type should be a value as follows: &lt;br/&gt;0: CONNECT_WIRELESS // Connected to [ap:{dev_mac}] with SSID {ssid_name}; &lt;br/&gt;1: DISCONNECT_WIRELESS // Disconnected from [ap:{dev_mac}]; &lt;br/&gt;2: ROAMING // Roaming from [ap:{old_dev_mac}] to [ap:{dev_mac}]; &lt;br/&gt;3: BLOCK_WIRELESS // Blocked by admin {admin_name}; &lt;br/&gt;100: CONNECT_WIRED // Connected to [{dev_type}:{dev_mac}]; &lt;br/&gt;101: DISCONNECT_WIRED // Disconnected from [{dev_type}:{dev_mac}]; &lt;br/&gt;102: BLOCK_WIRED // Blocked by admin {admin_name}; &lt;br/&gt;200: AUTH_SUCCESS // Authorized by {auth_type} with {username}; &lt;br/&gt;201: AUTH_FAIL // Failed Authorized by {auth_type} with {username}; &lt;br/&gt;202: UNBLOCK // Unblocked by admin {admin_name}; | [optional] 
 **Time** | Pointer to **int64** | Event timestamp, unit: millisecond. | [optional] 

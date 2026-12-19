@@ -1,16 +1,19 @@
 # IntelliRecoverDeviceAPI
 
-All URIs are relative to *https://use1-omada-northbound.tplinkcloud.com*
+All URIs are relative to *http://localhost:8088*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**AddMonitorDevices**](IntelliRecoverDeviceAPI.md#addmonitordevices) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/monitor-device/add | Add device into intelli recover device list
+[**BatchDeleteMonitorDevices**](IntelliRecoverDeviceAPI.md#batchdeletemonitordevices) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/monitor-device/batch-delete | Batch delete existing intelli recover devices
+[**CreateAutoSetting**](IntelliRecoverDeviceAPI.md#createautosetting) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/intelli-recover/auto-setting | Modify intelli recover setting
+[**CreateMonitorDevice**](IntelliRecoverDeviceAPI.md#createmonitordevice) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/monitor-device | Add device into intelli recover device list
 [**DeleteMonitorDevices**](IntelliRecoverDeviceAPI.md#deletemonitordevices) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/monitor-device/delete | Delete the intelli recover device
 [**GetEligibleDeviceList**](IntelliRecoverDeviceAPI.md#geteligibledevicelist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/monitor-device/eligible-device-grids | Obtain the list of devices that can be monitored
 [**GetGridMonitorDevice**](IntelliRecoverDeviceAPI.md#getgridmonitordevice) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/monitor-device/grids | Get the intelli recover device list
 [**GetIntelliRecoverSetting**](IntelliRecoverDeviceAPI.md#getintellirecoversetting) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/intelli-recover/auto-setting/config | Get intelli recover setting
 [**ModifyIntelliRecoverSetting**](IntelliRecoverDeviceAPI.md#modifyintellirecoversetting) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/intelli-recover/auto-setting/modify | Modify intelli recover setting
-[**RebootDeviceUplinkPoe**](IntelliRecoverDeviceAPI.md#rebootdeviceuplinkpoe) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/monitor-device/reboot-uplink-poe | Reboot the device uplinkDevice poe
+[**RebootDeviceUplinkPoe**](IntelliRecoverDeviceAPI.md#rebootdeviceuplinkpoe) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/monitor-device/reboot-uplink-poe | Reboot the device uplinkDevice PoE
 [**VerifyMonitorDevice**](IntelliRecoverDeviceAPI.md#verifymonitordevice) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/monitor-device/verify | Verify if the device is allowed to be monitored
 
 
@@ -64,6 +67,231 @@ Name | Type | Description  | Notes
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiAddMonitorDevicesRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **addMonitorDeviceList** | [**AddMonitorDeviceList**](AddMonitorDeviceList.md) |  | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## BatchDeleteMonitorDevices
+
+> OperationResponseWithoutResult BatchDeleteMonitorDevices(ctx, omadacId, siteId).DeleteIntelliRecoverDevice(deleteIntelliRecoverDevice).Execute()
+
+Batch delete existing intelli recover devices
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	deleteIntelliRecoverDevice := *openapiclient.NewDeleteIntelliRecoverDevice() // DeleteIntelliRecoverDevice | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.IntelliRecoverDeviceAPI.BatchDeleteMonitorDevices(context.Background(), omadacId, siteId).DeleteIntelliRecoverDevice(deleteIntelliRecoverDevice).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `IntelliRecoverDeviceAPI.BatchDeleteMonitorDevices``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `BatchDeleteMonitorDevices`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `IntelliRecoverDeviceAPI.BatchDeleteMonitorDevices`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiBatchDeleteMonitorDevicesRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **deleteIntelliRecoverDevice** | [**DeleteIntelliRecoverDevice**](DeleteIntelliRecoverDevice.md) |  | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## CreateAutoSetting
+
+> OperationResponseWithoutResult CreateAutoSetting(ctx, omadacId, siteId).IntelliRecoverSetting(intelliRecoverSetting).Execute()
+
+Modify intelli recover setting
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	intelliRecoverSetting := *openapiclient.NewIntelliRecoverSetting() // IntelliRecoverSetting | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.IntelliRecoverDeviceAPI.CreateAutoSetting(context.Background(), omadacId, siteId).IntelliRecoverSetting(intelliRecoverSetting).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `IntelliRecoverDeviceAPI.CreateAutoSetting``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CreateAutoSetting`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `IntelliRecoverDeviceAPI.CreateAutoSetting`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateAutoSettingRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **intelliRecoverSetting** | [**IntelliRecoverSetting**](IntelliRecoverSetting.md) |  | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## CreateMonitorDevice
+
+> OperationResponseWithoutResult CreateMonitorDevice(ctx, omadacId, siteId).AddMonitorDeviceList(addMonitorDeviceList).Execute()
+
+Add device into intelli recover device list
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	addMonitorDeviceList := *openapiclient.NewAddMonitorDeviceList() // AddMonitorDeviceList | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.IntelliRecoverDeviceAPI.CreateMonitorDevice(context.Background(), omadacId, siteId).AddMonitorDeviceList(addMonitorDeviceList).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `IntelliRecoverDeviceAPI.CreateMonitorDevice``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CreateMonitorDevice`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `IntelliRecoverDeviceAPI.CreateMonitorDevice`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateMonitorDeviceRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
@@ -186,10 +414,10 @@ import (
 )
 
 func main() {
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -219,10 +447,10 @@ Other parameters are passed through a pointer to a apiGetEligibleDeviceListReque
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
 
 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -263,10 +491,10 @@ import (
 )
 
 func main() {
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -296,10 +524,10 @@ Other parameters are passed through a pointer to a apiGetGridMonitorDeviceReques
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
 
 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -471,7 +699,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult RebootDeviceUplinkPoe(ctx, omadacId, siteId).MonitorDevice(monitorDevice).Execute()
 
-Reboot the device uplinkDevice poe
+Reboot the device uplinkDevice PoE
 
 
 

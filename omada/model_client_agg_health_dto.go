@@ -17,15 +17,15 @@ import (
 // checks if the ClientAggHealthDTO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ClientAggHealthDTO{}
 
-// ClientAggHealthDTO Client Health
+// ClientAggHealthDTO struct for ClientAggHealthDTO
 type ClientAggHealthDTO struct {
-	// The Quantity of Fair Clients
+	// Number of clients with fair health.
 	Fair *int32 `json:"fair,omitempty"`
-	// The Quantity of Good Clients
+	// Number of clients with good health.
 	Good *int32 `json:"good,omitempty"`
-	// The Quantity of noData Clients
+	// Number of clients without health data.
 	NoData *int32 `json:"noData,omitempty"`
-	// The Quantity of Poor Clients
+	// Number of clients with poor health.
 	Poor *int32 `json:"poor,omitempty"`
 }
 

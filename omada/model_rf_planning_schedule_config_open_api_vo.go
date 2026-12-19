@@ -21,7 +21,8 @@ var _ MappedNullable = &RFPlanningScheduleConfigOpenApiVO{}
 
 // RFPlanningScheduleConfigOpenApiVO struct for RFPlanningScheduleConfigOpenApiVO
 type RFPlanningScheduleConfigOpenApiVO struct {
-	Occurrence *Occurrence `json:"Occurrence,omitempty"`
+	// The optimization schedule function is temporarily offline.
+	Occurrence BaseScheduleTimeOpenApiVO `json:"occurrence"`
 	// Whether by WLAN Optimization schedule. The optimization schedule function is temporarily offline.
 	ScheduleEnable bool `json:"scheduleEnable"`
 }
@@ -32,8 +33,9 @@ type _RFPlanningScheduleConfigOpenApiVO RFPlanningScheduleConfigOpenApiVO
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewRFPlanningScheduleConfigOpenApiVO(scheduleEnable bool) *RFPlanningScheduleConfigOpenApiVO {
+func NewRFPlanningScheduleConfigOpenApiVO(occurrence BaseScheduleTimeOpenApiVO, scheduleEnable bool) *RFPlanningScheduleConfigOpenApiVO {
 	this := RFPlanningScheduleConfigOpenApiVO{}
+	this.Occurrence = occurrence
 	this.ScheduleEnable = scheduleEnable
 	return &this
 }
@@ -46,36 +48,28 @@ func NewRFPlanningScheduleConfigOpenApiVOWithDefaults() *RFPlanningScheduleConfi
 	return &this
 }
 
-// GetOccurrence returns the Occurrence field value if set, zero value otherwise.
-func (o *RFPlanningScheduleConfigOpenApiVO) GetOccurrence() Occurrence {
-	if o == nil || IsNil(o.Occurrence) {
-		var ret Occurrence
+// GetOccurrence returns the Occurrence field value
+func (o *RFPlanningScheduleConfigOpenApiVO) GetOccurrence() BaseScheduleTimeOpenApiVO {
+	if o == nil {
+		var ret BaseScheduleTimeOpenApiVO
 		return ret
 	}
-	return *o.Occurrence
+
+	return o.Occurrence
 }
 
-// GetOccurrenceOk returns a tuple with the Occurrence field value if set, nil otherwise
+// GetOccurrenceOk returns a tuple with the Occurrence field value
 // and a boolean to check if the value has been set.
-func (o *RFPlanningScheduleConfigOpenApiVO) GetOccurrenceOk() (*Occurrence, bool) {
-	if o == nil || IsNil(o.Occurrence) {
+func (o *RFPlanningScheduleConfigOpenApiVO) GetOccurrenceOk() (*BaseScheduleTimeOpenApiVO, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Occurrence, true
+	return &o.Occurrence, true
 }
 
-// HasOccurrence returns a boolean if a field has been set.
-func (o *RFPlanningScheduleConfigOpenApiVO) HasOccurrence() bool {
-	if o != nil && !IsNil(o.Occurrence) {
-		return true
-	}
-
-	return false
-}
-
-// SetOccurrence gets a reference to the given Occurrence and assigns it to the Occurrence field.
-func (o *RFPlanningScheduleConfigOpenApiVO) SetOccurrence(v Occurrence) {
-	o.Occurrence = &v
+// SetOccurrence sets field value
+func (o *RFPlanningScheduleConfigOpenApiVO) SetOccurrence(v BaseScheduleTimeOpenApiVO) {
+	o.Occurrence = v
 }
 
 // GetScheduleEnable returns the ScheduleEnable field value
@@ -112,9 +106,7 @@ func (o RFPlanningScheduleConfigOpenApiVO) MarshalJSON() ([]byte, error) {
 
 func (o RFPlanningScheduleConfigOpenApiVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Occurrence) {
-		toSerialize["Occurrence"] = o.Occurrence
-	}
+	toSerialize["occurrence"] = o.Occurrence
 	toSerialize["scheduleEnable"] = o.ScheduleEnable
 	return toSerialize, nil
 }
@@ -124,6 +116,7 @@ func (o *RFPlanningScheduleConfigOpenApiVO) UnmarshalJSON(data []byte) (err erro
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
+		"occurrence",
 		"scheduleEnable",
 	}
 

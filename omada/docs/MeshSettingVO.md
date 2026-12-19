@@ -4,11 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AutoFailoverEnable** | Pointer to **bool** | Whether to enable auto failover | [optional] 
-**DefGatewayEnable** | Pointer to **bool** | Connectivity detection, parameter defGatewayEnable should be a value as follows: true: Auto(Recommended) ; false: Customer IP | [optional] 
-**FullSector** | Pointer to **bool** | Whether to enable full-sector DFS | [optional] 
+**AutoFailoverEnable** | Pointer to **bool** | Whether to enable auto failover. true: automatic failover is enabled; false: automatic failover is disabled. | [optional] 
+**DefGatewayEnable** | Pointer to **bool** | Connectivity detection mode. Supported values: true: Automatic (recommended); false: Customer IP. | [optional] 
+**FullSector** | Pointer to **bool** | Whether to enable full-sector DFS. true: full-sector DFS is enabled; false: full-sector DFS is disabled. | [optional] 
 **Gateway** | Pointer to **string** | Customer IP | [optional] 
-**MeshEnable** | **bool** | Whether to enable mesh | 
+**MeshEnable** | **bool** | Whether to enable mesh. true: mesh is enabled; false: mesh is disabled. Required. | 
 
 ## Methods
 

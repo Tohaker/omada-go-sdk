@@ -17,7 +17,7 @@ import (
 // checks if the DhcpIpSettingEntity type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &DhcpIpSettingEntity{}
 
-// DhcpIpSettingEntity DHCP IP setting
+// DhcpIpSettingEntity struct for DhcpIpSettingEntity
 type DhcpIpSettingEntity struct {
 	// Reserved IP address
 	DhcpIp *string `json:"dhcpIp,omitempty"`

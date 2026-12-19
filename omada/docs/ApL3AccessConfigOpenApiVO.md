@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Enable** | Pointer to **bool** | Whether to enable the EAP L3 Accessibility setting. | [optional] 
-**SupportL3Access** | Pointer to **bool** | Whether the L3Access function is supported. | [optional] 
+**Enable** | Pointer to **bool** | true: The EAP L3 Accessibility setting is enabled; false: The EAP L3 Accessibility setting is disabled. | [optional] 
+**SupportL3Access** | Pointer to **bool** | true: The AP supports the L3 Access function; false: The AP does not support the L3 Access function. | [optional] 
 
 ## Methods
 

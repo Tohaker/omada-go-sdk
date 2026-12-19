@@ -23,9 +23,26 @@ import (
 type FormAuthDataAPI interface {
 
 	/*
+	BatchDeleteSelectedFormAuthResults Batch delete selected authentication survey results for given surveyId
+
+	Batch delete selected authentication survey results in a site with given omadacId, siteId, surveyId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param surveyId Auth survey ID
+	@return FormAuthDataAPIBatchDeleteSelectedFormAuthResultsRequest
+	*/
+	BatchDeleteSelectedFormAuthResults(ctx context.Context, omadacId string, siteId string, surveyId string) FormAuthDataAPIBatchDeleteSelectedFormAuthResultsRequest
+
+	// BatchDeleteSelectedFormAuthResultsExecute executes the request
+	//  @return OperationResponseWithoutResult
+	BatchDeleteSelectedFormAuthResultsExecute(r FormAuthDataAPIBatchDeleteSelectedFormAuthResultsRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
 	CreateAuthForm Create a new authentication survey
 
-	Create a authentication survey in a site with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-42050  -  The number of created surveys is up to the limit.<br/>-42051  -  The survey name already exists.<br/>-42052  -  The number of questions in this survey is up to the limit.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+	Create a authentication survey in a site with the given params. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-42050  -  The number of created surveys is up to the limit.<br/>-42051  -  The survey name already exists.<br/>-42052  -  The number of questions in this survey is up to the limit.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -41,7 +58,7 @@ type FormAuthDataAPI interface {
 	/*
 	DeleteAuthForm Delete an existing authentication survey
 
-	Delete an existing authentication survey by the given omadacId, siteId, surveyId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-42054  -  The survey does not exist.<br/>-42057  -  The survey is in use, and you cannot edit or delete it.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+	Delete an existing authentication survey by the given omadacId, siteId, surveyId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-42054  -  The survey does not exist.<br/>-42057  -  The survey is in use, and you cannot edit or delete it.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -58,7 +75,7 @@ type FormAuthDataAPI interface {
 	/*
 	DeleteFormAuthResult Delete an authentication survey result for given surveyResultId
 
-	Delete an authentication survey result in a site with given omadacId, siteId, surveyResultId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify
+	Delete an authentication survey result in a site with given omadacId, siteId, surveyResultId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -75,24 +92,27 @@ type FormAuthDataAPI interface {
 	/*
 	DeleteSelectedFormAuthResult Delete selected authentication survey results for given surveyId
 
-	Delete selected authentication survey results in a site with given omadacId, siteId, surveyId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify
+	Deprecated delete path; use the batch-delete endpoint.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param surveyId Survey authentication ID
+	@param surveyId Auth survey ID
 	@return FormAuthDataAPIDeleteSelectedFormAuthResultRequest
+
+	Deprecated
 	*/
 	DeleteSelectedFormAuthResult(ctx context.Context, omadacId string, siteId string, surveyId string) FormAuthDataAPIDeleteSelectedFormAuthResultRequest
 
 	// DeleteSelectedFormAuthResultExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	DeleteSelectedFormAuthResultExecute(r FormAuthDataAPIDeleteSelectedFormAuthResultRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	ExportAuthForms Export the Form Authentication Result List
+	ExportAuthForms Export the Form authentication result list
 
-	Export the Form Authentication Result List.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only
+	Export the Form Authentication Result List. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -103,13 +123,13 @@ type FormAuthDataAPI interface {
 	ExportAuthForms(ctx context.Context, omadacId string, siteId string, formId string) FormAuthDataAPIExportAuthFormsRequest
 
 	// ExportAuthFormsExecute executes the request
-	//  @return map[string]interface{}
-	ExportAuthFormsExecute(r FormAuthDataAPIExportAuthFormsRequest) (map[string]interface{}, *http.Response, error)
+	//  @return OperationResponseWithoutResult
+	ExportAuthFormsExecute(r FormAuthDataAPIExportAuthFormsRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	GetAuthForm Get an authentication survey for given surveyId
 
-	Get an authentication survey by the given omadacId, siteId, surveyId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only
+	Get an authentication survey by the given omadacId, siteId, surveyId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -126,7 +146,7 @@ type FormAuthDataAPI interface {
 	/*
 	GetAuthForms Get authentication survey list
 
-	Get authentication survey list in a site by the given omadacId, siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only
+	Get authentication survey list in a site by the given omadacId, siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -142,7 +162,7 @@ type FormAuthDataAPI interface {
 	/*
 	GetFormAuthResult Get an authentication survey result for given surveyResultId
 
-	Get an authentication survey's result in a site with given omadacId, siteId, surveyResultId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only
+	Get an authentication survey's result in a site with given omadacId, siteId, surveyResultId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -159,7 +179,7 @@ type FormAuthDataAPI interface {
 	/*
 	GetFormAuthResults Get authentication result lists for given survey
 
-	Get an authentication survey's result list with given omadacId, siteId, surveyId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only
+	Get an authentication survey's result list with given omadacId, siteId, surveyId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -174,9 +194,9 @@ type FormAuthDataAPI interface {
 	GetFormAuthResultsExecute(r FormAuthDataAPIGetFormAuthResultsRequest) (*OperationResponseGridVOFormAuthResultOpenApiVO, *http.Response, error)
 
 	/*
-	GetGridFormAuthResults Get Form Authentication Result
+	GetGridFormAuthResults Get Form authentication result
 
-	Get Form Authentication Result.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only
+	Get Form Authentication Result.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -187,18 +207,18 @@ type FormAuthDataAPI interface {
 	GetGridFormAuthResults(ctx context.Context, omadacId string, siteId string, formId string) FormAuthDataAPIGetGridFormAuthResultsRequest
 
 	// GetGridFormAuthResultsExecute executes the request
-	//  @return OperationResponse
-	GetGridFormAuthResultsExecute(r FormAuthDataAPIGetGridFormAuthResultsRequest) (*OperationResponse, *http.Response, error)
+	//  @return OperationResponseGridVOFormAuthResultOpenApiVO
+	GetGridFormAuthResultsExecute(r FormAuthDataAPIGetGridFormAuthResultsRequest) (*OperationResponseGridVOFormAuthResultOpenApiVO, *http.Response, error)
 
 	/*
 	ModifyAuthForm Modify an authentication survey for given surveyId
 
-	Modify an authentication survey in a site with given omadacId, siteId, surveyId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify
+	Modify an authentication survey in a site with given omadacId, siteId, surveyId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param surveyId Survey authentication ID
+	@param surveyId Auth survey ID
 	@return FormAuthDataAPIModifyAuthFormRequest
 	*/
 	ModifyAuthForm(ctx context.Context, omadacId string, siteId string, surveyId string) FormAuthDataAPIModifyAuthFormRequest
@@ -210,6 +230,142 @@ type FormAuthDataAPI interface {
 
 // FormAuthDataAPIService FormAuthDataAPI service
 type FormAuthDataAPIService service
+
+type FormAuthDataAPIBatchDeleteSelectedFormAuthResultsRequest struct {
+	ctx context.Context
+	ApiService FormAuthDataAPI
+	omadacId string
+	siteId string
+	surveyId string
+	formAuthResultSelector *FormAuthResultSelector
+}
+
+func (r FormAuthDataAPIBatchDeleteSelectedFormAuthResultsRequest) FormAuthResultSelector(formAuthResultSelector FormAuthResultSelector) FormAuthDataAPIBatchDeleteSelectedFormAuthResultsRequest {
+	r.formAuthResultSelector = &formAuthResultSelector
+	return r
+}
+
+func (r FormAuthDataAPIBatchDeleteSelectedFormAuthResultsRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.BatchDeleteSelectedFormAuthResultsExecute(r)
+}
+
+/*
+BatchDeleteSelectedFormAuthResults Batch delete selected authentication survey results for given surveyId
+
+Batch delete selected authentication survey results in a site with given omadacId, siteId, surveyId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param surveyId Auth survey ID
+ @return FormAuthDataAPIBatchDeleteSelectedFormAuthResultsRequest
+*/
+func (a *FormAuthDataAPIService) BatchDeleteSelectedFormAuthResults(ctx context.Context, omadacId string, siteId string, surveyId string) FormAuthDataAPIBatchDeleteSelectedFormAuthResultsRequest {
+	return FormAuthDataAPIBatchDeleteSelectedFormAuthResultsRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		surveyId: surveyId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *FormAuthDataAPIService) BatchDeleteSelectedFormAuthResultsExecute(r FormAuthDataAPIBatchDeleteSelectedFormAuthResultsRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "FormAuthDataAPIService.BatchDeleteSelectedFormAuthResults")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/hotspot/surveys/{surveyId}/auth-results/batch-delete"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"surveyId"+"}", url.PathEscape(parameterValueToString(r.surveyId, "surveyId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.formAuthResultSelector == nil {
+		return localVarReturnValue, nil, reportError("formAuthResultSelector is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.formAuthResultSelector
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
 
 type FormAuthDataAPICreateAuthFormRequest struct {
 	ctx context.Context
@@ -231,7 +387,7 @@ func (r FormAuthDataAPICreateAuthFormRequest) Execute() (*OperationResponseCreat
 /*
 CreateAuthForm Create a new authentication survey
 
-Create a authentication survey in a site with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-42050  -  The number of created surveys is up to the limit.<br/>-42051  -  The survey name already exists.<br/>-42052  -  The number of questions in this survey is up to the limit.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+Create a authentication survey in a site with the given params. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-42050  -  The number of created surveys is up to the limit.<br/>-42051  -  The survey name already exists.<br/>-42052  -  The number of questions in this survey is up to the limit.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -358,7 +514,7 @@ func (r FormAuthDataAPIDeleteAuthFormRequest) Execute() (*OperationResponseWitho
 /*
 DeleteAuthForm Delete an existing authentication survey
 
-Delete an existing authentication survey by the given omadacId, siteId, surveyId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-42054  -  The survey does not exist.<br/>-42057  -  The survey is in use, and you cannot edit or delete it.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+Delete an existing authentication survey by the given omadacId, siteId, surveyId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-42054  -  The survey does not exist.<br/>-42057  -  The survey is in use, and you cannot edit or delete it.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -483,7 +639,7 @@ func (r FormAuthDataAPIDeleteFormAuthResultRequest) Execute() (*OperationRespons
 /*
 DeleteFormAuthResult Delete an authentication survey result for given surveyResultId
 
-Delete an authentication survey result in a site with given omadacId, siteId, surveyResultId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify
+Delete an authentication survey result in a site with given omadacId, siteId, surveyResultId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -614,13 +770,15 @@ func (r FormAuthDataAPIDeleteSelectedFormAuthResultRequest) Execute() (*Operatio
 /*
 DeleteSelectedFormAuthResult Delete selected authentication survey results for given surveyId
 
-Delete selected authentication survey results in a site with given omadacId, siteId, surveyId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify
+Deprecated delete path; use the batch-delete endpoint.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param surveyId Survey authentication ID
+ @param surveyId Auth survey ID
  @return FormAuthDataAPIDeleteSelectedFormAuthResultRequest
+
+Deprecated
 */
 func (a *FormAuthDataAPIService) DeleteSelectedFormAuthResult(ctx context.Context, omadacId string, siteId string, surveyId string) FormAuthDataAPIDeleteSelectedFormAuthResultRequest {
 	return FormAuthDataAPIDeleteSelectedFormAuthResultRequest{
@@ -634,6 +792,7 @@ func (a *FormAuthDataAPIService) DeleteSelectedFormAuthResult(ctx context.Contex
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *FormAuthDataAPIService) DeleteSelectedFormAuthResultExecute(r FormAuthDataAPIDeleteSelectedFormAuthResultRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -735,23 +894,16 @@ type FormAuthDataAPIExportAuthFormsRequest struct {
 	omadacId string
 	siteId string
 	formId string
-	exportFormVO *ExportFormOpenApiVO
 }
 
-// Export Form Parameters
-func (r FormAuthDataAPIExportAuthFormsRequest) ExportFormVO(exportFormVO ExportFormOpenApiVO) FormAuthDataAPIExportAuthFormsRequest {
-	r.exportFormVO = &exportFormVO
-	return r
-}
-
-func (r FormAuthDataAPIExportAuthFormsRequest) Execute() (map[string]interface{}, *http.Response, error) {
+func (r FormAuthDataAPIExportAuthFormsRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
 	return r.ApiService.ExportAuthFormsExecute(r)
 }
 
 /*
-ExportAuthForms Export the Form Authentication Result List
+ExportAuthForms Export the Form authentication result list
 
-Export the Form Authentication Result List.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only
+Export the Form Authentication Result List. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -770,13 +922,13 @@ func (a *FormAuthDataAPIService) ExportAuthForms(ctx context.Context, omadacId s
 }
 
 // Execute executes the request
-//  @return map[string]interface{}
-func (a *FormAuthDataAPIService) ExportAuthFormsExecute(r FormAuthDataAPIExportAuthFormsRequest) (map[string]interface{}, *http.Response, error) {
+//  @return OperationResponseWithoutResult
+func (a *FormAuthDataAPIService) ExportAuthFormsExecute(r FormAuthDataAPIExportAuthFormsRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  map[string]interface{}
+		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "FormAuthDataAPIService.ExportAuthForms")
@@ -792,11 +944,7 @@ func (a *FormAuthDataAPIService) ExportAuthFormsExecute(r FormAuthDataAPIExportA
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.exportFormVO == nil {
-		return localVarReturnValue, nil, reportError("exportFormVO is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "exportFormVO", r.exportFormVO, "form", "")
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -807,7 +955,7 @@ func (a *FormAuthDataAPIService) ExportAuthFormsExecute(r FormAuthDataAPIExportA
 	}
 
 	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
+	localVarHTTPHeaderAccepts := []string{"application/json", "application/octet-stream"}
 
 	// set Accept header
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
@@ -880,7 +1028,7 @@ func (r FormAuthDataAPIGetAuthFormRequest) Execute() (*OperationResponseFormAuth
 /*
 GetAuthForm Get an authentication survey for given surveyId
 
-Get an authentication survey by the given omadacId, siteId, surveyId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only
+Get an authentication survey by the given omadacId, siteId, surveyId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1025,7 +1173,7 @@ func (r FormAuthDataAPIGetAuthFormsRequest) Execute() (*OperationResponseListFor
 /*
 GetAuthForms Get authentication survey list
 
-Get authentication survey list in a site by the given omadacId, siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only
+Get authentication survey list in a site by the given omadacId, siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1156,7 +1304,7 @@ func (r FormAuthDataAPIGetFormAuthResultRequest) Execute() (*OperationResponseFo
 /*
 GetFormAuthResult Get an authentication survey result for given surveyResultId
 
-Get an authentication survey's result in a site with given omadacId, siteId, surveyResultId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only
+Get an authentication survey's result in a site with given omadacId, siteId, surveyResultId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1277,13 +1425,13 @@ type FormAuthDataAPIGetFormAuthResultsRequest struct {
 	sortsFormAuth *string
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r FormAuthDataAPIGetFormAuthResultsRequest) Page(page int32) FormAuthDataAPIGetFormAuthResultsRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r FormAuthDataAPIGetFormAuthResultsRequest) PageSize(pageSize int32) FormAuthDataAPIGetFormAuthResultsRequest {
 	r.pageSize = &pageSize
 	return r
@@ -1302,7 +1450,7 @@ func (r FormAuthDataAPIGetFormAuthResultsRequest) Execute() (*OperationResponseG
 /*
 GetFormAuthResults Get authentication result lists for given survey
 
-Get an authentication survey's result list with given omadacId, siteId, surveyId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only
+Get an authentication survey's result list with given omadacId, siteId, surveyId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1343,15 +1491,21 @@ func (a *FormAuthDataAPIService) GetFormAuthResultsExecute(r FormAuthDataAPIGetF
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.sortsFormAuth != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.formAuth", r.sortsFormAuth, "form", "")
 	}
@@ -1429,23 +1583,30 @@ type FormAuthDataAPIGetGridFormAuthResultsRequest struct {
 	omadacId string
 	siteId string
 	formId string
-	queryDataVO *OpenApiQueryDataVO
+	page *int32
+	pageSize *int32
 }
 
-// Query Data
-func (r FormAuthDataAPIGetGridFormAuthResultsRequest) QueryDataVO(queryDataVO OpenApiQueryDataVO) FormAuthDataAPIGetGridFormAuthResultsRequest {
-	r.queryDataVO = &queryDataVO
+// Start page number. Start from 1. Defaults to 1.
+func (r FormAuthDataAPIGetGridFormAuthResultsRequest) Page(page int32) FormAuthDataAPIGetGridFormAuthResultsRequest {
+	r.page = &page
 	return r
 }
 
-func (r FormAuthDataAPIGetGridFormAuthResultsRequest) Execute() (*OperationResponse, *http.Response, error) {
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
+func (r FormAuthDataAPIGetGridFormAuthResultsRequest) PageSize(pageSize int32) FormAuthDataAPIGetGridFormAuthResultsRequest {
+	r.pageSize = &pageSize
+	return r
+}
+
+func (r FormAuthDataAPIGetGridFormAuthResultsRequest) Execute() (*OperationResponseGridVOFormAuthResultOpenApiVO, *http.Response, error) {
 	return r.ApiService.GetGridFormAuthResultsExecute(r)
 }
 
 /*
-GetGridFormAuthResults Get Form Authentication Result
+GetGridFormAuthResults Get Form authentication result
 
-Get Form Authentication Result.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only
+Get Form Authentication Result.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1464,13 +1625,13 @@ func (a *FormAuthDataAPIService) GetGridFormAuthResults(ctx context.Context, oma
 }
 
 // Execute executes the request
-//  @return OperationResponse
-func (a *FormAuthDataAPIService) GetGridFormAuthResultsExecute(r FormAuthDataAPIGetGridFormAuthResultsRequest) (*OperationResponse, *http.Response, error) {
+//  @return OperationResponseGridVOFormAuthResultOpenApiVO
+func (a *FormAuthDataAPIService) GetGridFormAuthResultsExecute(r FormAuthDataAPIGetGridFormAuthResultsRequest) (*OperationResponseGridVOFormAuthResultOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponse
+		localVarReturnValue  *OperationResponseGridVOFormAuthResultOpenApiVO
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "FormAuthDataAPIService.GetGridFormAuthResults")
@@ -1486,11 +1647,21 @@ func (a *FormAuthDataAPIService) GetGridFormAuthResultsExecute(r FormAuthDataAPI
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.queryDataVO == nil {
-		return localVarReturnValue, nil, reportError("queryDataVO is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "queryDataVO", r.queryDataVO, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -1580,12 +1751,12 @@ func (r FormAuthDataAPIModifyAuthFormRequest) Execute() (*OperationResponseWitho
 /*
 ModifyAuthForm Modify an authentication survey for given surveyId
 
-Modify an authentication survey in a site with given omadacId, siteId, surveyId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify
+Modify an authentication survey in a site with given omadacId, siteId, surveyId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param surveyId Survey authentication ID
+ @param surveyId Auth survey ID
  @return FormAuthDataAPIModifyAuthFormRequest
 */
 func (a *FormAuthDataAPIService) ModifyAuthForm(ctx context.Context, omadacId string, siteId string, surveyId string) FormAuthDataAPIModifyAuthFormRequest {

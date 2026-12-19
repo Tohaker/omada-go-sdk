@@ -19,6 +19,7 @@ var _ MappedNullable = &OltConfigModifyDTO{}
 
 // OltConfigModifyDTO struct for OltConfigModifyDTO
 type OltConfigModifyDTO struct {
+	// Device location
 	Location *DeviceLocationDetailVO `json:"location,omitempty"`
 	// Device name,default value is the mac address of device
 	Name *string `json:"name,omitempty"`

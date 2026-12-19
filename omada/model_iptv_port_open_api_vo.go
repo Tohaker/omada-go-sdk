@@ -19,11 +19,13 @@ import (
 // checks if the IptvPortOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &IptvPortOpenApiVO{}
 
-// IptvPortOpenApiVO Config the port mode of the LAN ports to determine which port is used to support Internet service, IPTV service, or IP Phone service.
+// IptvPortOpenApiVO struct for IptvPortOpenApiVO
 type IptvPortOpenApiVO struct {
+	// ID of portId,unified primary ID
+	Id *string `json:"id,omitempty"`
 	// This field represents Port's Name.
 	Name *string `json:"name,omitempty"`
-	// This field represents Port ID.
+	// This field represents Port ID. This field will be removed in a future release; use id instead.
 	PortId string `json:"portId"`
 	// Type should be a value as follows: 1: Internet; 2:IPTV; 3:IP-Phone
 	Type int32 `json:"type"`
@@ -48,6 +50,38 @@ func NewIptvPortOpenApiVO(portId string, type_ int32) *IptvPortOpenApiVO {
 func NewIptvPortOpenApiVOWithDefaults() *IptvPortOpenApiVO {
 	this := IptvPortOpenApiVO{}
 	return &this
+}
+
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *IptvPortOpenApiVO) GetId() string {
+	if o == nil || IsNil(o.Id) {
+		var ret string
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *IptvPortOpenApiVO) GetIdOk() (*string, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *IptvPortOpenApiVO) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given string and assigns it to the Id field.
+func (o *IptvPortOpenApiVO) SetId(v string) {
+	o.Id = &v
 }
 
 // GetName returns the Name field value if set, zero value otherwise.
@@ -140,6 +174,9 @@ func (o IptvPortOpenApiVO) MarshalJSON() ([]byte, error) {
 
 func (o IptvPortOpenApiVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
+	}
 	if !IsNil(o.Name) {
 		toSerialize["name"] = o.Name
 	}

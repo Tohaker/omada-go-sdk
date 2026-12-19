@@ -4,15 +4,15 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**End** | **int64** | End timestamp, in seconds, such as 1682000000. | 
 **SearchKey** | Pointer to **string** | Searching key for clients to delete, Searching by: client mac, client name, ssid name, network name. | [optional] 
-**Start** | **int64** | Start timestamp, in seconds, such as 1682000000. | 
+**TimeEnd** | **int64** | End timestamp, in seconds, such as 1682000000. | 
+**TimeStart** | **int64** | Start timestamp, in seconds, such as 1682000000. | 
 
 ## Methods
 
 ### NewDeleteFilterInfo
 
-`func NewDeleteFilterInfo(end int64, start int64, ) *DeleteFilterInfo`
+`func NewDeleteFilterInfo(timeEnd int64, timeStart int64, ) *DeleteFilterInfo`
 
 NewDeleteFilterInfo instantiates a new DeleteFilterInfo object
 This constructor will assign default values to properties that have it defined,
@@ -26,26 +26,6 @@ will change when the set of required properties is changed
 NewDeleteFilterInfoWithDefaults instantiates a new DeleteFilterInfo object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
-
-### GetEnd
-
-`func (o *DeleteFilterInfo) GetEnd() int64`
-
-GetEnd returns the End field if non-nil, zero value otherwise.
-
-### GetEndOk
-
-`func (o *DeleteFilterInfo) GetEndOk() (*int64, bool)`
-
-GetEndOk returns a tuple with the End field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetEnd
-
-`func (o *DeleteFilterInfo) SetEnd(v int64)`
-
-SetEnd sets End field to given value.
-
 
 ### GetSearchKey
 
@@ -72,24 +52,44 @@ SetSearchKey sets SearchKey field to given value.
 
 HasSearchKey returns a boolean if a field has been set.
 
-### GetStart
+### GetTimeEnd
 
-`func (o *DeleteFilterInfo) GetStart() int64`
+`func (o *DeleteFilterInfo) GetTimeEnd() int64`
 
-GetStart returns the Start field if non-nil, zero value otherwise.
+GetTimeEnd returns the TimeEnd field if non-nil, zero value otherwise.
 
-### GetStartOk
+### GetTimeEndOk
 
-`func (o *DeleteFilterInfo) GetStartOk() (*int64, bool)`
+`func (o *DeleteFilterInfo) GetTimeEndOk() (*int64, bool)`
 
-GetStartOk returns a tuple with the Start field if it's non-nil, zero value otherwise
+GetTimeEndOk returns a tuple with the TimeEnd field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetStart
+### SetTimeEnd
 
-`func (o *DeleteFilterInfo) SetStart(v int64)`
+`func (o *DeleteFilterInfo) SetTimeEnd(v int64)`
 
-SetStart sets Start field to given value.
+SetTimeEnd sets TimeEnd field to given value.
+
+
+### GetTimeStart
+
+`func (o *DeleteFilterInfo) GetTimeStart() int64`
+
+GetTimeStart returns the TimeStart field if non-nil, zero value otherwise.
+
+### GetTimeStartOk
+
+`func (o *DeleteFilterInfo) GetTimeStartOk() (*int64, bool)`
+
+GetTimeStartOk returns a tuple with the TimeStart field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTimeStart
+
+`func (o *DeleteFilterInfo) SetTimeStart(v int64)`
+
+SetTimeStart sets TimeStart field to given value.
 
 
 

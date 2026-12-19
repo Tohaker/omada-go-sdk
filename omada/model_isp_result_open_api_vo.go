@@ -17,7 +17,7 @@ import (
 // checks if the IspResultOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &IspResultOpenApiVO{}
 
-// IspResultOpenApiVO The list of the isp, contains the ISP name and the ID and the state of the ISP.
+// IspResultOpenApiVO struct for IspResultOpenApiVO
 type IspResultOpenApiVO struct {
 	// ISP name.
 	Isp *string `json:"isp,omitempty"`

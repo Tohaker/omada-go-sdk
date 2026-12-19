@@ -22,6 +22,21 @@ func Test_omada_NATAPIService(t *testing.T) {
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
 
+	t.Run("Test NATAPIService CreateOneToOneNat", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.NATAPI.CreateOneToOneNat(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test NATAPIService CreateOtoNat", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -45,6 +60,22 @@ func Test_omada_NATAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.NATAPI.CreatePortForwarding(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test NATAPIService DeleteOneToOneNat", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var otonatId string
+
+		resp, httpRes, err := apiClient.NATAPI.DeleteOneToOneNat(context.Background(), omadacId, siteId, otonatId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -129,6 +160,21 @@ func Test_omada_NATAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test NATAPIService ListOneToOneNats", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.NATAPI.ListOneToOneNats(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test NATAPIService ModifyAlg", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -137,6 +183,22 @@ func Test_omada_NATAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.NATAPI.ModifyAlg(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test NATAPIService ModifyOneToOneNat", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var otonatId string
+
+		resp, httpRes, err := apiClient.NATAPI.ModifyOneToOneNat(context.Background(), omadacId, siteId, otonatId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

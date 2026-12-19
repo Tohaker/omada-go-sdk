@@ -4,16 +4,16 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**DslSettings** | Pointer to [**DslSettings**](DslSettings.md) |  | [optional] 
-**Duplex** | Pointer to **int32** | Port duplex mode should be a value as follows: 0: Auto; 1: Half; 2: Full | [optional] 
+**DslSettings** | Pointer to [**DslSettings**](DslSettings.md) | DSL port configurations. | [optional] 
+**Duplex** | Pointer to **int32** | Port duplex mode should be a value as follows: 0: Auto; 1: Half; 2: Full. | [optional] 
 **FlowControl** | Pointer to **bool** | Enable flow control or not.(When the port supports flow control.) | [optional] 
-**LinkSpeed** | Pointer to **int32** | Port link speed should be a value as follows: 0: Auto; 1: 10M; 2: 100M; 3: 1000M; 4: 2500M; 5: 10G; 6: 5G | [optional] 
+**LinkSpeed** | Pointer to **int32** | Port link speed should be a value as follows: 0: Auto; 1: 10M; 2: 100M; 3: 1000M; 4: 2500M; 5: 10G; 6: 5G. | [optional] 
 **MirrorEnable** | Pointer to **bool** | Port enabled mirror or not | [optional] 
-**MirrorMode** | Pointer to **int32** | Port mirror mode should be a value as follows: 0: ingress; 1: egress; 2: ingress and egress | [optional] 
+**MirrorMode** | Pointer to **int32** | Port mirror mode should be a value as follows: 0: ingress; 1: egress; 2: ingress and egress. | [optional] 
 **MirroredPorts** | Pointer to **[]int32** | Mirrored Ports Set | [optional] 
 **Port** | **int32** | Port serial number | 
 **Pvid** | Pointer to **int32** | Pvid(only for lan port.) | [optional] 
-**Status** | Pointer to **int32** | Enable port or not, status should be a value as follows: 0: disable; 1: enable.(When the port supports status.) | [optional] 
+**Status** | Pointer to **int32** | Enable port or not, status should be a value as follows: 0: disable; 1: enable (when the port supports status). | [optional] 
 
 ## Methods
 

@@ -21,7 +21,7 @@ var _ MappedNullable = &DeleteTagOpenApiVO{}
 
 // DeleteTagOpenApiVO struct for DeleteTagOpenApiVO
 type DeleteTagOpenApiVO struct {
-	// Tag ID
+	// Tag ID. Required.
 	TagId string `json:"tagId"`
 }
 

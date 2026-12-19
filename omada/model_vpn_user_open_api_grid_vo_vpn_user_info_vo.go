@@ -23,6 +23,7 @@ type VpnUserOpenApiGridVOVpnUserInfoVO struct {
 	CurrentPage *int32 `json:"currentPage,omitempty"`
 	// Number of entries per page.
 	CurrentSize *int32 `json:"currentSize,omitempty"`
+	// Items on the current page.
 	Data []VpnUserInfoVO `json:"data,omitempty"`
 	// The maximum number of concurrent users supported by VPN.
 	MaxConcurrentUser *int32 `json:"maxConcurrentUser,omitempty"`

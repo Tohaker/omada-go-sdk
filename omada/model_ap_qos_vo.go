@@ -19,8 +19,11 @@ var _ MappedNullable = &ApQosVO{}
 
 // ApQosVO struct for ApQosVO
 type ApQosVO struct {
+	// Unscheduled Automatic Power Save Delivery enabled or not.
 	DeliveryEnable *bool `json:"deliveryEnable,omitempty"`
+	// No Acknowledgement enabled or not.
 	NoAcknowledgement *bool `json:"noAcknowledgement,omitempty"`
+	// Deprecated. WMM setting retained for compatibility and always returned as true.
 	// Deprecated
 	WmmEnable *bool `json:"wmmEnable,omitempty"`
 }

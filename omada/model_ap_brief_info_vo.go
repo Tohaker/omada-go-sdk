@@ -17,7 +17,7 @@ import (
 // checks if the ApBriefInfoVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ApBriefInfoVO{}
 
-// ApBriefInfoVO AP name and MAC info list.
+// ApBriefInfoVO struct for ApBriefInfoVO
 type ApBriefInfoVO struct {
 	// AP MAC, for example: AA-AA-AA-AA-AA-AA.
 	Mac *string `json:"mac,omitempty"`

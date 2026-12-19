@@ -12,6 +12,8 @@ package omada
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the SiteTag type satisfies the MappedNullable interface at compile time
@@ -19,18 +21,25 @@ var _ MappedNullable = &SiteTag{}
 
 // SiteTag struct for SiteTag
 type SiteTag struct {
+	// Tag ID, unified primary ID
+	Id *string `json:"id,omitempty"`
 	// Tag name should contain 1 to 128 ASCII characters.
-	Name *string `json:"name,omitempty"`
-	// Tag ID
-	TagId *string `json:"tagId,omitempty"`
+	Name string `json:"name"`
+	// Tag ID, kept for backward compatibility and equivalent to id. This field will be removed in a future release; use id instead.
+	// Deprecated
+	TagId string `json:"tagId"`
 }
+
+type _SiteTag SiteTag
 
 // NewSiteTag instantiates a new SiteTag object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewSiteTag() *SiteTag {
+func NewSiteTag(name string, tagId string) *SiteTag {
 	this := SiteTag{}
+	this.Name = name
+	this.TagId = tagId
 	return &this
 }
 
@@ -42,68 +51,87 @@ func NewSiteTagWithDefaults() *SiteTag {
 	return &this
 }
 
-// GetName returns the Name field value if set, zero value otherwise.
-func (o *SiteTag) GetName() string {
-	if o == nil || IsNil(o.Name) {
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *SiteTag) GetId() string {
+	if o == nil || IsNil(o.Id) {
 		var ret string
 		return ret
 	}
-	return *o.Name
+	return *o.Id
 }
 
-// GetNameOk returns a tuple with the Name field value if set, nil otherwise
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SiteTag) GetIdOk() (*string, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *SiteTag) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given string and assigns it to the Id field.
+func (o *SiteTag) SetId(v string) {
+	o.Id = &v
+}
+
+// GetName returns the Name field value
+func (o *SiteTag) GetName() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value
 // and a boolean to check if the value has been set.
 func (o *SiteTag) GetNameOk() (*string, bool) {
-	if o == nil || IsNil(o.Name) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Name, true
+	return &o.Name, true
 }
 
-// HasName returns a boolean if a field has been set.
-func (o *SiteTag) HasName() bool {
-	if o != nil && !IsNil(o.Name) {
-		return true
-	}
-
-	return false
-}
-
-// SetName gets a reference to the given string and assigns it to the Name field.
+// SetName sets field value
 func (o *SiteTag) SetName(v string) {
-	o.Name = &v
+	o.Name = v
 }
 
-// GetTagId returns the TagId field value if set, zero value otherwise.
+// GetTagId returns the TagId field value
+// Deprecated
 func (o *SiteTag) GetTagId() string {
-	if o == nil || IsNil(o.TagId) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.TagId
+
+	return o.TagId
 }
 
-// GetTagIdOk returns a tuple with the TagId field value if set, nil otherwise
+// GetTagIdOk returns a tuple with the TagId field value
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *SiteTag) GetTagIdOk() (*string, bool) {
-	if o == nil || IsNil(o.TagId) {
+	if o == nil {
 		return nil, false
 	}
-	return o.TagId, true
+	return &o.TagId, true
 }
 
-// HasTagId returns a boolean if a field has been set.
-func (o *SiteTag) HasTagId() bool {
-	if o != nil && !IsNil(o.TagId) {
-		return true
-	}
-
-	return false
-}
-
-// SetTagId gets a reference to the given string and assigns it to the TagId field.
+// SetTagId sets field value
+// Deprecated
 func (o *SiteTag) SetTagId(v string) {
-	o.TagId = &v
+	o.TagId = v
 }
 
 func (o SiteTag) MarshalJSON() ([]byte, error) {
@@ -116,13 +144,50 @@ func (o SiteTag) MarshalJSON() ([]byte, error) {
 
 func (o SiteTag) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Name) {
-		toSerialize["name"] = o.Name
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
 	}
-	if !IsNil(o.TagId) {
-		toSerialize["tagId"] = o.TagId
-	}
+	toSerialize["name"] = o.Name
+	toSerialize["tagId"] = o.TagId
 	return toSerialize, nil
+}
+
+func (o *SiteTag) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"name",
+		"tagId",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varSiteTag := _SiteTag{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varSiteTag)
+
+	if err != nil {
+		return err
+	}
+
+	*o = SiteTag(varSiteTag)
+
+	return err
 }
 
 type NullableSiteTag struct {

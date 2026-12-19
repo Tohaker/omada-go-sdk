@@ -4,16 +4,16 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Gateway** | Pointer to **string** |  | [optional] 
-**Gateway2** | Pointer to **string** |  | [optional] 
-**Ip** | Pointer to **string** |  | [optional] 
-**Ip2** | Pointer to **string** |  | [optional] 
-**Mac** | Pointer to **string** |  | [optional] 
-**Netmask** | Pointer to **string** |  | [optional] 
-**PriDns** | Pointer to **string** |  | [optional] 
-**PriDns2** | Pointer to **string** |  | [optional] 
-**SndDns** | Pointer to **string** |  | [optional] 
-**SndDns2** | Pointer to **string** |  | [optional] 
+**Gateway** | Pointer to **string** | The gateway of the WAN port. | [optional] 
+**Gateway2** | Pointer to **string** | The gateway of the secondary connection. It is not reported when the secondary connection does not exist. | [optional] 
+**Ip** | Pointer to **string** | The IPv4 address of the WAN port. | [optional] 
+**Ip2** | Pointer to **string** | The IPv4 address of the secondary connection of the WAN port. It is not reported when the secondary connection does not exist. | [optional] 
+**Mac** | Pointer to **string** | The MAC address of the WAN port. | [optional] 
+**Netmask** | Pointer to **string** | The subnet mask of the WAN port. | [optional] 
+**PriDns** | Pointer to **string** | The primary DNS server of the WAN port. | [optional] 
+**PriDns2** | Pointer to **string** | The primary DNS server of the secondary connection. It is not reported when the secondary connection does not exist. | [optional] 
+**SndDns** | Pointer to **string** | The secondary DNS server of the WAN port. | [optional] 
+**SndDns2** | Pointer to **string** | The secondary DNS server of the secondary connection. It is not reported when the secondary connection does not exist. | [optional] 
 
 ## Methods
 

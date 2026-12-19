@@ -17,6 +17,7 @@ import (
 	"net/http"
 	"net/url"
 	"strings"
+	"os"
 )
 
 
@@ -46,74 +47,89 @@ type FirmwareAPI interface {
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@return FirmwareAPICreateAutoCheckUpgradeRequest
+
+	Deprecated
 	*/
 	CreateAutoCheckUpgrade(ctx context.Context, omadacId string) FirmwareAPICreateAutoCheckUpgradeRequest
 
 	// CreateAutoCheckUpgradeExecute executes the request
 	//  @return OperationResponseCreateAutoCheckResInfo
+	// Deprecated
 	CreateAutoCheckUpgradeExecute(r FirmwareAPICreateAutoCheckUpgradeRequest) (*OperationResponseCreateAutoCheckResInfo, *http.Response, error)
 
 	/*
-	CreateFailedDeviceModelPlan Create Upgrade Plan for Failed Device
+	CreateFailedDeviceModelPlan Create upgrade plan for failed device
 
-	Create Upgrade Plan for Failed Device<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1005  -  Operation forbidden.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-39061  -  The target firmware has been removed/deleted. Please reset the rule.
+	Create Upgrade Plan for Failed Device. This operation is not idempotent.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1005  -  Operation forbidden.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-39061  -  The target firmware has been removed/deleted. Please reset the rule.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param upgradeLogId  The Upgrade log ID obtained from the interface (Get firmware upgrade logs)
 	@return FirmwareAPICreateFailedDeviceModelPlanRequest
+
+	Deprecated
 	*/
 	CreateFailedDeviceModelPlan(ctx context.Context, omadacId string, upgradeLogId string) FirmwareAPICreateFailedDeviceModelPlanRequest
 
 	// CreateFailedDeviceModelPlanExecute executes the request
 	//  @return OperationResponseCreateFailedDeviceUpgradePlan
+	// Deprecated
 	CreateFailedDeviceModelPlanExecute(r FirmwareAPICreateFailedDeviceModelPlanRequest) (*OperationResponseCreateFailedDeviceUpgradePlan, *http.Response, error)
 
 	/*
 	CreateFirmwareUpgradePlan Create firmware upgrade plan based on manually uploaded firmware
 
-	Create an upgrade plan based on manually uploaded firmware<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30100  -  Please select at least one site.<br/>-39021  -  Invalid file for upgrading.<br/>-7131  -  Controller ID not exist.
+	Create an upgrade plan based on manually uploaded firmware. This operation is not idempotent.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30100  -  Please select at least one site.<br/>-39021  -  Invalid file for updating.<br/>-7131  -  Controller ID not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param firmwareId Firmware ID
 	@return FirmwareAPICreateFirmwareUpgradePlanRequest
+
+	Deprecated
 	*/
 	CreateFirmwareUpgradePlan(ctx context.Context, omadacId string, firmwareId string) FirmwareAPICreateFirmwareUpgradePlanRequest
 
 	// CreateFirmwareUpgradePlanExecute executes the request
 	//  @return OperationResponseCreateUpgradePlanResinfo
+	// Deprecated
 	CreateFirmwareUpgradePlanExecute(r FirmwareAPICreateFirmwareUpgradePlanRequest) (*OperationResponseCreateUpgradePlanResinfo, *http.Response, error)
 
 	/*
 	CreateRollback Create rollback plan
 
-	You can choose a specific time to create a rollback plan<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-7131  -  Controller ID not exist.
+	You can choose a specific time to create a rollback plan. This operation is not idempotent.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-7131  -  Controller ID not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param upgradeLogId  The Upgrade log ID obtained from the interface (Get firmware upgrade logs)
 	@return FirmwareAPICreateRollbackRequest
+
+	Deprecated
 	*/
 	CreateRollback(ctx context.Context, omadacId string, upgradeLogId string) FirmwareAPICreateRollbackRequest
 
 	// CreateRollbackExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	CreateRollbackExecute(r FirmwareAPICreateRollbackRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	CreateUpgradePlan Create firmware upgrade plan
 
-	Create firmware upgrade plan.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
+	Create firmware upgrade plan. This operation is not idempotent.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@return FirmwareAPICreateUpgradePlanRequest
+
+	Deprecated
 	*/
 	CreateUpgradePlan(ctx context.Context, omadacId string) FirmwareAPICreateUpgradePlanRequest
 
 	// CreateUpgradePlanExecute executes the request
 	//  @return OperationResponseCreateUpgradePlanResinfo
+	// Deprecated
 	CreateUpgradePlanExecute(r FirmwareAPICreateUpgradePlanRequest) (*OperationResponseCreateUpgradePlanResinfo, *http.Response, error)
 
 	/*
@@ -125,11 +141,14 @@ type FirmwareAPI interface {
 	@param omadacId Omada ID
 	@param autoCheckId Auto Check ID
 	@return FirmwareAPIDeleteAutoCheckUpgradeRequest
+
+	Deprecated
 	*/
 	DeleteAutoCheckUpgrade(ctx context.Context, omadacId string, autoCheckId string) FirmwareAPIDeleteAutoCheckUpgradeRequest
 
 	// DeleteAutoCheckUpgradeExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	DeleteAutoCheckUpgradeExecute(r FirmwareAPIDeleteAutoCheckUpgradeRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
@@ -151,17 +170,20 @@ type FirmwareAPI interface {
 	/*
 	DeleteUpgradePlan Delete firmware upgrade plan
 
-	Delete firmware upgrade plan.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
+	Delete firmware upgrade plan.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param planId Upgrade Plan ID
 	@return FirmwareAPIDeleteUpgradePlanRequest
+
+	Deprecated
 	*/
 	DeleteUpgradePlan(ctx context.Context, omadacId string, planId string) FirmwareAPIDeleteUpgradePlanRequest
 
 	// DeleteUpgradePlanExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	DeleteUpgradePlanExecute(r FirmwareAPIDeleteUpgradePlanRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
@@ -173,17 +195,20 @@ type FirmwareAPI interface {
 	@param omadacId Omada ID
 	@param autoCheckId Auto Check ID
 	@return FirmwareAPIEditAutoCheckUpgradeRequest
+
+	Deprecated
 	*/
 	EditAutoCheckUpgrade(ctx context.Context, omadacId string, autoCheckId string) FirmwareAPIEditAutoCheckUpgradeRequest
 
 	// EditAutoCheckUpgradeExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	EditAutoCheckUpgradeExecute(r FirmwareAPIEditAutoCheckUpgradeRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	EditFirmwareUpgrade Edit the uploaded firmware
 
-	Edit the uploaded firmware<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-39021  -  Invalid file for upgrading.
+	Edit the uploaded firmware<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-39021  -  Invalid file for updating.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -205,15 +230,18 @@ type FirmwareAPI interface {
 	@param omadacId Omada ID
 	@param planId Upgrade Plan ID
 	@return FirmwareAPIEditUpgradePlanRequest
+
+	Deprecated
 	*/
 	EditUpgradePlan(ctx context.Context, omadacId string, planId string) FirmwareAPIEditUpgradePlanRequest
 
 	// EditUpgradePlanExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	EditUpgradePlanExecute(r FirmwareAPIEditUpgradePlanRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	GetEmailReminderSwitchStatus Get Email Reminder Switch Status
+	GetEmailReminderSwitchStatus Get email Reminder switch status
 
 	You can get email reminder switch status<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only
 
@@ -235,11 +263,14 @@ type FirmwareAPI interface {
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@return FirmwareAPIGetGridAutoCheckUpgradeRequest
+
+	Deprecated
 	*/
 	GetGridAutoCheckUpgrade(ctx context.Context, omadacId string) FirmwareAPIGetGridAutoCheckUpgradeRequest
 
 	// GetGridAutoCheckUpgradeExecute executes the request
 	//  @return OperationResponseGridVOAutoCheckUpgradeInfo
+	// Deprecated
 	GetGridAutoCheckUpgradeExecute(r FirmwareAPIGetGridAutoCheckUpgradeRequest) (*OperationResponseGridVOAutoCheckUpgradeInfo, *http.Response, error)
 
 	/*
@@ -260,7 +291,7 @@ type FirmwareAPI interface {
 	/*
 	GetGridFirmwarePoolList Get firmware pool list
 
-	Paging to get firmware pool list<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1501  -  Omada Cloud Platform error.
+	Paging to get firmware pool list<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1501  -  TP-Link Cloud Platform is busy. Please try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -275,7 +306,7 @@ type FirmwareAPI interface {
 	/*
 	GetGridPlanUpgradeModelList Get the list of models
 
-	Get the list of models on the Controller upgrade plan page.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1501  -  Omada Cloud Platform error.
+	Get the list of models on the Controller upgrade plan page.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1501  -  TP-Link Cloud Platform is busy. Please try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -288,7 +319,7 @@ type FirmwareAPI interface {
 	GetGridPlanUpgradeModelListExecute(r FirmwareAPIGetGridPlanUpgradeModelListRequest) (*OperationResponseGridVOPlanUpgradeModelList, *http.Response, error)
 
 	/*
-	GetGridPlanUpgradeSiteList Get the sites of the selected model
+	GetGridPlanUpgradeSiteList Query the sites of the selected model
 
 	Paging to get the sites of the selected model<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only
 
@@ -310,11 +341,14 @@ type FirmwareAPI interface {
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@return FirmwareAPIGetGridUpgradeLogsRequest
+
+	Deprecated
 	*/
 	GetGridUpgradeLogs(ctx context.Context, omadacId string) FirmwareAPIGetGridUpgradeLogsRequest
 
 	// GetGridUpgradeLogsExecute executes the request
 	//  @return OperationResponseGridVOUpgradeLogOpenApiInfo
+	// Deprecated
 	GetGridUpgradeLogsExecute(r FirmwareAPIGetGridUpgradeLogsRequest) (*OperationResponseGridVOUpgradeLogOpenApiInfo, *http.Response, error)
 
 	/*
@@ -325,15 +359,18 @@ type FirmwareAPI interface {
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@return FirmwareAPIGetGridUpgradePlansRequest
+
+	Deprecated
 	*/
 	GetGridUpgradePlans(ctx context.Context, omadacId string) FirmwareAPIGetGridUpgradePlansRequest
 
 	// GetGridUpgradePlansExecute executes the request
 	//  @return OperationResponseGridVOPlanUpgradeInfo
+	// Deprecated
 	GetGridUpgradePlansExecute(r FirmwareAPIGetGridUpgradePlansRequest) (*OperationResponseGridVOPlanUpgradeInfo, *http.Response, error)
 
 	/*
-	GetModelBySites Get the model of the specified site
+	GetModelBySites Query the model of the specified site
 
 	Get the model of the specified site. If no site is specified, it defaults to all authorized sites<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only
 
@@ -348,9 +385,9 @@ type FirmwareAPI interface {
 	GetModelBySitesExecute(r FirmwareAPIGetModelBySitesRequest) (*OperationResponseUpgradeSiteModelInfo, *http.Response, error)
 
 	/*
-	GetModelFirmwareReleaseNotes Get release notes information
+	GetModelFirmwareReleaseNotes Fetch release notes information
 
-	Get release notes information of a firmware series<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1501  -  Omada Cloud Platform error.
+	Get release notes information of a firmware series<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1501  -  TP-Link Cloud Platform is busy. Please try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -363,9 +400,9 @@ type FirmwareAPI interface {
 	GetModelFirmwareReleaseNotesExecute(r FirmwareAPIGetModelFirmwareReleaseNotesRequest) (*OperationResponseModelFwOemReleaseNoteInfo, *http.Response, error)
 
 	/*
-	GetPlanUpgradeModelInfo Get the upgradeable information of the selected model
+	GetPlanUpgradeModelInfo Query the upgradeable information of the selected model
 
-	Get the upgradeable information of the selected model.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1501  -  Omada Cloud Platform error.
+	Get the upgradeable information of the selected model.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1501  -  TP-Link Cloud Platform is busy. Please try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -380,7 +417,7 @@ type FirmwareAPI interface {
 	/*
 	GetTargetFirmwareAllSites Get all sites of target firmware
 
-	Get all sites of target firmware<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39021  -  Invalid file for upgrading.
+	Get all sites of target firmware<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39021  -  Invalid file for updating.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -394,7 +431,7 @@ type FirmwareAPI interface {
 	GetTargetFirmwareAllSitesExecute(r FirmwareAPIGetTargetFirmwareAllSitesRequest) (*OperationResponseAllTargetSites, *http.Response, error)
 
 	/*
-	GetTryBetaChannel Get try-beta Channel Info
+	GetTryBetaChannel Get try-beta channel info
 
 	You can get try-beta channel info<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only
 
@@ -448,17 +485,20 @@ type FirmwareAPI interface {
 	@param omadacId Omada ID
 	@param upgradeLogId  The Upgrade log ID obtained from the interface (Get firmware upgrade logs)
 	@return FirmwareAPIGetUpgradeFailedDeviceInfosRequest
+
+	Deprecated
 	*/
 	GetUpgradeFailedDeviceInfos(ctx context.Context, omadacId string, upgradeLogId string) FirmwareAPIGetUpgradeFailedDeviceInfosRequest
 
 	// GetUpgradeFailedDeviceInfosExecute executes the request
 	//  @return OperationResponseGridVOUpgradeFailedDeviceInfo
+	// Deprecated
 	GetUpgradeFailedDeviceInfosExecute(r FirmwareAPIGetUpgradeFailedDeviceInfosRequest) (*OperationResponseGridVOUpgradeFailedDeviceInfo, *http.Response, error)
 
 	/*
 	GetcriticalModelNum Get the number of critical models
 
-	You can get the number of critical models.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1501  -  Omada Cloud Platform error.
+	You can get the number of critical models.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1501  -  TP-Link Cloud Platform is busy. Please try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -471,7 +511,7 @@ type FirmwareAPI interface {
 	GetcriticalModelNumExecute(r FirmwareAPIGetcriticalModelNumRequest) (*OperationResponseCriticalModelNum, *http.Response, error)
 
 	/*
-	ModifyEmailReminderSwitchStatus Modify Email Reminder Switch Status
+	ModifyEmailReminderSwitchStatus Modify email Reminder switch status
 
 	You can modify email reminder switch status<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34598  -  The Device Update Notifications is disabled. Cannot configure Email notifications.<br/>-7131  -  Controller ID not exist.
 
@@ -486,7 +526,7 @@ type FirmwareAPI interface {
 	ModifyEmailReminderSwitchStatusExecute(r FirmwareAPIModifyEmailReminderSwitchStatusRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	ModifyTryBetaChannel Modify try-beta Channel Info
+	ModifyTryBetaChannel Modify try-beta channel info
 
 	You can modify try-beta channel info<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34599  -  The "Join Early Access Program" option is not selected. Cannot configure the firmware channel subscription.
 
@@ -518,7 +558,7 @@ type FirmwareAPI interface {
 	/*
 	UploadUpgradeFirmware Upload upgrade firmware
 
-	Upload upgrade firmware<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30402  -  Failed to upload the firmware file for upgrade.<br/>-39022  -  This file size is too large.<br/>-39027  -  Invalid upgrade file.
+	Upload upgrade firmware<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30402  -  Failed to upload the firmware file for update.<br/>-39022  -  This file size is too large.<br/>-39027  -  Invalid update file.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -679,6 +719,8 @@ Create autocheck upgrade plan<br/><br/>The interface requires one of the permiss
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @return FirmwareAPICreateAutoCheckUpgradeRequest
+
+Deprecated
 */
 func (a *FirmwareAPIService) CreateAutoCheckUpgrade(ctx context.Context, omadacId string) FirmwareAPICreateAutoCheckUpgradeRequest {
 	return FirmwareAPICreateAutoCheckUpgradeRequest{
@@ -690,6 +732,7 @@ func (a *FirmwareAPIService) CreateAutoCheckUpgrade(ctx context.Context, omadacI
 
 // Execute executes the request
 //  @return OperationResponseCreateAutoCheckResInfo
+// Deprecated
 func (a *FirmwareAPIService) CreateAutoCheckUpgradeExecute(r FirmwareAPICreateAutoCheckUpgradeRequest) (*OperationResponseCreateAutoCheckResInfo, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -801,14 +844,16 @@ func (r FirmwareAPICreateFailedDeviceModelPlanRequest) Execute() (*OperationResp
 }
 
 /*
-CreateFailedDeviceModelPlan Create Upgrade Plan for Failed Device
+CreateFailedDeviceModelPlan Create upgrade plan for failed device
 
-Create Upgrade Plan for Failed Device<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1005  -  Operation forbidden.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-39061  -  The target firmware has been removed/deleted. Please reset the rule.
+Create Upgrade Plan for Failed Device. This operation is not idempotent.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1005  -  Operation forbidden.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-39061  -  The target firmware has been removed/deleted. Please reset the rule.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param upgradeLogId  The Upgrade log ID obtained from the interface (Get firmware upgrade logs)
  @return FirmwareAPICreateFailedDeviceModelPlanRequest
+
+Deprecated
 */
 func (a *FirmwareAPIService) CreateFailedDeviceModelPlan(ctx context.Context, omadacId string, upgradeLogId string) FirmwareAPICreateFailedDeviceModelPlanRequest {
 	return FirmwareAPICreateFailedDeviceModelPlanRequest{
@@ -821,6 +866,7 @@ func (a *FirmwareAPIService) CreateFailedDeviceModelPlan(ctx context.Context, om
 
 // Execute executes the request
 //  @return OperationResponseCreateFailedDeviceUpgradePlan
+// Deprecated
 func (a *FirmwareAPIService) CreateFailedDeviceModelPlanExecute(r FirmwareAPICreateFailedDeviceModelPlanRequest) (*OperationResponseCreateFailedDeviceUpgradePlan, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -935,12 +981,14 @@ func (r FirmwareAPICreateFirmwareUpgradePlanRequest) Execute() (*OperationRespon
 /*
 CreateFirmwareUpgradePlan Create firmware upgrade plan based on manually uploaded firmware
 
-Create an upgrade plan based on manually uploaded firmware<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30100  -  Please select at least one site.<br/>-39021  -  Invalid file for upgrading.<br/>-7131  -  Controller ID not exist.
+Create an upgrade plan based on manually uploaded firmware. This operation is not idempotent.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30100  -  Please select at least one site.<br/>-39021  -  Invalid file for updating.<br/>-7131  -  Controller ID not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param firmwareId Firmware ID
  @return FirmwareAPICreateFirmwareUpgradePlanRequest
+
+Deprecated
 */
 func (a *FirmwareAPIService) CreateFirmwareUpgradePlan(ctx context.Context, omadacId string, firmwareId string) FirmwareAPICreateFirmwareUpgradePlanRequest {
 	return FirmwareAPICreateFirmwareUpgradePlanRequest{
@@ -953,6 +1001,7 @@ func (a *FirmwareAPIService) CreateFirmwareUpgradePlan(ctx context.Context, omad
 
 // Execute executes the request
 //  @return OperationResponseCreateUpgradePlanResinfo
+// Deprecated
 func (a *FirmwareAPIService) CreateFirmwareUpgradePlanExecute(r FirmwareAPICreateFirmwareUpgradePlanRequest) (*OperationResponseCreateUpgradePlanResinfo, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -1067,12 +1116,14 @@ func (r FirmwareAPICreateRollbackRequest) Execute() (*OperationResponseWithoutRe
 /*
 CreateRollback Create rollback plan
 
-You can choose a specific time to create a rollback plan<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-7131  -  Controller ID not exist.
+You can choose a specific time to create a rollback plan. This operation is not idempotent.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-7131  -  Controller ID not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param upgradeLogId  The Upgrade log ID obtained from the interface (Get firmware upgrade logs)
  @return FirmwareAPICreateRollbackRequest
+
+Deprecated
 */
 func (a *FirmwareAPIService) CreateRollback(ctx context.Context, omadacId string, upgradeLogId string) FirmwareAPICreateRollbackRequest {
 	return FirmwareAPICreateRollbackRequest{
@@ -1085,6 +1136,7 @@ func (a *FirmwareAPIService) CreateRollback(ctx context.Context, omadacId string
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *FirmwareAPIService) CreateRollbackExecute(r FirmwareAPICreateRollbackRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -1198,11 +1250,13 @@ func (r FirmwareAPICreateUpgradePlanRequest) Execute() (*OperationResponseCreate
 /*
 CreateUpgradePlan Create firmware upgrade plan
 
-Create firmware upgrade plan.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
+Create firmware upgrade plan. This operation is not idempotent.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @return FirmwareAPICreateUpgradePlanRequest
+
+Deprecated
 */
 func (a *FirmwareAPIService) CreateUpgradePlan(ctx context.Context, omadacId string) FirmwareAPICreateUpgradePlanRequest {
 	return FirmwareAPICreateUpgradePlanRequest{
@@ -1214,6 +1268,7 @@ func (a *FirmwareAPIService) CreateUpgradePlan(ctx context.Context, omadacId str
 
 // Execute executes the request
 //  @return OperationResponseCreateUpgradePlanResinfo
+// Deprecated
 func (a *FirmwareAPIService) CreateUpgradePlanExecute(r FirmwareAPICreateUpgradePlanRequest) (*OperationResponseCreateUpgradePlanResinfo, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -1327,6 +1382,8 @@ Delete autoCheck upgrade plan<br/><br/>The interface requires one of the permiss
  @param omadacId Omada ID
  @param autoCheckId Auto Check ID
  @return FirmwareAPIDeleteAutoCheckUpgradeRequest
+
+Deprecated
 */
 func (a *FirmwareAPIService) DeleteAutoCheckUpgrade(ctx context.Context, omadacId string, autoCheckId string) FirmwareAPIDeleteAutoCheckUpgradeRequest {
 	return FirmwareAPIDeleteAutoCheckUpgradeRequest{
@@ -1339,6 +1396,7 @@ func (a *FirmwareAPIService) DeleteAutoCheckUpgrade(ctx context.Context, omadacI
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *FirmwareAPIService) DeleteAutoCheckUpgradeExecute(r FirmwareAPIDeleteAutoCheckUpgradeRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
@@ -1563,12 +1621,14 @@ func (r FirmwareAPIDeleteUpgradePlanRequest) Execute() (*OperationResponseWithou
 /*
 DeleteUpgradePlan Delete firmware upgrade plan
 
-Delete firmware upgrade plan.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
+Delete firmware upgrade plan.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param planId Upgrade Plan ID
  @return FirmwareAPIDeleteUpgradePlanRequest
+
+Deprecated
 */
 func (a *FirmwareAPIService) DeleteUpgradePlan(ctx context.Context, omadacId string, planId string) FirmwareAPIDeleteUpgradePlanRequest {
 	return FirmwareAPIDeleteUpgradePlanRequest{
@@ -1581,6 +1641,7 @@ func (a *FirmwareAPIService) DeleteUpgradePlan(ctx context.Context, omadacId str
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *FirmwareAPIService) DeleteUpgradePlanExecute(r FirmwareAPIDeleteUpgradePlanRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
@@ -1696,6 +1757,8 @@ Edit autoCheck upgrade plan<br/><br/>The interface requires one of the permissio
  @param omadacId Omada ID
  @param autoCheckId Auto Check ID
  @return FirmwareAPIEditAutoCheckUpgradeRequest
+
+Deprecated
 */
 func (a *FirmwareAPIService) EditAutoCheckUpgrade(ctx context.Context, omadacId string, autoCheckId string) FirmwareAPIEditAutoCheckUpgradeRequest {
 	return FirmwareAPIEditAutoCheckUpgradeRequest{
@@ -1708,6 +1771,7 @@ func (a *FirmwareAPIService) EditAutoCheckUpgrade(ctx context.Context, omadacId 
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *FirmwareAPIService) EditAutoCheckUpgradeExecute(r FirmwareAPIEditAutoCheckUpgradeRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPatch
@@ -1822,7 +1886,7 @@ func (r FirmwareAPIEditFirmwareUpgradeRequest) Execute() (*OperationResponseWith
 /*
 EditFirmwareUpgrade Edit the uploaded firmware
 
-Edit the uploaded firmware<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-39021  -  Invalid file for upgrading.
+Edit the uploaded firmware<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-39021  -  Invalid file for updating.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1960,6 +2024,8 @@ Edit firmware upgrade plan.<br/><br/>The interface requires one of the permissio
  @param omadacId Omada ID
  @param planId Upgrade Plan ID
  @return FirmwareAPIEditUpgradePlanRequest
+
+Deprecated
 */
 func (a *FirmwareAPIService) EditUpgradePlan(ctx context.Context, omadacId string, planId string) FirmwareAPIEditUpgradePlanRequest {
 	return FirmwareAPIEditUpgradePlanRequest{
@@ -1972,6 +2038,7 @@ func (a *FirmwareAPIService) EditUpgradePlan(ctx context.Context, omadacId strin
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *FirmwareAPIService) EditUpgradePlanExecute(r FirmwareAPIEditUpgradePlanRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPatch
@@ -2077,7 +2144,7 @@ func (r FirmwareAPIGetEmailReminderSwitchStatusRequest) Execute() (*OperationRes
 }
 
 /*
-GetEmailReminderSwitchStatus Get Email Reminder Switch Status
+GetEmailReminderSwitchStatus Get email Reminder switch status
 
 You can get email reminder switch status<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only
 
@@ -2193,13 +2260,13 @@ type FirmwareAPIGetGridAutoCheckUpgradeRequest struct {
 	searchKey *string
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r FirmwareAPIGetGridAutoCheckUpgradeRequest) Page(page int32) FirmwareAPIGetGridAutoCheckUpgradeRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r FirmwareAPIGetGridAutoCheckUpgradeRequest) PageSize(pageSize int32) FirmwareAPIGetGridAutoCheckUpgradeRequest {
 	r.pageSize = &pageSize
 	return r
@@ -2229,6 +2296,8 @@ Paging to get autocheck upgrade plan<br/><br/>The interface requires one of the 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @return FirmwareAPIGetGridAutoCheckUpgradeRequest
+
+Deprecated
 */
 func (a *FirmwareAPIService) GetGridAutoCheckUpgrade(ctx context.Context, omadacId string) FirmwareAPIGetGridAutoCheckUpgradeRequest {
 	return FirmwareAPIGetGridAutoCheckUpgradeRequest{
@@ -2240,6 +2309,7 @@ func (a *FirmwareAPIService) GetGridAutoCheckUpgrade(ctx context.Context, omadac
 
 // Execute executes the request
 //  @return OperationResponseGridVOAutoCheckUpgradeInfo
+// Deprecated
 func (a *FirmwareAPIService) GetGridAutoCheckUpgradeExecute(r FirmwareAPIGetGridAutoCheckUpgradeRequest) (*OperationResponseGridVOAutoCheckUpgradeInfo, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -2259,15 +2329,21 @@ func (a *FirmwareAPIService) GetGridAutoCheckUpgradeExecute(r FirmwareAPIGetGrid
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.sortsAutoCheckTime != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.autoCheckTime", r.sortsAutoCheckTime, "form", "")
 	}
@@ -2353,13 +2429,13 @@ type FirmwareAPIGetGridFirmwareListRequest struct {
 	searchKey *string
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r FirmwareAPIGetGridFirmwareListRequest) Page(page int32) FirmwareAPIGetGridFirmwareListRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r FirmwareAPIGetGridFirmwareListRequest) PageSize(pageSize int32) FirmwareAPIGetGridFirmwareListRequest {
 	r.pageSize = &pageSize
 	return r
@@ -2425,15 +2501,21 @@ func (a *FirmwareAPIService) GetGridFirmwareListExecute(r FirmwareAPIGetGridFirm
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.sortsModelTypeInfo != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.modelTypeInfo", r.sortsModelTypeInfo, "form", "")
 	}
@@ -2528,13 +2610,13 @@ func (r FirmwareAPIGetGridFirmwarePoolListRequest) Channel(channel int32) Firmwa
 	return r
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r FirmwareAPIGetGridFirmwarePoolListRequest) Page(page int32) FirmwareAPIGetGridFirmwarePoolListRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
 func (r FirmwareAPIGetGridFirmwarePoolListRequest) PageSize(pageSize int32) FirmwareAPIGetGridFirmwarePoolListRequest {
 	r.pageSize = &pageSize
 	return r
@@ -2559,7 +2641,7 @@ func (r FirmwareAPIGetGridFirmwarePoolListRequest) Execute() (*OperationResponse
 /*
 GetGridFirmwarePoolList Get firmware pool list
 
-Paging to get firmware pool list<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1501  -  Omada Cloud Platform error.
+Paging to get firmware pool list<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1501  -  TP-Link Cloud Platform is busy. Please try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2597,16 +2679,22 @@ func (a *FirmwareAPIService) GetGridFirmwarePoolListExecute(r FirmwareAPIGetGrid
 	if r.channel == nil {
 		return localVarReturnValue, nil, reportError("channel is required and must be specified")
 	}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
 	parameterAddToHeaderOrQuery(localVarQueryParams, "channel", r.channel, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.sortsModelTypeInfo != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.modelTypeInfo", r.sortsModelTypeInfo, "form", "")
 	}
@@ -2691,13 +2779,13 @@ type FirmwareAPIGetGridPlanUpgradeModelListRequest struct {
 	searchKey *string
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r FirmwareAPIGetGridPlanUpgradeModelListRequest) Page(page int32) FirmwareAPIGetGridPlanUpgradeModelListRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r FirmwareAPIGetGridPlanUpgradeModelListRequest) PageSize(pageSize int32) FirmwareAPIGetGridPlanUpgradeModelListRequest {
 	r.pageSize = &pageSize
 	return r
@@ -2722,7 +2810,7 @@ func (r FirmwareAPIGetGridPlanUpgradeModelListRequest) Execute() (*OperationResp
 /*
 GetGridPlanUpgradeModelList Get the list of models
 
-Get the list of models on the Controller upgrade plan page.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1501  -  Omada Cloud Platform error.
+Get the list of models on the Controller upgrade plan page.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1501  -  TP-Link Cloud Platform is busy. Please try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2757,15 +2845,21 @@ func (a *FirmwareAPIService) GetGridPlanUpgradeModelListExecute(r FirmwareAPIGet
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.sortsModelTypeInfo != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.modelTypeInfo", r.sortsModelTypeInfo, "form", "")
 	}
@@ -2857,7 +2951,7 @@ func (r FirmwareAPIGetGridPlanUpgradeSiteListRequest) Execute() (*OperationRespo
 }
 
 /*
-GetGridPlanUpgradeSiteList Get the sites of the selected model
+GetGridPlanUpgradeSiteList Query the sites of the selected model
 
 Paging to get the sites of the selected model<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only
 
@@ -2978,13 +3072,13 @@ type FirmwareAPIGetGridUpgradeLogsRequest struct {
 	sortsModelTypeInfo *string
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r FirmwareAPIGetGridUpgradeLogsRequest) Page(page int32) FirmwareAPIGetGridUpgradeLogsRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r FirmwareAPIGetGridUpgradeLogsRequest) PageSize(pageSize int32) FirmwareAPIGetGridUpgradeLogsRequest {
 	r.pageSize = &pageSize
 	return r
@@ -3014,6 +3108,8 @@ Paging to get firmware upgrade logs.<br/><br/>The interface requires one of the 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @return FirmwareAPIGetGridUpgradeLogsRequest
+
+Deprecated
 */
 func (a *FirmwareAPIService) GetGridUpgradeLogs(ctx context.Context, omadacId string) FirmwareAPIGetGridUpgradeLogsRequest {
 	return FirmwareAPIGetGridUpgradeLogsRequest{
@@ -3025,6 +3121,7 @@ func (a *FirmwareAPIService) GetGridUpgradeLogs(ctx context.Context, omadacId st
 
 // Execute executes the request
 //  @return OperationResponseGridVOUpgradeLogOpenApiInfo
+// Deprecated
 func (a *FirmwareAPIService) GetGridUpgradeLogsExecute(r FirmwareAPIGetGridUpgradeLogsRequest) (*OperationResponseGridVOUpgradeLogOpenApiInfo, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -3044,15 +3141,21 @@ func (a *FirmwareAPIService) GetGridUpgradeLogsExecute(r FirmwareAPIGetGridUpgra
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.sortsUpgradeTime != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.upgradeTime", r.sortsUpgradeTime, "form", "")
 	}
@@ -3137,13 +3240,13 @@ type FirmwareAPIGetGridUpgradePlansRequest struct {
 	sortsModelTypeInfo *string
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r FirmwareAPIGetGridUpgradePlansRequest) Page(page int32) FirmwareAPIGetGridUpgradePlansRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r FirmwareAPIGetGridUpgradePlansRequest) PageSize(pageSize int32) FirmwareAPIGetGridUpgradePlansRequest {
 	r.pageSize = &pageSize
 	return r
@@ -3173,6 +3276,8 @@ Paging to get firmware upgrade plans.<br/><br/>The interface requires one of the
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @return FirmwareAPIGetGridUpgradePlansRequest
+
+Deprecated
 */
 func (a *FirmwareAPIService) GetGridUpgradePlans(ctx context.Context, omadacId string) FirmwareAPIGetGridUpgradePlansRequest {
 	return FirmwareAPIGetGridUpgradePlansRequest{
@@ -3184,6 +3289,7 @@ func (a *FirmwareAPIService) GetGridUpgradePlans(ctx context.Context, omadacId s
 
 // Execute executes the request
 //  @return OperationResponseGridVOPlanUpgradeInfo
+// Deprecated
 func (a *FirmwareAPIService) GetGridUpgradePlansExecute(r FirmwareAPIGetGridUpgradePlansRequest) (*OperationResponseGridVOPlanUpgradeInfo, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -3203,15 +3309,21 @@ func (a *FirmwareAPIService) GetGridUpgradePlansExecute(r FirmwareAPIGetGridUpgr
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.sortsScheduledUpgradeTime != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.scheduledUpgradeTime", r.sortsScheduledUpgradeTime, "form", "")
 	}
@@ -3303,7 +3415,7 @@ func (r FirmwareAPIGetModelBySitesRequest) Execute() (*OperationResponseUpgradeS
 }
 
 /*
-GetModelBySites Get the model of the specified site
+GetModelBySites Query the model of the specified site
 
 Get the model of the specified site. If no site is specified, it defaults to all authorized sites<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only
 
@@ -3431,9 +3543,9 @@ func (r FirmwareAPIGetModelFirmwareReleaseNotesRequest) Execute() (*OperationRes
 }
 
 /*
-GetModelFirmwareReleaseNotes Get release notes information
+GetModelFirmwareReleaseNotes Fetch release notes information
 
-Get release notes information of a firmware series<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1501  -  Omada Cloud Platform error.
+Get release notes information of a firmware series<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1501  -  TP-Link Cloud Platform is busy. Please try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3559,9 +3671,9 @@ func (r FirmwareAPIGetPlanUpgradeModelInfoRequest) Execute() (*OperationResponse
 }
 
 /*
-GetPlanUpgradeModelInfo Get the upgradeable information of the selected model
+GetPlanUpgradeModelInfo Query the upgradeable information of the selected model
 
-Get the upgradeable information of the selected model.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1501  -  Omada Cloud Platform error.
+Get the upgradeable information of the selected model.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1501  -  TP-Link Cloud Platform is busy. Please try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3684,7 +3796,7 @@ func (r FirmwareAPIGetTargetFirmwareAllSitesRequest) Execute() (*OperationRespon
 /*
 GetTargetFirmwareAllSites Get all sites of target firmware
 
-Get all sites of target firmware<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39021  -  Invalid file for upgrading.
+Get all sites of target firmware<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39021  -  Invalid file for updating.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3802,7 +3914,7 @@ func (r FirmwareAPIGetTryBetaChannelRequest) Execute() (*OperationResponseUpgrad
 }
 
 /*
-GetTryBetaChannel Get try-beta Channel Info
+GetTryBetaChannel Get try-beta channel info
 
 You can get try-beta channel info<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only
 
@@ -4155,13 +4267,13 @@ type FirmwareAPIGetUpgradeFailedDeviceInfosRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r FirmwareAPIGetUpgradeFailedDeviceInfosRequest) Page(page int32) FirmwareAPIGetUpgradeFailedDeviceInfosRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r FirmwareAPIGetUpgradeFailedDeviceInfosRequest) PageSize(pageSize int32) FirmwareAPIGetUpgradeFailedDeviceInfosRequest {
 	r.pageSize = &pageSize
 	return r
@@ -4180,6 +4292,8 @@ Get the list of devices which upgrade failed through upgrade logs<br/><br/>The i
  @param omadacId Omada ID
  @param upgradeLogId  The Upgrade log ID obtained from the interface (Get firmware upgrade logs)
  @return FirmwareAPIGetUpgradeFailedDeviceInfosRequest
+
+Deprecated
 */
 func (a *FirmwareAPIService) GetUpgradeFailedDeviceInfos(ctx context.Context, omadacId string, upgradeLogId string) FirmwareAPIGetUpgradeFailedDeviceInfosRequest {
 	return FirmwareAPIGetUpgradeFailedDeviceInfosRequest{
@@ -4192,6 +4306,7 @@ func (a *FirmwareAPIService) GetUpgradeFailedDeviceInfos(ctx context.Context, om
 
 // Execute executes the request
 //  @return OperationResponseGridVOUpgradeFailedDeviceInfo
+// Deprecated
 func (a *FirmwareAPIService) GetUpgradeFailedDeviceInfosExecute(r FirmwareAPIGetUpgradeFailedDeviceInfosRequest) (*OperationResponseGridVOUpgradeFailedDeviceInfo, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -4212,15 +4327,21 @@ func (a *FirmwareAPIService) GetUpgradeFailedDeviceInfosExecute(r FirmwareAPIGet
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -4302,7 +4423,7 @@ func (r FirmwareAPIGetcriticalModelNumRequest) Execute() (*OperationResponseCrit
 /*
 GetcriticalModelNum Get the number of critical models
 
-You can get the number of critical models.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1501  -  Omada Cloud Platform error.
+You can get the number of critical models.<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1501  -  TP-Link Cloud Platform is busy. Please try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4423,7 +4544,7 @@ func (r FirmwareAPIModifyEmailReminderSwitchStatusRequest) Execute() (*Operation
 }
 
 /*
-ModifyEmailReminderSwitchStatus Modify Email Reminder Switch Status
+ModifyEmailReminderSwitchStatus Modify email Reminder switch status
 
 You can modify email reminder switch status<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34598  -  The Device Update Notifications is disabled. Cannot configure Email notifications.<br/>-7131  -  Controller ID not exist.
 
@@ -4551,7 +4672,7 @@ func (r FirmwareAPIModifyTryBetaChannelRequest) Execute() (*OperationResponseWit
 }
 
 /*
-ModifyTryBetaChannel Modify try-beta Channel Info
+ModifyTryBetaChannel Modify try-beta channel info
 
 You can modify try-beta channel info<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34599  -  The "Join Early Access Program" option is not selected. Cannot configure the firmware channel subscription.
 
@@ -4794,12 +4915,18 @@ type FirmwareAPIUploadUpgradeFirmwareRequest struct {
 	ctx context.Context
 	ApiService FirmwareAPI
 	omadacId string
+	file *os.File
 	description *string
 	showModel *string
 	compoundModel *string
 	targetEnable *bool
 	targetSites *string
-	uploadUpgradeFirmwareRequest *UploadUpgradeFirmwareRequest
+}
+
+// Firmware file in multipart/form-data format. The file size must not exceed the controller&#39;s configured upload limit.
+func (r FirmwareAPIUploadUpgradeFirmwareRequest) File(file *os.File) FirmwareAPIUploadUpgradeFirmwareRequest {
+	r.file = file
+	return r
 }
 
 // Description of upload firmware
@@ -4808,19 +4935,19 @@ func (r FirmwareAPIUploadUpgradeFirmwareRequest) Description(description string)
 	return r
 }
 
-// ShowModel of upload firmware, you can also get this field throw: \&quot;Get the model of the specified site\&quot;
+// ShowModel of upload firmware, you can also get this field throw: \&quot;Get the model of the specified site\&quot;. \&quot;showModel\&quot; and \&quot;compoundModel\&quot; should be both null or both filled, or \&quot;Invalid showModel or compoundModel\&quot; error will be returned.
 func (r FirmwareAPIUploadUpgradeFirmwareRequest) ShowModel(showModel string) FirmwareAPIUploadUpgradeFirmwareRequest {
 	r.showModel = &showModel
 	return r
 }
 
-// CompoundModel of upload firmware, you can also get this field throw: \&quot;Get the model of the specified site\&quot;
+// CompoundModel of upload firmware, you can also get this field throw: \&quot;Get the model of the specified site\&quot;. \&quot;showModel\&quot; and \&quot;compoundModel\&quot; should be both null or both filled, or \&quot;Invalid showModel or compoundModel\&quot; error will be returned.
 func (r FirmwareAPIUploadUpgradeFirmwareRequest) CompoundModel(compoundModel string) FirmwareAPIUploadUpgradeFirmwareRequest {
 	r.compoundModel = &compoundModel
 	return r
 }
 
-// Do the sites set up specified firmware, it should be a value as follows: true, false
+// Do the sites set up specified firmware. true: target sites use the specified firmware; false(Default): no target sites are specified.
 func (r FirmwareAPIUploadUpgradeFirmwareRequest) TargetEnable(targetEnable bool) FirmwareAPIUploadUpgradeFirmwareRequest {
 	r.targetEnable = &targetEnable
 	return r
@@ -4832,11 +4959,6 @@ func (r FirmwareAPIUploadUpgradeFirmwareRequest) TargetSites(targetSites string)
 	return r
 }
 
-func (r FirmwareAPIUploadUpgradeFirmwareRequest) UploadUpgradeFirmwareRequest(uploadUpgradeFirmwareRequest UploadUpgradeFirmwareRequest) FirmwareAPIUploadUpgradeFirmwareRequest {
-	r.uploadUpgradeFirmwareRequest = &uploadUpgradeFirmwareRequest
-	return r
-}
-
 func (r FirmwareAPIUploadUpgradeFirmwareRequest) Execute() (*OperationResponseUploadFirmwareResInfo, *http.Response, error) {
 	return r.ApiService.UploadUpgradeFirmwareExecute(r)
 }
@@ -4844,7 +4966,7 @@ func (r FirmwareAPIUploadUpgradeFirmwareRequest) Execute() (*OperationResponseUp
 /*
 UploadUpgradeFirmware Upload upgrade firmware
 
-Upload upgrade firmware<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30402  -  Failed to upload the firmware file for upgrade.<br/>-39022  -  This file size is too large.<br/>-39027  -  Invalid upgrade file.
+Upload upgrade firmware<br/><br/>The interface requires one of the permissions: <br/>Site Manual Firmware Upgrade Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30402  -  Failed to upload the firmware file for update.<br/>-39022  -  This file size is too large.<br/>-39027  -  Invalid update file.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4879,28 +5001,27 @@ func (a *FirmwareAPIService) UploadUpgradeFirmwareExecute(r FirmwareAPIUploadUpg
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.description == nil {
-		return localVarReturnValue, nil, reportError("description is required and must be specified")
-	}
-	if r.showModel == nil {
-		return localVarReturnValue, nil, reportError("showModel is required and must be specified")
-	}
-	if r.compoundModel == nil {
-		return localVarReturnValue, nil, reportError("compoundModel is required and must be specified")
-	}
-	if r.targetEnable == nil {
-		return localVarReturnValue, nil, reportError("targetEnable is required and must be specified")
+	if r.file == nil {
+		return localVarReturnValue, nil, reportError("file is required and must be specified")
 	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "description", r.description, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "showModel", r.showModel, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "compoundModel", r.compoundModel, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "targetEnable", r.targetEnable, "form", "")
+	if r.description != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "description", r.description, "form", "")
+	}
+	if r.showModel != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "showModel", r.showModel, "form", "")
+	}
+	if r.compoundModel != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "compoundModel", r.compoundModel, "form", "")
+	}
+	if r.targetEnable != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "targetEnable", r.targetEnable, "form", "")
+	}
 	if r.targetSites != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "targetSites", r.targetSites, "form", "")
 	}
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
+	localVarHTTPContentTypes := []string{"multipart/form-data"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -4916,8 +5037,21 @@ func (a *FirmwareAPIService) UploadUpgradeFirmwareExecute(r FirmwareAPIUploadUpg
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
-	// body params
-	localVarPostBody = r.uploadUpgradeFirmwareRequest
+	var fileLocalVarFormFileName string
+	var fileLocalVarFileName     string
+	var fileLocalVarFileBytes    []byte
+
+	fileLocalVarFormFileName = "file"
+	fileLocalVarFile := r.file
+
+	if fileLocalVarFile != nil {
+		fbs, _ := io.ReadAll(fileLocalVarFile)
+
+		fileLocalVarFileBytes = fbs
+		fileLocalVarFileName = fileLocalVarFile.Name()
+		fileLocalVarFile.Close()
+		formFiles = append(formFiles, formFile{fileBytes: fileLocalVarFileBytes, fileName: fileLocalVarFileName, formFileName: fileLocalVarFormFileName})
+	}
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {

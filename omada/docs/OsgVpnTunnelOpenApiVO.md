@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **Dns** | Pointer to **string** | DNS for the peer VPN. | [optional] 
 **DownBytes** | Pointer to **int64** | Downlink traffic in bytes. | [optional] 
 **DownPkts** | Pointer to **int64** | Number of packets in the downlink. | [optional] 
+**Id** | Pointer to **string** | ID of portId,unified primary ID | [optional] 
 **InterfaceName** | Pointer to **string** | Interface Name. | [optional] 
 **LocalIp** | Pointer to **string** | The local Server IP of the tunnel. | [optional] 
 **RemoteIp** | Pointer to **string** | The IP address of the peer VPN User. | [optional] 
@@ -17,7 +18,7 @@ Name | Type | Description | Notes
 **Uptime** | Pointer to **string** | VPN tunnel effective time, it starts from the connection calculation, accurate to the minute. | [optional] 
 **UserId** | Pointer to **int32** | User Id. | [optional] 
 **UserName** | Pointer to **string** | Peer Username. | [optional] 
-**VpnId** | Pointer to **int32** | VPN Item Id. | [optional] 
+**VpnId** | Pointer to **int32** | VPN Item Id. This field will be removed in a future release; use id instead. | [optional] 
 **VpnName** | Pointer to **string** | VPN Item Name. | [optional] 
 **VpnType** | Pointer to **int32** | Client-To-Site VPN Type Second-level cascade selection 0：L2TP 1: PPTP 2: IPSec 3: OpenVPN. | [optional] 
 
@@ -139,6 +140,31 @@ SetDownPkts sets DownPkts field to given value.
 `func (o *OsgVpnTunnelOpenApiVO) HasDownPkts() bool`
 
 HasDownPkts returns a boolean if a field has been set.
+
+### GetId
+
+`func (o *OsgVpnTunnelOpenApiVO) GetId() string`
+
+GetId returns the Id field if non-nil, zero value otherwise.
+
+### GetIdOk
+
+`func (o *OsgVpnTunnelOpenApiVO) GetIdOk() (*string, bool)`
+
+GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetId
+
+`func (o *OsgVpnTunnelOpenApiVO) SetId(v string)`
+
+SetId sets Id field to given value.
+
+### HasId
+
+`func (o *OsgVpnTunnelOpenApiVO) HasId() bool`
+
+HasId returns a boolean if a field has been set.
 
 ### GetInterfaceName
 

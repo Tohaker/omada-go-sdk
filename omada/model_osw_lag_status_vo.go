@@ -17,15 +17,22 @@ import (
 // checks if the OswLagStatusVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswLagStatusVO{}
 
-// OswLagStatusVO Lag Status
+// OswLagStatusVO struct for OswLagStatusVO
 type OswLagStatusVO struct {
 	// Blocked Type
 	BlockedType *int32 `json:"blockedType,omitempty"`
 	// Blocked Vlans
 	BlockedVlans *string `json:"blockedVlans,omitempty"`
+	// List of modules that caused the port down. Values: 0: Link Down, 1: Admin Down, 2: LBD, 3: Storm Control (Broadcast), 4: Storm Control (Multicast), 5: DDM, 6: DLDP, 7: MFD, 8: MAD, 9: MLAG, 10: NETSEC (ARP Protection).
+	DownCauseModules []int32 `json:"downCauseModules,omitempty"`
 	// Duplex should be a value as follows: 0: Auto; 1: Half; 2: Full
 	Duplex *int32 `json:"duplex,omitempty"`
+	// Global blocked ID list. Reported only when the block module is LBD, MSTP, or ERPS. For LBD, the list contains VLAN IDs; for MSTP, Instance IDs; for ERPS, Ring IDs.
+	GlobalBlockedIds []string `json:"globalBlockedIds,omitempty"`
 	// Lag ID
+	Id *int32 `json:"id,omitempty"`
+	// Lag ID. The field will be removed in a future release; use id instead.
+	// Deprecated
 	LagId *int32 `json:"lagId,omitempty"`
 	// LagType should be a value as follows: 1: static; 2: LACP
 	LagType *int32 `json:"lagType,omitempty"`
@@ -37,6 +44,8 @@ type OswLagStatusVO struct {
 	Name *string `json:"name,omitempty"`
 	// Ports member
 	Ports []int32 `json:"ports,omitempty"`
+	// RJ45 Module Status
+	Rj45ModuleStatus *int32 `json:"rj45ModuleStatus,omitempty"`
 	// Rx
 	Rx *int64 `json:"rx,omitempty"`
 	// Rx Rate
@@ -134,6 +143,38 @@ func (o *OswLagStatusVO) SetBlockedVlans(v string) {
 	o.BlockedVlans = &v
 }
 
+// GetDownCauseModules returns the DownCauseModules field value if set, zero value otherwise.
+func (o *OswLagStatusVO) GetDownCauseModules() []int32 {
+	if o == nil || IsNil(o.DownCauseModules) {
+		var ret []int32
+		return ret
+	}
+	return o.DownCauseModules
+}
+
+// GetDownCauseModulesOk returns a tuple with the DownCauseModules field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswLagStatusVO) GetDownCauseModulesOk() ([]int32, bool) {
+	if o == nil || IsNil(o.DownCauseModules) {
+		return nil, false
+	}
+	return o.DownCauseModules, true
+}
+
+// HasDownCauseModules returns a boolean if a field has been set.
+func (o *OswLagStatusVO) HasDownCauseModules() bool {
+	if o != nil && !IsNil(o.DownCauseModules) {
+		return true
+	}
+
+	return false
+}
+
+// SetDownCauseModules gets a reference to the given []int32 and assigns it to the DownCauseModules field.
+func (o *OswLagStatusVO) SetDownCauseModules(v []int32) {
+	o.DownCauseModules = v
+}
+
 // GetDuplex returns the Duplex field value if set, zero value otherwise.
 func (o *OswLagStatusVO) GetDuplex() int32 {
 	if o == nil || IsNil(o.Duplex) {
@@ -166,7 +207,72 @@ func (o *OswLagStatusVO) SetDuplex(v int32) {
 	o.Duplex = &v
 }
 
+// GetGlobalBlockedIds returns the GlobalBlockedIds field value if set, zero value otherwise.
+func (o *OswLagStatusVO) GetGlobalBlockedIds() []string {
+	if o == nil || IsNil(o.GlobalBlockedIds) {
+		var ret []string
+		return ret
+	}
+	return o.GlobalBlockedIds
+}
+
+// GetGlobalBlockedIdsOk returns a tuple with the GlobalBlockedIds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswLagStatusVO) GetGlobalBlockedIdsOk() ([]string, bool) {
+	if o == nil || IsNil(o.GlobalBlockedIds) {
+		return nil, false
+	}
+	return o.GlobalBlockedIds, true
+}
+
+// HasGlobalBlockedIds returns a boolean if a field has been set.
+func (o *OswLagStatusVO) HasGlobalBlockedIds() bool {
+	if o != nil && !IsNil(o.GlobalBlockedIds) {
+		return true
+	}
+
+	return false
+}
+
+// SetGlobalBlockedIds gets a reference to the given []string and assigns it to the GlobalBlockedIds field.
+func (o *OswLagStatusVO) SetGlobalBlockedIds(v []string) {
+	o.GlobalBlockedIds = v
+}
+
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *OswLagStatusVO) GetId() int32 {
+	if o == nil || IsNil(o.Id) {
+		var ret int32
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswLagStatusVO) GetIdOk() (*int32, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *OswLagStatusVO) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given int32 and assigns it to the Id field.
+func (o *OswLagStatusVO) SetId(v int32) {
+	o.Id = &v
+}
+
 // GetLagId returns the LagId field value if set, zero value otherwise.
+// Deprecated
 func (o *OswLagStatusVO) GetLagId() int32 {
 	if o == nil || IsNil(o.LagId) {
 		var ret int32
@@ -177,6 +283,7 @@ func (o *OswLagStatusVO) GetLagId() int32 {
 
 // GetLagIdOk returns a tuple with the LagId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *OswLagStatusVO) GetLagIdOk() (*int32, bool) {
 	if o == nil || IsNil(o.LagId) {
 		return nil, false
@@ -194,6 +301,7 @@ func (o *OswLagStatusVO) HasLagId() bool {
 }
 
 // SetLagId gets a reference to the given int32 and assigns it to the LagId field.
+// Deprecated
 func (o *OswLagStatusVO) SetLagId(v int32) {
 	o.LagId = &v
 }
@@ -356,6 +464,38 @@ func (o *OswLagStatusVO) HasPorts() bool {
 // SetPorts gets a reference to the given []int32 and assigns it to the Ports field.
 func (o *OswLagStatusVO) SetPorts(v []int32) {
 	o.Ports = v
+}
+
+// GetRj45ModuleStatus returns the Rj45ModuleStatus field value if set, zero value otherwise.
+func (o *OswLagStatusVO) GetRj45ModuleStatus() int32 {
+	if o == nil || IsNil(o.Rj45ModuleStatus) {
+		var ret int32
+		return ret
+	}
+	return *o.Rj45ModuleStatus
+}
+
+// GetRj45ModuleStatusOk returns a tuple with the Rj45ModuleStatus field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswLagStatusVO) GetRj45ModuleStatusOk() (*int32, bool) {
+	if o == nil || IsNil(o.Rj45ModuleStatus) {
+		return nil, false
+	}
+	return o.Rj45ModuleStatus, true
+}
+
+// HasRj45ModuleStatus returns a boolean if a field has been set.
+func (o *OswLagStatusVO) HasRj45ModuleStatus() bool {
+	if o != nil && !IsNil(o.Rj45ModuleStatus) {
+		return true
+	}
+
+	return false
+}
+
+// SetRj45ModuleStatus gets a reference to the given int32 and assigns it to the Rj45ModuleStatus field.
+func (o *OswLagStatusVO) SetRj45ModuleStatus(v int32) {
+	o.Rj45ModuleStatus = &v
 }
 
 // GetRx returns the Rx field value if set, zero value otherwise.
@@ -598,8 +738,17 @@ func (o OswLagStatusVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.BlockedVlans) {
 		toSerialize["blockedVlans"] = o.BlockedVlans
 	}
+	if !IsNil(o.DownCauseModules) {
+		toSerialize["downCauseModules"] = o.DownCauseModules
+	}
 	if !IsNil(o.Duplex) {
 		toSerialize["duplex"] = o.Duplex
+	}
+	if !IsNil(o.GlobalBlockedIds) {
+		toSerialize["globalBlockedIds"] = o.GlobalBlockedIds
+	}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
 	}
 	if !IsNil(o.LagId) {
 		toSerialize["lagId"] = o.LagId
@@ -618,6 +767,9 @@ func (o OswLagStatusVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Ports) {
 		toSerialize["ports"] = o.Ports
+	}
+	if !IsNil(o.Rj45ModuleStatus) {
+		toSerialize["rj45ModuleStatus"] = o.Rj45ModuleStatus
 	}
 	if !IsNil(o.Rx) {
 		toSerialize["rx"] = o.Rx

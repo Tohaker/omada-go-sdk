@@ -21,41 +21,45 @@ var _ MappedNullable = &SslVpnServerSetting{}
 
 // SslVpnServerSetting struct for SslVpnServerSetting
 type SslVpnServerSetting struct {
-	LDAPSetting *LdapSettingOpenApiVO `json:"LDAPSetting,omitempty"`
 	// Authentication type of the SSL VPN server should be a value as follows: 0: local; 1: radius; 2: LDAP.
 	AuthType *int32 `json:"authType,omitempty"`
-	// Whether LDAP Authentication has been configured in SSL VPN Server.
+	// Whether LDAP Authentication has been configured in SSL VPN Server. true: configured; false: not configured.
 	ExistLdap *bool `json:"existLdap,omitempty"`
-	// Whether RADIUS Authentication has been configured in SSL VPN Server.
+	// Whether RADIUS Authentication has been configured in SSL VPN Server. true: configured; false: not configured.
 	ExistRadius *bool `json:"existRadius,omitempty"`
-	// Whether to exit when idle
+	// Whether to exit when idle. true: exit when idle; false: do not exit when idle.
 	ExitAtIdle *bool `json:"exitAtIdle,omitempty"`
-	// Exit time should be within the range of 5–3600(s). It is required when parameter [exitAtIdle] is true.
+	// Exit time should be within the range of 5–3600. It is required when parameter [exitAtIdle] is true. Unit: second.
 	ExitTime *int32 `json:"exitTime,omitempty"`
 	// ID of the SSL VPN server.
 	Id *string `json:"id,omitempty"`
+	// IP lock config.
 	IpLockSetting *LockSettingOpenApiVO `json:"ipLockSetting,omitempty"`
 	// The end IP of the IP pool.
 	IpPoolEnd *string `json:"ipPoolEnd,omitempty"`
 	// The start IP of the IP pool.
 	IpPoolStart *string `json:"ipPoolStart,omitempty"`
+	// It is required when parameter [authType] is 2.
+	LdapSetting *LdapSettingOpenApiVO `json:"ldapSetting,omitempty"`
+	// Name lock config.
 	NameLockSetting *LockSettingOpenApiVO `json:"nameLockSetting,omitempty"`
 	// Primary DNS Server of the SSL VPN server.
 	PrimaryDns *string `json:"primaryDns,omitempty"`
+	// It is required when parameter [authType] is 1.
 	RadiusSetting *RadiusSettingOpenApiVO `json:"radiusSetting,omitempty"`
 	// Secondary DNS Server of the SSL VPN server.
 	SecondaryDns *string `json:"secondaryDns,omitempty"`
 	// Service port of the SSL VPN server should be within the range of 1–65535
 	ServicePort *int32 `json:"servicePort,omitempty"`
-	// Status of the SSL VPN server.
+	// Status of the SSL VPN server. true: enabled; false: disabled. Required.
 	Status bool `json:"status"`
-	// Whether this feature is supported for the DS-Lite or Map-E WAN connection types.
+	// Whether this feature is supported for the DS-Lite or Map-E WAN connection types. true: supported; false: not supported.
 	SupportByDsLiteAndMapE *bool `json:"supportByDsLiteAndMapE,omitempty"`
-	// Whether the adopted gateway supports LDAP.
-	SupportLDAP *bool `json:"supportLDAP,omitempty"`
-	// Whether the adopted gateway supports Radius.
+	// Whether the adopted gateway supports LDAP. true: supported; false: not supported.
+	SupportLdap *bool `json:"supportLdap,omitempty"`
+	// Whether the adopted gateway supports Radius. true: supported; false: not supported.
 	SupportRadius *bool `json:"supportRadius,omitempty"`
-	// Whether to proxy all traffic.
+	// Whether to proxy all traffic. true: proxy all traffic; false: do not proxy all traffic.
 	TotalTraffic *bool `json:"totalTraffic,omitempty"`
 	// WAP IP of the SSL VPN server.
 	WanIp *string `json:"wanIp,omitempty"`
@@ -81,38 +85,6 @@ func NewSslVpnServerSetting(status bool) *SslVpnServerSetting {
 func NewSslVpnServerSettingWithDefaults() *SslVpnServerSetting {
 	this := SslVpnServerSetting{}
 	return &this
-}
-
-// GetLDAPSetting returns the LDAPSetting field value if set, zero value otherwise.
-func (o *SslVpnServerSetting) GetLDAPSetting() LdapSettingOpenApiVO {
-	if o == nil || IsNil(o.LDAPSetting) {
-		var ret LdapSettingOpenApiVO
-		return ret
-	}
-	return *o.LDAPSetting
-}
-
-// GetLDAPSettingOk returns a tuple with the LDAPSetting field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *SslVpnServerSetting) GetLDAPSettingOk() (*LdapSettingOpenApiVO, bool) {
-	if o == nil || IsNil(o.LDAPSetting) {
-		return nil, false
-	}
-	return o.LDAPSetting, true
-}
-
-// HasLDAPSetting returns a boolean if a field has been set.
-func (o *SslVpnServerSetting) HasLDAPSetting() bool {
-	if o != nil && !IsNil(o.LDAPSetting) {
-		return true
-	}
-
-	return false
-}
-
-// SetLDAPSetting gets a reference to the given LdapSettingOpenApiVO and assigns it to the LDAPSetting field.
-func (o *SslVpnServerSetting) SetLDAPSetting(v LdapSettingOpenApiVO) {
-	o.LDAPSetting = &v
 }
 
 // GetAuthType returns the AuthType field value if set, zero value otherwise.
@@ -403,6 +375,38 @@ func (o *SslVpnServerSetting) SetIpPoolStart(v string) {
 	o.IpPoolStart = &v
 }
 
+// GetLdapSetting returns the LdapSetting field value if set, zero value otherwise.
+func (o *SslVpnServerSetting) GetLdapSetting() LdapSettingOpenApiVO {
+	if o == nil || IsNil(o.LdapSetting) {
+		var ret LdapSettingOpenApiVO
+		return ret
+	}
+	return *o.LdapSetting
+}
+
+// GetLdapSettingOk returns a tuple with the LdapSetting field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SslVpnServerSetting) GetLdapSettingOk() (*LdapSettingOpenApiVO, bool) {
+	if o == nil || IsNil(o.LdapSetting) {
+		return nil, false
+	}
+	return o.LdapSetting, true
+}
+
+// HasLdapSetting returns a boolean if a field has been set.
+func (o *SslVpnServerSetting) HasLdapSetting() bool {
+	if o != nil && !IsNil(o.LdapSetting) {
+		return true
+	}
+
+	return false
+}
+
+// SetLdapSetting gets a reference to the given LdapSettingOpenApiVO and assigns it to the LdapSetting field.
+func (o *SslVpnServerSetting) SetLdapSetting(v LdapSettingOpenApiVO) {
+	o.LdapSetting = &v
+}
+
 // GetNameLockSetting returns the NameLockSetting field value if set, zero value otherwise.
 func (o *SslVpnServerSetting) GetNameLockSetting() LockSettingOpenApiVO {
 	if o == nil || IsNil(o.NameLockSetting) {
@@ -619,36 +623,36 @@ func (o *SslVpnServerSetting) SetSupportByDsLiteAndMapE(v bool) {
 	o.SupportByDsLiteAndMapE = &v
 }
 
-// GetSupportLDAP returns the SupportLDAP field value if set, zero value otherwise.
-func (o *SslVpnServerSetting) GetSupportLDAP() bool {
-	if o == nil || IsNil(o.SupportLDAP) {
+// GetSupportLdap returns the SupportLdap field value if set, zero value otherwise.
+func (o *SslVpnServerSetting) GetSupportLdap() bool {
+	if o == nil || IsNil(o.SupportLdap) {
 		var ret bool
 		return ret
 	}
-	return *o.SupportLDAP
+	return *o.SupportLdap
 }
 
-// GetSupportLDAPOk returns a tuple with the SupportLDAP field value if set, nil otherwise
+// GetSupportLdapOk returns a tuple with the SupportLdap field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *SslVpnServerSetting) GetSupportLDAPOk() (*bool, bool) {
-	if o == nil || IsNil(o.SupportLDAP) {
+func (o *SslVpnServerSetting) GetSupportLdapOk() (*bool, bool) {
+	if o == nil || IsNil(o.SupportLdap) {
 		return nil, false
 	}
-	return o.SupportLDAP, true
+	return o.SupportLdap, true
 }
 
-// HasSupportLDAP returns a boolean if a field has been set.
-func (o *SslVpnServerSetting) HasSupportLDAP() bool {
-	if o != nil && !IsNil(o.SupportLDAP) {
+// HasSupportLdap returns a boolean if a field has been set.
+func (o *SslVpnServerSetting) HasSupportLdap() bool {
+	if o != nil && !IsNil(o.SupportLdap) {
 		return true
 	}
 
 	return false
 }
 
-// SetSupportLDAP gets a reference to the given bool and assigns it to the SupportLDAP field.
-func (o *SslVpnServerSetting) SetSupportLDAP(v bool) {
-	o.SupportLDAP = &v
+// SetSupportLdap gets a reference to the given bool and assigns it to the SupportLdap field.
+func (o *SslVpnServerSetting) SetSupportLdap(v bool) {
+	o.SupportLdap = &v
 }
 
 // GetSupportRadius returns the SupportRadius field value if set, zero value otherwise.
@@ -789,9 +793,6 @@ func (o SslVpnServerSetting) MarshalJSON() ([]byte, error) {
 
 func (o SslVpnServerSetting) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.LDAPSetting) {
-		toSerialize["LDAPSetting"] = o.LDAPSetting
-	}
 	if !IsNil(o.AuthType) {
 		toSerialize["authType"] = o.AuthType
 	}
@@ -819,6 +820,9 @@ func (o SslVpnServerSetting) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.IpPoolStart) {
 		toSerialize["ipPoolStart"] = o.IpPoolStart
 	}
+	if !IsNil(o.LdapSetting) {
+		toSerialize["ldapSetting"] = o.LdapSetting
+	}
 	if !IsNil(o.NameLockSetting) {
 		toSerialize["nameLockSetting"] = o.NameLockSetting
 	}
@@ -838,8 +842,8 @@ func (o SslVpnServerSetting) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.SupportByDsLiteAndMapE) {
 		toSerialize["supportByDsLiteAndMapE"] = o.SupportByDsLiteAndMapE
 	}
-	if !IsNil(o.SupportLDAP) {
-		toSerialize["supportLDAP"] = o.SupportLDAP
+	if !IsNil(o.SupportLdap) {
+		toSerialize["supportLdap"] = o.SupportLdap
 	}
 	if !IsNil(o.SupportRadius) {
 		toSerialize["supportRadius"] = o.SupportRadius

@@ -17,7 +17,7 @@ import (
 // checks if the StackCliVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &StackCliVO{}
 
-// StackCliVO List of stacks bound to the CLI configuration, only device CLI has this field.
+// StackCliVO struct for StackCliVO
 type StackCliVO struct {
 	// Master mac
 	MasterMac *string `json:"masterMac,omitempty"`
@@ -25,7 +25,7 @@ type StackCliVO struct {
 	StackId *string `json:"stackId,omitempty"`
 	// Stack name
 	StackName *string `json:"stackName,omitempty"`
-	// The values of different user-defined variables.
+	// Values of the user-defined CLI variables. The map key is the variable name, and the map value is the variable value.
 	VariableMap *map[string]string `json:"variableMap,omitempty"`
 }
 

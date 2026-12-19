@@ -4,92 +4,101 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AppControl** | Pointer to **bool** |  | [optional] 
-**ApplicationControl** | Pointer to **bool** |  | [optional] 
-**ArpTableSupport** | Pointer to **bool** |  | [optional] 
-**AttackDefense** | Pointer to **bool** |  | [optional] 
-**BeaconControl** | Pointer to **bool** |  | [optional] 
-**CertProfile** | Pointer to **bool** |  | [optional] 
-**ClientRateLimit** | Pointer to **bool** |  | [optional] 
-**Cluster** | Pointer to **bool** |  | [optional] 
-**ClusterHsMode** | Pointer to **bool** |  | [optional] 
-**ClusterModeOn** | Pointer to **bool** |  | [optional] 
-**CustomAcl** | Pointer to **bool** |  | [optional] 
-**Ddns** | Pointer to **bool** |  | [optional] 
-**DhcpReservation** | Pointer to **bool** |  | [optional] 
-**DisableNat** | Pointer to **bool** |  | [optional] 
-**DnsCache** | Pointer to **bool** |  | [optional] 
-**DnsLoopUpSupport** | Pointer to **bool** |  | [optional] 
-**DnsProxy** | Pointer to **bool** |  | [optional] 
-**DomainNoPortGroup** | Pointer to **bool** |  | [optional] 
-**Dpi** | Pointer to **bool** |  | [optional] 
-**DpiStat** | Pointer to **bool** |  | [optional] 
-**Dsl** | Pointer to **bool** |  | [optional] 
-**Firewall** | Pointer to **bool** |  | [optional] 
-**GoogleLdap** | Pointer to **bool** |  | [optional] 
-**InitClusterReminder** | Pointer to **bool** |  | [optional] 
-**Internet** | Pointer to **bool** |  | [optional] 
-**IpMacBinding** | Pointer to **bool** |  | [optional] 
-**IpPortGroup** | Pointer to **bool** |  | [optional] 
-**IpsIds** | Pointer to **bool** |  | [optional] 
-**Ipsec** | Pointer to **bool** |  | [optional] 
-**IpsecFailover** | Pointer to **bool** |  | [optional] 
-**Iptv** | Pointer to **bool** |  | [optional] 
-**IsolationSettings** | Pointer to **bool** |  | [optional] 
-**L2TP** | Pointer to **bool** |  | [optional] 
-**LanDns** | Pointer to **bool** |  | [optional] 
-**LdapSsl** | Pointer to **bool** |  | [optional] 
-**LdapVpn** | Pointer to **bool** |  | [optional] 
-**LockToAp** | Pointer to **bool** |  | [optional] 
-**MacFilter** | Pointer to **bool** |  | [optional] 
-**NatTraversal** | Pointer to **bool** |  | [optional] 
-**NetworkCheckSupport** | Pointer to **bool** |  | [optional] 
-**NetworkSecurity** | Pointer to **bool** |  | [optional] 
-**OltVlan** | Pointer to **bool** |  | [optional] 
-**OneToOneNat** | Pointer to **bool** |  | [optional] 
-**OpenVpn** | Pointer to **bool** |  | [optional] 
-**P2p** | Pointer to **bool** |  | [optional] 
-**PackageCaptureGateway** | Pointer to **bool** |  | [optional] 
-**PacketCaptureSupport** | Pointer to **bool** |  | [optional] 
-**PeerEndpointDomain** | Pointer to **bool** |  | [optional] 
-**PingSupport** | Pointer to **bool** |  | [optional] 
-**PolicyRouting** | Pointer to **bool** |  | [optional] 
-**Pptp** | Pointer to **bool** |  | [optional] 
-**Qos** | Pointer to **bool** |  | [optional] 
-**Radios** | Pointer to **bool** |  | [optional] 
-**ServerClientWireguard** | Pointer to **bool** |  | [optional] 
-**ServerOpenVpnGoogleLdap** | Pointer to **bool** |  | [optional] 
-**ServiceIptv** | Pointer to **bool** |  | [optional] 
-**ServiceType** | Pointer to **bool** |  | [optional] 
-**Sim** | Pointer to **bool** |  | [optional] 
-**SiteToSiteVpn** | Pointer to **bool** |  | [optional] 
-**SnmpServiceSetting** | Pointer to **bool** |  | [optional] 
-**SpeedTest** | Pointer to **bool** |  | [optional] 
-**SpeedTestSchedule** | Pointer to **bool** |  | [optional] 
-**Ssh** | Pointer to **bool** |  | [optional] 
-**SslVpn** | Pointer to **bool** |  | [optional] 
-**Statistics** | Pointer to **bool** |  | [optional] 
-**SubVpn** | Pointer to **bool** |  | [optional] 
-**SupportDpi** | Pointer to **bool** |  | [optional] 
-**SupportES** | Pointer to **bool** |  | [optional] 
-**SupportGetDhcpLeaseTime** | Pointer to **bool** |  | [optional] 
-**SupportL2** | Pointer to **bool** |  | [optional] 
-**SupportL3** | Pointer to **bool** |  | [optional] 
-**SupportShowServerInReservation** | Pointer to **bool** |  | [optional] 
-**TerminalSupport** | Pointer to **bool** |  | [optional] 
-**TracerouteSupport** | Pointer to **bool** |  | [optional] 
-**Transmission** | Pointer to **bool** |  | [optional] 
-**Upnp** | Pointer to **bool** |  | [optional] 
-**UrlCategory** | Pointer to **bool** |  | [optional] 
-**VirtualWan** | Pointer to **bool** |  | [optional] 
-**Voip** | Pointer to **bool** |  | [optional] 
-**VpnClient** | Pointer to **bool** |  | [optional] 
-**VpnServer** | Pointer to **bool** |  | [optional] 
-**VpnStatus** | Pointer to **bool** |  | [optional] 
-**VpnUser** | Pointer to **bool** |  | [optional] 
-**Wireguard** | Pointer to **bool** |  | [optional] 
-**Wireless** | Pointer to **bool** |  | [optional] 
-**Wlans** | Pointer to **bool** |  | [optional] 
+**AclTwoDirections** | Pointer to **bool** | Whether ACL supports two-direction mode. | [optional] 
+**AppControl** | Pointer to **bool** | Whether DPI app control configuration is supported. | [optional] 
+**ApplicationControl** | Pointer to **bool** | Whether DPI application control configuration is supported. | [optional] 
+**ArpTableSupport** | Pointer to **bool** | Whether network check ARP table is supported. | [optional] 
+**AttackDefense** | Pointer to **bool** | Whether attack defense is supported. | [optional] 
+**BeaconControl** | Pointer to **bool** | Whether beacon control is supported. | [optional] 
+**CertProfile** | Pointer to **bool** | Whether CA certificate is supported. | [optional] 
+**ClientRateLimit** | Pointer to **bool** | Whether client rate limit is supported by all devices. | [optional] 
+**Cluster** | Pointer to **bool** | Whether cluster mode is supported. | [optional] 
+**ClusterHsMode** | Pointer to **bool** | Whether cluster horizontal mode is enabled. | [optional] 
+**ClusterModeOn** | Pointer to **bool** | Whether the software is running in cluster mode. | [optional] 
+**CustomAcl** | Pointer to **bool** | Whether ACL supports custom mode. | [optional] 
+**Ddns** | Pointer to **bool** | Whether DDNS is supported. | [optional] 
+**DhcpReservation** | Pointer to **bool** | Whether DHCP reservation is supported. | [optional] 
+**DisableNat** | Pointer to **bool** | Whether disable NAT configuration is supported. | [optional] 
+**DisplayErps** | Pointer to **bool** | Whether ERPS is displayed. | [optional] 
+**DnsCache** | Pointer to **bool** | Whether DNS cache configuration is supported. | [optional] 
+**DnsLoopUpSupport** | Pointer to **bool** | Whether network check DNS lookup is supported. | [optional] 
+**DnsProxy** | Pointer to **bool** | Whether DNS proxy configuration is supported. | [optional] 
+**DomainNoPortGroup** | Pointer to **bool** | Whether domain no-port group is supported. | [optional] 
+**Dpi** | Pointer to **bool** | Whether DPI is supported. | [optional] 
+**DpiStat** | Pointer to **bool** | Whether DPI statistics are supported. | [optional] 
+**Dsl** | Pointer to **bool** | Whether DSL is supported. | [optional] 
+**Firewall** | Pointer to **bool** | Whether firewall configuration is supported. | [optional] 
+**GoogleLdap** | Pointer to **bool** | Whether Google LDAP is supported. | [optional] 
+**InitClusterReminder** | Pointer to **bool** | Whether cluster reminder for uninitialized configuration is shown. | [optional] 
+**Internet** | Pointer to **bool** | Whether internet is supported. | [optional] 
+**IpMacBinding** | Pointer to **bool** | Whether IP-MAC binding configuration is supported. | [optional] 
+**IpPortGroup** | Pointer to **bool** | Whether IP-Port group is supported. | [optional] 
+**IpsIds** | Pointer to **bool** | Whether IPS/IDS is supported. | [optional] 
+**Ipsec** | Pointer to **bool** | Whether IPsec VPN is supported. | [optional] 
+**IpsecFailover** | Pointer to **bool** | Whether IPsec failover configuration is supported. | [optional] 
+**Iptv** | Pointer to **bool** | Whether IPTV is supported. | [optional] 
+**IsolationSettings** | Pointer to **bool** | Whether isolation settings are supported. | [optional] 
+**JitterAndPktLoss** | Pointer to **bool** | Whether jitter and packet loss rate statistics are supported. | [optional] 
+**L2TP** | Pointer to **bool** | Whether L2TP VPN is supported. | [optional] 
+**LanDns** | Pointer to **bool** | Whether LAN DNS is supported. | [optional] 
+**LdapSsl** | Pointer to **bool** | Whether SSL VPN supports LDAP. | [optional] 
+**LdapVpn** | Pointer to **bool** | Whether LDAP VPN configuration is supported. | [optional] 
+**LockToAp** | Pointer to **bool** | Whether lock to AP is supported by all devices. | [optional] 
+**MacFilter** | Pointer to **bool** | Whether MAC filter functionality is supported. | [optional] 
+**NatTraversal** | Pointer to **bool** | Whether NAT traversal is supported. | [optional] 
+**NetworkCheckSupport** | Pointer to **bool** | Whether network check is supported. | [optional] 
+**NetworkSecurity** | Pointer to **bool** | Whether network security is supported. | [optional] 
+**NovaVpn** | Pointer to **bool** | Whether Nova VPN is supported. | [optional] 
+**OltVlan** | Pointer to **bool** | Whether OLT device exists for VLAN configuration. | [optional] 
+**OneToOneNat** | Pointer to **bool** | Whether one-to-one NAT configuration is supported. | [optional] 
+**OnlineDetectionV6** | Pointer to **bool** | Whether IPv6 online detection is supported. | [optional] 
+**OpenVpn** | Pointer to **bool** | Whether OpenVPN is supported. | [optional] 
+**P2p** | Pointer to **bool** | Whether P2P devices exist for mesh configuration. | [optional] 
+**PackageCaptureGateway** | Pointer to **bool** | Whether gateway selection is shown on packet capture page. | [optional] 
+**PacketCaptureSupport** | Pointer to **bool** | Whether packet capture is supported. | [optional] 
+**PeerEndpointDomain** | Pointer to **bool** | Whether peer endpoint supports domain input. | [optional] 
+**PingSupport** | Pointer to **bool** | Whether network check ping is supported. | [optional] 
+**PolicyRouting** | Pointer to **bool** | Whether policy routing is supported. | [optional] 
+**Pptp** | Pointer to **bool** | Whether PPTP is supported. | [optional] 
+**Qos** | Pointer to **bool** | Whether QoS configuration is supported. | [optional] 
+**QosScheduler** | Pointer to **bool** | Whether QoS scheduler is supported. | [optional] 
+**Radios** | Pointer to **bool** | Whether radios are supported. | [optional] 
+**ServerClientWireguard** | Pointer to **bool** | Whether server and client WireGuard are supported. | [optional] 
+**ServerOpenVpnGoogleLdap** | Pointer to **bool** | Whether OpenVPN server supports Google LDAP. | [optional] 
+**ServiceDetection** | Pointer to **bool** | Whether service detection is supported. | [optional] 
+**ServiceIptv** | Pointer to **bool** | Whether IGMP and IPTV service are supported. | [optional] 
+**ServiceType** | Pointer to **bool** | Whether service type configuration is supported. | [optional] 
+**Sim** | Pointer to **bool** | Whether SIM configuration is supported. | [optional] 
+**SiteToSiteVpn** | Pointer to **bool** | Whether site-to-site VPN is supported. | [optional] 
+**SnmpServiceSetting** | Pointer to **bool** | Whether SNMP service settings are shown. | [optional] 
+**SpeedTest** | Pointer to **bool** | Whether speed test is supported. | [optional] 
+**SpeedTestSchedule** | Pointer to **bool** | Whether speed test schedule is supported. | [optional] 
+**Ssh** | Pointer to **bool** | Whether SSH service is shown. | [optional] 
+**SslVpn** | Pointer to **bool** | Whether SSL VPN configuration is supported. | [optional] 
+**Statistics** | Pointer to **bool** | Whether statistics are shown. | [optional] 
+**SubVpn** | Pointer to **bool** | Whether VPN submenu is supported. | [optional] 
+**SupportDmzSkipSdWan** | Pointer to **bool** | Whether device supports DMZ skip SD-WAN port. | [optional] 
+**SupportDpi** | Pointer to **bool** | Whether DPI is supported. | [optional] 
+**SupportES** | Pointer to **bool** | Whether ES is supported. | [optional] 
+**SupportGetDhcpLeaseTime** | Pointer to **bool** | Whether getting DHCP lease time via GET is supported. | [optional] 
+**SupportL2** | Pointer to **bool** | Whether L2 is supported. | [optional] 
+**SupportL3** | Pointer to **bool** | Whether L3 is supported. | [optional] 
+**SupportOnlineTime** | Pointer to **bool** | Whether WAN online time is supported. | [optional] 
+**SupportShowServerInReservation** | Pointer to **bool** | Whether server column is shown in DHCP reservation. | [optional] 
+**TerminalSupport** | Pointer to **bool** | Whether terminal is supported. | [optional] 
+**TracerouteSupport** | Pointer to **bool** | Whether network check traceroute is supported. | [optional] 
+**Transmission** | Pointer to **bool** | Whether transmission is supported. | [optional] 
+**Upnp** | Pointer to **bool** | Whether UPnP is supported. | [optional] 
+**UrlCategory** | Pointer to **bool** | Whether URL filter supports category mode. | [optional] 
+**VirtualWan** | Pointer to **bool** | Whether virtual WAN is supported. | [optional] 
+**Voip** | Pointer to **bool** | Whether VoIP configuration is supported. | [optional] 
+**VpnClient** | Pointer to **bool** | Whether VPN client is supported. | [optional] 
+**VpnServer** | Pointer to **bool** | Whether VPN server is supported. | [optional] 
+**VpnStatus** | Pointer to **bool** | Whether VPN status is supported. | [optional] 
+**VpnUser** | Pointer to **bool** | Whether VPN user configuration is supported. | [optional] 
+**Wireguard** | Pointer to **bool** | Whether WireGuard VPN configuration is supported. | [optional] 
+**Wireless** | Pointer to **bool** | Whether wireless configuration is supported. | [optional] 
+**Wlans** | Pointer to **bool** | Whether WLANs are supported. | [optional] 
 
 ## Methods
 
@@ -109,6 +118,31 @@ will change when the set of required properties is changed
 NewSiteSettingCapVOWithDefaults instantiates a new SiteSettingCapVO object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetAclTwoDirections
+
+`func (o *SiteSettingCapVO) GetAclTwoDirections() bool`
+
+GetAclTwoDirections returns the AclTwoDirections field if non-nil, zero value otherwise.
+
+### GetAclTwoDirectionsOk
+
+`func (o *SiteSettingCapVO) GetAclTwoDirectionsOk() (*bool, bool)`
+
+GetAclTwoDirectionsOk returns a tuple with the AclTwoDirections field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAclTwoDirections
+
+`func (o *SiteSettingCapVO) SetAclTwoDirections(v bool)`
+
+SetAclTwoDirections sets AclTwoDirections field to given value.
+
+### HasAclTwoDirections
+
+`func (o *SiteSettingCapVO) HasAclTwoDirections() bool`
+
+HasAclTwoDirections returns a boolean if a field has been set.
 
 ### GetAppControl
 
@@ -459,6 +493,31 @@ SetDisableNat sets DisableNat field to given value.
 `func (o *SiteSettingCapVO) HasDisableNat() bool`
 
 HasDisableNat returns a boolean if a field has been set.
+
+### GetDisplayErps
+
+`func (o *SiteSettingCapVO) GetDisplayErps() bool`
+
+GetDisplayErps returns the DisplayErps field if non-nil, zero value otherwise.
+
+### GetDisplayErpsOk
+
+`func (o *SiteSettingCapVO) GetDisplayErpsOk() (*bool, bool)`
+
+GetDisplayErpsOk returns a tuple with the DisplayErps field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDisplayErps
+
+`func (o *SiteSettingCapVO) SetDisplayErps(v bool)`
+
+SetDisplayErps sets DisplayErps field to given value.
+
+### HasDisplayErps
+
+`func (o *SiteSettingCapVO) HasDisplayErps() bool`
+
+HasDisplayErps returns a boolean if a field has been set.
 
 ### GetDnsCache
 
@@ -910,6 +969,31 @@ SetIsolationSettings sets IsolationSettings field to given value.
 
 HasIsolationSettings returns a boolean if a field has been set.
 
+### GetJitterAndPktLoss
+
+`func (o *SiteSettingCapVO) GetJitterAndPktLoss() bool`
+
+GetJitterAndPktLoss returns the JitterAndPktLoss field if non-nil, zero value otherwise.
+
+### GetJitterAndPktLossOk
+
+`func (o *SiteSettingCapVO) GetJitterAndPktLossOk() (*bool, bool)`
+
+GetJitterAndPktLossOk returns a tuple with the JitterAndPktLoss field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetJitterAndPktLoss
+
+`func (o *SiteSettingCapVO) SetJitterAndPktLoss(v bool)`
+
+SetJitterAndPktLoss sets JitterAndPktLoss field to given value.
+
+### HasJitterAndPktLoss
+
+`func (o *SiteSettingCapVO) HasJitterAndPktLoss() bool`
+
+HasJitterAndPktLoss returns a boolean if a field has been set.
+
 ### GetL2TP
 
 `func (o *SiteSettingCapVO) GetL2TP() bool`
@@ -1135,6 +1219,31 @@ SetNetworkSecurity sets NetworkSecurity field to given value.
 
 HasNetworkSecurity returns a boolean if a field has been set.
 
+### GetNovaVpn
+
+`func (o *SiteSettingCapVO) GetNovaVpn() bool`
+
+GetNovaVpn returns the NovaVpn field if non-nil, zero value otherwise.
+
+### GetNovaVpnOk
+
+`func (o *SiteSettingCapVO) GetNovaVpnOk() (*bool, bool)`
+
+GetNovaVpnOk returns a tuple with the NovaVpn field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetNovaVpn
+
+`func (o *SiteSettingCapVO) SetNovaVpn(v bool)`
+
+SetNovaVpn sets NovaVpn field to given value.
+
+### HasNovaVpn
+
+`func (o *SiteSettingCapVO) HasNovaVpn() bool`
+
+HasNovaVpn returns a boolean if a field has been set.
+
 ### GetOltVlan
 
 `func (o *SiteSettingCapVO) GetOltVlan() bool`
@@ -1184,6 +1293,31 @@ SetOneToOneNat sets OneToOneNat field to given value.
 `func (o *SiteSettingCapVO) HasOneToOneNat() bool`
 
 HasOneToOneNat returns a boolean if a field has been set.
+
+### GetOnlineDetectionV6
+
+`func (o *SiteSettingCapVO) GetOnlineDetectionV6() bool`
+
+GetOnlineDetectionV6 returns the OnlineDetectionV6 field if non-nil, zero value otherwise.
+
+### GetOnlineDetectionV6Ok
+
+`func (o *SiteSettingCapVO) GetOnlineDetectionV6Ok() (*bool, bool)`
+
+GetOnlineDetectionV6Ok returns a tuple with the OnlineDetectionV6 field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOnlineDetectionV6
+
+`func (o *SiteSettingCapVO) SetOnlineDetectionV6(v bool)`
+
+SetOnlineDetectionV6 sets OnlineDetectionV6 field to given value.
+
+### HasOnlineDetectionV6
+
+`func (o *SiteSettingCapVO) HasOnlineDetectionV6() bool`
+
+HasOnlineDetectionV6 returns a boolean if a field has been set.
 
 ### GetOpenVpn
 
@@ -1410,6 +1544,31 @@ SetQos sets Qos field to given value.
 
 HasQos returns a boolean if a field has been set.
 
+### GetQosScheduler
+
+`func (o *SiteSettingCapVO) GetQosScheduler() bool`
+
+GetQosScheduler returns the QosScheduler field if non-nil, zero value otherwise.
+
+### GetQosSchedulerOk
+
+`func (o *SiteSettingCapVO) GetQosSchedulerOk() (*bool, bool)`
+
+GetQosSchedulerOk returns a tuple with the QosScheduler field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetQosScheduler
+
+`func (o *SiteSettingCapVO) SetQosScheduler(v bool)`
+
+SetQosScheduler sets QosScheduler field to given value.
+
+### HasQosScheduler
+
+`func (o *SiteSettingCapVO) HasQosScheduler() bool`
+
+HasQosScheduler returns a boolean if a field has been set.
+
 ### GetRadios
 
 `func (o *SiteSettingCapVO) GetRadios() bool`
@@ -1484,6 +1643,31 @@ SetServerOpenVpnGoogleLdap sets ServerOpenVpnGoogleLdap field to given value.
 `func (o *SiteSettingCapVO) HasServerOpenVpnGoogleLdap() bool`
 
 HasServerOpenVpnGoogleLdap returns a boolean if a field has been set.
+
+### GetServiceDetection
+
+`func (o *SiteSettingCapVO) GetServiceDetection() bool`
+
+GetServiceDetection returns the ServiceDetection field if non-nil, zero value otherwise.
+
+### GetServiceDetectionOk
+
+`func (o *SiteSettingCapVO) GetServiceDetectionOk() (*bool, bool)`
+
+GetServiceDetectionOk returns a tuple with the ServiceDetection field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetServiceDetection
+
+`func (o *SiteSettingCapVO) SetServiceDetection(v bool)`
+
+SetServiceDetection sets ServiceDetection field to given value.
+
+### HasServiceDetection
+
+`func (o *SiteSettingCapVO) HasServiceDetection() bool`
+
+HasServiceDetection returns a boolean if a field has been set.
 
 ### GetServiceIptv
 
@@ -1760,6 +1944,31 @@ SetSubVpn sets SubVpn field to given value.
 
 HasSubVpn returns a boolean if a field has been set.
 
+### GetSupportDmzSkipSdWan
+
+`func (o *SiteSettingCapVO) GetSupportDmzSkipSdWan() bool`
+
+GetSupportDmzSkipSdWan returns the SupportDmzSkipSdWan field if non-nil, zero value otherwise.
+
+### GetSupportDmzSkipSdWanOk
+
+`func (o *SiteSettingCapVO) GetSupportDmzSkipSdWanOk() (*bool, bool)`
+
+GetSupportDmzSkipSdWanOk returns a tuple with the SupportDmzSkipSdWan field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSupportDmzSkipSdWan
+
+`func (o *SiteSettingCapVO) SetSupportDmzSkipSdWan(v bool)`
+
+SetSupportDmzSkipSdWan sets SupportDmzSkipSdWan field to given value.
+
+### HasSupportDmzSkipSdWan
+
+`func (o *SiteSettingCapVO) HasSupportDmzSkipSdWan() bool`
+
+HasSupportDmzSkipSdWan returns a boolean if a field has been set.
+
 ### GetSupportDpi
 
 `func (o *SiteSettingCapVO) GetSupportDpi() bool`
@@ -1884,6 +2093,31 @@ SetSupportL3 sets SupportL3 field to given value.
 `func (o *SiteSettingCapVO) HasSupportL3() bool`
 
 HasSupportL3 returns a boolean if a field has been set.
+
+### GetSupportOnlineTime
+
+`func (o *SiteSettingCapVO) GetSupportOnlineTime() bool`
+
+GetSupportOnlineTime returns the SupportOnlineTime field if non-nil, zero value otherwise.
+
+### GetSupportOnlineTimeOk
+
+`func (o *SiteSettingCapVO) GetSupportOnlineTimeOk() (*bool, bool)`
+
+GetSupportOnlineTimeOk returns a tuple with the SupportOnlineTime field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSupportOnlineTime
+
+`func (o *SiteSettingCapVO) SetSupportOnlineTime(v bool)`
+
+SetSupportOnlineTime sets SupportOnlineTime field to given value.
+
+### HasSupportOnlineTime
+
+`func (o *SiteSettingCapVO) HasSupportOnlineTime() bool`
+
+HasSupportOnlineTime returns a boolean if a field has been set.
 
 ### GetSupportShowServerInReservation
 

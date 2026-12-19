@@ -23,8 +23,9 @@ type DhcpReservationOpenApiGridVODhcpReservationOpenApiVO struct {
 	CurrentPage *int32 `json:"currentPage,omitempty"`
 	// Number of entries per page.
 	CurrentSize *int32 `json:"currentSize,omitempty"`
+	// Items on the current page.
 	Data []DhcpReservationOpenApiVO `json:"data,omitempty"`
-	// Mapping between lan network name and lan network ID
+	// Mapping between LAN network name and LAN network ID. The map key is the LAN network name, and the map value is the LAN network ID.
 	NetNameToIdMap *map[string]string `json:"netNameToIdMap,omitempty"`
 	// Options supported by DHCP Reservation.
 	SupportOptions []int32 `json:"supportOptions,omitempty"`

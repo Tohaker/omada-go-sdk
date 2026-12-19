@@ -6,14 +6,14 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Domain** | Pointer to **string** | Domain. If parameter [type] is 0, it should not be null. | [optional] 
 **Ip** | Pointer to **string** | Ip. If parameter [type] is 1, it should not be null. | [optional] 
-**QosPriority** | Pointer to **int32** | QOS Priority | [optional] 
-**Type** | Pointer to **int32** | Type. Such as: 0: domain, 1:ip. | [optional] 
+**QosPriority** | **int32** | QOS Priority. The value should be between 0 and 3. | 
+**Type** | **int32** | Type. Such as: 0: domain, 1: ip. | 
 
 ## Methods
 
 ### NewEPDGOpenApiVO
 
-`func NewEPDGOpenApiVO() *EPDGOpenApiVO`
+`func NewEPDGOpenApiVO(qosPriority int32, type_ int32, ) *EPDGOpenApiVO`
 
 NewEPDGOpenApiVO instantiates a new EPDGOpenApiVO object
 This constructor will assign default values to properties that have it defined,
@@ -97,11 +97,6 @@ and a boolean to check if the value has been set.
 
 SetQosPriority sets QosPriority field to given value.
 
-### HasQosPriority
-
-`func (o *EPDGOpenApiVO) HasQosPriority() bool`
-
-HasQosPriority returns a boolean if a field has been set.
 
 ### GetType
 
@@ -122,11 +117,6 @@ and a boolean to check if the value has been set.
 
 SetType sets Type field to given value.
 
-### HasType
-
-`func (o *EPDGOpenApiVO) HasType() bool`
-
-HasType returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

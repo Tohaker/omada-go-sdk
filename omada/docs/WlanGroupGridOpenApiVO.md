@@ -4,11 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**GridWlanGroup** | Pointer to [**GridVOWlanGroupOpenApiVO**](GridVOWlanGroupOpenApiVO.md) |  | [optional] 
-**MaxSsids2G** | Pointer to **int32** | 2G radio max Ssid number in group | [optional] 
-**MaxSsids5G** | Pointer to **int32** | 5G radio max Ssid number in group | [optional] 
-**MaxSsids6G** | Pointer to **int32** | 6G radio max Ssid number in group | [optional] 
-**MaxSsidsMlo** | Pointer to **int32** | max Mlo Ssid number in group | [optional] 
+**GridWlanGroup** | Pointer to [**GridVOWlanGroupOpenApiVO**](GridVOWlanGroupOpenApiVO.md) | Paginated grid of WLAN groups. | [optional] 
+**MaxSsids2G** | Pointer to **int32** | 2G radio max SSID number in group | [optional] 
+**MaxSsids5G** | Pointer to **int32** | 5G radio max SSID number in group | [optional] 
+**MaxSsids6G** | Pointer to **int32** | 6G radio max SSID number in group | [optional] 
+**MaxSsidsMlo** | Pointer to **int32** | Max MLO SSID number in group | [optional] 
 
 ## Methods
 

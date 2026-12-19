@@ -19,7 +19,7 @@ import (
 // checks if the ClientBatchIPSetting type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ClientBatchIPSetting{}
 
-// ClientBatchIPSetting Setting of ip.
+// ClientBatchIPSetting struct for ClientBatchIPSetting
 type ClientBatchIPSetting struct {
 	// List of ip and client mac.
 	IpList []ClientMACIPSetting `json:"ipList,omitempty"`

@@ -19,7 +19,7 @@ import (
 // checks if the IptvPortConfigOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &IptvPortConfigOpenApiVO{}
 
-// IptvPortConfigOpenApiVO All available ports need to be configured. The list of port ID is the same as that returned by \"Get IPTV setting\"
+// IptvPortConfigOpenApiVO struct for IptvPortConfigOpenApiVO
 type IptvPortConfigOpenApiVO struct {
 	// Port ID can be obtained from 'Get internet basic info' interface.
 	PortId string `json:"portId"`

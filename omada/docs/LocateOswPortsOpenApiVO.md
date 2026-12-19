@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**LocateEnable** | **bool** | Whether locate function is enabled | 
+**LocateEnable** | **bool** | Whether locate function is enabled. true: The locate function is enabled; false: The locate function is disabled. Required. | 
 **PortListVOs** | Pointer to [**[]OswNormalPortListVO**](OswNormalPortListVO.md) | List of Switch MAC and ports. | [optional] 
 **StackPortListVOs** | Pointer to [**[]OswStackPortListVO**](OswStackPortListVO.md) | List of Stack ID and Standard Ports. | [optional] 
 

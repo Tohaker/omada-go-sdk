@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **PortIds** | Pointer to **[]int32** | List of device ports supporting port schedule. | [optional] 
 **PortNum** | Pointer to **int32** | Device total ports number. | [optional] 
+**StandardPorts** | Pointer to [**[]OswStandPortVO**](OswStandPortVO.md) | Standard port, only for switch. | [optional] 
 
 ## Methods
 
@@ -75,6 +76,31 @@ SetPortNum sets PortNum field to given value.
 `func (o *DevicePorts) HasPortNum() bool`
 
 HasPortNum returns a boolean if a field has been set.
+
+### GetStandardPorts
+
+`func (o *DevicePorts) GetStandardPorts() []OswStandPortVO`
+
+GetStandardPorts returns the StandardPorts field if non-nil, zero value otherwise.
+
+### GetStandardPortsOk
+
+`func (o *DevicePorts) GetStandardPortsOk() (*[]OswStandPortVO, bool)`
+
+GetStandardPortsOk returns a tuple with the StandardPorts field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetStandardPorts
+
+`func (o *DevicePorts) SetStandardPorts(v []OswStandPortVO)`
+
+SetStandardPorts sets StandardPorts field to given value.
+
+### HasStandardPorts
+
+`func (o *DevicePorts) HasStandardPorts() bool`
+
+HasStandardPorts returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

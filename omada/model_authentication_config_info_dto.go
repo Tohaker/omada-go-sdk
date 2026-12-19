@@ -19,17 +19,17 @@ import (
 // checks if the AuthenticationConfigInfoDTO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &AuthenticationConfigInfoDTO{}
 
-// AuthenticationConfigInfoDTO OUN authentication information
+// AuthenticationConfigInfoDTO struct for AuthenticationConfigInfoDTO
 type AuthenticationConfigInfoDTO struct {
 	// Admin status of ONU.AdminStatus should be a value as follows:ACTIVE,DEACTIVE
 	AdminStatus *string `json:"adminStatus,omitempty"`
-	// Authentication mode used by the automatically discovered ONU.AuthenticationMethod should be a value as follows:PASSWORD_AUTH,SN_AUTH,LOID_AUTH,SN_AND_PASSWORD_AUTH,LOID_AND_PASSWORD_AUTH
+	// Authentication method should be a value as follows: PASSWORD_AUTH; SN_AUTH; LOID_AUTH; SN_AND_PASSWORD_AUTH; LOID_AND_PASSWORD_AUTH.
 	AuthenticationMethod string `json:"authenticationMethod"`
 	// Whether OLT has successfully delivered configurations to ONU.ConfigStatus should be a value as follows:FAILED,SUCCESS
 	ConfigStatus *string `json:"configStatus,omitempty"`
 	// Display the configured port description.Only 1-32 bits numbers, Upper and lower letters, -@_:/. are allowed.
 	Description *string `json:"description,omitempty"`
-	// ONU auto discovery mode.DiscoveryMode should be a value as follows:ALWAYS_ON,ONCE_ON 
+	// ONU auto discovery mode.DiscoveryMode should be a value as follows:ALWAYS_ON,ONCE_ON.
 	DiscoveryMode *string `json:"discoveryMode,omitempty"`
 	// Line profile id bound to the ONU
 	LineProfile string `json:"lineProfile"`
@@ -41,7 +41,7 @@ type AuthenticationConfigInfoDTO struct {
 	OnlineStatus *string `json:"onlineStatus,omitempty"`
 	// Automatic discovery ONT Authentication Password.Password should contain 1 to 10 characters in ASCII (from \\x21 to \\x7e) or 1 to 20 characters in hexadecimal.
 	Password *string `json:"password,omitempty"`
-	// Indicates the password type reported by the automatic discovery of the ONT.PasswordType should be a value as follows：ASCII,HEX
+	// Password type should be a value as follows: ASCII; HEX.
 	PasswordType *string `json:"passwordType,omitempty"`
 	// Re-Register-Authentication
 	ReRegisterAuthentication *string `json:"reRegisterAuthentication,omitempty"`

@@ -19,8 +19,11 @@ var _ MappedNullable = &OsgPortPoeVO{}
 
 // OsgPortPoeVO struct for OsgPortPoeVO
 type OsgPortPoeVO struct {
+	// Enable or disable PoE power supply for the port.
 	Enable *bool `json:"enable,omitempty"`
+	// Port Id.
 	PortId *int32 `json:"portId,omitempty"`
+	// Port name.
 	PortName *string `json:"portName,omitempty"`
 }
 

@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ApplicationList** | Pointer to [**[]ApplicationTrafficWithClientCount**](ApplicationTrafficWithClientCount.md) | The applications info using by the client. | [optional] 
+**Applications** | Pointer to [**[]ApplicationTrafficWithClientCount**](ApplicationTrafficWithClientCount.md) | The applications info using by the client. | [optional] 
 **ClientName** | Pointer to **string** | The name of the client. | [optional] 
 **Download** | Pointer to **int64** | The download traffic used by the client. | [optional] 
-**DownloadTrafficPercent** | Pointer to **float64** | The percentage of download traffic used by the client. | [optional] 
+**DownloadPercent** | Pointer to **float64** | The percentage of download traffic used by the client. | [optional] 
 **Mac** | Pointer to **string** | The mac of the client. | [optional] 
 **Manager** | Pointer to **bool** | Whether the client is managed by the controller.. | [optional] 
 **Network** | Pointer to **string** | Lan network name. | [optional] 
@@ -16,7 +16,7 @@ Name | Type | Description | Notes
 **TrafficPercent** | Pointer to **float64** | The percentage of traffic used by the client. | [optional] 
 **Type** | Pointer to **string** | The type of the client. | [optional] 
 **Upload** | Pointer to **int64** | The upload traffic used by the client. | [optional] 
-**UploadTrafficPercent** | Pointer to **float64** | The percentage of upload traffic used by the client. | [optional] 
+**UploadPercent** | Pointer to **float64** | The percentage of upload traffic used by the client. | [optional] 
 **VlanId** | Pointer to **string** | VLAN ID. The VLAN ID range is 1–4096 or Untag. | [optional] 
 
 ## Methods
@@ -38,30 +38,30 @@ NewClientTrafficWithApplicationDetailWithDefaults instantiates a new ClientTraff
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
 
-### GetApplicationList
+### GetApplications
 
-`func (o *ClientTrafficWithApplicationDetail) GetApplicationList() []ApplicationTrafficWithClientCount`
+`func (o *ClientTrafficWithApplicationDetail) GetApplications() []ApplicationTrafficWithClientCount`
 
-GetApplicationList returns the ApplicationList field if non-nil, zero value otherwise.
+GetApplications returns the Applications field if non-nil, zero value otherwise.
 
-### GetApplicationListOk
+### GetApplicationsOk
 
-`func (o *ClientTrafficWithApplicationDetail) GetApplicationListOk() (*[]ApplicationTrafficWithClientCount, bool)`
+`func (o *ClientTrafficWithApplicationDetail) GetApplicationsOk() (*[]ApplicationTrafficWithClientCount, bool)`
 
-GetApplicationListOk returns a tuple with the ApplicationList field if it's non-nil, zero value otherwise
+GetApplicationsOk returns a tuple with the Applications field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetApplicationList
+### SetApplications
 
-`func (o *ClientTrafficWithApplicationDetail) SetApplicationList(v []ApplicationTrafficWithClientCount)`
+`func (o *ClientTrafficWithApplicationDetail) SetApplications(v []ApplicationTrafficWithClientCount)`
 
-SetApplicationList sets ApplicationList field to given value.
+SetApplications sets Applications field to given value.
 
-### HasApplicationList
+### HasApplications
 
-`func (o *ClientTrafficWithApplicationDetail) HasApplicationList() bool`
+`func (o *ClientTrafficWithApplicationDetail) HasApplications() bool`
 
-HasApplicationList returns a boolean if a field has been set.
+HasApplications returns a boolean if a field has been set.
 
 ### GetClientName
 
@@ -113,30 +113,30 @@ SetDownload sets Download field to given value.
 
 HasDownload returns a boolean if a field has been set.
 
-### GetDownloadTrafficPercent
+### GetDownloadPercent
 
-`func (o *ClientTrafficWithApplicationDetail) GetDownloadTrafficPercent() float64`
+`func (o *ClientTrafficWithApplicationDetail) GetDownloadPercent() float64`
 
-GetDownloadTrafficPercent returns the DownloadTrafficPercent field if non-nil, zero value otherwise.
+GetDownloadPercent returns the DownloadPercent field if non-nil, zero value otherwise.
 
-### GetDownloadTrafficPercentOk
+### GetDownloadPercentOk
 
-`func (o *ClientTrafficWithApplicationDetail) GetDownloadTrafficPercentOk() (*float64, bool)`
+`func (o *ClientTrafficWithApplicationDetail) GetDownloadPercentOk() (*float64, bool)`
 
-GetDownloadTrafficPercentOk returns a tuple with the DownloadTrafficPercent field if it's non-nil, zero value otherwise
+GetDownloadPercentOk returns a tuple with the DownloadPercent field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetDownloadTrafficPercent
+### SetDownloadPercent
 
-`func (o *ClientTrafficWithApplicationDetail) SetDownloadTrafficPercent(v float64)`
+`func (o *ClientTrafficWithApplicationDetail) SetDownloadPercent(v float64)`
 
-SetDownloadTrafficPercent sets DownloadTrafficPercent field to given value.
+SetDownloadPercent sets DownloadPercent field to given value.
 
-### HasDownloadTrafficPercent
+### HasDownloadPercent
 
-`func (o *ClientTrafficWithApplicationDetail) HasDownloadTrafficPercent() bool`
+`func (o *ClientTrafficWithApplicationDetail) HasDownloadPercent() bool`
 
-HasDownloadTrafficPercent returns a boolean if a field has been set.
+HasDownloadPercent returns a boolean if a field has been set.
 
 ### GetMac
 
@@ -338,30 +338,30 @@ SetUpload sets Upload field to given value.
 
 HasUpload returns a boolean if a field has been set.
 
-### GetUploadTrafficPercent
+### GetUploadPercent
 
-`func (o *ClientTrafficWithApplicationDetail) GetUploadTrafficPercent() float64`
+`func (o *ClientTrafficWithApplicationDetail) GetUploadPercent() float64`
 
-GetUploadTrafficPercent returns the UploadTrafficPercent field if non-nil, zero value otherwise.
+GetUploadPercent returns the UploadPercent field if non-nil, zero value otherwise.
 
-### GetUploadTrafficPercentOk
+### GetUploadPercentOk
 
-`func (o *ClientTrafficWithApplicationDetail) GetUploadTrafficPercentOk() (*float64, bool)`
+`func (o *ClientTrafficWithApplicationDetail) GetUploadPercentOk() (*float64, bool)`
 
-GetUploadTrafficPercentOk returns a tuple with the UploadTrafficPercent field if it's non-nil, zero value otherwise
+GetUploadPercentOk returns a tuple with the UploadPercent field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetUploadTrafficPercent
+### SetUploadPercent
 
-`func (o *ClientTrafficWithApplicationDetail) SetUploadTrafficPercent(v float64)`
+`func (o *ClientTrafficWithApplicationDetail) SetUploadPercent(v float64)`
 
-SetUploadTrafficPercent sets UploadTrafficPercent field to given value.
+SetUploadPercent sets UploadPercent field to given value.
 
-### HasUploadTrafficPercent
+### HasUploadPercent
 
-`func (o *ClientTrafficWithApplicationDetail) HasUploadTrafficPercent() bool`
+`func (o *ClientTrafficWithApplicationDetail) HasUploadPercent() bool`
 
-HasUploadTrafficPercent returns a boolean if a field has been set.
+HasUploadPercent returns a boolean if a field has been set.
 
 ### GetVlanId
 

@@ -21,9 +21,9 @@ var _ MappedNullable = &DeviceCopyConfigurationOpenApiVO{}
 
 // DeviceCopyConfigurationOpenApiVO struct for DeviceCopyConfigurationOpenApiVO
 type DeviceCopyConfigurationOpenApiVO struct {
-	// Source device MAC, like AA-BB-CC-DD-EE-FF
+	// Source device MAC, like AA-BB-CC-DD-EE-FF. Required.
 	SourceMac string `json:"sourceMac"`
-	// Target device MAC, like AA-BB-CC-DD-EE-FF
+	// Target device MAC, like AA-BB-CC-DD-EE-FF. Required.
 	TargetMac string `json:"targetMac"`
 }
 

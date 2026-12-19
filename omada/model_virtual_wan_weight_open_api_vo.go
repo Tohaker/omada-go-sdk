@@ -19,7 +19,7 @@ import (
 // checks if the VirtualWanWeightOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &VirtualWanWeightOpenApiVO{}
 
-// VirtualWanWeightOpenApiVO virtual wan load balance
+// VirtualWanWeightOpenApiVO struct for VirtualWanWeightOpenApiVO
 type VirtualWanWeightOpenApiVO struct {
 	// virtual wan name
 	Name *string `json:"name,omitempty"`

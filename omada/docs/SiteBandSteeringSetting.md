@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**BandSteeringForMultiBand** | Pointer to [**BandSteeringMultiBandVO**](BandSteeringMultiBandVO.md) |  | [optional] 
+**BandSteeringForMultiBand** | Pointer to [**BandSteeringMultiBandVO**](BandSteeringMultiBandVO.md) | Site band steering. | [optional] 
 
 ## Methods
 

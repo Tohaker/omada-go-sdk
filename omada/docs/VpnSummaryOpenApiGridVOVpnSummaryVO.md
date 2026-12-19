@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **CurrentPage** | Pointer to **int32** | Current page number. | [optional] 
 **CurrentSize** | Pointer to **int32** | Number of entries per page. | [optional] 
-**Data** | Pointer to [**[]VpnSummaryVO**](VpnSummaryVO.md) |  | [optional] 
+**Data** | Pointer to [**[]VpnSummaryVO**](VpnSummaryVO.md) | Items on the current page. | [optional] 
 **PfsCap** | Pointer to **[]int32** | All PFS configuration types supported by the device, 1:dh1; 2:dh2; 3:dh3; 14:dh14; 15:dh15. Default: dh1、dh2、dh5 | [optional] 
 **Phase1Proposal1Cap** | Pointer to **[]int32** | Proposal options for IKE negotiation phase-1. 0: MD5, 1: SHA1, 2:SHA256, 3:SHA384, 4:SHA512. Default: MD5, SHA1 and SHA256 | [optional] 
 **Phase2Proposal2Cap** | Pointer to **[]int32** | Proposal options for IKE negotiation phase-2. 0: MD5, 1: SHA1, 2:SHA256, 3:SHA384, 4:SHA512. Default: MD5, SHA1 and SHA256 | [optional] 
@@ -23,9 +23,11 @@ Name | Type | Description | Notes
 **SupportIPsecFailover** | Pointer to **bool** | Whether supports IPSec failover in manual IPSec. | [optional] 
 **SupportIPsecIpRange** | Pointer to **bool** | Whether IP range is supported of IPSec VPN Server. | [optional] 
 **SupportIpRange** | Pointer to **bool** | Whether ip range configuration is supported of the VPN | [optional] 
+**SupportKillSwitch** | Pointer to **bool** | Whether kill switch is supported. | [optional] 
 **SupportL2TP** | Pointer to **bool** | Whether L2TP VPN is supported. | [optional] 
 **SupportLdap** | Pointer to **bool** | Whether LDAP authentication mode is supported of the VPN server | [optional] 
 **SupportManualWgLocalNetwork** | Pointer to **bool** | Whether manual Wire Guard in site to site supports local network. | [optional] 
+**SupportOpenVpnDco** | Pointer to **bool** | Whether OpenVPN supports High Performance Mode. | [optional] 
 **SupportOpenVpnDomain** | Pointer to **bool** | Whether OpenVPN supports inputting domain. | [optional] 
 **SupportServerClientWireGuard** | Pointer to **bool** | Whether Server/Client Wire Guard is supported. | [optional] 
 **SupportServerOpenVpnGoogleLdap** | Pointer to **bool** | Whether Open VPN Server supports Google LDAP. | [optional] 
@@ -531,6 +533,31 @@ SetSupportIpRange sets SupportIpRange field to given value.
 
 HasSupportIpRange returns a boolean if a field has been set.
 
+### GetSupportKillSwitch
+
+`func (o *VpnSummaryOpenApiGridVOVpnSummaryVO) GetSupportKillSwitch() bool`
+
+GetSupportKillSwitch returns the SupportKillSwitch field if non-nil, zero value otherwise.
+
+### GetSupportKillSwitchOk
+
+`func (o *VpnSummaryOpenApiGridVOVpnSummaryVO) GetSupportKillSwitchOk() (*bool, bool)`
+
+GetSupportKillSwitchOk returns a tuple with the SupportKillSwitch field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSupportKillSwitch
+
+`func (o *VpnSummaryOpenApiGridVOVpnSummaryVO) SetSupportKillSwitch(v bool)`
+
+SetSupportKillSwitch sets SupportKillSwitch field to given value.
+
+### HasSupportKillSwitch
+
+`func (o *VpnSummaryOpenApiGridVOVpnSummaryVO) HasSupportKillSwitch() bool`
+
+HasSupportKillSwitch returns a boolean if a field has been set.
+
 ### GetSupportL2TP
 
 `func (o *VpnSummaryOpenApiGridVOVpnSummaryVO) GetSupportL2TP() bool`
@@ -605,6 +632,31 @@ SetSupportManualWgLocalNetwork sets SupportManualWgLocalNetwork field to given v
 `func (o *VpnSummaryOpenApiGridVOVpnSummaryVO) HasSupportManualWgLocalNetwork() bool`
 
 HasSupportManualWgLocalNetwork returns a boolean if a field has been set.
+
+### GetSupportOpenVpnDco
+
+`func (o *VpnSummaryOpenApiGridVOVpnSummaryVO) GetSupportOpenVpnDco() bool`
+
+GetSupportOpenVpnDco returns the SupportOpenVpnDco field if non-nil, zero value otherwise.
+
+### GetSupportOpenVpnDcoOk
+
+`func (o *VpnSummaryOpenApiGridVOVpnSummaryVO) GetSupportOpenVpnDcoOk() (*bool, bool)`
+
+GetSupportOpenVpnDcoOk returns a tuple with the SupportOpenVpnDco field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSupportOpenVpnDco
+
+`func (o *VpnSummaryOpenApiGridVOVpnSummaryVO) SetSupportOpenVpnDco(v bool)`
+
+SetSupportOpenVpnDco sets SupportOpenVpnDco field to given value.
+
+### HasSupportOpenVpnDco
+
+`func (o *VpnSummaryOpenApiGridVOVpnSummaryVO) HasSupportOpenVpnDco() bool`
+
+HasSupportOpenVpnDco returns a boolean if a field has been set.
 
 ### GetSupportOpenVpnDomain
 

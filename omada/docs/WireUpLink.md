@@ -7,8 +7,8 @@ Name | Type | Description | Notes
 **Duplex** | Pointer to **int32** | Duplex | [optional] 
 **IsFiberOptic** | Pointer to **bool** | Fiber Optic | [optional] 
 **LinkSpeed** | Pointer to **int32** | LinkSpeed | [optional] 
-**Port** | Pointer to [**WiredPortDTO**](WiredPortDTO.md) |  | [optional] 
-**UpLinkPort** | Pointer to [**WiredPortDTO**](WiredPortDTO.md) |  | [optional] 
+**Port** | Pointer to [**WiredPortDTO**](WiredPortDTO.md) | Upper Port of Device | [optional] 
+**UpLinkPort** | Pointer to [**WiredPortDTO**](WiredPortDTO.md) | Port of UpLink Device | [optional] 
 
 ## Methods
 

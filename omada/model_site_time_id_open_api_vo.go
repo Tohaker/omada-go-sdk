@@ -17,7 +17,7 @@ import (
 // checks if the SiteTimeIdOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SiteTimeIdOpenApiVO{}
 
-// SiteTimeIdOpenApiVO The global view needs to pass in a site ID.
+// SiteTimeIdOpenApiVO struct for SiteTimeIdOpenApiVO
 type SiteTimeIdOpenApiVO struct {
 	// ID.
 	Id *string `json:"id,omitempty"`

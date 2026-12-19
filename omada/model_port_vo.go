@@ -17,14 +17,22 @@ import (
 // checks if the PortVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &PortVO{}
 
-// PortVO The collection of forbidden router ports related to one device.
+// PortVO struct for PortVO
 type PortVO struct {
+	// Whether the port is config stack port.
+	ConfigStack *bool `json:"configStack,omitempty"`
+	// 1:DAI, 2:IP Source Guard, 3:both DAI and IP Source Guard.
+	Function *int32 `json:"function,omitempty"`
+	// Whether the port is up or down link port.
+	IsUpDownLinkPort *bool `json:"isUpDownLinkPort,omitempty"`
 	// (Wired) LAG ID. Exists only when the client is connected to the LAG
 	LagId *int32 `json:"lagId,omitempty"`
+	// Whether the port is mad port.
+	MadEnable *bool `json:"madEnable,omitempty"`
+	// Standard Port
+	OswStandardPort *OswStandPortVO `json:"oswStandardPort,omitempty"`
 	// The port id of the device port.
 	Port *int32 `json:"port,omitempty"`
-	// The stand port id of the device port.
-	StandardPort *string `json:"standardPort,omitempty"`
 }
 
 // NewPortVO instantiates a new PortVO object
@@ -42,6 +50,102 @@ func NewPortVO() *PortVO {
 func NewPortVOWithDefaults() *PortVO {
 	this := PortVO{}
 	return &this
+}
+
+// GetConfigStack returns the ConfigStack field value if set, zero value otherwise.
+func (o *PortVO) GetConfigStack() bool {
+	if o == nil || IsNil(o.ConfigStack) {
+		var ret bool
+		return ret
+	}
+	return *o.ConfigStack
+}
+
+// GetConfigStackOk returns a tuple with the ConfigStack field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PortVO) GetConfigStackOk() (*bool, bool) {
+	if o == nil || IsNil(o.ConfigStack) {
+		return nil, false
+	}
+	return o.ConfigStack, true
+}
+
+// HasConfigStack returns a boolean if a field has been set.
+func (o *PortVO) HasConfigStack() bool {
+	if o != nil && !IsNil(o.ConfigStack) {
+		return true
+	}
+
+	return false
+}
+
+// SetConfigStack gets a reference to the given bool and assigns it to the ConfigStack field.
+func (o *PortVO) SetConfigStack(v bool) {
+	o.ConfigStack = &v
+}
+
+// GetFunction returns the Function field value if set, zero value otherwise.
+func (o *PortVO) GetFunction() int32 {
+	if o == nil || IsNil(o.Function) {
+		var ret int32
+		return ret
+	}
+	return *o.Function
+}
+
+// GetFunctionOk returns a tuple with the Function field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PortVO) GetFunctionOk() (*int32, bool) {
+	if o == nil || IsNil(o.Function) {
+		return nil, false
+	}
+	return o.Function, true
+}
+
+// HasFunction returns a boolean if a field has been set.
+func (o *PortVO) HasFunction() bool {
+	if o != nil && !IsNil(o.Function) {
+		return true
+	}
+
+	return false
+}
+
+// SetFunction gets a reference to the given int32 and assigns it to the Function field.
+func (o *PortVO) SetFunction(v int32) {
+	o.Function = &v
+}
+
+// GetIsUpDownLinkPort returns the IsUpDownLinkPort field value if set, zero value otherwise.
+func (o *PortVO) GetIsUpDownLinkPort() bool {
+	if o == nil || IsNil(o.IsUpDownLinkPort) {
+		var ret bool
+		return ret
+	}
+	return *o.IsUpDownLinkPort
+}
+
+// GetIsUpDownLinkPortOk returns a tuple with the IsUpDownLinkPort field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PortVO) GetIsUpDownLinkPortOk() (*bool, bool) {
+	if o == nil || IsNil(o.IsUpDownLinkPort) {
+		return nil, false
+	}
+	return o.IsUpDownLinkPort, true
+}
+
+// HasIsUpDownLinkPort returns a boolean if a field has been set.
+func (o *PortVO) HasIsUpDownLinkPort() bool {
+	if o != nil && !IsNil(o.IsUpDownLinkPort) {
+		return true
+	}
+
+	return false
+}
+
+// SetIsUpDownLinkPort gets a reference to the given bool and assigns it to the IsUpDownLinkPort field.
+func (o *PortVO) SetIsUpDownLinkPort(v bool) {
+	o.IsUpDownLinkPort = &v
 }
 
 // GetLagId returns the LagId field value if set, zero value otherwise.
@@ -76,6 +180,70 @@ func (o *PortVO) SetLagId(v int32) {
 	o.LagId = &v
 }
 
+// GetMadEnable returns the MadEnable field value if set, zero value otherwise.
+func (o *PortVO) GetMadEnable() bool {
+	if o == nil || IsNil(o.MadEnable) {
+		var ret bool
+		return ret
+	}
+	return *o.MadEnable
+}
+
+// GetMadEnableOk returns a tuple with the MadEnable field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PortVO) GetMadEnableOk() (*bool, bool) {
+	if o == nil || IsNil(o.MadEnable) {
+		return nil, false
+	}
+	return o.MadEnable, true
+}
+
+// HasMadEnable returns a boolean if a field has been set.
+func (o *PortVO) HasMadEnable() bool {
+	if o != nil && !IsNil(o.MadEnable) {
+		return true
+	}
+
+	return false
+}
+
+// SetMadEnable gets a reference to the given bool and assigns it to the MadEnable field.
+func (o *PortVO) SetMadEnable(v bool) {
+	o.MadEnable = &v
+}
+
+// GetOswStandardPort returns the OswStandardPort field value if set, zero value otherwise.
+func (o *PortVO) GetOswStandardPort() OswStandPortVO {
+	if o == nil || IsNil(o.OswStandardPort) {
+		var ret OswStandPortVO
+		return ret
+	}
+	return *o.OswStandardPort
+}
+
+// GetOswStandardPortOk returns a tuple with the OswStandardPort field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PortVO) GetOswStandardPortOk() (*OswStandPortVO, bool) {
+	if o == nil || IsNil(o.OswStandardPort) {
+		return nil, false
+	}
+	return o.OswStandardPort, true
+}
+
+// HasOswStandardPort returns a boolean if a field has been set.
+func (o *PortVO) HasOswStandardPort() bool {
+	if o != nil && !IsNil(o.OswStandardPort) {
+		return true
+	}
+
+	return false
+}
+
+// SetOswStandardPort gets a reference to the given OswStandPortVO and assigns it to the OswStandardPort field.
+func (o *PortVO) SetOswStandardPort(v OswStandPortVO) {
+	o.OswStandardPort = &v
+}
+
 // GetPort returns the Port field value if set, zero value otherwise.
 func (o *PortVO) GetPort() int32 {
 	if o == nil || IsNil(o.Port) {
@@ -108,38 +276,6 @@ func (o *PortVO) SetPort(v int32) {
 	o.Port = &v
 }
 
-// GetStandardPort returns the StandardPort field value if set, zero value otherwise.
-func (o *PortVO) GetStandardPort() string {
-	if o == nil || IsNil(o.StandardPort) {
-		var ret string
-		return ret
-	}
-	return *o.StandardPort
-}
-
-// GetStandardPortOk returns a tuple with the StandardPort field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *PortVO) GetStandardPortOk() (*string, bool) {
-	if o == nil || IsNil(o.StandardPort) {
-		return nil, false
-	}
-	return o.StandardPort, true
-}
-
-// HasStandardPort returns a boolean if a field has been set.
-func (o *PortVO) HasStandardPort() bool {
-	if o != nil && !IsNil(o.StandardPort) {
-		return true
-	}
-
-	return false
-}
-
-// SetStandardPort gets a reference to the given string and assigns it to the StandardPort field.
-func (o *PortVO) SetStandardPort(v string) {
-	o.StandardPort = &v
-}
-
 func (o PortVO) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -150,14 +286,26 @@ func (o PortVO) MarshalJSON() ([]byte, error) {
 
 func (o PortVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.ConfigStack) {
+		toSerialize["configStack"] = o.ConfigStack
+	}
+	if !IsNil(o.Function) {
+		toSerialize["function"] = o.Function
+	}
+	if !IsNil(o.IsUpDownLinkPort) {
+		toSerialize["isUpDownLinkPort"] = o.IsUpDownLinkPort
+	}
 	if !IsNil(o.LagId) {
 		toSerialize["lagId"] = o.LagId
 	}
+	if !IsNil(o.MadEnable) {
+		toSerialize["madEnable"] = o.MadEnable
+	}
+	if !IsNil(o.OswStandardPort) {
+		toSerialize["oswStandardPort"] = o.OswStandardPort
+	}
 	if !IsNil(o.Port) {
 		toSerialize["port"] = o.Port
-	}
-	if !IsNil(o.StandardPort) {
-		toSerialize["standardPort"] = o.StandardPort
 	}
 	return toSerialize, nil
 }

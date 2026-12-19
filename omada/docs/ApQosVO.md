@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**DeliveryEnable** | Pointer to **bool** |  | [optional] 
-**NoAcknowledgement** | Pointer to **bool** |  | [optional] 
-**WmmEnable** | Pointer to **bool** |  | [optional] 
+**DeliveryEnable** | Pointer to **bool** | Unscheduled Automatic Power Save Delivery enabled or not. | [optional] 
+**NoAcknowledgement** | Pointer to **bool** | No Acknowledgement enabled or not. | [optional] 
+**WmmEnable** | Pointer to **bool** | Deprecated. WMM setting retained for compatibility and always returned as true. | [optional] 
 
 ## Methods
 

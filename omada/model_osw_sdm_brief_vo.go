@@ -17,7 +17,7 @@ import (
 // checks if the OswSdmBriefVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswSdmBriefVO{}
 
-// OswSdmBriefVO All sdm templates supported by the device.
+// OswSdmBriefVO struct for OswSdmBriefVO
 type OswSdmBriefVO struct {
 	// Application 
 	Apps []OswSdmApplicationVO `json:"apps,omitempty"`

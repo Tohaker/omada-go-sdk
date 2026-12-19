@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Macs** | Pointer to **[]string** | MAC list of devices. E.g. AA-BB-CC-DD-11-22 | [optional] 
 **Password** | Pointer to **string** | Adopt device password. It should contain 1 to 64 characters. | [optional] 
+**SelectType** | Pointer to **int32** | selectType should be a value as follows: ALL, INCLUDE, EXCLUDE, DEFAULT. | [optional] 
 **Username** | Pointer to **string** | Adopt device username. It should contain 1 to 64 characters. | [optional] 
 
 ## Methods
@@ -76,6 +77,31 @@ SetPassword sets Password field to given value.
 `func (o *BatchAdoptDeviceRequest) HasPassword() bool`
 
 HasPassword returns a boolean if a field has been set.
+
+### GetSelectType
+
+`func (o *BatchAdoptDeviceRequest) GetSelectType() int32`
+
+GetSelectType returns the SelectType field if non-nil, zero value otherwise.
+
+### GetSelectTypeOk
+
+`func (o *BatchAdoptDeviceRequest) GetSelectTypeOk() (*int32, bool)`
+
+GetSelectTypeOk returns a tuple with the SelectType field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSelectType
+
+`func (o *BatchAdoptDeviceRequest) SetSelectType(v int32)`
+
+SetSelectType sets SelectType field to given value.
+
+### HasSelectType
+
+`func (o *BatchAdoptDeviceRequest) HasSelectType() bool`
+
+HasSelectType returns a boolean if a field has been set.
 
 ### GetUsername
 

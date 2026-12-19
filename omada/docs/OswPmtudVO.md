@@ -4,13 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Enable** | Pointer to **bool** | The Switch of Path MTU Discovery. | [optional] 
+**Enable** | **bool** | The Switch of Path MTU Discovery. | 
 
 ## Methods
 
 ### NewOswPmtudVO
 
-`func NewOswPmtudVO() *OswPmtudVO`
+`func NewOswPmtudVO(enable bool, ) *OswPmtudVO`
 
 NewOswPmtudVO instantiates a new OswPmtudVO object
 This constructor will assign default values to properties that have it defined,
@@ -44,11 +44,6 @@ and a boolean to check if the value has been set.
 
 SetEnable sets Enable field to given value.
 
-### HasEnable
-
-`func (o *OswPmtudVO) HasEnable() bool`
-
-HasEnable returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

@@ -4,15 +4,15 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CarrierList** | Pointer to [**[]CarrierOpenApiVO**](CarrierOpenApiVO.md) | carrierList | [optional] 
+**CarrierList** | [**[]CarrierOpenApiVO**](CarrierOpenApiVO.md) | carrierList | 
 **Description** | Pointer to **string** | Description of the Wi-Fi calling profile. It should contain 1 to 32 UTF-8 characters. | [optional] 
-**Name** | Pointer to **string** | Wi-Fi Calling Profile Name. It should contain 1 to 32 UTF-8 characters. | [optional] 
+**Name** | **string** | Wi-Fi Calling Profile Name. It should contain 1 to 32 UTF-8 characters. | 
 
 ## Methods
 
 ### NewCreateWifiCallingProfileOpenApiVO
 
-`func NewCreateWifiCallingProfileOpenApiVO() *CreateWifiCallingProfileOpenApiVO`
+`func NewCreateWifiCallingProfileOpenApiVO(carrierList []CarrierOpenApiVO, name string, ) *CreateWifiCallingProfileOpenApiVO`
 
 NewCreateWifiCallingProfileOpenApiVO instantiates a new CreateWifiCallingProfileOpenApiVO object
 This constructor will assign default values to properties that have it defined,
@@ -46,11 +46,6 @@ and a boolean to check if the value has been set.
 
 SetCarrierList sets CarrierList field to given value.
 
-### HasCarrierList
-
-`func (o *CreateWifiCallingProfileOpenApiVO) HasCarrierList() bool`
-
-HasCarrierList returns a boolean if a field has been set.
 
 ### GetDescription
 
@@ -96,11 +91,6 @@ and a boolean to check if the value has been set.
 
 SetName sets Name field to given value.
 
-### HasName
-
-`func (o *CreateWifiCallingProfileOpenApiVO) HasName() bool`
-
-HasName returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

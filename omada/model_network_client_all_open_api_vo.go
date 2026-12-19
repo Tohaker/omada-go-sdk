@@ -21,6 +21,8 @@ var _ MappedNullable = &NetworkClientAllOpenApiVO{}
 type NetworkClientAllOpenApiVO struct {
 	// Client MAC Address.
 	Mac *string `json:"mac,omitempty"`
+	// Model of client device.
+	Model *string `json:"model,omitempty"`
 	// Client Name, alias.
 	Name *string `json:"name,omitempty"`
 	// Device Type: iphone, ipod, android, pc, printer, tv...
@@ -74,6 +76,38 @@ func (o *NetworkClientAllOpenApiVO) HasMac() bool {
 // SetMac gets a reference to the given string and assigns it to the Mac field.
 func (o *NetworkClientAllOpenApiVO) SetMac(v string) {
 	o.Mac = &v
+}
+
+// GetModel returns the Model field value if set, zero value otherwise.
+func (o *NetworkClientAllOpenApiVO) GetModel() string {
+	if o == nil || IsNil(o.Model) {
+		var ret string
+		return ret
+	}
+	return *o.Model
+}
+
+// GetModelOk returns a tuple with the Model field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *NetworkClientAllOpenApiVO) GetModelOk() (*string, bool) {
+	if o == nil || IsNil(o.Model) {
+		return nil, false
+	}
+	return o.Model, true
+}
+
+// HasModel returns a boolean if a field has been set.
+func (o *NetworkClientAllOpenApiVO) HasModel() bool {
+	if o != nil && !IsNil(o.Model) {
+		return true
+	}
+
+	return false
+}
+
+// SetModel gets a reference to the given string and assigns it to the Model field.
+func (o *NetworkClientAllOpenApiVO) SetModel(v string) {
+	o.Model = &v
 }
 
 // GetName returns the Name field value if set, zero value otherwise.
@@ -152,6 +186,9 @@ func (o NetworkClientAllOpenApiVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.Mac) {
 		toSerialize["mac"] = o.Mac
+	}
+	if !IsNil(o.Model) {
+		toSerialize["model"] = o.Model
 	}
 	if !IsNil(o.Name) {
 		toSerialize["name"] = o.Name

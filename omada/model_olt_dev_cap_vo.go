@@ -17,7 +17,7 @@ import (
 // checks if the OltDevCapVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OltDevCapVO{}
 
-// OltDevCapVO Capability of device
+// OltDevCapVO struct for OltDevCapVO
 type OltDevCapVO struct {
 	// Number of LAGs(Link Aggregation Group)
 	LagCount *int32 `json:"lagCount,omitempty"`

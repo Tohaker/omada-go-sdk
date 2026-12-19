@@ -23,7 +23,7 @@ var _ MappedNullable = &PoeScheduleOpenApiVO{}
 type PoeScheduleOpenApiVO struct {
 	// PoE Schedule Name should contain 1 to 128 characters.
 	Name string `json:"name"`
-	// Key:Mac(\"String\"), Value:Set of Ports(\"Integer\")
+	// Ports configured in this PoE schedule. The map key is the switch MAC address, and the map value is the set of port IDs.
 	PoePortsMap map[string][]int32 `json:"poePortsMap"`
 	// Site ID
 	SiteId *string `json:"siteId,omitempty"`

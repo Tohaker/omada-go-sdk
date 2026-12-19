@@ -5,8 +5,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **FilterId** | **int32** | Filter ID can be obtained from &#39;Get filter list&#39; interface. | 
-**NetworkId** | Pointer to **string** | Network ID. It should be the ID of lan network. It can be queried by request: Get LAN network list. | [optional] 
-**NetworkName** | **string** | Network name. It should be the name of LAN network, can be obtained from &#39;Get LAN network list&#39; interface. | 
+**NetworkId** | Pointer to **string** | Network ID. It should be the ID of lan network. It can be queried by request: Get LAN network list V2. | [optional] 
+**NetworkName** | **string** | Network name. It should be the name of LAN network, can be obtained from &#39;Get LAN network list V2&#39; interface. | 
 
 ## Methods
 

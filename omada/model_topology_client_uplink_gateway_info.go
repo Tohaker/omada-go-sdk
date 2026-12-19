@@ -25,6 +25,7 @@ type TopologyClientUplinkGatewayInfo struct {
 	Duplex *int32 `json:"duplex,omitempty"`
 	// Link Speed, it should be a value as follows: 1:10Mbps, 2:100Mbps, 3:1000Mbps, 4:2.5Gbps, 5:10Gbps, 6:5Gbps, 7:25Gbps.
 	LinkSpeed *int32 `json:"linkSpeed,omitempty"`
+	// Uplink Port.
 	Port *TopologyClientUplinkGatewayPortInfo `json:"port,omitempty"`
 	// Radio, it should be a value as follows: 0:2G, 1:5G, 2:5G2, 3:6G, only for wireless router
 	Radio *int32 `json:"radio,omitempty"`

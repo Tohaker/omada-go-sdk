@@ -4,14 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Distribution2G** | Pointer to [**ClientsRssiDistributionVO**](ClientsRssiDistributionVO.md) |  | [optional] 
-**Distribution5G** | Pointer to [**ClientsRssiDistributionVO**](ClientsRssiDistributionVO.md) |  | [optional] 
-**Distribution6G** | Pointer to [**ClientsRssiDistributionVO**](ClientsRssiDistributionVO.md) |  | [optional] 
-**From55To45** | Pointer to **int32** |  | [optional] 
-**From65To55** | Pointer to **int32** |  | [optional] 
-**From71To65** | Pointer to **int32** |  | [optional] 
-**LessThan72** | Pointer to **int32** |  | [optional] 
-**MoreThan45** | Pointer to **int32** |  | [optional] 
+**Distribution2G** | Pointer to [**ClientsRssiDistributionVO**](ClientsRssiDistributionVO.md) | Client RSSI distribution on the 2.4 GHz band. | [optional] 
+**Distribution5G** | Pointer to [**ClientsRssiDistributionVO**](ClientsRssiDistributionVO.md) | Client RSSI distribution on the 5 GHz band. | [optional] 
+**Distribution6G** | Pointer to [**ClientsRssiDistributionVO**](ClientsRssiDistributionVO.md) | Client RSSI distribution on the 6 GHz band. | [optional] 
+**From55To45** | Pointer to **int32** | Number of clients across all bands with RSSI from -55 dBm inclusive to -45 dBm exclusive. | [optional] 
+**From65To55** | Pointer to **int32** | Number of clients across all bands with RSSI from -65 dBm inclusive to -55 dBm exclusive. | [optional] 
+**From71To65** | Pointer to **int32** | Number of clients across all bands with RSSI above -72 dBm and below -65 dBm. | [optional] 
+**LessThan72** | Pointer to **int32** | Number of clients across all bands with RSSI of -72 dBm or lower. | [optional] 
+**MoreThan45** | Pointer to **int32** | Number of clients across all bands with RSSI of -45 dBm or higher. | [optional] 
 
 ## Methods
 

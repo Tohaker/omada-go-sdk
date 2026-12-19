@@ -17,7 +17,7 @@ import (
 // checks if the OswStatUplinkVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswStatUplinkVO{}
 
-// OswStatUplinkVO Uplink device information
+// OswStatUplinkVO struct for OswStatUplinkVO
 type OswStatUplinkVO struct {
 	// Device mac
 	Mac *string `json:"mac,omitempty"`

@@ -4,17 +4,17 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Direction** | Pointer to **int32** | The location of the target that can trigger the threat, direction should be a value as follows:0: both 1: source, 2: destination. | [optional] 
+**Direction** | **int32** | The location of the target that can trigger the threat, direction should be a value as follows:0: both 1: source, 2: destination. | 
 **IpAddress** | Pointer to **string** | The value of the trafficType is 0, indicating IP address. | [optional] 
 **Network** | Pointer to **string** | The value of the trafficType is 1, indicating LAN network ID. | [optional] 
 **Subnet** | Pointer to **string** | The value of the trafficType is 2, indicating subnet. | [optional] 
-**TrafficType** | Pointer to **int32** | Exempt the category of objects (targets) that can trigger the threat, trafficType should be a value as follows: 0: IP Address, 1: Network, 2: Subnet. | [optional] 
+**TrafficType** | **int32** | Exempt the category of objects (targets) that can trigger the threat, trafficType should be a value as follows: 0: IP Address, 1: Network, 2: Subnet. | 
 
 ## Methods
 
 ### NewNewIPSAllowListEntry
 
-`func NewNewIPSAllowListEntry() *NewIPSAllowListEntry`
+`func NewNewIPSAllowListEntry(direction int32, trafficType int32, ) *NewIPSAllowListEntry`
 
 NewNewIPSAllowListEntry instantiates a new NewIPSAllowListEntry object
 This constructor will assign default values to properties that have it defined,
@@ -48,11 +48,6 @@ and a boolean to check if the value has been set.
 
 SetDirection sets Direction field to given value.
 
-### HasDirection
-
-`func (o *NewIPSAllowListEntry) HasDirection() bool`
-
-HasDirection returns a boolean if a field has been set.
 
 ### GetIpAddress
 
@@ -148,11 +143,6 @@ and a boolean to check if the value has been set.
 
 SetTrafficType sets TrafficType field to given value.
 
-### HasTrafficType
-
-`func (o *NewIPSAllowListEntry) HasTrafficType() bool`
-
-HasTrafficType returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

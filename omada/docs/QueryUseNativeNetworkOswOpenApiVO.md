@@ -5,15 +5,15 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Ids** | Pointer to **[]string** | List of VLAN and Interface network IDs. The valid network IDs can be obtained from \&quot;Get LAN network list\&quot;. When selectAll is true, it means select all except specified IDs; When selectAll is false, it means select specified IDs. | [optional] 
-**Page** | **int32** | Start from 1. | 
-**PageSize** | **int32** | It should be within the range of 1–1000. | 
+**Page** | Pointer to **int32** | Start from 1. Defaults to 1. | [optional] [default to 1]
+**PageSize** | Pointer to **int32** | It should be within the range of 1–1000. Defaults to 20. | [optional] [default to 20]
 **SelectAll** | Pointer to **bool** | Select all VLAN networks | [optional] 
 
 ## Methods
 
 ### NewQueryUseNativeNetworkOswOpenApiVO
 
-`func NewQueryUseNativeNetworkOswOpenApiVO(page int32, pageSize int32, ) *QueryUseNativeNetworkOswOpenApiVO`
+`func NewQueryUseNativeNetworkOswOpenApiVO() *QueryUseNativeNetworkOswOpenApiVO`
 
 NewQueryUseNativeNetworkOswOpenApiVO instantiates a new QueryUseNativeNetworkOswOpenApiVO object
 This constructor will assign default values to properties that have it defined,
@@ -72,6 +72,11 @@ and a boolean to check if the value has been set.
 
 SetPage sets Page field to given value.
 
+### HasPage
+
+`func (o *QueryUseNativeNetworkOswOpenApiVO) HasPage() bool`
+
+HasPage returns a boolean if a field has been set.
 
 ### GetPageSize
 
@@ -92,6 +97,11 @@ and a boolean to check if the value has been set.
 
 SetPageSize sets PageSize field to given value.
 
+### HasPageSize
+
+`func (o *QueryUseNativeNetworkOswOpenApiVO) HasPageSize() bool`
+
+HasPageSize returns a boolean if a field has been set.
 
 ### GetSelectAll
 

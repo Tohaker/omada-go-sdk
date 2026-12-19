@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **AddedInAdvanced** | Pointer to **bool** | Whether the device is added offline in advance. | [optional] 
 **DeviceSeriesType** | Pointer to **int32** | DeviceSeriesType should be a value as follows: 0:advanced; 1:pro | [optional] 
 **Ip** | Pointer to **string** | Ip address | [optional] 
-**IpLong** | Pointer to **int64** |  | [optional] 
+**IpLong** | Pointer to **int64** | The numeric (long) form of the IP address, used for sorting. | [optional] 
 **Mac** | Pointer to **string** | Device mac | [optional] 
 **MasterMac** | Pointer to **string** | Master mac. If the device is not a member of stack, masterMac should be null | [optional] 
 **Model** | Pointer to **string** | Model of device | [optional] 

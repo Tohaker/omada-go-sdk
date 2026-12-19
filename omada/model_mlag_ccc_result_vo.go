@@ -17,7 +17,7 @@ import (
 // checks if the MlagCccResultVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &MlagCccResultVO{}
 
-// MlagCccResultVO M-LAG group members configuration check result
+// MlagCccResultVO struct for MlagCccResultVO
 type MlagCccResultVO struct {
 	// The result of the M-LAG consistency check.
 	CccRslt *string `json:"cccRslt,omitempty"`

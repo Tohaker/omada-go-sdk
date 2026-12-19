@@ -19,6 +19,7 @@ var _ MappedNullable = &VerifyClientVO{}
 
 // VerifyClientVO struct for VerifyClientVO
 type VerifyClientVO struct {
+	// The client to be verified whether it can be monitored
 	MonitorClient *MonitorClient `json:"monitorClient,omitempty"`
 }
 

@@ -1,16 +1,17 @@
 # AuthorizedClientAPI
 
-All URIs are relative to *https://use1-omada-northbound.tplinkcloud.com*
+All URIs are relative to *http://localhost:8088*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**AuthClient**](AuthorizedClientAPI.md#authclient) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/clients/{clientMac}/auth | Authentication the given client
+[**BatchDeleteAuthedRecords**](AuthorizedClientAPI.md#batchdeleteauthedrecords) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/authed-records/batch-delete | Batch delete all invalid authed records
 [**CancelAuthClient**](AuthorizedClientAPI.md#cancelauthclient) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/clients/{clientMac}/unauth | Cancel authentication the given client
 [**DeleteAllInvalidAuthedClients**](AuthorizedClientAPI.md#deleteallinvalidauthedclients) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/authed-records/delete | Delete all invalid authed record
-[**DeleteHotspotAuthedClient**](AuthorizedClientAPI.md#deletehotspotauthedclient) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/authed-records/{id} | Delete given authed record
-[**DisconnectHotspotAuthedClient**](AuthorizedClientAPI.md#disconnecthotspotauthedclient) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/authed-records/{id}/disconnect | Disconnect authed client 
+[**DeleteHotspotAuthedClient**](AuthorizedClientAPI.md#deletehotspotauthedclient) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/authed-records/{authedRecordId} | Delete given authed record
+[**DisconnectHotspotAuthedClient**](AuthorizedClientAPI.md#disconnecthotspotauthedclient) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/authed-records/{authedRecordId}/disconnect | Disconnect authed client 
 [**ExportAuthedClientListGlobalByCloudAccess**](AuthorizedClientAPI.md#exportauthedclientlistglobalbycloudaccess) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/authed-client-list | Export global authed client list
-[**ExtendHotspotAuthedClient**](AuthorizedClientAPI.md#extendhotspotauthedclient) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/authed-records/{id}/period | Modify period for given authed record
+[**ExtendHotspotAuthedClient**](AuthorizedClientAPI.md#extendhotspotauthedclient) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/authed-records/{authedRecordId}/period | Modify period for given authed record
 [**GetHotspotAuthedClients**](AuthorizedClientAPI.md#gethotspotauthedclients) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/authed-records | Get authentication record list
 [**GetHotspotStatistic**](AuthorizedClientAPI.md#gethotspotstatistic) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/dashboard/statistics | Get hotspot statistic
 
@@ -39,7 +40,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	clientMac := "clientMac_example" // string | Client MAC, format: AA-BB-CC-DD-EE-FF.
+	clientMac := "clientMac_example" // string | Client MAC address, like AA-BB-CC-DD-EE-FF
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -61,7 +62,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**clientMac** | **string** | Client MAC, format: AA-BB-CC-DD-EE-FF. | 
+**clientMac** | **string** | Client MAC address, like AA-BB-CC-DD-EE-FF | 
 
 ### Other Parameters
 
@@ -92,6 +93,81 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## BatchDeleteAuthedRecords
+
+> OperationResponseWithoutResult BatchDeleteAuthedRecords(ctx, omadacId, siteId).DeleteFilterInfo(deleteFilterInfo).Execute()
+
+Batch delete all invalid authed records
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	deleteFilterInfo := *openapiclient.NewDeleteFilterInfo(int64(123), int64(123)) // DeleteFilterInfo | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.AuthorizedClientAPI.BatchDeleteAuthedRecords(context.Background(), omadacId, siteId).DeleteFilterInfo(deleteFilterInfo).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `AuthorizedClientAPI.BatchDeleteAuthedRecords``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `BatchDeleteAuthedRecords`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `AuthorizedClientAPI.BatchDeleteAuthedRecords`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiBatchDeleteAuthedRecordsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **deleteFilterInfo** | [**DeleteFilterInfo**](DeleteFilterInfo.md) |  | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## CancelAuthClient
 
 > OperationResponseWithoutResult CancelAuthClient(ctx, omadacId, siteId, clientMac).Execute()
@@ -115,7 +191,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	clientMac := "clientMac_example" // string | Client MAC
+	clientMac := "clientMac_example" // string | Client MAC address, like AA-BB-CC-DD-EE-FF
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -137,7 +213,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**clientMac** | **string** | Client MAC | 
+**clientMac** | **string** | Client MAC address, like AA-BB-CC-DD-EE-FF | 
 
 ### Other Parameters
 
@@ -245,7 +321,7 @@ Name | Type | Description  | Notes
 
 ## DeleteHotspotAuthedClient
 
-> OperationResponseWithoutResult DeleteHotspotAuthedClient(ctx, omadacId, siteId, id).Execute()
+> OperationResponseWithoutResult DeleteHotspotAuthedClient(ctx, omadacId, siteId, authedRecordId).Execute()
 
 Delete given authed record
 
@@ -266,11 +342,11 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	id := "id_example" // string | Authed record ID
+	authedRecordId := "authedRecordId_example" // string | Authed record ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.AuthorizedClientAPI.DeleteHotspotAuthedClient(context.Background(), omadacId, siteId, id).Execute()
+	resp, r, err := apiClient.AuthorizedClientAPI.DeleteHotspotAuthedClient(context.Background(), omadacId, siteId, authedRecordId).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `AuthorizedClientAPI.DeleteHotspotAuthedClient``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -288,7 +364,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**id** | **string** | Authed record ID | 
+**authedRecordId** | **string** | Authed record ID | 
 
 ### Other Parameters
 
@@ -321,7 +397,7 @@ Name | Type | Description  | Notes
 
 ## DisconnectHotspotAuthedClient
 
-> OperationResponseWithoutResult DisconnectHotspotAuthedClient(ctx, omadacId, siteId, id).Execute()
+> OperationResponseWithoutResult DisconnectHotspotAuthedClient(ctx, omadacId, siteId, authedRecordId).Execute()
 
 Disconnect authed client 
 
@@ -342,11 +418,11 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	id := "id_example" // string | Local user ID
+	authedRecordId := "authedRecordId_example" // string | Authed record ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.AuthorizedClientAPI.DisconnectHotspotAuthedClient(context.Background(), omadacId, siteId, id).Execute()
+	resp, r, err := apiClient.AuthorizedClientAPI.DisconnectHotspotAuthedClient(context.Background(), omadacId, siteId, authedRecordId).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `AuthorizedClientAPI.DisconnectHotspotAuthedClient``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -364,7 +440,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**id** | **string** | Local user ID | 
+**authedRecordId** | **string** | Authed record ID | 
 
 ### Other Parameters
 
@@ -472,7 +548,7 @@ Name | Type | Description  | Notes
 
 ## ExtendHotspotAuthedClient
 
-> OperationResponseWithoutResult ExtendHotspotAuthedClient(ctx, omadacId, siteId, id).ExtendOpenApiVO(extendOpenApiVO).Execute()
+> OperationResponseWithoutResult ExtendHotspotAuthedClient(ctx, omadacId, siteId, authedRecordId).ExtendOpenApiVO(extendOpenApiVO).Execute()
 
 Modify period for given authed record
 
@@ -493,12 +569,12 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	id := "id_example" // string | Authed record ID
+	authedRecordId := "authedRecordId_example" // string | Authed record ID
 	extendOpenApiVO := *openapiclient.NewExtendOpenApiVO(int64(123)) // ExtendOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.AuthorizedClientAPI.ExtendHotspotAuthedClient(context.Background(), omadacId, siteId, id).ExtendOpenApiVO(extendOpenApiVO).Execute()
+	resp, r, err := apiClient.AuthorizedClientAPI.ExtendHotspotAuthedClient(context.Background(), omadacId, siteId, authedRecordId).ExtendOpenApiVO(extendOpenApiVO).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `AuthorizedClientAPI.ExtendHotspotAuthedClient``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -516,7 +592,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**id** | **string** | Authed record ID | 
+**authedRecordId** | **string** | Authed record ID | 
 
 ### Other Parameters
 
@@ -571,8 +647,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 	sortsName := "sortsName_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
 	sortsMac := "sortsMac_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
 	sortsIp := "sortsIp_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
@@ -616,8 +692,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
  **sortsName** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
  **sortsMac** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
  **sortsIp** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 

@@ -27,7 +27,7 @@ type ModifyLocalUserOpenApiVO struct {
 	BindingType int32 `json:"bindingType"`
 	// Whether to enable.
 	Enable bool `json:"enable"`
-	// Expiration timestamp. Unit:ms.
+	// Expiration timestamp. unit: millisecond
 	ExpirationTime int64 `json:"expirationTime"`
 	// local user logout. enable local user logout
 	Logout *bool `json:"logout,omitempty"`
@@ -42,7 +42,8 @@ type ModifyLocalUserOpenApiVO struct {
 	// Phone number should contain 1 to 20 characters.
 	Phone *string `json:"phone,omitempty"`
 	// Bound portal ID list. Portal can be created using 'Add portal' interface, and portal ID can be obtained from 'Get portal list in a site' interface
-	Portals []string `json:"portals"`
+	Portals []string `json:"portals,omitempty"`
+	// When configuring rate limit, can only configure one of rateLimitProfileId or customRateLimit.
 	RateLimit RateLimitOpenApiVO `json:"rateLimit"`
 	// Traffic limit in MB. It should be within the range of 1–10485760.
 	TrafficLimit *int64 `json:"trafficLimit,omitempty"`
@@ -58,13 +59,12 @@ type _ModifyLocalUserOpenApiVO ModifyLocalUserOpenApiVO
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewModifyLocalUserOpenApiVO(bindingType int32, enable bool, expirationTime int64, password string, portals []string, rateLimit RateLimitOpenApiVO, trafficLimitEnable bool) *ModifyLocalUserOpenApiVO {
+func NewModifyLocalUserOpenApiVO(bindingType int32, enable bool, expirationTime int64, password string, rateLimit RateLimitOpenApiVO, trafficLimitEnable bool) *ModifyLocalUserOpenApiVO {
 	this := ModifyLocalUserOpenApiVO{}
 	this.BindingType = bindingType
 	this.Enable = enable
 	this.ExpirationTime = expirationTime
 	this.Password = password
-	this.Portals = portals
 	this.RateLimit = rateLimit
 	this.TrafficLimitEnable = trafficLimitEnable
 	return &this
@@ -366,26 +366,34 @@ func (o *ModifyLocalUserOpenApiVO) SetPhone(v string) {
 	o.Phone = &v
 }
 
-// GetPortals returns the Portals field value
+// GetPortals returns the Portals field value if set, zero value otherwise.
 func (o *ModifyLocalUserOpenApiVO) GetPortals() []string {
-	if o == nil {
+	if o == nil || IsNil(o.Portals) {
 		var ret []string
 		return ret
 	}
-
 	return o.Portals
 }
 
-// GetPortalsOk returns a tuple with the Portals field value
+// GetPortalsOk returns a tuple with the Portals field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *ModifyLocalUserOpenApiVO) GetPortalsOk() ([]string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Portals) {
 		return nil, false
 	}
 	return o.Portals, true
 }
 
-// SetPortals sets field value
+// HasPortals returns a boolean if a field has been set.
+func (o *ModifyLocalUserOpenApiVO) HasPortals() bool {
+	if o != nil && !IsNil(o.Portals) {
+		return true
+	}
+
+	return false
+}
+
+// SetPortals gets a reference to the given []string and assigns it to the Portals field.
 func (o *ModifyLocalUserOpenApiVO) SetPortals(v []string) {
 	o.Portals = v
 }
@@ -534,7 +542,9 @@ func (o ModifyLocalUserOpenApiVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Phone) {
 		toSerialize["phone"] = o.Phone
 	}
-	toSerialize["portals"] = o.Portals
+	if !IsNil(o.Portals) {
+		toSerialize["portals"] = o.Portals
+	}
 	toSerialize["rateLimit"] = o.RateLimit
 	if !IsNil(o.TrafficLimit) {
 		toSerialize["trafficLimit"] = o.TrafficLimit
@@ -555,7 +565,6 @@ func (o *ModifyLocalUserOpenApiVO) UnmarshalJSON(data []byte) (err error) {
 		"enable",
 		"expirationTime",
 		"password",
-		"portals",
 		"rateLimit",
 		"trafficLimitEnable",
 	}

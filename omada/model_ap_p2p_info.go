@@ -21,6 +21,7 @@ var _ MappedNullable = &ApP2pInfo{}
 type ApP2pInfo struct {
 	// Child aps info
 	ChildAps []P2pInfoOpenApiVO `json:"childAps,omitempty"`
+	// Main ap info.
 	MainAp *P2pInfoOpenApiVO `json:"mainAp,omitempty"`
 }
 

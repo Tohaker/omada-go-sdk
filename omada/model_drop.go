@@ -17,7 +17,7 @@ import (
 // checks if the Drop type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &Drop{}
 
-// Drop AP dropouts timing list
+// Drop struct for Drop
 type Drop struct {
 	// AP drop packet rate within one hour
 	DropRate *float64 `json:"dropRate,omitempty"`

@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Name** | **string** | Role name should contain 1 to 128 characters. | 
-**Privilege** | Pointer to [**ControllerRoleVO**](ControllerRoleVO.md) |  | [optional] 
+**Privilege** | Pointer to **map[string]int32** | Privileges granted to the role. The map key is the permission name, and the map value is the permission value: 0 means not granted, and a value greater than 0 means granted. For details of the map key, see the Standard and Customer-Level Privileges appendix in the Open API Access Guide 7.10.1. | [optional] 
 
 ## Methods
 
@@ -48,20 +48,20 @@ SetName sets Name field to given value.
 
 ### GetPrivilege
 
-`func (o *ModifyControllerRoleVO) GetPrivilege() ControllerRoleVO`
+`func (o *ModifyControllerRoleVO) GetPrivilege() map[string]int32`
 
 GetPrivilege returns the Privilege field if non-nil, zero value otherwise.
 
 ### GetPrivilegeOk
 
-`func (o *ModifyControllerRoleVO) GetPrivilegeOk() (*ControllerRoleVO, bool)`
+`func (o *ModifyControllerRoleVO) GetPrivilegeOk() (*map[string]int32, bool)`
 
 GetPrivilegeOk returns a tuple with the Privilege field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPrivilege
 
-`func (o *ModifyControllerRoleVO) SetPrivilege(v ControllerRoleVO)`
+`func (o *ModifyControllerRoleVO) SetPrivilege(v map[string]int32)`
 
 SetPrivilege sets Privilege field to given value.
 

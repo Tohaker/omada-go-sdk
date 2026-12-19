@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Filters** | Pointer to **map[string]map[string]interface{}** | Filter conditions in the form of Map.It is effected when [selectAll] is &#39;true&#39;, filter key is the filter field and the value is the filter content.Filter fields include: [connectedStatus], [networkMode], [poeDisplayType], [linkSpeed], [duplex],[switchMac], [switchStatusCategory], [switchSupportPoe], [nativeNetworkId], [networkTagsSetting], [profileId], [operation], [tagIds]. | [optional] 
-**SearchKey** | Pointer to **string** | The keywords of the searchIt is effected when [selectAll] is &#39;true&#39;. | [optional] 
+**Filters** | Pointer to **map[string]map[string]interface{}** | Filter conditions used when selectAll is true. The map key is the filter field (for example connectedStatus, networkMode, linkSpeed, or switchMac), and the map value is the filter content. | [optional] 
+**SearchKey** | Pointer to **string** | The keywords of the search, should contain at most 128 characters. It is effected when [selectAll] is &#39;true&#39;. | [optional] 
 **SelectAll** | **bool** | Indicates whether select all switch ports.false: include selected switch ports and lags in Parameter [switchList], true: all switch ports and lags but exclude selected switch ports and lags in Parameter [switchList]. | 
 **SwitchList** | [**[]OswPortLagListVO**](OswPortLagListVO.md) | Switches Port And Lag List | 
 

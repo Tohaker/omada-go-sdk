@@ -4,15 +4,15 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Site** | Pointer to **string** | Target site key | [optional] 
 **DeviceMacs** | Pointer to **[]string** | Device macs.If only stacking is migrated, then it is empty. | [optional] 
+**Site** | **string** | Target site key | 
 **StackIds** | Pointer to **[]string** | The stack to be migrated; all stack members are migrated together during the migration. | [optional] 
 
 ## Methods
 
 ### NewMoveToSiteVO
 
-`func NewMoveToSiteVO() *MoveToSiteVO`
+`func NewMoveToSiteVO(site string, ) *MoveToSiteVO`
 
 NewMoveToSiteVO instantiates a new MoveToSiteVO object
 This constructor will assign default values to properties that have it defined,
@@ -26,31 +26,6 @@ will change when the set of required properties is changed
 NewMoveToSiteVOWithDefaults instantiates a new MoveToSiteVO object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
-
-### GetSite
-
-`func (o *MoveToSiteVO) GetSite() string`
-
-GetSite returns the Site field if non-nil, zero value otherwise.
-
-### GetSiteOk
-
-`func (o *MoveToSiteVO) GetSiteOk() (*string, bool)`
-
-GetSiteOk returns a tuple with the Site field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetSite
-
-`func (o *MoveToSiteVO) SetSite(v string)`
-
-SetSite sets Site field to given value.
-
-### HasSite
-
-`func (o *MoveToSiteVO) HasSite() bool`
-
-HasSite returns a boolean if a field has been set.
 
 ### GetDeviceMacs
 
@@ -76,6 +51,26 @@ SetDeviceMacs sets DeviceMacs field to given value.
 `func (o *MoveToSiteVO) HasDeviceMacs() bool`
 
 HasDeviceMacs returns a boolean if a field has been set.
+
+### GetSite
+
+`func (o *MoveToSiteVO) GetSite() string`
+
+GetSite returns the Site field if non-nil, zero value otherwise.
+
+### GetSiteOk
+
+`func (o *MoveToSiteVO) GetSiteOk() (*string, bool)`
+
+GetSiteOk returns a tuple with the Site field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSite
+
+`func (o *MoveToSiteVO) SetSite(v string)`
+
+SetSite sets Site field to given value.
+
 
 ### GetStackIds
 

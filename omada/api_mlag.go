@@ -25,7 +25,7 @@ type MlagAPI interface {
 	/*
 	CreateMlagGroup Create M-LAG group
 
-	Create M-LAG group.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-40058  -  This switch does not support MLAG.<br/>-40069  -  This MLAG Group Name already exists.
+	Create M-LAG group. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-40058  -  This switch does not support MLAG.<br/>-40069  -  This MLAG Group Name already exists.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -41,7 +41,7 @@ type MlagAPI interface {
 	/*
 	DeleteMlagGroup Delete M-LAG group
 
-	Delete M-LAG group.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
+	Delete M-LAG group.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -58,7 +58,7 @@ type MlagAPI interface {
 	/*
 	GetGridMlagGroup Get M-LAG group list
 
-	Get M-LAG group list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+	Get M-LAG group list.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -72,9 +72,9 @@ type MlagAPI interface {
 	GetGridMlagGroupExecute(r MlagAPIGetGridMlagGroupRequest) (*OperationResponseGridVOOswMlagVO, *http.Response, error)
 
 	/*
-	GetMlagCccResult Get the configuration consistency check result of the M-LAG Group
+	GetMlagCccResult Get the configuration consistency check result of the M-LAG group
 
-	Get the configuration consistency check result of the M-LAG Group.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+	Get the configuration consistency check result of the M-LAG Group. The result is a map where the key is the fixed string data, and the map value is the MLAG CCC information.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -86,13 +86,13 @@ type MlagAPI interface {
 	GetMlagCccResult(ctx context.Context, omadacId string, siteId string, mlagId string, type_ string) MlagAPIGetMlagCccResultRequest
 
 	// GetMlagCccResultExecute executes the request
-	//  @return OperationResponseMapStringOswMlagCccVO
-	GetMlagCccResultExecute(r MlagAPIGetMlagCccResultRequest) (*OperationResponseMapStringOswMlagCccVO, *http.Response, error)
+	//  @return OperationResponseMlagCccResultMap
+	GetMlagCccResultExecute(r MlagAPIGetMlagCccResultRequest) (*OperationResponseMlagCccResultMap, *http.Response, error)
 
 	/*
 	ListSupportMlagGroupOsws Get support M-LAG group switch list
 
-	Get support M-LAG group switch list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+	Get support M-LAG group switch list.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -108,7 +108,7 @@ type MlagAPI interface {
 	/*
 	LocateMlag Locate M-LAG group
 
-	Locate M-LAG group.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40068  -  MLAG Group members are not connected.
+	Locate M-LAG group.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40068  -  MLAG Group members are not connected.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -125,7 +125,7 @@ type MlagAPI interface {
 	/*
 	ModifyMlagGroup Modify M-LAG group
 
-	Modify M-LAG group.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-40058  -  This switch does not support MLAG.<br/>-40069  -  This MLAG Group Name already exists.
+	Modify M-LAG group.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-40058  -  This switch does not support MLAG.<br/>-40069  -  This MLAG Group Name already exists.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -142,7 +142,7 @@ type MlagAPI interface {
 	/*
 	RebootMlag Reboot M-LAG group
 
-	Reboot M-LAG group.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40068  -  MLAG Group members are not connected.
+	Reboot M-LAG group.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40068  -  MLAG Group members are not connected.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -180,7 +180,7 @@ func (r MlagAPICreateMlagGroupRequest) Execute() (*OperationResponseWithoutResul
 /*
 CreateMlagGroup Create M-LAG group
 
-Create M-LAG group.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-40058  -  This switch does not support MLAG.<br/>-40069  -  This MLAG Group Name already exists.
+Create M-LAG group. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-40058  -  This switch does not support MLAG.<br/>-40069  -  This MLAG Group Name already exists.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -307,7 +307,7 @@ func (r MlagAPIDeleteMlagGroupRequest) Execute() (*OperationResponseWithoutResul
 /*
 DeleteMlagGroup Delete M-LAG group
 
-Delete M-LAG group.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
+Delete M-LAG group.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -426,13 +426,13 @@ type MlagAPIGetGridMlagGroupRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r MlagAPIGetGridMlagGroupRequest) Page(page int32) MlagAPIGetGridMlagGroupRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r MlagAPIGetGridMlagGroupRequest) PageSize(pageSize int32) MlagAPIGetGridMlagGroupRequest {
 	r.pageSize = &pageSize
 	return r
@@ -445,7 +445,7 @@ func (r MlagAPIGetGridMlagGroupRequest) Execute() (*OperationResponseGridVOOswMl
 /*
 GetGridMlagGroup Get M-LAG group list
 
-Get M-LAG group list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+Get M-LAG group list.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -483,15 +483,21 @@ func (a *MlagAPIService) GetGridMlagGroupExecute(r MlagAPIGetGridMlagGroupReques
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -569,14 +575,14 @@ type MlagAPIGetMlagCccResultRequest struct {
 	type_ string
 }
 
-func (r MlagAPIGetMlagCccResultRequest) Execute() (*OperationResponseMapStringOswMlagCccVO, *http.Response, error) {
+func (r MlagAPIGetMlagCccResultRequest) Execute() (*OperationResponseMlagCccResultMap, *http.Response, error) {
 	return r.ApiService.GetMlagCccResultExecute(r)
 }
 
 /*
-GetMlagCccResult Get the configuration consistency check result of the M-LAG Group
+GetMlagCccResult Get the configuration consistency check result of the M-LAG group
 
-Get the configuration consistency check result of the M-LAG Group.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+Get the configuration consistency check result of the M-LAG Group. The result is a map where the key is the fixed string data, and the map value is the MLAG CCC information.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -597,13 +603,13 @@ func (a *MlagAPIService) GetMlagCccResult(ctx context.Context, omadacId string, 
 }
 
 // Execute executes the request
-//  @return OperationResponseMapStringOswMlagCccVO
-func (a *MlagAPIService) GetMlagCccResultExecute(r MlagAPIGetMlagCccResultRequest) (*OperationResponseMapStringOswMlagCccVO, *http.Response, error) {
+//  @return OperationResponseMlagCccResultMap
+func (a *MlagAPIService) GetMlagCccResultExecute(r MlagAPIGetMlagCccResultRequest) (*OperationResponseMlagCccResultMap, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponseMapStringOswMlagCccVO
+		localVarReturnValue  *OperationResponseMlagCccResultMap
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "MlagAPIService.GetMlagCccResult")
@@ -703,7 +709,7 @@ func (r MlagAPIListSupportMlagGroupOswsRequest) Execute() (*OperationResponseMla
 /*
 ListSupportMlagGroupOsws Get support M-LAG group switch list
 
-Get support M-LAG group switch list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+Get support M-LAG group switch list.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -831,7 +837,7 @@ func (r MlagAPILocateMlagRequest) Execute() (*OperationResponseLocateResultVO, *
 /*
 LocateMlag Locate M-LAG group
 
-Locate M-LAG group.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40068  -  MLAG Group members are not connected.
+Locate M-LAG group.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40068  -  MLAG Group members are not connected.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -967,7 +973,7 @@ func (r MlagAPIModifyMlagGroupRequest) Execute() (*OperationResponseWithoutResul
 /*
 ModifyMlagGroup Modify M-LAG group
 
-Modify M-LAG group.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-40058  -  This switch does not support MLAG.<br/>-40069  -  This MLAG Group Name already exists.
+Modify M-LAG group.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-40058  -  This switch does not support MLAG.<br/>-40069  -  This MLAG Group Name already exists.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1103,7 +1109,7 @@ func (r MlagAPIRebootMlagRequest) Execute() (*OperationResponseWithoutResult, *h
 /*
 RebootMlag Reboot M-LAG group
 
-Reboot M-LAG group.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40068  -  MLAG Group members are not connected.
+Reboot M-LAG group.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40068  -  MLAG Group members are not connected.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID

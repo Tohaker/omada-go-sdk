@@ -25,7 +25,7 @@ type VoIPAPI interface {
 	/*
 	AddCallForwardingRule1 Add call forwarding rules
 
-	Add call forwarding rules<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+	Add call forwarding rules. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -39,25 +39,105 @@ type VoIPAPI interface {
 	AddCallForwardingRule1Execute(r VoIPAPIAddCallForwardingRule1Request) (*OperationResponseAddCallForwardingRuleResp, *http.Response, error)
 
 	/*
-	BatchDeleteVoipTelephoneBook Batch Delete Contact Person
+	BatchDeleteCallBlockingProfiles Batch delete call blocking profile
 
-	Batch Delete Contact Person.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+	Batch delete call blocking profile.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@return VoIPAPIBatchDeleteVoipTelephoneBookRequest
+	@return VoIPAPIBatchDeleteCallBlockingProfilesRequest
 	*/
-	BatchDeleteVoipTelephoneBook(ctx context.Context, omadacId string, siteId string) VoIPAPIBatchDeleteVoipTelephoneBookRequest
+	BatchDeleteCallBlockingProfiles(ctx context.Context, omadacId string, siteId string) VoIPAPIBatchDeleteCallBlockingProfilesRequest
 
-	// BatchDeleteVoipTelephoneBookExecute executes the request
-	//  @return OperationResponseWithoutResult
-	BatchDeleteVoipTelephoneBookExecute(r VoIPAPIBatchDeleteVoipTelephoneBookRequest) (*OperationResponseWithoutResult, *http.Response, error)
+	// BatchDeleteCallBlockingProfilesExecute executes the request
+	//  @return OperationResponseListProfilesBindedDeviceInfo
+	BatchDeleteCallBlockingProfilesExecute(r VoIPAPIBatchDeleteCallBlockingProfilesRequest) (*OperationResponseListProfilesBindedDeviceInfo, *http.Response, error)
 
 	/*
-	BatchModifyVoipDeviceSetting Batch Modify Voip Device Setting
+	BatchDeleteCallForwardingRules Batch delete existing call forwarding rules
 
-	Batch modify VoIP device setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+	Batch delete existing call forwarding rules by request body.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return VoIPAPIBatchDeleteCallForwardingRulesRequest
+	*/
+	BatchDeleteCallForwardingRules(ctx context.Context, omadacId string, siteId string) VoIPAPIBatchDeleteCallForwardingRulesRequest
+
+	// BatchDeleteCallForwardingRulesExecute executes the request
+	//  @return OperationResponseVoid
+	BatchDeleteCallForwardingRulesExecute(r VoIPAPIBatchDeleteCallForwardingRulesRequest) (*OperationResponseVoid, *http.Response, error)
+
+	/*
+	BatchDeleteDigitMapProfiles Batch delete digit map profile
+
+	Batch delete digit map profile.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return VoIPAPIBatchDeleteDigitMapProfilesRequest
+	*/
+	BatchDeleteDigitMapProfiles(ctx context.Context, omadacId string, siteId string) VoIPAPIBatchDeleteDigitMapProfilesRequest
+
+	// BatchDeleteDigitMapProfilesExecute executes the request
+	//  @return OperationResponseListProfilesBindedDeviceInfo
+	BatchDeleteDigitMapProfilesExecute(r VoIPAPIBatchDeleteDigitMapProfilesRequest) (*OperationResponseListProfilesBindedDeviceInfo, *http.Response, error)
+
+	/*
+	BatchDeleteProviderProfiles Batch delete provider profile(s)
+
+	Batch delete provider profile(s).<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return VoIPAPIBatchDeleteProviderProfilesRequest
+	*/
+	BatchDeleteProviderProfiles(ctx context.Context, omadacId string, siteId string) VoIPAPIBatchDeleteProviderProfilesRequest
+
+	// BatchDeleteProviderProfilesExecute executes the request
+	//  @return OperationResponseListProfilesBindedDeviceInfo
+	BatchDeleteProviderProfilesExecute(r VoIPAPIBatchDeleteProviderProfilesRequest) (*OperationResponseListProfilesBindedDeviceInfo, *http.Response, error)
+
+	/*
+	BatchDeleteVoipMails Batch delete existing voice mails
+
+	Batch delete existing voice mails by request body.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return VoIPAPIBatchDeleteVoipMailsRequest
+	*/
+	BatchDeleteVoipMails(ctx context.Context, omadacId string, siteId string) VoIPAPIBatchDeleteVoipMailsRequest
+
+	// BatchDeleteVoipMailsExecute executes the request
+	//  @return OperationResponseWithoutResult
+	BatchDeleteVoipMailsExecute(r VoIPAPIBatchDeleteVoipMailsRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	BatchDeleteVoipTelephoneBookEntries Batch delete existing contact persons
+
+	Batch Delete Contact Person.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return VoIPAPIBatchDeleteVoipTelephoneBookEntriesRequest
+	*/
+	BatchDeleteVoipTelephoneBookEntries(ctx context.Context, omadacId string, siteId string) VoIPAPIBatchDeleteVoipTelephoneBookEntriesRequest
+
+	// BatchDeleteVoipTelephoneBookEntriesExecute executes the request
+	//  @return OperationResponseWithoutResult
+	BatchDeleteVoipTelephoneBookEntriesExecute(r VoIPAPIBatchDeleteVoipTelephoneBookEntriesRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	BatchModifyVoipDeviceSetting Batch modify VoIP device setting
+
+	Batch modify VoIP device setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -71,9 +151,9 @@ type VoIPAPI interface {
 	BatchModifyVoipDeviceSettingExecute(r VoIPAPIBatchModifyVoipDeviceSettingRequest) (*OperationResponseListProfilesBindedDeviceInfo, *http.Response, error)
 
 	/*
-	BindTelephoneNumber Bind Telephone Number
+	BindTelephoneNumber Bind telephone number
 
-	Bind Telephone Number.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+	Bind Telephone Number.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -90,23 +170,26 @@ type VoIPAPI interface {
 	/*
 	ClearVoipCallLog Delete Voip CallLog Data List
 
-	Delete Voip CallLog Data List.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+	Delete Voip CallLog Data List.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return VoIPAPIClearVoipCallLogRequest
+
+	Deprecated
 	*/
 	ClearVoipCallLog(ctx context.Context, omadacId string, siteId string) VoIPAPIClearVoipCallLogRequest
 
 	// ClearVoipCallLogExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	ClearVoipCallLogExecute(r VoIPAPIClearVoipCallLogRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	CreateCallBlockingProfile1 Create new call blocking profile
 
-	Create new call blocking profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+	Create new call blocking profile. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -122,7 +205,7 @@ type VoIPAPI interface {
 	/*
 	CreateDigitMapProfile Create new digit map profile
 
-	Create new digit map profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+	Create new digit map profile. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -136,25 +219,9 @@ type VoIPAPI interface {
 	CreateDigitMapProfileExecute(r VoIPAPICreateDigitMapProfileRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	CreateDigitMapProfileTemplate Create new digit map profile template
-
-	Create new digit map profile template.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param omadacId Omada ID
-	@param siteTemplateId Site ID
-	@return VoIPAPICreateDigitMapProfileTemplateRequest
-	*/
-	CreateDigitMapProfileTemplate(ctx context.Context, omadacId string, siteTemplateId string) VoIPAPICreateDigitMapProfileTemplateRequest
-
-	// CreateDigitMapProfileTemplateExecute executes the request
-	//  @return OperationResponseWithoutResult
-	CreateDigitMapProfileTemplateExecute(r VoIPAPICreateDigitMapProfileTemplateRequest) (*OperationResponseWithoutResult, *http.Response, error)
-
-	/*
 	CreateProviderProfile1 Create new provider profile
 
-	Create new provider profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+	Create new provider profile. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -168,9 +235,9 @@ type VoIPAPI interface {
 	CreateProviderProfile1Execute(r VoIPAPICreateProviderProfile1Request) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	CreateVoipTelephoneBook Create New Contact Person
+	CreateVoipTelephoneBook Create new contact Person
 
-	Create New Contact Person.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35615  -  The number of Telephone book has reached the limit.<br/>-35616  -  The contact person's number combination already exists.
+	Create New Contact Person. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35615  -  The number of Telephone book has reached the limit.<br/>-35616  -  The contact person's number combination already exists.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -186,87 +253,83 @@ type VoIPAPI interface {
 	/*
 	DeleteCallBlockingProfile Delete call blocking profile
 
-	Delete call blocking profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+	Deprecated delete path; use the batch-delete endpoint.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return VoIPAPIDeleteCallBlockingProfileRequest
+
+	Deprecated
 	*/
 	DeleteCallBlockingProfile(ctx context.Context, omadacId string, siteId string) VoIPAPIDeleteCallBlockingProfileRequest
 
 	// DeleteCallBlockingProfileExecute executes the request
 	//  @return OperationResponseListProfilesBindedDeviceInfo
+	// Deprecated
 	DeleteCallBlockingProfileExecute(r VoIPAPIDeleteCallBlockingProfileRequest) (*OperationResponseListProfilesBindedDeviceInfo, *http.Response, error)
 
 	/*
 	DeleteCallForwardingRule1 Delete call forwarding rules
 
-	Delete call forwarding rules<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+	Delete call forwarding rules<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return VoIPAPIDeleteCallForwardingRule1Request
+
+	Deprecated
 	*/
 	DeleteCallForwardingRule1(ctx context.Context, omadacId string, siteId string) VoIPAPIDeleteCallForwardingRule1Request
 
 	// DeleteCallForwardingRule1Execute executes the request
 	//  @return OperationResponseVoid
+	// Deprecated
 	DeleteCallForwardingRule1Execute(r VoIPAPIDeleteCallForwardingRule1Request) (*OperationResponseVoid, *http.Response, error)
 
 	/*
 	DeleteDigitMapProfile Delete digit map profile
 
-	Delete digit map profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+	Deprecated delete path; use the batch-delete endpoint.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return VoIPAPIDeleteDigitMapProfileRequest
+
+	Deprecated
 	*/
 	DeleteDigitMapProfile(ctx context.Context, omadacId string, siteId string) VoIPAPIDeleteDigitMapProfileRequest
 
 	// DeleteDigitMapProfileExecute executes the request
 	//  @return OperationResponseListProfilesBindedDeviceInfo
+	// Deprecated
 	DeleteDigitMapProfileExecute(r VoIPAPIDeleteDigitMapProfileRequest) (*OperationResponseListProfilesBindedDeviceInfo, *http.Response, error)
-
-	/*
-	DeleteDigitMapProfileTemplate Delete digit map profile template
-
-	Delete digit map profile template.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param omadacId Omada ID
-	@param siteTemplateId Site ID
-	@return VoIPAPIDeleteDigitMapProfileTemplateRequest
-	*/
-	DeleteDigitMapProfileTemplate(ctx context.Context, omadacId string, siteTemplateId string) VoIPAPIDeleteDigitMapProfileTemplateRequest
-
-	// DeleteDigitMapProfileTemplateExecute executes the request
-	//  @return OperationResponseListProfilesBindedDeviceInfo
-	DeleteDigitMapProfileTemplateExecute(r VoIPAPIDeleteDigitMapProfileTemplateRequest) (*OperationResponseListProfilesBindedDeviceInfo, *http.Response, error)
 
 	/*
 	DeleteProviderProfiles Delete provider profile(s)
 
-	Delete provider profile(s).<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+	Deprecated delete path; use the batch-delete endpoint.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return VoIPAPIDeleteProviderProfilesRequest
+
+	Deprecated
 	*/
 	DeleteProviderProfiles(ctx context.Context, omadacId string, siteId string) VoIPAPIDeleteProviderProfilesRequest
 
 	// DeleteProviderProfilesExecute executes the request
 	//  @return OperationResponseListProfilesBindedDeviceInfo
+	// Deprecated
 	DeleteProviderProfilesExecute(r VoIPAPIDeleteProviderProfilesRequest) (*OperationResponseListProfilesBindedDeviceInfo, *http.Response, error)
 
 	/*
-	DeleteTelephoneNumber Delete Telephone Number
+	DeleteTelephoneNumber Delete telephone number
 
-	Delete Telephone Number.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+	Deprecated delete path; use the DELETE endpoint with the force delete query parameter.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -274,17 +337,20 @@ type VoIPAPI interface {
 	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
 	@param phoneNumberId phone Number ID
 	@return VoIPAPIDeleteTelephoneNumberRequest
+
+	Deprecated
 	*/
 	DeleteTelephoneNumber(ctx context.Context, omadacId string, siteId string, deviceMac string, phoneNumberId string) VoIPAPIDeleteTelephoneNumberRequest
 
 	// DeleteTelephoneNumberExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	DeleteTelephoneNumberExecute(r VoIPAPIDeleteTelephoneNumberRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	DeleteTelephoneNumber1 Delete all voice mail
 
-	Delete all voice mail<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+	Delete all voice mail<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -298,42 +364,82 @@ type VoIPAPI interface {
 	DeleteTelephoneNumber1Execute(r VoIPAPIDeleteTelephoneNumber1Request) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
+	DeleteTelephoneNumberV2 Delete telephone number
+
+	Delete telephone number. The force delete flag is passed as a query parameter.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+	@param phoneNumberId phone Number ID
+	@return VoIPAPIDeleteTelephoneNumberV2Request
+	*/
+	DeleteTelephoneNumberV2(ctx context.Context, omadacId string, siteId string, deviceMac string, phoneNumberId string) VoIPAPIDeleteTelephoneNumberV2Request
+
+	// DeleteTelephoneNumberV2Execute executes the request
+	//  @return OperationResponseWithoutResult
+	DeleteTelephoneNumberV2Execute(r VoIPAPIDeleteTelephoneNumberV2Request) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	DeleteVoipCallLog Delete all VoIP call logs
+
+	Delete all VoIP call logs of the site.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return VoIPAPIDeleteVoipCallLogRequest
+	*/
+	DeleteVoipCallLog(ctx context.Context, omadacId string, siteId string) VoIPAPIDeleteVoipCallLogRequest
+
+	// DeleteVoipCallLogExecute executes the request
+	//  @return OperationResponseWithoutResult
+	DeleteVoipCallLogExecute(r VoIPAPIDeleteVoipCallLogRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
 	DeleteVoipMail Batch delete voice mail
 
-	Batch delete voice mail<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+	Batch delete voice mail<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return VoIPAPIDeleteVoipMailRequest
+
+	Deprecated
 	*/
 	DeleteVoipMail(ctx context.Context, omadacId string, siteId string) VoIPAPIDeleteVoipMailRequest
 
 	// DeleteVoipMailExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	DeleteVoipMailExecute(r VoIPAPIDeleteVoipMailRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	DeleteVoipTelephoneBook Delete Contact Person
+	DeleteVoipTelephoneBook Delete contact Person
 
-	Delete Contact Person.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+	Deprecated delete path; use the batch-delete endpoint.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param contactId Voip Contact Person ID
+	@param contactId VoIP Contact Person ID
 	@return VoIPAPIDeleteVoipTelephoneBookRequest
+
+	Deprecated
 	*/
 	DeleteVoipTelephoneBook(ctx context.Context, omadacId string, siteId string, contactId string) VoIPAPIDeleteVoipTelephoneBookRequest
 
 	// DeleteVoipTelephoneBookExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	DeleteVoipTelephoneBookExecute(r VoIPAPIDeleteVoipTelephoneBookRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	DownloadTelephoneNumberImportResult Download telephone number list import result
 
-	Download telephone number list import result. When the API [Import telephone number list from file] returns error code 0, it means that the configuration in the CSV file is correct and there is no need to call the API.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-35635  -  The error message file has expired and cannot be downloaded, or there is no error message.
+	Download telephone number list import result. When the API [Import telephone number list from file] returns error code 0, it means that the configuration in the CSV file is correct and there is no need to call the API. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-35635  -  The error message file has expired and cannot be downloaded, or there is no error message.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -349,7 +455,7 @@ type VoIPAPI interface {
 	/*
 	DownloadVoiceMail Get voice mail
 
-	Get voice mail<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+	Get voice mail. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -366,7 +472,7 @@ type VoIPAPI interface {
 	/*
 	ExportTelephoneNumberListToFile Export telephone number list to file
 
-	Export existed telephone number list to file.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Export existed telephone number list to file. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -380,9 +486,9 @@ type VoIPAPI interface {
 	ExportTelephoneNumberListToFileExecute(r VoIPAPIExportTelephoneNumberListToFileRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	GetAllCallBlockingProfiles Get All Call Blocking Profiles
+	GetAllCallBlockingProfiles Get all call blocking profiles
 
-	Get All Call Blocking Profiles.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+	Get All Call Blocking Profiles.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -396,9 +502,9 @@ type VoIPAPI interface {
 	GetAllCallBlockingProfilesExecute(r VoIPAPIGetAllCallBlockingProfilesRequest) (*OperationResponseListSimplifiedCallBlockingProfile, *http.Response, error)
 
 	/*
-	GetAllDigitMapProfiles Get All Digit Map Profiles
+	GetAllDigitMapProfiles Get all digit map profiles
 
-	Get All Digit Map Profiles.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+	Get All Digit Map Profiles.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -414,7 +520,7 @@ type VoIPAPI interface {
 	/*
 	GetCallBlockingProfiles1 Get call blocking profile list
 
-	Get call blocking profile list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+	Get call blocking profile list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -430,7 +536,7 @@ type VoIPAPI interface {
 	/*
 	GetCallForwardingRulesGrid Get call forwarding rules
 
-	Get call forwarding rules<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+	Get call forwarding rules<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -446,7 +552,7 @@ type VoIPAPI interface {
 	/*
 	GetDigitMapProfiles Get digit map profile list
 
-	Get digit map profile list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+	Get digit map profile list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -460,25 +566,9 @@ type VoIPAPI interface {
 	GetDigitMapProfilesExecute(r VoIPAPIGetDigitMapProfilesRequest) (*OperationResponseListDigitMapProfileInfo, *http.Response, error)
 
 	/*
-	GetDigitMapProfilesTemplate Get digit map profile list template
-
-	Get digit map profile list template.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param omadacId Omada ID
-	@param siteTemplateId Site ID
-	@return VoIPAPIGetDigitMapProfilesTemplateRequest
-	*/
-	GetDigitMapProfilesTemplate(ctx context.Context, omadacId string, siteTemplateId string) VoIPAPIGetDigitMapProfilesTemplateRequest
-
-	// GetDigitMapProfilesTemplateExecute executes the request
-	//  @return OperationResponseListDigitMapProfileInfo
-	GetDigitMapProfilesTemplateExecute(r VoIPAPIGetDigitMapProfilesTemplateRequest) (*OperationResponseListDigitMapProfileInfo, *http.Response, error)
-
-	/*
 	GetDndSettings1 Get DND settings
 
-	Get DND settings<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+	Get DND settings<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -494,7 +584,7 @@ type VoIPAPI interface {
 	/*
 	GetGridProviderProfileList1 Get the grid of provider profile list
 
-	Get the grid of provider profile list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+	Get the grid of provider profile list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -508,9 +598,9 @@ type VoIPAPI interface {
 	GetGridProviderProfileList1Execute(r VoIPAPIGetGridProviderProfileList1Request) (*OperationResponseGridVOProviderProfileEntity, *http.Response, error)
 
 	/*
-	GetGridSimplifiedVoipDevices Get Grid of Simplified VoIP Devices
+	GetGridSimplifiedVoipDevices Get grid of Simplified VoIP devices
 
-	Get Grid of Simplified VoIP Devices.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Get Grid of Simplified VoIP Devices.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -524,9 +614,9 @@ type VoIPAPI interface {
 	GetGridSimplifiedVoipDevicesExecute(r VoIPAPIGetGridSimplifiedVoipDevicesRequest) (*OperationResponseGridVOSimplifiedVoipDeviceOpenApiVO, *http.Response, error)
 
 	/*
-	GetGridTelephoneNumberRegistrationResults Get Grid of Telephone Number Registration Results
+	GetGridTelephoneNumberRegistrationResults Get grid of telephone number Registration results
 
-	Get Grid of Telephone Number Registration Results.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
+	Get Grid of Telephone Number Registration Results.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only<br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -540,9 +630,9 @@ type VoIPAPI interface {
 	GetGridTelephoneNumberRegistrationResultsExecute(r VoIPAPIGetGridTelephoneNumberRegistrationResultsRequest) (*OperationResponseGridVODeviceTelephoneNumber, *http.Response, error)
 
 	/*
-	GetTelephoneNumberBatchConfigList Get Telephone Number Config List
+	GetTelephoneNumberBatchConfigList Get telephone number config list
 
-	Get Telephone Number Config List.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Get Telephone Number Config List.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -556,9 +646,9 @@ type VoIPAPI interface {
 	GetTelephoneNumberBatchConfigListExecute(r VoIPAPIGetTelephoneNumberBatchConfigListRequest) (*OperationResponseTelephoneNumberWithStatusGridVOTelephoneNumberWithStatusOpenApiVO, *http.Response, error)
 
 	/*
-	GetTelephoneNumberRegistrationResults Get Telephone Number Registration Results
+	GetTelephoneNumberRegistrationResults Get telephone number Registration results
 
-	Get Telephone Number Registration Results.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+	Get Telephone Number Registration Results.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -575,23 +665,42 @@ type VoIPAPI interface {
 	/*
 	GetUsbInfo Get USB info
 
-	Get USB info<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+	Get USB info<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return VoIPAPIGetUsbInfoRequest
+
+	Deprecated
 	*/
 	GetUsbInfo(ctx context.Context, omadacId string, siteId string) VoIPAPIGetUsbInfoRequest
 
 	// GetUsbInfoExecute executes the request
 	//  @return OperationResponseUsbInfoListResponse
+	// Deprecated
 	GetUsbInfoExecute(r VoIPAPIGetUsbInfoRequest) (*OperationResponseUsbInfoListResponse, *http.Response, error)
 
 	/*
-	GetVoipCallLog Get Voip CallLog Data List
+	GetUsbInfoV2 Get USB info
 
-	Get Voip CallLog Data List.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+	Get USB info<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return VoIPAPIGetUsbInfoV2Request
+	*/
+	GetUsbInfoV2(ctx context.Context, omadacId string, siteId string) VoIPAPIGetUsbInfoV2Request
+
+	// GetUsbInfoV2Execute executes the request
+	//  @return OperationResponseUsbInfoListResponse
+	GetUsbInfoV2Execute(r VoIPAPIGetUsbInfoV2Request) (*OperationResponseUsbInfoListResponse, *http.Response, error)
+
+	/*
+	GetVoipCallLog Get VoIP CallLog data list
+
+	Get VoIP CallLog Data List.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -605,9 +714,9 @@ type VoIPAPI interface {
 	GetVoipCallLogExecute(r VoIPAPIGetVoipCallLogRequest) (*OperationResponseCallLogGridVOVoipCallLog, *http.Response, error)
 
 	/*
-	GetVoipCallLogEnable1 Get Voip CallLog Setting
+	GetVoipCallLogEnable1 Get VoIP CallLog setting
 
-	Get Voip CallLog Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+	Get VoIP CallLog Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -621,9 +730,9 @@ type VoIPAPI interface {
 	GetVoipCallLogEnable1Execute(r VoIPAPIGetVoipCallLogEnable1Request) (*OperationResponseVoipCallLogEnableSetting, *http.Response, error)
 
 	/*
-	GetVoipDeviceList Get Voip Device List
+	GetVoipDeviceList Get VoIP device list
 
-	Get Voip Device List.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+	Get VoIP Device List.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -637,9 +746,9 @@ type VoIPAPI interface {
 	GetVoipDeviceListExecute(r VoIPAPIGetVoipDeviceListRequest) (*OperationResponseGridVOVoipDevice, *http.Response, error)
 
 	/*
-	GetVoipEmergency1 Get Voip Emergency Number Info
+	GetVoipEmergency1 Get VoIP Emergency number info
 
-	Get Voip Emergency Number Info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+	Get VoIP Emergency Number Info.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -655,7 +764,7 @@ type VoIPAPI interface {
 	/*
 	GetVoipMailGrid Get voice mail list
 
-	Get voice mail list<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+	Get voice mail list. The list is paged by the voice mail gateway with a fixed page size; currentSize and the data length report the entries returned in this page.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -671,7 +780,7 @@ type VoIPAPI interface {
 	/*
 	GetVoipMailSettings Get voice mail settings
 
-	Get voice mail settings<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+	Get voice mail settings<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -685,9 +794,9 @@ type VoIPAPI interface {
 	GetVoipMailSettingsExecute(r VoIPAPIGetVoipMailSettingsRequest) (*OperationResponseVoiceMailSettingResponse, *http.Response, error)
 
 	/*
-	GetVoipTelephoneBook Get Voip TelephoneBook List
+	GetVoipTelephoneBook Get VoIP TelephoneBook list
 
-	Get Voip TelephoneBook List.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+	Get VoIP TelephoneBook List.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -703,7 +812,7 @@ type VoIPAPI interface {
 	/*
 	ImportTelephoneNumberListFromFile Import telephone number list from file
 
-	Import telephone number list from existed file.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33712  -  This file is empty.<br/>-33713  -  Failed to process the files.<br/>-34528  -  Invalid user file format due to number of delimiters. Please check the file and import again.<br/>-34533  -  The uploaded file contains wrong-format content. Please download the error messages, modify your file as required and re-upload it.<br/>-34544  -  The format of the import file must be csv.<br/>-35630  -  Import succeeded. Some existing phone number configurations have been updated to the configurations in the CSV file.
+	Import telephone number list from existed file.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-33712  -  This file is empty.<br/>-33713  -  Failed to process the files.<br/>-34528  -  Invalid user file format due to number of delimiters. Please check the file and import again.<br/>-34533  -  The uploaded file contains wrong-format content. Please download the error messages, modify your file as required and re-upload it.<br/>-34544  -  The format of the import file must be csv.<br/>-35630  -  Import succeeded. Some existing phone number configurations have been updated to the configurations in the CSV file.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -719,12 +828,12 @@ type VoIPAPI interface {
 	/*
 	ModifyCallBlockingProfile1 Modify a call blocking profile
 
-	Modify a call blocking profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+	Modify a call blocking profile.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param profileId Profile ID
+	@param profileId Call blocking profile ID
 	@return VoIPAPIModifyCallBlockingProfile1Request
 	*/
 	ModifyCallBlockingProfile1(ctx context.Context, omadacId string, siteId string, profileId string) VoIPAPIModifyCallBlockingProfile1Request
@@ -736,7 +845,7 @@ type VoIPAPI interface {
 	/*
 	ModifyCallForwardingRule1 Modify call forwarding rules
 
-	Modify call forwarding rules<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+	Modify call forwarding rules<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -752,12 +861,12 @@ type VoIPAPI interface {
 	/*
 	ModifyDigitMapProfile Modify a digit map profile
 
-	Modify a digit map profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+	Modify a digit map profile.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param profileId Profile ID. Default digit map profile cannot be modified.
+	@param profileId Digit map profile ID
 	@return VoIPAPIModifyDigitMapProfileRequest
 	*/
 	ModifyDigitMapProfile(ctx context.Context, omadacId string, siteId string, profileId string) VoIPAPIModifyDigitMapProfileRequest
@@ -767,26 +876,9 @@ type VoIPAPI interface {
 	ModifyDigitMapProfileExecute(r VoIPAPIModifyDigitMapProfileRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	ModifyDigitMapProfileTemplate Modify a digit map profile template
-
-	Modify a digit map profile template.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param omadacId Omada ID
-	@param siteTemplateId Site ID
-	@param profileId Profile ID. Default digit map profile cannot be modified.
-	@return VoIPAPIModifyDigitMapProfileTemplateRequest
-	*/
-	ModifyDigitMapProfileTemplate(ctx context.Context, omadacId string, siteTemplateId string, profileId string) VoIPAPIModifyDigitMapProfileTemplateRequest
-
-	// ModifyDigitMapProfileTemplateExecute executes the request
-	//  @return OperationResponseWithoutResult
-	ModifyDigitMapProfileTemplateExecute(r VoIPAPIModifyDigitMapProfileTemplateRequest) (*OperationResponseWithoutResult, *http.Response, error)
-
-	/*
 	ModifyDndSettings1 Modify DND settings
 
-	Modify DND settings<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+	Modify DND settings<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -802,12 +894,12 @@ type VoIPAPI interface {
 	/*
 	ModifyProviderProfile1 Modify a provider profile
 
-	Modify a provider profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+	Modify a provider profile.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param profileId Profile ID
+	@param profileId Provider profile ID
 	@return VoIPAPIModifyProviderProfile1Request
 	*/
 	ModifyProviderProfile1(ctx context.Context, omadacId string, siteId string, profileId string) VoIPAPIModifyProviderProfile1Request
@@ -817,9 +909,9 @@ type VoIPAPI interface {
 	ModifyProviderProfile1Execute(r VoIPAPIModifyProviderProfile1Request) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	ModifyVoipCallLogEnable1 Modify Voip CallLog Setting
+	ModifyVoipCallLogEnable1 Modify VoIP CallLog setting
 
-	Modify Voip CallLog Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+	Modify VoIP CallLog Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -833,9 +925,9 @@ type VoIPAPI interface {
 	ModifyVoipCallLogEnable1Execute(r VoIPAPIModifyVoipCallLogEnable1Request) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	ModifyVoipDeviceOsgSetting Modify Voip Device OSG Setting
+	ModifyVoipDeviceOsgSetting Modify VoIP device OSG setting
 
-	Modify Voip Device OSG Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+	Modify VoIP Device OSG Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -850,9 +942,9 @@ type VoIPAPI interface {
 	ModifyVoipDeviceOsgSettingExecute(r VoIPAPIModifyVoipDeviceOsgSettingRequest) (*OperationResponseModifyConfirmResultOpenApiVO, *http.Response, error)
 
 	/*
-	ModifyVoipDeviceSetting Modify Voip Device AP Setting
+	ModifyVoipDeviceSetting Modify VoIP device AP setting
 
-	Modify Voip Device AP Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+	Modify VoIP Device AP Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -867,9 +959,9 @@ type VoIPAPI interface {
 	ModifyVoipDeviceSettingExecute(r VoIPAPIModifyVoipDeviceSettingRequest) (*OperationResponseModifyConfirmResultOpenApiVO, *http.Response, error)
 
 	/*
-	ModifyVoipEmergency1 Modify Voip Emergency Number Setting
+	ModifyVoipEmergency1 Modify VoIP Emergency number setting
 
-	Modify Voip Emergency Number Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+	Modify VoIP Emergency Number Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -883,14 +975,14 @@ type VoIPAPI interface {
 	ModifyVoipEmergency1Execute(r VoIPAPIModifyVoipEmergency1Request) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	ModifyVoipTelephoneBook Modify Contact Person
+	ModifyVoipTelephoneBook Modify contact Person
 
-	Modify Contact Person.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35615  -  The number of Telephone book has reached the limit.<br/>-35616  -  The contact person's number combination already exists.
+	Modify Contact Person.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35615  -  The number of Telephone book has reached the limit.<br/>-35616  -  The contact person's number combination already exists.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param contactId Voip Contact Person ID
+	@param contactId VoIP Contact Person ID
 	@return VoIPAPIModifyVoipTelephoneBookRequest
 	*/
 	ModifyVoipTelephoneBook(ctx context.Context, omadacId string, siteId string, contactId string) VoIPAPIModifyVoipTelephoneBookRequest
@@ -902,7 +994,7 @@ type VoIPAPI interface {
 	/*
 	SetVoipMailSettings Edit voice mail settings
 
-	Edit voice mail settings<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+	Edit voice mail settings<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -916,9 +1008,9 @@ type VoIPAPI interface {
 	SetVoipMailSettingsExecute(r VoIPAPISetVoipMailSettingsRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	UpdateTelephoneNumberList Update Telephone Number List
+	UpdateTelephoneNumberList Update telephone number list
 
-	Update Telephone Number List.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-35631  -  Modification succeeded. Duplicate numbers for the same device has been removed.
+	Update Telephone Number List.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-35631  -  Modification succeeded. Duplicate numbers for the same device has been removed.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -955,7 +1047,7 @@ func (r VoIPAPIAddCallForwardingRule1Request) Execute() (*OperationResponseAddCa
 /*
 AddCallForwardingRule1 Add call forwarding rules
 
-Add call forwarding rules<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+Add call forwarding rules. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1067,35 +1159,563 @@ func (a *VoIPAPIService) AddCallForwardingRule1Execute(r VoIPAPIAddCallForwardin
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type VoIPAPIBatchDeleteVoipTelephoneBookRequest struct {
+type VoIPAPIBatchDeleteCallBlockingProfilesRequest struct {
 	ctx context.Context
 	ApiService VoIPAPI
 	omadacId string
 	siteId string
-	voipTelephoneBookBatchSetting *VoipTelephoneBookBatchSetting
+	deleteCallBlockingProfileEntity *DeleteCallBlockingProfileEntity
 }
 
-func (r VoIPAPIBatchDeleteVoipTelephoneBookRequest) VoipTelephoneBookBatchSetting(voipTelephoneBookBatchSetting VoipTelephoneBookBatchSetting) VoIPAPIBatchDeleteVoipTelephoneBookRequest {
-	r.voipTelephoneBookBatchSetting = &voipTelephoneBookBatchSetting
+func (r VoIPAPIBatchDeleteCallBlockingProfilesRequest) DeleteCallBlockingProfileEntity(deleteCallBlockingProfileEntity DeleteCallBlockingProfileEntity) VoIPAPIBatchDeleteCallBlockingProfilesRequest {
+	r.deleteCallBlockingProfileEntity = &deleteCallBlockingProfileEntity
 	return r
 }
 
-func (r VoIPAPIBatchDeleteVoipTelephoneBookRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.BatchDeleteVoipTelephoneBookExecute(r)
+func (r VoIPAPIBatchDeleteCallBlockingProfilesRequest) Execute() (*OperationResponseListProfilesBindedDeviceInfo, *http.Response, error) {
+	return r.ApiService.BatchDeleteCallBlockingProfilesExecute(r)
 }
 
 /*
-BatchDeleteVoipTelephoneBook Batch Delete Contact Person
+BatchDeleteCallBlockingProfiles Batch delete call blocking profile
 
-Batch Delete Contact Person.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+Batch delete call blocking profile.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @return VoIPAPIBatchDeleteVoipTelephoneBookRequest
+ @return VoIPAPIBatchDeleteCallBlockingProfilesRequest
 */
-func (a *VoIPAPIService) BatchDeleteVoipTelephoneBook(ctx context.Context, omadacId string, siteId string) VoIPAPIBatchDeleteVoipTelephoneBookRequest {
-	return VoIPAPIBatchDeleteVoipTelephoneBookRequest{
+func (a *VoIPAPIService) BatchDeleteCallBlockingProfiles(ctx context.Context, omadacId string, siteId string) VoIPAPIBatchDeleteCallBlockingProfilesRequest {
+	return VoIPAPIBatchDeleteCallBlockingProfilesRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseListProfilesBindedDeviceInfo
+func (a *VoIPAPIService) BatchDeleteCallBlockingProfilesExecute(r VoIPAPIBatchDeleteCallBlockingProfilesRequest) (*OperationResponseListProfilesBindedDeviceInfo, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseListProfilesBindedDeviceInfo
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VoIPAPIService.BatchDeleteCallBlockingProfiles")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/setting/voip/call-blocking/batch-delete"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.deleteCallBlockingProfileEntity == nil {
+		return localVarReturnValue, nil, reportError("deleteCallBlockingProfileEntity is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.deleteCallBlockingProfileEntity
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type VoIPAPIBatchDeleteCallForwardingRulesRequest struct {
+	ctx context.Context
+	ApiService VoIPAPI
+	omadacId string
+	siteId string
+	deleteCallForwardingRules *DeleteCallForwardingRules
+}
+
+func (r VoIPAPIBatchDeleteCallForwardingRulesRequest) DeleteCallForwardingRules(deleteCallForwardingRules DeleteCallForwardingRules) VoIPAPIBatchDeleteCallForwardingRulesRequest {
+	r.deleteCallForwardingRules = &deleteCallForwardingRules
+	return r
+}
+
+func (r VoIPAPIBatchDeleteCallForwardingRulesRequest) Execute() (*OperationResponseVoid, *http.Response, error) {
+	return r.ApiService.BatchDeleteCallForwardingRulesExecute(r)
+}
+
+/*
+BatchDeleteCallForwardingRules Batch delete existing call forwarding rules
+
+Batch delete existing call forwarding rules by request body.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return VoIPAPIBatchDeleteCallForwardingRulesRequest
+*/
+func (a *VoIPAPIService) BatchDeleteCallForwardingRules(ctx context.Context, omadacId string, siteId string) VoIPAPIBatchDeleteCallForwardingRulesRequest {
+	return VoIPAPIBatchDeleteCallForwardingRulesRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseVoid
+func (a *VoIPAPIService) BatchDeleteCallForwardingRulesExecute(r VoIPAPIBatchDeleteCallForwardingRulesRequest) (*OperationResponseVoid, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseVoid
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VoIPAPIService.BatchDeleteCallForwardingRules")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/setting/voip/call-forwarding/batch-delete"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.deleteCallForwardingRules == nil {
+		return localVarReturnValue, nil, reportError("deleteCallForwardingRules is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.deleteCallForwardingRules
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type VoIPAPIBatchDeleteDigitMapProfilesRequest struct {
+	ctx context.Context
+	ApiService VoIPAPI
+	omadacId string
+	siteId string
+	deleteDigitMapProfileEntity *DeleteDigitMapProfileEntity
+}
+
+func (r VoIPAPIBatchDeleteDigitMapProfilesRequest) DeleteDigitMapProfileEntity(deleteDigitMapProfileEntity DeleteDigitMapProfileEntity) VoIPAPIBatchDeleteDigitMapProfilesRequest {
+	r.deleteDigitMapProfileEntity = &deleteDigitMapProfileEntity
+	return r
+}
+
+func (r VoIPAPIBatchDeleteDigitMapProfilesRequest) Execute() (*OperationResponseListProfilesBindedDeviceInfo, *http.Response, error) {
+	return r.ApiService.BatchDeleteDigitMapProfilesExecute(r)
+}
+
+/*
+BatchDeleteDigitMapProfiles Batch delete digit map profile
+
+Batch delete digit map profile.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return VoIPAPIBatchDeleteDigitMapProfilesRequest
+*/
+func (a *VoIPAPIService) BatchDeleteDigitMapProfiles(ctx context.Context, omadacId string, siteId string) VoIPAPIBatchDeleteDigitMapProfilesRequest {
+	return VoIPAPIBatchDeleteDigitMapProfilesRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseListProfilesBindedDeviceInfo
+func (a *VoIPAPIService) BatchDeleteDigitMapProfilesExecute(r VoIPAPIBatchDeleteDigitMapProfilesRequest) (*OperationResponseListProfilesBindedDeviceInfo, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseListProfilesBindedDeviceInfo
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VoIPAPIService.BatchDeleteDigitMapProfiles")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/setting/voip/digit-map/batch-delete"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.deleteDigitMapProfileEntity == nil {
+		return localVarReturnValue, nil, reportError("deleteDigitMapProfileEntity is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.deleteDigitMapProfileEntity
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type VoIPAPIBatchDeleteProviderProfilesRequest struct {
+	ctx context.Context
+	ApiService VoIPAPI
+	omadacId string
+	siteId string
+	confirmBindedDevicesEntity *ConfirmBindedDevicesEntity
+}
+
+func (r VoIPAPIBatchDeleteProviderProfilesRequest) ConfirmBindedDevicesEntity(confirmBindedDevicesEntity ConfirmBindedDevicesEntity) VoIPAPIBatchDeleteProviderProfilesRequest {
+	r.confirmBindedDevicesEntity = &confirmBindedDevicesEntity
+	return r
+}
+
+func (r VoIPAPIBatchDeleteProviderProfilesRequest) Execute() (*OperationResponseListProfilesBindedDeviceInfo, *http.Response, error) {
+	return r.ApiService.BatchDeleteProviderProfilesExecute(r)
+}
+
+/*
+BatchDeleteProviderProfiles Batch delete provider profile(s)
+
+Batch delete provider profile(s).<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return VoIPAPIBatchDeleteProviderProfilesRequest
+*/
+func (a *VoIPAPIService) BatchDeleteProviderProfiles(ctx context.Context, omadacId string, siteId string) VoIPAPIBatchDeleteProviderProfilesRequest {
+	return VoIPAPIBatchDeleteProviderProfilesRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseListProfilesBindedDeviceInfo
+func (a *VoIPAPIService) BatchDeleteProviderProfilesExecute(r VoIPAPIBatchDeleteProviderProfilesRequest) (*OperationResponseListProfilesBindedDeviceInfo, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseListProfilesBindedDeviceInfo
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VoIPAPIService.BatchDeleteProviderProfiles")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/setting/voip/provider-profiles/batch-delete"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.confirmBindedDevicesEntity == nil {
+		return localVarReturnValue, nil, reportError("confirmBindedDevicesEntity is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.confirmBindedDevicesEntity
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type VoIPAPIBatchDeleteVoipMailsRequest struct {
+	ctx context.Context
+	ApiService VoIPAPI
+	omadacId string
+	siteId string
+	voiceMailBatchDelete *VoiceMailBatchDelete
+}
+
+func (r VoIPAPIBatchDeleteVoipMailsRequest) VoiceMailBatchDelete(voiceMailBatchDelete VoiceMailBatchDelete) VoIPAPIBatchDeleteVoipMailsRequest {
+	r.voiceMailBatchDelete = &voiceMailBatchDelete
+	return r
+}
+
+func (r VoIPAPIBatchDeleteVoipMailsRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.BatchDeleteVoipMailsExecute(r)
+}
+
+/*
+BatchDeleteVoipMails Batch delete existing voice mails
+
+Batch delete existing voice mails by request body.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return VoIPAPIBatchDeleteVoipMailsRequest
+*/
+func (a *VoIPAPIService) BatchDeleteVoipMails(ctx context.Context, omadacId string, siteId string) VoIPAPIBatchDeleteVoipMailsRequest {
+	return VoIPAPIBatchDeleteVoipMailsRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -1105,7 +1725,7 @@ func (a *VoIPAPIService) BatchDeleteVoipTelephoneBook(ctx context.Context, omada
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
-func (a *VoIPAPIService) BatchDeleteVoipTelephoneBookExecute(r VoIPAPIBatchDeleteVoipTelephoneBookRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+func (a *VoIPAPIService) BatchDeleteVoipMailsExecute(r VoIPAPIBatchDeleteVoipMailsRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
@@ -1113,7 +1733,139 @@ func (a *VoIPAPIService) BatchDeleteVoipTelephoneBookExecute(r VoIPAPIBatchDelet
 		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VoIPAPIService.BatchDeleteVoipTelephoneBook")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VoIPAPIService.BatchDeleteVoipMails")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voice-mail/batch-delete"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.voiceMailBatchDelete == nil {
+		return localVarReturnValue, nil, reportError("voiceMailBatchDelete is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.voiceMailBatchDelete
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type VoIPAPIBatchDeleteVoipTelephoneBookEntriesRequest struct {
+	ctx context.Context
+	ApiService VoIPAPI
+	omadacId string
+	siteId string
+	voipTelephoneBookBatchSetting *VoipTelephoneBookBatchSetting
+}
+
+func (r VoIPAPIBatchDeleteVoipTelephoneBookEntriesRequest) VoipTelephoneBookBatchSetting(voipTelephoneBookBatchSetting VoipTelephoneBookBatchSetting) VoIPAPIBatchDeleteVoipTelephoneBookEntriesRequest {
+	r.voipTelephoneBookBatchSetting = &voipTelephoneBookBatchSetting
+	return r
+}
+
+func (r VoIPAPIBatchDeleteVoipTelephoneBookEntriesRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.BatchDeleteVoipTelephoneBookEntriesExecute(r)
+}
+
+/*
+BatchDeleteVoipTelephoneBookEntries Batch delete existing contact persons
+
+Batch Delete Contact Person.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return VoIPAPIBatchDeleteVoipTelephoneBookEntriesRequest
+*/
+func (a *VoIPAPIService) BatchDeleteVoipTelephoneBookEntries(ctx context.Context, omadacId string, siteId string) VoIPAPIBatchDeleteVoipTelephoneBookEntriesRequest {
+	return VoIPAPIBatchDeleteVoipTelephoneBookEntriesRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *VoIPAPIService) BatchDeleteVoipTelephoneBookEntriesExecute(r VoIPAPIBatchDeleteVoipTelephoneBookEntriesRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VoIPAPIService.BatchDeleteVoipTelephoneBookEntries")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -1217,9 +1969,9 @@ func (r VoIPAPIBatchModifyVoipDeviceSettingRequest) Execute() (*OperationRespons
 }
 
 /*
-BatchModifyVoipDeviceSetting Batch Modify Voip Device Setting
+BatchModifyVoipDeviceSetting Batch modify VoIP device setting
 
-Batch modify VoIP device setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+Batch modify VoIP device setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1350,9 +2102,9 @@ func (r VoIPAPIBindTelephoneNumberRequest) Execute() (*OperationResponseWithoutR
 }
 
 /*
-BindTelephoneNumber Bind Telephone Number
+BindTelephoneNumber Bind telephone number
 
-Bind Telephone Number.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+Bind Telephone Number.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1481,12 +2233,14 @@ func (r VoIPAPIClearVoipCallLogRequest) Execute() (*OperationResponseWithoutResu
 /*
 ClearVoipCallLog Delete Voip CallLog Data List
 
-Delete Voip CallLog Data List.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+Delete Voip CallLog Data List.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return VoIPAPIClearVoipCallLogRequest
+
+Deprecated
 */
 func (a *VoIPAPIService) ClearVoipCallLog(ctx context.Context, omadacId string, siteId string) VoIPAPIClearVoipCallLogRequest {
 	return VoIPAPIClearVoipCallLogRequest{
@@ -1499,6 +2253,7 @@ func (a *VoIPAPIService) ClearVoipCallLog(ctx context.Context, omadacId string, 
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *VoIPAPIService) ClearVoipCallLogExecute(r VoIPAPIClearVoipCallLogRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
@@ -1608,7 +2363,7 @@ func (r VoIPAPICreateCallBlockingProfile1Request) Execute() (*OperationResponseW
 /*
 CreateCallBlockingProfile1 Create new call blocking profile
 
-Create new call blocking profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+Create new call blocking profile. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1740,7 +2495,7 @@ func (r VoIPAPICreateDigitMapProfileRequest) Execute() (*OperationResponseWithou
 /*
 CreateDigitMapProfile Create new digit map profile
 
-Create new digit map profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+Create new digit map profile. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1852,138 +2607,6 @@ func (a *VoIPAPIService) CreateDigitMapProfileExecute(r VoIPAPICreateDigitMapPro
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type VoIPAPICreateDigitMapProfileTemplateRequest struct {
-	ctx context.Context
-	ApiService VoIPAPI
-	omadacId string
-	siteTemplateId string
-	createDigitMapProfileEntity *CreateDigitMapProfileEntity
-}
-
-func (r VoIPAPICreateDigitMapProfileTemplateRequest) CreateDigitMapProfileEntity(createDigitMapProfileEntity CreateDigitMapProfileEntity) VoIPAPICreateDigitMapProfileTemplateRequest {
-	r.createDigitMapProfileEntity = &createDigitMapProfileEntity
-	return r
-}
-
-func (r VoIPAPICreateDigitMapProfileTemplateRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.CreateDigitMapProfileTemplateExecute(r)
-}
-
-/*
-CreateDigitMapProfileTemplate Create new digit map profile template
-
-Create new digit map profile template.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param omadacId Omada ID
- @param siteTemplateId Site ID
- @return VoIPAPICreateDigitMapProfileTemplateRequest
-*/
-func (a *VoIPAPIService) CreateDigitMapProfileTemplate(ctx context.Context, omadacId string, siteTemplateId string) VoIPAPICreateDigitMapProfileTemplateRequest {
-	return VoIPAPICreateDigitMapProfileTemplateRequest{
-		ApiService: a,
-		ctx: ctx,
-		omadacId: omadacId,
-		siteTemplateId: siteTemplateId,
-	}
-}
-
-// Execute executes the request
-//  @return OperationResponseWithoutResult
-func (a *VoIPAPIService) CreateDigitMapProfileTemplateExecute(r VoIPAPICreateDigitMapProfileTemplateRequest) (*OperationResponseWithoutResult, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OperationResponseWithoutResult
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VoIPAPIService.CreateDigitMapProfileTemplate")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/voip/digit-map"
-	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteTemplateId"+"}", url.PathEscape(parameterValueToString(r.siteTemplateId, "siteTemplateId")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.createDigitMapProfileEntity == nil {
-		return localVarReturnValue, nil, reportError("createDigitMapProfileEntity is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.createDigitMapProfileEntity
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
 type VoIPAPICreateProviderProfile1Request struct {
 	ctx context.Context
 	ApiService VoIPAPI
@@ -2004,7 +2627,7 @@ func (r VoIPAPICreateProviderProfile1Request) Execute() (*OperationResponseWitho
 /*
 CreateProviderProfile1 Create new provider profile
 
-Create new provider profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+Create new provider profile. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2134,9 +2757,9 @@ func (r VoIPAPICreateVoipTelephoneBookRequest) Execute() (*OperationResponseWith
 }
 
 /*
-CreateVoipTelephoneBook Create New Contact Person
+CreateVoipTelephoneBook Create new contact Person
 
-Create New Contact Person.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35615  -  The number of Telephone book has reached the limit.<br/>-35616  -  The contact person's number combination already exists.
+Create New Contact Person. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35615  -  The number of Telephone book has reached the limit.<br/>-35616  -  The contact person's number combination already exists.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2268,12 +2891,14 @@ func (r VoIPAPIDeleteCallBlockingProfileRequest) Execute() (*OperationResponseLi
 /*
 DeleteCallBlockingProfile Delete call blocking profile
 
-Delete call blocking profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+Deprecated delete path; use the batch-delete endpoint.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return VoIPAPIDeleteCallBlockingProfileRequest
+
+Deprecated
 */
 func (a *VoIPAPIService) DeleteCallBlockingProfile(ctx context.Context, omadacId string, siteId string) VoIPAPIDeleteCallBlockingProfileRequest {
 	return VoIPAPIDeleteCallBlockingProfileRequest{
@@ -2286,6 +2911,7 @@ func (a *VoIPAPIService) DeleteCallBlockingProfile(ctx context.Context, omadacId
 
 // Execute executes the request
 //  @return OperationResponseListProfilesBindedDeviceInfo
+// Deprecated
 func (a *VoIPAPIService) DeleteCallBlockingProfileExecute(r VoIPAPIDeleteCallBlockingProfileRequest) (*OperationResponseListProfilesBindedDeviceInfo, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -2400,12 +3026,14 @@ func (r VoIPAPIDeleteCallForwardingRule1Request) Execute() (*OperationResponseVo
 /*
 DeleteCallForwardingRule1 Delete call forwarding rules
 
-Delete call forwarding rules<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+Delete call forwarding rules<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return VoIPAPIDeleteCallForwardingRule1Request
+
+Deprecated
 */
 func (a *VoIPAPIService) DeleteCallForwardingRule1(ctx context.Context, omadacId string, siteId string) VoIPAPIDeleteCallForwardingRule1Request {
 	return VoIPAPIDeleteCallForwardingRule1Request{
@@ -2418,6 +3046,7 @@ func (a *VoIPAPIService) DeleteCallForwardingRule1(ctx context.Context, omadacId
 
 // Execute executes the request
 //  @return OperationResponseVoid
+// Deprecated
 func (a *VoIPAPIService) DeleteCallForwardingRule1Execute(r VoIPAPIDeleteCallForwardingRule1Request) (*OperationResponseVoid, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
@@ -2532,12 +3161,14 @@ func (r VoIPAPIDeleteDigitMapProfileRequest) Execute() (*OperationResponseListPr
 /*
 DeleteDigitMapProfile Delete digit map profile
 
-Delete digit map profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+Deprecated delete path; use the batch-delete endpoint.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return VoIPAPIDeleteDigitMapProfileRequest
+
+Deprecated
 */
 func (a *VoIPAPIService) DeleteDigitMapProfile(ctx context.Context, omadacId string, siteId string) VoIPAPIDeleteDigitMapProfileRequest {
 	return VoIPAPIDeleteDigitMapProfileRequest{
@@ -2550,6 +3181,7 @@ func (a *VoIPAPIService) DeleteDigitMapProfile(ctx context.Context, omadacId str
 
 // Execute executes the request
 //  @return OperationResponseListProfilesBindedDeviceInfo
+// Deprecated
 func (a *VoIPAPIService) DeleteDigitMapProfileExecute(r VoIPAPIDeleteDigitMapProfileRequest) (*OperationResponseListProfilesBindedDeviceInfo, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -2566,138 +3198,6 @@ func (a *VoIPAPIService) DeleteDigitMapProfileExecute(r VoIPAPIDeleteDigitMapPro
 	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/setting/voip/digit-map/delete"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.deleteDigitMapProfileEntity == nil {
-		return localVarReturnValue, nil, reportError("deleteDigitMapProfileEntity is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.deleteDigitMapProfileEntity
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type VoIPAPIDeleteDigitMapProfileTemplateRequest struct {
-	ctx context.Context
-	ApiService VoIPAPI
-	omadacId string
-	siteTemplateId string
-	deleteDigitMapProfileEntity *DeleteDigitMapProfileEntity
-}
-
-func (r VoIPAPIDeleteDigitMapProfileTemplateRequest) DeleteDigitMapProfileEntity(deleteDigitMapProfileEntity DeleteDigitMapProfileEntity) VoIPAPIDeleteDigitMapProfileTemplateRequest {
-	r.deleteDigitMapProfileEntity = &deleteDigitMapProfileEntity
-	return r
-}
-
-func (r VoIPAPIDeleteDigitMapProfileTemplateRequest) Execute() (*OperationResponseListProfilesBindedDeviceInfo, *http.Response, error) {
-	return r.ApiService.DeleteDigitMapProfileTemplateExecute(r)
-}
-
-/*
-DeleteDigitMapProfileTemplate Delete digit map profile template
-
-Delete digit map profile template.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param omadacId Omada ID
- @param siteTemplateId Site ID
- @return VoIPAPIDeleteDigitMapProfileTemplateRequest
-*/
-func (a *VoIPAPIService) DeleteDigitMapProfileTemplate(ctx context.Context, omadacId string, siteTemplateId string) VoIPAPIDeleteDigitMapProfileTemplateRequest {
-	return VoIPAPIDeleteDigitMapProfileTemplateRequest{
-		ApiService: a,
-		ctx: ctx,
-		omadacId: omadacId,
-		siteTemplateId: siteTemplateId,
-	}
-}
-
-// Execute executes the request
-//  @return OperationResponseListProfilesBindedDeviceInfo
-func (a *VoIPAPIService) DeleteDigitMapProfileTemplateExecute(r VoIPAPIDeleteDigitMapProfileTemplateRequest) (*OperationResponseListProfilesBindedDeviceInfo, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OperationResponseListProfilesBindedDeviceInfo
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VoIPAPIService.DeleteDigitMapProfileTemplate")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/voip/digit-map/delete"
-	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteTemplateId"+"}", url.PathEscape(parameterValueToString(r.siteTemplateId, "siteTemplateId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -2796,12 +3296,14 @@ func (r VoIPAPIDeleteProviderProfilesRequest) Execute() (*OperationResponseListP
 /*
 DeleteProviderProfiles Delete provider profile(s)
 
-Delete provider profile(s).<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+Deprecated delete path; use the batch-delete endpoint.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return VoIPAPIDeleteProviderProfilesRequest
+
+Deprecated
 */
 func (a *VoIPAPIService) DeleteProviderProfiles(ctx context.Context, omadacId string, siteId string) VoIPAPIDeleteProviderProfilesRequest {
 	return VoIPAPIDeleteProviderProfilesRequest{
@@ -2814,6 +3316,7 @@ func (a *VoIPAPIService) DeleteProviderProfiles(ctx context.Context, omadacId st
 
 // Execute executes the request
 //  @return OperationResponseListProfilesBindedDeviceInfo
+// Deprecated
 func (a *VoIPAPIService) DeleteProviderProfilesExecute(r VoIPAPIDeleteProviderProfilesRequest) (*OperationResponseListProfilesBindedDeviceInfo, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -2928,9 +3431,9 @@ func (r VoIPAPIDeleteTelephoneNumberRequest) Execute() (*OperationResponseWithou
 }
 
 /*
-DeleteTelephoneNumber Delete Telephone Number
+DeleteTelephoneNumber Delete telephone number
 
-Delete Telephone Number.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+Deprecated delete path; use the DELETE endpoint with the force delete query parameter.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2938,6 +3441,8 @@ Delete Telephone Number.<br/><br/>The interface requires one of the permissions:
  @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
  @param phoneNumberId phone Number ID
  @return VoIPAPIDeleteTelephoneNumberRequest
+
+Deprecated
 */
 func (a *VoIPAPIService) DeleteTelephoneNumber(ctx context.Context, omadacId string, siteId string, deviceMac string, phoneNumberId string) VoIPAPIDeleteTelephoneNumberRequest {
 	return VoIPAPIDeleteTelephoneNumberRequest{
@@ -2952,6 +3457,7 @@ func (a *VoIPAPIService) DeleteTelephoneNumber(ctx context.Context, omadacId str
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *VoIPAPIService) DeleteTelephoneNumberExecute(r VoIPAPIDeleteTelephoneNumberRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -3062,7 +3568,7 @@ func (r VoIPAPIDeleteTelephoneNumber1Request) Execute() (*OperationResponseWitho
 /*
 DeleteTelephoneNumber1 Delete all voice mail
 
-Delete all voice mail<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+Delete all voice mail<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3169,6 +3675,266 @@ func (a *VoIPAPIService) DeleteTelephoneNumber1Execute(r VoIPAPIDeleteTelephoneN
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type VoIPAPIDeleteTelephoneNumberV2Request struct {
+	ctx context.Context
+	ApiService VoIPAPI
+	omadacId string
+	siteId string
+	deviceMac string
+	phoneNumberId string
+	forceDelete *bool
+}
+
+// Force delete the telephone number and its dependent configurations when true.
+func (r VoIPAPIDeleteTelephoneNumberV2Request) ForceDelete(forceDelete bool) VoIPAPIDeleteTelephoneNumberV2Request {
+	r.forceDelete = &forceDelete
+	return r
+}
+
+func (r VoIPAPIDeleteTelephoneNumberV2Request) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.DeleteTelephoneNumberV2Execute(r)
+}
+
+/*
+DeleteTelephoneNumberV2 Delete telephone number
+
+Delete telephone number. The force delete flag is passed as a query parameter.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @param phoneNumberId phone Number ID
+ @return VoIPAPIDeleteTelephoneNumberV2Request
+*/
+func (a *VoIPAPIService) DeleteTelephoneNumberV2(ctx context.Context, omadacId string, siteId string, deviceMac string, phoneNumberId string) VoIPAPIDeleteTelephoneNumberV2Request {
+	return VoIPAPIDeleteTelephoneNumberV2Request{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		deviceMac: deviceMac,
+		phoneNumberId: phoneNumberId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *VoIPAPIService) DeleteTelephoneNumberV2Execute(r VoIPAPIDeleteTelephoneNumberV2Request) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodDelete
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VoIPAPIService.DeleteTelephoneNumberV2")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voip-devices/{deviceMac}/telephone-number/{phoneNumberId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"deviceMac"+"}", url.PathEscape(parameterValueToString(r.deviceMac, "deviceMac")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"phoneNumberId"+"}", url.PathEscape(parameterValueToString(r.phoneNumberId, "phoneNumberId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.forceDelete != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "forceDelete", r.forceDelete, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type VoIPAPIDeleteVoipCallLogRequest struct {
+	ctx context.Context
+	ApiService VoIPAPI
+	omadacId string
+	siteId string
+}
+
+func (r VoIPAPIDeleteVoipCallLogRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.DeleteVoipCallLogExecute(r)
+}
+
+/*
+DeleteVoipCallLog Delete all VoIP call logs
+
+Delete all VoIP call logs of the site.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return VoIPAPIDeleteVoipCallLogRequest
+*/
+func (a *VoIPAPIService) DeleteVoipCallLog(ctx context.Context, omadacId string, siteId string) VoIPAPIDeleteVoipCallLogRequest {
+	return VoIPAPIDeleteVoipCallLogRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *VoIPAPIService) DeleteVoipCallLogExecute(r VoIPAPIDeleteVoipCallLogRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodDelete
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VoIPAPIService.DeleteVoipCallLog")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/voip/call-log"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type VoIPAPIDeleteVoipMailRequest struct {
 	ctx context.Context
 	ApiService VoIPAPI
@@ -3189,12 +3955,14 @@ func (r VoIPAPIDeleteVoipMailRequest) Execute() (*OperationResponseWithoutResult
 /*
 DeleteVoipMail Batch delete voice mail
 
-Batch delete voice mail<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+Batch delete voice mail<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return VoIPAPIDeleteVoipMailRequest
+
+Deprecated
 */
 func (a *VoIPAPIService) DeleteVoipMail(ctx context.Context, omadacId string, siteId string) VoIPAPIDeleteVoipMailRequest {
 	return VoIPAPIDeleteVoipMailRequest{
@@ -3207,6 +3975,7 @@ func (a *VoIPAPIService) DeleteVoipMail(ctx context.Context, omadacId string, si
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *VoIPAPIService) DeleteVoipMailExecute(r VoIPAPIDeleteVoipMailRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
@@ -3320,15 +4089,17 @@ func (r VoIPAPIDeleteVoipTelephoneBookRequest) Execute() (*OperationResponseWith
 }
 
 /*
-DeleteVoipTelephoneBook Delete Contact Person
+DeleteVoipTelephoneBook Delete contact Person
 
-Delete Contact Person.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+Deprecated delete path; use the batch-delete endpoint.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param contactId Voip Contact Person ID
+ @param contactId VoIP Contact Person ID
  @return VoIPAPIDeleteVoipTelephoneBookRequest
+
+Deprecated
 */
 func (a *VoIPAPIService) DeleteVoipTelephoneBook(ctx context.Context, omadacId string, siteId string, contactId string) VoIPAPIDeleteVoipTelephoneBookRequest {
 	return VoIPAPIDeleteVoipTelephoneBookRequest{
@@ -3342,6 +4113,7 @@ func (a *VoIPAPIService) DeleteVoipTelephoneBook(ctx context.Context, omadacId s
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *VoIPAPIService) DeleteVoipTelephoneBookExecute(r VoIPAPIDeleteVoipTelephoneBookRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
@@ -3451,7 +4223,7 @@ func (r VoIPAPIDownloadTelephoneNumberImportResultRequest) Execute() (*Operation
 /*
 DownloadTelephoneNumberImportResult Download telephone number list import result
 
-Download telephone number list import result. When the API [Import telephone number list from file] returns error code 0, it means that the configuration in the CSV file is correct and there is no need to call the API.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-35635  -  The error message file has expired and cannot be downloaded, or there is no error message.
+Download telephone number list import result. When the API [Import telephone number list from file] returns error code 0, it means that the configuration in the CSV file is correct and there is no need to call the API. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-35635  -  The error message file has expired and cannot be downloaded, or there is no error message.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3573,7 +4345,7 @@ func (r VoIPAPIDownloadVoiceMailRequest) Execute() (*OperationResponse, *http.Re
 /*
 DownloadVoiceMail Get voice mail
 
-Get voice mail<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+Get voice mail. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3697,7 +4469,7 @@ func (r VoIPAPIExportTelephoneNumberListToFileRequest) Execute() (*OperationResp
 /*
 ExportTelephoneNumberListToFile Export telephone number list to file
 
-Export existed telephone number list to file.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Export existed telephone number list to file. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3816,9 +4588,9 @@ func (r VoIPAPIGetAllCallBlockingProfilesRequest) Execute() (*OperationResponseL
 }
 
 /*
-GetAllCallBlockingProfiles Get All Call Blocking Profiles
+GetAllCallBlockingProfiles Get all call blocking profiles
 
-Get All Call Blocking Profiles.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+Get All Call Blocking Profiles.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3937,9 +4709,9 @@ func (r VoIPAPIGetAllDigitMapProfilesRequest) Execute() (*OperationResponseListS
 }
 
 /*
-GetAllDigitMapProfiles Get All Digit Map Profiles
+GetAllDigitMapProfiles Get all digit map profiles
 
-Get All Digit Map Profiles.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+Get All Digit Map Profiles.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4060,7 +4832,7 @@ func (r VoIPAPIGetCallBlockingProfiles1Request) Execute() (*OperationResponseLis
 /*
 GetCallBlockingProfiles1 Get call blocking profile list
 
-Get call blocking profile list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+Get call blocking profile list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4176,13 +4948,13 @@ type VoIPAPIGetCallForwardingRulesGridRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r VoIPAPIGetCallForwardingRulesGridRequest) Page(page int32) VoIPAPIGetCallForwardingRulesGridRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r VoIPAPIGetCallForwardingRulesGridRequest) PageSize(pageSize int32) VoIPAPIGetCallForwardingRulesGridRequest {
 	r.pageSize = &pageSize
 	return r
@@ -4195,7 +4967,7 @@ func (r VoIPAPIGetCallForwardingRulesGridRequest) Execute() (*OperationResponseC
 /*
 GetCallForwardingRulesGrid Get call forwarding rules
 
-Get call forwarding rules<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+Get call forwarding rules<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4233,15 +5005,21 @@ func (a *VoIPAPIService) GetCallForwardingRulesGridExecute(r VoIPAPIGetCallForwa
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 10
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -4324,7 +5102,7 @@ func (r VoIPAPIGetDigitMapProfilesRequest) Execute() (*OperationResponseListDigi
 /*
 GetDigitMapProfiles Get digit map profile list
 
-Get digit map profile list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+Get digit map profile list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4431,127 +5209,6 @@ func (a *VoIPAPIService) GetDigitMapProfilesExecute(r VoIPAPIGetDigitMapProfiles
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type VoIPAPIGetDigitMapProfilesTemplateRequest struct {
-	ctx context.Context
-	ApiService VoIPAPI
-	omadacId string
-	siteTemplateId string
-}
-
-func (r VoIPAPIGetDigitMapProfilesTemplateRequest) Execute() (*OperationResponseListDigitMapProfileInfo, *http.Response, error) {
-	return r.ApiService.GetDigitMapProfilesTemplateExecute(r)
-}
-
-/*
-GetDigitMapProfilesTemplate Get digit map profile list template
-
-Get digit map profile list template.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param omadacId Omada ID
- @param siteTemplateId Site ID
- @return VoIPAPIGetDigitMapProfilesTemplateRequest
-*/
-func (a *VoIPAPIService) GetDigitMapProfilesTemplate(ctx context.Context, omadacId string, siteTemplateId string) VoIPAPIGetDigitMapProfilesTemplateRequest {
-	return VoIPAPIGetDigitMapProfilesTemplateRequest{
-		ApiService: a,
-		ctx: ctx,
-		omadacId: omadacId,
-		siteTemplateId: siteTemplateId,
-	}
-}
-
-// Execute executes the request
-//  @return OperationResponseListDigitMapProfileInfo
-func (a *VoIPAPIService) GetDigitMapProfilesTemplateExecute(r VoIPAPIGetDigitMapProfilesTemplateRequest) (*OperationResponseListDigitMapProfileInfo, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OperationResponseListDigitMapProfileInfo
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VoIPAPIService.GetDigitMapProfilesTemplate")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/voip/digit-map"
-	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteTemplateId"+"}", url.PathEscape(parameterValueToString(r.siteTemplateId, "siteTemplateId")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
 type VoIPAPIGetDndSettings1Request struct {
 	ctx context.Context
 	ApiService VoIPAPI
@@ -4566,7 +5223,7 @@ func (r VoIPAPIGetDndSettings1Request) Execute() (*OperationResponseDndSettingEn
 /*
 GetDndSettings1 Get DND settings
 
-Get DND settings<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+Get DND settings<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4682,13 +5339,13 @@ type VoIPAPIGetGridProviderProfileList1Request struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r VoIPAPIGetGridProviderProfileList1Request) Page(page int32) VoIPAPIGetGridProviderProfileList1Request {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r VoIPAPIGetGridProviderProfileList1Request) PageSize(pageSize int32) VoIPAPIGetGridProviderProfileList1Request {
 	r.pageSize = &pageSize
 	return r
@@ -4701,7 +5358,7 @@ func (r VoIPAPIGetGridProviderProfileList1Request) Execute() (*OperationResponse
 /*
 GetGridProviderProfileList1 Get the grid of provider profile list
 
-Get the grid of provider profile list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+Get the grid of provider profile list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4739,15 +5396,21 @@ func (a *VoIPAPIService) GetGridProviderProfileList1Execute(r VoIPAPIGetGridProv
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 10
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -4819,19 +5482,19 @@ func (a *VoIPAPIService) GetGridProviderProfileList1Execute(r VoIPAPIGetGridProv
 type VoIPAPIGetGridSimplifiedVoipDevicesRequest struct {
 	ctx context.Context
 	ApiService VoIPAPI
-	page *int32
-	pageSize *int32
 	omadacId string
 	siteId string
+	page *int32
+	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r VoIPAPIGetGridSimplifiedVoipDevicesRequest) Page(page int32) VoIPAPIGetGridSimplifiedVoipDevicesRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r VoIPAPIGetGridSimplifiedVoipDevicesRequest) PageSize(pageSize int32) VoIPAPIGetGridSimplifiedVoipDevicesRequest {
 	r.pageSize = &pageSize
 	return r
@@ -4842,9 +5505,9 @@ func (r VoIPAPIGetGridSimplifiedVoipDevicesRequest) Execute() (*OperationRespons
 }
 
 /*
-GetGridSimplifiedVoipDevices Get Grid of Simplified VoIP Devices
+GetGridSimplifiedVoipDevices Get grid of Simplified VoIP devices
 
-Get Grid of Simplified VoIP Devices.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Get Grid of Simplified VoIP Devices.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4882,15 +5545,21 @@ func (a *VoIPAPIService) GetGridSimplifiedVoipDevicesExecute(r VoIPAPIGetGridSim
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 10
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -4962,19 +5631,19 @@ func (a *VoIPAPIService) GetGridSimplifiedVoipDevicesExecute(r VoIPAPIGetGridSim
 type VoIPAPIGetGridTelephoneNumberRegistrationResultsRequest struct {
 	ctx context.Context
 	ApiService VoIPAPI
-	page *int32
-	pageSize *int32
 	omadacId string
 	siteId string
+	page *int32
+	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r VoIPAPIGetGridTelephoneNumberRegistrationResultsRequest) Page(page int32) VoIPAPIGetGridTelephoneNumberRegistrationResultsRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r VoIPAPIGetGridTelephoneNumberRegistrationResultsRequest) PageSize(pageSize int32) VoIPAPIGetGridTelephoneNumberRegistrationResultsRequest {
 	r.pageSize = &pageSize
 	return r
@@ -4985,9 +5654,9 @@ func (r VoIPAPIGetGridTelephoneNumberRegistrationResultsRequest) Execute() (*Ope
 }
 
 /*
-GetGridTelephoneNumberRegistrationResults Get Grid of Telephone Number Registration Results
+GetGridTelephoneNumberRegistrationResults Get grid of telephone number Registration results
 
-Get Grid of Telephone Number Registration Results.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
+Get Grid of Telephone Number Registration Results.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only<br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -5025,15 +5694,21 @@ func (a *VoIPAPIService) GetGridTelephoneNumberRegistrationResultsExecute(r VoIP
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 10
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -5105,19 +5780,19 @@ func (a *VoIPAPIService) GetGridTelephoneNumberRegistrationResultsExecute(r VoIP
 type VoIPAPIGetTelephoneNumberBatchConfigListRequest struct {
 	ctx context.Context
 	ApiService VoIPAPI
-	page *int32
-	pageSize *int32
 	omadacId string
 	siteId string
+	page *int32
+	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r VoIPAPIGetTelephoneNumberBatchConfigListRequest) Page(page int32) VoIPAPIGetTelephoneNumberBatchConfigListRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r VoIPAPIGetTelephoneNumberBatchConfigListRequest) PageSize(pageSize int32) VoIPAPIGetTelephoneNumberBatchConfigListRequest {
 	r.pageSize = &pageSize
 	return r
@@ -5128,9 +5803,9 @@ func (r VoIPAPIGetTelephoneNumberBatchConfigListRequest) Execute() (*OperationRe
 }
 
 /*
-GetTelephoneNumberBatchConfigList Get Telephone Number Config List
+GetTelephoneNumberBatchConfigList Get telephone number config list
 
-Get Telephone Number Config List.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Get Telephone Number Config List.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -5168,15 +5843,21 @@ func (a *VoIPAPIService) GetTelephoneNumberBatchConfigListExecute(r VoIPAPIGetTe
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 10
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -5258,9 +5939,9 @@ func (r VoIPAPIGetTelephoneNumberRegistrationResultsRequest) Execute() (*Operati
 }
 
 /*
-GetTelephoneNumberRegistrationResults Get Telephone Number Registration Results
+GetTelephoneNumberRegistrationResults Get telephone number Registration results
 
-Get Telephone Number Registration Results.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+Get Telephone Number Registration Results.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -5384,12 +6065,14 @@ func (r VoIPAPIGetUsbInfoRequest) Execute() (*OperationResponseUsbInfoListRespon
 /*
 GetUsbInfo Get USB info
 
-Get USB info<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+Get USB info<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return VoIPAPIGetUsbInfoRequest
+
+Deprecated
 */
 func (a *VoIPAPIService) GetUsbInfo(ctx context.Context, omadacId string, siteId string) VoIPAPIGetUsbInfoRequest {
 	return VoIPAPIGetUsbInfoRequest{
@@ -5402,6 +6085,7 @@ func (a *VoIPAPIService) GetUsbInfo(ctx context.Context, omadacId string, siteId
 
 // Execute executes the request
 //  @return OperationResponseUsbInfoListResponse
+// Deprecated
 func (a *VoIPAPIService) GetUsbInfoExecute(r VoIPAPIGetUsbInfoRequest) (*OperationResponseUsbInfoListResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -5491,25 +6175,146 @@ func (a *VoIPAPIService) GetUsbInfoExecute(r VoIPAPIGetUsbInfoRequest) (*Operati
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type VoIPAPIGetUsbInfoV2Request struct {
+	ctx context.Context
+	ApiService VoIPAPI
+	omadacId string
+	siteId string
+}
+
+func (r VoIPAPIGetUsbInfoV2Request) Execute() (*OperationResponseUsbInfoListResponse, *http.Response, error) {
+	return r.ApiService.GetUsbInfoV2Execute(r)
+}
+
+/*
+GetUsbInfoV2 Get USB info
+
+Get USB info<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return VoIPAPIGetUsbInfoV2Request
+*/
+func (a *VoIPAPIService) GetUsbInfoV2(ctx context.Context, omadacId string, siteId string) VoIPAPIGetUsbInfoV2Request {
+	return VoIPAPIGetUsbInfoV2Request{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseUsbInfoListResponse
+func (a *VoIPAPIService) GetUsbInfoV2Execute(r VoIPAPIGetUsbInfoV2Request) (*OperationResponseUsbInfoListResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseUsbInfoListResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VoIPAPIService.GetUsbInfoV2")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voice-mail/settings/usb-info"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type VoIPAPIGetVoipCallLogRequest struct {
 	ctx context.Context
 	ApiService VoIPAPI
-	page *int32
-	pageSize *int32
 	omadacId string
 	siteId string
+	page *int32
+	pageSize *int32
 	sortsDateTime *string
 	filtersStatus *string
 	searchKey *string
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r VoIPAPIGetVoipCallLogRequest) Page(page int32) VoIPAPIGetVoipCallLogRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r VoIPAPIGetVoipCallLogRequest) PageSize(pageSize int32) VoIPAPIGetVoipCallLogRequest {
 	r.pageSize = &pageSize
 	return r
@@ -5521,7 +6326,7 @@ func (r VoIPAPIGetVoipCallLogRequest) SortsDateTime(sortsDateTime string) VoIPAP
 	return r
 }
 
-// Filter query parameters, support field status: 0: incoming, 1: outgoing, 3: transfer, 4: miss，5: rejected
+// Filter query parameters, support field status: 0: incoming, 1: outgoing, 3: transfer, 4: missed, 5: rejected.
 func (r VoIPAPIGetVoipCallLogRequest) FiltersStatus(filtersStatus string) VoIPAPIGetVoipCallLogRequest {
 	r.filtersStatus = &filtersStatus
 	return r
@@ -5538,9 +6343,9 @@ func (r VoIPAPIGetVoipCallLogRequest) Execute() (*OperationResponseCallLogGridVO
 }
 
 /*
-GetVoipCallLog Get Voip CallLog Data List
+GetVoipCallLog Get VoIP CallLog data list
 
-Get Voip CallLog Data List.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+Get VoIP CallLog Data List.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -5578,15 +6383,21 @@ func (a *VoIPAPIService) GetVoipCallLogExecute(r VoIPAPIGetVoipCallLogRequest) (
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 10
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.sortsDateTime != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.dateTime", r.sortsDateTime, "form", "")
 	}
@@ -5676,9 +6487,9 @@ func (r VoIPAPIGetVoipCallLogEnable1Request) Execute() (*OperationResponseVoipCa
 }
 
 /*
-GetVoipCallLogEnable1 Get Voip CallLog Setting
+GetVoipCallLogEnable1 Get VoIP CallLog setting
 
-Get Voip CallLog Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+Get VoIP CallLog Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -5788,19 +6599,19 @@ func (a *VoIPAPIService) GetVoipCallLogEnable1Execute(r VoIPAPIGetVoipCallLogEna
 type VoIPAPIGetVoipDeviceListRequest struct {
 	ctx context.Context
 	ApiService VoIPAPI
-	page *int32
-	pageSize *int32
 	omadacId string
 	siteId string
+	page *int32
+	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r VoIPAPIGetVoipDeviceListRequest) Page(page int32) VoIPAPIGetVoipDeviceListRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r VoIPAPIGetVoipDeviceListRequest) PageSize(pageSize int32) VoIPAPIGetVoipDeviceListRequest {
 	r.pageSize = &pageSize
 	return r
@@ -5811,9 +6622,9 @@ func (r VoIPAPIGetVoipDeviceListRequest) Execute() (*OperationResponseGridVOVoip
 }
 
 /*
-GetVoipDeviceList Get Voip Device List
+GetVoipDeviceList Get VoIP device list
 
-Get Voip Device List.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+Get VoIP Device List.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -5851,15 +6662,21 @@ func (a *VoIPAPIService) GetVoipDeviceListExecute(r VoIPAPIGetVoipDeviceListRequ
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 10
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -5940,9 +6757,9 @@ func (r VoIPAPIGetVoipEmergency1Request) Execute() (*OperationResponseVoipEmerge
 }
 
 /*
-GetVoipEmergency1 Get Voip Emergency Number Info
+GetVoipEmergency1 Get VoIP Emergency number info
 
-Get Voip Emergency Number Info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+Get VoIP Emergency Number Info.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -6052,21 +6869,14 @@ func (a *VoIPAPIService) GetVoipEmergency1Execute(r VoIPAPIGetVoipEmergency1Requ
 type VoIPAPIGetVoipMailGridRequest struct {
 	ctx context.Context
 	ApiService VoIPAPI
-	page *int32
-	pageSize *int32
 	omadacId string
 	siteId string
+	page *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r VoIPAPIGetVoipMailGridRequest) Page(page int32) VoIPAPIGetVoipMailGridRequest {
 	r.page = &page
-	return r
-}
-
-// Number of entries per page. It should be within the range of 1–1000.
-func (r VoIPAPIGetVoipMailGridRequest) PageSize(pageSize int32) VoIPAPIGetVoipMailGridRequest {
-	r.pageSize = &pageSize
 	return r
 }
 
@@ -6077,7 +6887,7 @@ func (r VoIPAPIGetVoipMailGridRequest) Execute() (*OperationResponseGridVOVoiceM
 /*
 GetVoipMailGrid Get voice mail list
 
-Get voice mail list<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+Get voice mail list. The list is paged by the voice mail gateway with a fixed page size; currentSize and the data length report the entries returned in this page.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -6115,15 +6925,14 @@ func (a *VoIPAPIService) GetVoipMailGridExecute(r VoIPAPIGetVoipMailGridRequest)
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -6206,7 +7015,7 @@ func (r VoIPAPIGetVoipMailSettingsRequest) Execute() (*OperationResponseVoiceMai
 /*
 GetVoipMailSettings Get voice mail settings
 
-Get voice mail settings<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+Get voice mail settings<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -6316,19 +7125,19 @@ func (a *VoIPAPIService) GetVoipMailSettingsExecute(r VoIPAPIGetVoipMailSettings
 type VoIPAPIGetVoipTelephoneBookRequest struct {
 	ctx context.Context
 	ApiService VoIPAPI
-	page *int32
-	pageSize *int32
 	omadacId string
 	siteId string
+	page *int32
+	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r VoIPAPIGetVoipTelephoneBookRequest) Page(page int32) VoIPAPIGetVoipTelephoneBookRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r VoIPAPIGetVoipTelephoneBookRequest) PageSize(pageSize int32) VoIPAPIGetVoipTelephoneBookRequest {
 	r.pageSize = &pageSize
 	return r
@@ -6339,9 +7148,9 @@ func (r VoIPAPIGetVoipTelephoneBookRequest) Execute() (*OperationResponseGridVOV
 }
 
 /*
-GetVoipTelephoneBook Get Voip TelephoneBook List
+GetVoipTelephoneBook Get VoIP TelephoneBook list
 
-Get Voip TelephoneBook List.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+Get VoIP TelephoneBook List.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -6379,15 +7188,21 @@ func (a *VoIPAPIService) GetVoipTelephoneBookExecute(r VoIPAPIGetVoipTelephoneBo
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 10
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -6461,11 +7276,11 @@ type VoIPAPIImportTelephoneNumberListFromFileRequest struct {
 	ApiService VoIPAPI
 	omadacId string
 	siteId string
-	uploadSSLKeyRequest *UploadSSLKeyRequest
+	importTelephoneNumberListFromFileRequest *ImportTelephoneNumberListFromFileRequest
 }
 
-func (r VoIPAPIImportTelephoneNumberListFromFileRequest) UploadSSLKeyRequest(uploadSSLKeyRequest UploadSSLKeyRequest) VoIPAPIImportTelephoneNumberListFromFileRequest {
-	r.uploadSSLKeyRequest = &uploadSSLKeyRequest
+func (r VoIPAPIImportTelephoneNumberListFromFileRequest) ImportTelephoneNumberListFromFileRequest(importTelephoneNumberListFromFileRequest ImportTelephoneNumberListFromFileRequest) VoIPAPIImportTelephoneNumberListFromFileRequest {
+	r.importTelephoneNumberListFromFileRequest = &importTelephoneNumberListFromFileRequest
 	return r
 }
 
@@ -6476,7 +7291,7 @@ func (r VoIPAPIImportTelephoneNumberListFromFileRequest) Execute() (*OperationRe
 /*
 ImportTelephoneNumberListFromFile Import telephone number list from file
 
-Import telephone number list from existed file.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33712  -  This file is empty.<br/>-33713  -  Failed to process the files.<br/>-34528  -  Invalid user file format due to number of delimiters. Please check the file and import again.<br/>-34533  -  The uploaded file contains wrong-format content. Please download the error messages, modify your file as required and re-upload it.<br/>-34544  -  The format of the import file must be csv.<br/>-35630  -  Import succeeded. Some existing phone number configurations have been updated to the configurations in the CSV file.
+Import telephone number list from existed file.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-33712  -  This file is empty.<br/>-33713  -  Failed to process the files.<br/>-34528  -  Invalid user file format due to number of delimiters. Please check the file and import again.<br/>-34533  -  The uploaded file contains wrong-format content. Please download the error messages, modify your file as required and re-upload it.<br/>-34544  -  The format of the import file must be csv.<br/>-35630  -  Import succeeded. Some existing phone number configurations have been updated to the configurations in the CSV file.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -6533,7 +7348,7 @@ func (a *VoIPAPIService) ImportTelephoneNumberListFromFileExecute(r VoIPAPIImpor
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.uploadSSLKeyRequest
+	localVarPostBody = r.importTelephoneNumberListFromFileRequest
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -6606,12 +7421,12 @@ func (r VoIPAPIModifyCallBlockingProfile1Request) Execute() (*OperationResponseW
 /*
 ModifyCallBlockingProfile1 Modify a call blocking profile
 
-Modify a call blocking profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+Modify a call blocking profile.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param profileId Profile ID
+ @param profileId Call blocking profile ID
  @return VoIPAPIModifyCallBlockingProfile1Request
 */
 func (a *VoIPAPIService) ModifyCallBlockingProfile1(ctx context.Context, omadacId string, siteId string, profileId string) VoIPAPIModifyCallBlockingProfile1Request {
@@ -6741,7 +7556,7 @@ func (r VoIPAPIModifyCallForwardingRule1Request) Execute() (*OperationResponseVo
 /*
 ModifyCallForwardingRule1 Modify call forwarding rules
 
-Modify call forwarding rules<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+Modify call forwarding rules<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -6874,12 +7689,12 @@ func (r VoIPAPIModifyDigitMapProfileRequest) Execute() (*OperationResponseWithou
 /*
 ModifyDigitMapProfile Modify a digit map profile
 
-Modify a digit map profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+Modify a digit map profile.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param profileId Profile ID. Default digit map profile cannot be modified.
+ @param profileId Digit map profile ID
  @return VoIPAPIModifyDigitMapProfileRequest
 */
 func (a *VoIPAPIService) ModifyDigitMapProfile(ctx context.Context, omadacId string, siteId string, profileId string) VoIPAPIModifyDigitMapProfileRequest {
@@ -6989,142 +7804,6 @@ func (a *VoIPAPIService) ModifyDigitMapProfileExecute(r VoIPAPIModifyDigitMapPro
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type VoIPAPIModifyDigitMapProfileTemplateRequest struct {
-	ctx context.Context
-	ApiService VoIPAPI
-	omadacId string
-	siteTemplateId string
-	profileId string
-	modifyDigitMapProfileEntity *ModifyDigitMapProfileEntity
-}
-
-func (r VoIPAPIModifyDigitMapProfileTemplateRequest) ModifyDigitMapProfileEntity(modifyDigitMapProfileEntity ModifyDigitMapProfileEntity) VoIPAPIModifyDigitMapProfileTemplateRequest {
-	r.modifyDigitMapProfileEntity = &modifyDigitMapProfileEntity
-	return r
-}
-
-func (r VoIPAPIModifyDigitMapProfileTemplateRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.ModifyDigitMapProfileTemplateExecute(r)
-}
-
-/*
-ModifyDigitMapProfileTemplate Modify a digit map profile template
-
-Modify a digit map profile template.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param omadacId Omada ID
- @param siteTemplateId Site ID
- @param profileId Profile ID. Default digit map profile cannot be modified.
- @return VoIPAPIModifyDigitMapProfileTemplateRequest
-*/
-func (a *VoIPAPIService) ModifyDigitMapProfileTemplate(ctx context.Context, omadacId string, siteTemplateId string, profileId string) VoIPAPIModifyDigitMapProfileTemplateRequest {
-	return VoIPAPIModifyDigitMapProfileTemplateRequest{
-		ApiService: a,
-		ctx: ctx,
-		omadacId: omadacId,
-		siteTemplateId: siteTemplateId,
-		profileId: profileId,
-	}
-}
-
-// Execute executes the request
-//  @return OperationResponseWithoutResult
-func (a *VoIPAPIService) ModifyDigitMapProfileTemplateExecute(r VoIPAPIModifyDigitMapProfileTemplateRequest) (*OperationResponseWithoutResult, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodPatch
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OperationResponseWithoutResult
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VoIPAPIService.ModifyDigitMapProfileTemplate")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/voip/digit-map/{profileId}"
-	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteTemplateId"+"}", url.PathEscape(parameterValueToString(r.siteTemplateId, "siteTemplateId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"profileId"+"}", url.PathEscape(parameterValueToString(r.profileId, "profileId")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.modifyDigitMapProfileEntity == nil {
-		return localVarReturnValue, nil, reportError("modifyDigitMapProfileEntity is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.modifyDigitMapProfileEntity
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
 type VoIPAPIModifyDndSettings1Request struct {
 	ctx context.Context
 	ApiService VoIPAPI
@@ -7145,7 +7824,7 @@ func (r VoIPAPIModifyDndSettings1Request) Execute() (*OperationResponseVoid, *ht
 /*
 ModifyDndSettings1 Modify DND settings
 
-Modify DND settings<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+Modify DND settings<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -7278,12 +7957,12 @@ func (r VoIPAPIModifyProviderProfile1Request) Execute() (*OperationResponseWitho
 /*
 ModifyProviderProfile1 Modify a provider profile
 
-Modify a provider profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+Modify a provider profile.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param profileId Profile ID
+ @param profileId Provider profile ID
  @return VoIPAPIModifyProviderProfile1Request
 */
 func (a *VoIPAPIService) ModifyProviderProfile1(ctx context.Context, omadacId string, siteId string, profileId string) VoIPAPIModifyProviderProfile1Request {
@@ -7411,9 +8090,9 @@ func (r VoIPAPIModifyVoipCallLogEnable1Request) Execute() (*OperationResponseWit
 }
 
 /*
-ModifyVoipCallLogEnable1 Modify Voip CallLog Setting
+ModifyVoipCallLogEnable1 Modify VoIP CallLog setting
 
-Modify Voip CallLog Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+Modify VoIP CallLog Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -7544,9 +8223,9 @@ func (r VoIPAPIModifyVoipDeviceOsgSettingRequest) Execute() (*OperationResponseM
 }
 
 /*
-ModifyVoipDeviceOsgSetting Modify Voip Device OSG Setting
+ModifyVoipDeviceOsgSetting Modify VoIP device OSG setting
 
-Modify Voip Device OSG Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+Modify VoIP Device OSG Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -7680,9 +8359,9 @@ func (r VoIPAPIModifyVoipDeviceSettingRequest) Execute() (*OperationResponseModi
 }
 
 /*
-ModifyVoipDeviceSetting Modify Voip Device AP Setting
+ModifyVoipDeviceSetting Modify VoIP device AP setting
 
-Modify Voip Device AP Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+Modify VoIP Device AP Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -7815,9 +8494,9 @@ func (r VoIPAPIModifyVoipEmergency1Request) Execute() (*OperationResponseWithout
 }
 
 /*
-ModifyVoipEmergency1 Modify Voip Emergency Number Setting
+ModifyVoipEmergency1 Modify VoIP Emergency number setting
 
-Modify Voip Emergency Number Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+Modify VoIP Emergency Number Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -7948,14 +8627,14 @@ func (r VoIPAPIModifyVoipTelephoneBookRequest) Execute() (*OperationResponseWith
 }
 
 /*
-ModifyVoipTelephoneBook Modify Contact Person
+ModifyVoipTelephoneBook Modify contact Person
 
-Modify Contact Person.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35615  -  The number of Telephone book has reached the limit.<br/>-35616  -  The contact person's number combination already exists.
+Modify Contact Person.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35615  -  The number of Telephone book has reached the limit.<br/>-35616  -  The contact person's number combination already exists.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param contactId Voip Contact Person ID
+ @param contactId VoIP Contact Person ID
  @return VoIPAPIModifyVoipTelephoneBookRequest
 */
 func (a *VoIPAPIService) ModifyVoipTelephoneBook(ctx context.Context, omadacId string, siteId string, contactId string) VoIPAPIModifyVoipTelephoneBookRequest {
@@ -8085,7 +8764,7 @@ func (r VoIPAPISetVoipMailSettingsRequest) Execute() (*OperationResponseWithoutR
 /*
 SetVoipMailSettings Edit voice mail settings
 
-Edit voice mail settings<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+Edit voice mail settings<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -8215,9 +8894,9 @@ func (r VoIPAPIUpdateTelephoneNumberListRequest) Execute() (*OperationResponseWi
 }
 
 /*
-UpdateTelephoneNumberList Update Telephone Number List
+UpdateTelephoneNumberList Update telephone number list
 
-Update Telephone Number List.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-35631  -  Modification succeeded. Duplicate numbers for the same device has been removed.
+Update Telephone Number List.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-35631  -  Modification succeeded. Duplicate numbers for the same device has been removed.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID

@@ -25,12 +25,12 @@ type AuthorizedClientAPI interface {
 	/*
 	AuthClient Authentication the given client
 
-	Authentication this client with the given omadacId, siteId, clientMac<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-1200  -  You have been logged out of the controller. This may have been caused by web application switching, data restore, reboot, session timeout or disabled cloud access. Please try to log in again later.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-41009  -  Failed to authorize this client.<br/>-41010  -  This client does not exist.<br/>-42003  -  This operator does not exist.<br/>-42006  -  Failed to log in.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.<br/>-7131  -  Controller ID not exist.
+	Authentication this client with the given omadacId, siteId, clientMac<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page Modify<br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-1200  -  Your account has been logged out. Please log in again.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-41009  -  Failed to authorize this client.<br/>-41010  -  This client does not exist.<br/>-42003  -  This operator does not exist.<br/>-42006  -  Failed to log in.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.<br/>-7131  -  Controller ID not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param clientMac Client MAC, format: AA-BB-CC-DD-EE-FF.
+	@param clientMac Client MAC address, like AA-BB-CC-DD-EE-FF
 	@return AuthorizedClientAPIAuthClientRequest
 	*/
 	AuthClient(ctx context.Context, omadacId string, siteId string, clientMac string) AuthorizedClientAPIAuthClientRequest
@@ -40,14 +40,30 @@ type AuthorizedClientAPI interface {
 	AuthClientExecute(r AuthorizedClientAPIAuthClientRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	CancelAuthClient Cancel authentication the given client
+	BatchDeleteAuthedRecords Batch delete all invalid authed records
 
-	Cancel the authentication of this client with the given omadacId, siteId, clientMac.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-1200  -  You have been logged out of the controller. This may have been caused by web application switching, data restore, reboot, session timeout or disabled cloud access. Please try to log in again later.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-41006  -  This client does not exist.<br/>-41017  -  Unauth failed because gateway not existed or disconnected.<br/>-41018  -  Unauth failed, try again when network recover.<br/>-41019  -  The client is being disconnected, please wait...<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.<br/>-7131  -  Controller ID not exist.
+	Batch delete all invalid authentication records with the given omadacId, siteId, authClientId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param clientMac Client MAC
+	@return AuthorizedClientAPIBatchDeleteAuthedRecordsRequest
+	*/
+	BatchDeleteAuthedRecords(ctx context.Context, omadacId string, siteId string) AuthorizedClientAPIBatchDeleteAuthedRecordsRequest
+
+	// BatchDeleteAuthedRecordsExecute executes the request
+	//  @return OperationResponseWithoutResult
+	BatchDeleteAuthedRecordsExecute(r AuthorizedClientAPIBatchDeleteAuthedRecordsRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	CancelAuthClient Cancel authentication the given client
+
+	Cancel the authentication of this client with the given omadacId, siteId, clientMac.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page Modify<br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-1200  -  Your account has been logged out. Please log in again.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-41006  -  This client does not exist.<br/>-41017  -  Unauth failed because gateway not existed or disconnected.<br/>-41018  -  Unauth failed, try again when network recover.<br/>-41019  -  The client is being disconnected, please wait...<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.<br/>-7131  -  Controller ID not exist.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param clientMac Client MAC address, like AA-BB-CC-DD-EE-FF
 	@return AuthorizedClientAPICancelAuthClientRequest
 	*/
 	CancelAuthClient(ctx context.Context, omadacId string, siteId string, clientMac string) AuthorizedClientAPICancelAuthClientRequest
@@ -59,31 +75,34 @@ type AuthorizedClientAPI interface {
 	/*
 	DeleteAllInvalidAuthedClients Delete all invalid authed record
 
-	Delete all authentication record withs the given omadacId, siteId, authClientId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	Deprecated delete path; use the batch-delete endpoint.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return AuthorizedClientAPIDeleteAllInvalidAuthedClientsRequest
+
+	Deprecated
 	*/
 	DeleteAllInvalidAuthedClients(ctx context.Context, omadacId string, siteId string) AuthorizedClientAPIDeleteAllInvalidAuthedClientsRequest
 
 	// DeleteAllInvalidAuthedClientsExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	DeleteAllInvalidAuthedClientsExecute(r AuthorizedClientAPIDeleteAllInvalidAuthedClientsRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	DeleteHotspotAuthedClient Delete given authed record
 
-	Delete the authentication record with the given omadacId, siteId, authClientId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33000  -  This site does not exist.<br/>-41018  -  Unauth failed, try again when network recover.
+	Delete the authentication record with the given omadacId, siteId, authClientId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33000  -  This site does not exist.<br/>-41018  -  Unauth failed, try again when network recover.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param id Authed record ID
+	@param authedRecordId Authed record ID
 	@return AuthorizedClientAPIDeleteHotspotAuthedClientRequest
 	*/
-	DeleteHotspotAuthedClient(ctx context.Context, omadacId string, siteId string, id string) AuthorizedClientAPIDeleteHotspotAuthedClientRequest
+	DeleteHotspotAuthedClient(ctx context.Context, omadacId string, siteId string, authedRecordId string) AuthorizedClientAPIDeleteHotspotAuthedClientRequest
 
 	// DeleteHotspotAuthedClientExecute executes the request
 	//  @return OperationResponseWithoutResult
@@ -92,15 +111,15 @@ type AuthorizedClientAPI interface {
 	/*
 	DisconnectHotspotAuthedClient Disconnect authed client 
 
-	Disconnect the authentication record with the given omadacId, siteId, authClientId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33000  -  This site does not exist.<br/>-41018  -  Unauth failed, try again when network recover.
+	Disconnect the authentication record with the given omadacId, siteId, authClientId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33000  -  This site does not exist.<br/>-41018  -  Unauth failed, try again when network recover.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param id Local user ID
+	@param authedRecordId Authed record ID
 	@return AuthorizedClientAPIDisconnectHotspotAuthedClientRequest
 	*/
-	DisconnectHotspotAuthedClient(ctx context.Context, omadacId string, siteId string, id string) AuthorizedClientAPIDisconnectHotspotAuthedClientRequest
+	DisconnectHotspotAuthedClient(ctx context.Context, omadacId string, siteId string, authedRecordId string) AuthorizedClientAPIDisconnectHotspotAuthedClientRequest
 
 	// DisconnectHotspotAuthedClientExecute executes the request
 	//  @return OperationResponseWithoutResult
@@ -109,7 +128,7 @@ type AuthorizedClientAPI interface {
 	/*
 	ExportAuthedClientListGlobalByCloudAccess Export global authed client list
 
-	Export global authed client list with the given omadacId, siteId.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33000  -  This site does not exist.<br/>-34552  -  The number of local data export times through Cloud Access within one hour has reached the limit.
+	Export global authed client list with the given omadacId, siteId. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33000  -  This site does not exist.<br/>-34552  -  The number of local data export times through Cloud Access within one hour has reached the limit.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -125,15 +144,15 @@ type AuthorizedClientAPI interface {
 	/*
 	ExtendHotspotAuthedClient Modify period for given authed record
 
-	Extend the valid time of the authentication record with the given omadacId, siteId, authClientId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-1200  -  You have been logged out of the controller. This may have been caused by web application switching, data restore, reboot, session timeout or disabled cloud access. Please try to log in again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.<br/>-7131  -  Controller ID not exist.
+	Extend the valid time of the authentication record with the given omadacId, siteId, authClientId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-1200  -  Your account has been logged out. Please log in again.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.<br/>-7131  -  Controller ID not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param id Authed record ID
+	@param authedRecordId Authed record ID
 	@return AuthorizedClientAPIExtendHotspotAuthedClientRequest
 	*/
-	ExtendHotspotAuthedClient(ctx context.Context, omadacId string, siteId string, id string) AuthorizedClientAPIExtendHotspotAuthedClientRequest
+	ExtendHotspotAuthedClient(ctx context.Context, omadacId string, siteId string, authedRecordId string) AuthorizedClientAPIExtendHotspotAuthedClientRequest
 
 	// ExtendHotspotAuthedClientExecute executes the request
 	//  @return OperationResponseWithoutResult
@@ -142,7 +161,7 @@ type AuthorizedClientAPI interface {
 	/*
 	GetHotspotAuthedClients Get authentication record list
 
-	Get all authentication records in a site with the given omadacId, siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/>Site Insight Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.
+	Get all authentication records in a site with the given omadacId, siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only<br/>Site Insight Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -158,7 +177,7 @@ type AuthorizedClientAPI interface {
 	/*
 	GetHotspotStatistic Get hotspot statistic
 
-	Get hotspot statistic with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	Get hotspot statistic with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -190,12 +209,12 @@ func (r AuthorizedClientAPIAuthClientRequest) Execute() (*OperationResponseWitho
 /*
 AuthClient Authentication the given client
 
-Authentication this client with the given omadacId, siteId, clientMac<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-1200  -  You have been logged out of the controller. This may have been caused by web application switching, data restore, reboot, session timeout or disabled cloud access. Please try to log in again later.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-41009  -  Failed to authorize this client.<br/>-41010  -  This client does not exist.<br/>-42003  -  This operator does not exist.<br/>-42006  -  Failed to log in.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.<br/>-7131  -  Controller ID not exist.
+Authentication this client with the given omadacId, siteId, clientMac<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page Modify<br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-1200  -  Your account has been logged out. Please log in again.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-41009  -  Failed to authorize this client.<br/>-41010  -  This client does not exist.<br/>-42003  -  This operator does not exist.<br/>-42006  -  Failed to log in.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.<br/>-7131  -  Controller ID not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param clientMac Client MAC, format: AA-BB-CC-DD-EE-FF.
+ @param clientMac Client MAC address, like AA-BB-CC-DD-EE-FF
  @return AuthorizedClientAPIAuthClientRequest
 */
 func (a *AuthorizedClientAPIService) AuthClient(ctx context.Context, omadacId string, siteId string, clientMac string) AuthorizedClientAPIAuthClientRequest {
@@ -300,6 +319,138 @@ func (a *AuthorizedClientAPIService) AuthClientExecute(r AuthorizedClientAPIAuth
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type AuthorizedClientAPIBatchDeleteAuthedRecordsRequest struct {
+	ctx context.Context
+	ApiService AuthorizedClientAPI
+	omadacId string
+	siteId string
+	deleteFilterInfo *DeleteFilterInfo
+}
+
+func (r AuthorizedClientAPIBatchDeleteAuthedRecordsRequest) DeleteFilterInfo(deleteFilterInfo DeleteFilterInfo) AuthorizedClientAPIBatchDeleteAuthedRecordsRequest {
+	r.deleteFilterInfo = &deleteFilterInfo
+	return r
+}
+
+func (r AuthorizedClientAPIBatchDeleteAuthedRecordsRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.BatchDeleteAuthedRecordsExecute(r)
+}
+
+/*
+BatchDeleteAuthedRecords Batch delete all invalid authed records
+
+Batch delete all invalid authentication records with the given omadacId, siteId, authClientId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return AuthorizedClientAPIBatchDeleteAuthedRecordsRequest
+*/
+func (a *AuthorizedClientAPIService) BatchDeleteAuthedRecords(ctx context.Context, omadacId string, siteId string) AuthorizedClientAPIBatchDeleteAuthedRecordsRequest {
+	return AuthorizedClientAPIBatchDeleteAuthedRecordsRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *AuthorizedClientAPIService) BatchDeleteAuthedRecordsExecute(r AuthorizedClientAPIBatchDeleteAuthedRecordsRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AuthorizedClientAPIService.BatchDeleteAuthedRecords")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/hotspot/authed-records/batch-delete"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.deleteFilterInfo == nil {
+		return localVarReturnValue, nil, reportError("deleteFilterInfo is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.deleteFilterInfo
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type AuthorizedClientAPICancelAuthClientRequest struct {
 	ctx context.Context
 	ApiService AuthorizedClientAPI
@@ -315,12 +466,12 @@ func (r AuthorizedClientAPICancelAuthClientRequest) Execute() (*OperationRespons
 /*
 CancelAuthClient Cancel authentication the given client
 
-Cancel the authentication of this client with the given omadacId, siteId, clientMac.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Manager Modify<br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-1200  -  You have been logged out of the controller. This may have been caused by web application switching, data restore, reboot, session timeout or disabled cloud access. Please try to log in again later.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-41006  -  This client does not exist.<br/>-41017  -  Unauth failed because gateway not existed or disconnected.<br/>-41018  -  Unauth failed, try again when network recover.<br/>-41019  -  The client is being disconnected, please wait...<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.<br/>-7131  -  Controller ID not exist.
+Cancel the authentication of this client with the given omadacId, siteId, clientMac.<br/><br/>The interface requires one of the permissions: <br/>Site Clients Page Modify<br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-1200  -  Your account has been logged out. Please log in again.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-41006  -  This client does not exist.<br/>-41017  -  Unauth failed because gateway not existed or disconnected.<br/>-41018  -  Unauth failed, try again when network recover.<br/>-41019  -  The client is being disconnected, please wait...<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.<br/>-7131  -  Controller ID not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param clientMac Client MAC
+ @param clientMac Client MAC address, like AA-BB-CC-DD-EE-FF
  @return AuthorizedClientAPICancelAuthClientRequest
 */
 func (a *AuthorizedClientAPIService) CancelAuthClient(ctx context.Context, omadacId string, siteId string, clientMac string) AuthorizedClientAPICancelAuthClientRequest {
@@ -445,12 +596,14 @@ func (r AuthorizedClientAPIDeleteAllInvalidAuthedClientsRequest) Execute() (*Ope
 /*
 DeleteAllInvalidAuthedClients Delete all invalid authed record
 
-Delete all authentication record withs the given omadacId, siteId, authClientId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+Deprecated delete path; use the batch-delete endpoint.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return AuthorizedClientAPIDeleteAllInvalidAuthedClientsRequest
+
+Deprecated
 */
 func (a *AuthorizedClientAPIService) DeleteAllInvalidAuthedClients(ctx context.Context, omadacId string, siteId string) AuthorizedClientAPIDeleteAllInvalidAuthedClientsRequest {
 	return AuthorizedClientAPIDeleteAllInvalidAuthedClientsRequest{
@@ -463,6 +616,7 @@ func (a *AuthorizedClientAPIService) DeleteAllInvalidAuthedClients(ctx context.C
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *AuthorizedClientAPIService) DeleteAllInvalidAuthedClientsExecute(r AuthorizedClientAPIDeleteAllInvalidAuthedClientsRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -562,7 +716,7 @@ type AuthorizedClientAPIDeleteHotspotAuthedClientRequest struct {
 	ApiService AuthorizedClientAPI
 	omadacId string
 	siteId string
-	id string
+	authedRecordId string
 }
 
 func (r AuthorizedClientAPIDeleteHotspotAuthedClientRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
@@ -572,21 +726,21 @@ func (r AuthorizedClientAPIDeleteHotspotAuthedClientRequest) Execute() (*Operati
 /*
 DeleteHotspotAuthedClient Delete given authed record
 
-Delete the authentication record with the given omadacId, siteId, authClientId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33000  -  This site does not exist.<br/>-41018  -  Unauth failed, try again when network recover.
+Delete the authentication record with the given omadacId, siteId, authClientId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33000  -  This site does not exist.<br/>-41018  -  Unauth failed, try again when network recover.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param id Authed record ID
+ @param authedRecordId Authed record ID
  @return AuthorizedClientAPIDeleteHotspotAuthedClientRequest
 */
-func (a *AuthorizedClientAPIService) DeleteHotspotAuthedClient(ctx context.Context, omadacId string, siteId string, id string) AuthorizedClientAPIDeleteHotspotAuthedClientRequest {
+func (a *AuthorizedClientAPIService) DeleteHotspotAuthedClient(ctx context.Context, omadacId string, siteId string, authedRecordId string) AuthorizedClientAPIDeleteHotspotAuthedClientRequest {
 	return AuthorizedClientAPIDeleteHotspotAuthedClientRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
 		siteId: siteId,
-		id: id,
+		authedRecordId: authedRecordId,
 	}
 }
 
@@ -605,10 +759,10 @@ func (a *AuthorizedClientAPIService) DeleteHotspotAuthedClientExecute(r Authoriz
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/hotspot/authed-records/{id}"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/hotspot/authed-records/{authedRecordId}"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"authedRecordId"+"}", url.PathEscape(parameterValueToString(r.authedRecordId, "authedRecordId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -687,7 +841,7 @@ type AuthorizedClientAPIDisconnectHotspotAuthedClientRequest struct {
 	ApiService AuthorizedClientAPI
 	omadacId string
 	siteId string
-	id string
+	authedRecordId string
 }
 
 func (r AuthorizedClientAPIDisconnectHotspotAuthedClientRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
@@ -697,21 +851,21 @@ func (r AuthorizedClientAPIDisconnectHotspotAuthedClientRequest) Execute() (*Ope
 /*
 DisconnectHotspotAuthedClient Disconnect authed client 
 
-Disconnect the authentication record with the given omadacId, siteId, authClientId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33000  -  This site does not exist.<br/>-41018  -  Unauth failed, try again when network recover.
+Disconnect the authentication record with the given omadacId, siteId, authClientId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33000  -  This site does not exist.<br/>-41018  -  Unauth failed, try again when network recover.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param id Local user ID
+ @param authedRecordId Authed record ID
  @return AuthorizedClientAPIDisconnectHotspotAuthedClientRequest
 */
-func (a *AuthorizedClientAPIService) DisconnectHotspotAuthedClient(ctx context.Context, omadacId string, siteId string, id string) AuthorizedClientAPIDisconnectHotspotAuthedClientRequest {
+func (a *AuthorizedClientAPIService) DisconnectHotspotAuthedClient(ctx context.Context, omadacId string, siteId string, authedRecordId string) AuthorizedClientAPIDisconnectHotspotAuthedClientRequest {
 	return AuthorizedClientAPIDisconnectHotspotAuthedClientRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
 		siteId: siteId,
-		id: id,
+		authedRecordId: authedRecordId,
 	}
 }
 
@@ -730,10 +884,10 @@ func (a *AuthorizedClientAPIService) DisconnectHotspotAuthedClientExecute(r Auth
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/hotspot/authed-records/{id}/disconnect"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/hotspot/authed-records/{authedRecordId}/disconnect"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"authedRecordId"+"}", url.PathEscape(parameterValueToString(r.authedRecordId, "authedRecordId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -827,7 +981,7 @@ func (r AuthorizedClientAPIExportAuthedClientListGlobalByCloudAccessRequest) Exe
 /*
 ExportAuthedClientListGlobalByCloudAccess Export global authed client list
 
-Export global authed client list with the given omadacId, siteId.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33000  -  This site does not exist.<br/>-34552  -  The number of local data export times through Cloud Access within one hour has reached the limit.
+Export global authed client list with the given omadacId, siteId. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33000  -  This site does not exist.<br/>-34552  -  The number of local data export times through Cloud Access within one hour has reached the limit.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -944,7 +1098,7 @@ type AuthorizedClientAPIExtendHotspotAuthedClientRequest struct {
 	ApiService AuthorizedClientAPI
 	omadacId string
 	siteId string
-	id string
+	authedRecordId string
 	extendOpenApiVO *ExtendOpenApiVO
 }
 
@@ -960,21 +1114,21 @@ func (r AuthorizedClientAPIExtendHotspotAuthedClientRequest) Execute() (*Operati
 /*
 ExtendHotspotAuthedClient Modify period for given authed record
 
-Extend the valid time of the authentication record with the given omadacId, siteId, authClientId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-1200  -  You have been logged out of the controller. This may have been caused by web application switching, data restore, reboot, session timeout or disabled cloud access. Please try to log in again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.<br/>-7131  -  Controller ID not exist.
+Extend the valid time of the authentication record with the given omadacId, siteId, authClientId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-1200  -  Your account has been logged out. Please log in again.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.<br/>-7131  -  Controller ID not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param id Authed record ID
+ @param authedRecordId Authed record ID
  @return AuthorizedClientAPIExtendHotspotAuthedClientRequest
 */
-func (a *AuthorizedClientAPIService) ExtendHotspotAuthedClient(ctx context.Context, omadacId string, siteId string, id string) AuthorizedClientAPIExtendHotspotAuthedClientRequest {
+func (a *AuthorizedClientAPIService) ExtendHotspotAuthedClient(ctx context.Context, omadacId string, siteId string, authedRecordId string) AuthorizedClientAPIExtendHotspotAuthedClientRequest {
 	return AuthorizedClientAPIExtendHotspotAuthedClientRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
 		siteId: siteId,
-		id: id,
+		authedRecordId: authedRecordId,
 	}
 }
 
@@ -993,10 +1147,10 @@ func (a *AuthorizedClientAPIService) ExtendHotspotAuthedClientExecute(r Authoriz
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/hotspot/authed-records/{id}/period"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/hotspot/authed-records/{authedRecordId}/period"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"authedRecordId"+"}", url.PathEscape(parameterValueToString(r.authedRecordId, "authedRecordId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -1096,13 +1250,13 @@ type AuthorizedClientAPIGetHotspotAuthedClientsRequest struct {
 	searchKey *string
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r AuthorizedClientAPIGetHotspotAuthedClientsRequest) Page(page int32) AuthorizedClientAPIGetHotspotAuthedClientsRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r AuthorizedClientAPIGetHotspotAuthedClientsRequest) PageSize(pageSize int32) AuthorizedClientAPIGetHotspotAuthedClientsRequest {
 	r.pageSize = &pageSize
 	return r
@@ -1187,7 +1341,7 @@ func (r AuthorizedClientAPIGetHotspotAuthedClientsRequest) Execute() (*Operation
 /*
 GetHotspotAuthedClients Get authentication record list
 
-Get all authentication records in a site with the given omadacId, siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/>Site Insight Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.
+Get all authentication records in a site with the given omadacId, siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only<br/>Site Insight Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1225,15 +1379,21 @@ func (a *AuthorizedClientAPIService) GetHotspotAuthedClientsExecute(r Authorized
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.sortsName != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.name", r.sortsName, "form", "")
 	}
@@ -1366,7 +1526,7 @@ func (r AuthorizedClientAPIGetHotspotStatisticRequest) Execute() (*OperationResp
 /*
 GetHotspotStatistic Get hotspot statistic
 
-Get hotspot statistic with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+Get hotspot statistic with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID

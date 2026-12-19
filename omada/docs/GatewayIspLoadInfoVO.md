@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**IspInfo** | Pointer to [**IspInfoVO**](IspInfoVO.md) |  | [optional] 
+**IspInfo** | Pointer to [**IspInfoVO**](IspInfoVO.md) | Isp info. | [optional] 
 **Mac** | Pointer to **string** | Gateway MAC. | [optional] 
 **Name** | Pointer to **string** | Gateway name. | [optional] 
 **SpeedTestLimit** | Pointer to **int64** | The limited bandwidth of the gateway speed test. | [optional] 

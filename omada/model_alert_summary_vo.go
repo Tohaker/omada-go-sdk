@@ -17,7 +17,7 @@ import (
 // checks if the AlertSummaryVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &AlertSummaryVO{}
 
-// AlertSummaryVO Alert summary
+// AlertSummaryVO struct for AlertSummaryVO
 type AlertSummaryVO struct {
 	// Number of client alerts
 	ClientAlerts *int64 `json:"clientAlerts,omitempty"`

@@ -17,7 +17,7 @@ import (
 // checks if the ChannelInterferenceSubHealthDetailVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ChannelInterferenceSubHealthDetailVO{}
 
-// ChannelInterferenceSubHealthDetailVO Channel interference rate health info and score of supported channel
+// ChannelInterferenceSubHealthDetailVO struct for ChannelInterferenceSubHealthDetailVO
 type ChannelInterferenceSubHealthDetailVO struct {
 	// Average value of noise floor
 	AverageNoiseFloor *int32 `json:"averageNoiseFloor,omitempty"`

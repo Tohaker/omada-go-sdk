@@ -6,17 +6,17 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ClientTrafficFilters** | Pointer to [**[]ClientTrafficFilterOpenApiVO**](ClientTrafficFilterOpenApiVO.md) | Client traffic filtering condition | [optional] 
 **End** | Pointer to **int64** | End timestamp, in seconds, such as 1682000000 | [optional] 
-**Filters** | Pointer to **map[string]map[string]interface{}** | Filter [family] in the form of Map. When the value of the [family] key is empty, return an empty result. | [optional] 
-**Page** | **int32** | Start from 1. | 
-**PageSize** | **int32** | It should be within the range of 1–100. | 
-**Sorts** | Pointer to **map[string]string** | Sort rule, key: sort field, value: sort direction, value parameter may be one of asc or desc. | [optional] 
+**Filters** | Pointer to **map[string]map[string]interface{}** | Filter conditions in key/value form. The map key is the filter field (supported field: family), and the map value is the filter value; an empty family value returns an empty result. | [optional] 
+**Page** | Pointer to **int32** | Start from 1. Defaults to 1. | [optional] [default to 1]
+**PageSize** | Pointer to **int32** | It should be within the range of 1–100. Defaults to 20. | [optional] [default to 20]
+**Sorts** | Pointer to **map[string]string** | Sort rules in key/value form. The map key is a sortable field name, and the map value is the sort direction (asc or desc). | [optional] 
 **Start** | Pointer to **int64** | Start timestamp, in seconds, such as 1682000000 | [optional] 
 
 ## Methods
 
 ### NewClientTrafficOpenApiQueryDataV2VO
 
-`func NewClientTrafficOpenApiQueryDataV2VO(page int32, pageSize int32, ) *ClientTrafficOpenApiQueryDataV2VO`
+`func NewClientTrafficOpenApiQueryDataV2VO() *ClientTrafficOpenApiQueryDataV2VO`
 
 NewClientTrafficOpenApiQueryDataV2VO instantiates a new ClientTrafficOpenApiQueryDataV2VO object
 This constructor will assign default values to properties that have it defined,
@@ -125,6 +125,11 @@ and a boolean to check if the value has been set.
 
 SetPage sets Page field to given value.
 
+### HasPage
+
+`func (o *ClientTrafficOpenApiQueryDataV2VO) HasPage() bool`
+
+HasPage returns a boolean if a field has been set.
 
 ### GetPageSize
 
@@ -145,6 +150,11 @@ and a boolean to check if the value has been set.
 
 SetPageSize sets PageSize field to given value.
 
+### HasPageSize
+
+`func (o *ClientTrafficOpenApiQueryDataV2VO) HasPageSize() bool`
+
+HasPageSize returns a boolean if a field has been set.
 
 ### GetSorts
 

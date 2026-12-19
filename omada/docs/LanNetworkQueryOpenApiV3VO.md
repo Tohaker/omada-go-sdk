@@ -4,22 +4,24 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Site** | Pointer to **string** | Site ID | [optional] 
 **AccessControlRule** | Pointer to **bool** | Show AccessControlRule is enabled or not | [optional] 
 **AllLan** | Pointer to **bool** | When Internet pre-config is closed or Internet pre-config is Universal, allLAN is \&quot;true\&quot;; after adopting gateway, allLAN is \&quot;false\&quot;. | [optional] 
+**AllowInternetAccess** | Pointer to **bool** | Enable allow internet access. | [optional] 
 **Application** | Pointer to **int32** | Effective device type should be a value as follows: 0: Gateway and Switch; 1: Switch | [optional] 
 **ArpDetectionEnable** | Pointer to **bool** | Enable arp detection. Only valid when deviceType is 1 and gateway supports this feature. | [optional] 
+**ConflictWithDefaultLan** | Pointer to **bool** | DHCP server conflict with default LAN status | [optional] 
 **DeviceMac** | Pointer to **string** | DHCP Server Device mac. Only valid when deviceType is 1 or 2. When deviceType is 1, deviceMac can be empty when there is no gateway in the site. | [optional] 
 **DeviceType** | **int32** | DHCP Server Device type. It should be a value as follows: 0:External Device 1:gateway 2:switch 3:none | 
-**DhcpGuard** | Pointer to [**DhcpServersSetting**](DhcpServersSetting.md) |  | [optional] 
-**DhcpIp** | Pointer to [**DhcpIpVO**](DhcpIpVO.md) |  | [optional] 
+**DhcpGuard** | Pointer to [**DhcpServersSetting**](DhcpServersSetting.md) | Legal DHCP Server | [optional] 
+**DhcpIp** | Pointer to [**DhcpIpVO**](DhcpIpVO.md) | The dhcp ip and mask info obtained from device. | [optional] 
 **DhcpL2RelayEnable** | Pointer to **bool** | The switch of DHCP L2 relay | [optional] 
-**DhcpRelay** | Pointer to [**OswDhcpRelayOpenApiVO**](OswDhcpRelayOpenApiVO.md) |  | [optional] 
-**DhcpServer** | Pointer to [**OswDhcpServerOpenApiVO**](OswDhcpServerOpenApiVO.md) |  | [optional] 
+**DhcpRelay** | Pointer to [**OswDhcpRelayOpenApiVO**](OswDhcpRelayOpenApiVO.md) | Network DHCP relay settings. Only valid when deviceType is 2 and mode is 2 | [optional] 
+**DhcpServer** | Pointer to [**OswDhcpServerOpenApiVO**](OswDhcpServerOpenApiVO.md) | Network DHCP server settings. Only valid when deviceType is 2 and mode is 1. | [optional] 
 **DhcpServerNum** | Pointer to **int32** | The number of dhcp server devices in effect, Only valid when vlanType is 0. | [optional] 
-**DhcpSettings** | Pointer to [**DhcpSettingInfo**](DhcpSettingInfo.md) |  | [optional] 
-**Dhcpv6Guard** | Pointer to [**Dhcpv6ServersSetting**](Dhcpv6ServersSetting.md) |  | [optional] 
+**DhcpSettings** | Pointer to [**DhcpSettingInfo**](DhcpSettingInfo.md) | Configure DHCP settings | [optional] 
+**Dhcpv6Guard** | Pointer to [**Dhcpv6ServersSetting**](Dhcpv6ServersSetting.md) | Legal DHCPv6 Server | [optional] 
 **Domain** | Pointer to **string** | The domain of this network | [optional] 
+**ExistAllowInternetAccess** | Pointer to **bool** | Whether Allow Internet Access is configured. | [optional] 
 **ExistArpDetection** | Pointer to **bool** | Whether Arp Detection is configured. | [optional] 
 **ExistCustomDhcpOption** | Pointer to **bool** | Whether custom DHCP Options has been configured. | [optional] 
 **ExistDhcpNextServer** | Pointer to **bool** | Whether DHCP Next Server has been configured. | [optional] 
@@ -31,9 +33,9 @@ Name | Type | Description | Notes
 **Id** | Pointer to **string** | LAN network ID | [optional] 
 **IgmpSnoopEnable** | **bool** | Enable IGMP snooping | 
 **InterfaceIds** | Pointer to **[]string** | Gateway LAN port IDs (acquired from \&quot;Check WAN/LAN status\&quot;) | [optional] 
-**Ip** | Pointer to [**OswIpSettingBriefOpenapiVO**](OswIpSettingBriefOpenapiVO.md) |  | [optional] 
+**Ip** | Pointer to [**OswIpSettingBriefOpenapiVO**](OswIpSettingBriefOpenapiVO.md) | Network IP setting. Only valid when deviceType is 2. | [optional] 
 **Isolation** | Pointer to **bool** | Whether network isolated. | [optional] 
-**LanNeworkIpv6Config** | Pointer to [**LanNetworkIPV6Config**](LanNetworkIPV6Config.md) |  | [optional] 
+**LanNetworkIpv6Config** | Pointer to [**LanNetworkIPV6Config**](LanNetworkIPV6Config.md) | LAN network IPv6 config | [optional] 
 **MldSnoopEnable** | Pointer to **bool** | Enable MLD snooping | [optional] 
 **Mode** | Pointer to **int32** | DHCP mode. 0: None 1: DHCP Server 2: DHCP Relay. Only valid when deviceType is 2. | [optional] 
 **Name** | **string** | LAN network name should contain 1 to 128 characters. | 
@@ -47,6 +49,7 @@ Name | Type | Description | Notes
 **QueueId** | Pointer to **int32** | QoS queue Id. | [optional] 
 **RateLimit** | Pointer to **bool** | Show RateLimit is enabled or not | [optional] 
 **Resource** | Pointer to **int32** | Resource is a value as follows: 0: new created; 1: from template; 2: override | [optional] 
+**Site** | Pointer to **string** | Site ID | [optional] 
 **StackId** | Pointer to **string** | DHCP Server Device stackId. Only valid when deviceType is 2 and the selected device is stack | [optional] 
 **State** | Pointer to **int32** | Network delivering state. It should be a value as follows: 0: not in delivering 1:delivering 2. deliver done | [optional] 
 **SubnetOverride** | Pointer to **bool** | Subnet override | [optional] 
@@ -75,31 +78,6 @@ will change when the set of required properties is changed
 NewLanNetworkQueryOpenApiV3VOWithDefaults instantiates a new LanNetworkQueryOpenApiV3VO object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
-
-### GetSite
-
-`func (o *LanNetworkQueryOpenApiV3VO) GetSite() string`
-
-GetSite returns the Site field if non-nil, zero value otherwise.
-
-### GetSiteOk
-
-`func (o *LanNetworkQueryOpenApiV3VO) GetSiteOk() (*string, bool)`
-
-GetSiteOk returns a tuple with the Site field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetSite
-
-`func (o *LanNetworkQueryOpenApiV3VO) SetSite(v string)`
-
-SetSite sets Site field to given value.
-
-### HasSite
-
-`func (o *LanNetworkQueryOpenApiV3VO) HasSite() bool`
-
-HasSite returns a boolean if a field has been set.
 
 ### GetAccessControlRule
 
@@ -151,6 +129,31 @@ SetAllLan sets AllLan field to given value.
 
 HasAllLan returns a boolean if a field has been set.
 
+### GetAllowInternetAccess
+
+`func (o *LanNetworkQueryOpenApiV3VO) GetAllowInternetAccess() bool`
+
+GetAllowInternetAccess returns the AllowInternetAccess field if non-nil, zero value otherwise.
+
+### GetAllowInternetAccessOk
+
+`func (o *LanNetworkQueryOpenApiV3VO) GetAllowInternetAccessOk() (*bool, bool)`
+
+GetAllowInternetAccessOk returns a tuple with the AllowInternetAccess field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAllowInternetAccess
+
+`func (o *LanNetworkQueryOpenApiV3VO) SetAllowInternetAccess(v bool)`
+
+SetAllowInternetAccess sets AllowInternetAccess field to given value.
+
+### HasAllowInternetAccess
+
+`func (o *LanNetworkQueryOpenApiV3VO) HasAllowInternetAccess() bool`
+
+HasAllowInternetAccess returns a boolean if a field has been set.
+
 ### GetApplication
 
 `func (o *LanNetworkQueryOpenApiV3VO) GetApplication() int32`
@@ -200,6 +203,31 @@ SetArpDetectionEnable sets ArpDetectionEnable field to given value.
 `func (o *LanNetworkQueryOpenApiV3VO) HasArpDetectionEnable() bool`
 
 HasArpDetectionEnable returns a boolean if a field has been set.
+
+### GetConflictWithDefaultLan
+
+`func (o *LanNetworkQueryOpenApiV3VO) GetConflictWithDefaultLan() bool`
+
+GetConflictWithDefaultLan returns the ConflictWithDefaultLan field if non-nil, zero value otherwise.
+
+### GetConflictWithDefaultLanOk
+
+`func (o *LanNetworkQueryOpenApiV3VO) GetConflictWithDefaultLanOk() (*bool, bool)`
+
+GetConflictWithDefaultLanOk returns a tuple with the ConflictWithDefaultLan field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetConflictWithDefaultLan
+
+`func (o *LanNetworkQueryOpenApiV3VO) SetConflictWithDefaultLan(v bool)`
+
+SetConflictWithDefaultLan sets ConflictWithDefaultLan field to given value.
+
+### HasConflictWithDefaultLan
+
+`func (o *LanNetworkQueryOpenApiV3VO) HasConflictWithDefaultLan() bool`
+
+HasConflictWithDefaultLan returns a boolean if a field has been set.
 
 ### GetDeviceMac
 
@@ -470,6 +498,31 @@ SetDomain sets Domain field to given value.
 `func (o *LanNetworkQueryOpenApiV3VO) HasDomain() bool`
 
 HasDomain returns a boolean if a field has been set.
+
+### GetExistAllowInternetAccess
+
+`func (o *LanNetworkQueryOpenApiV3VO) GetExistAllowInternetAccess() bool`
+
+GetExistAllowInternetAccess returns the ExistAllowInternetAccess field if non-nil, zero value otherwise.
+
+### GetExistAllowInternetAccessOk
+
+`func (o *LanNetworkQueryOpenApiV3VO) GetExistAllowInternetAccessOk() (*bool, bool)`
+
+GetExistAllowInternetAccessOk returns a tuple with the ExistAllowInternetAccess field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetExistAllowInternetAccess
+
+`func (o *LanNetworkQueryOpenApiV3VO) SetExistAllowInternetAccess(v bool)`
+
+SetExistAllowInternetAccess sets ExistAllowInternetAccess field to given value.
+
+### HasExistAllowInternetAccess
+
+`func (o *LanNetworkQueryOpenApiV3VO) HasExistAllowInternetAccess() bool`
+
+HasExistAllowInternetAccess returns a boolean if a field has been set.
 
 ### GetExistArpDetection
 
@@ -791,30 +844,30 @@ SetIsolation sets Isolation field to given value.
 
 HasIsolation returns a boolean if a field has been set.
 
-### GetLanNeworkIpv6Config
+### GetLanNetworkIpv6Config
 
-`func (o *LanNetworkQueryOpenApiV3VO) GetLanNeworkIpv6Config() LanNetworkIPV6Config`
+`func (o *LanNetworkQueryOpenApiV3VO) GetLanNetworkIpv6Config() LanNetworkIPV6Config`
 
-GetLanNeworkIpv6Config returns the LanNeworkIpv6Config field if non-nil, zero value otherwise.
+GetLanNetworkIpv6Config returns the LanNetworkIpv6Config field if non-nil, zero value otherwise.
 
-### GetLanNeworkIpv6ConfigOk
+### GetLanNetworkIpv6ConfigOk
 
-`func (o *LanNetworkQueryOpenApiV3VO) GetLanNeworkIpv6ConfigOk() (*LanNetworkIPV6Config, bool)`
+`func (o *LanNetworkQueryOpenApiV3VO) GetLanNetworkIpv6ConfigOk() (*LanNetworkIPV6Config, bool)`
 
-GetLanNeworkIpv6ConfigOk returns a tuple with the LanNeworkIpv6Config field if it's non-nil, zero value otherwise
+GetLanNetworkIpv6ConfigOk returns a tuple with the LanNetworkIpv6Config field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetLanNeworkIpv6Config
+### SetLanNetworkIpv6Config
 
-`func (o *LanNetworkQueryOpenApiV3VO) SetLanNeworkIpv6Config(v LanNetworkIPV6Config)`
+`func (o *LanNetworkQueryOpenApiV3VO) SetLanNetworkIpv6Config(v LanNetworkIPV6Config)`
 
-SetLanNeworkIpv6Config sets LanNeworkIpv6Config field to given value.
+SetLanNetworkIpv6Config sets LanNetworkIpv6Config field to given value.
 
-### HasLanNeworkIpv6Config
+### HasLanNetworkIpv6Config
 
-`func (o *LanNetworkQueryOpenApiV3VO) HasLanNeworkIpv6Config() bool`
+`func (o *LanNetworkQueryOpenApiV3VO) HasLanNetworkIpv6Config() bool`
 
-HasLanNeworkIpv6Config returns a boolean if a field has been set.
+HasLanNetworkIpv6Config returns a boolean if a field has been set.
 
 ### GetMldSnoopEnable
 
@@ -1130,6 +1183,31 @@ SetResource sets Resource field to given value.
 `func (o *LanNetworkQueryOpenApiV3VO) HasResource() bool`
 
 HasResource returns a boolean if a field has been set.
+
+### GetSite
+
+`func (o *LanNetworkQueryOpenApiV3VO) GetSite() string`
+
+GetSite returns the Site field if non-nil, zero value otherwise.
+
+### GetSiteOk
+
+`func (o *LanNetworkQueryOpenApiV3VO) GetSiteOk() (*string, bool)`
+
+GetSiteOk returns a tuple with the Site field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSite
+
+`func (o *LanNetworkQueryOpenApiV3VO) SetSite(v string)`
+
+SetSite sets Site field to given value.
+
+### HasSite
+
+`func (o *LanNetworkQueryOpenApiV3VO) HasSite() bool`
+
+HasSite returns a boolean if a field has been set.
 
 ### GetStackId
 

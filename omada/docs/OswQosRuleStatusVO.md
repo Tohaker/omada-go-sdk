@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Status** | **bool** |  | 
+**Status** | **bool** | Whether the QoS rule is enabled. | 
 
 ## Methods
 

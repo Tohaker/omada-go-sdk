@@ -19,10 +19,15 @@ var _ MappedNullable = &WanHealthStatVO{}
 
 // WanHealthStatVO struct for WanHealthStatVO
 type WanHealthStatVO struct {
+	// Number of WANs with fair health
 	Fair *int32 `json:"fair,omitempty"`
+	// Number of WANs with good health
 	Good *int32 `json:"good,omitempty"`
+	// Number of WANs without health data
 	NoData *int32 `json:"noData,omitempty"`
+	// Number of offline WANs
 	Offline *int32 `json:"offline,omitempty"`
+	// Number of WANs with poor health
 	Poor *int32 `json:"poor,omitempty"`
 }
 

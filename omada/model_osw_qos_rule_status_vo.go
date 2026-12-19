@@ -21,6 +21,7 @@ var _ MappedNullable = &OswQosRuleStatusVO{}
 
 // OswQosRuleStatusVO struct for OswQosRuleStatusVO
 type OswQosRuleStatusVO struct {
+	// Whether the QoS rule is enabled.
 	Status bool `json:"status"`
 }
 

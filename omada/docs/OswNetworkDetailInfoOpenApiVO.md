@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **Id** | Pointer to **string** | Network&#39;s ID | [optional] 
 **Isolation** | Pointer to **bool** | Whether network isolated. | [optional] 
 **Name** | Pointer to **string** | Network&#39;s name | [optional] 
-**PortLagNetworkInfo** | Pointer to [**OswPortAndLagNetworkVO**](OswPortAndLagNetworkVO.md) |  | [optional] 
+**PortLagNetworkInfo** | Pointer to [**OswPortAndLagNetworkVO**](OswPortAndLagNetworkVO.md) | Current vlan associated port and lag info | [optional] 
 **Vlan** | Pointer to **int32** | VLAN ID | [optional] 
 
 ## Methods

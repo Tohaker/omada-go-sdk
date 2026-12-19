@@ -19,7 +19,7 @@ import (
 // checks if the SiteToSiteManualWgPeerConfigVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SiteToSiteManualWgPeerConfigVO{}
 
-// SiteToSiteManualWgPeerConfigVO List of Site-To-Site manual WireGuard peer Configuration.
+// SiteToSiteManualWgPeerConfigVO struct for SiteToSiteManualWgPeerConfigVO
 type SiteToSiteManualWgPeerConfigVO struct {
 	// The comment of WireGuard peer should contain 0 to 128 characters.
 	Comment *string `json:"comment,omitempty"`

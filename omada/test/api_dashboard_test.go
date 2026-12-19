@@ -67,21 +67,6 @@ func Test_omada_DashboardAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test DashboardAPIService GetActiveAps", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var omadacId string
-		var siteId string
-
-		resp, httpRes, err := apiClient.DashboardAPI.GetActiveAps(context.Background(), omadacId, siteId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
 	t.Run("Test DashboardAPIService GetActiveApsV2", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -90,6 +75,21 @@ func Test_omada_DashboardAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.DashboardAPI.GetActiveApsV2(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test DashboardAPIService GetActiveApsV2ByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.DashboardAPI.GetActiveApsV2ByVersionHeader(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -127,6 +127,21 @@ func Test_omada_DashboardAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test DashboardAPIService GetAllNetworkActivityList", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.DashboardAPI.GetAllNetworkActivityList(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test DashboardAPIService GetCardTopology", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -157,14 +172,14 @@ func Test_omada_DashboardAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test DashboardAPIService GetGatewayIspLoad", func(t *testing.T) {
+	t.Run("Test DashboardAPIService GetGatewayIspLoadV2ByVersionHeader", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
 		var siteId string
 
-		resp, httpRes, err := apiClient.DashboardAPI.GetGatewayIspLoad(context.Background(), omadacId, siteId).Execute()
+		resp, httpRes, err := apiClient.DashboardAPI.GetGatewayIspLoadV2ByVersionHeader(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -285,6 +300,53 @@ func Test_omada_DashboardAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.DashboardAPI.GetRetryAndDroppedRate(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test DashboardAPIService GetServiceDetectionV2", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.DashboardAPI.GetServiceDetectionV2(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test DashboardAPIService GetSpeedTestResult", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var gatewayMac string
+
+		resp, httpRes, err := apiClient.DashboardAPI.GetSpeedTestResult(context.Background(), omadacId, siteId, gatewayMac).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test DashboardAPIService GetSpeedTestResultDateList", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var gatewayMac string
+
+		resp, httpRes, err := apiClient.DashboardAPI.GetSpeedTestResultDateList(context.Background(), omadacId, siteId, gatewayMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -468,6 +530,22 @@ func Test_omada_DashboardAPIService(t *testing.T) {
 		var tabId string
 
 		resp, httpRes, err := apiClient.DashboardAPI.RemoveTab(context.Background(), omadacId, siteId, tabId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test DashboardAPIService StartSpeedTest", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var gatewayMac string
+
+		resp, httpRes, err := apiClient.DashboardAPI.StartSpeedTest(context.Background(), omadacId, siteId, gatewayMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

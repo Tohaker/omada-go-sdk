@@ -19,7 +19,7 @@ import (
 // checks if the OswPortLagListVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswPortLagListVO{}
 
-// OswPortLagListVO Switches Port And Lag List
+// OswPortLagListVO struct for OswPortLagListVO
 type OswPortLagListVO struct {
 	// LAG List
 	LagList []int32 `json:"lagList,omitempty"`

@@ -17,12 +17,13 @@ import (
 // checks if the DstOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &DstOpenApiVO{}
 
-// DstOpenApiVO Daylight Saving Time
+// DstOpenApiVO struct for DstOpenApiVO
 type DstOpenApiVO struct {
-	// DST config status; If false, other parameters are not required.
+	// DST config status; If false, other parameters are not required. true: DST is enabled; false: DST is disabled.
 	Enable *bool `json:"enable,omitempty"`
-	End *DSTTime `json:"end,omitempty"`
-	// The timeStamp of the DST available end time
+	// DST end time config
+	End *DstTime `json:"end,omitempty"`
+	// The timestamp of the DST available end time, in milliseconds. Unit: millisecond.
 	EndTime *int64 `json:"endTime,omitempty"`
 	// The timeStamp of the DST end time of the last year(Unit: ms)
 	LastEnd *int64 `json:"lastEnd,omitempty"`
@@ -36,10 +37,11 @@ type DstOpenApiVO struct {
 	NextStart *int64 `json:"nextStart,omitempty"`
 	// DST offset config(Unit: ms); It should be a value as follows: [1800000, 3600000, 5400000, 7200000].
 	Offset *int64 `json:"offset,omitempty"`
-	Start *DSTTime `json:"start,omitempty"`
-	// The timeStamp of the DST available start time
+	// DST start time config
+	Start *DstTime `json:"start,omitempty"`
+	// The timestamp of the DST available start time, in milliseconds. Unit: millisecond.
 	StartTime *int64 `json:"startTime,omitempty"`
-	// DST available status
+	// DST available status. true: DST is currently available; false: DST is not currently available.
 	Status *bool `json:"status,omitempty"`
 	// Timezone of the site
 	TimeZone *string `json:"timeZone,omitempty"`
@@ -95,9 +97,9 @@ func (o *DstOpenApiVO) SetEnable(v bool) {
 }
 
 // GetEnd returns the End field value if set, zero value otherwise.
-func (o *DstOpenApiVO) GetEnd() DSTTime {
+func (o *DstOpenApiVO) GetEnd() DstTime {
 	if o == nil || IsNil(o.End) {
-		var ret DSTTime
+		var ret DstTime
 		return ret
 	}
 	return *o.End
@@ -105,7 +107,7 @@ func (o *DstOpenApiVO) GetEnd() DSTTime {
 
 // GetEndOk returns a tuple with the End field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *DstOpenApiVO) GetEndOk() (*DSTTime, bool) {
+func (o *DstOpenApiVO) GetEndOk() (*DstTime, bool) {
 	if o == nil || IsNil(o.End) {
 		return nil, false
 	}
@@ -121,8 +123,8 @@ func (o *DstOpenApiVO) HasEnd() bool {
 	return false
 }
 
-// SetEnd gets a reference to the given DSTTime and assigns it to the End field.
-func (o *DstOpenApiVO) SetEnd(v DSTTime) {
+// SetEnd gets a reference to the given DstTime and assigns it to the End field.
+func (o *DstOpenApiVO) SetEnd(v DstTime) {
 	o.End = &v
 }
 
@@ -351,9 +353,9 @@ func (o *DstOpenApiVO) SetOffset(v int64) {
 }
 
 // GetStart returns the Start field value if set, zero value otherwise.
-func (o *DstOpenApiVO) GetStart() DSTTime {
+func (o *DstOpenApiVO) GetStart() DstTime {
 	if o == nil || IsNil(o.Start) {
-		var ret DSTTime
+		var ret DstTime
 		return ret
 	}
 	return *o.Start
@@ -361,7 +363,7 @@ func (o *DstOpenApiVO) GetStart() DSTTime {
 
 // GetStartOk returns a tuple with the Start field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *DstOpenApiVO) GetStartOk() (*DSTTime, bool) {
+func (o *DstOpenApiVO) GetStartOk() (*DstTime, bool) {
 	if o == nil || IsNil(o.Start) {
 		return nil, false
 	}
@@ -377,8 +379,8 @@ func (o *DstOpenApiVO) HasStart() bool {
 	return false
 }
 
-// SetStart gets a reference to the given DSTTime and assigns it to the Start field.
-func (o *DstOpenApiVO) SetStart(v DSTTime) {
+// SetStart gets a reference to the given DstTime and assigns it to the Start field.
+func (o *DstOpenApiVO) SetStart(v DstTime) {
 	o.Start = &v
 }
 

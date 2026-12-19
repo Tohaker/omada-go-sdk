@@ -17,7 +17,7 @@ import (
 // checks if the LanNetworkBrief type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &LanNetworkBrief{}
 
-// LanNetworkBrief A list of lan network info for SdWan Member.
+// LanNetworkBrief struct for LanNetworkBrief
 type LanNetworkBrief struct {
 	// The long value of the beginning IP of gatewaySubnet
 	BeginIpLong *int64 `json:"beginIpLong,omitempty"`

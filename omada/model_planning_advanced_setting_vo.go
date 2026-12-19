@@ -25,8 +25,11 @@ type PlanningAdvancedSettingVO struct {
 	Exclude5gChEn *bool `json:"exclude5gChEn,omitempty"`
 	// Power mode. 0: Auto. 1: Custom.
 	PowerMode *int32 `json:"powerMode,omitempty"`
+	// Power range. Parameter [powerRange] should not be null when parameter [powerMode] is 1.
 	PowerRange *PowerRangeVO `json:"powerRange,omitempty"`
+	// Power threshold.
 	PowerThreshold *PowerThresholdVO `json:"powerThreshold,omitempty"`
+	// Channel width range. Parameter [widthRange] should not be null when parameter [widthSelectEn] is true. 
 	WidthRange *WidthRangeVO `json:"widthRange,omitempty"`
 	// Whether to enable channel width selection.
 	WidthSelectEn *bool `json:"widthSelectEn,omitempty"`

@@ -23,11 +23,14 @@ var _ MappedNullable = &DeviceRebootAppDTO{}
 type DeviceRebootAppDTO struct {
 	// Types of user access to the Omada Controller, such as local web access, etc.
 	ControlType *int32 `json:"controlType,omitempty"`
+	// Generated device batch restart ID.
+	Id *string `json:"id,omitempty"`
 	// Perform non-disruptive software upgrades, first upgrading the backup control board, then switching the primary and backup roles, and subsequently upgrading the other control board. Issu should be a value as follows: 1:ENABLE;0:DISABLE, effective only on the primary control board.
 	Issu *int32 `json:"issu,omitempty"`
 	// List of device keys for devices to be restarted.
 	Mac string `json:"mac"`
-	// Generated device batch restart ID.
+	// Generated device batch restart ID. This field will be removed in a future release; use id instead.
+	// Deprecated
 	RebootId *string `json:"rebootId,omitempty"`
 	// Whether to save the current configuration.
 	SaveCurrentConfig int32 `json:"saveCurrentConfig"`
@@ -94,6 +97,38 @@ func (o *DeviceRebootAppDTO) SetControlType(v int32) {
 	o.ControlType = &v
 }
 
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *DeviceRebootAppDTO) GetId() string {
+	if o == nil || IsNil(o.Id) {
+		var ret string
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceRebootAppDTO) GetIdOk() (*string, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *DeviceRebootAppDTO) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given string and assigns it to the Id field.
+func (o *DeviceRebootAppDTO) SetId(v string) {
+	o.Id = &v
+}
+
 // GetIssu returns the Issu field value if set, zero value otherwise.
 func (o *DeviceRebootAppDTO) GetIssu() int32 {
 	if o == nil || IsNil(o.Issu) {
@@ -151,6 +186,7 @@ func (o *DeviceRebootAppDTO) SetMac(v string) {
 }
 
 // GetRebootId returns the RebootId field value if set, zero value otherwise.
+// Deprecated
 func (o *DeviceRebootAppDTO) GetRebootId() string {
 	if o == nil || IsNil(o.RebootId) {
 		var ret string
@@ -161,6 +197,7 @@ func (o *DeviceRebootAppDTO) GetRebootId() string {
 
 // GetRebootIdOk returns a tuple with the RebootId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *DeviceRebootAppDTO) GetRebootIdOk() (*string, bool) {
 	if o == nil || IsNil(o.RebootId) {
 		return nil, false
@@ -178,6 +215,7 @@ func (o *DeviceRebootAppDTO) HasRebootId() bool {
 }
 
 // SetRebootId gets a reference to the given string and assigns it to the RebootId field.
+// Deprecated
 func (o *DeviceRebootAppDTO) SetRebootId(v string) {
 	o.RebootId = &v
 }
@@ -346,6 +384,9 @@ func (o DeviceRebootAppDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.ControlType) {
 		toSerialize["controlType"] = o.ControlType
+	}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
 	}
 	if !IsNil(o.Issu) {
 		toSerialize["issu"] = o.Issu

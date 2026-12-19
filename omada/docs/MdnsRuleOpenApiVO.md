@@ -4,13 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Ap** | Pointer to [**ApMdnsRuleOpenApiVO**](ApMdnsRuleOpenApiVO.md) |  | [optional] 
+**Ap** | Pointer to [**ApMdnsRuleOpenApiVO**](ApMdnsRuleOpenApiVO.md) | MDNS rule by VLAN ID config, valid when parameter [type] is 0 | [optional] 
 **Id** | Pointer to **string** | MDNS rule ID | [optional] 
 **Name** | Pointer to **string** | MDNS rule name | [optional] 
-**Osg** | Pointer to [**OsgMdnsRuleOpenApiVO**](OsgMdnsRuleOpenApiVO.md) |  | [optional] 
+**Osg** | Pointer to [**OsgMdnsRuleOpenApiVO**](OsgMdnsRuleOpenApiVO.md) | MDNS rule by network config, valid when parameter [type] is 1 | [optional] 
 **ProfileIds** | Pointer to **[]string** | ID list of selected Bonjour Service Profile | [optional] 
 **Status** | Pointer to **bool** | MDNS rule enable status | [optional] 
-**Type** | Pointer to **int32** | MDNS rule band VLAN type. Type should be a value as follows: 0: By VLAN ID, 1: By Network | [optional] 
+**Type** | Pointer to **int32** | Type should be a value as follows: 0: By VLAN ID; 1: By network. | [optional] 
 
 ## Methods
 

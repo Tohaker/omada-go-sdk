@@ -1,30 +1,33 @@
 # GatewayAPI
 
-All URIs are relative to *https://use1-omada-northbound.tplinkcloud.com*
+All URIs are relative to *http://localhost:8088*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**BatchModifyPortConfig**](GatewayAPI.md#batchmodifyportconfig) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/multi-ports/config | Batch modify gateway port config
-[**ChangeInternetState**](GatewayAPI.md#changeinternetstate) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/internet-state | Change Internet State
+[**ChangeInternetState**](GatewayAPI.md#changeinternetstate) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/internet-state | Change internet state
 [**ChangeIpv6State**](GatewayAPI.md#changeipv6state) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/cmd/gateways/{gatewayMac}/ipv6State | Modify IPv6 state
 [**ChangeOduMode**](GatewayAPI.md#changeodumode) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/change-mode | Change mode for 5G-Outdoor
-[**ChangeOduModeForMsp**](GatewayAPI.md#changeodumodeformsp) | **Post** /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/gateways/{gatewayMac}/change-mode | Change mode for 5G-Outdoor for msp
 [**ChangePinSetting**](GatewayAPI.md#changepinsetting) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/pin | Modify PIN management information of an LTE model
-[**DeleteIspFile**](GatewayAPI.md#deleteispfile) | **Delete** /openapi/v1/{omadacId}/files/sites/{siteId}/gateways/{gatewayMac}/isp-upgrade/{fileId} | Delete isp file
-[**GetClientDhcpLeaseTimes**](GatewayAPI.md#getclientdhcpleasetimes) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/dhcp-lease-time | Get gateway dhcp client lease time
-[**GetEnableWanDetail**](GatewayAPI.md#getenablewandetail) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/health/gateways/{gatewayMac}/wans/details | Get enable wan port detail
+[**DeleteIspFile**](GatewayAPI.md#deleteispfile) | **Delete** /openapi/v1/{omadacId}/files/sites/{siteId}/gateways/{gatewayMac}/isp-upgrade/{fileId} | Delete ISP file
+[**GetClientDhcpLeaseTimes**](GatewayAPI.md#getclientdhcpleasetimes) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/dhcp-lease-time | Query gateway DHCP client lease time
+[**GetEnableWanDetail**](GatewayAPI.md#getenablewandetail) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/health/gateways/{gatewayMac}/wans/details | Get enable WAN port detail
 [**GetGatewayInfo1**](GatewayAPI.md#getgatewayinfo1) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac} | Get gateway info
+[**GetGatewayOverview**](GatewayAPI.md#getgatewayoverview) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/gateways/overview | Get site gateway overview
+[**GetGatewayPortDetails**](GatewayAPI.md#getgatewayportdetails) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/port-details | Get gateway port details
+[**GetGatewayPortVlan1**](GatewayAPI.md#getgatewayportvlan1) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/port-vlan/{networkId}/vlan/{vlan} | Get gateway port VLANs
 [**GetGeneralConfig1**](GatewayAPI.md#getgeneralconfig1) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/general-config | Get gateway general config
-[**GetGridDhcpUserList1**](GatewayAPI.md#getgriddhcpuserlist1) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/dhcp/user-list | Get gateway dhcp user list
-[**GetIpptLanIpv6**](GatewayAPI.md#getipptlanipv6) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/network/ipv6 | Get lan ipv6 config for ippt
-[**GetLanStatus**](GatewayAPI.md#getlanstatus) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/lan-status | Get gateway lan status
+[**GetGridArpTable**](GatewayAPI.md#getgridarptable) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/arp-table | Get ARP table from gateway
+[**GetGridDhcpUserList1**](GatewayAPI.md#getgriddhcpuserlist1) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/dhcp/user-list | Get gateway DHCP user list
+[**GetIpptLanIpv6**](GatewayAPI.md#getipptlanipv6) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/network/ipv6 | Get LAN IPv6 config for ippt
+[**GetLanStatus**](GatewayAPI.md#getlanstatus) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/lan-status | Get gateway LAN status
 [**GetPinSetting**](GatewayAPI.md#getpinsetting) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/pin | Get PIN setting
 [**GetPorts**](GatewayAPI.md#getports) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/ports | Get gateway ports
 [**GetSimCardUsed**](GatewayAPI.md#getsimcardused) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/simCardUsed | Get SIM card used
-[**GetSpecifiedGatewayInfos**](GatewayAPI.md#getspecifiedgatewayinfos) | **Get** /openapi/v1/{omadacId}/global/gateways/wan-status | Get global gateways wan status
+[**GetSpecifiedGatewayInfos**](GatewayAPI.md#getspecifiedgatewayinfos) | **Get** /openapi/v1/{omadacId}/global/gateways/wan-status | Get global gateways WAN status
 [**GetSsidDetail1**](GatewayAPI.md#getssiddetail1) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/config/wlans/ssid | Get SSID detail info
-[**GetWanStatus**](GatewayAPI.md#getwanstatus) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/wan-status | Get gateway wan status
-[**IspUpgrade**](GatewayAPI.md#ispupgrade) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/cmd/gateways/{gatewayMac}/isp-upgrade | Upgrade isp
+[**GetWanStatus**](GatewayAPI.md#getwanstatus) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/wan-status | Get gateway WAN status
+[**IspUpgrade**](GatewayAPI.md#ispupgrade) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/cmd/gateways/{gatewayMac}/isp-upgrade | Upgrade ISP
 [**ModifyConfigAdvanced**](GatewayAPI.md#modifyconfigadvanced) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/config/advanced | Modify gateway advanced config
 [**ModifyConfigCommonAdvanced**](GatewayAPI.md#modifyconfigcommonadvanced) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/config/advanced/common | Modify gateway advanced common config
 [**ModifyConfigGeneral**](GatewayAPI.md#modifyconfiggeneral) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/config/general | Modify gateway general config v2
@@ -33,17 +36,15 @@ Method | HTTP request | Description
 [**ModifyConfigWirelessAdvanced**](GatewayAPI.md#modifyconfigwirelessadvanced) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/config/advanced/wireless | Modify gateway advanced wireless config
 [**ModifyConfigWlans**](GatewayAPI.md#modifyconfigwlans) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/config/wlans | Modify gateway wlans config
 [**ModifyGeneralConfig1**](GatewayAPI.md#modifygeneralconfig1) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/general-config | Modify gateway general config
-[**ModifyIpptLanIpv6**](GatewayAPI.md#modifyipptlanipv6) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/network/ipv6 | Modify lan ipv6 config for ippt
-[**ModifyOsgConfigForMsp**](GatewayAPI.md#modifyosgconfigformsp) | **Patch** /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/gateways/{gatewayMac} | Modify gateway config for msp
-[**ModifyOsgConfigGeneralForMsp**](GatewayAPI.md#modifyosgconfiggeneralformsp) | **Put** /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/gateways/{gatewayMac}/config/general | Modify general gateway config for msp
+[**ModifyIpptLanIpv6**](GatewayAPI.md#modifyipptlanipv6) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/network/ipv6 | Modify LAN IPv6 config for ippt
 [**ModifyPortConfig1**](GatewayAPI.md#modifyportconfig1) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/ports/{port}/config | Modify gateway port config
-[**ModifySshSettingByMac**](GatewayAPI.md#modifysshsettingbymac) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/config/services/ssh | Modify SSH setting by mac
-[**ModifySsidBasicConfig**](GatewayAPI.md#modifyssidbasicconfig) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/config/wlans/ssid/{ssidId}/basic-config | modify SSID basic config
-[**ModifySsidMacFilterConfig**](GatewayAPI.md#modifyssidmacfilterconfig) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/config/wlans/ssid/{ssidId}/mac-filter | Update SSID mac filter config
+[**ModifySshSettingByMac**](GatewayAPI.md#modifysshsettingbymac) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/config/services/ssh | Modify SSH setting by MAC
+[**ModifySsidBasicConfig**](GatewayAPI.md#modifyssidbasicconfig) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/config/wlans/ssid/{ssidId}/basic-config | Modify SSID basic config
+[**ModifySsidMacFilterConfig**](GatewayAPI.md#modifyssidmacfilterconfig) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/config/wlans/ssid/{ssidId}/mac-filter | Update SSID MAC filter config
 [**MoveToSite1**](GatewayAPI.md#movetosite1) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/cmd/gateways/move | Move devices to another site
-[**MspMoveToCustomer2**](GatewayAPI.md#mspmovetocustomer2) | **Post** /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/cmd/gateways/move | Move site to target customer
-[**RecoveryPoePort**](GatewayAPI.md#recoverypoeport) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/ports/{port}/restart | Recovery gateway poe port
-[**UploadIspFile**](GatewayAPI.md#uploadispfile) | **Post** /openapi/v1/{omadacId}/files/sites/{siteId}/gateways/{gatewayMac}/isp-upgrade | Upload isp upgrade file
+[**ReEnablePorts**](GatewayAPI.md#reenableports) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/ports/re-enable | Re-enable gateway port
+[**RecoveryPoePort**](GatewayAPI.md#recoverypoeport) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/ports/{port}/restart | Recovery gateway PoE port
+[**UploadIspFile**](GatewayAPI.md#uploadispfile) | **Post** /openapi/v1/{omadacId}/files/sites/{siteId}/gateways/{gatewayMac}/isp-upgrade | Upload ISP upgrade file
 
 
 
@@ -129,7 +130,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult ChangeInternetState(ctx, omadacId, siteId, gatewayMac).ChangeInternetStateOpenApiVO(changeInternetStateOpenApiVO).Execute()
 
-Change Internet State
+Change internet state
 
 
 
@@ -359,87 +360,6 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## ChangeOduModeForMsp
-
-> OperationResponseWithoutResult ChangeOduModeForMsp(ctx, mspId, customerId, siteId, gatewayMac).ChangeOduModeVO(changeOduModeVO).Execute()
-
-Change mode for 5G-Outdoor for msp
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
-)
-
-func main() {
-	mspId := "mspId_example" // string | MSP ID
-	customerId := "customerId_example" // string | Customer ID
-	siteId := "siteId_example" // string | Site ID
-	gatewayMac := "gatewayMac_example" // string | Gateway MAC address, like AA-BB-CC-DD-EE-FF
-	changeOduModeVO := *openapiclient.NewChangeOduModeVO() // ChangeOduModeVO | 
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.GatewayAPI.ChangeOduModeForMsp(context.Background(), mspId, customerId, siteId, gatewayMac).ChangeOduModeVO(changeOduModeVO).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `GatewayAPI.ChangeOduModeForMsp``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `ChangeOduModeForMsp`: OperationResponseWithoutResult
-	fmt.Fprintf(os.Stdout, "Response from `GatewayAPI.ChangeOduModeForMsp`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**mspId** | **string** | MSP ID | 
-**customerId** | **string** | Customer ID | 
-**siteId** | **string** | Site ID | 
-**gatewayMac** | **string** | Gateway MAC address, like AA-BB-CC-DD-EE-FF | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiChangeOduModeForMspRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
-
-
-
- **changeOduModeVO** | [**ChangeOduModeVO**](ChangeOduModeVO.md) |  | 
-
-### Return type
-
-[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
-
-### Authorization
-
-[AccessToken](../README.md#accesstoken)
-
-### HTTP request headers
-
-- **Content-Type**: application/json
-- **Accept**: */*
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
 ## ChangePinSetting
 
 > OperationResponseOsgLtePinLockResultOpenApiVO ChangePinSetting(ctx, omadacId, siteId, gatewayMac).OsgLtePinOpenApiVO(osgLtePinOpenApiVO).Execute()
@@ -522,7 +442,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult DeleteIspFile(ctx, omadacId, siteId, gatewayMac, fileId).Execute()
 
-Delete isp file
+Delete ISP file
 
 
 
@@ -542,7 +462,7 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	gatewayMac := "gatewayMac_example" // string | Gateway MAC address, like AA-BB-CC-DD-EE-FF
-	fileId := "fileId_example" // string | fileId
+	fileId := "fileId_example" // string | File ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -565,7 +485,7 @@ Name | Type | Description  | Notes
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
 **gatewayMac** | **string** | Gateway MAC address, like AA-BB-CC-DD-EE-FF | 
-**fileId** | **string** | fileId | 
+**fileId** | **string** | File ID | 
 
 ### Other Parameters
 
@@ -601,7 +521,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseListClientDhcpLeaseTimeOpenApiVO GetClientDhcpLeaseTimes(ctx, omadacId, siteId).QueryDhcpLeaseTimeVO(queryDhcpLeaseTimeVO).Execute()
 
-Get gateway dhcp client lease time
+Query gateway DHCP client lease time
 
 
 
@@ -676,7 +596,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWanDetails GetEnableWanDetail(ctx, omadacId, siteId, gatewayMac).Execute()
 
-Get enable wan port detail
+Get enable WAN port detail
 
 
 
@@ -824,6 +744,237 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## GetGatewayOverview
+
+> OperationResponseGatewayOverviewInfoVO GetGatewayOverview(ctx, omadacId, siteId).Execute()
+
+Get site gateway overview
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.GatewayAPI.GetGatewayOverview(context.Background(), omadacId, siteId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `GatewayAPI.GetGatewayOverview``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetGatewayOverview`: OperationResponseGatewayOverviewInfoVO
+	fmt.Fprintf(os.Stdout, "Response from `GatewayAPI.GetGatewayOverview`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetGatewayOverviewRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+### Return type
+
+[**OperationResponseGatewayOverviewInfoVO**](OperationResponseGatewayOverviewInfoVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetGatewayPortDetails
+
+> OperationResponseGatewayPortDetails GetGatewayPortDetails(ctx, omadacId, siteId, gatewayMac).Execute()
+
+Get gateway port details
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	gatewayMac := "gatewayMac_example" // string | Gateway MAC address, like AA-BB-CC-DD-EE-FF
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.GatewayAPI.GetGatewayPortDetails(context.Background(), omadacId, siteId, gatewayMac).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `GatewayAPI.GetGatewayPortDetails``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetGatewayPortDetails`: OperationResponseGatewayPortDetails
+	fmt.Fprintf(os.Stdout, "Response from `GatewayAPI.GetGatewayPortDetails`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**gatewayMac** | **string** | Gateway MAC address, like AA-BB-CC-DD-EE-FF | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetGatewayPortDetailsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+
+### Return type
+
+[**OperationResponseGatewayPortDetails**](OperationResponseGatewayPortDetails.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetGatewayPortVlan1
+
+> OperationResponseOsgPortNetworkVO GetGatewayPortVlan1(ctx, omadacId, siteId, gatewayMac, networkId, vlan).Execute()
+
+Get gateway port VLANs
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	gatewayMac := "gatewayMac_example" // string | Gateway MAC address, like AA-BB-CC-DD-EE-FF
+	networkId := "networkId_example" // string | Network ID
+	vlan := int32(56) // int32 | VLAN ID
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.GatewayAPI.GetGatewayPortVlan1(context.Background(), omadacId, siteId, gatewayMac, networkId, vlan).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `GatewayAPI.GetGatewayPortVlan1``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetGatewayPortVlan1`: OperationResponseOsgPortNetworkVO
+	fmt.Fprintf(os.Stdout, "Response from `GatewayAPI.GetGatewayPortVlan1`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**gatewayMac** | **string** | Gateway MAC address, like AA-BB-CC-DD-EE-FF | 
+**networkId** | **string** | Network ID | 
+**vlan** | **int32** | VLAN ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetGatewayPortVlan1Request struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+
+
+
+### Return type
+
+[**OperationResponseOsgPortNetworkVO**](OperationResponseOsgPortNetworkVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## GetGeneralConfig1
 
 > OperationResponseGatewayGeneralConfig GetGeneralConfig1(ctx, omadacId, siteId, gatewayMac).Execute()
@@ -900,11 +1051,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetGridDhcpUserList1
+## GetGridArpTable
 
-> OperationResponseOsgDhcpUserGridVOOsgDhcpUserVO GetGridDhcpUserList1(ctx, omadacId, siteId, gatewayMac).Page(page).PageSize(pageSize).Execute()
+> OperationResponseArpTableGridVOArpEntryVO GetGridArpTable(ctx, omadacId, siteId, gatewayMac).Page(page).PageSize(pageSize).Execute()
 
-Get gateway dhcp user list
+Get ARP table from gateway
 
 
 
@@ -924,8 +1075,88 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	gatewayMac := "gatewayMac_example" // string | Gateway MAC address, like AA-BB-CC-DD-EE-FF
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–100. Defaults to 20. (optional) (default to 20)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.GatewayAPI.GetGridArpTable(context.Background(), omadacId, siteId, gatewayMac).Page(page).PageSize(pageSize).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `GatewayAPI.GetGridArpTable``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetGridArpTable`: OperationResponseArpTableGridVOArpEntryVO
+	fmt.Fprintf(os.Stdout, "Response from `GatewayAPI.GetGridArpTable`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**gatewayMac** | **string** | Gateway MAC address, like AA-BB-CC-DD-EE-FF | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetGridArpTableRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–100. Defaults to 20. | [default to 20]
+
+### Return type
+
+[**OperationResponseArpTableGridVOArpEntryVO**](OperationResponseArpTableGridVOArpEntryVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetGridDhcpUserList1
+
+> OperationResponseOsgDhcpUserGridVOOsgDhcpUserVO GetGridDhcpUserList1(ctx, omadacId, siteId, gatewayMac).Page(page).PageSize(pageSize).Execute()
+
+Get gateway DHCP user list
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	gatewayMac := "gatewayMac_example" // string | Gateway MAC address, like AA-BB-CC-DD-EE-FF
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–100. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -959,8 +1190,8 @@ Name | Type | Description  | Notes
 
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–100. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -984,7 +1215,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseIpv6ForIpptOpenApiVO GetIpptLanIpv6(ctx, omadacId, siteId, gatewayMac).Execute()
 
-Get lan ipv6 config for ippt
+Get LAN IPv6 config for ippt
 
 
 
@@ -1003,7 +1234,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	gatewayMac := "gatewayMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
+	gatewayMac := "gatewayMac_example" // string | Gateway MAC address, like AA-BB-CC-DD-EE-FF
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1025,7 +1256,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**gatewayMac** | **string** | Device MAC address, like AA-BB-CC-DD-EE-FF | 
+**gatewayMac** | **string** | Gateway MAC address, like AA-BB-CC-DD-EE-FF | 
 
 ### Other Parameters
 
@@ -1060,7 +1291,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseListLanStatus GetLanStatus(ctx, omadacId, siteId, gatewayMac).Execute()
 
-Get gateway lan status
+Get gateway LAN status
 
 
 
@@ -1210,7 +1441,7 @@ Name | Type | Description  | Notes
 
 ## GetPorts
 
-> OperationResponseGatewayPortInfos GetPorts(ctx, omadacId, siteId, gatewayMac).Execute()
+> OperationResponseListOsgPortInfoVO GetPorts(ctx, omadacId, siteId, gatewayMac).Execute()
 
 Get gateway ports
 
@@ -1240,7 +1471,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `GatewayAPI.GetPorts``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetPorts`: OperationResponseGatewayPortInfos
+	// response from `GetPorts`: OperationResponseListOsgPortInfoVO
 	fmt.Fprintf(os.Stdout, "Response from `GatewayAPI.GetPorts`: %v\n", resp)
 }
 ```
@@ -1268,7 +1499,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**OperationResponseGatewayPortInfos**](OperationResponseGatewayPortInfos.md)
+[**OperationResponseListOsgPortInfoVO**](OperationResponseListOsgPortInfoVO.md)
 
 ### Authorization
 
@@ -1364,7 +1595,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseGridVOGatewayInfos GetSpecifiedGatewayInfos(ctx, omadacId).Page(page).PageSize(pageSize).Execute()
 
-Get global gateways wan status
+Get global gateways WAN status
 
 
 
@@ -1382,8 +1613,8 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–100. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1413,8 +1644,8 @@ Other parameters are passed through a pointer to a apiGetSpecifiedGatewayInfosRe
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–100. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -1514,7 +1745,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseListGatewayWanStatusEntity GetWanStatus(ctx, omadacId, siteId, gatewayMac).Execute()
 
-Get gateway wan status
+Get gateway WAN status
 
 
 
@@ -1590,7 +1821,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult IspUpgrade(ctx, omadacId, siteId, gatewayMac).GatewayIspUpgrade(gatewayIspUpgrade).Execute()
 
-Upgrade isp
+Upgrade ISP
 
 
 
@@ -2292,7 +2523,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult ModifyIpptLanIpv6(ctx, omadacId, siteId, gatewayMac).Ipv6ForIpptOpenApiVO(ipv6ForIpptOpenApiVO).Execute()
 
-Modify lan ipv6 config for ippt
+Modify LAN IPv6 config for ippt
 
 
 
@@ -2366,168 +2597,6 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## ModifyOsgConfigForMsp
-
-> OperationResponseWithoutResult ModifyOsgConfigForMsp(ctx, mspId, customerId, siteId, gatewayMac).GatewayOsgMspConfig(gatewayOsgMspConfig).Execute()
-
-Modify gateway config for msp
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
-)
-
-func main() {
-	mspId := "mspId_example" // string | MSP ID
-	customerId := "customerId_example" // string | Customer ID
-	siteId := "siteId_example" // string | Site ID
-	gatewayMac := "gatewayMac_example" // string | Gateway MAC address, like AA-BB-CC-DD-EE-FF
-	gatewayOsgMspConfig := *openapiclient.NewGatewayOsgMspConfig() // GatewayOsgMspConfig | 
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.GatewayAPI.ModifyOsgConfigForMsp(context.Background(), mspId, customerId, siteId, gatewayMac).GatewayOsgMspConfig(gatewayOsgMspConfig).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `GatewayAPI.ModifyOsgConfigForMsp``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `ModifyOsgConfigForMsp`: OperationResponseWithoutResult
-	fmt.Fprintf(os.Stdout, "Response from `GatewayAPI.ModifyOsgConfigForMsp`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**mspId** | **string** | MSP ID | 
-**customerId** | **string** | Customer ID | 
-**siteId** | **string** | Site ID | 
-**gatewayMac** | **string** | Gateway MAC address, like AA-BB-CC-DD-EE-FF | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiModifyOsgConfigForMspRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
-
-
-
- **gatewayOsgMspConfig** | [**GatewayOsgMspConfig**](GatewayOsgMspConfig.md) |  | 
-
-### Return type
-
-[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
-
-### Authorization
-
-[AccessToken](../README.md#accesstoken)
-
-### HTTP request headers
-
-- **Content-Type**: application/json
-- **Accept**: */*
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## ModifyOsgConfigGeneralForMsp
-
-> OperationResponseWithoutResult ModifyOsgConfigGeneralForMsp(ctx, mspId, customerId, siteId, gatewayMac).GatewayMspConfigGeneral(gatewayMspConfigGeneral).Execute()
-
-Modify general gateway config for msp
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
-)
-
-func main() {
-	mspId := "mspId_example" // string | MSP ID
-	customerId := "customerId_example" // string | Customer ID
-	siteId := "siteId_example" // string | Site ID
-	gatewayMac := "gatewayMac_example" // string | Gateway MAC address, like AA-BB-CC-DD-EE-FF
-	gatewayMspConfigGeneral := *openapiclient.NewGatewayMspConfigGeneral() // GatewayMspConfigGeneral | 
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.GatewayAPI.ModifyOsgConfigGeneralForMsp(context.Background(), mspId, customerId, siteId, gatewayMac).GatewayMspConfigGeneral(gatewayMspConfigGeneral).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `GatewayAPI.ModifyOsgConfigGeneralForMsp``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `ModifyOsgConfigGeneralForMsp`: OperationResponseWithoutResult
-	fmt.Fprintf(os.Stdout, "Response from `GatewayAPI.ModifyOsgConfigGeneralForMsp`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**mspId** | **string** | MSP ID | 
-**customerId** | **string** | Customer ID | 
-**siteId** | **string** | Site ID | 
-**gatewayMac** | **string** | Gateway MAC address, like AA-BB-CC-DD-EE-FF | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiModifyOsgConfigGeneralForMspRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
-
-
-
- **gatewayMspConfigGeneral** | [**GatewayMspConfigGeneral**](GatewayMspConfigGeneral.md) |  | 
-
-### Return type
-
-[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
-
-### Authorization
-
-[AccessToken](../README.md#accesstoken)
-
-### HTTP request headers
-
-- **Content-Type**: application/json
-- **Accept**: */*
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
 ## ModifyPortConfig1
 
 > OperationResponseGatewayPortSettingConfig ModifyPortConfig1(ctx, omadacId, siteId, gatewayMac, port).GatewayPortSettingConfig(gatewayPortSettingConfig).Execute()
@@ -2552,7 +2621,7 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	gatewayMac := "gatewayMac_example" // string | Gateway MAC address, like AA-BB-CC-DD-EE-FF
-	port := "port_example" // string | Gateway port number
+	port := "port_example" // string | Port ID
 	gatewayPortSettingConfig := *openapiclient.NewGatewayPortSettingConfig() // GatewayPortSettingConfig | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -2576,7 +2645,7 @@ Name | Type | Description  | Notes
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
 **gatewayMac** | **string** | Gateway MAC address, like AA-BB-CC-DD-EE-FF | 
-**port** | **string** | Gateway port number | 
+**port** | **string** | Port ID | 
 
 ### Other Parameters
 
@@ -2613,7 +2682,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult ModifySshSettingByMac(ctx, omadacId, siteId, gatewayMac).SSHSetting(sSHSetting).Execute()
 
-Modify SSH setting by mac
+Modify SSH setting by MAC
 
 
 
@@ -2691,7 +2760,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult ModifySsidBasicConfig(ctx, omadacId, siteId, gatewayMac, ssidId).UpdateSsidBasicConfigForIpptOpenApiVO(updateSsidBasicConfigForIpptOpenApiVO).Execute()
 
-modify SSID basic config
+Modify SSID basic config
 
 
 
@@ -2772,7 +2841,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult ModifySsidMacFilterConfig(ctx, omadacId, siteId, gatewayMac, ssidId).UpdateSsidMacFilterOpenApiVO(updateSsidMacFilterOpenApiVO).Execute()
 
-Update SSID mac filter config
+Update SSID MAC filter config
 
 
 
@@ -2872,7 +2941,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	moveToSite := *openapiclient.NewMoveToSite() // MoveToSite | 
+	moveToSite := *openapiclient.NewMoveToSite("Site_example") // MoveToSite | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -2924,89 +2993,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## MspMoveToCustomer2
+## ReEnablePorts
 
-> OperationResponseWithoutResult MspMoveToCustomer2(ctx, mspId, customerId, siteId).MoveToCustomerOpenApiVO(moveToCustomerOpenApiVO).Execute()
+> OperationResponseOperationResponseWithoutResult ReEnablePorts(ctx, omadacId, siteId, gatewayMac).Execute()
 
-Move site to target customer
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
-)
-
-func main() {
-	mspId := "mspId_example" // string | MSP ID
-	customerId := "customerId_example" // string | Customer ID
-	siteId := "siteId_example" // string | Site ID
-	moveToCustomerOpenApiVO := *openapiclient.NewMoveToCustomerOpenApiVO("Customer_example") // MoveToCustomerOpenApiVO | 
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.GatewayAPI.MspMoveToCustomer2(context.Background(), mspId, customerId, siteId).MoveToCustomerOpenApiVO(moveToCustomerOpenApiVO).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `GatewayAPI.MspMoveToCustomer2``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `MspMoveToCustomer2`: OperationResponseWithoutResult
-	fmt.Fprintf(os.Stdout, "Response from `GatewayAPI.MspMoveToCustomer2`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**mspId** | **string** | MSP ID | 
-**customerId** | **string** | Customer ID | 
-**siteId** | **string** | Site ID | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiMspMoveToCustomer2Request struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
-
-
- **moveToCustomerOpenApiVO** | [**MoveToCustomerOpenApiVO**](MoveToCustomerOpenApiVO.md) |  | 
-
-### Return type
-
-[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
-
-### Authorization
-
-[AccessToken](../README.md#accesstoken)
-
-### HTTP request headers
-
-- **Content-Type**: application/json
-- **Accept**: */*
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## RecoveryPoePort
-
-> OperationResponseOperationResponseWithoutResult RecoveryPoePort(ctx, omadacId, siteId, gatewayMac, port).Execute()
-
-Recovery gateway poe port
+Re-enable gateway port
 
 
 
@@ -3026,7 +3017,83 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	gatewayMac := "gatewayMac_example" // string | Gateway MAC address, like AA-BB-CC-DD-EE-FF
-	port := "port_example" // string | Gateway port number
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.GatewayAPI.ReEnablePorts(context.Background(), omadacId, siteId, gatewayMac).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `GatewayAPI.ReEnablePorts``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ReEnablePorts`: OperationResponseOperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `GatewayAPI.ReEnablePorts`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**gatewayMac** | **string** | Gateway MAC address, like AA-BB-CC-DD-EE-FF | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiReEnablePortsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+
+### Return type
+
+[**OperationResponseOperationResponseWithoutResult**](OperationResponseOperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## RecoveryPoePort
+
+> OperationResponseOperationResponseWithoutResult RecoveryPoePort(ctx, omadacId, siteId, gatewayMac, port).Execute()
+
+Recovery gateway PoE port
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	gatewayMac := "gatewayMac_example" // string | Gateway MAC address, like AA-BB-CC-DD-EE-FF
+	port := "port_example" // string | Port ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -3049,7 +3116,7 @@ Name | Type | Description  | Notes
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
 **gatewayMac** | **string** | Gateway MAC address, like AA-BB-CC-DD-EE-FF | 
-**port** | **string** | Gateway port number | 
+**port** | **string** | Port ID | 
 
 ### Other Parameters
 
@@ -3083,9 +3150,9 @@ Name | Type | Description  | Notes
 
 ## UploadIspFile
 
-> OperationResponseWithoutResult UploadIspFile(ctx, omadacId, siteId, gatewayMac).UploadSSLKeyRequest(uploadSSLKeyRequest).Execute()
+> OperationResponseWithoutResult UploadIspFile(ctx, omadacId, siteId, gatewayMac).File(file).Execute()
 
-Upload isp upgrade file
+Upload ISP upgrade file
 
 
 
@@ -3105,11 +3172,11 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	gatewayMac := "gatewayMac_example" // string | Gateway MAC address, like AA-BB-CC-DD-EE-FF
-	uploadSSLKeyRequest := *openapiclient.NewUploadSSLKeyRequest("TODO") // UploadSSLKeyRequest |  (optional)
+	file := os.NewFile(1234, "some_file") // *os.File | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.GatewayAPI.UploadIspFile(context.Background(), omadacId, siteId, gatewayMac).UploadSSLKeyRequest(uploadSSLKeyRequest).Execute()
+	resp, r, err := apiClient.GatewayAPI.UploadIspFile(context.Background(), omadacId, siteId, gatewayMac).File(file).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `GatewayAPI.UploadIspFile``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -3139,7 +3206,7 @@ Name | Type | Description  | Notes
 
 
 
- **uploadSSLKeyRequest** | [**UploadSSLKeyRequest**](UploadSSLKeyRequest.md) |  | 
+ **file** | ***os.File** |  | 
 
 ### Return type
 
@@ -3151,7 +3218,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: application/json
+- **Content-Type**: multipart/form-data
 - **Accept**: */*
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

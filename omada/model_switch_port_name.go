@@ -21,7 +21,7 @@ var _ MappedNullable = &SwitchPortName{}
 
 // SwitchPortName struct for SwitchPortName
 type SwitchPortName struct {
-	// Name should contain 1 to 128 characters.
+	// Name should contain 1 to 128 characters, without leading or trailing spaces. It cannot contain ? or \", cannot start with +, @, = or -, and cannot contain emoji characters.
 	Name string `json:"name"`
 }
 

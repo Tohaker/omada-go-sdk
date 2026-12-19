@@ -4,19 +4,26 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**DeviceName** | Pointer to **string** |  | [optional] 
-**Duplex** | Pointer to **int32** |  | [optional] 
-**Ip** | Pointer to **string** |  | [optional] 
-**Mac** | Pointer to **string** |  | [optional] 
-**Model** | Pointer to **string** |  | [optional] 
-**ModelVersion** | Pointer to **string** |  | [optional] 
-**Name** | Pointer to **string** |  | [optional] 
-**Port** | Pointer to **int32** |  | [optional] 
-**Speed** | Pointer to **int32** |  | [optional] 
-**StackId** | Pointer to **string** |  | [optional] 
-**StackName** | Pointer to **string** |  | [optional] 
-**Type** | Pointer to **string** |  | [optional] 
-**Wireless** | Pointer to **bool** |  | [optional] 
+**DataFromDb** | Pointer to **bool** | Whether VIGI device data is sourced from the database. | [optional] 
+**DeviceId** | Pointer to **int64** | VIGI device identifier. | [optional] 
+**DeviceName** | Pointer to **string** | Downlink device display name. | [optional] 
+**DeviceRole** | Pointer to **int32** | Downlink device role. 0: topology, 1: client. | [optional] 
+**DownBytes** | Pointer to **int64** | Real-time total downstream traffic. | [optional] 
+**Duplex** | Pointer to **int32** | Downlink port duplex mode. | [optional] 
+**Ip** | Pointer to **string** | Downlink device IP address. | [optional] 
+**Ipv6List** | Pointer to **[]string** | Downlink device IPv6 addresses. | [optional] 
+**Mac** | Pointer to **string** | Downlink device MAC address. | [optional] 
+**Model** | Pointer to **string** | Downlink device model. | [optional] 
+**ModelVersion** | Pointer to **string** | Downlink device model version. | [optional] 
+**Name** | Pointer to **string** | Downlink device name. | [optional] 
+**Port** | Pointer to **int32** | Port Id. | [optional] 
+**Rssi** | Pointer to **int32** | Rssi. | [optional] 
+**Speed** | Pointer to **int32** | Downlink port speed. | [optional] 
+**StackId** | Pointer to **string** | Stack identifier. | [optional] 
+**StackName** | Pointer to **string** | Stack name. | [optional] 
+**Type** | Pointer to **string** | Downlink device type. | [optional] 
+**UpBytes** | Pointer to **int64** | Real-time total upstream traffic. | [optional] 
+**Wireless** | Pointer to **bool** | Whether the downlink AP is wireless. | [optional] 
 
 ## Methods
 
@@ -36,6 +43,56 @@ will change when the set of required properties is changed
 NewOsgDownLinkVOWithDefaults instantiates a new OsgDownLinkVO object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetDataFromDb
+
+`func (o *OsgDownLinkVO) GetDataFromDb() bool`
+
+GetDataFromDb returns the DataFromDb field if non-nil, zero value otherwise.
+
+### GetDataFromDbOk
+
+`func (o *OsgDownLinkVO) GetDataFromDbOk() (*bool, bool)`
+
+GetDataFromDbOk returns a tuple with the DataFromDb field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDataFromDb
+
+`func (o *OsgDownLinkVO) SetDataFromDb(v bool)`
+
+SetDataFromDb sets DataFromDb field to given value.
+
+### HasDataFromDb
+
+`func (o *OsgDownLinkVO) HasDataFromDb() bool`
+
+HasDataFromDb returns a boolean if a field has been set.
+
+### GetDeviceId
+
+`func (o *OsgDownLinkVO) GetDeviceId() int64`
+
+GetDeviceId returns the DeviceId field if non-nil, zero value otherwise.
+
+### GetDeviceIdOk
+
+`func (o *OsgDownLinkVO) GetDeviceIdOk() (*int64, bool)`
+
+GetDeviceIdOk returns a tuple with the DeviceId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDeviceId
+
+`func (o *OsgDownLinkVO) SetDeviceId(v int64)`
+
+SetDeviceId sets DeviceId field to given value.
+
+### HasDeviceId
+
+`func (o *OsgDownLinkVO) HasDeviceId() bool`
+
+HasDeviceId returns a boolean if a field has been set.
 
 ### GetDeviceName
 
@@ -61,6 +118,56 @@ SetDeviceName sets DeviceName field to given value.
 `func (o *OsgDownLinkVO) HasDeviceName() bool`
 
 HasDeviceName returns a boolean if a field has been set.
+
+### GetDeviceRole
+
+`func (o *OsgDownLinkVO) GetDeviceRole() int32`
+
+GetDeviceRole returns the DeviceRole field if non-nil, zero value otherwise.
+
+### GetDeviceRoleOk
+
+`func (o *OsgDownLinkVO) GetDeviceRoleOk() (*int32, bool)`
+
+GetDeviceRoleOk returns a tuple with the DeviceRole field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDeviceRole
+
+`func (o *OsgDownLinkVO) SetDeviceRole(v int32)`
+
+SetDeviceRole sets DeviceRole field to given value.
+
+### HasDeviceRole
+
+`func (o *OsgDownLinkVO) HasDeviceRole() bool`
+
+HasDeviceRole returns a boolean if a field has been set.
+
+### GetDownBytes
+
+`func (o *OsgDownLinkVO) GetDownBytes() int64`
+
+GetDownBytes returns the DownBytes field if non-nil, zero value otherwise.
+
+### GetDownBytesOk
+
+`func (o *OsgDownLinkVO) GetDownBytesOk() (*int64, bool)`
+
+GetDownBytesOk returns a tuple with the DownBytes field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDownBytes
+
+`func (o *OsgDownLinkVO) SetDownBytes(v int64)`
+
+SetDownBytes sets DownBytes field to given value.
+
+### HasDownBytes
+
+`func (o *OsgDownLinkVO) HasDownBytes() bool`
+
+HasDownBytes returns a boolean if a field has been set.
 
 ### GetDuplex
 
@@ -111,6 +218,31 @@ SetIp sets Ip field to given value.
 `func (o *OsgDownLinkVO) HasIp() bool`
 
 HasIp returns a boolean if a field has been set.
+
+### GetIpv6List
+
+`func (o *OsgDownLinkVO) GetIpv6List() []string`
+
+GetIpv6List returns the Ipv6List field if non-nil, zero value otherwise.
+
+### GetIpv6ListOk
+
+`func (o *OsgDownLinkVO) GetIpv6ListOk() (*[]string, bool)`
+
+GetIpv6ListOk returns a tuple with the Ipv6List field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIpv6List
+
+`func (o *OsgDownLinkVO) SetIpv6List(v []string)`
+
+SetIpv6List sets Ipv6List field to given value.
+
+### HasIpv6List
+
+`func (o *OsgDownLinkVO) HasIpv6List() bool`
+
+HasIpv6List returns a boolean if a field has been set.
 
 ### GetMac
 
@@ -237,6 +369,31 @@ SetPort sets Port field to given value.
 
 HasPort returns a boolean if a field has been set.
 
+### GetRssi
+
+`func (o *OsgDownLinkVO) GetRssi() int32`
+
+GetRssi returns the Rssi field if non-nil, zero value otherwise.
+
+### GetRssiOk
+
+`func (o *OsgDownLinkVO) GetRssiOk() (*int32, bool)`
+
+GetRssiOk returns a tuple with the Rssi field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRssi
+
+`func (o *OsgDownLinkVO) SetRssi(v int32)`
+
+SetRssi sets Rssi field to given value.
+
+### HasRssi
+
+`func (o *OsgDownLinkVO) HasRssi() bool`
+
+HasRssi returns a boolean if a field has been set.
+
 ### GetSpeed
 
 `func (o *OsgDownLinkVO) GetSpeed() int32`
@@ -336,6 +493,31 @@ SetType sets Type field to given value.
 `func (o *OsgDownLinkVO) HasType() bool`
 
 HasType returns a boolean if a field has been set.
+
+### GetUpBytes
+
+`func (o *OsgDownLinkVO) GetUpBytes() int64`
+
+GetUpBytes returns the UpBytes field if non-nil, zero value otherwise.
+
+### GetUpBytesOk
+
+`func (o *OsgDownLinkVO) GetUpBytesOk() (*int64, bool)`
+
+GetUpBytesOk returns a tuple with the UpBytes field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetUpBytes
+
+`func (o *OsgDownLinkVO) SetUpBytes(v int64)`
+
+SetUpBytes sets UpBytes field to given value.
+
+### HasUpBytes
+
+`func (o *OsgDownLinkVO) HasUpBytes() bool`
+
+HasUpBytes returns a boolean if a field has been set.
 
 ### GetWireless
 

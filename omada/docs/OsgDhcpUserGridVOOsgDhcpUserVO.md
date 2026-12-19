@@ -6,8 +6,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **CurrentPage** | Pointer to **int32** | Current page number. | [optional] 
 **CurrentSize** | Pointer to **int32** | Number of entries per page. | [optional] 
-**Data** | Pointer to [**[]OsgDhcpUserVO**](OsgDhcpUserVO.md) |  | [optional] 
-**NetNameToIdMap** | Pointer to **map[string]string** | Mapping between lan network name and lan network ID | [optional] 
+**Data** | Pointer to [**[]OsgDhcpUserVO**](OsgDhcpUserVO.md) | Items on the current page. | [optional] 
+**NetNameToIdMap** | Pointer to **map[string]string** | Mapping between LAN network name and LAN network ID. The map key is the LAN network name, and the map value is the LAN network ID. | [optional] 
 **TotalRows** | Pointer to **int64** | Total rows of all items. | [optional] 
 
 ## Methods

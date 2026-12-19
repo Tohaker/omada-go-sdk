@@ -17,7 +17,7 @@ import (
 // checks if the GemPortDeleteResultDTO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &GemPortDeleteResultDTO{}
 
-// GemPortDeleteResultDTO Device configuration information.If the type of data is 'Object',ignore this field
+// GemPortDeleteResultDTO struct for GemPortDeleteResultDTO
 type GemPortDeleteResultDTO struct {
 	// The list of Gem Port ID that failed to delete due to being in use.
 	GemPortsInUse []int32 `json:"gemPortsInUse,omitempty"`

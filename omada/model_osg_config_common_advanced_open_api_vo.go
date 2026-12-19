@@ -19,12 +19,16 @@ var _ MappedNullable = &OsgConfigCommonAdvancedOpenApiVO{}
 
 // OsgConfigCommonAdvancedOpenApiVO struct for OsgConfigCommonAdvancedOpenApiVO
 type OsgConfigCommonAdvancedOpenApiVO struct {
+	// Echo server domain name or IP address.
 	EchoServer *string `json:"echoServer,omitempty"`
+	// Enable or disable hardware offload.
 	HwOffloadEnable *bool `json:"hwOffloadEnable,omitempty"`
 	// Deprecated, filed lldpSetting is recommended
 	// Deprecated
 	LldpEnable *bool `json:"lldpEnable,omitempty"`
+	// LLDP setting should be a value as follows: 0: Off; 1: On; 2: Follow the site setting.
 	LldpSetting *int32 `json:"lldpSetting,omitempty"`
+	// Port PoE setting list.
 	PoeSettings []OsgPortPoeVO `json:"poeSettings,omitempty"`
 }
 

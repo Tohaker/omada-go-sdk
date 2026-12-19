@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **GroupSpeedCap** | Pointer to **[]int32** | Stack port aggregation group link speed capability | [optional] 
-**StandardPort** | Pointer to [**OswStandPortVO**](OswStandPortVO.md) |  | [optional] 
+**StandardPort** | Pointer to [**OswStandPortVO**](OswStandPortVO.md) | Standard Port | [optional] 
 
 ## Methods
 

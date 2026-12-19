@@ -19,6 +19,7 @@ var _ MappedNullable = &QueryBatchFullChannelDetectStatusVO{}
 
 // QueryBatchFullChannelDetectStatusVO struct for QueryBatchFullChannelDetectStatusVO
 type QueryBatchFullChannelDetectStatusVO struct {
+	// List of full channel detection task IDs
 	IdList []string `json:"idList,omitempty"`
 }
 

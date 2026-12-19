@@ -17,9 +17,9 @@ import (
 // checks if the ConnectScoreSubHealthInfoDetailVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ConnectScoreSubHealthInfoDetailVO{}
 
-// ConnectScoreSubHealthInfoDetailVO Connect score and status (wired clients only)
+// ConnectScoreSubHealthInfoDetailVO struct for ConnectScoreSubHealthInfoDetailVO
 type ConnectScoreSubHealthInfoDetailVO struct {
-	// Connect status of the wired client
+	// Wired client connection status. 1: Offline, 2: Online but no IP, 3: Online with IP but authentication failed, 4: Online.
 	ConnectStatus *int32 `json:"connectStatus,omitempty"`
 	// Incident information for this health dimension, null if no incidents
 	Incidents []AnomalyBriefCountVO `json:"incidents,omitempty"`

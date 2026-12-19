@@ -4,17 +4,17 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Blocked** | Pointer to **bool** | Blocked Connection Or Not | [optional] 
-**BlockedVlans** | Pointer to **string** | Blocked Vlans | [optional] 
-**Duplex** | Pointer to **int32** | Duplex | [optional] 
-**FiberOptic** | Pointer to **bool** | Whether The Device Is FiberOptic Or Not | [optional] 
-**LinkSpeed** | Pointer to **int32** | LinkSpeed | [optional] 
-**Port** | Pointer to [**WiredPortV3DTO**](WiredPortV3DTO.md) |  | [optional] 
-**RxDropPkts** | Pointer to **int64** | Rx Dropped Packets | [optional] 
-**RxErrPkts** | Pointer to **int64** | Rx Error Packets | [optional] 
-**TxDropPkts** | Pointer to **int64** | Tx Dropped Packets | [optional] 
-**TxErrPkts** | Pointer to **int64** | Tx Error Packets | [optional] 
-**UpLinkPort** | Pointer to [**WiredPortV3DTO**](WiredPortV3DTO.md) |  | [optional] 
+**Blocked** | Pointer to **bool** | Whether the uplink connection is blocked, for MLAG or VRRP scenarios. | [optional] 
+**BlockedVlans** | Pointer to **string** | VLANs blocked on the uplink connection, for MLAG or VRRP scenarios. | [optional] 
+**Duplex** | Pointer to **int32** | Duplex mode: 1 for half duplex and 2 for full duplex. | [optional] 
+**FiberOptic** | Pointer to **bool** | Whether the device uses a fiber-optic connection. | [optional] 
+**LinkSpeed** | Pointer to **int32** | Negotiated link speed: 1 for 10 Mbps, 2 for 100 Mbps, 3 for 1000 Mbps, and 4 for 10 Gbps. | [optional] 
+**Port** | Pointer to [**WiredPortV3DTO**](WiredPortV3DTO.md) | Port information for the device&#39;s uplink. | [optional] 
+**RxDropPkts** | Pointer to **int64** | Number of packets dropped on receive. | [optional] 
+**RxErrPkts** | Pointer to **int64** | Number of packets with receive errors. | [optional] 
+**TxDropPkts** | Pointer to **int64** | Number of packets dropped on transmit. | [optional] 
+**TxErrPkts** | Pointer to **int64** | Number of packets with transmit errors. | [optional] 
+**UpLinkPort** | Pointer to [**WiredPortV3DTO**](WiredPortV3DTO.md) | Port information for the uplink device&#39;s downlink. | [optional] 
 
 ## Methods
 

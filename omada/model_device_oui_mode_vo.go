@@ -21,17 +21,29 @@ var _ MappedNullable = &DeviceOuiModeVO{}
 
 // DeviceOuiModeVO struct for DeviceOuiModeVO
 type DeviceOuiModeVO struct {
+	// The MAC address of the device. For a stack device, it is the MAC address of the master device.
 	DeviceMac string `json:"deviceMac"`
+	// The name of the device.
 	DeviceName *string `json:"deviceName,omitempty"`
+	// The detailed information of the selected LAGs of the device.
 	LagInfo []LagInfoVO `json:"lagInfo,omitempty"`
+	// The list of selected LAG IDs of the device.
 	LagList []int32 `json:"lagList,omitempty"`
+	// The list of selected LAN ports of the device.
 	LanList []string `json:"lanList,omitempty"`
+	// The model of the device.
 	Model *string `json:"model,omitempty"`
+	// The model version of the device.
 	ModelVersion *string `json:"modelVersion,omitempty"`
+	// The list of selected port numbers of the device.
 	PortList []int32 `json:"portList,omitempty"`
+	// The ID of the stack. Only valid when the device is a stack.
 	StackId *string `json:"stackId,omitempty"`
+	// The name of the stack. Only valid when the device is a stack.
 	StackName *string `json:"stackName,omitempty"`
+	// The list of selected ports of the stack device.
 	StackPortList []string `json:"stackPortList,omitempty"`
+	// The type of the device. It should be a value as follows: stack; switch
 	Type *string `json:"type,omitempty"`
 }
 

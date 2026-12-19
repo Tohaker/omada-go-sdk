@@ -19,7 +19,7 @@ import (
 // checks if the CustomRateLimitOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &CustomRateLimitOpenApiVO{}
 
-// CustomRateLimitOpenApiVO Custom configuration rate limit.
+// CustomRateLimitOpenApiVO struct for CustomRateLimitOpenApiVO
 type CustomRateLimitOpenApiVO struct {
 	// Downlink speed limit in Kbps. The value of limit should be within the range of 0–10485760(Kbps).
 	DownLimit *int64 `json:"downLimit,omitempty"`

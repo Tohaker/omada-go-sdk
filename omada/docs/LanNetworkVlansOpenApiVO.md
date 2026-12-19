@@ -4,7 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**LanNetworkId** | Pointer to **string** | Lan network ID. | [optional] 
+**Id** | Pointer to **string** | Lan network ID. | [optional] 
+**LanNetworkId** | Pointer to **string** | Lan network ID. This field will be removed in a future release; use id instead. | [optional] 
 **Vlan** | Pointer to **int32** | Created vlan in site. Valid range is from 2 to 4090 in \&quot;Oui based vlan\&quot;. | [optional] 
 
 ## Methods
@@ -25,6 +26,31 @@ will change when the set of required properties is changed
 NewLanNetworkVlansOpenApiVOWithDefaults instantiates a new LanNetworkVlansOpenApiVO object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetId
+
+`func (o *LanNetworkVlansOpenApiVO) GetId() string`
+
+GetId returns the Id field if non-nil, zero value otherwise.
+
+### GetIdOk
+
+`func (o *LanNetworkVlansOpenApiVO) GetIdOk() (*string, bool)`
+
+GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetId
+
+`func (o *LanNetworkVlansOpenApiVO) SetId(v string)`
+
+SetId sets Id field to given value.
+
+### HasId
+
+`func (o *LanNetworkVlansOpenApiVO) HasId() bool`
+
+HasId returns a boolean if a field has been set.
 
 ### GetLanNetworkId
 

@@ -37,7 +37,9 @@ type LteWanPortSettingConfigOpenApiVO struct {
 	DataRoaming bool `json:"dataRoaming"`
 	// Second SIM card's data roaming
 	DataRoaming2 *bool `json:"dataRoaming2,omitempty"`
+	// First SIM card's dial-up setting
 	DialupSetting DialupSettingOpenApiVO `json:"dialupSetting"`
+	// Second SIM card's dial-up setting
 	DialupSetting2 *DialupSettingOpenApiVO `json:"dialupSetting2,omitempty"`
 	// First SIM card's failoverTimeout. Set the dial-up timeout (100 to 3552 seconds). If the connection is not successfully established within the specified time, the gateway will use the other SIM card to connect to the internet.
 	FailoverTimeout *int32 `json:"failoverTimeout,omitempty"`

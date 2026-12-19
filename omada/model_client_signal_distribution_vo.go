@@ -19,10 +19,15 @@ var _ MappedNullable = &ClientSignalDistributionVO{}
 
 // ClientSignalDistributionVO struct for ClientSignalDistributionVO
 type ClientSignalDistributionVO struct {
+	// Client signal distribution statistics for RSSI from -65 dBm inclusive to -55 dBm exclusive.
 	AverageSignal *ClientDistributionVO `json:"averageSignal,omitempty"`
+	// Client signal distribution statistics for RSSI of -72 dBm or lower.
 	PoorSignal *ClientDistributionVO `json:"poorSignal,omitempty"`
+	// Client signal distribution statistics for RSSI from -55 dBm inclusive to -45 dBm exclusive.
 	StableSignal *ClientDistributionVO `json:"stableSignal,omitempty"`
+	// Client signal distribution statistics for RSSI of -45 dBm or higher.
 	StrongSignal *ClientDistributionVO `json:"strongSignal,omitempty"`
+	// Client signal distribution statistics for RSSI above -72 dBm and below -65 dBm.
 	WeakSignal *ClientDistributionVO `json:"weakSignal,omitempty"`
 }
 

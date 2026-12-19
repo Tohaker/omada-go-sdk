@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CustomDayMode** | Pointer to [**CustomDayModeOpenApiVO**](CustomDayModeOpenApiVO.md) |  | [optional] 
+**CustomDayMode** | Pointer to [**CustomDayModeOpenApiVO**](CustomDayModeOpenApiVO.md) | Time range profile custom day mode, this field is required when parameter [dayMode] is 3. | [optional] 
 **DayMode** | **int32** | Time range profile day mode; It should be a value as follows: 0: Every Day, 1: Weekday, 2: Weekend, 3: Customized | 
 **Name** | **string** | Time range profile name should contain 1 to 64 characters. | 
 **TimeList** | [**[]ScheduleTimeOpenApiVO**](ScheduleTimeOpenApiVO.md) | Time range profile schedule time config | 

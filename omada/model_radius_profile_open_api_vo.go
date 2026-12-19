@@ -35,9 +35,11 @@ type RadiusProfileOpenApiVO struct {
 	CustomIp *string `json:"customIp,omitempty"`
 	// Domain enable status
 	DomainEnable *bool `json:"domainEnable,omitempty"`
+	// Radius profile ID, unified primary ID
+	Id *string `json:"id,omitempty"`
 	// When radius accounting enables, interval update enable status
 	InterimUpdateEnable *bool `json:"interimUpdateEnable,omitempty"`
-	// When interval update enables, interval update duration
+	// When interval update enables, interval update duration. Unit: second.
 	InterimUpdateInterval *int32 `json:"interimUpdateInterval,omitempty"`
 	// Built-in RADIUS server IP type, 0: auto，1: custom, valid when parameter [builtInServer] is true
 	IpType *int32 `json:"ipType,omitempty"`
@@ -45,7 +47,8 @@ type RadiusProfileOpenApiVO struct {
 	Name *string `json:"name,omitempty"`
 	// Radius accounting enable status
 	RadiusAccountingEnable *bool `json:"radiusAccountingEnable,omitempty"`
-	// Radius profile ID
+	// Radius profile ID, kept for backward compatibility and equivalent to id. This field will be removed in a future release; use id instead.
+	// Deprecated
 	RadiusProfileId *string `json:"radiusProfileId,omitempty"`
 	// Message-Authenticator enable status
 	RequireMessageAuthenticator *bool `json:"requireMessageAuthenticator,omitempty"`
@@ -330,6 +333,38 @@ func (o *RadiusProfileOpenApiVO) SetDomainEnable(v bool) {
 	o.DomainEnable = &v
 }
 
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *RadiusProfileOpenApiVO) GetId() string {
+	if o == nil || IsNil(o.Id) {
+		var ret string
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RadiusProfileOpenApiVO) GetIdOk() (*string, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *RadiusProfileOpenApiVO) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given string and assigns it to the Id field.
+func (o *RadiusProfileOpenApiVO) SetId(v string) {
+	o.Id = &v
+}
+
 // GetInterimUpdateEnable returns the InterimUpdateEnable field value if set, zero value otherwise.
 func (o *RadiusProfileOpenApiVO) GetInterimUpdateEnable() bool {
 	if o == nil || IsNil(o.InterimUpdateEnable) {
@@ -491,6 +526,7 @@ func (o *RadiusProfileOpenApiVO) SetRadiusAccountingEnable(v bool) {
 }
 
 // GetRadiusProfileId returns the RadiusProfileId field value if set, zero value otherwise.
+// Deprecated
 func (o *RadiusProfileOpenApiVO) GetRadiusProfileId() string {
 	if o == nil || IsNil(o.RadiusProfileId) {
 		var ret string
@@ -501,6 +537,7 @@ func (o *RadiusProfileOpenApiVO) GetRadiusProfileId() string {
 
 // GetRadiusProfileIdOk returns a tuple with the RadiusProfileId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *RadiusProfileOpenApiVO) GetRadiusProfileIdOk() (*string, bool) {
 	if o == nil || IsNil(o.RadiusProfileId) {
 		return nil, false
@@ -518,6 +555,7 @@ func (o *RadiusProfileOpenApiVO) HasRadiusProfileId() bool {
 }
 
 // SetRadiusProfileId gets a reference to the given string and assigns it to the RadiusProfileId field.
+// Deprecated
 func (o *RadiusProfileOpenApiVO) SetRadiusProfileId(v string) {
 	o.RadiusProfileId = &v
 }
@@ -683,6 +721,9 @@ func (o RadiusProfileOpenApiVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.DomainEnable) {
 		toSerialize["domainEnable"] = o.DomainEnable
+	}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
 	}
 	if !IsNil(o.InterimUpdateEnable) {
 		toSerialize["interimUpdateEnable"] = o.InterimUpdateEnable

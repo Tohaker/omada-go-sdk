@@ -19,7 +19,7 @@ import (
 // checks if the ImportedPortalPageOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ImportedPortalPageOpenApiVO{}
 
-// ImportedPortalPageOpenApiVO Imported portal page, required when parameter [pageType] is 2
+// ImportedPortalPageOpenApiVO struct for ImportedPortalPageOpenApiVO
 type ImportedPortalPageOpenApiVO struct {
 	// Imported portal page ID. Imported portal page can be uploaded using 'Import portal page' interface 
 	Id string `json:"id"`

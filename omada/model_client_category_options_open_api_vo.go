@@ -17,7 +17,7 @@ import (
 // checks if the ClientCategoryOptionsOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ClientCategoryOptionsOpenApiVO{}
 
-// ClientCategoryOptionsOpenApiVO Type list of clients.
+// ClientCategoryOptionsOpenApiVO struct for ClientCategoryOptionsOpenApiVO
 type ClientCategoryOptionsOpenApiVO struct {
 	// Name of client category.
 	Category *string `json:"category,omitempty"`

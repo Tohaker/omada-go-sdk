@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**LastUpdateTime** | Pointer to **int64** | Last Update Time | [optional] 
+**LastUpdateTime** | Pointer to **int64** | Last Update Time. Unit: second. | [optional] 
 **SiteId** | Pointer to **string** | Site ID | [optional] 
 **TopologyEdges** | Pointer to [**[]TopologyOpenApiEdgeVO**](TopologyOpenApiEdgeVO.md) | Topology Edges | [optional] 
 **TopologyNodes** | Pointer to [**[]TopologyOpenApiNodeVO**](TopologyOpenApiNodeVO.md) | Topology Nodes | [optional] 

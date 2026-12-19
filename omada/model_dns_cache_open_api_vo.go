@@ -21,7 +21,7 @@ var _ MappedNullable = &DnsCacheOpenApiVO{}
 type DnsCacheOpenApiVO struct {
 	// Whether to enable DNS Cache. Options: 'true' or 'false'.
 	Enable *bool `json:"enable,omitempty"`
-	// TTL should be within the range of 1 or 86400.
+	// TTL should be within the range of 1-86400.
 	Ttl *int32 `json:"ttl,omitempty"`
 }
 

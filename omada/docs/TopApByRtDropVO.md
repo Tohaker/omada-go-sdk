@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**TopApByDrop** | Pointer to [**[]TopModelBaseVO**](TopModelBaseVO.md) |  | [optional] 
-**TopApByRt** | Pointer to [**[]TopModelBaseVO**](TopModelBaseVO.md) |  | [optional] 
+**TopApByDrop** | Pointer to [**[]TopModelBaseVO**](TopModelBaseVO.md) | Top APs by drop rate | [optional] 
+**TopApByRt** | Pointer to [**[]TopModelBaseVO**](TopModelBaseVO.md) | Top APs by retry rate | [optional] 
 
 ## Methods
 

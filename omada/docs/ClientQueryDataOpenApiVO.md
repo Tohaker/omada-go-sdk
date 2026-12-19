@@ -4,18 +4,18 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Filters** | Pointer to [**ClientQueryFiltersOpenApiVO**](ClientQueryFiltersOpenApiVO.md) |  | [optional] 
-**Page** | **int32** | Start from 1. | 
-**PageSize** | **int32** | It should be within the range of 1–1000. | 
+**Filters** | Pointer to [**ClientQueryFiltersOpenApiVO**](ClientQueryFiltersOpenApiVO.md) | Filters of the query. | [optional] 
+**Page** | Pointer to **int32** | Start from 1. Defaults to 1. | [optional] [default to 1]
+**PageSize** | Pointer to **int32** | It should be within the range of 1–1000. Defaults to 20. | [optional] [default to 20]
 **Scope** | Pointer to **int32** | Scope of clients to query, 0: all, 1: online(default), 2:offline, 3:blocked. | [optional] 
 **SearchKey** | Pointer to **string** | Fuzzy query parameters, support field name, mac, ip. | [optional] 
-**Sorts** | Pointer to **map[string]string** | Sort rule, key: sort field, value: sort direction, value parameter may be one of asc or desc.Optional parameter. | [optional] 
+**Sorts** | Pointer to **map[string]string** | Sort rules in key/value form. The map key is a sortable field name, and the map value is the sort direction (asc or desc). | [optional] 
 
 ## Methods
 
 ### NewClientQueryDataOpenApiVO
 
-`func NewClientQueryDataOpenApiVO(page int32, pageSize int32, ) *ClientQueryDataOpenApiVO`
+`func NewClientQueryDataOpenApiVO() *ClientQueryDataOpenApiVO`
 
 NewClientQueryDataOpenApiVO instantiates a new ClientQueryDataOpenApiVO object
 This constructor will assign default values to properties that have it defined,
@@ -74,6 +74,11 @@ and a boolean to check if the value has been set.
 
 SetPage sets Page field to given value.
 
+### HasPage
+
+`func (o *ClientQueryDataOpenApiVO) HasPage() bool`
+
+HasPage returns a boolean if a field has been set.
 
 ### GetPageSize
 
@@ -94,6 +99,11 @@ and a boolean to check if the value has been set.
 
 SetPageSize sets PageSize field to given value.
 
+### HasPageSize
+
+`func (o *ClientQueryDataOpenApiVO) HasPageSize() bool`
+
+HasPageSize returns a boolean if a field has been set.
 
 ### GetScope
 

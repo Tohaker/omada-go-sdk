@@ -23,41 +23,111 @@ import (
 type IncidentsAPI interface {
 
 	/*
+	AddAnomalySettingIgnoredMacs Add MACs to anomaly setting ignore list
+
+	Add one or more MAC addresses to the per-MAC ignore list of a single anomaly event type. The anomaly event code is supplied in the request body.<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return IncidentsAPIAddAnomalySettingIgnoredMacsRequest
+	*/
+	AddAnomalySettingIgnoredMacs(ctx context.Context, omadacId string, siteId string) IncidentsAPIAddAnomalySettingIgnoredMacsRequest
+
+	// AddAnomalySettingIgnoredMacsExecute executes the request
+	//  @return OperationResponseObject
+	AddAnomalySettingIgnoredMacsExecute(r IncidentsAPIAddAnomalySettingIgnoredMacsRequest) (*OperationResponseObject, *http.Response, error)
+
+	/*
+	BatchDeleteAggregateIncident Batch delete existing aggregate incidents
+
+	Delete aggregate incidents.<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return IncidentsAPIBatchDeleteAggregateIncidentRequest
+	*/
+	BatchDeleteAggregateIncident(ctx context.Context, omadacId string, siteId string) IncidentsAPIBatchDeleteAggregateIncidentRequest
+
+	// BatchDeleteAggregateIncidentExecute executes the request
+	//  @return OperationResponseWithoutResult
+	BatchDeleteAggregateIncidentExecute(r IncidentsAPIBatchDeleteAggregateIncidentRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	BatchDeleteIncidents Batch delete existing incidents
+
+	Delete incidents from the incident list.<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return IncidentsAPIBatchDeleteIncidentsRequest
+	*/
+	BatchDeleteIncidents(ctx context.Context, omadacId string, siteId string) IncidentsAPIBatchDeleteIncidentsRequest
+
+	// BatchDeleteIncidentsExecute executes the request
+	//  @return OperationResponseObject
+	BatchDeleteIncidentsExecute(r IncidentsAPIBatchDeleteIncidentsRequest) (*OperationResponseObject, *http.Response, error)
+
+	/*
 	DeleteAggregateIncident Delete aggregate incident
 
-	Delete aggregate incidents.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
+	Delete aggregate incidents.<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return IncidentsAPIDeleteAggregateIncidentRequest
+
+	Deprecated
 	*/
 	DeleteAggregateIncident(ctx context.Context, omadacId string, siteId string) IncidentsAPIDeleteAggregateIncidentRequest
 
 	// DeleteAggregateIncidentExecute executes the request
 	//  @return OperationResponseObject
+	// Deprecated
 	DeleteAggregateIncidentExecute(r IncidentsAPIDeleteAggregateIncidentRequest) (*OperationResponseObject, *http.Response, error)
+
+	/*
+	DeleteAnomalySettingIgnoredMacs Batch delete MACs from anomaly setting ignore list
+
+	Batch remove one or more MAC addresses from the per-MAC ignore list of a single anomaly event type. The anomaly event code is supplied in the request body.<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return IncidentsAPIDeleteAnomalySettingIgnoredMacsRequest
+	*/
+	DeleteAnomalySettingIgnoredMacs(ctx context.Context, omadacId string, siteId string) IncidentsAPIDeleteAnomalySettingIgnoredMacsRequest
+
+	// DeleteAnomalySettingIgnoredMacsExecute executes the request
+	//  @return OperationResponseObject
+	DeleteAnomalySettingIgnoredMacsExecute(r IncidentsAPIDeleteAnomalySettingIgnoredMacsRequest) (*OperationResponseObject, *http.Response, error)
 
 	/*
 	DeleteIncidents Delete incidents
 
-	Delete incidents from the incident list. For select-all operations, if both start and end are omitted, the server defaults to the last 30 days; a supplied time range is preserved.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
+	Delete incidents from the incident list. For select-all operations, if both start and end are omitted, the server defaults to the last 30 days; a supplied time range is preserved.<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return IncidentsAPIDeleteIncidentsRequest
+
+	Deprecated
 	*/
 	DeleteIncidents(ctx context.Context, omadacId string, siteId string) IncidentsAPIDeleteIncidentsRequest
 
 	// DeleteIncidentsExecute executes the request
 	//  @return OperationResponseObject
+	// Deprecated
 	DeleteIncidentsExecute(r IncidentsAPIDeleteIncidentsRequest) (*OperationResponseObject, *http.Response, error)
 
 	/*
 	GetAnomalyEventSettingForSite Get site incident event setting
 
-	Get site incident event setting.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
+	Get site incident event setting.<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -71,9 +141,77 @@ type IncidentsAPI interface {
 	GetAnomalyEventSettingForSiteExecute(r IncidentsAPIGetAnomalyEventSettingForSiteRequest) (*OperationResponseAnomalySettingGridVOAnomalyEventSettingOpenApiVO, *http.Response, error)
 
 	/*
+	GetAnomalySettingIgnorableClients Get clients eligible for the anomaly setting ignore list
+
+	Get a paginated list of the clients of a site that can still be added to the per-MAC ignore list of a single anomaly event type (i.e. clients not already present in the ignore list), enriched with client details (name, mac, ip, model, type). The client type is derived from the anomaly code's object type and does not need to be supplied.<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param anomalyCode For the values of Anomaly event code, refer to section 7.7.2.1 of the OpenAPI Access Guide
+	@return IncidentsAPIGetAnomalySettingIgnorableClientsRequest
+	*/
+	GetAnomalySettingIgnorableClients(ctx context.Context, omadacId string, siteId string, anomalyCode string) IncidentsAPIGetAnomalySettingIgnorableClientsRequest
+
+	// GetAnomalySettingIgnorableClientsExecute executes the request
+	//  @return OperationResponseGridVOAvailableClientVO
+	GetAnomalySettingIgnorableClientsExecute(r IncidentsAPIGetAnomalySettingIgnorableClientsRequest) (*OperationResponseGridVOAvailableClientVO, *http.Response, error)
+
+	/*
+	GetAnomalySettingIgnorableDevices Get adopted devices eligible for the anomaly setting ignore list
+
+	Get a paginated list of the adopted devices of a site that can still be added to the per-MAC ignore list of a single anomaly event type (i.e. adopted devices not already present in the ignore list), enriched with device details (name, mac, ip, model, model version, type). The device type is derived from the anomaly code's object type and does not need to be supplied.<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param anomalyCode For the values of Anomaly event code, refer to section 7.7.2.1 of the OpenAPI Access Guide
+	@return IncidentsAPIGetAnomalySettingIgnorableDevicesRequest
+	*/
+	GetAnomalySettingIgnorableDevices(ctx context.Context, omadacId string, siteId string, anomalyCode string) IncidentsAPIGetAnomalySettingIgnorableDevicesRequest
+
+	// GetAnomalySettingIgnorableDevicesExecute executes the request
+	//  @return OperationResponseGridVOAvailableDeviceVO
+	GetAnomalySettingIgnorableDevicesExecute(r IncidentsAPIGetAnomalySettingIgnorableDevicesRequest) (*OperationResponseGridVOAvailableDeviceVO, *http.Response, error)
+
+	/*
+	GetAnomalySettingIgnoredClientsList Get anomaly setting ignore clients
+
+	Get a paginated list of the per-MAC ignore clients configured for a single anomaly event type, enriched with the current IP address and display name.<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param anomalyCode For the values of Anomaly event code, refer to section 7.7.2.1 of the OpenAPI Access Guide
+	@return IncidentsAPIGetAnomalySettingIgnoredClientsListRequest
+	*/
+	GetAnomalySettingIgnoredClientsList(ctx context.Context, omadacId string, siteId string, anomalyCode string) IncidentsAPIGetAnomalySettingIgnoredClientsListRequest
+
+	// GetAnomalySettingIgnoredClientsListExecute executes the request
+	//  @return OperationResponseGridVOIgnoredClientDetailVO
+	GetAnomalySettingIgnoredClientsListExecute(r IncidentsAPIGetAnomalySettingIgnoredClientsListRequest) (*OperationResponseGridVOIgnoredClientDetailVO, *http.Response, error)
+
+	/*
+	GetAnomalySettingIgnoredDevicesList Get anomaly setting ignore devices
+
+	Get a paginated list of the per-MAC ignore devices configured for a single anomaly event type, enriched with the current IP address and display name.<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param anomalyCode For the values of Anomaly event code, refer to section 7.7.2.1 of the OpenAPI Access Guide
+	@return IncidentsAPIGetAnomalySettingIgnoredDevicesListRequest
+	*/
+	GetAnomalySettingIgnoredDevicesList(ctx context.Context, omadacId string, siteId string, anomalyCode string) IncidentsAPIGetAnomalySettingIgnoredDevicesListRequest
+
+	// GetAnomalySettingIgnoredDevicesListExecute executes the request
+	//  @return OperationResponseGridVOIgnoredDeviceDetailVO
+	GetAnomalySettingIgnoredDevicesListExecute(r IncidentsAPIGetAnomalySettingIgnoredDevicesListRequest) (*OperationResponseGridVOIgnoredDeviceDetailVO, *http.Response, error)
+
+	/*
 	GetCategoryEventCount Get incident category event count
 
-	Get incident category event count statistics.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
+	Get incident category event count statistics.<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -87,59 +225,26 @@ type IncidentsAPI interface {
 	GetCategoryEventCountExecute(r IncidentsAPIGetCategoryEventCountRequest) (*OperationResponseListAnomalyCategoryEventCountVO, *http.Response, error)
 
 	/*
-	GetGridDeviceIncidentList Get grid device incident List
+	GetGridStackIncidentListV2 Get grid stack incident list V2
 
-	Get device incident list.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param omadacId Omada ID
-	@param siteId Site ID
-	@param mac mac
-	@return IncidentsAPIGetGridDeviceIncidentListRequest
-	*/
-	GetGridDeviceIncidentList(ctx context.Context, omadacId string, siteId string, mac string) IncidentsAPIGetGridDeviceIncidentListRequest
-
-	// GetGridDeviceIncidentListExecute executes the request
-	//  @return OperationResponseAnomalyGridVOAnomalyAggregateVO
-	GetGridDeviceIncidentListExecute(r IncidentsAPIGetGridDeviceIncidentListRequest) (*OperationResponseAnomalyGridVOAnomalyAggregateVO, *http.Response, error)
-
-	/*
-	GetGridIncidentList Get grid incident List
-
-	Get incident list.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param omadacId Omada ID
-	@param siteId Site ID
-	@return IncidentsAPIGetGridIncidentListRequest
-	*/
-	GetGridIncidentList(ctx context.Context, omadacId string, siteId string) IncidentsAPIGetGridIncidentListRequest
-
-	// GetGridIncidentListExecute executes the request
-	//  @return OperationResponseAnomalyGridVOAnomalyAggregateVO
-	GetGridIncidentListExecute(r IncidentsAPIGetGridIncidentListRequest) (*OperationResponseAnomalyGridVOAnomalyAggregateVO, *http.Response, error)
-
-	/*
-	GetGridStackIncidentList Get grid stack incident list
-
-	Get incident list for a stack detail page.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
+	Get incident list for a stack detail page. The request must carry the api-version header set to v2.<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param stackId Stack ID
-	@return IncidentsAPIGetGridStackIncidentListRequest
+	@return IncidentsAPIGetGridStackIncidentListV2Request
 	*/
-	GetGridStackIncidentList(ctx context.Context, omadacId string, siteId string, stackId string) IncidentsAPIGetGridStackIncidentListRequest
+	GetGridStackIncidentListV2(ctx context.Context, omadacId string, siteId string, stackId string) IncidentsAPIGetGridStackIncidentListV2Request
 
-	// GetGridStackIncidentListExecute executes the request
-	//  @return OperationResponseAnomalyGridVOAnomalyAggregateVO
-	GetGridStackIncidentListExecute(r IncidentsAPIGetGridStackIncidentListRequest) (*OperationResponseAnomalyGridVOAnomalyAggregateVO, *http.Response, error)
+	// GetGridStackIncidentListV2Execute executes the request
+	//  @return OperationResponseAnomalyGridV2VOAnomalyAggregateVO
+	GetGridStackIncidentListV2Execute(r IncidentsAPIGetGridStackIncidentListV2Request) (*OperationResponseAnomalyGridV2VOAnomalyAggregateVO, *http.Response, error)
 
 	/*
 	GetIncidentDetail Get incident detail
 
-	Get incident detail<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
+	Get incident detail<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -156,7 +261,7 @@ type IncidentsAPI interface {
 	/*
 	GetIncidentDistribution Get incident overview distribution
 
-	Get incident overview distribution.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
+	Get incident overview distribution.<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -170,9 +275,25 @@ type IncidentsAPI interface {
 	GetIncidentDistributionExecute(r IncidentsAPIGetIncidentDistributionRequest) (*OperationResponseIncidentDistributionOpenApiVO, *http.Response, error)
 
 	/*
-	GetIncidentsRanking Get incidents ranking cards
+	GetIncidentsListV2ByVersionHeader Get grid incident list V2
 
-	Get incidents ranking cards.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
+	Get incident list. The request must carry the api-version header set to v2.<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return IncidentsAPIGetIncidentsListV2ByVersionHeaderRequest
+	*/
+	GetIncidentsListV2ByVersionHeader(ctx context.Context, omadacId string, siteId string) IncidentsAPIGetIncidentsListV2ByVersionHeaderRequest
+
+	// GetIncidentsListV2ByVersionHeaderExecute executes the request
+	//  @return OperationResponseAnomalyGridVOAnomalyAggregateVO
+	GetIncidentsListV2ByVersionHeaderExecute(r IncidentsAPIGetIncidentsListV2ByVersionHeaderRequest) (*OperationResponseAnomalyGridVOAnomalyAggregateVO, *http.Response, error)
+
+	/*
+	GetIncidentsRanking Query incidents ranking cards
+
+	Get incidents ranking cards.<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -186,9 +307,9 @@ type IncidentsAPI interface {
 	GetIncidentsRankingExecute(r IncidentsAPIGetIncidentsRankingRequest) (*OperationResponseIncidentRankingResultVO, *http.Response, error)
 
 	/*
-	GetInfluencingClients Get Influencing Clients by an incident
+	GetInfluencingClients Get Influencing clients by an incident
 
-	Get Influencing Clients by an incident<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
+	Get Influencing Clients by an incident<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -203,9 +324,9 @@ type IncidentsAPI interface {
 	GetInfluencingClientsExecute(r IncidentsAPIGetInfluencingClientsRequest) (*OperationResponseGridVOInfluencingClientVO, *http.Response, error)
 
 	/*
-	GetInfluencingDevices Get Influencing Devices by an incident
+	GetInfluencingDevices Get Influencing devices by an incident
 
-	Get Influencing Devices by an incident<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
+	Get Influencing Devices by an incident<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -222,7 +343,7 @@ type IncidentsAPI interface {
 	/*
 	GetNotificationTemplate1 Get incident notification info
 
-	Get incident notification info.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
+	Get incident notification info.<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -236,26 +357,43 @@ type IncidentsAPI interface {
 	GetNotificationTemplate1Execute(r IncidentsAPIGetNotificationTemplate1Request) (*OperationResponseNotificationOpenApiVO, *http.Response, error)
 
 	/*
-	GetObjectHealthIncident Get device/client health incidents
+	GetObjectGridIncidentV2ByVersionHeader Get grid device incident list V2
 
-	Get incident list for device/client health detail page.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
+	Get device incident list. The request must carry the api-version header set to v2.<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param mac mac
-	@return IncidentsAPIGetObjectHealthIncidentRequest
+	@param mac Device or client MAC address
+	@return IncidentsAPIGetObjectGridIncidentV2ByVersionHeaderRequest
 	*/
-	GetObjectHealthIncident(ctx context.Context, omadacId string, siteId string, mac string) IncidentsAPIGetObjectHealthIncidentRequest
+	GetObjectGridIncidentV2ByVersionHeader(ctx context.Context, omadacId string, siteId string, mac string) IncidentsAPIGetObjectGridIncidentV2ByVersionHeaderRequest
 
-	// GetObjectHealthIncidentExecute executes the request
+	// GetObjectGridIncidentV2ByVersionHeaderExecute executes the request
+	//  @return OperationResponseAnomalyGridV2VOAnomalyAggregateVO
+	GetObjectGridIncidentV2ByVersionHeaderExecute(r IncidentsAPIGetObjectGridIncidentV2ByVersionHeaderRequest) (*OperationResponseAnomalyGridV2VOAnomalyAggregateVO, *http.Response, error)
+
+	/*
+	GetObjectHealthIncidentV2 Get device/client health incidents V2
+
+	Get incident list for device/client health detail page. The request must carry the api-version header set to v2.<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param mac Device or client MAC address
+	@return IncidentsAPIGetObjectHealthIncidentV2Request
+	*/
+	GetObjectHealthIncidentV2(ctx context.Context, omadacId string, siteId string, mac string) IncidentsAPIGetObjectHealthIncidentV2Request
+
+	// GetObjectHealthIncidentV2Execute executes the request
 	//  @return OperationResponseListAnomalyBriefCountVO
-	GetObjectHealthIncidentExecute(r IncidentsAPIGetObjectHealthIncidentRequest) (*OperationResponseListAnomalyBriefCountVO, *http.Response, error)
+	GetObjectHealthIncidentV2Execute(r IncidentsAPIGetObjectHealthIncidentV2Request) (*OperationResponseListAnomalyBriefCountVO, *http.Response, error)
 
 	/*
 	GetOverviewStatistics Get incident overview statistics
 
-	Get incident overview statistics for the pie chart.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
+	Get incident overview statistics for the pie chart.<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -269,9 +407,9 @@ type IncidentsAPI interface {
 	GetOverviewStatisticsExecute(r IncidentsAPIGetOverviewStatisticsRequest) (*OperationResponseOverviewStatisticsOpenApiVO, *http.Response, error)
 
 	/*
-	GetRankingCards Get incident overview ranking cards
+	GetRankingCards Query incident overview ranking cards
 
-	Get incident overview ranking cards.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
+	Get incident overview ranking cards.<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -287,7 +425,7 @@ type IncidentsAPI interface {
 	/*
 	GetUnresolvedIncidentCount Get unresolved incident count
 
-	Get unresolved incident count.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
+	Get unresolved incident count.<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -297,13 +435,13 @@ type IncidentsAPI interface {
 	GetUnresolvedIncidentCount(ctx context.Context, omadacId string, siteId string) IncidentsAPIGetUnresolvedIncidentCountRequest
 
 	// GetUnresolvedIncidentCountExecute executes the request
-	//  @return ActiveIncidentCountVO
-	GetUnresolvedIncidentCountExecute(r IncidentsAPIGetUnresolvedIncidentCountRequest) (*ActiveIncidentCountVO, *http.Response, error)
+	//  @return OperationResponseActiveIncidentCountVO
+	GetUnresolvedIncidentCountExecute(r IncidentsAPIGetUnresolvedIncidentCountRequest) (*OperationResponseActiveIncidentCountVO, *http.Response, error)
 
 	/*
 	ModifyAggregateIncidentStatus Modify aggregate incident status
 
-	Modify the status of aggregate incidents.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
+	Modify the status of aggregate incidents.<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -319,23 +457,26 @@ type IncidentsAPI interface {
 	/*
 	ModifyAnomalyEventSettingForSite Modify site incident event setting
 
-	Modify site incident event setting.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
+	Deprecated modify path; use the setting endpoint.<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return IncidentsAPIModifyAnomalyEventSettingForSiteRequest
+
+	Deprecated
 	*/
 	ModifyAnomalyEventSettingForSite(ctx context.Context, omadacId string, siteId string) IncidentsAPIModifyAnomalyEventSettingForSiteRequest
 
 	// ModifyAnomalyEventSettingForSiteExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	ModifyAnomalyEventSettingForSiteExecute(r IncidentsAPIModifyAnomalyEventSettingForSiteRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	ModifyIncidentStatus Modify incident status
 
-	Modify the status of incidents. For select-all operations, if both start and end are omitted, the server defaults to the last 30 days; a supplied time range is preserved.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
+	Modify the status of incidents. For select-all operations, if both start and end are omitted, the server defaults to the last 30 days; a supplied time range is preserved.<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -351,7 +492,7 @@ type IncidentsAPI interface {
 	/*
 	ModifyNotification Set incident notification info
 
-	Set incident notification info.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
+	Set incident notification info.<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -363,10 +504,422 @@ type IncidentsAPI interface {
 	// ModifyNotificationExecute executes the request
 	//  @return OperationResponseSetNotificationOpenApiVO
 	ModifyNotificationExecute(r IncidentsAPIModifyNotificationRequest) (*OperationResponseSetNotificationOpenApiVO, *http.Response, error)
+
+	/*
+	ModifySetting Modify site incident event setting
+
+	Modify site incident event setting.<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return IncidentsAPIModifySettingRequest
+	*/
+	ModifySetting(ctx context.Context, omadacId string, siteId string) IncidentsAPIModifySettingRequest
+
+	// ModifySettingExecute executes the request
+	//  @return OperationResponseWithoutResult
+	ModifySettingExecute(r IncidentsAPIModifySettingRequest) (*OperationResponseWithoutResult, *http.Response, error)
 }
 
 // IncidentsAPIService IncidentsAPI service
 type IncidentsAPIService service
+
+type IncidentsAPIAddAnomalySettingIgnoredMacsRequest struct {
+	ctx context.Context
+	ApiService IncidentsAPI
+	omadacId string
+	siteId string
+	ignoredMacsEditOpenApiVO *IgnoredMacsEditOpenApiVO
+}
+
+func (r IncidentsAPIAddAnomalySettingIgnoredMacsRequest) IgnoredMacsEditOpenApiVO(ignoredMacsEditOpenApiVO IgnoredMacsEditOpenApiVO) IncidentsAPIAddAnomalySettingIgnoredMacsRequest {
+	r.ignoredMacsEditOpenApiVO = &ignoredMacsEditOpenApiVO
+	return r
+}
+
+func (r IncidentsAPIAddAnomalySettingIgnoredMacsRequest) Execute() (*OperationResponseObject, *http.Response, error) {
+	return r.ApiService.AddAnomalySettingIgnoredMacsExecute(r)
+}
+
+/*
+AddAnomalySettingIgnoredMacs Add MACs to anomaly setting ignore list
+
+Add one or more MAC addresses to the per-MAC ignore list of a single anomaly event type. The anomaly event code is supplied in the request body.<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return IncidentsAPIAddAnomalySettingIgnoredMacsRequest
+*/
+func (a *IncidentsAPIService) AddAnomalySettingIgnoredMacs(ctx context.Context, omadacId string, siteId string) IncidentsAPIAddAnomalySettingIgnoredMacsRequest {
+	return IncidentsAPIAddAnomalySettingIgnoredMacsRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseObject
+func (a *IncidentsAPIService) AddAnomalySettingIgnoredMacsExecute(r IncidentsAPIAddAnomalySettingIgnoredMacsRequest) (*OperationResponseObject, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseObject
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IncidentsAPIService.AddAnomalySettingIgnoredMacs")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/anomaly/setting/ignored-macs"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.ignoredMacsEditOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("ignoredMacsEditOpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.ignoredMacsEditOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type IncidentsAPIBatchDeleteAggregateIncidentRequest struct {
+	ctx context.Context
+	ApiService IncidentsAPI
+	omadacId string
+	siteId string
+	anomalyTimerSettingVO *AnomalyTimerSettingVO
+}
+
+func (r IncidentsAPIBatchDeleteAggregateIncidentRequest) AnomalyTimerSettingVO(anomalyTimerSettingVO AnomalyTimerSettingVO) IncidentsAPIBatchDeleteAggregateIncidentRequest {
+	r.anomalyTimerSettingVO = &anomalyTimerSettingVO
+	return r
+}
+
+func (r IncidentsAPIBatchDeleteAggregateIncidentRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.BatchDeleteAggregateIncidentExecute(r)
+}
+
+/*
+BatchDeleteAggregateIncident Batch delete existing aggregate incidents
+
+Delete aggregate incidents.<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return IncidentsAPIBatchDeleteAggregateIncidentRequest
+*/
+func (a *IncidentsAPIService) BatchDeleteAggregateIncident(ctx context.Context, omadacId string, siteId string) IncidentsAPIBatchDeleteAggregateIncidentRequest {
+	return IncidentsAPIBatchDeleteAggregateIncidentRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *IncidentsAPIService) BatchDeleteAggregateIncidentExecute(r IncidentsAPIBatchDeleteAggregateIncidentRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IncidentsAPIService.BatchDeleteAggregateIncident")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/anomaly/incidents/batch-delete"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.anomalyTimerSettingVO == nil {
+		return localVarReturnValue, nil, reportError("anomalyTimerSettingVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.anomalyTimerSettingVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type IncidentsAPIBatchDeleteIncidentsRequest struct {
+	ctx context.Context
+	ApiService IncidentsAPI
+	omadacId string
+	siteId string
+	deleteAnomalyListSettingVO *DeleteAnomalyListSettingVO
+}
+
+func (r IncidentsAPIBatchDeleteIncidentsRequest) DeleteAnomalyListSettingVO(deleteAnomalyListSettingVO DeleteAnomalyListSettingVO) IncidentsAPIBatchDeleteIncidentsRequest {
+	r.deleteAnomalyListSettingVO = &deleteAnomalyListSettingVO
+	return r
+}
+
+func (r IncidentsAPIBatchDeleteIncidentsRequest) Execute() (*OperationResponseObject, *http.Response, error) {
+	return r.ApiService.BatchDeleteIncidentsExecute(r)
+}
+
+/*
+BatchDeleteIncidents Batch delete existing incidents
+
+Delete incidents from the incident list.<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return IncidentsAPIBatchDeleteIncidentsRequest
+*/
+func (a *IncidentsAPIService) BatchDeleteIncidents(ctx context.Context, omadacId string, siteId string) IncidentsAPIBatchDeleteIncidentsRequest {
+	return IncidentsAPIBatchDeleteIncidentsRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseObject
+func (a *IncidentsAPIService) BatchDeleteIncidentsExecute(r IncidentsAPIBatchDeleteIncidentsRequest) (*OperationResponseObject, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseObject
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IncidentsAPIService.BatchDeleteIncidents")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/anomaly/incident/batch-delete"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.deleteAnomalyListSettingVO == nil {
+		return localVarReturnValue, nil, reportError("deleteAnomalyListSettingVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.deleteAnomalyListSettingVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
 
 type IncidentsAPIDeleteAggregateIncidentRequest struct {
 	ctx context.Context
@@ -388,12 +941,14 @@ func (r IncidentsAPIDeleteAggregateIncidentRequest) Execute() (*OperationRespons
 /*
 DeleteAggregateIncident Delete aggregate incident
 
-Delete aggregate incidents.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
+Delete aggregate incidents.<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return IncidentsAPIDeleteAggregateIncidentRequest
+
+Deprecated
 */
 func (a *IncidentsAPIService) DeleteAggregateIncident(ctx context.Context, omadacId string, siteId string) IncidentsAPIDeleteAggregateIncidentRequest {
 	return IncidentsAPIDeleteAggregateIncidentRequest{
@@ -406,6 +961,7 @@ func (a *IncidentsAPIService) DeleteAggregateIncident(ctx context.Context, omada
 
 // Execute executes the request
 //  @return OperationResponseObject
+// Deprecated
 func (a *IncidentsAPIService) DeleteAggregateIncidentExecute(r IncidentsAPIDeleteAggregateIncidentRequest) (*OperationResponseObject, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
@@ -500,6 +1056,138 @@ func (a *IncidentsAPIService) DeleteAggregateIncidentExecute(r IncidentsAPIDelet
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type IncidentsAPIDeleteAnomalySettingIgnoredMacsRequest struct {
+	ctx context.Context
+	ApiService IncidentsAPI
+	omadacId string
+	siteId string
+	ignoredMacsEditOpenApiVO *IgnoredMacsEditOpenApiVO
+}
+
+func (r IncidentsAPIDeleteAnomalySettingIgnoredMacsRequest) IgnoredMacsEditOpenApiVO(ignoredMacsEditOpenApiVO IgnoredMacsEditOpenApiVO) IncidentsAPIDeleteAnomalySettingIgnoredMacsRequest {
+	r.ignoredMacsEditOpenApiVO = &ignoredMacsEditOpenApiVO
+	return r
+}
+
+func (r IncidentsAPIDeleteAnomalySettingIgnoredMacsRequest) Execute() (*OperationResponseObject, *http.Response, error) {
+	return r.ApiService.DeleteAnomalySettingIgnoredMacsExecute(r)
+}
+
+/*
+DeleteAnomalySettingIgnoredMacs Batch delete MACs from anomaly setting ignore list
+
+Batch remove one or more MAC addresses from the per-MAC ignore list of a single anomaly event type. The anomaly event code is supplied in the request body.<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return IncidentsAPIDeleteAnomalySettingIgnoredMacsRequest
+*/
+func (a *IncidentsAPIService) DeleteAnomalySettingIgnoredMacs(ctx context.Context, omadacId string, siteId string) IncidentsAPIDeleteAnomalySettingIgnoredMacsRequest {
+	return IncidentsAPIDeleteAnomalySettingIgnoredMacsRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseObject
+func (a *IncidentsAPIService) DeleteAnomalySettingIgnoredMacsExecute(r IncidentsAPIDeleteAnomalySettingIgnoredMacsRequest) (*OperationResponseObject, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseObject
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IncidentsAPIService.DeleteAnomalySettingIgnoredMacs")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/anomaly/setting/ignored-macs/batch-delete"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.ignoredMacsEditOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("ignoredMacsEditOpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.ignoredMacsEditOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type IncidentsAPIDeleteIncidentsRequest struct {
 	ctx context.Context
 	ApiService IncidentsAPI
@@ -520,12 +1208,14 @@ func (r IncidentsAPIDeleteIncidentsRequest) Execute() (*OperationResponseObject,
 /*
 DeleteIncidents Delete incidents
 
-Delete incidents from the incident list. For select-all operations, if both start and end are omitted, the server defaults to the last 30 days; a supplied time range is preserved.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
+Delete incidents from the incident list. For select-all operations, if both start and end are omitted, the server defaults to the last 30 days; a supplied time range is preserved.<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return IncidentsAPIDeleteIncidentsRequest
+
+Deprecated
 */
 func (a *IncidentsAPIService) DeleteIncidents(ctx context.Context, omadacId string, siteId string) IncidentsAPIDeleteIncidentsRequest {
 	return IncidentsAPIDeleteIncidentsRequest{
@@ -538,6 +1228,7 @@ func (a *IncidentsAPIService) DeleteIncidents(ctx context.Context, omadacId stri
 
 // Execute executes the request
 //  @return OperationResponseObject
+// Deprecated
 func (a *IncidentsAPIService) DeleteIncidentsExecute(r IncidentsAPIDeleteIncidentsRequest) (*OperationResponseObject, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
@@ -644,13 +1335,13 @@ type IncidentsAPIGetAnomalyEventSettingForSiteRequest struct {
 	filtersCategory *string
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r IncidentsAPIGetAnomalyEventSettingForSiteRequest) Page(page int32) IncidentsAPIGetAnomalyEventSettingForSiteRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.(value:10,15,20,30,50,100)
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
 func (r IncidentsAPIGetAnomalyEventSettingForSiteRequest) PageSize(pageSize int32) IncidentsAPIGetAnomalyEventSettingForSiteRequest {
 	r.pageSize = &pageSize
 	return r
@@ -681,7 +1372,7 @@ func (r IncidentsAPIGetAnomalyEventSettingForSiteRequest) Execute() (*OperationR
 /*
 GetAnomalyEventSettingForSite Get site incident event setting
 
-Get site incident event setting.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
+Get site incident event setting.<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -719,15 +1410,21 @@ func (a *IncidentsAPIService) GetAnomalyEventSettingForSiteExecute(r IncidentsAP
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.filtersEnable != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "filters.enable", r.filtersEnable, "form", "")
 	}
@@ -736,6 +1433,658 @@ func (a *IncidentsAPIService) GetAnomalyEventSettingForSiteExecute(r IncidentsAP
 	}
 	if r.filtersCategory != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "filters.category", r.filtersCategory, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type IncidentsAPIGetAnomalySettingIgnorableClientsRequest struct {
+	ctx context.Context
+	ApiService IncidentsAPI
+	omadacId string
+	siteId string
+	anomalyCode string
+	page *int32
+	pageSize *int32
+	searchKey *string
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r IncidentsAPIGetAnomalySettingIgnorableClientsRequest) Page(page int32) IncidentsAPIGetAnomalySettingIgnorableClientsRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
+func (r IncidentsAPIGetAnomalySettingIgnorableClientsRequest) PageSize(pageSize int32) IncidentsAPIGetAnomalySettingIgnorableClientsRequest {
+	r.pageSize = &pageSize
+	return r
+}
+
+// Fuzzy query parameters, support field mac,name,ip.
+func (r IncidentsAPIGetAnomalySettingIgnorableClientsRequest) SearchKey(searchKey string) IncidentsAPIGetAnomalySettingIgnorableClientsRequest {
+	r.searchKey = &searchKey
+	return r
+}
+
+func (r IncidentsAPIGetAnomalySettingIgnorableClientsRequest) Execute() (*OperationResponseGridVOAvailableClientVO, *http.Response, error) {
+	return r.ApiService.GetAnomalySettingIgnorableClientsExecute(r)
+}
+
+/*
+GetAnomalySettingIgnorableClients Get clients eligible for the anomaly setting ignore list
+
+Get a paginated list of the clients of a site that can still be added to the per-MAC ignore list of a single anomaly event type (i.e. clients not already present in the ignore list), enriched with client details (name, mac, ip, model, type). The client type is derived from the anomaly code's object type and does not need to be supplied.<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param anomalyCode For the values of Anomaly event code, refer to section 7.7.2.1 of the OpenAPI Access Guide
+ @return IncidentsAPIGetAnomalySettingIgnorableClientsRequest
+*/
+func (a *IncidentsAPIService) GetAnomalySettingIgnorableClients(ctx context.Context, omadacId string, siteId string, anomalyCode string) IncidentsAPIGetAnomalySettingIgnorableClientsRequest {
+	return IncidentsAPIGetAnomalySettingIgnorableClientsRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		anomalyCode: anomalyCode,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseGridVOAvailableClientVO
+func (a *IncidentsAPIService) GetAnomalySettingIgnorableClientsExecute(r IncidentsAPIGetAnomalySettingIgnorableClientsRequest) (*OperationResponseGridVOAvailableClientVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseGridVOAvailableClientVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IncidentsAPIService.GetAnomalySettingIgnorableClients")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/anomaly/setting/{anomalyCode}/ignored/available-clients"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"anomalyCode"+"}", url.PathEscape(parameterValueToString(r.anomalyCode, "anomalyCode")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	if r.searchKey != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "searchKey", r.searchKey, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type IncidentsAPIGetAnomalySettingIgnorableDevicesRequest struct {
+	ctx context.Context
+	ApiService IncidentsAPI
+	omadacId string
+	siteId string
+	anomalyCode string
+	page *int32
+	pageSize *int32
+	searchKey *string
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r IncidentsAPIGetAnomalySettingIgnorableDevicesRequest) Page(page int32) IncidentsAPIGetAnomalySettingIgnorableDevicesRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
+func (r IncidentsAPIGetAnomalySettingIgnorableDevicesRequest) PageSize(pageSize int32) IncidentsAPIGetAnomalySettingIgnorableDevicesRequest {
+	r.pageSize = &pageSize
+	return r
+}
+
+// Fuzzy query parameters, support field mac,name,ip.
+func (r IncidentsAPIGetAnomalySettingIgnorableDevicesRequest) SearchKey(searchKey string) IncidentsAPIGetAnomalySettingIgnorableDevicesRequest {
+	r.searchKey = &searchKey
+	return r
+}
+
+func (r IncidentsAPIGetAnomalySettingIgnorableDevicesRequest) Execute() (*OperationResponseGridVOAvailableDeviceVO, *http.Response, error) {
+	return r.ApiService.GetAnomalySettingIgnorableDevicesExecute(r)
+}
+
+/*
+GetAnomalySettingIgnorableDevices Get adopted devices eligible for the anomaly setting ignore list
+
+Get a paginated list of the adopted devices of a site that can still be added to the per-MAC ignore list of a single anomaly event type (i.e. adopted devices not already present in the ignore list), enriched with device details (name, mac, ip, model, model version, type). The device type is derived from the anomaly code's object type and does not need to be supplied.<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param anomalyCode For the values of Anomaly event code, refer to section 7.7.2.1 of the OpenAPI Access Guide
+ @return IncidentsAPIGetAnomalySettingIgnorableDevicesRequest
+*/
+func (a *IncidentsAPIService) GetAnomalySettingIgnorableDevices(ctx context.Context, omadacId string, siteId string, anomalyCode string) IncidentsAPIGetAnomalySettingIgnorableDevicesRequest {
+	return IncidentsAPIGetAnomalySettingIgnorableDevicesRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		anomalyCode: anomalyCode,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseGridVOAvailableDeviceVO
+func (a *IncidentsAPIService) GetAnomalySettingIgnorableDevicesExecute(r IncidentsAPIGetAnomalySettingIgnorableDevicesRequest) (*OperationResponseGridVOAvailableDeviceVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseGridVOAvailableDeviceVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IncidentsAPIService.GetAnomalySettingIgnorableDevices")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/anomaly/setting/{anomalyCode}/ignored/available-devices"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"anomalyCode"+"}", url.PathEscape(parameterValueToString(r.anomalyCode, "anomalyCode")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	if r.searchKey != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "searchKey", r.searchKey, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type IncidentsAPIGetAnomalySettingIgnoredClientsListRequest struct {
+	ctx context.Context
+	ApiService IncidentsAPI
+	omadacId string
+	siteId string
+	anomalyCode string
+	page *int32
+	pageSize *int32
+	searchKey *string
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r IncidentsAPIGetAnomalySettingIgnoredClientsListRequest) Page(page int32) IncidentsAPIGetAnomalySettingIgnoredClientsListRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
+func (r IncidentsAPIGetAnomalySettingIgnoredClientsListRequest) PageSize(pageSize int32) IncidentsAPIGetAnomalySettingIgnoredClientsListRequest {
+	r.pageSize = &pageSize
+	return r
+}
+
+// Fuzzy query parameters, support field mac,type,name,ip.
+func (r IncidentsAPIGetAnomalySettingIgnoredClientsListRequest) SearchKey(searchKey string) IncidentsAPIGetAnomalySettingIgnoredClientsListRequest {
+	r.searchKey = &searchKey
+	return r
+}
+
+func (r IncidentsAPIGetAnomalySettingIgnoredClientsListRequest) Execute() (*OperationResponseGridVOIgnoredClientDetailVO, *http.Response, error) {
+	return r.ApiService.GetAnomalySettingIgnoredClientsListExecute(r)
+}
+
+/*
+GetAnomalySettingIgnoredClientsList Get anomaly setting ignore clients
+
+Get a paginated list of the per-MAC ignore clients configured for a single anomaly event type, enriched with the current IP address and display name.<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param anomalyCode For the values of Anomaly event code, refer to section 7.7.2.1 of the OpenAPI Access Guide
+ @return IncidentsAPIGetAnomalySettingIgnoredClientsListRequest
+*/
+func (a *IncidentsAPIService) GetAnomalySettingIgnoredClientsList(ctx context.Context, omadacId string, siteId string, anomalyCode string) IncidentsAPIGetAnomalySettingIgnoredClientsListRequest {
+	return IncidentsAPIGetAnomalySettingIgnoredClientsListRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		anomalyCode: anomalyCode,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseGridVOIgnoredClientDetailVO
+func (a *IncidentsAPIService) GetAnomalySettingIgnoredClientsListExecute(r IncidentsAPIGetAnomalySettingIgnoredClientsListRequest) (*OperationResponseGridVOIgnoredClientDetailVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseGridVOIgnoredClientDetailVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IncidentsAPIService.GetAnomalySettingIgnoredClientsList")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/anomaly/setting/{anomalyCode}/ignored-clients"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"anomalyCode"+"}", url.PathEscape(parameterValueToString(r.anomalyCode, "anomalyCode")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	if r.searchKey != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "searchKey", r.searchKey, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type IncidentsAPIGetAnomalySettingIgnoredDevicesListRequest struct {
+	ctx context.Context
+	ApiService IncidentsAPI
+	omadacId string
+	siteId string
+	anomalyCode string
+	page *int32
+	pageSize *int32
+	searchKey *string
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r IncidentsAPIGetAnomalySettingIgnoredDevicesListRequest) Page(page int32) IncidentsAPIGetAnomalySettingIgnoredDevicesListRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
+func (r IncidentsAPIGetAnomalySettingIgnoredDevicesListRequest) PageSize(pageSize int32) IncidentsAPIGetAnomalySettingIgnoredDevicesListRequest {
+	r.pageSize = &pageSize
+	return r
+}
+
+// Fuzzy query parameters, support field mac,type,name,ip.
+func (r IncidentsAPIGetAnomalySettingIgnoredDevicesListRequest) SearchKey(searchKey string) IncidentsAPIGetAnomalySettingIgnoredDevicesListRequest {
+	r.searchKey = &searchKey
+	return r
+}
+
+func (r IncidentsAPIGetAnomalySettingIgnoredDevicesListRequest) Execute() (*OperationResponseGridVOIgnoredDeviceDetailVO, *http.Response, error) {
+	return r.ApiService.GetAnomalySettingIgnoredDevicesListExecute(r)
+}
+
+/*
+GetAnomalySettingIgnoredDevicesList Get anomaly setting ignore devices
+
+Get a paginated list of the per-MAC ignore devices configured for a single anomaly event type, enriched with the current IP address and display name.<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param anomalyCode For the values of Anomaly event code, refer to section 7.7.2.1 of the OpenAPI Access Guide
+ @return IncidentsAPIGetAnomalySettingIgnoredDevicesListRequest
+*/
+func (a *IncidentsAPIService) GetAnomalySettingIgnoredDevicesList(ctx context.Context, omadacId string, siteId string, anomalyCode string) IncidentsAPIGetAnomalySettingIgnoredDevicesListRequest {
+	return IncidentsAPIGetAnomalySettingIgnoredDevicesListRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		anomalyCode: anomalyCode,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseGridVOIgnoredDeviceDetailVO
+func (a *IncidentsAPIService) GetAnomalySettingIgnoredDevicesListExecute(r IncidentsAPIGetAnomalySettingIgnoredDevicesListRequest) (*OperationResponseGridVOIgnoredDeviceDetailVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseGridVOIgnoredDeviceDetailVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IncidentsAPIService.GetAnomalySettingIgnoredDevicesList")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/anomaly/setting/{anomalyCode}/ignored-devices"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"anomalyCode"+"}", url.PathEscape(parameterValueToString(r.anomalyCode, "anomalyCode")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	if r.searchKey != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "searchKey", r.searchKey, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -840,7 +2189,7 @@ func (r IncidentsAPIGetCategoryEventCountRequest) Execute() (*OperationResponseL
 /*
 GetCategoryEventCount Get incident category event count
 
-Get incident category event count statistics.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
+Get incident category event count statistics.<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -959,438 +2308,73 @@ func (a *IncidentsAPIService) GetCategoryEventCountExecute(r IncidentsAPIGetCate
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type IncidentsAPIGetGridDeviceIncidentListRequest struct {
-	ctx context.Context
-	ApiService IncidentsAPI
-	omadacId string
-	siteId string
-	page *int32
-	pageSize *int32
-	mac string
-	filtersStatus *int32
-	filtersStartTime *int64
-	filtersEndTime *int64
-}
-
-// Start page number. Start from 1.
-func (r IncidentsAPIGetGridDeviceIncidentListRequest) Page(page int32) IncidentsAPIGetGridDeviceIncidentListRequest {
-	r.page = &page
-	return r
-}
-
-// Number of entries per page. It should be within the range of 1–1000.(value:10,15,20,30,50,100)
-func (r IncidentsAPIGetGridDeviceIncidentListRequest) PageSize(pageSize int32) IncidentsAPIGetGridDeviceIncidentListRequest {
-	r.pageSize = &pageSize
-	return r
-}
-
-// Incident status filter
-func (r IncidentsAPIGetGridDeviceIncidentListRequest) FiltersStatus(filtersStatus int32) IncidentsAPIGetGridDeviceIncidentListRequest {
-	r.filtersStatus = &filtersStatus
-	return r
-}
-
-// Start time in milliseconds
-func (r IncidentsAPIGetGridDeviceIncidentListRequest) FiltersStartTime(filtersStartTime int64) IncidentsAPIGetGridDeviceIncidentListRequest {
-	r.filtersStartTime = &filtersStartTime
-	return r
-}
-
-// End time in milliseconds
-func (r IncidentsAPIGetGridDeviceIncidentListRequest) FiltersEndTime(filtersEndTime int64) IncidentsAPIGetGridDeviceIncidentListRequest {
-	r.filtersEndTime = &filtersEndTime
-	return r
-}
-
-func (r IncidentsAPIGetGridDeviceIncidentListRequest) Execute() (*OperationResponseAnomalyGridVOAnomalyAggregateVO, *http.Response, error) {
-	return r.ApiService.GetGridDeviceIncidentListExecute(r)
-}
-
-/*
-GetGridDeviceIncidentList Get grid device incident List
-
-Get device incident list.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param omadacId Omada ID
- @param siteId Site ID
- @param mac mac
- @return IncidentsAPIGetGridDeviceIncidentListRequest
-*/
-func (a *IncidentsAPIService) GetGridDeviceIncidentList(ctx context.Context, omadacId string, siteId string, mac string) IncidentsAPIGetGridDeviceIncidentListRequest {
-	return IncidentsAPIGetGridDeviceIncidentListRequest{
-		ApiService: a,
-		ctx: ctx,
-		omadacId: omadacId,
-		siteId: siteId,
-		mac: mac,
-	}
-}
-
-// Execute executes the request
-//  @return OperationResponseAnomalyGridVOAnomalyAggregateVO
-func (a *IncidentsAPIService) GetGridDeviceIncidentListExecute(r IncidentsAPIGetGridDeviceIncidentListRequest) (*OperationResponseAnomalyGridVOAnomalyAggregateVO, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OperationResponseAnomalyGridVOAnomalyAggregateVO
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IncidentsAPIService.GetGridDeviceIncidentList")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/incident/{mac}"
-	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"mac"+"}", url.PathEscape(parameterValueToString(r.mac, "mac")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
-
-	if r.filtersStatus != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "filters.status", r.filtersStatus, "form", "")
-	}
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
-	if r.filtersStartTime != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "filters.startTime", r.filtersStartTime, "form", "")
-	}
-	if r.filtersEndTime != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "filters.endTime", r.filtersEndTime, "form", "")
-	}
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type IncidentsAPIGetGridIncidentListRequest struct {
-	ctx context.Context
-	ApiService IncidentsAPI
-	omadacId string
-	siteId string
-	page *int32
-	pageSize *int32
-	filtersStartTime *int64
-	filtersEndTime *int64
-	filtersStatus *int32
-	filtersCategory *string
-	filtersAnomalyCode *string
-}
-
-// Start page number. Start from 1.
-func (r IncidentsAPIGetGridIncidentListRequest) Page(page int32) IncidentsAPIGetGridIncidentListRequest {
-	r.page = &page
-	return r
-}
-
-// Number of entries per page. It should be within the range of 1–1000.(value:10,15,20,30,50,100)
-func (r IncidentsAPIGetGridIncidentListRequest) PageSize(pageSize int32) IncidentsAPIGetGridIncidentListRequest {
-	r.pageSize = &pageSize
-	return r
-}
-
-// Start time in milliseconds
-func (r IncidentsAPIGetGridIncidentListRequest) FiltersStartTime(filtersStartTime int64) IncidentsAPIGetGridIncidentListRequest {
-	r.filtersStartTime = &filtersStartTime
-	return r
-}
-
-// End time in milliseconds
-func (r IncidentsAPIGetGridIncidentListRequest) FiltersEndTime(filtersEndTime int64) IncidentsAPIGetGridIncidentListRequest {
-	r.filtersEndTime = &filtersEndTime
-	return r
-}
-
-// Incident status filter
-func (r IncidentsAPIGetGridIncidentListRequest) FiltersStatus(filtersStatus int32) IncidentsAPIGetGridIncidentListRequest {
-	r.filtersStatus = &filtersStatus
-	return r
-}
-
-// Incident category filter
-func (r IncidentsAPIGetGridIncidentListRequest) FiltersCategory(filtersCategory string) IncidentsAPIGetGridIncidentListRequest {
-	r.filtersCategory = &filtersCategory
-	return r
-}
-
-// Anomaly code filter
-func (r IncidentsAPIGetGridIncidentListRequest) FiltersAnomalyCode(filtersAnomalyCode string) IncidentsAPIGetGridIncidentListRequest {
-	r.filtersAnomalyCode = &filtersAnomalyCode
-	return r
-}
-
-func (r IncidentsAPIGetGridIncidentListRequest) Execute() (*OperationResponseAnomalyGridVOAnomalyAggregateVO, *http.Response, error) {
-	return r.ApiService.GetGridIncidentListExecute(r)
-}
-
-/*
-GetGridIncidentList Get grid incident List
-
-Get incident list.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param omadacId Omada ID
- @param siteId Site ID
- @return IncidentsAPIGetGridIncidentListRequest
-*/
-func (a *IncidentsAPIService) GetGridIncidentList(ctx context.Context, omadacId string, siteId string) IncidentsAPIGetGridIncidentListRequest {
-	return IncidentsAPIGetGridIncidentListRequest{
-		ApiService: a,
-		ctx: ctx,
-		omadacId: omadacId,
-		siteId: siteId,
-	}
-}
-
-// Execute executes the request
-//  @return OperationResponseAnomalyGridVOAnomalyAggregateVO
-func (a *IncidentsAPIService) GetGridIncidentListExecute(r IncidentsAPIGetGridIncidentListRequest) (*OperationResponseAnomalyGridVOAnomalyAggregateVO, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OperationResponseAnomalyGridVOAnomalyAggregateVO
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IncidentsAPIService.GetGridIncidentList")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/anomaly/incidents"
-	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
-	if r.filtersStartTime == nil {
-		return localVarReturnValue, nil, reportError("filtersStartTime is required and must be specified")
-	}
-	if r.filtersEndTime == nil {
-		return localVarReturnValue, nil, reportError("filtersEndTime is required and must be specified")
-	}
-
-	if r.filtersStatus != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "filters.status", r.filtersStatus, "form", "")
-	}
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "filters.startTime", r.filtersStartTime, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "filters.endTime", r.filtersEndTime, "form", "")
-	if r.filtersCategory != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "filters.category", r.filtersCategory, "form", "")
-	}
-	if r.filtersAnomalyCode != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "filters.anomalyCode", r.filtersAnomalyCode, "form", "")
-	}
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type IncidentsAPIGetGridStackIncidentListRequest struct {
+type IncidentsAPIGetGridStackIncidentListV2Request struct {
 	ctx context.Context
 	ApiService IncidentsAPI
 	omadacId string
 	siteId string
 	stackId string
-	page *int32
-	pageSize *int32
-	filtersStatus *int32
 	filtersStartTime *int64
 	filtersEndTime *int64
-}
-
-// Start page number. Start from 1.
-func (r IncidentsAPIGetGridStackIncidentListRequest) Page(page int32) IncidentsAPIGetGridStackIncidentListRequest {
-	r.page = &page
-	return r
-}
-
-// Number of entries per page. It should be within the range of 1–1000.(value:10,15,20,30,50,100)
-func (r IncidentsAPIGetGridStackIncidentListRequest) PageSize(pageSize int32) IncidentsAPIGetGridStackIncidentListRequest {
-	r.pageSize = &pageSize
-	return r
-}
-
-// Incident status filter. 0: unresolved, 1: resolved, 2: ignored, 3: ongoing, null: all
-func (r IncidentsAPIGetGridStackIncidentListRequest) FiltersStatus(filtersStatus int32) IncidentsAPIGetGridStackIncidentListRequest {
-	r.filtersStatus = &filtersStatus
-	return r
+	apiVersion *string
+	filtersStatus *int32
+	page *int32
+	pageSize *int32
 }
 
 // Start time in milliseconds
-func (r IncidentsAPIGetGridStackIncidentListRequest) FiltersStartTime(filtersStartTime int64) IncidentsAPIGetGridStackIncidentListRequest {
+func (r IncidentsAPIGetGridStackIncidentListV2Request) FiltersStartTime(filtersStartTime int64) IncidentsAPIGetGridStackIncidentListV2Request {
 	r.filtersStartTime = &filtersStartTime
 	return r
 }
 
 // End time in milliseconds
-func (r IncidentsAPIGetGridStackIncidentListRequest) FiltersEndTime(filtersEndTime int64) IncidentsAPIGetGridStackIncidentListRequest {
+func (r IncidentsAPIGetGridStackIncidentListV2Request) FiltersEndTime(filtersEndTime int64) IncidentsAPIGetGridStackIncidentListV2Request {
 	r.filtersEndTime = &filtersEndTime
 	return r
 }
 
-func (r IncidentsAPIGetGridStackIncidentListRequest) Execute() (*OperationResponseAnomalyGridVOAnomalyAggregateVO, *http.Response, error) {
-	return r.ApiService.GetGridStackIncidentListExecute(r)
+// API version. Must be set to v2 for this endpoint.
+func (r IncidentsAPIGetGridStackIncidentListV2Request) ApiVersion(apiVersion string) IncidentsAPIGetGridStackIncidentListV2Request {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+// Incident status filter. 0: Unresolved, 1: Resolved, 2: Ignored (deprecated from v6.4), 3: Ongoing (deprecated from v6.4), null: All. As of v6.4, 2 and 3 are legacy values and are collapsed into 0 by v6.4+ endpoints; only pre-v6.4 endpoints recognize the original legacy values.
+func (r IncidentsAPIGetGridStackIncidentListV2Request) FiltersStatus(filtersStatus int32) IncidentsAPIGetGridStackIncidentListV2Request {
+	r.filtersStatus = &filtersStatus
+	return r
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r IncidentsAPIGetGridStackIncidentListV2Request) Page(page int32) IncidentsAPIGetGridStackIncidentListV2Request {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
+func (r IncidentsAPIGetGridStackIncidentListV2Request) PageSize(pageSize int32) IncidentsAPIGetGridStackIncidentListV2Request {
+	r.pageSize = &pageSize
+	return r
+}
+
+func (r IncidentsAPIGetGridStackIncidentListV2Request) Execute() (*OperationResponseAnomalyGridV2VOAnomalyAggregateVO, *http.Response, error) {
+	return r.ApiService.GetGridStackIncidentListV2Execute(r)
 }
 
 /*
-GetGridStackIncidentList Get grid stack incident list
+GetGridStackIncidentListV2 Get grid stack incident list V2
 
-Get incident list for a stack detail page.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
+Get incident list for a stack detail page. The request must carry the api-version header set to v2.<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param stackId Stack ID
- @return IncidentsAPIGetGridStackIncidentListRequest
+ @return IncidentsAPIGetGridStackIncidentListV2Request
 */
-func (a *IncidentsAPIService) GetGridStackIncidentList(ctx context.Context, omadacId string, siteId string, stackId string) IncidentsAPIGetGridStackIncidentListRequest {
-	return IncidentsAPIGetGridStackIncidentListRequest{
+func (a *IncidentsAPIService) GetGridStackIncidentListV2(ctx context.Context, omadacId string, siteId string, stackId string) IncidentsAPIGetGridStackIncidentListV2Request {
+	return IncidentsAPIGetGridStackIncidentListV2Request{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -1400,16 +2384,16 @@ func (a *IncidentsAPIService) GetGridStackIncidentList(ctx context.Context, omad
 }
 
 // Execute executes the request
-//  @return OperationResponseAnomalyGridVOAnomalyAggregateVO
-func (a *IncidentsAPIService) GetGridStackIncidentListExecute(r IncidentsAPIGetGridStackIncidentListRequest) (*OperationResponseAnomalyGridVOAnomalyAggregateVO, *http.Response, error) {
+//  @return OperationResponseAnomalyGridV2VOAnomalyAggregateVO
+func (a *IncidentsAPIService) GetGridStackIncidentListV2Execute(r IncidentsAPIGetGridStackIncidentListV2Request) (*OperationResponseAnomalyGridV2VOAnomalyAggregateVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponseAnomalyGridVOAnomalyAggregateVO
+		localVarReturnValue  *OperationResponseAnomalyGridV2VOAnomalyAggregateVO
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IncidentsAPIService.GetGridStackIncidentList")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IncidentsAPIService.GetGridStackIncidentListV2")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -1422,24 +2406,35 @@ func (a *IncidentsAPIService) GetGridStackIncidentListExecute(r IncidentsAPIGetG
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
+	if r.filtersStartTime == nil {
+		return localVarReturnValue, nil, reportError("filtersStartTime is required and must be specified")
 	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
+	if r.filtersEndTime == nil {
+		return localVarReturnValue, nil, reportError("filtersEndTime is required and must be specified")
+	}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
 	}
 
 	if r.filtersStatus != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "filters.status", r.filtersStatus, "form", "")
 	}
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
-	if r.filtersStartTime != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "filters.startTime", r.filtersStartTime, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
 	}
-	if r.filtersEndTime != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "filters.endTime", r.filtersEndTime, "form", "")
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
 	}
+	parameterAddToHeaderOrQuery(localVarQueryParams, "filters.startTime", r.filtersStartTime, "form", "")
+	parameterAddToHeaderOrQuery(localVarQueryParams, "filters.endTime", r.filtersEndTime, "form", "")
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -1457,6 +2452,7 @@ func (a *IncidentsAPIService) GetGridStackIncidentListExecute(r IncidentsAPIGetG
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -1523,7 +2519,7 @@ func (r IncidentsAPIGetIncidentDetailRequest) Execute() (*OperationResponseAnoma
 /*
 GetIncidentDetail Get incident detail
 
-Get incident detail<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
+Get incident detail<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1661,7 +2657,7 @@ func (r IncidentsAPIGetIncidentDistributionRequest) Execute() (*OperationRespons
 /*
 GetIncidentDistribution Get incident overview distribution
 
-Get incident overview distribution.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
+Get incident overview distribution.<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1776,6 +2772,238 @@ func (a *IncidentsAPIService) GetIncidentDistributionExecute(r IncidentsAPIGetIn
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type IncidentsAPIGetIncidentsListV2ByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService IncidentsAPI
+	omadacId string
+	siteId string
+	filtersStartTime *int64
+	filtersEndTime *int64
+	apiVersion *string
+	filtersStatus *int32
+	page *int32
+	pageSize *int32
+	filtersCategory *string
+	filtersAnomalyCode *string
+	filtersIncidentType *int32
+	sortsResolvedTime *string
+}
+
+// Start time in milliseconds
+func (r IncidentsAPIGetIncidentsListV2ByVersionHeaderRequest) FiltersStartTime(filtersStartTime int64) IncidentsAPIGetIncidentsListV2ByVersionHeaderRequest {
+	r.filtersStartTime = &filtersStartTime
+	return r
+}
+
+// End time in milliseconds
+func (r IncidentsAPIGetIncidentsListV2ByVersionHeaderRequest) FiltersEndTime(filtersEndTime int64) IncidentsAPIGetIncidentsListV2ByVersionHeaderRequest {
+	r.filtersEndTime = &filtersEndTime
+	return r
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r IncidentsAPIGetIncidentsListV2ByVersionHeaderRequest) ApiVersion(apiVersion string) IncidentsAPIGetIncidentsListV2ByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+// Incident status filter. 0: Unresolved, 1: Resolved, 2: Ignored (deprecated from v6.4), 3: Ongoing (deprecated from v6.4), null: All. As of v6.4, 2 and 3 are legacy values and are collapsed into 0 by v6.4+ endpoints; only pre-v6.4 endpoints recognize the original legacy values.
+func (r IncidentsAPIGetIncidentsListV2ByVersionHeaderRequest) FiltersStatus(filtersStatus int32) IncidentsAPIGetIncidentsListV2ByVersionHeaderRequest {
+	r.filtersStatus = &filtersStatus
+	return r
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r IncidentsAPIGetIncidentsListV2ByVersionHeaderRequest) Page(page int32) IncidentsAPIGetIncidentsListV2ByVersionHeaderRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
+func (r IncidentsAPIGetIncidentsListV2ByVersionHeaderRequest) PageSize(pageSize int32) IncidentsAPIGetIncidentsListV2ByVersionHeaderRequest {
+	r.pageSize = &pageSize
+	return r
+}
+
+// Anomaly category filter
+func (r IncidentsAPIGetIncidentsListV2ByVersionHeaderRequest) FiltersCategory(filtersCategory string) IncidentsAPIGetIncidentsListV2ByVersionHeaderRequest {
+	r.filtersCategory = &filtersCategory
+	return r
+}
+
+// Anomaly code filter
+func (r IncidentsAPIGetIncidentsListV2ByVersionHeaderRequest) FiltersAnomalyCode(filtersAnomalyCode string) IncidentsAPIGetIncidentsListV2ByVersionHeaderRequest {
+	r.filtersAnomalyCode = &filtersAnomalyCode
+	return r
+}
+
+// Incident type filter: 0&#x3D;one-time event, 1&#x3D;continuous event
+func (r IncidentsAPIGetIncidentsListV2ByVersionHeaderRequest) FiltersIncidentType(filtersIncidentType int32) IncidentsAPIGetIncidentsListV2ByVersionHeaderRequest {
+	r.filtersIncidentType = &filtersIncidentType
+	return r
+}
+
+// Sort by resolved timestamp. Values: asc/desc.
+func (r IncidentsAPIGetIncidentsListV2ByVersionHeaderRequest) SortsResolvedTime(sortsResolvedTime string) IncidentsAPIGetIncidentsListV2ByVersionHeaderRequest {
+	r.sortsResolvedTime = &sortsResolvedTime
+	return r
+}
+
+func (r IncidentsAPIGetIncidentsListV2ByVersionHeaderRequest) Execute() (*OperationResponseAnomalyGridVOAnomalyAggregateVO, *http.Response, error) {
+	return r.ApiService.GetIncidentsListV2ByVersionHeaderExecute(r)
+}
+
+/*
+GetIncidentsListV2ByVersionHeader Get grid incident list V2
+
+Get incident list. The request must carry the api-version header set to v2.<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return IncidentsAPIGetIncidentsListV2ByVersionHeaderRequest
+*/
+func (a *IncidentsAPIService) GetIncidentsListV2ByVersionHeader(ctx context.Context, omadacId string, siteId string) IncidentsAPIGetIncidentsListV2ByVersionHeaderRequest {
+	return IncidentsAPIGetIncidentsListV2ByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseAnomalyGridVOAnomalyAggregateVO
+func (a *IncidentsAPIService) GetIncidentsListV2ByVersionHeaderExecute(r IncidentsAPIGetIncidentsListV2ByVersionHeaderRequest) (*OperationResponseAnomalyGridVOAnomalyAggregateVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseAnomalyGridVOAnomalyAggregateVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IncidentsAPIService.GetIncidentsListV2ByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/anomaly/incidents"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.filtersStartTime == nil {
+		return localVarReturnValue, nil, reportError("filtersStartTime is required and must be specified")
+	}
+	if r.filtersEndTime == nil {
+		return localVarReturnValue, nil, reportError("filtersEndTime is required and must be specified")
+	}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+
+	if r.filtersStatus != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "filters.status", r.filtersStatus, "form", "")
+	}
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	parameterAddToHeaderOrQuery(localVarQueryParams, "filters.startTime", r.filtersStartTime, "form", "")
+	parameterAddToHeaderOrQuery(localVarQueryParams, "filters.endTime", r.filtersEndTime, "form", "")
+	if r.filtersCategory != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "filters.category", r.filtersCategory, "form", "")
+	}
+	if r.filtersAnomalyCode != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "filters.anomalyCode", r.filtersAnomalyCode, "form", "")
+	}
+	if r.filtersIncidentType != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "filters.incidentType", r.filtersIncidentType, "form", "")
+	}
+	if r.sortsResolvedTime != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.resolvedTime", r.sortsResolvedTime, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type IncidentsAPIGetIncidentsRankingRequest struct {
 	ctx context.Context
 	ApiService IncidentsAPI
@@ -1794,9 +3022,9 @@ func (r IncidentsAPIGetIncidentsRankingRequest) Execute() (*OperationResponseInc
 }
 
 /*
-GetIncidentsRanking Get incidents ranking cards
+GetIncidentsRanking Query incidents ranking cards
 
-Get incidents ranking cards.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
+Get incidents ranking cards.<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1915,11 +3143,11 @@ type IncidentsAPIGetInfluencingClientsRequest struct {
 	siteId string
 	mac string
 	anomalyCode *string
-	page *int32
-	pageSize *int32
 	startTime *int64
 	endTime *int64
 	status *int32
+	page *int32
+	pageSize *int32
 	sortsName *string
 	filtersActive *string
 	searchKey *string
@@ -1931,25 +3159,13 @@ func (r IncidentsAPIGetInfluencingClientsRequest) AnomalyCode(anomalyCode string
 	return r
 }
 
-// Start page number. Start from 1.
-func (r IncidentsAPIGetInfluencingClientsRequest) Page(page int32) IncidentsAPIGetInfluencingClientsRequest {
-	r.page = &page
-	return r
-}
-
-// Number of entries per page. It should be within the range of 1–100.
-func (r IncidentsAPIGetInfluencingClientsRequest) PageSize(pageSize int32) IncidentsAPIGetInfluencingClientsRequest {
-	r.pageSize = &pageSize
-	return r
-}
-
-// Start time of the query range, in milliseconds (epoch). If both startTime and endTime are omitted, the server defaults to the last 30 days.
+// Start time of the query range, in milliseconds. If both startTime and endTime are omitted, the server defaults to the last 30 days.
 func (r IncidentsAPIGetInfluencingClientsRequest) StartTime(startTime int64) IncidentsAPIGetInfluencingClientsRequest {
 	r.startTime = &startTime
 	return r
 }
 
-// End time of the query range, in milliseconds (epoch). If both startTime and endTime are omitted, the server defaults to the last 30 days.
+// End time of the query range, in milliseconds. If both startTime and endTime are omitted, the server defaults to the last 30 days.
 func (r IncidentsAPIGetInfluencingClientsRequest) EndTime(endTime int64) IncidentsAPIGetInfluencingClientsRequest {
 	r.endTime = &endTime
 	return r
@@ -1958,6 +3174,18 @@ func (r IncidentsAPIGetInfluencingClientsRequest) EndTime(endTime int64) Inciden
 // Status of the incident. 0: unresolved, 1: resolved, 2: ignored, 3: ongoing, null: all
 func (r IncidentsAPIGetInfluencingClientsRequest) Status(status int32) IncidentsAPIGetInfluencingClientsRequest {
 	r.status = &status
+	return r
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r IncidentsAPIGetInfluencingClientsRequest) Page(page int32) IncidentsAPIGetInfluencingClientsRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
+func (r IncidentsAPIGetInfluencingClientsRequest) PageSize(pageSize int32) IncidentsAPIGetInfluencingClientsRequest {
+	r.pageSize = &pageSize
 	return r
 }
 
@@ -1984,9 +3212,9 @@ func (r IncidentsAPIGetInfluencingClientsRequest) Execute() (*OperationResponseG
 }
 
 /*
-GetInfluencingClients Get Influencing Clients by an incident
+GetInfluencingClients Get Influencing clients by an incident
 
-Get Influencing Clients by an incident<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
+Get Influencing Clients by an incident<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2030,12 +3258,6 @@ func (a *IncidentsAPIService) GetInfluencingClientsExecute(r IncidentsAPIGetInfl
 	if r.anomalyCode == nil {
 		return localVarReturnValue, nil, reportError("anomalyCode is required and must be specified")
 	}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
 	parameterAddToHeaderOrQuery(localVarQueryParams, "anomalyCode", r.anomalyCode, "form", "")
 	if r.startTime != nil {
@@ -2047,8 +3269,20 @@ func (a *IncidentsAPIService) GetInfluencingClientsExecute(r IncidentsAPIGetInfl
 	if r.status != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "status", r.status, "form", "")
 	}
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.sortsName != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.name", r.sortsName, "form", "")
 	}
@@ -2133,11 +3367,11 @@ type IncidentsAPIGetInfluencingDevicesRequest struct {
 	siteId string
 	mac string
 	anomalyCode *string
-	page *int32
-	pageSize *int32
 	startTime *int64
 	endTime *int64
 	status *int32
+	page *int32
+	pageSize *int32
 	sortsName *string
 	filtersStatus *string
 	searchKey *string
@@ -2146,18 +3380,6 @@ type IncidentsAPIGetInfluencingDevicesRequest struct {
 // Anomaly Code
 func (r IncidentsAPIGetInfluencingDevicesRequest) AnomalyCode(anomalyCode string) IncidentsAPIGetInfluencingDevicesRequest {
 	r.anomalyCode = &anomalyCode
-	return r
-}
-
-// Start page number. Start from 1.
-func (r IncidentsAPIGetInfluencingDevicesRequest) Page(page int32) IncidentsAPIGetInfluencingDevicesRequest {
-	r.page = &page
-	return r
-}
-
-// Number of entries per page. It should be within the range of 1–100.
-func (r IncidentsAPIGetInfluencingDevicesRequest) PageSize(pageSize int32) IncidentsAPIGetInfluencingDevicesRequest {
-	r.pageSize = &pageSize
 	return r
 }
 
@@ -2176,6 +3398,18 @@ func (r IncidentsAPIGetInfluencingDevicesRequest) EndTime(endTime int64) Inciden
 // Status of the incident. 0: unresolved, 1: resolved, 2: ignored, 3: ongoing, null: all
 func (r IncidentsAPIGetInfluencingDevicesRequest) Status(status int32) IncidentsAPIGetInfluencingDevicesRequest {
 	r.status = &status
+	return r
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r IncidentsAPIGetInfluencingDevicesRequest) Page(page int32) IncidentsAPIGetInfluencingDevicesRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
+func (r IncidentsAPIGetInfluencingDevicesRequest) PageSize(pageSize int32) IncidentsAPIGetInfluencingDevicesRequest {
+	r.pageSize = &pageSize
 	return r
 }
 
@@ -2202,9 +3436,9 @@ func (r IncidentsAPIGetInfluencingDevicesRequest) Execute() (*OperationResponseG
 }
 
 /*
-GetInfluencingDevices Get Influencing Devices by an incident
+GetInfluencingDevices Get Influencing devices by an incident
 
-Get Influencing Devices by an incident<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
+Get Influencing Devices by an incident<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2248,12 +3482,6 @@ func (a *IncidentsAPIService) GetInfluencingDevicesExecute(r IncidentsAPIGetInfl
 	if r.anomalyCode == nil {
 		return localVarReturnValue, nil, reportError("anomalyCode is required and must be specified")
 	}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
 	parameterAddToHeaderOrQuery(localVarQueryParams, "anomalyCode", r.anomalyCode, "form", "")
 	if r.startTime != nil {
@@ -2265,8 +3493,20 @@ func (a *IncidentsAPIService) GetInfluencingDevicesExecute(r IncidentsAPIGetInfl
 	if r.status != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "status", r.status, "form", "")
 	}
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.sortsName != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.name", r.sortsName, "form", "")
 	}
@@ -2358,7 +3598,7 @@ func (r IncidentsAPIGetNotificationTemplate1Request) Execute() (*OperationRespon
 /*
 GetNotificationTemplate1 Get incident notification info
 
-Get incident notification info.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
+Get incident notification info.<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2465,45 +3705,258 @@ func (a *IncidentsAPIService) GetNotificationTemplate1Execute(r IncidentsAPIGetN
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type IncidentsAPIGetObjectHealthIncidentRequest struct {
+type IncidentsAPIGetObjectGridIncidentV2ByVersionHeaderRequest struct {
 	ctx context.Context
 	ApiService IncidentsAPI
 	omadacId string
 	siteId string
+	mac string
 	filtersStartTime *int64
 	filtersEndTime *int64
-	mac string
+	apiVersion *string
+	filtersStatus *int32
+	page *int32
+	pageSize *int32
+	sortsResolvedTime *string
 }
 
 // Start time in milliseconds
-func (r IncidentsAPIGetObjectHealthIncidentRequest) FiltersStartTime(filtersStartTime int64) IncidentsAPIGetObjectHealthIncidentRequest {
+func (r IncidentsAPIGetObjectGridIncidentV2ByVersionHeaderRequest) FiltersStartTime(filtersStartTime int64) IncidentsAPIGetObjectGridIncidentV2ByVersionHeaderRequest {
 	r.filtersStartTime = &filtersStartTime
 	return r
 }
 
 // End time in milliseconds
-func (r IncidentsAPIGetObjectHealthIncidentRequest) FiltersEndTime(filtersEndTime int64) IncidentsAPIGetObjectHealthIncidentRequest {
+func (r IncidentsAPIGetObjectGridIncidentV2ByVersionHeaderRequest) FiltersEndTime(filtersEndTime int64) IncidentsAPIGetObjectGridIncidentV2ByVersionHeaderRequest {
 	r.filtersEndTime = &filtersEndTime
 	return r
 }
 
-func (r IncidentsAPIGetObjectHealthIncidentRequest) Execute() (*OperationResponseListAnomalyBriefCountVO, *http.Response, error) {
-	return r.ApiService.GetObjectHealthIncidentExecute(r)
+// API version. Must be set to v2 for this endpoint.
+func (r IncidentsAPIGetObjectGridIncidentV2ByVersionHeaderRequest) ApiVersion(apiVersion string) IncidentsAPIGetObjectGridIncidentV2ByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+// Incident status filter. 0: Unresolved, 1: Resolved, 2: Ignored (deprecated from v6.4), 3: Ongoing (deprecated from v6.4), null: All. As of v6.4, 2 and 3 are legacy values and are collapsed into 0 by v6.4+ endpoints; only pre-v6.4 endpoints recognize the original legacy values.
+func (r IncidentsAPIGetObjectGridIncidentV2ByVersionHeaderRequest) FiltersStatus(filtersStatus int32) IncidentsAPIGetObjectGridIncidentV2ByVersionHeaderRequest {
+	r.filtersStatus = &filtersStatus
+	return r
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r IncidentsAPIGetObjectGridIncidentV2ByVersionHeaderRequest) Page(page int32) IncidentsAPIGetObjectGridIncidentV2ByVersionHeaderRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
+func (r IncidentsAPIGetObjectGridIncidentV2ByVersionHeaderRequest) PageSize(pageSize int32) IncidentsAPIGetObjectGridIncidentV2ByVersionHeaderRequest {
+	r.pageSize = &pageSize
+	return r
+}
+
+// Sort by resolved timestamp. Values: asc/desc.
+func (r IncidentsAPIGetObjectGridIncidentV2ByVersionHeaderRequest) SortsResolvedTime(sortsResolvedTime string) IncidentsAPIGetObjectGridIncidentV2ByVersionHeaderRequest {
+	r.sortsResolvedTime = &sortsResolvedTime
+	return r
+}
+
+func (r IncidentsAPIGetObjectGridIncidentV2ByVersionHeaderRequest) Execute() (*OperationResponseAnomalyGridV2VOAnomalyAggregateVO, *http.Response, error) {
+	return r.ApiService.GetObjectGridIncidentV2ByVersionHeaderExecute(r)
 }
 
 /*
-GetObjectHealthIncident Get device/client health incidents
+GetObjectGridIncidentV2ByVersionHeader Get grid device incident list V2
 
-Get incident list for device/client health detail page.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
+Get device incident list. The request must carry the api-version header set to v2.<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param mac mac
- @return IncidentsAPIGetObjectHealthIncidentRequest
+ @param mac Device or client MAC address
+ @return IncidentsAPIGetObjectGridIncidentV2ByVersionHeaderRequest
 */
-func (a *IncidentsAPIService) GetObjectHealthIncident(ctx context.Context, omadacId string, siteId string, mac string) IncidentsAPIGetObjectHealthIncidentRequest {
-	return IncidentsAPIGetObjectHealthIncidentRequest{
+func (a *IncidentsAPIService) GetObjectGridIncidentV2ByVersionHeader(ctx context.Context, omadacId string, siteId string, mac string) IncidentsAPIGetObjectGridIncidentV2ByVersionHeaderRequest {
+	return IncidentsAPIGetObjectGridIncidentV2ByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		mac: mac,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseAnomalyGridV2VOAnomalyAggregateVO
+func (a *IncidentsAPIService) GetObjectGridIncidentV2ByVersionHeaderExecute(r IncidentsAPIGetObjectGridIncidentV2ByVersionHeaderRequest) (*OperationResponseAnomalyGridV2VOAnomalyAggregateVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseAnomalyGridV2VOAnomalyAggregateVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IncidentsAPIService.GetObjectGridIncidentV2ByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/incident/{mac}"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"mac"+"}", url.PathEscape(parameterValueToString(r.mac, "mac")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.filtersStartTime == nil {
+		return localVarReturnValue, nil, reportError("filtersStartTime is required and must be specified")
+	}
+	if r.filtersEndTime == nil {
+		return localVarReturnValue, nil, reportError("filtersEndTime is required and must be specified")
+	}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+
+	if r.filtersStatus != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "filters.status", r.filtersStatus, "form", "")
+	}
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	parameterAddToHeaderOrQuery(localVarQueryParams, "filters.startTime", r.filtersStartTime, "form", "")
+	parameterAddToHeaderOrQuery(localVarQueryParams, "filters.endTime", r.filtersEndTime, "form", "")
+	if r.sortsResolvedTime != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.resolvedTime", r.sortsResolvedTime, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type IncidentsAPIGetObjectHealthIncidentV2Request struct {
+	ctx context.Context
+	ApiService IncidentsAPI
+	omadacId string
+	siteId string
+	mac string
+	filtersStartTime *int64
+	filtersEndTime *int64
+	apiVersion *string
+}
+
+// Start time in milliseconds
+func (r IncidentsAPIGetObjectHealthIncidentV2Request) FiltersStartTime(filtersStartTime int64) IncidentsAPIGetObjectHealthIncidentV2Request {
+	r.filtersStartTime = &filtersStartTime
+	return r
+}
+
+// End time in milliseconds
+func (r IncidentsAPIGetObjectHealthIncidentV2Request) FiltersEndTime(filtersEndTime int64) IncidentsAPIGetObjectHealthIncidentV2Request {
+	r.filtersEndTime = &filtersEndTime
+	return r
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r IncidentsAPIGetObjectHealthIncidentV2Request) ApiVersion(apiVersion string) IncidentsAPIGetObjectHealthIncidentV2Request {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r IncidentsAPIGetObjectHealthIncidentV2Request) Execute() (*OperationResponseListAnomalyBriefCountVO, *http.Response, error) {
+	return r.ApiService.GetObjectHealthIncidentV2Execute(r)
+}
+
+/*
+GetObjectHealthIncidentV2 Get device/client health incidents V2
+
+Get incident list for device/client health detail page. The request must carry the api-version header set to v2.<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param mac Device or client MAC address
+ @return IncidentsAPIGetObjectHealthIncidentV2Request
+*/
+func (a *IncidentsAPIService) GetObjectHealthIncidentV2(ctx context.Context, omadacId string, siteId string, mac string) IncidentsAPIGetObjectHealthIncidentV2Request {
+	return IncidentsAPIGetObjectHealthIncidentV2Request{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -2514,7 +3967,7 @@ func (a *IncidentsAPIService) GetObjectHealthIncident(ctx context.Context, omada
 
 // Execute executes the request
 //  @return OperationResponseListAnomalyBriefCountVO
-func (a *IncidentsAPIService) GetObjectHealthIncidentExecute(r IncidentsAPIGetObjectHealthIncidentRequest) (*OperationResponseListAnomalyBriefCountVO, *http.Response, error) {
+func (a *IncidentsAPIService) GetObjectHealthIncidentV2Execute(r IncidentsAPIGetObjectHealthIncidentV2Request) (*OperationResponseListAnomalyBriefCountVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -2522,7 +3975,7 @@ func (a *IncidentsAPIService) GetObjectHealthIncidentExecute(r IncidentsAPIGetOb
 		localVarReturnValue  *OperationResponseListAnomalyBriefCountVO
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IncidentsAPIService.GetObjectHealthIncident")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IncidentsAPIService.GetObjectHealthIncidentV2")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -2540,6 +3993,9 @@ func (a *IncidentsAPIService) GetObjectHealthIncidentExecute(r IncidentsAPIGetOb
 	}
 	if r.filtersEndTime == nil {
 		return localVarReturnValue, nil, reportError("filtersEndTime is required and must be specified")
+	}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
 	}
 
 	parameterAddToHeaderOrQuery(localVarQueryParams, "filters.startTime", r.filtersStartTime, "form", "")
@@ -2561,6 +4017,7 @@ func (a *IncidentsAPIService) GetObjectHealthIncidentExecute(r IncidentsAPIGetOb
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -2621,13 +4078,13 @@ type IncidentsAPIGetOverviewStatisticsRequest struct {
 	filtersEndTime *int64
 }
 
-// Query start time, in milliseconds
+// Start time in milliseconds
 func (r IncidentsAPIGetOverviewStatisticsRequest) FiltersStartTime(filtersStartTime int64) IncidentsAPIGetOverviewStatisticsRequest {
 	r.filtersStartTime = &filtersStartTime
 	return r
 }
 
-// Query end time, in milliseconds
+// End time in milliseconds
 func (r IncidentsAPIGetOverviewStatisticsRequest) FiltersEndTime(filtersEndTime int64) IncidentsAPIGetOverviewStatisticsRequest {
 	r.filtersEndTime = &filtersEndTime
 	return r
@@ -2640,7 +4097,7 @@ func (r IncidentsAPIGetOverviewStatisticsRequest) Execute() (*OperationResponseO
 /*
 GetOverviewStatistics Get incident overview statistics
 
-Get incident overview statistics for the pie chart.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
+Get incident overview statistics for the pie chart.<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2773,9 +4230,9 @@ func (r IncidentsAPIGetRankingCardsRequest) Execute() (*OperationResponseInciden
 }
 
 /*
-GetRankingCards Get incident overview ranking cards
+GetRankingCards Query incident overview ranking cards
 
-Get incident overview ranking cards.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
+Get incident overview ranking cards.<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2894,14 +4351,14 @@ type IncidentsAPIGetUnresolvedIncidentCountRequest struct {
 	siteId string
 }
 
-func (r IncidentsAPIGetUnresolvedIncidentCountRequest) Execute() (*ActiveIncidentCountVO, *http.Response, error) {
+func (r IncidentsAPIGetUnresolvedIncidentCountRequest) Execute() (*OperationResponseActiveIncidentCountVO, *http.Response, error) {
 	return r.ApiService.GetUnresolvedIncidentCountExecute(r)
 }
 
 /*
 GetUnresolvedIncidentCount Get unresolved incident count
 
-Get unresolved incident count.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
+Get unresolved incident count.<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2918,13 +4375,13 @@ func (a *IncidentsAPIService) GetUnresolvedIncidentCount(ctx context.Context, om
 }
 
 // Execute executes the request
-//  @return ActiveIncidentCountVO
-func (a *IncidentsAPIService) GetUnresolvedIncidentCountExecute(r IncidentsAPIGetUnresolvedIncidentCountRequest) (*ActiveIncidentCountVO, *http.Response, error) {
+//  @return OperationResponseActiveIncidentCountVO
+func (a *IncidentsAPIService) GetUnresolvedIncidentCountExecute(r IncidentsAPIGetUnresolvedIncidentCountRequest) (*OperationResponseActiveIncidentCountVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *ActiveIncidentCountVO
+		localVarReturnValue  *OperationResponseActiveIncidentCountVO
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IncidentsAPIService.GetUnresolvedIncidentCount")
@@ -3013,11 +4470,11 @@ type IncidentsAPIModifyAggregateIncidentStatusRequest struct {
 	ApiService IncidentsAPI
 	omadacId string
 	siteId string
-	anomalyTimerSettingVO *AnomalyTimerSettingVO
+	anomalyIncidentStatusEditOpenApiVO *AnomalyIncidentStatusEditOpenApiVO
 }
 
-func (r IncidentsAPIModifyAggregateIncidentStatusRequest) AnomalyTimerSettingVO(anomalyTimerSettingVO AnomalyTimerSettingVO) IncidentsAPIModifyAggregateIncidentStatusRequest {
-	r.anomalyTimerSettingVO = &anomalyTimerSettingVO
+func (r IncidentsAPIModifyAggregateIncidentStatusRequest) AnomalyIncidentStatusEditOpenApiVO(anomalyIncidentStatusEditOpenApiVO AnomalyIncidentStatusEditOpenApiVO) IncidentsAPIModifyAggregateIncidentStatusRequest {
+	r.anomalyIncidentStatusEditOpenApiVO = &anomalyIncidentStatusEditOpenApiVO
 	return r
 }
 
@@ -3028,7 +4485,7 @@ func (r IncidentsAPIModifyAggregateIncidentStatusRequest) Execute() (*OperationR
 /*
 ModifyAggregateIncidentStatus Modify aggregate incident status
 
-Modify the status of aggregate incidents.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
+Modify the status of aggregate incidents.<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3066,8 +4523,8 @@ func (a *IncidentsAPIService) ModifyAggregateIncidentStatusExecute(r IncidentsAP
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.anomalyTimerSettingVO == nil {
-		return localVarReturnValue, nil, reportError("anomalyTimerSettingVO is required and must be specified")
+	if r.anomalyIncidentStatusEditOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("anomalyIncidentStatusEditOpenApiVO is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -3088,7 +4545,7 @@ func (a *IncidentsAPIService) ModifyAggregateIncidentStatusExecute(r IncidentsAP
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.anomalyTimerSettingVO
+	localVarPostBody = r.anomalyIncidentStatusEditOpenApiVO
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -3160,12 +4617,14 @@ func (r IncidentsAPIModifyAnomalyEventSettingForSiteRequest) Execute() (*Operati
 /*
 ModifyAnomalyEventSettingForSite Modify site incident event setting
 
-Modify site incident event setting.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
+Deprecated modify path; use the setting endpoint.<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return IncidentsAPIModifyAnomalyEventSettingForSiteRequest
+
+Deprecated
 */
 func (a *IncidentsAPIService) ModifyAnomalyEventSettingForSite(ctx context.Context, omadacId string, siteId string) IncidentsAPIModifyAnomalyEventSettingForSiteRequest {
 	return IncidentsAPIModifyAnomalyEventSettingForSiteRequest{
@@ -3178,6 +4637,7 @@ func (a *IncidentsAPIService) ModifyAnomalyEventSettingForSite(ctx context.Conte
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *IncidentsAPIService) ModifyAnomalyEventSettingForSiteExecute(r IncidentsAPIModifyAnomalyEventSettingForSiteRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPatch
@@ -3292,7 +4752,7 @@ func (r IncidentsAPIModifyIncidentStatusRequest) Execute() (*OperationResponseOb
 /*
 ModifyIncidentStatus Modify incident status
 
-Modify the status of incidents. For select-all operations, if both start and end are omitted, the server defaults to the last 30 days; a supplied time range is preserved.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
+Modify the status of incidents. For select-all operations, if both start and end are omitted, the server defaults to the last 30 days; a supplied time range is preserved.<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3424,7 +4884,7 @@ func (r IncidentsAPIModifyNotificationRequest) Execute() (*OperationResponseSetN
 /*
 ModifyNotification Set incident notification info
 
-Set incident notification info.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
+Set incident notification info.<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3485,6 +4945,138 @@ func (a *IncidentsAPIService) ModifyNotificationExecute(r IncidentsAPIModifyNoti
 	}
 	// body params
 	localVarPostBody = r.setNotificationOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type IncidentsAPIModifySettingRequest struct {
+	ctx context.Context
+	ApiService IncidentsAPI
+	omadacId string
+	siteId string
+	anomalyEventSettingEditOpenApiVO *AnomalyEventSettingEditOpenApiVO
+}
+
+func (r IncidentsAPIModifySettingRequest) AnomalyEventSettingEditOpenApiVO(anomalyEventSettingEditOpenApiVO AnomalyEventSettingEditOpenApiVO) IncidentsAPIModifySettingRequest {
+	r.anomalyEventSettingEditOpenApiVO = &anomalyEventSettingEditOpenApiVO
+	return r
+}
+
+func (r IncidentsAPIModifySettingRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.ModifySettingExecute(r)
+}
+
+/*
+ModifySetting Modify site incident event setting
+
+Modify site incident event setting.<br/><br/>This interface is unavailable on OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Incidents Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return IncidentsAPIModifySettingRequest
+*/
+func (a *IncidentsAPIService) ModifySetting(ctx context.Context, omadacId string, siteId string) IncidentsAPIModifySettingRequest {
+	return IncidentsAPIModifySettingRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *IncidentsAPIService) ModifySettingExecute(r IncidentsAPIModifySettingRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPatch
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IncidentsAPIService.ModifySetting")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/anomaly/setting"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.anomalyEventSettingEditOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("anomalyEventSettingEditOpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.anomalyEventSettingEditOpenApiVO
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {

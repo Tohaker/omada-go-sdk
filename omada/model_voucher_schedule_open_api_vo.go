@@ -19,7 +19,7 @@ import (
 // checks if the VoucherScheduleOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &VoucherScheduleOpenApiVO{}
 
-// VoucherScheduleOpenApiVO Specified time period that voucher can be used. When parameter [validityType] is 2, parameter [schedule] is required
+// VoucherScheduleOpenApiVO struct for VoucherScheduleOpenApiVO
 type VoucherScheduleOpenApiVO struct {
 	// The hour of end time, should be within the range of 0-23 When parameter [type] is 0, parameter [dailyEndHour] is required
 	DailyEndHour *int32 `json:"dailyEndHour,omitempty"`

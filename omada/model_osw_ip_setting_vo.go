@@ -19,7 +19,7 @@ import (
 // checks if the OswIpSettingVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswIpSettingVO{}
 
-// OswIpSettingVO Network IP setting.
+// OswIpSettingVO struct for OswIpSettingVO
 type OswIpSettingVO struct {
 	// Enable IP-MAC Conflict Detection or not.
 	ConfirmConflict *bool `json:"confirmConflict,omitempty"`

@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AuthTimeout** | [**AuthTimeOpenApiVO**](AuthTimeOpenApiVO.md) |  | 
+**AuthTimeout** | [**AuthTimeOpenApiVO**](AuthTimeOpenApiVO.md) | Authentication timeout time. Display when enabled, otherwise no display. | 
 **CardList** | [**[]FormAuthCardOpenApiVO**](FormAuthCardOpenApiVO.md) | Form card list. | 
 **Name** | **string** | Form name (display for the controller user). It should contain 1-2000 characters. | 
 **Note** | **string** | Note should contain 1-2000 characters. | 

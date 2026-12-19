@@ -23,6 +23,7 @@ type VpnSummaryOpenApiGridVOVpnSummaryVO struct {
 	CurrentPage *int32 `json:"currentPage,omitempty"`
 	// Number of entries per page.
 	CurrentSize *int32 `json:"currentSize,omitempty"`
+	// Items on the current page.
 	Data []VpnSummaryVO `json:"data,omitempty"`
 	// All PFS configuration types supported by the device, 1:dh1; 2:dh2; 3:dh3; 14:dh14; 15:dh15. Default: dh1、dh2、dh5
 	PfsCap []int32 `json:"pfsCap,omitempty"`
@@ -56,12 +57,16 @@ type VpnSummaryOpenApiGridVOVpnSummaryVO struct {
 	SupportIPsecIpRange *bool `json:"supportIPsecIpRange,omitempty"`
 	// Whether ip range configuration is supported of the VPN
 	SupportIpRange *bool `json:"supportIpRange,omitempty"`
+	// Whether kill switch is supported.
+	SupportKillSwitch *bool `json:"supportKillSwitch,omitempty"`
 	// Whether L2TP VPN is supported.
 	SupportL2TP *bool `json:"supportL2TP,omitempty"`
 	// Whether LDAP authentication mode is supported of the VPN server
 	SupportLdap *bool `json:"supportLdap,omitempty"`
 	// Whether manual Wire Guard in site to site supports local network.
 	SupportManualWgLocalNetwork *bool `json:"supportManualWgLocalNetwork,omitempty"`
+	// Whether OpenVPN supports High Performance Mode.
+	SupportOpenVpnDco *bool `json:"supportOpenVpnDco,omitempty"`
 	// Whether OpenVPN supports inputting domain.
 	SupportOpenVpnDomain *bool `json:"supportOpenVpnDomain,omitempty"`
 	// Whether Server/Client Wire Guard is supported.
@@ -709,6 +714,38 @@ func (o *VpnSummaryOpenApiGridVOVpnSummaryVO) SetSupportIpRange(v bool) {
 	o.SupportIpRange = &v
 }
 
+// GetSupportKillSwitch returns the SupportKillSwitch field value if set, zero value otherwise.
+func (o *VpnSummaryOpenApiGridVOVpnSummaryVO) GetSupportKillSwitch() bool {
+	if o == nil || IsNil(o.SupportKillSwitch) {
+		var ret bool
+		return ret
+	}
+	return *o.SupportKillSwitch
+}
+
+// GetSupportKillSwitchOk returns a tuple with the SupportKillSwitch field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *VpnSummaryOpenApiGridVOVpnSummaryVO) GetSupportKillSwitchOk() (*bool, bool) {
+	if o == nil || IsNil(o.SupportKillSwitch) {
+		return nil, false
+	}
+	return o.SupportKillSwitch, true
+}
+
+// HasSupportKillSwitch returns a boolean if a field has been set.
+func (o *VpnSummaryOpenApiGridVOVpnSummaryVO) HasSupportKillSwitch() bool {
+	if o != nil && !IsNil(o.SupportKillSwitch) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportKillSwitch gets a reference to the given bool and assigns it to the SupportKillSwitch field.
+func (o *VpnSummaryOpenApiGridVOVpnSummaryVO) SetSupportKillSwitch(v bool) {
+	o.SupportKillSwitch = &v
+}
+
 // GetSupportL2TP returns the SupportL2TP field value if set, zero value otherwise.
 func (o *VpnSummaryOpenApiGridVOVpnSummaryVO) GetSupportL2TP() bool {
 	if o == nil || IsNil(o.SupportL2TP) {
@@ -803,6 +840,38 @@ func (o *VpnSummaryOpenApiGridVOVpnSummaryVO) HasSupportManualWgLocalNetwork() b
 // SetSupportManualWgLocalNetwork gets a reference to the given bool and assigns it to the SupportManualWgLocalNetwork field.
 func (o *VpnSummaryOpenApiGridVOVpnSummaryVO) SetSupportManualWgLocalNetwork(v bool) {
 	o.SupportManualWgLocalNetwork = &v
+}
+
+// GetSupportOpenVpnDco returns the SupportOpenVpnDco field value if set, zero value otherwise.
+func (o *VpnSummaryOpenApiGridVOVpnSummaryVO) GetSupportOpenVpnDco() bool {
+	if o == nil || IsNil(o.SupportOpenVpnDco) {
+		var ret bool
+		return ret
+	}
+	return *o.SupportOpenVpnDco
+}
+
+// GetSupportOpenVpnDcoOk returns a tuple with the SupportOpenVpnDco field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *VpnSummaryOpenApiGridVOVpnSummaryVO) GetSupportOpenVpnDcoOk() (*bool, bool) {
+	if o == nil || IsNil(o.SupportOpenVpnDco) {
+		return nil, false
+	}
+	return o.SupportOpenVpnDco, true
+}
+
+// HasSupportOpenVpnDco returns a boolean if a field has been set.
+func (o *VpnSummaryOpenApiGridVOVpnSummaryVO) HasSupportOpenVpnDco() bool {
+	if o != nil && !IsNil(o.SupportOpenVpnDco) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportOpenVpnDco gets a reference to the given bool and assigns it to the SupportOpenVpnDco field.
+func (o *VpnSummaryOpenApiGridVOVpnSummaryVO) SetSupportOpenVpnDco(v bool) {
+	o.SupportOpenVpnDco = &v
 }
 
 // GetSupportOpenVpnDomain returns the SupportOpenVpnDomain field value if set, zero value otherwise.
@@ -1192,6 +1261,9 @@ func (o VpnSummaryOpenApiGridVOVpnSummaryVO) ToMap() (map[string]interface{}, er
 	if !IsNil(o.SupportIpRange) {
 		toSerialize["supportIpRange"] = o.SupportIpRange
 	}
+	if !IsNil(o.SupportKillSwitch) {
+		toSerialize["supportKillSwitch"] = o.SupportKillSwitch
+	}
 	if !IsNil(o.SupportL2TP) {
 		toSerialize["supportL2TP"] = o.SupportL2TP
 	}
@@ -1200,6 +1272,9 @@ func (o VpnSummaryOpenApiGridVOVpnSummaryVO) ToMap() (map[string]interface{}, er
 	}
 	if !IsNil(o.SupportManualWgLocalNetwork) {
 		toSerialize["supportManualWgLocalNetwork"] = o.SupportManualWgLocalNetwork
+	}
+	if !IsNil(o.SupportOpenVpnDco) {
+		toSerialize["supportOpenVpnDco"] = o.SupportOpenVpnDco
 	}
 	if !IsNil(o.SupportOpenVpnDomain) {
 		toSerialize["supportOpenVpnDomain"] = o.SupportOpenVpnDomain

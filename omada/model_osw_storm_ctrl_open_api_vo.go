@@ -19,21 +19,21 @@ import (
 // checks if the OswStormCtrlOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswStormCtrlOpenApiVO{}
 
-// OswStormCtrlOpenApiVO Storm Control
+// OswStormCtrlOpenApiVO struct for OswStormCtrlOpenApiVO
 type OswStormCtrlOpenApiVO struct {
 	// Action should be a value as follows: 0: drop(default), 1: shutdown
 	Action int32 `json:"action"`
-	// Broadcast
+	// Broadcast. Required when broadcastEnable is true.
 	Broadcast *int32 `json:"broadcast,omitempty"`
 	// Broadcast enable status
 	BroadcastEnable bool `json:"broadcastEnable"`
-	// Multicast
+	// Multicast. Required when multicastEnable is true.
 	Multicast *int32 `json:"multicast,omitempty"`
 	// Multicast enable status
 	MulticastEnable bool `json:"multicastEnable"`
-	// Recover Time should be within the range of 1-3600, default 3600
+	// Recover Time should be within the range of 0-3600, default 3600. Required when action is 1 (shutdown).
 	RecoverTime *int32 `json:"recoverTime,omitempty"`
-	// Unknown-Unicast
+	// Unknown-Unicast. Required when unknownUnicastEnable is true.
 	UnknownUnicast *int32 `json:"unknownUnicast,omitempty"`
 	// Unknown-Unicast enable status
 	UnknownUnicastEnable bool `json:"unknownUnicastEnable"`

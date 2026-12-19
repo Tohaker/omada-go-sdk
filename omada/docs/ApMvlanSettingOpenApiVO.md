@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**BridgeVlan** | Pointer to **int32** | When mvlanNetworkId is bridge vlan, mvlanBridgeVlan has a value. | [optional] 
-**LanNetworkId** | Pointer to **string** | This field indicates the currently effective lanNetworkId. | [optional] 
+**BridgeVlan** | Pointer to **int32** | Management bridge VLAN. Parameter [bridgeVlan] should be between 1 and 4094 when parameter [lanNetworkId] corresponds to a bridge VLAN network. | [optional] 
+**LanNetworkId** | Pointer to **string** | LAN network ID. Parameter [lanNetworkId] should not be null when parameter [mode] is 1. | [optional] 
 **Mode** | **int32** | Mode for the AP management VLAN configuration to take effect.[0:Default,1:Custom] | 
 
 ## Methods

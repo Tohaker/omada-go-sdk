@@ -4,14 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**BandRssi** | Pointer to [**ChannelSubHealthInfoDetailVO**](ChannelSubHealthInfoDetailVO.md) |  | [optional] 
-**ConnectScore** | Pointer to [**ConnectScoreSubHealthInfoDetailVO**](ConnectScoreSubHealthInfoDetailVO.md) |  | [optional] 
-**DataRate** | Pointer to [**ClientDataRateSubHealthDetailVO**](ClientDataRateSubHealthDetailVO.md) |  | [optional] 
-**Incident** | Pointer to [**IncidentSubHealthInfoDetailVO**](IncidentSubHealthInfoDetailVO.md) |  | [optional] 
-**LinkErrorScore** | Pointer to [**CommonSubHealthInfoDetailVO**](CommonSubHealthInfoDetailVO.md) |  | [optional] 
-**OnboardingTime** | Pointer to [**OnBoardingTimeSubHealthDetailVO**](OnBoardingTimeSubHealthDetailVO.md) |  | [optional] 
-**Score** | Pointer to **int32** |  | [optional] 
-**Snr** | Pointer to [**CommonSubHealthInfoDetailVO**](CommonSubHealthInfoDetailVO.md) |  | [optional] 
+**BandRssi** | Pointer to [**ChannelSubHealthInfoDetailVO**](ChannelSubHealthInfoDetailVO.md) | RSSI health info and score by 2.4 GHz, 5 GHz, and 6 GHz band. RSSI values are in dBm. | [optional] 
+**ConnectScore** | Pointer to [**ConnectScoreSubHealthInfoDetailVO**](ConnectScoreSubHealthInfoDetailVO.md) | Connect score and connection status for wired clients only. Status values: 1 Offline, 2 Online but no IP, 3 Online with IP but authentication failed, 4 Online. | [optional] 
+**DataRate** | Pointer to [**ClientDataRateSubHealthDetailVO**](ClientDataRateSubHealthDetailVO.md) | Negotiation transmit and receive rate health info and score. Rate values are in Kbps. | [optional] 
+**Incident** | Pointer to [**IncidentSubHealthInfoDetailVO**](IncidentSubHealthInfoDetailVO.md) | Incident health info and score for wireless clients only. incidentNum is the number of related incidents and is null when the incident score is unavailable. | [optional] 
+**LinkErrorScore** | Pointer to [**CommonSubHealthInfoDetailVO**](CommonSubHealthInfoDetailVO.md) | Link error health score and error-packet time series for wired clients only. | [optional] 
+**OnboardingTime** | Pointer to [**OnBoardingTimeSubHealthDetailVO**](OnBoardingTimeSubHealthDetailVO.md) | Onboarding time health info and score, including association, authorization, DHCP, and DNS phases. Average phase values are in seconds. | [optional] 
+**Score** | Pointer to **int32** | Overall client health score. Valid score range is 0-10; -1 means no data. | [optional] 
+**Snr** | Pointer to [**CommonSubHealthInfoDetailVO**](CommonSubHealthInfoDetailVO.md) | Signal-to-noise ratio health info and score for wireless clients. SNR values are in dB. | [optional] 
 
 ## Methods
 

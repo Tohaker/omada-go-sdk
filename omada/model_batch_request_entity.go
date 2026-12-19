@@ -21,7 +21,7 @@ var _ MappedNullable = &BatchRequestEntity{}
 type BatchRequestEntity struct {
 	// List of OpenAPIs that require batch execution. Up to 20 entries are allowed for the action list
 	Actions []RequestActionEntity `json:"actions,omitempty"`
-	// Indicates whether to interrupt execution when encountering an error while executing openAPI, defaults to true
+	// Indicates whether to interrupt execution when encountering an error while executing OpenAPI, defaults to true
 	Interrupt *bool `json:"interrupt,omitempty"`
 }
 

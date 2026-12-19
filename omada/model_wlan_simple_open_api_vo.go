@@ -19,11 +19,14 @@ var _ MappedNullable = &WlanSimpleOpenApiVO{}
 
 // WlanSimpleOpenApiVO struct for WlanSimpleOpenApiVO
 type WlanSimpleOpenApiVO struct {
+	// ID of AP Group
+	Id *string `json:"id,omitempty"`
 	// SSID list that support MAC-Based authentication
 	SsidList []SsidSimpleOpenApiVO `json:"ssidList,omitempty"`
-	// ID of WLAN
+	// ID of AP Group, kept for backward compatibility and equivalent to id. This field will be removed in a future release; use id instead.
+	// Deprecated
 	WlanId *string `json:"wlanId,omitempty"`
-	// Name of WLAN
+	// Name of AP Group
 	WlanName *string `json:"wlanName,omitempty"`
 }
 
@@ -42,6 +45,38 @@ func NewWlanSimpleOpenApiVO() *WlanSimpleOpenApiVO {
 func NewWlanSimpleOpenApiVOWithDefaults() *WlanSimpleOpenApiVO {
 	this := WlanSimpleOpenApiVO{}
 	return &this
+}
+
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *WlanSimpleOpenApiVO) GetId() string {
+	if o == nil || IsNil(o.Id) {
+		var ret string
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WlanSimpleOpenApiVO) GetIdOk() (*string, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *WlanSimpleOpenApiVO) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given string and assigns it to the Id field.
+func (o *WlanSimpleOpenApiVO) SetId(v string) {
+	o.Id = &v
 }
 
 // GetSsidList returns the SsidList field value if set, zero value otherwise.
@@ -77,6 +112,7 @@ func (o *WlanSimpleOpenApiVO) SetSsidList(v []SsidSimpleOpenApiVO) {
 }
 
 // GetWlanId returns the WlanId field value if set, zero value otherwise.
+// Deprecated
 func (o *WlanSimpleOpenApiVO) GetWlanId() string {
 	if o == nil || IsNil(o.WlanId) {
 		var ret string
@@ -87,6 +123,7 @@ func (o *WlanSimpleOpenApiVO) GetWlanId() string {
 
 // GetWlanIdOk returns a tuple with the WlanId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *WlanSimpleOpenApiVO) GetWlanIdOk() (*string, bool) {
 	if o == nil || IsNil(o.WlanId) {
 		return nil, false
@@ -104,6 +141,7 @@ func (o *WlanSimpleOpenApiVO) HasWlanId() bool {
 }
 
 // SetWlanId gets a reference to the given string and assigns it to the WlanId field.
+// Deprecated
 func (o *WlanSimpleOpenApiVO) SetWlanId(v string) {
 	o.WlanId = &v
 }
@@ -150,6 +188,9 @@ func (o WlanSimpleOpenApiVO) MarshalJSON() ([]byte, error) {
 
 func (o WlanSimpleOpenApiVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
+	}
 	if !IsNil(o.SsidList) {
 		toSerialize["ssidList"] = o.SsidList
 	}

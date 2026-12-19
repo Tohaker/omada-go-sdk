@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**Id** | Pointer to **string** | Webhook ID, unified primary ID | [optional] 
 **LastTime** | Pointer to **int64** | Webhook setting last update time (ms) | [optional] 
 **Name** | Pointer to **string** | Webhook Name | [optional] 
 **RetryPolicy** | Pointer to **int32** | Webhook retry policy. It should be a value as follows: 0:None, 1:Important (Up to 5 retries over 60 minutes), 2:Critical (Up to 5 retries over 24 hours) | [optional] 
@@ -11,7 +12,7 @@ Name | Type | Description | Notes
 **Template** | Pointer to **int32** | Webhook template, it should be a value as follow: 0:Omada template, 1:Google chat template. Example: 0.  | [optional] 
 **UrlList** | Pointer to **[]string** | Webhook URL List | [optional] 
 **UrlNum** | Pointer to **int32** | Webhook URL Number | [optional] 
-**WebhookId** | Pointer to **string** | Webhook ID | [optional] 
+**WebhookId** | Pointer to **string** | Webhook ID, kept for backward compatibility and equivalent to id. This field will be removed in a future release; use id instead. | [optional] 
 
 ## Methods
 
@@ -31,6 +32,31 @@ will change when the set of required properties is changed
 NewWebhookSettingWithDefaults instantiates a new WebhookSetting object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetId
+
+`func (o *WebhookSetting) GetId() string`
+
+GetId returns the Id field if non-nil, zero value otherwise.
+
+### GetIdOk
+
+`func (o *WebhookSetting) GetIdOk() (*string, bool)`
+
+GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetId
+
+`func (o *WebhookSetting) SetId(v string)`
+
+SetId sets Id field to given value.
+
+### HasId
+
+`func (o *WebhookSetting) HasId() bool`
+
+HasId returns a boolean if a field has been set.
 
 ### GetLastTime
 

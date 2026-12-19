@@ -37,6 +37,7 @@ type SdWanGroup struct {
 	MemberList []SdWanMemberConfig `json:"memberList"`
 	// The name of the SD-WAN group
 	Name string `json:"name"`
+	// The NAT info of the SD-WAN group
 	NatInfo *SdWanNatInfoConfig `json:"natInfo,omitempty"`
 }
 

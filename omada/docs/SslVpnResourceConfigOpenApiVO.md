@@ -5,18 +5,18 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Domain** | Pointer to **string** | Domain of the SSL VPN resource, exists when type is 1. | [optional] 
-**DstPortEnd** | Pointer to **int32** | End destination port of the SSL VPN resource, exists when protocol is TCP or UDP. It should be within the range of 0–65535 | [optional] 
-**DstPortStart** | Pointer to **int32** | Start destination port of the SSL VPN resource, exists when protocol is TCP or UDP. It should be within the range of 0–65535 | [optional] 
+**DstPortEnd** | Pointer to **int32** | End destination port of the SSL VPN resource, exists when protocol is TCP or UDP. It should be within the range of 1–65535 | [optional] 
+**DstPortStart** | Pointer to **int32** | Start destination port of the SSL VPN resource, exists when protocol is TCP or UDP. It should be within the range of 1–65535 | [optional] 
 **IcmpCode** | Pointer to **int32** | ICMP code of the SSL VPN resource, exists when protocol is ICMP. It should be within the range of 0–255 | [optional] 
 **IcmpType** | Pointer to **int32** | ICMP type of the SSL VPN resource, exists when protocol is ICMP. It should be within the range of 0–255 | [optional] 
 **Ip** | Pointer to **string** | IP of the SSL VPN resource, exists when type is 0. | [optional] 
 **Mask** | Pointer to **string** | Mask of the SSL VPN resource, exists when type is 0. | [optional] 
-**Name** | **string** | Name of the SSL VPN resource should contain 1 to 20 characters. | 
+**Name** | **string** | Name of the SSL VPN resource should contain 1 to 20 characters. Required. | 
 **OtherProtocol** | Pointer to **int32** | Other protocol of the SSL VPN resource. It should be within the range of 1–255. | [optional] 
-**Protocol** | Pointer to **int32** | Protocol of the SSL VPN resource should be a value as follows: 0:All; 1:TCP; 2:UDP; 3:TCP/UDP; 4:ICMP; 5:Other | [optional] 
-**SrcPortEnd** | Pointer to **int32** | End source port of the SSL VPN resource, exists when protocol is TCP or UDP. It should be within the range of 0–65535 | [optional] 
-**SrcPortStart** | Pointer to **int32** | Start source port of the SSL VPN resource, exists when protocol is TCP or UDP. It should be within the range of 0–65535 | [optional] 
-**Type** | **int32** | Type of the SSL VPN resource should be a value as follows: 0: IP; 1: domain. | 
+**Protocol** | Pointer to **int32** | Protocol of the SSL VPN resource should be a value as follows: 0: All; 1: TCP; 2: UDP; 3: TCP/UDP; 4: ICMP; 5: Other. It is required when parameter [type] is 0. | [optional] 
+**SrcPortEnd** | Pointer to **int32** | End source port of the SSL VPN resource, exists when protocol is TCP or UDP. It should be within the range of 1–65535 | [optional] 
+**SrcPortStart** | Pointer to **int32** | Start source port of the SSL VPN resource, exists when protocol is TCP or UDP. It should be within the range of 1–65535 | [optional] 
+**Type** | **int32** | Type of the SSL VPN resource should be a value as follows: 0: IP; 1: domain. Required. | 
 
 ## Methods
 

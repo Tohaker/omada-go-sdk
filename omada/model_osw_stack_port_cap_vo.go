@@ -17,10 +17,11 @@ import (
 // checks if the OswStackPortCapVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswStackPortCapVO{}
 
-// OswStackPortCapVO Ports capability that support configuration as stack port
+// OswStackPortCapVO struct for OswStackPortCapVO
 type OswStackPortCapVO struct {
 	// Stack port aggregation group link speed capability
 	GroupSpeedCap []int32 `json:"groupSpeedCap,omitempty"`
+	// Standard Port
 	StandardPort *OswStandPortVO `json:"standardPort,omitempty"`
 }
 

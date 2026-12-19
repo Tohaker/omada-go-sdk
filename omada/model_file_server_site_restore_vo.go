@@ -19,7 +19,7 @@ import (
 // checks if the FileServerSiteRestoreVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &FileServerSiteRestoreVO{}
 
-// FileServerSiteRestoreVO Sites to restore.
+// FileServerSiteRestoreVO struct for FileServerSiteRestoreVO
 type FileServerSiteRestoreVO struct {
 	// Full path of Backup file, example: /backup/omada_backup.cfg. Parameter [filePath] should be 1 - 128 ASCII characters.
 	FilePath string `json:"filePath"`

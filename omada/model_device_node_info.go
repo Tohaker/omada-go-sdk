@@ -17,9 +17,9 @@ import (
 // checks if the DeviceNodeInfo type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &DeviceNodeInfo{}
 
-// DeviceNodeInfo Device Node info.
+// DeviceNodeInfo struct for DeviceNodeInfo
 type DeviceNodeInfo struct {
-	Ap *bool `json:"ap,omitempty"`
+	// AP info, exists when deviceType is 0.
 	ApInfo *APInfo `json:"apInfo,omitempty"`
 	// Device real-time downloadRate
 	DevRxRate *int64 `json:"devRxRate,omitempty"`
@@ -27,7 +27,8 @@ type DeviceNodeInfo struct {
 	DevTxRate *int64 `json:"devTxRate,omitempty"`
 	// Device type, 0: AP; 1: Switch; 2: Gateway.
 	DeviceType *int32 `json:"deviceType,omitempty"`
-	GatewayInfo *GatewayInfoEntity `json:"gatewayInfo,omitempty"`
+	// Gateway info, exists when deviceType is 2.
+	GatewayInfo *GatewayInfo `json:"gatewayInfo,omitempty"`
 	// 1~3: poor; 4~7: fair; 0: no data; 8~10 good.
 	HealthScore *int32 `json:"healthScore,omitempty"`
 	// Device IP
@@ -42,18 +43,17 @@ type DeviceNodeInfo struct {
 	ModelVersion *string `json:"modelVersion,omitempty"`
 	// Device name
 	Name *string `json:"name,omitempty"`
-	Osg *bool `json:"osg,omitempty"`
-	Osw *bool `json:"osw,omitempty"`
 	// Device model name with version
 	ShowModel *string `json:"showModel,omitempty"`
 	// Stack Group
 	StackGroup *bool `json:"stackGroup,omitempty"`
 	// Stack Id
 	StackId *string `json:"stackId,omitempty"`
-	// Status of device,status should be a value as follows: 0:Disconnected;1:Disconnected(Migrating);10:Provisioning;11:Configuring;12:Upgrading;13:Rebooting;14:Connected;15:Connected(Wireless);16:Connected(Migrating);17:Connected(Wireless,Migrating);20:Pending;21:Pending(Wireless);22:Adopting;23:Adopting(Wireless);24:Adopt Failed;25:Adopt Failed(Wireless);26:Managed By Others;27:Managed By Others(Wireless);30:Heartbeat Missed;31:Heartbeat Missed(Wireless);32:Heartbeat Missed(Migrating);33:Heartbeat Missed(Wireless,Migrating);40:Isolated;41:Isolated(Migrating);50:Slice Configuring
+	// Status of device,status should be a value as follows: 0:Disconnected;1:Disconnected(Migrating);10:Provisioning;11:Configuring;12:Upgrading;13:Rebooting;14:Connected;15:Connected(Wireless);16:Connected(Migrating);17:Connected(Wireless,Migrating);20:Pending;21:Pending(Wireless);22:Adopting;23:Adopting(Wireless);24:Adopt Failed;25:Adopt Failed(Wireless);26:Managed By Others;27:Managed By Others(Wireless);30:Heartbeat Missed;31:Heartbeat Missed(Wireless);32:Heartbeat Missed(Migrating);33:Heartbeat Missed(Wireless,Migrating);40:Isolated;41:Isolated(Migrating);50:Slice Configuring;100:Repeated;101:Not Initialized;102:Unsupport Firmware
 	Status *int32 `json:"status,omitempty"`
-	// Device status should be a value as follows: 0: Disconnected; 1: Connected; 2: Pending; 3: Heartbeat Missed; 4: Isolated
+	// Category of device status,statusCategory should be a value as follows: 0:Disconnected;1:Connected;2:Pending;3:Heartbeat Missed;4:Isolated
 	StatusCategory *int32 `json:"statusCategory,omitempty"`
+	// Switch info, exists when deviceType is 1.
 	SwitchInfo *SwitchInfo `json:"switchInfo,omitempty"`
 }
 
@@ -72,38 +72,6 @@ func NewDeviceNodeInfo() *DeviceNodeInfo {
 func NewDeviceNodeInfoWithDefaults() *DeviceNodeInfo {
 	this := DeviceNodeInfo{}
 	return &this
-}
-
-// GetAp returns the Ap field value if set, zero value otherwise.
-func (o *DeviceNodeInfo) GetAp() bool {
-	if o == nil || IsNil(o.Ap) {
-		var ret bool
-		return ret
-	}
-	return *o.Ap
-}
-
-// GetApOk returns a tuple with the Ap field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *DeviceNodeInfo) GetApOk() (*bool, bool) {
-	if o == nil || IsNil(o.Ap) {
-		return nil, false
-	}
-	return o.Ap, true
-}
-
-// HasAp returns a boolean if a field has been set.
-func (o *DeviceNodeInfo) HasAp() bool {
-	if o != nil && !IsNil(o.Ap) {
-		return true
-	}
-
-	return false
-}
-
-// SetAp gets a reference to the given bool and assigns it to the Ap field.
-func (o *DeviceNodeInfo) SetAp(v bool) {
-	o.Ap = &v
 }
 
 // GetApInfo returns the ApInfo field value if set, zero value otherwise.
@@ -235,9 +203,9 @@ func (o *DeviceNodeInfo) SetDeviceType(v int32) {
 }
 
 // GetGatewayInfo returns the GatewayInfo field value if set, zero value otherwise.
-func (o *DeviceNodeInfo) GetGatewayInfo() GatewayInfoEntity {
+func (o *DeviceNodeInfo) GetGatewayInfo() GatewayInfo {
 	if o == nil || IsNil(o.GatewayInfo) {
-		var ret GatewayInfoEntity
+		var ret GatewayInfo
 		return ret
 	}
 	return *o.GatewayInfo
@@ -245,7 +213,7 @@ func (o *DeviceNodeInfo) GetGatewayInfo() GatewayInfoEntity {
 
 // GetGatewayInfoOk returns a tuple with the GatewayInfo field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *DeviceNodeInfo) GetGatewayInfoOk() (*GatewayInfoEntity, bool) {
+func (o *DeviceNodeInfo) GetGatewayInfoOk() (*GatewayInfo, bool) {
 	if o == nil || IsNil(o.GatewayInfo) {
 		return nil, false
 	}
@@ -261,8 +229,8 @@ func (o *DeviceNodeInfo) HasGatewayInfo() bool {
 	return false
 }
 
-// SetGatewayInfo gets a reference to the given GatewayInfoEntity and assigns it to the GatewayInfo field.
-func (o *DeviceNodeInfo) SetGatewayInfo(v GatewayInfoEntity) {
+// SetGatewayInfo gets a reference to the given GatewayInfo and assigns it to the GatewayInfo field.
+func (o *DeviceNodeInfo) SetGatewayInfo(v GatewayInfo) {
 	o.GatewayInfo = &v
 }
 
@@ -490,70 +458,6 @@ func (o *DeviceNodeInfo) SetName(v string) {
 	o.Name = &v
 }
 
-// GetOsg returns the Osg field value if set, zero value otherwise.
-func (o *DeviceNodeInfo) GetOsg() bool {
-	if o == nil || IsNil(o.Osg) {
-		var ret bool
-		return ret
-	}
-	return *o.Osg
-}
-
-// GetOsgOk returns a tuple with the Osg field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *DeviceNodeInfo) GetOsgOk() (*bool, bool) {
-	if o == nil || IsNil(o.Osg) {
-		return nil, false
-	}
-	return o.Osg, true
-}
-
-// HasOsg returns a boolean if a field has been set.
-func (o *DeviceNodeInfo) HasOsg() bool {
-	if o != nil && !IsNil(o.Osg) {
-		return true
-	}
-
-	return false
-}
-
-// SetOsg gets a reference to the given bool and assigns it to the Osg field.
-func (o *DeviceNodeInfo) SetOsg(v bool) {
-	o.Osg = &v
-}
-
-// GetOsw returns the Osw field value if set, zero value otherwise.
-func (o *DeviceNodeInfo) GetOsw() bool {
-	if o == nil || IsNil(o.Osw) {
-		var ret bool
-		return ret
-	}
-	return *o.Osw
-}
-
-// GetOswOk returns a tuple with the Osw field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *DeviceNodeInfo) GetOswOk() (*bool, bool) {
-	if o == nil || IsNil(o.Osw) {
-		return nil, false
-	}
-	return o.Osw, true
-}
-
-// HasOsw returns a boolean if a field has been set.
-func (o *DeviceNodeInfo) HasOsw() bool {
-	if o != nil && !IsNil(o.Osw) {
-		return true
-	}
-
-	return false
-}
-
-// SetOsw gets a reference to the given bool and assigns it to the Osw field.
-func (o *DeviceNodeInfo) SetOsw(v bool) {
-	o.Osw = &v
-}
-
 // GetShowModel returns the ShowModel field value if set, zero value otherwise.
 func (o *DeviceNodeInfo) GetShowModel() string {
 	if o == nil || IsNil(o.ShowModel) {
@@ -756,9 +660,6 @@ func (o DeviceNodeInfo) MarshalJSON() ([]byte, error) {
 
 func (o DeviceNodeInfo) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Ap) {
-		toSerialize["ap"] = o.Ap
-	}
 	if !IsNil(o.ApInfo) {
 		toSerialize["apInfo"] = o.ApInfo
 	}
@@ -794,12 +695,6 @@ func (o DeviceNodeInfo) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Name) {
 		toSerialize["name"] = o.Name
-	}
-	if !IsNil(o.Osg) {
-		toSerialize["osg"] = o.Osg
-	}
-	if !IsNil(o.Osw) {
-		toSerialize["osw"] = o.Osw
 	}
 	if !IsNil(o.ShowModel) {
 		toSerialize["showModel"] = o.ShowModel

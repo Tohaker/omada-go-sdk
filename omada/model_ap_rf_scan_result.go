@@ -53,13 +53,15 @@ type ApRFScanResult struct {
 	Status5g2 *int32 `json:"status5g2,omitempty"`
 	// Status of 6GHz band should be a value as follows: 0: the scan result is displayed; 1: no scan result; 2: Scanning
 	Status6g *int32 `json:"status6g,omitempty"`
-	// The scan time(13 bits), Unit: ms
+	// The scan timestamp(13 bits), unit: millisecond.
 	Time *int64 `json:"time,omitempty"`
-	// The scan time(13 bits) of 5GHz-2 band, Unit: ms
+	// The scan timestamp(13 bits) of 2.4GHz band, unit: millisecond.
 	Time2g *int64 `json:"time2g,omitempty"`
-	// The scan time(13 bits) of 5GHz band, Unit: ms
+	// The scan timestamp(13 bits) of 5GHz band, unit: millisecond.
 	Time5g *int64 `json:"time5g,omitempty"`
-	// The scan time(13 bits) of 6GHz band, Unit: ms
+	// The scan timestamp(13 bits) of 5GHz-2 band, unit: millisecond.
+	Time5g2 *int64 `json:"time5g2,omitempty"`
+	// The scan timestamp(13 bits) of 6GHz band, unit: millisecond.
 	Time6g *int64 `json:"time6g,omitempty"`
 }
 
@@ -720,6 +722,38 @@ func (o *ApRFScanResult) SetTime5g(v int64) {
 	o.Time5g = &v
 }
 
+// GetTime5g2 returns the Time5g2 field value if set, zero value otherwise.
+func (o *ApRFScanResult) GetTime5g2() int64 {
+	if o == nil || IsNil(o.Time5g2) {
+		var ret int64
+		return ret
+	}
+	return *o.Time5g2
+}
+
+// GetTime5g2Ok returns a tuple with the Time5g2 field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ApRFScanResult) GetTime5g2Ok() (*int64, bool) {
+	if o == nil || IsNil(o.Time5g2) {
+		return nil, false
+	}
+	return o.Time5g2, true
+}
+
+// HasTime5g2 returns a boolean if a field has been set.
+func (o *ApRFScanResult) HasTime5g2() bool {
+	if o != nil && !IsNil(o.Time5g2) {
+		return true
+	}
+
+	return false
+}
+
+// SetTime5g2 gets a reference to the given int64 and assigns it to the Time5g2 field.
+func (o *ApRFScanResult) SetTime5g2(v int64) {
+	o.Time5g2 = &v
+}
+
 // GetTime6g returns the Time6g field value if set, zero value otherwise.
 func (o *ApRFScanResult) GetTime6g() int64 {
 	if o == nil || IsNil(o.Time6g) {
@@ -821,6 +855,9 @@ func (o ApRFScanResult) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Time5g) {
 		toSerialize["time5g"] = o.Time5g
+	}
+	if !IsNil(o.Time5g2) {
+		toSerialize["time5g2"] = o.Time5g2
 	}
 	if !IsNil(o.Time6g) {
 		toSerialize["time6g"] = o.Time6g

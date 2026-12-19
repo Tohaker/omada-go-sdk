@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Power** | Pointer to **string** |  | [optional] 
-**Status** | Pointer to **int32** |  | [optional] 
-**Voltage** | Pointer to **float64** |  | [optional] 
+**Power** | Pointer to **string** | Power supply name. | [optional] 
+**Status** | Pointer to **int32** | Power supply status should be a value as follows: 0: Powering; 1: Standby; 2: Disconnect. | [optional] 
+**Voltage** | Pointer to **float64** | Power supply voltage. | [optional] 
 
 ## Methods
 

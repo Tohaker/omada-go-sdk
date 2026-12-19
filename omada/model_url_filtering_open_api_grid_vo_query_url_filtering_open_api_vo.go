@@ -23,15 +23,24 @@ type UrlFilteringOpenApiGridVOQueryUrlFilteringOpenApiVO struct {
 	CurrentPage *int32 `json:"currentPage,omitempty"`
 	// Number of entries per page.
 	CurrentSize *int32 `json:"currentSize,omitempty"`
+	// Items on the current page.
 	Data []QueryUrlFilteringOpenApiVO `json:"data,omitempty"`
-	// Whether category is supported of the URL filtering.
+	// Whether category is supported of the Content filtering.
 	SupportCategory *bool `json:"supportCategory,omitempty"`
-	// Whether keyword is supported of the URL filtering.
+	// Whether keyword is supported of the Content filtering.
 	SupportKeyword *bool `json:"supportKeyword,omitempty"`
-	// Whether time schedule is supported of the URL filtering.
+	// Whether multi methods(categories/whiteList/blackList) is supported of the Content filtering.
+	SupportMultiMethods *bool `json:"supportMultiMethods,omitempty"`
+	// Whether multi sources is supported of the Content filtering.
+	SupportMultiSources *bool `json:"supportMultiSources,omitempty"`
+	// Whether time schedule is supported of the Content filtering.
 	SupportTimeSchedule *bool `json:"supportTimeSchedule,omitempty"`
+	// Whether SSID is supported of the Content filtering.
+	SupportWireless *bool `json:"supportWireless,omitempty"`
 	// Total rows of all items.
 	TotalRows *int64 `json:"totalRows,omitempty"`
+	// The updateTime of current device.(updateTime in seconds)
+	UpdateTime *int64 `json:"updateTime,omitempty"`
 }
 
 // NewUrlFilteringOpenApiGridVOQueryUrlFilteringOpenApiVO instantiates a new UrlFilteringOpenApiGridVOQueryUrlFilteringOpenApiVO object
@@ -211,6 +220,70 @@ func (o *UrlFilteringOpenApiGridVOQueryUrlFilteringOpenApiVO) SetSupportKeyword(
 	o.SupportKeyword = &v
 }
 
+// GetSupportMultiMethods returns the SupportMultiMethods field value if set, zero value otherwise.
+func (o *UrlFilteringOpenApiGridVOQueryUrlFilteringOpenApiVO) GetSupportMultiMethods() bool {
+	if o == nil || IsNil(o.SupportMultiMethods) {
+		var ret bool
+		return ret
+	}
+	return *o.SupportMultiMethods
+}
+
+// GetSupportMultiMethodsOk returns a tuple with the SupportMultiMethods field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UrlFilteringOpenApiGridVOQueryUrlFilteringOpenApiVO) GetSupportMultiMethodsOk() (*bool, bool) {
+	if o == nil || IsNil(o.SupportMultiMethods) {
+		return nil, false
+	}
+	return o.SupportMultiMethods, true
+}
+
+// HasSupportMultiMethods returns a boolean if a field has been set.
+func (o *UrlFilteringOpenApiGridVOQueryUrlFilteringOpenApiVO) HasSupportMultiMethods() bool {
+	if o != nil && !IsNil(o.SupportMultiMethods) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportMultiMethods gets a reference to the given bool and assigns it to the SupportMultiMethods field.
+func (o *UrlFilteringOpenApiGridVOQueryUrlFilteringOpenApiVO) SetSupportMultiMethods(v bool) {
+	o.SupportMultiMethods = &v
+}
+
+// GetSupportMultiSources returns the SupportMultiSources field value if set, zero value otherwise.
+func (o *UrlFilteringOpenApiGridVOQueryUrlFilteringOpenApiVO) GetSupportMultiSources() bool {
+	if o == nil || IsNil(o.SupportMultiSources) {
+		var ret bool
+		return ret
+	}
+	return *o.SupportMultiSources
+}
+
+// GetSupportMultiSourcesOk returns a tuple with the SupportMultiSources field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UrlFilteringOpenApiGridVOQueryUrlFilteringOpenApiVO) GetSupportMultiSourcesOk() (*bool, bool) {
+	if o == nil || IsNil(o.SupportMultiSources) {
+		return nil, false
+	}
+	return o.SupportMultiSources, true
+}
+
+// HasSupportMultiSources returns a boolean if a field has been set.
+func (o *UrlFilteringOpenApiGridVOQueryUrlFilteringOpenApiVO) HasSupportMultiSources() bool {
+	if o != nil && !IsNil(o.SupportMultiSources) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportMultiSources gets a reference to the given bool and assigns it to the SupportMultiSources field.
+func (o *UrlFilteringOpenApiGridVOQueryUrlFilteringOpenApiVO) SetSupportMultiSources(v bool) {
+	o.SupportMultiSources = &v
+}
+
 // GetSupportTimeSchedule returns the SupportTimeSchedule field value if set, zero value otherwise.
 func (o *UrlFilteringOpenApiGridVOQueryUrlFilteringOpenApiVO) GetSupportTimeSchedule() bool {
 	if o == nil || IsNil(o.SupportTimeSchedule) {
@@ -241,6 +314,38 @@ func (o *UrlFilteringOpenApiGridVOQueryUrlFilteringOpenApiVO) HasSupportTimeSche
 // SetSupportTimeSchedule gets a reference to the given bool and assigns it to the SupportTimeSchedule field.
 func (o *UrlFilteringOpenApiGridVOQueryUrlFilteringOpenApiVO) SetSupportTimeSchedule(v bool) {
 	o.SupportTimeSchedule = &v
+}
+
+// GetSupportWireless returns the SupportWireless field value if set, zero value otherwise.
+func (o *UrlFilteringOpenApiGridVOQueryUrlFilteringOpenApiVO) GetSupportWireless() bool {
+	if o == nil || IsNil(o.SupportWireless) {
+		var ret bool
+		return ret
+	}
+	return *o.SupportWireless
+}
+
+// GetSupportWirelessOk returns a tuple with the SupportWireless field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UrlFilteringOpenApiGridVOQueryUrlFilteringOpenApiVO) GetSupportWirelessOk() (*bool, bool) {
+	if o == nil || IsNil(o.SupportWireless) {
+		return nil, false
+	}
+	return o.SupportWireless, true
+}
+
+// HasSupportWireless returns a boolean if a field has been set.
+func (o *UrlFilteringOpenApiGridVOQueryUrlFilteringOpenApiVO) HasSupportWireless() bool {
+	if o != nil && !IsNil(o.SupportWireless) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportWireless gets a reference to the given bool and assigns it to the SupportWireless field.
+func (o *UrlFilteringOpenApiGridVOQueryUrlFilteringOpenApiVO) SetSupportWireless(v bool) {
+	o.SupportWireless = &v
 }
 
 // GetTotalRows returns the TotalRows field value if set, zero value otherwise.
@@ -275,6 +380,38 @@ func (o *UrlFilteringOpenApiGridVOQueryUrlFilteringOpenApiVO) SetTotalRows(v int
 	o.TotalRows = &v
 }
 
+// GetUpdateTime returns the UpdateTime field value if set, zero value otherwise.
+func (o *UrlFilteringOpenApiGridVOQueryUrlFilteringOpenApiVO) GetUpdateTime() int64 {
+	if o == nil || IsNil(o.UpdateTime) {
+		var ret int64
+		return ret
+	}
+	return *o.UpdateTime
+}
+
+// GetUpdateTimeOk returns a tuple with the UpdateTime field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UrlFilteringOpenApiGridVOQueryUrlFilteringOpenApiVO) GetUpdateTimeOk() (*int64, bool) {
+	if o == nil || IsNil(o.UpdateTime) {
+		return nil, false
+	}
+	return o.UpdateTime, true
+}
+
+// HasUpdateTime returns a boolean if a field has been set.
+func (o *UrlFilteringOpenApiGridVOQueryUrlFilteringOpenApiVO) HasUpdateTime() bool {
+	if o != nil && !IsNil(o.UpdateTime) {
+		return true
+	}
+
+	return false
+}
+
+// SetUpdateTime gets a reference to the given int64 and assigns it to the UpdateTime field.
+func (o *UrlFilteringOpenApiGridVOQueryUrlFilteringOpenApiVO) SetUpdateTime(v int64) {
+	o.UpdateTime = &v
+}
+
 func (o UrlFilteringOpenApiGridVOQueryUrlFilteringOpenApiVO) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -300,11 +437,23 @@ func (o UrlFilteringOpenApiGridVOQueryUrlFilteringOpenApiVO) ToMap() (map[string
 	if !IsNil(o.SupportKeyword) {
 		toSerialize["supportKeyword"] = o.SupportKeyword
 	}
+	if !IsNil(o.SupportMultiMethods) {
+		toSerialize["supportMultiMethods"] = o.SupportMultiMethods
+	}
+	if !IsNil(o.SupportMultiSources) {
+		toSerialize["supportMultiSources"] = o.SupportMultiSources
+	}
 	if !IsNil(o.SupportTimeSchedule) {
 		toSerialize["supportTimeSchedule"] = o.SupportTimeSchedule
 	}
+	if !IsNil(o.SupportWireless) {
+		toSerialize["supportWireless"] = o.SupportWireless
+	}
 	if !IsNil(o.TotalRows) {
 		toSerialize["totalRows"] = o.TotalRows
+	}
+	if !IsNil(o.UpdateTime) {
+		toSerialize["updateTime"] = o.UpdateTime
 	}
 	return toSerialize, nil
 }

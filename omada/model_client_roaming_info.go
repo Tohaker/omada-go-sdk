@@ -17,7 +17,7 @@ import (
 // checks if the ClientRoamingInfo type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ClientRoamingInfo{}
 
-// ClientRoamingInfo Client roaming histories
+// ClientRoamingInfo struct for ClientRoamingInfo
 type ClientRoamingInfo struct {
 	// Duration, unit: ms.
 	Duration *int64 `json:"duration,omitempty"`

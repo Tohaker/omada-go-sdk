@@ -23,7 +23,7 @@ type DuplicateSsidOpenApiVO struct {
 	DuplicateSsidNames []string `json:"duplicateSsidNames,omitempty"`
 	// The site ID
 	SiteId *string `json:"siteId,omitempty"`
-	// The SSIDs that are duplicated by site
+	// Duplicate SSID names in the site. The map key is the SSID name, and the map value is the number of SSIDs that use this name.
 	SsidNameMap *map[string]int64 `json:"ssidNameMap,omitempty"`
 }
 

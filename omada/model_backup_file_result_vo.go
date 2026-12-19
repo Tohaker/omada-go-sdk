@@ -17,9 +17,9 @@ import (
 // checks if the BackupFileResultVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &BackupFileResultVO{}
 
-// BackupFileResultVO File list of backup files.
+// BackupFileResultVO struct for BackupFileResultVO
 type BackupFileResultVO struct {
-	// Backup time(ms).
+	// Backup time(ms). unit: millisecond
 	BackupTime *int64 `json:"backupTime,omitempty"`
 	// File name of backup file. Parameter [fileName] should be 1 - 128 ASCII characters.
 	FileName *string `json:"fileName,omitempty"`

@@ -4,15 +4,15 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CurrentPage** | **int32** | Start page number. Start from 1. | 
-**CurrentPageSize** | **int32** | Number of entries per page. It should be within the range of 1–100. | 
-**Models** | [**[]ModelBaseInfo**](ModelBaseInfo.md) | Model base information list, include Model type information and currentVersion list | 
+**CurrentPage** | Pointer to **int32** | Start page number. Start from 1. Defaults to 1. | [optional] [default to 1]
+**CurrentPageSize** | Pointer to **int32** | Number of entries per page. It should be within the range of 1–100. Defaults to 20. | [optional] [default to 20]
+**Models** | [**[]ModelBaseInfo**](ModelBaseInfo.md) | Model base information list, include Model type information and currentVersion list. Required. | 
 
 ## Methods
 
 ### NewModelUpgradeSiteReqInfo
 
-`func NewModelUpgradeSiteReqInfo(currentPage int32, currentPageSize int32, models []ModelBaseInfo, ) *ModelUpgradeSiteReqInfo`
+`func NewModelUpgradeSiteReqInfo(models []ModelBaseInfo, ) *ModelUpgradeSiteReqInfo`
 
 NewModelUpgradeSiteReqInfo instantiates a new ModelUpgradeSiteReqInfo object
 This constructor will assign default values to properties that have it defined,
@@ -46,6 +46,11 @@ and a boolean to check if the value has been set.
 
 SetCurrentPage sets CurrentPage field to given value.
 
+### HasCurrentPage
+
+`func (o *ModelUpgradeSiteReqInfo) HasCurrentPage() bool`
+
+HasCurrentPage returns a boolean if a field has been set.
 
 ### GetCurrentPageSize
 
@@ -66,6 +71,11 @@ and a boolean to check if the value has been set.
 
 SetCurrentPageSize sets CurrentPageSize field to given value.
 
+### HasCurrentPageSize
+
+`func (o *ModelUpgradeSiteReqInfo) HasCurrentPageSize() bool`
+
+HasCurrentPageSize returns a boolean if a field has been set.
 
 ### GetModels
 

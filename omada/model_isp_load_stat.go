@@ -17,7 +17,7 @@ import (
 // checks if the IspLoadStat type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &IspLoadStat{}
 
-// IspLoadStat WAN port data list
+// IspLoadStat struct for IspLoadStat
 type IspLoadStat struct {
 	// WAN port delay should be within the range of 0 or 1000. (in ms)
 	Latency *int32 `json:"latency,omitempty"`

@@ -19,25 +19,25 @@ var _ MappedNullable = &ReportTab{}
 
 // ReportTab struct for ReportTab
 type ReportTab struct {
-	// cards be cancelled
+	// Cards be cancelled
 	CancelCards []string `json:"cancelCards,omitempty"`
-	// list of card group
+	// List of card group
 	CardGroupList []CardGroupVO `json:"cardGroupList,omitempty"`
-	// list of cards in tab
+	// List of cards in tab
 	Cards []string `json:"cards,omitempty"`
-	// defaultKey
+	// DefaultKey
 	DefaultKey *string `json:"defaultKey,omitempty"`
-	// defaultTab
+	// DefaultTab
 	DefaultTab *string `json:"defaultTab,omitempty"`
-	// tab name
+	// Tab name
 	Name *string `json:"name,omitempty"`
-	// tab rank
+	// Tab rank
 	Rank *int32 `json:"rank,omitempty"`
-	// tab status, 0: disable, 1: enable
+	// Tab status, 0: disable, 1: enable
 	Status *int32 `json:"status,omitempty"`
-	// tab id
+	// Tab id
 	TabId *string `json:"tabId,omitempty"`
-	// tab type, default 0, customize 1
+	// Tab type, default 0, customize 1
 	Type *int32 `json:"type,omitempty"`
 }
 

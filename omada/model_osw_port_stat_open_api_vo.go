@@ -17,7 +17,7 @@ import (
 // checks if the OswPortStatOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswPortStatOpenApiVO{}
 
-// OswPortStatOpenApiVO Traffic information of ports
+// OswPortStatOpenApiVO struct for OswPortStatOpenApiVO
 type OswPortStatOpenApiVO struct {
 	// Drop packets
 	DropPkts *int64 `json:"dropPkts,omitempty"`

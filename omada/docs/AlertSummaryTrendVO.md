@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AlertSummary** | Pointer to [**AlertSummaryVO**](AlertSummaryVO.md) |  | [optional] 
+**AlertSummary** | Pointer to [**AlertSummaryVO**](AlertSummaryVO.md) | Alert summary | [optional] 
 **AlertTrend** | Pointer to [**[]TrendBaseVO**](TrendBaseVO.md) | Alert trend | [optional] 
 
 ## Methods

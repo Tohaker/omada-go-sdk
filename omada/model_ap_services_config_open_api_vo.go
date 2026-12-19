@@ -19,13 +19,17 @@ var _ MappedNullable = &ApServicesConfigOpenApiVO{}
 
 // ApServicesConfigOpenApiVO struct for ApServicesConfigOpenApiVO
 type ApServicesConfigOpenApiVO struct {
+	// EAP L3 Accessibility setting.
 	L3AccessSetting *ApL3AccessVO `json:"l3AccessSetting,omitempty"`
 	// Parameter [lldpEnable] should be a value as follows: 0:off; 1:on; 2:Use Site Settings.
 	LldpEnable *int32 `json:"lldpEnable,omitempty"`
 	// Whether to enable loopback detection.
 	LoopbackDetectEnable *bool `json:"loopbackDetectEnable,omitempty"`
+	// Management VLAN setting.
 	MvlanSetting *ApMvlanSettingOpenApiVO `json:"mvlanSetting,omitempty"`
+	// Snmp Setting.
 	Snmp *ApSnmpVO `json:"snmp,omitempty"`
+	// VoIP VLAN setting.
 	VoipVlanSetting *ApVoipVlanSettingOpenApiVO `json:"voipVlanSetting,omitempty"`
 }
 

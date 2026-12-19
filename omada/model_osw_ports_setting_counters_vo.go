@@ -19,8 +19,6 @@ var _ MappedNullable = &OswPortsSettingCountersVO{}
 
 // OswPortsSettingCountersVO struct for OswPortsSettingCountersVO
 type OswPortsSettingCountersVO struct {
-	// Site to which the port belongs
-	Site *string `json:"Site,omitempty"`
 	// Indicates whether the current port is configured as M-LAG dad Link
 	ConfigMlagDad *bool `json:"configMlagDad,omitempty"`
 	// Indicates whether the current port is configured as M-LAG peer Link
@@ -33,6 +31,7 @@ type OswPortsSettingCountersVO struct {
 	Disable *bool `json:"disable,omitempty"`
 	// Duplex should be a value as follows: 0: Auto; 1: Half; 2: Full
 	Duplex *int32 `json:"duplex,omitempty"`
+	// Lag Setting
 	LagSetting *OswStackLagVO `json:"lagSetting,omitempty"`
 	// Link Speed should be a value as follows: 0: auto; 1: 10M; 2: 100M; 3: 1000M; 4: 10G
 	LinkSpeed *int32 `json:"linkSpeed,omitempty"`
@@ -42,29 +41,41 @@ type OswPortsSettingCountersVO struct {
 	Operation *string `json:"operation,omitempty"`
 	// PoE switch should be a value as follows: 0: Off; 1: 802.3at/af
 	Poe *int32 `json:"poe,omitempty"`
+	// PoE Current. unit: mA
+	PoeCurrent *float64 `json:"poeCurrent,omitempty"`
 	// PoeDisplayType should be a value as follows: -1: Not Support POE; 0: Support POE; 1: POE(4W); 2: POE(7W); 3: POE(15.4W); 4: POE+(30W); 5: POE++(45W); 6: POE++(60W); 7: POE++(75W); 8: POE++(90W); 9: POE++(100W).
 	PoeDisplayType *int32 `json:"poeDisplayType,omitempty"`
+	// PoE Power. unit: W
+	PoePower *float64 `json:"poePower,omitempty"`
+	// PoE Voltage. unit: V
+	PoeVoltage *float64 `json:"poeVoltage,omitempty"`
 	// Port
 	Port *int32 `json:"port,omitempty"`
 	// Port Name
 	PortName *string `json:"portName,omitempty"`
+	// Port Status
 	PortStatus *OswPortStatusVO `json:"portStatus,omitempty"`
-	// Total RX Broadcast Packets
+	// Total RX Broadcast Packets. unit: packets
 	RxBroadcast *int64 `json:"rxBroadcast,omitempty"`
-	// Total Rx Bytes
+	// Total Rx Bytes. unit: byte
 	RxBytes *int64 `json:"rxBytes,omitempty"`
-	// Total RX Errors
+	// Total RX Errors. unit: packets
 	RxErrors *int64 `json:"rxErrors,omitempty"`
-	// Total RX Packets
+	// Total RX Packets. unit: packets
 	RxFrames *int64 `json:"rxFrames,omitempty"`
-	// Total RX Multicast Packets
+	// Total RX Multicast Packets. unit: packets
 	RxMulticast *int64 `json:"rxMulticast,omitempty"`
+	// Rx Rate. unit: bps
+	RxRate *int64 `json:"rxRate,omitempty"`
+	// Site to which the port belongs
+	Site *string `json:"site,omitempty"`
 	// Stack ID to which the port belongs
 	StackId *string `json:"stackId,omitempty"`
 	// Stack Name to which the port belongs
 	StackName *string `json:"stackName,omitempty"`
 	// Number of the stacking port aggregation group to join
 	StackPortsGroupIndex *int32 `json:"stackPortsGroupIndex,omitempty"`
+	// Standard Port
 	StandardPort *OswStandPortVO `json:"standardPort,omitempty"`
 	// Indicates whether PoE is supported
 	SupportPoe *bool `json:"supportPoe,omitempty"`
@@ -82,16 +93,18 @@ type OswPortsSettingCountersVO struct {
 	TagIds []string `json:"tagIds,omitempty"`
 	// Port label Name
 	TagName *string `json:"tagName,omitempty"`
-	// Total TX Broadcast Packets
+	// Total TX Broadcast Packets. unit: packets
 	TxBroadcast *int64 `json:"txBroadcast,omitempty"`
-	// Total Tx Bytes
+	// Total Tx Bytes. unit: byte
 	TxBytes *int64 `json:"txBytes,omitempty"`
-	// Total TX Errors
+	// Total TX Errors. unit: packets
 	TxErrors *int64 `json:"txErrors,omitempty"`
-	// Total TX Packets
+	// Total TX Packets. unit: packets
 	TxFrames *int64 `json:"txFrames,omitempty"`
-	// Total TX Multicast Packets
+	// Total TX Multicast Packets. unit: packets
 	TxMulticast *int64 `json:"txMulticast,omitempty"`
+	// Tx Rate. unit: bps
+	TxRate *int64 `json:"txRate,omitempty"`
 	// Type should be a value as follows: 1: Copper; 2: Combo; 3: SFP
 	Type *int32 `json:"type,omitempty"`
 	// Stack Unit to which the port belongs
@@ -113,38 +126,6 @@ func NewOswPortsSettingCountersVO() *OswPortsSettingCountersVO {
 func NewOswPortsSettingCountersVOWithDefaults() *OswPortsSettingCountersVO {
 	this := OswPortsSettingCountersVO{}
 	return &this
-}
-
-// GetSite returns the Site field value if set, zero value otherwise.
-func (o *OswPortsSettingCountersVO) GetSite() string {
-	if o == nil || IsNil(o.Site) {
-		var ret string
-		return ret
-	}
-	return *o.Site
-}
-
-// GetSiteOk returns a tuple with the Site field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *OswPortsSettingCountersVO) GetSiteOk() (*string, bool) {
-	if o == nil || IsNil(o.Site) {
-		return nil, false
-	}
-	return o.Site, true
-}
-
-// HasSite returns a boolean if a field has been set.
-func (o *OswPortsSettingCountersVO) HasSite() bool {
-	if o != nil && !IsNil(o.Site) {
-		return true
-	}
-
-	return false
-}
-
-// SetSite gets a reference to the given string and assigns it to the Site field.
-func (o *OswPortsSettingCountersVO) SetSite(v string) {
-	o.Site = &v
 }
 
 // GetConfigMlagDad returns the ConfigMlagDad field value if set, zero value otherwise.
@@ -499,6 +480,38 @@ func (o *OswPortsSettingCountersVO) SetPoe(v int32) {
 	o.Poe = &v
 }
 
+// GetPoeCurrent returns the PoeCurrent field value if set, zero value otherwise.
+func (o *OswPortsSettingCountersVO) GetPoeCurrent() float64 {
+	if o == nil || IsNil(o.PoeCurrent) {
+		var ret float64
+		return ret
+	}
+	return *o.PoeCurrent
+}
+
+// GetPoeCurrentOk returns a tuple with the PoeCurrent field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswPortsSettingCountersVO) GetPoeCurrentOk() (*float64, bool) {
+	if o == nil || IsNil(o.PoeCurrent) {
+		return nil, false
+	}
+	return o.PoeCurrent, true
+}
+
+// HasPoeCurrent returns a boolean if a field has been set.
+func (o *OswPortsSettingCountersVO) HasPoeCurrent() bool {
+	if o != nil && !IsNil(o.PoeCurrent) {
+		return true
+	}
+
+	return false
+}
+
+// SetPoeCurrent gets a reference to the given float64 and assigns it to the PoeCurrent field.
+func (o *OswPortsSettingCountersVO) SetPoeCurrent(v float64) {
+	o.PoeCurrent = &v
+}
+
 // GetPoeDisplayType returns the PoeDisplayType field value if set, zero value otherwise.
 func (o *OswPortsSettingCountersVO) GetPoeDisplayType() int32 {
 	if o == nil || IsNil(o.PoeDisplayType) {
@@ -529,6 +542,70 @@ func (o *OswPortsSettingCountersVO) HasPoeDisplayType() bool {
 // SetPoeDisplayType gets a reference to the given int32 and assigns it to the PoeDisplayType field.
 func (o *OswPortsSettingCountersVO) SetPoeDisplayType(v int32) {
 	o.PoeDisplayType = &v
+}
+
+// GetPoePower returns the PoePower field value if set, zero value otherwise.
+func (o *OswPortsSettingCountersVO) GetPoePower() float64 {
+	if o == nil || IsNil(o.PoePower) {
+		var ret float64
+		return ret
+	}
+	return *o.PoePower
+}
+
+// GetPoePowerOk returns a tuple with the PoePower field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswPortsSettingCountersVO) GetPoePowerOk() (*float64, bool) {
+	if o == nil || IsNil(o.PoePower) {
+		return nil, false
+	}
+	return o.PoePower, true
+}
+
+// HasPoePower returns a boolean if a field has been set.
+func (o *OswPortsSettingCountersVO) HasPoePower() bool {
+	if o != nil && !IsNil(o.PoePower) {
+		return true
+	}
+
+	return false
+}
+
+// SetPoePower gets a reference to the given float64 and assigns it to the PoePower field.
+func (o *OswPortsSettingCountersVO) SetPoePower(v float64) {
+	o.PoePower = &v
+}
+
+// GetPoeVoltage returns the PoeVoltage field value if set, zero value otherwise.
+func (o *OswPortsSettingCountersVO) GetPoeVoltage() float64 {
+	if o == nil || IsNil(o.PoeVoltage) {
+		var ret float64
+		return ret
+	}
+	return *o.PoeVoltage
+}
+
+// GetPoeVoltageOk returns a tuple with the PoeVoltage field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswPortsSettingCountersVO) GetPoeVoltageOk() (*float64, bool) {
+	if o == nil || IsNil(o.PoeVoltage) {
+		return nil, false
+	}
+	return o.PoeVoltage, true
+}
+
+// HasPoeVoltage returns a boolean if a field has been set.
+func (o *OswPortsSettingCountersVO) HasPoeVoltage() bool {
+	if o != nil && !IsNil(o.PoeVoltage) {
+		return true
+	}
+
+	return false
+}
+
+// SetPoeVoltage gets a reference to the given float64 and assigns it to the PoeVoltage field.
+func (o *OswPortsSettingCountersVO) SetPoeVoltage(v float64) {
+	o.PoeVoltage = &v
 }
 
 // GetPort returns the Port field value if set, zero value otherwise.
@@ -785,6 +862,70 @@ func (o *OswPortsSettingCountersVO) HasRxMulticast() bool {
 // SetRxMulticast gets a reference to the given int64 and assigns it to the RxMulticast field.
 func (o *OswPortsSettingCountersVO) SetRxMulticast(v int64) {
 	o.RxMulticast = &v
+}
+
+// GetRxRate returns the RxRate field value if set, zero value otherwise.
+func (o *OswPortsSettingCountersVO) GetRxRate() int64 {
+	if o == nil || IsNil(o.RxRate) {
+		var ret int64
+		return ret
+	}
+	return *o.RxRate
+}
+
+// GetRxRateOk returns a tuple with the RxRate field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswPortsSettingCountersVO) GetRxRateOk() (*int64, bool) {
+	if o == nil || IsNil(o.RxRate) {
+		return nil, false
+	}
+	return o.RxRate, true
+}
+
+// HasRxRate returns a boolean if a field has been set.
+func (o *OswPortsSettingCountersVO) HasRxRate() bool {
+	if o != nil && !IsNil(o.RxRate) {
+		return true
+	}
+
+	return false
+}
+
+// SetRxRate gets a reference to the given int64 and assigns it to the RxRate field.
+func (o *OswPortsSettingCountersVO) SetRxRate(v int64) {
+	o.RxRate = &v
+}
+
+// GetSite returns the Site field value if set, zero value otherwise.
+func (o *OswPortsSettingCountersVO) GetSite() string {
+	if o == nil || IsNil(o.Site) {
+		var ret string
+		return ret
+	}
+	return *o.Site
+}
+
+// GetSiteOk returns a tuple with the Site field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswPortsSettingCountersVO) GetSiteOk() (*string, bool) {
+	if o == nil || IsNil(o.Site) {
+		return nil, false
+	}
+	return o.Site, true
+}
+
+// HasSite returns a boolean if a field has been set.
+func (o *OswPortsSettingCountersVO) HasSite() bool {
+	if o != nil && !IsNil(o.Site) {
+		return true
+	}
+
+	return false
+}
+
+// SetSite gets a reference to the given string and assigns it to the Site field.
+func (o *OswPortsSettingCountersVO) SetSite(v string) {
+	o.Site = &v
 }
 
 // GetStackId returns the StackId field value if set, zero value otherwise.
@@ -1331,6 +1472,38 @@ func (o *OswPortsSettingCountersVO) SetTxMulticast(v int64) {
 	o.TxMulticast = &v
 }
 
+// GetTxRate returns the TxRate field value if set, zero value otherwise.
+func (o *OswPortsSettingCountersVO) GetTxRate() int64 {
+	if o == nil || IsNil(o.TxRate) {
+		var ret int64
+		return ret
+	}
+	return *o.TxRate
+}
+
+// GetTxRateOk returns a tuple with the TxRate field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswPortsSettingCountersVO) GetTxRateOk() (*int64, bool) {
+	if o == nil || IsNil(o.TxRate) {
+		return nil, false
+	}
+	return o.TxRate, true
+}
+
+// HasTxRate returns a boolean if a field has been set.
+func (o *OswPortsSettingCountersVO) HasTxRate() bool {
+	if o != nil && !IsNil(o.TxRate) {
+		return true
+	}
+
+	return false
+}
+
+// SetTxRate gets a reference to the given int64 and assigns it to the TxRate field.
+func (o *OswPortsSettingCountersVO) SetTxRate(v int64) {
+	o.TxRate = &v
+}
+
 // GetType returns the Type field value if set, zero value otherwise.
 func (o *OswPortsSettingCountersVO) GetType() int32 {
 	if o == nil || IsNil(o.Type) {
@@ -1405,9 +1578,6 @@ func (o OswPortsSettingCountersVO) MarshalJSON() ([]byte, error) {
 
 func (o OswPortsSettingCountersVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Site) {
-		toSerialize["Site"] = o.Site
-	}
 	if !IsNil(o.ConfigMlagDad) {
 		toSerialize["configMlagDad"] = o.ConfigMlagDad
 	}
@@ -1441,8 +1611,17 @@ func (o OswPortsSettingCountersVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Poe) {
 		toSerialize["poe"] = o.Poe
 	}
+	if !IsNil(o.PoeCurrent) {
+		toSerialize["poeCurrent"] = o.PoeCurrent
+	}
 	if !IsNil(o.PoeDisplayType) {
 		toSerialize["poeDisplayType"] = o.PoeDisplayType
+	}
+	if !IsNil(o.PoePower) {
+		toSerialize["poePower"] = o.PoePower
+	}
+	if !IsNil(o.PoeVoltage) {
+		toSerialize["poeVoltage"] = o.PoeVoltage
 	}
 	if !IsNil(o.Port) {
 		toSerialize["port"] = o.Port
@@ -1467,6 +1646,12 @@ func (o OswPortsSettingCountersVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.RxMulticast) {
 		toSerialize["rxMulticast"] = o.RxMulticast
+	}
+	if !IsNil(o.RxRate) {
+		toSerialize["rxRate"] = o.RxRate
+	}
+	if !IsNil(o.Site) {
+		toSerialize["site"] = o.Site
 	}
 	if !IsNil(o.StackId) {
 		toSerialize["stackId"] = o.StackId
@@ -1518,6 +1703,9 @@ func (o OswPortsSettingCountersVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.TxMulticast) {
 		toSerialize["txMulticast"] = o.TxMulticast
+	}
+	if !IsNil(o.TxRate) {
+		toSerialize["txRate"] = o.TxRate
 	}
 	if !IsNil(o.Type) {
 		toSerialize["type"] = o.Type

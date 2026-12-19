@@ -23,9 +23,9 @@ import (
 type DHCPReservationAPI interface {
 
 	/*
-	BatchExportDhcpReservationListToFile Batch Export DHCP reservation list to file
+	BatchExportDhcpReservationListToFile Batch export DHCP reservation list to file
 
-	Batch Export DHCP reservation list to file.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Batch Export DHCP reservation list to file. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -41,7 +41,7 @@ type DHCPReservationAPI interface {
 	/*
 	CreateDhcpReservation Create a new DHCP reservation
 
-	Create a new DHCP reservation with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33503  -  This network does not exist.<br/>-34511  -  The number of DHCP Reservation entries has reached the limit.<br/>-34512  -  Invalid network. Please select a network with the purpose selected as Interface.<br/>-34513  -  Enter an IP address within the Network IP range.<br/>-34514  -  This IP address conflicts with an existing DHCP Reservation entry.<br/>-34515  -  This MAC address conflicts with an existing DHCP Reservation entry.<br/>-34520  -  The LAN network in this entry does not exist, please reconfigure the DHCP reservation entry.<br/>-34522  -  This IP address of DHCP Reservation conflicts with a reserved static IP-MAC binding.<br/>-34543  -  The IP cannot be the same as the LAN network IP.
+	Create a new DHCP reservation with the given params. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-33503  -  This network does not exist.<br/>-34511  -  The number of DHCP Reservation entries has reached the limit.<br/>-34512  -  Invalid network. Please select a network with the purpose selected as Interface.<br/>-34513  -  Enter an IP address within the Network IP range.<br/>-34514  -  This IP address conflicts with an existing DHCP Reservation entry.<br/>-34515  -  This MAC address conflicts with an existing DHCP Reservation entry.<br/>-34520  -  The LAN network in this entry does not exist, please reconfigure the DHCP reservation entry.<br/>-34522  -  This IP address of DHCP Reservation conflicts with a reserved static IP-MAC binding.<br/>-34543  -  The IP cannot be the same as the LAN network IP.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -57,7 +57,7 @@ type DHCPReservationAPI interface {
 	/*
 	DeleteDhcpReservation Delete an exist DHCP reservation
 
-	Delete an exist DHCP reservation with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Delete an exist DHCP reservation with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -74,7 +74,7 @@ type DHCPReservationAPI interface {
 	/*
 	DownloadDhcpImportResult Download DHCP import result
 
-	Download DHCP import result.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-34534  -  The error messages file has expired and cannot be downloaded.
+	Download DHCP import result. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-34534  -  The error messages file has expired and cannot be downloaded.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -88,9 +88,9 @@ type DHCPReservationAPI interface {
 	DownloadDhcpImportResultExecute(r DHCPReservationAPIDownloadDhcpImportResultRequest) (*OperationResponse, *http.Response, error)
 
 	/*
-	ExportDhcpReservation Export DHCP reservation to IP_MAC Binding
+	ExportDhcpReservation Export DHCP reservation to IP-MAC binding
 
-	Export an exist DHCP reservation to IP_MAC Binding.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33503  -  This network does not exist.<br/>-33621  -  The number of IP-MAC Binding entries has reached the limit.<br/>-33623  -  The binding IP cannot be the same as the LAN network IP.<br/>-33752  -  This IP address already exists.<br/>-33753  -  This IP address of IP-MAC binding conflicts with a reserved static DHCP Reservation.
+	Export an exist DHCP reservation to IP-MAC binding.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-33503  -  This network does not exist.<br/>-33621  -  The number of IP-MAC Binding entries has reached the limit.<br/>-33623  -  The binding IP cannot be the same as the LAN network IP.<br/>-33752  -  This IP address already exists.<br/>-33753  -  This IP address of IP-MAC binding conflicts with a reserved static DHCP Reservation.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -107,7 +107,7 @@ type DHCPReservationAPI interface {
 	/*
 	ExportDhcpReservationListToFile Export DHCP reservation list to file
 
-	Export existed DHCP reservation list to file.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Export existed DHCP reservation list to file. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -123,7 +123,7 @@ type DHCPReservationAPI interface {
 	/*
 	GetDhcpReservationGrid Get DHCP reservation list
 
-	Get DHCP reservation list of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Get DHCP reservation list of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -137,9 +137,9 @@ type DHCPReservationAPI interface {
 	GetDhcpReservationGridExecute(r DHCPReservationAPIGetDhcpReservationGridRequest) (*OperationResponseDhcpReservationOpenApiGridVODhcpReservationOpenApiVO, *http.Response, error)
 
 	/*
-	GetGridAllDhcpUserList Get the dhcp user list of all servers
+	GetGridAllDhcpUserList Get the DHCP user list of all servers
 
-	Get the dhcp user list of all servers.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get the DHCP user list of all servers.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -155,7 +155,7 @@ type DHCPReservationAPI interface {
 	/*
 	ImportDhcpReservationListFromFile Import DHCP reservation list from file
 
-	Import DHCP reservation list from existed file.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33712  -  This file is empty.<br/>-33713  -  Failed to process the files.<br/>-34533  -  The uploaded file contains wrong-format content. Please download the error messages, modify your file as required and re-upload it.<br/>-34544  -  The format of the import file must be csv.<br/>-34545  -  The number of DHCP Reservation entries has reached the limit. The exceeding entries cannot be saved.
+	Import DHCP reservation list from existed file.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-33712  -  This file is empty.<br/>-33713  -  Failed to process the files.<br/>-34533  -  The uploaded file contains wrong-format content. Please download the error messages, modify your file as required and re-upload it.<br/>-34544  -  The format of the import file must be csv.<br/>-34545  -  The number of DHCP Reservation entries has reached the limit. The exceeding entries cannot be saved.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -171,7 +171,7 @@ type DHCPReservationAPI interface {
 	/*
 	ModifyDhcpReservation Modify an exist DHCP reservation
 
-	Modify an exist DHCP reservation with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33503  -  This network does not exist.<br/>-34511  -  The number of DHCP Reservation entries has reached the limit.<br/>-34512  -  Invalid network. Please select a network with the purpose selected as Interface.<br/>-34513  -  Enter an IP address within the Network IP range.<br/>-34514  -  This IP address conflicts with an existing DHCP Reservation entry.<br/>-34515  -  This MAC address conflicts with an existing DHCP Reservation entry.<br/>-34520  -  The LAN network in this entry does not exist, please reconfigure the DHCP reservation entry.<br/>-34522  -  This IP address of DHCP Reservation conflicts with a reserved static IP-MAC binding.<br/>-34543  -  The IP cannot be the same as the LAN network IP.
+	Modify an exist DHCP reservation with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-33503  -  This network does not exist.<br/>-34511  -  The number of DHCP Reservation entries has reached the limit.<br/>-34512  -  Invalid network. Please select a network with the purpose selected as Interface.<br/>-34513  -  Enter an IP address within the Network IP range.<br/>-34514  -  This IP address conflicts with an existing DHCP Reservation entry.<br/>-34515  -  This MAC address conflicts with an existing DHCP Reservation entry.<br/>-34520  -  The LAN network in this entry does not exist, please reconfigure the DHCP reservation entry.<br/>-34522  -  This IP address of DHCP Reservation conflicts with a reserved static IP-MAC binding.<br/>-34543  -  The IP cannot be the same as the LAN network IP.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -186,9 +186,9 @@ type DHCPReservationAPI interface {
 	ModifyDhcpReservationExecute(r DHCPReservationAPIModifyDhcpReservationRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	ReservationFromDhcpUserList Reservation From Dhcp User List
+	ReservationFromDhcpUserList Reservation from DHCP user list
 
-	Reservation From Dhcp User List.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Reservation From DHCP User List.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -223,9 +223,9 @@ func (r DHCPReservationAPIBatchExportDhcpReservationListToFileRequest) Execute()
 }
 
 /*
-BatchExportDhcpReservationListToFile Batch Export DHCP reservation list to file
+BatchExportDhcpReservationListToFile Batch export DHCP reservation list to file
 
-Batch Export DHCP reservation list to file.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Batch Export DHCP reservation list to file. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -357,7 +357,7 @@ func (r DHCPReservationAPICreateDhcpReservationRequest) Execute() (*OperationRes
 /*
 CreateDhcpReservation Create a new DHCP reservation
 
-Create a new DHCP reservation with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33503  -  This network does not exist.<br/>-34511  -  The number of DHCP Reservation entries has reached the limit.<br/>-34512  -  Invalid network. Please select a network with the purpose selected as Interface.<br/>-34513  -  Enter an IP address within the Network IP range.<br/>-34514  -  This IP address conflicts with an existing DHCP Reservation entry.<br/>-34515  -  This MAC address conflicts with an existing DHCP Reservation entry.<br/>-34520  -  The LAN network in this entry does not exist, please reconfigure the DHCP reservation entry.<br/>-34522  -  This IP address of DHCP Reservation conflicts with a reserved static IP-MAC binding.<br/>-34543  -  The IP cannot be the same as the LAN network IP.
+Create a new DHCP reservation with the given params. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-33503  -  This network does not exist.<br/>-34511  -  The number of DHCP Reservation entries has reached the limit.<br/>-34512  -  Invalid network. Please select a network with the purpose selected as Interface.<br/>-34513  -  Enter an IP address within the Network IP range.<br/>-34514  -  This IP address conflicts with an existing DHCP Reservation entry.<br/>-34515  -  This MAC address conflicts with an existing DHCP Reservation entry.<br/>-34520  -  The LAN network in this entry does not exist, please reconfigure the DHCP reservation entry.<br/>-34522  -  This IP address of DHCP Reservation conflicts with a reserved static IP-MAC binding.<br/>-34543  -  The IP cannot be the same as the LAN network IP.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -484,7 +484,7 @@ func (r DHCPReservationAPIDeleteDhcpReservationRequest) Execute() (*OperationRes
 /*
 DeleteDhcpReservation Delete an exist DHCP reservation
 
-Delete an exist DHCP reservation with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Delete an exist DHCP reservation with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -608,7 +608,7 @@ func (r DHCPReservationAPIDownloadDhcpImportResultRequest) Execute() (*Operation
 /*
 DownloadDhcpImportResult Download DHCP import result
 
-Download DHCP import result.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-34534  -  The error messages file has expired and cannot be downloaded.
+Download DHCP import result. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-34534  -  The error messages file has expired and cannot be downloaded.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -734,9 +734,9 @@ func (r DHCPReservationAPIExportDhcpReservationRequest) Execute() (*OperationRes
 }
 
 /*
-ExportDhcpReservation Export DHCP reservation to IP_MAC Binding
+ExportDhcpReservation Export DHCP reservation to IP-MAC binding
 
-Export an exist DHCP reservation to IP_MAC Binding.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33503  -  This network does not exist.<br/>-33621  -  The number of IP-MAC Binding entries has reached the limit.<br/>-33623  -  The binding IP cannot be the same as the LAN network IP.<br/>-33752  -  This IP address already exists.<br/>-33753  -  This IP address of IP-MAC binding conflicts with a reserved static DHCP Reservation.
+Export an exist DHCP reservation to IP-MAC binding.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-33503  -  This network does not exist.<br/>-33621  -  The number of IP-MAC Binding entries has reached the limit.<br/>-33623  -  The binding IP cannot be the same as the LAN network IP.<br/>-33752  -  This IP address already exists.<br/>-33753  -  This IP address of IP-MAC binding conflicts with a reserved static DHCP Reservation.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -865,7 +865,7 @@ func (r DHCPReservationAPIExportDhcpReservationListToFileRequest) Execute() (*Op
 /*
 ExportDhcpReservationListToFile Export DHCP reservation list to file
 
-Export existed DHCP reservation list to file.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Export existed DHCP reservation list to file. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1005  -  Operation forbidden.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -987,13 +987,13 @@ type DHCPReservationAPIGetDhcpReservationGridRequest struct {
 	searchKey *string
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r DHCPReservationAPIGetDhcpReservationGridRequest) Page(page int32) DHCPReservationAPIGetDhcpReservationGridRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r DHCPReservationAPIGetDhcpReservationGridRequest) PageSize(pageSize int32) DHCPReservationAPIGetDhcpReservationGridRequest {
 	r.pageSize = &pageSize
 	return r
@@ -1042,7 +1042,7 @@ func (r DHCPReservationAPIGetDhcpReservationGridRequest) Execute() (*OperationRe
 /*
 GetDhcpReservationGrid Get DHCP reservation list
 
-Get DHCP reservation list of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Get DHCP reservation list of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1080,15 +1080,21 @@ func (a *DHCPReservationAPIService) GetDhcpReservationGridExecute(r DHCPReservat
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.sortsMac != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.mac", r.sortsMac, "form", "")
 	}
@@ -1184,13 +1190,13 @@ type DHCPReservationAPIGetGridAllDhcpUserListRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r DHCPReservationAPIGetGridAllDhcpUserListRequest) Page(page int32) DHCPReservationAPIGetGridAllDhcpUserListRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r DHCPReservationAPIGetGridAllDhcpUserListRequest) PageSize(pageSize int32) DHCPReservationAPIGetGridAllDhcpUserListRequest {
 	r.pageSize = &pageSize
 	return r
@@ -1201,9 +1207,9 @@ func (r DHCPReservationAPIGetGridAllDhcpUserListRequest) Execute() (*OperationRe
 }
 
 /*
-GetGridAllDhcpUserList Get the dhcp user list of all servers
+GetGridAllDhcpUserList Get the DHCP user list of all servers
 
-Get the dhcp user list of all servers.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get the DHCP user list of all servers.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1241,15 +1247,21 @@ func (a *DHCPReservationAPIService) GetGridAllDhcpUserListExecute(r DHCPReservat
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -1338,7 +1350,7 @@ func (r DHCPReservationAPIImportDhcpReservationListFromFileRequest) Execute() (*
 /*
 ImportDhcpReservationListFromFile Import DHCP reservation list from file
 
-Import DHCP reservation list from existed file.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33712  -  This file is empty.<br/>-33713  -  Failed to process the files.<br/>-34533  -  The uploaded file contains wrong-format content. Please download the error messages, modify your file as required and re-upload it.<br/>-34544  -  The format of the import file must be csv.<br/>-34545  -  The number of DHCP Reservation entries has reached the limit. The exceeding entries cannot be saved.
+Import DHCP reservation list from existed file.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-33712  -  This file is empty.<br/>-33713  -  Failed to process the files.<br/>-34533  -  The uploaded file contains wrong-format content. Please download the error messages, modify your file as required and re-upload it.<br/>-34544  -  The format of the import file must be csv.<br/>-34545  -  The number of DHCP Reservation entries has reached the limit. The exceeding entries cannot be saved.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1468,7 +1480,7 @@ func (r DHCPReservationAPIModifyDhcpReservationRequest) Execute() (*OperationRes
 /*
 ModifyDhcpReservation Modify an exist DHCP reservation
 
-Modify an exist DHCP reservation with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33503  -  This network does not exist.<br/>-34511  -  The number of DHCP Reservation entries has reached the limit.<br/>-34512  -  Invalid network. Please select a network with the purpose selected as Interface.<br/>-34513  -  Enter an IP address within the Network IP range.<br/>-34514  -  This IP address conflicts with an existing DHCP Reservation entry.<br/>-34515  -  This MAC address conflicts with an existing DHCP Reservation entry.<br/>-34520  -  The LAN network in this entry does not exist, please reconfigure the DHCP reservation entry.<br/>-34522  -  This IP address of DHCP Reservation conflicts with a reserved static IP-MAC binding.<br/>-34543  -  The IP cannot be the same as the LAN network IP.
+Modify an exist DHCP reservation with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-33503  -  This network does not exist.<br/>-34511  -  The number of DHCP Reservation entries has reached the limit.<br/>-34512  -  Invalid network. Please select a network with the purpose selected as Interface.<br/>-34513  -  Enter an IP address within the Network IP range.<br/>-34514  -  This IP address conflicts with an existing DHCP Reservation entry.<br/>-34515  -  This MAC address conflicts with an existing DHCP Reservation entry.<br/>-34520  -  The LAN network in this entry does not exist, please reconfigure the DHCP reservation entry.<br/>-34522  -  This IP address of DHCP Reservation conflicts with a reserved static IP-MAC binding.<br/>-34543  -  The IP cannot be the same as the LAN network IP.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1601,9 +1613,9 @@ func (r DHCPReservationAPIReservationFromDhcpUserListRequest) Execute() (*Operat
 }
 
 /*
-ReservationFromDhcpUserList Reservation From Dhcp User List
+ReservationFromDhcpUserList Reservation from DHCP user list
 
-Reservation From Dhcp User List.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Reservation From DHCP User List.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID

@@ -27,10 +27,11 @@ type GatewayACLConfig struct {
 	DestinationIds []string `json:"destinationIds,omitempty"`
 	// DestinationType should be a value as follows: 0: network; 1: IP Group; 2: IP-Port Group; 6: IPv6 Group; 7: IPv6-Port Group;10: Domain Group; 11: !Network; 12: !IP Group；13: !IP-Port Group；14: !IPv6 Group；15: !IPv6-port Group
 	DestinationType int32 `json:"destinationType"`
+	// Gateway ACL directions
 	Direction GatewayDirectionEntity `json:"direction"`
 	// Policy should be a value as follows: 0: drop; 1: allow;
 	Policy int32 `json:"policy"`
-	// For the values of protocols, refer to section 5.5 of the Open API Access Guide.
+	// For the values of protocols, refer to section 7.5 of the OpenAPI Access Guide.
 	Protocols []int32 `json:"protocols"`
 	// Source IDs, which depends on sourceType, for example: if sourceType is network, sourceIds should be LAN network ID. LAN Network can be created using 'Create LAN network' interface, and LAN Network ID can be obtained from 'Get LAN network list' interface.
 	SourceIds []string `json:"sourceIds"`
@@ -38,6 +39,7 @@ type GatewayACLConfig struct {
 	SourceType int32 `json:"sourceType"`
 	// StateMode should be a value as follows: 0: auto; 1: manual
 	StateMode int32 `json:"stateMode"`
+	// States, only for state mode is manual
 	States *GatewayACLStatesEntity `json:"states,omitempty"`
 	// Status should be a value as follows: 0: disable; 1: enable
 	Status bool `json:"status"`

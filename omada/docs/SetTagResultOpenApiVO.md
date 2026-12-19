@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Mac** | Pointer to **string** |  | [optional] 
+**Mac** | Pointer to **string** | MAC address of the device whose tag is set. | [optional] 
 **Status** | Pointer to **int32** | 0: success, 1: failed | [optional] 
 
 ## Methods

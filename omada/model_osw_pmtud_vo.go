@@ -12,6 +12,8 @@ package omada
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the OswPmtudVO type satisfies the MappedNullable interface at compile time
@@ -20,15 +22,18 @@ var _ MappedNullable = &OswPmtudVO{}
 // OswPmtudVO struct for OswPmtudVO
 type OswPmtudVO struct {
 	// The Switch of Path MTU Discovery.
-	Enable *bool `json:"enable,omitempty"`
+	Enable bool `json:"enable"`
 }
+
+type _OswPmtudVO OswPmtudVO
 
 // NewOswPmtudVO instantiates a new OswPmtudVO object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewOswPmtudVO() *OswPmtudVO {
+func NewOswPmtudVO(enable bool) *OswPmtudVO {
 	this := OswPmtudVO{}
+	this.Enable = enable
 	return &this
 }
 
@@ -40,36 +45,28 @@ func NewOswPmtudVOWithDefaults() *OswPmtudVO {
 	return &this
 }
 
-// GetEnable returns the Enable field value if set, zero value otherwise.
+// GetEnable returns the Enable field value
 func (o *OswPmtudVO) GetEnable() bool {
-	if o == nil || IsNil(o.Enable) {
+	if o == nil {
 		var ret bool
 		return ret
 	}
-	return *o.Enable
+
+	return o.Enable
 }
 
-// GetEnableOk returns a tuple with the Enable field value if set, nil otherwise
+// GetEnableOk returns a tuple with the Enable field value
 // and a boolean to check if the value has been set.
 func (o *OswPmtudVO) GetEnableOk() (*bool, bool) {
-	if o == nil || IsNil(o.Enable) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Enable, true
+	return &o.Enable, true
 }
 
-// HasEnable returns a boolean if a field has been set.
-func (o *OswPmtudVO) HasEnable() bool {
-	if o != nil && !IsNil(o.Enable) {
-		return true
-	}
-
-	return false
-}
-
-// SetEnable gets a reference to the given bool and assigns it to the Enable field.
+// SetEnable sets field value
 func (o *OswPmtudVO) SetEnable(v bool) {
-	o.Enable = &v
+	o.Enable = v
 }
 
 func (o OswPmtudVO) MarshalJSON() ([]byte, error) {
@@ -82,10 +79,45 @@ func (o OswPmtudVO) MarshalJSON() ([]byte, error) {
 
 func (o OswPmtudVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Enable) {
-		toSerialize["enable"] = o.Enable
-	}
+	toSerialize["enable"] = o.Enable
 	return toSerialize, nil
+}
+
+func (o *OswPmtudVO) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"enable",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varOswPmtudVO := _OswPmtudVO{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varOswPmtudVO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = OswPmtudVO(varOswPmtudVO)
+
+	return err
 }
 
 type NullableOswPmtudVO struct {

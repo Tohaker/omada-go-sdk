@@ -102,6 +102,10 @@ Prerequisites: Go 1.21+, Docker.
 make all
 ```
 
+The fixer downloads the 6.4.0 documentation bundle by default. Set
+`OMADA_OPENAPI_VERSION` to select another version, or `OMADA_OPENAPI_URL` to
+override the download URL entirely.
+
 ## Releasing a new version
 
 This repository uses a two-phase release flow with
@@ -128,9 +132,9 @@ Changeset files are committed under `.changeset/` and consumed automatically by 
 
 ## How It Works
 
-1. **`tools/fix_spec.go`** fetches the upstream OpenAPI spec and fixes known issues (schema names with spaces/special chars, missing security definitions, HTTP→HTTPS)
-2. **`openapi-generator-cli`** generates the Go client SDK from the fixed spec
-3. Patch specs from `generator/patches/` are merged into the fixed upstream spec (including auth endpoints)
+1. **`tools/fix_spec.go`** fetches the upstream OpenAPI spec and fixes known issues, including invalid metadata, missing path parameters, and duplicate schema enum values
+2. Patch specs from `generator/patches/` are merged into the fixed upstream spec (including auth endpoints)
+3. **`openapi-generator-cli`** generates the Go client SDK from the fixed spec
 4. The result is a single `omada` Go package in the `omada/` subdirectory
 
 ## Publishing docs

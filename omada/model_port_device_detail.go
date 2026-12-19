@@ -19,8 +19,6 @@ var _ MappedNullable = &PortDeviceDetail{}
 
 // PortDeviceDetail struct for PortDeviceDetail
 type PortDeviceDetail struct {
-	// Site ID
-	Site *string `json:"Site,omitempty"`
 	// Device hardware version.
 	HwVersion *string `json:"hwVersion,omitempty"`
 	// Device mac.
@@ -31,7 +29,10 @@ type PortDeviceDetail struct {
 	ModelVersion *string `json:"modelVersion,omitempty"`
 	// Device name.
 	Name *string `json:"name,omitempty"`
+	// Device ports info.
 	Ports *DevicePorts `json:"ports,omitempty"`
+	// Site ID
+	Site *string `json:"site,omitempty"`
 	// Device SN code.
 	Sn *string `json:"sn,omitempty"`
 	// Device status.
@@ -55,38 +56,6 @@ func NewPortDeviceDetail() *PortDeviceDetail {
 func NewPortDeviceDetailWithDefaults() *PortDeviceDetail {
 	this := PortDeviceDetail{}
 	return &this
-}
-
-// GetSite returns the Site field value if set, zero value otherwise.
-func (o *PortDeviceDetail) GetSite() string {
-	if o == nil || IsNil(o.Site) {
-		var ret string
-		return ret
-	}
-	return *o.Site
-}
-
-// GetSiteOk returns a tuple with the Site field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *PortDeviceDetail) GetSiteOk() (*string, bool) {
-	if o == nil || IsNil(o.Site) {
-		return nil, false
-	}
-	return o.Site, true
-}
-
-// HasSite returns a boolean if a field has been set.
-func (o *PortDeviceDetail) HasSite() bool {
-	if o != nil && !IsNil(o.Site) {
-		return true
-	}
-
-	return false
-}
-
-// SetSite gets a reference to the given string and assigns it to the Site field.
-func (o *PortDeviceDetail) SetSite(v string) {
-	o.Site = &v
 }
 
 // GetHwVersion returns the HwVersion field value if set, zero value otherwise.
@@ -281,6 +250,38 @@ func (o *PortDeviceDetail) SetPorts(v DevicePorts) {
 	o.Ports = &v
 }
 
+// GetSite returns the Site field value if set, zero value otherwise.
+func (o *PortDeviceDetail) GetSite() string {
+	if o == nil || IsNil(o.Site) {
+		var ret string
+		return ret
+	}
+	return *o.Site
+}
+
+// GetSiteOk returns a tuple with the Site field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PortDeviceDetail) GetSiteOk() (*string, bool) {
+	if o == nil || IsNil(o.Site) {
+		return nil, false
+	}
+	return o.Site, true
+}
+
+// HasSite returns a boolean if a field has been set.
+func (o *PortDeviceDetail) HasSite() bool {
+	if o != nil && !IsNil(o.Site) {
+		return true
+	}
+
+	return false
+}
+
+// SetSite gets a reference to the given string and assigns it to the Site field.
+func (o *PortDeviceDetail) SetSite(v string) {
+	o.Site = &v
+}
+
 // GetSn returns the Sn field value if set, zero value otherwise.
 func (o *PortDeviceDetail) GetSn() string {
 	if o == nil || IsNil(o.Sn) {
@@ -387,9 +388,6 @@ func (o PortDeviceDetail) MarshalJSON() ([]byte, error) {
 
 func (o PortDeviceDetail) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Site) {
-		toSerialize["Site"] = o.Site
-	}
 	if !IsNil(o.HwVersion) {
 		toSerialize["hwVersion"] = o.HwVersion
 	}
@@ -407,6 +405,9 @@ func (o PortDeviceDetail) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Ports) {
 		toSerialize["ports"] = o.Ports
+	}
+	if !IsNil(o.Site) {
+		toSerialize["site"] = o.Site
 	}
 	if !IsNil(o.Sn) {
 		toSerialize["sn"] = o.Sn

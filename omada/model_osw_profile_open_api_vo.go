@@ -23,7 +23,7 @@ type OswProfileOpenApiVO struct {
 	Mac *string `json:"mac,omitempty"`
 	// Switch name
 	Name *string `json:"name,omitempty"`
-	// Switch port profiles
+	// Port profiles of the switch. The map key is the LAN profile name, and the map value is the comma-separated port names that use this profile.
 	Profiles *map[string]string `json:"profiles,omitempty"`
 }
 

@@ -17,10 +17,11 @@ import (
 // checks if the DhcpSettingConfig type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &DhcpSettingConfig{}
 
-// DhcpSettingConfig Configure DHCP settings
+// DhcpSettingConfig struct for DhcpSettingConfig
 type DhcpSettingConfig struct {
 	// The dhcpNextServer should be valid IP address, which is used in optional set next DHCP server.
 	DhcpNextServer *string `json:"dhcpNextServer,omitempty"`
+	// The subnet mask length of the DHCP pool, ranging from 0 to 30.
 	DhcpPoolMask *int32 `json:"dhcpPoolMask,omitempty"`
 	// Setup DHCP server: \"auto\" or \"manual\"
 	Dhcpns *string `json:"dhcpns,omitempty"`

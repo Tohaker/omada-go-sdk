@@ -1,22 +1,25 @@
 # OSPFAPI
 
-All URIs are relative to *https://use1-omada-northbound.tplinkcloud.com*
+All URIs are relative to *http://localhost:8088*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**BatchDeleteOspfInterface**](OSPFAPI.md#batchdeleteospfinterface) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/ospf/interface/batch-delete | Batch Delete Ospf Interface
-[**BatchDeleteOspfProcess**](OSPFAPI.md#batchdeleteospfprocess) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/ospf/process/batch-delete | Batch Delete Ospf Process
-[**CreateOspfInterface**](OSPFAPI.md#createospfinterface) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/ospf/interface | Create Ospf Interface
-[**CreateOspfProcess**](OSPFAPI.md#createospfprocess) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/ospf/process | Create Ospf Process
-[**DeleteOspfInterface**](OSPFAPI.md#deleteospfinterface) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/interface/{ospfInterfaceId} | Delete Ospf Interface
-[**DeleteOspfProcess**](OSPFAPI.md#deleteospfprocess) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/process/{ospfProcessId} | Delete Ospf Process
-[**GetGridOspfInterface**](OSPFAPI.md#getgridospfinterface) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/ospf/interface | Get Ospf Interface list
-[**GetGridOspfProcess**](OSPFAPI.md#getgridospfprocess) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/ospf/process | Get Ospf Process list
+[**BatchDeleteOspfInterface**](OSPFAPI.md#batchdeleteospfinterface) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/ospf/interface/batch-delete | Batch delete existing OSPF interfaces
+[**BatchDeleteOspfProcess**](OSPFAPI.md#batchdeleteospfprocess) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/ospf/process/batch-delete | Batch delete existing OSPF processes
+[**CreateOspfInterface**](OSPFAPI.md#createospfinterface) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/ospf/interface | Create OSPF interface
+[**CreateOspfProcess**](OSPFAPI.md#createospfprocess) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/ospf/process | Create OSPF process
+[**DeleteOspfInterface**](OSPFAPI.md#deleteospfinterface) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/interface/{ospfInterfaceId} | Delete OSPF interface
+[**DeleteOspfProcess**](OSPFAPI.md#deleteospfprocess) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/process/{ospfProcessId} | Delete OSPF process
+[**DeleteStackOspfInterface**](OSPFAPI.md#deletestackospfinterface) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/ospf-interface/{ospfInterfaceId} | Delete OSPF interface on stack
+[**DeleteStackOspfProcess**](OSPFAPI.md#deletestackospfprocess) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/ospf-process/{ospfProcessId} | Delete OSPF process on stack
+[**GetGridOspfInterface**](OSPFAPI.md#getgridospfinterface) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/ospf/interface | Get OSPF interface list
+[**GetGridOspfProcess**](OSPFAPI.md#getgridospfprocess) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/ospf/process | Get OSPF process list
 [**GetOspfDevice**](OSPFAPI.md#getospfdevice) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/ospf/device | Get Ospf Device list
-[**GetOswVlanIf**](OSPFAPI.md#getoswvlanif) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/vlan-interface/switches/{switchMac} | Get Switch Vlan Interface list for OSPF
-[**GetStackVlanIf**](OSPFAPI.md#getstackvlanif) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/vlan-interface/stack/{stackId} | Get Stack Vlan Interface list for OSPF
-[**ModifyOspfInterface**](OSPFAPI.md#modifyospfinterface) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/ospf/interface/{ospfInterfaceId} | Modify Ospf Interface
-[**ModifyOspfProcess**](OSPFAPI.md#modifyospfprocess) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/ospf/process/{ospfProcessId} | Modify Ospf Process
+[**GetOspfDeviceV2**](OSPFAPI.md#getospfdevicev2) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/ospf/devices | Get OSPF device list
+[**GetOswVlanIf**](OSPFAPI.md#getoswvlanif) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/vlan-interface/switches/{switchMac} | Get switch VLAN interface list for OSPF
+[**GetStackVlanIf**](OSPFAPI.md#getstackvlanif) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/vlan-interface/stack/{stackId} | Get stack VLAN interface list for OSPF
+[**ModifyOspfInterface**](OSPFAPI.md#modifyospfinterface) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/ospf/interface/{ospfInterfaceId} | Modify OSPF interface
+[**ModifyOspfProcess**](OSPFAPI.md#modifyospfprocess) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/ospf/process/{ospfProcessId} | Modify OSPF process
 
 
 
@@ -24,7 +27,7 @@ Method | HTTP request | Description
 
 > OperationResponseWithoutResult BatchDeleteOspfInterface(ctx, omadacId, siteId).BatchOspfInterfaceOpenApiVO(batchOspfInterfaceOpenApiVO).Execute()
 
-Batch Delete Ospf Interface
+Batch delete existing OSPF interfaces
 
 
 
@@ -99,7 +102,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult BatchDeleteOspfProcess(ctx, omadacId, siteId).BatchOspfProcessOpenApiVO(batchOspfProcessOpenApiVO).Execute()
 
-Batch Delete Ospf Process
+Batch delete existing OSPF processes
 
 
 
@@ -174,7 +177,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult CreateOspfInterface(ctx, omadacId, siteId).OspfInterfaceConfigOpenApiVO(ospfInterfaceConfigOpenApiVO).Execute()
 
-Create Ospf Interface
+Create OSPF interface
 
 
 
@@ -249,7 +252,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult CreateOspfProcess(ctx, omadacId, siteId).OspfProcessConfigOpenApiVO(ospfProcessConfigOpenApiVO).Execute()
 
-Create Ospf Process
+Create OSPF process
 
 
 
@@ -324,7 +327,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult DeleteOspfInterface(ctx, omadacId, siteId, switchMac, ospfInterfaceId).Execute()
 
-Delete Ospf Interface
+Delete OSPF interface
 
 
 
@@ -344,7 +347,7 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	switchMac := "switchMac_example" // string | Switch MAC address, like AA-BB-CC-DD-EE-FF
-	ospfInterfaceId := "ospfInterfaceId_example" // string | Ospf Interface ID
+	ospfInterfaceId := "ospfInterfaceId_example" // string | OSPF Interface ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -367,7 +370,7 @@ Name | Type | Description  | Notes
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
 **switchMac** | **string** | Switch MAC address, like AA-BB-CC-DD-EE-FF | 
-**ospfInterfaceId** | **string** | Ospf Interface ID | 
+**ospfInterfaceId** | **string** | OSPF Interface ID | 
 
 ### Other Parameters
 
@@ -403,7 +406,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult DeleteOspfProcess(ctx, omadacId, siteId, switchMac, ospfProcessId).Execute()
 
-Delete Ospf Process
+Delete OSPF process
 
 
 
@@ -423,7 +426,7 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	switchMac := "switchMac_example" // string | Switch MAC address, like AA-BB-CC-DD-EE-FF
-	ospfProcessId := "ospfProcessId_example" // string | Ospf Process ID
+	ospfProcessId := "ospfProcessId_example" // string | OSPF Process ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -446,7 +449,7 @@ Name | Type | Description  | Notes
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
 **switchMac** | **string** | Switch MAC address, like AA-BB-CC-DD-EE-FF | 
-**ospfProcessId** | **string** | Ospf Process ID | 
+**ospfProcessId** | **string** | OSPF Process ID | 
 
 ### Other Parameters
 
@@ -478,11 +481,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetGridOspfInterface
+## DeleteStackOspfInterface
 
-> OperationResponseGridVOOspfInterfaceOpenApiVO GetGridOspfInterface(ctx, omadacId, siteId).Page(page).PageSize(pageSize).Execute()
+> OperationResponseWithoutResult DeleteStackOspfInterface(ctx, omadacId, siteId, stackId, ospfInterfaceId).Execute()
 
-Get Ospf Interface list
+Delete OSPF interface on stack
 
 
 
@@ -501,8 +504,166 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	stackId := "stackId_example" // string | Stack ID
+	ospfInterfaceId := "ospfInterfaceId_example" // string | OSPF Interface ID
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.OSPFAPI.DeleteStackOspfInterface(context.Background(), omadacId, siteId, stackId, ospfInterfaceId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `OSPFAPI.DeleteStackOspfInterface``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `DeleteStackOspfInterface`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `OSPFAPI.DeleteStackOspfInterface`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**stackId** | **string** | Stack ID | 
+**ospfInterfaceId** | **string** | OSPF Interface ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiDeleteStackOspfInterfaceRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## DeleteStackOspfProcess
+
+> OperationResponseWithoutResult DeleteStackOspfProcess(ctx, omadacId, siteId, stackId, ospfProcessId).Execute()
+
+Delete OSPF process on stack
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	stackId := "stackId_example" // string | Stack ID
+	ospfProcessId := "ospfProcessId_example" // string | OSPF Process ID
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.OSPFAPI.DeleteStackOspfProcess(context.Background(), omadacId, siteId, stackId, ospfProcessId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `OSPFAPI.DeleteStackOspfProcess``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `DeleteStackOspfProcess`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `OSPFAPI.DeleteStackOspfProcess`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**stackId** | **string** | Stack ID | 
+**ospfProcessId** | **string** | OSPF Process ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiDeleteStackOspfProcessRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetGridOspfInterface
+
+> OperationResponseGridVOOspfInterfaceOpenApiVO GetGridOspfInterface(ctx, omadacId, siteId).Page(page).PageSize(pageSize).Execute()
+
+Get OSPF interface list
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -534,8 +695,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -559,7 +720,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseGridVOOspfProcessOpenApiVO GetGridOspfProcess(ctx, omadacId, siteId).Page(page).PageSize(pageSize).Execute()
 
-Get Ospf Process list
+Get OSPF process list
 
 
 
@@ -578,8 +739,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -611,8 +772,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -705,11 +866,84 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## GetOspfDeviceV2
+
+> OperationResponseListOspfDeviceOpenApiVO GetOspfDeviceV2(ctx, omadacId, siteId).Execute()
+
+Get OSPF device list
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.OSPFAPI.GetOspfDeviceV2(context.Background(), omadacId, siteId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `OSPFAPI.GetOspfDeviceV2``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetOspfDeviceV2`: OperationResponseListOspfDeviceOpenApiVO
+	fmt.Fprintf(os.Stdout, "Response from `OSPFAPI.GetOspfDeviceV2`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetOspfDeviceV2Request struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+### Return type
+
+[**OperationResponseListOspfDeviceOpenApiVO**](OperationResponseListOspfDeviceOpenApiVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## GetOswVlanIf
 
 > OperationResponseListVlanInterfaceOpenApiVO GetOswVlanIf(ctx, omadacId, siteId, switchMac).Execute()
 
-Get Switch Vlan Interface list for OSPF
+Get switch VLAN interface list for OSPF
 
 
 
@@ -785,7 +1019,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseListVlanInterfaceOpenApiVO GetStackVlanIf(ctx, omadacId, siteId, stackId).Execute()
 
-Get Stack Vlan Interface list for OSPF
+Get stack VLAN interface list for OSPF
 
 
 
@@ -861,7 +1095,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult ModifyOspfInterface(ctx, omadacId, siteId, ospfInterfaceId).OspfInterfaceConfigOpenApiVO(ospfInterfaceConfigOpenApiVO).Execute()
 
-Modify Ospf Interface
+Modify OSPF interface
 
 
 
@@ -880,7 +1114,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	ospfInterfaceId := "ospfInterfaceId_example" // string | Ospf Interface ID
+	ospfInterfaceId := "ospfInterfaceId_example" // string | OSPF Interface ID
 	ospfInterfaceConfigOpenApiVO := *openapiclient.NewOspfInterfaceConfigOpenApiVO(int32(123), "DeviceName_example", "Mac_example") // OspfInterfaceConfigOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -903,7 +1137,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**ospfInterfaceId** | **string** | Ospf Interface ID | 
+**ospfInterfaceId** | **string** | OSPF Interface ID | 
 
 ### Other Parameters
 
@@ -939,7 +1173,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult ModifyOspfProcess(ctx, omadacId, siteId, ospfProcessId).OspfProcessConfigOpenApiVO(ospfProcessConfigOpenApiVO).Execute()
 
-Modify Ospf Process
+Modify OSPF process
 
 
 
@@ -958,7 +1192,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	ospfProcessId := "ospfProcessId_example" // string | Ospf Process ID
+	ospfProcessId := "ospfProcessId_example" // string | OSPF Process ID
 	ospfProcessConfigOpenApiVO := *openapiclient.NewOspfProcessConfigOpenApiVO(false, "DeviceName_example", "Mac_example", int32(123), int32(123), false) // OspfProcessConfigOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -981,7 +1215,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**ospfProcessId** | **string** | Ospf Process ID | 
+**ospfProcessId** | **string** | OSPF Process ID | 
 
 ### Other Parameters
 

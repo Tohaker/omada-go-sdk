@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AutoUnLock** | Pointer to **bool** |  | [optional] 
-**CardStatus** | Pointer to **int32** |  | [optional] 
-**PinLock** | Pointer to **bool** |  | [optional] 
-**SimCardUsed** | Pointer to **int32** |  | [optional] 
+**AutoUnLock** | Pointer to **bool** | SIM PIN automatic unlock enabled status. | [optional] 
+**CardStatus** | Pointer to **int32** | SIM card status. | [optional] 
+**PinLock** | Pointer to **bool** | SIM PIN lock enabled status. | [optional] 
+**SimCardUsed** | Pointer to **int32** | Currently active SIM card for dual-SIM single-standby devices. | [optional] 
 
 ## Methods
 

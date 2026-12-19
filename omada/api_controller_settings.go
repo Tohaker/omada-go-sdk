@@ -70,6 +70,21 @@ type ControllerSettingsAPI interface {
 	FavoriteSiteExecute(r ControllerSettingsAPIFavoriteSiteRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
+	GetAutoDstGlobal Automatically obtain daylight saving time
+
+	Automatically obtain daylight saving time<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@return ControllerSettingsAPIGetAutoDstGlobalRequest
+	*/
+	GetAutoDstGlobal(ctx context.Context, omadacId string) ControllerSettingsAPIGetAutoDstGlobalRequest
+
+	// GetAutoDstGlobalExecute executes the request
+	//  @return OperationResponseDstOpenApiVO
+	GetAutoDstGlobalExecute(r ControllerSettingsAPIGetAutoDstGlobalRequest) (*OperationResponseDstOpenApiVO, *http.Response, error)
+
+	/*
 	GetClientActiveTimeout Get client active timeout
 
 	Get client active timeout.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting View Only
@@ -147,7 +162,7 @@ type ControllerSettingsAPI interface {
 	/*
 	GetMailServerStatus Get mailServer status
 
-	Get mailServer status<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting View Only<br/>Global Users Manager View Only<br/>Global Export Data Access
+	Get mailServer status<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting View Only<br/>Global User Page View Only<br/>Global Export Data Access
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -156,8 +171,8 @@ type ControllerSettingsAPI interface {
 	GetMailServerStatus(ctx context.Context, omadacId string) ControllerSettingsAPIGetMailServerStatusRequest
 
 	// GetMailServerStatusExecute executes the request
-	//  @return OperationResponse
-	GetMailServerStatusExecute(r ControllerSettingsAPIGetMailServerStatusRequest) (*OperationResponse, *http.Response, error)
+	//  @return OperationResponseMailServerStatusVO
+	GetMailServerStatusExecute(r ControllerSettingsAPIGetMailServerStatusRequest) (*OperationResponseMailServerStatusVO, *http.Response, error)
 
 	/*
 	GetOmadacDstInfo1 Get controller DST
@@ -188,6 +203,36 @@ type ControllerSettingsAPI interface {
 	// GetPrivacyPolicyExecute executes the request
 	//  @return OperationResponsePrivacyPolicy
 	GetPrivacyPolicyExecute(r ControllerSettingsAPIGetPrivacyPolicyRequest) (*OperationResponsePrivacyPolicy, *http.Response, error)
+
+	/*
+	GetRadiusProxy Get RADIUS proxy server setting
+
+	Get RADIUS proxy server setting<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@return ControllerSettingsAPIGetRadiusProxyRequest
+	*/
+	GetRadiusProxy(ctx context.Context, omadacId string) ControllerSettingsAPIGetRadiusProxyRequest
+
+	// GetRadiusProxyExecute executes the request
+	//  @return OperationResponseRadiusProxyServerSettingResult
+	GetRadiusProxyExecute(r ControllerSettingsAPIGetRadiusProxyRequest) (*OperationResponseRadiusProxyServerSettingResult, *http.Response, error)
+
+	/*
+	GetRadiusServer Get Built-In RADIUS server setting
+
+	Get Built-In RADIUS server setting<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@return ControllerSettingsAPIGetRadiusServerRequest
+	*/
+	GetRadiusServer(ctx context.Context, omadacId string) ControllerSettingsAPIGetRadiusServerRequest
+
+	// GetRadiusServerExecute executes the request
+	//  @return OperationResponseBuiltInRADIUSServerSettingResult
+	GetRadiusServerExecute(r ControllerSettingsAPIGetRadiusServerRequest) (*OperationResponseBuiltInRADIUSServerSettingResult, *http.Response, error)
 
 	/*
 	GetRemoteLogging Get remote logging
@@ -280,6 +325,21 @@ type ControllerSettingsAPI interface {
 	ModifyClientDetailInformationSettingExecute(r ControllerSettingsAPIModifyClientDetailInformationSettingRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
+	ModifyExceedSpecSetting Disable exceed specification features
+
+	Disable exceed specification features.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@return ControllerSettingsAPIModifyExceedSpecSettingRequest
+	*/
+	ModifyExceedSpecSetting(ctx context.Context, omadacId string) ControllerSettingsAPIModifyExceedSpecSettingRequest
+
+	// ModifyExceedSpecSettingExecute executes the request
+	//  @return OperationResponse
+	ModifyExceedSpecSettingExecute(r ControllerSettingsAPIModifyExceedSpecSettingRequest) (*OperationResponse, *http.Response, error)
+
+	/*
 	ModifyExpImprove Modify an existing experience improvement
 
 	Modify an existing experience improvement.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify
@@ -308,6 +368,36 @@ type ControllerSettingsAPI interface {
 	// ModifyGeneralSettingsExecute executes the request
 	//  @return OperationResponse
 	ModifyGeneralSettingsExecute(r ControllerSettingsAPIModifyGeneralSettingsRequest) (*OperationResponse, *http.Response, error)
+
+	/*
+	ModifyRadiusProxy Modify RADIUS proxy server setting
+
+	Modify RADIUS proxy server setting<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@return ControllerSettingsAPIModifyRadiusProxyRequest
+	*/
+	ModifyRadiusProxy(ctx context.Context, omadacId string) ControllerSettingsAPIModifyRadiusProxyRequest
+
+	// ModifyRadiusProxyExecute executes the request
+	//  @return OperationResponseWithoutResult
+	ModifyRadiusProxyExecute(r ControllerSettingsAPIModifyRadiusProxyRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	ModifyRadiusServer Modify Built-In RADIUS server setting
+
+	Modify Built-In RADIUS server setting<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@return ControllerSettingsAPIModifyRadiusServerRequest
+	*/
+	ModifyRadiusServer(ctx context.Context, omadacId string) ControllerSettingsAPIModifyRadiusServerRequest
+
+	// ModifyRadiusServerExecute executes the request
+	//  @return OperationResponseWithoutResult
+	ModifyRadiusServerExecute(r ControllerSettingsAPIModifyRadiusServerRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	ModifyRemoteLogging Modify an existing remote logging
@@ -675,6 +765,134 @@ func (a *ControllerSettingsAPIService) FavoriteSiteExecute(r ControllerSettingsA
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ControllerSettingsAPIGetAutoDstGlobalRequest struct {
+	ctx context.Context
+	ApiService ControllerSettingsAPI
+	omadacId string
+	zoneId *string
+}
+
+// Time Zone
+func (r ControllerSettingsAPIGetAutoDstGlobalRequest) ZoneId(zoneId string) ControllerSettingsAPIGetAutoDstGlobalRequest {
+	r.zoneId = &zoneId
+	return r
+}
+
+func (r ControllerSettingsAPIGetAutoDstGlobalRequest) Execute() (*OperationResponseDstOpenApiVO, *http.Response, error) {
+	return r.ApiService.GetAutoDstGlobalExecute(r)
+}
+
+/*
+GetAutoDstGlobal Automatically obtain daylight saving time
+
+Automatically obtain daylight saving time<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @return ControllerSettingsAPIGetAutoDstGlobalRequest
+*/
+func (a *ControllerSettingsAPIService) GetAutoDstGlobal(ctx context.Context, omadacId string) ControllerSettingsAPIGetAutoDstGlobalRequest {
+	return ControllerSettingsAPIGetAutoDstGlobalRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseDstOpenApiVO
+func (a *ControllerSettingsAPIService) GetAutoDstGlobalExecute(r ControllerSettingsAPIGetAutoDstGlobalRequest) (*OperationResponseDstOpenApiVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseDstOpenApiVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ControllerSettingsAPIService.GetAutoDstGlobal")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/dst-rule"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.zoneId == nil {
+		return localVarReturnValue, nil, reportError("zoneId is required and must be specified")
+	}
+
+	parameterAddToHeaderOrQuery(localVarQueryParams, "zoneId", r.zoneId, "form", "")
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -1334,14 +1552,14 @@ type ControllerSettingsAPIGetMailServerStatusRequest struct {
 	omadacId string
 }
 
-func (r ControllerSettingsAPIGetMailServerStatusRequest) Execute() (*OperationResponse, *http.Response, error) {
+func (r ControllerSettingsAPIGetMailServerStatusRequest) Execute() (*OperationResponseMailServerStatusVO, *http.Response, error) {
 	return r.ApiService.GetMailServerStatusExecute(r)
 }
 
 /*
 GetMailServerStatus Get mailServer status
 
-Get mailServer status<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting View Only<br/>Global Users Manager View Only<br/>Global Export Data Access
+Get mailServer status<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting View Only<br/>Global User Page View Only<br/>Global Export Data Access
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1356,13 +1574,13 @@ func (a *ControllerSettingsAPIService) GetMailServerStatus(ctx context.Context, 
 }
 
 // Execute executes the request
-//  @return OperationResponse
-func (a *ControllerSettingsAPIService) GetMailServerStatusExecute(r ControllerSettingsAPIGetMailServerStatusRequest) (*OperationResponse, *http.Response, error) {
+//  @return OperationResponseMailServerStatusVO
+func (a *ControllerSettingsAPIService) GetMailServerStatusExecute(r ControllerSettingsAPIGetMailServerStatusRequest) (*OperationResponseMailServerStatusVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponse
+		localVarReturnValue  *OperationResponseMailServerStatusVO
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ControllerSettingsAPIService.GetMailServerStatus")
@@ -1605,6 +1823,240 @@ func (a *ControllerSettingsAPIService) GetPrivacyPolicyExecute(r ControllerSetti
 	}
 
 	localVarPath := localBasePath + "/openapi/v1/{omadacId}/privacy-policy"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ControllerSettingsAPIGetRadiusProxyRequest struct {
+	ctx context.Context
+	ApiService ControllerSettingsAPI
+	omadacId string
+}
+
+func (r ControllerSettingsAPIGetRadiusProxyRequest) Execute() (*OperationResponseRadiusProxyServerSettingResult, *http.Response, error) {
+	return r.ApiService.GetRadiusProxyExecute(r)
+}
+
+/*
+GetRadiusProxy Get RADIUS proxy server setting
+
+Get RADIUS proxy server setting<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @return ControllerSettingsAPIGetRadiusProxyRequest
+*/
+func (a *ControllerSettingsAPIService) GetRadiusProxy(ctx context.Context, omadacId string) ControllerSettingsAPIGetRadiusProxyRequest {
+	return ControllerSettingsAPIGetRadiusProxyRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseRadiusProxyServerSettingResult
+func (a *ControllerSettingsAPIService) GetRadiusProxyExecute(r ControllerSettingsAPIGetRadiusProxyRequest) (*OperationResponseRadiusProxyServerSettingResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseRadiusProxyServerSettingResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ControllerSettingsAPIService.GetRadiusProxy")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/global/controller/setting/network/radius-proxy"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ControllerSettingsAPIGetRadiusServerRequest struct {
+	ctx context.Context
+	ApiService ControllerSettingsAPI
+	omadacId string
+}
+
+func (r ControllerSettingsAPIGetRadiusServerRequest) Execute() (*OperationResponseBuiltInRADIUSServerSettingResult, *http.Response, error) {
+	return r.ApiService.GetRadiusServerExecute(r)
+}
+
+/*
+GetRadiusServer Get Built-In RADIUS server setting
+
+Get Built-In RADIUS server setting<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @return ControllerSettingsAPIGetRadiusServerRequest
+*/
+func (a *ControllerSettingsAPIService) GetRadiusServer(ctx context.Context, omadacId string) ControllerSettingsAPIGetRadiusServerRequest {
+	return ControllerSettingsAPIGetRadiusServerRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseBuiltInRADIUSServerSettingResult
+func (a *ControllerSettingsAPIService) GetRadiusServerExecute(r ControllerSettingsAPIGetRadiusServerRequest) (*OperationResponseBuiltInRADIUSServerSettingResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseBuiltInRADIUSServerSettingResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ControllerSettingsAPIService.GetRadiusServer")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/global/controller/setting/network/radius-server"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -2414,6 +2866,134 @@ func (a *ControllerSettingsAPIService) ModifyClientDetailInformationSettingExecu
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ControllerSettingsAPIModifyExceedSpecSettingRequest struct {
+	ctx context.Context
+	ApiService ControllerSettingsAPI
+	omadacId string
+	exceedSpecSetting *ExceedSpecSetting
+}
+
+func (r ControllerSettingsAPIModifyExceedSpecSettingRequest) ExceedSpecSetting(exceedSpecSetting ExceedSpecSetting) ControllerSettingsAPIModifyExceedSpecSettingRequest {
+	r.exceedSpecSetting = &exceedSpecSetting
+	return r
+}
+
+func (r ControllerSettingsAPIModifyExceedSpecSettingRequest) Execute() (*OperationResponse, *http.Response, error) {
+	return r.ApiService.ModifyExceedSpecSettingExecute(r)
+}
+
+/*
+ModifyExceedSpecSetting Disable exceed specification features
+
+Disable exceed specification features.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @return ControllerSettingsAPIModifyExceedSpecSettingRequest
+*/
+func (a *ControllerSettingsAPIService) ModifyExceedSpecSetting(ctx context.Context, omadacId string) ControllerSettingsAPIModifyExceedSpecSettingRequest {
+	return ControllerSettingsAPIModifyExceedSpecSettingRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponse
+func (a *ControllerSettingsAPIService) ModifyExceedSpecSettingExecute(r ControllerSettingsAPIModifyExceedSpecSettingRequest) (*OperationResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ControllerSettingsAPIService.ModifyExceedSpecSetting")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/controller/exceed-spec/settings"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.exceedSpecSetting == nil {
+		return localVarReturnValue, nil, reportError("exceedSpecSetting is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.exceedSpecSetting
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ControllerSettingsAPIModifyExpImproveRequest struct {
 	ctx context.Context
 	ApiService ControllerSettingsAPI
@@ -2619,6 +3199,262 @@ func (a *ControllerSettingsAPIService) ModifyGeneralSettingsExecute(r Controller
 	}
 	// body params
 	localVarPostBody = r.generalSetting
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ControllerSettingsAPIModifyRadiusProxyRequest struct {
+	ctx context.Context
+	ApiService ControllerSettingsAPI
+	omadacId string
+	radiusProxyServerSettingRequestBody *RadiusProxyServerSettingRequestBody
+}
+
+func (r ControllerSettingsAPIModifyRadiusProxyRequest) RadiusProxyServerSettingRequestBody(radiusProxyServerSettingRequestBody RadiusProxyServerSettingRequestBody) ControllerSettingsAPIModifyRadiusProxyRequest {
+	r.radiusProxyServerSettingRequestBody = &radiusProxyServerSettingRequestBody
+	return r
+}
+
+func (r ControllerSettingsAPIModifyRadiusProxyRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.ModifyRadiusProxyExecute(r)
+}
+
+/*
+ModifyRadiusProxy Modify RADIUS proxy server setting
+
+Modify RADIUS proxy server setting<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @return ControllerSettingsAPIModifyRadiusProxyRequest
+*/
+func (a *ControllerSettingsAPIService) ModifyRadiusProxy(ctx context.Context, omadacId string) ControllerSettingsAPIModifyRadiusProxyRequest {
+	return ControllerSettingsAPIModifyRadiusProxyRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *ControllerSettingsAPIService) ModifyRadiusProxyExecute(r ControllerSettingsAPIModifyRadiusProxyRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPatch
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ControllerSettingsAPIService.ModifyRadiusProxy")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/global/controller/setting/network/radius-proxy"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.radiusProxyServerSettingRequestBody == nil {
+		return localVarReturnValue, nil, reportError("radiusProxyServerSettingRequestBody is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.radiusProxyServerSettingRequestBody
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ControllerSettingsAPIModifyRadiusServerRequest struct {
+	ctx context.Context
+	ApiService ControllerSettingsAPI
+	omadacId string
+	builtInRADIUSServerConfigRequestBody *BuiltInRADIUSServerConfigRequestBody
+}
+
+func (r ControllerSettingsAPIModifyRadiusServerRequest) BuiltInRADIUSServerConfigRequestBody(builtInRADIUSServerConfigRequestBody BuiltInRADIUSServerConfigRequestBody) ControllerSettingsAPIModifyRadiusServerRequest {
+	r.builtInRADIUSServerConfigRequestBody = &builtInRADIUSServerConfigRequestBody
+	return r
+}
+
+func (r ControllerSettingsAPIModifyRadiusServerRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.ModifyRadiusServerExecute(r)
+}
+
+/*
+ModifyRadiusServer Modify Built-In RADIUS server setting
+
+Modify Built-In RADIUS server setting<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @return ControllerSettingsAPIModifyRadiusServerRequest
+*/
+func (a *ControllerSettingsAPIService) ModifyRadiusServer(ctx context.Context, omadacId string) ControllerSettingsAPIModifyRadiusServerRequest {
+	return ControllerSettingsAPIModifyRadiusServerRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *ControllerSettingsAPIService) ModifyRadiusServerExecute(r ControllerSettingsAPIModifyRadiusServerRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPatch
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ControllerSettingsAPIService.ModifyRadiusServer")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/global/controller/setting/network/radius-server"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.builtInRADIUSServerConfigRequestBody == nil {
+		return localVarReturnValue, nil, reportError("builtInRADIUSServerConfigRequestBody is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.builtInRADIUSServerConfigRequestBody
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {

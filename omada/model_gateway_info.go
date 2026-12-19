@@ -19,32 +19,22 @@ var _ MappedNullable = &GatewayInfo{}
 
 // GatewayInfo struct for GatewayInfo
 type GatewayInfo struct {
-	// Gateway cpu utilization rate
-	CpuUtil *int32 `json:"cpuUtil,omitempty"`
-	// Gateway software version
-	FirmwareVersion *string `json:"firmwareVersion,omitempty"`
-	// Gateway IPv4
-	Ip *string `json:"ip,omitempty"`
-	// IPv6 address List
-	Ipv6List []string `json:"ipv6List,omitempty"`
-	// Last seen time
-	LastSeen *int64 `json:"lastSeen,omitempty"`
-	// Gateway MAC address
-	Mac *string `json:"mac,omitempty"`
-	// Gateway memory utilization rate
-	MemUtil *int32 `json:"memUtil,omitempty"`
-	// Whether this gateway is a multi-chip gateway
-	MultiChipGateway *bool `json:"multiChipGateway,omitempty"`
-	// Only ports within the same group can be mirrored
-	MultiChipInfos [][]int32 `json:"multiChipInfos,omitempty"`
-	// Gateway port configs
-	PortConfigs []GatewayPortConfig `json:"portConfigs,omitempty"`
-	// Gateway model description
-	ShowModel *string `json:"showModel,omitempty"`
-	// Gateway temperature
-	Temp *int32 `json:"temp,omitempty"`
-	// Gateway uptime
-	Uptime *string `json:"uptime,omitempty"`
+	// Duplex: 1:Half, 2:Full.
+	Duplex *int32 `json:"duplex,omitempty"`
+	// LinkSpeed: 1:10Mbps, 2:100Mbps, 3:1000Mbps, 4:2.5Gbps, 5:10Gbps.
+	LinkSpeed *int32 `json:"linkSpeed,omitempty"`
+	// Rx Dropped Packets
+	RxDropPkts *int64 `json:"rxDropPkts,omitempty"`
+	// Rx Error Packets
+	RxErrPkts *int64 `json:"rxErrPkts,omitempty"`
+	// Tx Dropped Packets
+	TxDropPkts *int64 `json:"txDropPkts,omitempty"`
+	// Tx Error Packets
+	TxErrPkts *int64 `json:"txErrPkts,omitempty"`
+	// The port of this gateway's upstream device
+	UpLinkPort *WiredPortV3DTO `json:"upLinkPort,omitempty"`
+	// This gateway's port
+	UpPort *WiredPortV3DTO `json:"upPort,omitempty"`
 }
 
 // NewGatewayInfo instantiates a new GatewayInfo object
@@ -64,420 +54,260 @@ func NewGatewayInfoWithDefaults() *GatewayInfo {
 	return &this
 }
 
-// GetCpuUtil returns the CpuUtil field value if set, zero value otherwise.
-func (o *GatewayInfo) GetCpuUtil() int32 {
-	if o == nil || IsNil(o.CpuUtil) {
+// GetDuplex returns the Duplex field value if set, zero value otherwise.
+func (o *GatewayInfo) GetDuplex() int32 {
+	if o == nil || IsNil(o.Duplex) {
 		var ret int32
 		return ret
 	}
-	return *o.CpuUtil
+	return *o.Duplex
 }
 
-// GetCpuUtilOk returns a tuple with the CpuUtil field value if set, nil otherwise
+// GetDuplexOk returns a tuple with the Duplex field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GatewayInfo) GetCpuUtilOk() (*int32, bool) {
-	if o == nil || IsNil(o.CpuUtil) {
+func (o *GatewayInfo) GetDuplexOk() (*int32, bool) {
+	if o == nil || IsNil(o.Duplex) {
 		return nil, false
 	}
-	return o.CpuUtil, true
+	return o.Duplex, true
 }
 
-// HasCpuUtil returns a boolean if a field has been set.
-func (o *GatewayInfo) HasCpuUtil() bool {
-	if o != nil && !IsNil(o.CpuUtil) {
+// HasDuplex returns a boolean if a field has been set.
+func (o *GatewayInfo) HasDuplex() bool {
+	if o != nil && !IsNil(o.Duplex) {
 		return true
 	}
 
 	return false
 }
 
-// SetCpuUtil gets a reference to the given int32 and assigns it to the CpuUtil field.
-func (o *GatewayInfo) SetCpuUtil(v int32) {
-	o.CpuUtil = &v
+// SetDuplex gets a reference to the given int32 and assigns it to the Duplex field.
+func (o *GatewayInfo) SetDuplex(v int32) {
+	o.Duplex = &v
 }
 
-// GetFirmwareVersion returns the FirmwareVersion field value if set, zero value otherwise.
-func (o *GatewayInfo) GetFirmwareVersion() string {
-	if o == nil || IsNil(o.FirmwareVersion) {
-		var ret string
+// GetLinkSpeed returns the LinkSpeed field value if set, zero value otherwise.
+func (o *GatewayInfo) GetLinkSpeed() int32 {
+	if o == nil || IsNil(o.LinkSpeed) {
+		var ret int32
 		return ret
 	}
-	return *o.FirmwareVersion
+	return *o.LinkSpeed
 }
 
-// GetFirmwareVersionOk returns a tuple with the FirmwareVersion field value if set, nil otherwise
+// GetLinkSpeedOk returns a tuple with the LinkSpeed field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GatewayInfo) GetFirmwareVersionOk() (*string, bool) {
-	if o == nil || IsNil(o.FirmwareVersion) {
+func (o *GatewayInfo) GetLinkSpeedOk() (*int32, bool) {
+	if o == nil || IsNil(o.LinkSpeed) {
 		return nil, false
 	}
-	return o.FirmwareVersion, true
+	return o.LinkSpeed, true
 }
 
-// HasFirmwareVersion returns a boolean if a field has been set.
-func (o *GatewayInfo) HasFirmwareVersion() bool {
-	if o != nil && !IsNil(o.FirmwareVersion) {
+// HasLinkSpeed returns a boolean if a field has been set.
+func (o *GatewayInfo) HasLinkSpeed() bool {
+	if o != nil && !IsNil(o.LinkSpeed) {
 		return true
 	}
 
 	return false
 }
 
-// SetFirmwareVersion gets a reference to the given string and assigns it to the FirmwareVersion field.
-func (o *GatewayInfo) SetFirmwareVersion(v string) {
-	o.FirmwareVersion = &v
+// SetLinkSpeed gets a reference to the given int32 and assigns it to the LinkSpeed field.
+func (o *GatewayInfo) SetLinkSpeed(v int32) {
+	o.LinkSpeed = &v
 }
 
-// GetIp returns the Ip field value if set, zero value otherwise.
-func (o *GatewayInfo) GetIp() string {
-	if o == nil || IsNil(o.Ip) {
-		var ret string
-		return ret
-	}
-	return *o.Ip
-}
-
-// GetIpOk returns a tuple with the Ip field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *GatewayInfo) GetIpOk() (*string, bool) {
-	if o == nil || IsNil(o.Ip) {
-		return nil, false
-	}
-	return o.Ip, true
-}
-
-// HasIp returns a boolean if a field has been set.
-func (o *GatewayInfo) HasIp() bool {
-	if o != nil && !IsNil(o.Ip) {
-		return true
-	}
-
-	return false
-}
-
-// SetIp gets a reference to the given string and assigns it to the Ip field.
-func (o *GatewayInfo) SetIp(v string) {
-	o.Ip = &v
-}
-
-// GetIpv6List returns the Ipv6List field value if set, zero value otherwise.
-func (o *GatewayInfo) GetIpv6List() []string {
-	if o == nil || IsNil(o.Ipv6List) {
-		var ret []string
-		return ret
-	}
-	return o.Ipv6List
-}
-
-// GetIpv6ListOk returns a tuple with the Ipv6List field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *GatewayInfo) GetIpv6ListOk() ([]string, bool) {
-	if o == nil || IsNil(o.Ipv6List) {
-		return nil, false
-	}
-	return o.Ipv6List, true
-}
-
-// HasIpv6List returns a boolean if a field has been set.
-func (o *GatewayInfo) HasIpv6List() bool {
-	if o != nil && !IsNil(o.Ipv6List) {
-		return true
-	}
-
-	return false
-}
-
-// SetIpv6List gets a reference to the given []string and assigns it to the Ipv6List field.
-func (o *GatewayInfo) SetIpv6List(v []string) {
-	o.Ipv6List = v
-}
-
-// GetLastSeen returns the LastSeen field value if set, zero value otherwise.
-func (o *GatewayInfo) GetLastSeen() int64 {
-	if o == nil || IsNil(o.LastSeen) {
+// GetRxDropPkts returns the RxDropPkts field value if set, zero value otherwise.
+func (o *GatewayInfo) GetRxDropPkts() int64 {
+	if o == nil || IsNil(o.RxDropPkts) {
 		var ret int64
 		return ret
 	}
-	return *o.LastSeen
+	return *o.RxDropPkts
 }
 
-// GetLastSeenOk returns a tuple with the LastSeen field value if set, nil otherwise
+// GetRxDropPktsOk returns a tuple with the RxDropPkts field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GatewayInfo) GetLastSeenOk() (*int64, bool) {
-	if o == nil || IsNil(o.LastSeen) {
+func (o *GatewayInfo) GetRxDropPktsOk() (*int64, bool) {
+	if o == nil || IsNil(o.RxDropPkts) {
 		return nil, false
 	}
-	return o.LastSeen, true
+	return o.RxDropPkts, true
 }
 
-// HasLastSeen returns a boolean if a field has been set.
-func (o *GatewayInfo) HasLastSeen() bool {
-	if o != nil && !IsNil(o.LastSeen) {
+// HasRxDropPkts returns a boolean if a field has been set.
+func (o *GatewayInfo) HasRxDropPkts() bool {
+	if o != nil && !IsNil(o.RxDropPkts) {
 		return true
 	}
 
 	return false
 }
 
-// SetLastSeen gets a reference to the given int64 and assigns it to the LastSeen field.
-func (o *GatewayInfo) SetLastSeen(v int64) {
-	o.LastSeen = &v
+// SetRxDropPkts gets a reference to the given int64 and assigns it to the RxDropPkts field.
+func (o *GatewayInfo) SetRxDropPkts(v int64) {
+	o.RxDropPkts = &v
 }
 
-// GetMac returns the Mac field value if set, zero value otherwise.
-func (o *GatewayInfo) GetMac() string {
-	if o == nil || IsNil(o.Mac) {
-		var ret string
+// GetRxErrPkts returns the RxErrPkts field value if set, zero value otherwise.
+func (o *GatewayInfo) GetRxErrPkts() int64 {
+	if o == nil || IsNil(o.RxErrPkts) {
+		var ret int64
 		return ret
 	}
-	return *o.Mac
+	return *o.RxErrPkts
 }
 
-// GetMacOk returns a tuple with the Mac field value if set, nil otherwise
+// GetRxErrPktsOk returns a tuple with the RxErrPkts field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GatewayInfo) GetMacOk() (*string, bool) {
-	if o == nil || IsNil(o.Mac) {
+func (o *GatewayInfo) GetRxErrPktsOk() (*int64, bool) {
+	if o == nil || IsNil(o.RxErrPkts) {
 		return nil, false
 	}
-	return o.Mac, true
+	return o.RxErrPkts, true
 }
 
-// HasMac returns a boolean if a field has been set.
-func (o *GatewayInfo) HasMac() bool {
-	if o != nil && !IsNil(o.Mac) {
+// HasRxErrPkts returns a boolean if a field has been set.
+func (o *GatewayInfo) HasRxErrPkts() bool {
+	if o != nil && !IsNil(o.RxErrPkts) {
 		return true
 	}
 
 	return false
 }
 
-// SetMac gets a reference to the given string and assigns it to the Mac field.
-func (o *GatewayInfo) SetMac(v string) {
-	o.Mac = &v
+// SetRxErrPkts gets a reference to the given int64 and assigns it to the RxErrPkts field.
+func (o *GatewayInfo) SetRxErrPkts(v int64) {
+	o.RxErrPkts = &v
 }
 
-// GetMemUtil returns the MemUtil field value if set, zero value otherwise.
-func (o *GatewayInfo) GetMemUtil() int32 {
-	if o == nil || IsNil(o.MemUtil) {
-		var ret int32
+// GetTxDropPkts returns the TxDropPkts field value if set, zero value otherwise.
+func (o *GatewayInfo) GetTxDropPkts() int64 {
+	if o == nil || IsNil(o.TxDropPkts) {
+		var ret int64
 		return ret
 	}
-	return *o.MemUtil
+	return *o.TxDropPkts
 }
 
-// GetMemUtilOk returns a tuple with the MemUtil field value if set, nil otherwise
+// GetTxDropPktsOk returns a tuple with the TxDropPkts field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GatewayInfo) GetMemUtilOk() (*int32, bool) {
-	if o == nil || IsNil(o.MemUtil) {
+func (o *GatewayInfo) GetTxDropPktsOk() (*int64, bool) {
+	if o == nil || IsNil(o.TxDropPkts) {
 		return nil, false
 	}
-	return o.MemUtil, true
+	return o.TxDropPkts, true
 }
 
-// HasMemUtil returns a boolean if a field has been set.
-func (o *GatewayInfo) HasMemUtil() bool {
-	if o != nil && !IsNil(o.MemUtil) {
+// HasTxDropPkts returns a boolean if a field has been set.
+func (o *GatewayInfo) HasTxDropPkts() bool {
+	if o != nil && !IsNil(o.TxDropPkts) {
 		return true
 	}
 
 	return false
 }
 
-// SetMemUtil gets a reference to the given int32 and assigns it to the MemUtil field.
-func (o *GatewayInfo) SetMemUtil(v int32) {
-	o.MemUtil = &v
+// SetTxDropPkts gets a reference to the given int64 and assigns it to the TxDropPkts field.
+func (o *GatewayInfo) SetTxDropPkts(v int64) {
+	o.TxDropPkts = &v
 }
 
-// GetMultiChipGateway returns the MultiChipGateway field value if set, zero value otherwise.
-func (o *GatewayInfo) GetMultiChipGateway() bool {
-	if o == nil || IsNil(o.MultiChipGateway) {
-		var ret bool
+// GetTxErrPkts returns the TxErrPkts field value if set, zero value otherwise.
+func (o *GatewayInfo) GetTxErrPkts() int64 {
+	if o == nil || IsNil(o.TxErrPkts) {
+		var ret int64
 		return ret
 	}
-	return *o.MultiChipGateway
+	return *o.TxErrPkts
 }
 
-// GetMultiChipGatewayOk returns a tuple with the MultiChipGateway field value if set, nil otherwise
+// GetTxErrPktsOk returns a tuple with the TxErrPkts field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GatewayInfo) GetMultiChipGatewayOk() (*bool, bool) {
-	if o == nil || IsNil(o.MultiChipGateway) {
+func (o *GatewayInfo) GetTxErrPktsOk() (*int64, bool) {
+	if o == nil || IsNil(o.TxErrPkts) {
 		return nil, false
 	}
-	return o.MultiChipGateway, true
+	return o.TxErrPkts, true
 }
 
-// HasMultiChipGateway returns a boolean if a field has been set.
-func (o *GatewayInfo) HasMultiChipGateway() bool {
-	if o != nil && !IsNil(o.MultiChipGateway) {
+// HasTxErrPkts returns a boolean if a field has been set.
+func (o *GatewayInfo) HasTxErrPkts() bool {
+	if o != nil && !IsNil(o.TxErrPkts) {
 		return true
 	}
 
 	return false
 }
 
-// SetMultiChipGateway gets a reference to the given bool and assigns it to the MultiChipGateway field.
-func (o *GatewayInfo) SetMultiChipGateway(v bool) {
-	o.MultiChipGateway = &v
+// SetTxErrPkts gets a reference to the given int64 and assigns it to the TxErrPkts field.
+func (o *GatewayInfo) SetTxErrPkts(v int64) {
+	o.TxErrPkts = &v
 }
 
-// GetMultiChipInfos returns the MultiChipInfos field value if set, zero value otherwise.
-func (o *GatewayInfo) GetMultiChipInfos() [][]int32 {
-	if o == nil || IsNil(o.MultiChipInfos) {
-		var ret [][]int32
+// GetUpLinkPort returns the UpLinkPort field value if set, zero value otherwise.
+func (o *GatewayInfo) GetUpLinkPort() WiredPortV3DTO {
+	if o == nil || IsNil(o.UpLinkPort) {
+		var ret WiredPortV3DTO
 		return ret
 	}
-	return o.MultiChipInfos
+	return *o.UpLinkPort
 }
 
-// GetMultiChipInfosOk returns a tuple with the MultiChipInfos field value if set, nil otherwise
+// GetUpLinkPortOk returns a tuple with the UpLinkPort field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GatewayInfo) GetMultiChipInfosOk() ([][]int32, bool) {
-	if o == nil || IsNil(o.MultiChipInfos) {
+func (o *GatewayInfo) GetUpLinkPortOk() (*WiredPortV3DTO, bool) {
+	if o == nil || IsNil(o.UpLinkPort) {
 		return nil, false
 	}
-	return o.MultiChipInfos, true
+	return o.UpLinkPort, true
 }
 
-// HasMultiChipInfos returns a boolean if a field has been set.
-func (o *GatewayInfo) HasMultiChipInfos() bool {
-	if o != nil && !IsNil(o.MultiChipInfos) {
+// HasUpLinkPort returns a boolean if a field has been set.
+func (o *GatewayInfo) HasUpLinkPort() bool {
+	if o != nil && !IsNil(o.UpLinkPort) {
 		return true
 	}
 
 	return false
 }
 
-// SetMultiChipInfos gets a reference to the given [][]int32 and assigns it to the MultiChipInfos field.
-func (o *GatewayInfo) SetMultiChipInfos(v [][]int32) {
-	o.MultiChipInfos = v
+// SetUpLinkPort gets a reference to the given WiredPortV3DTO and assigns it to the UpLinkPort field.
+func (o *GatewayInfo) SetUpLinkPort(v WiredPortV3DTO) {
+	o.UpLinkPort = &v
 }
 
-// GetPortConfigs returns the PortConfigs field value if set, zero value otherwise.
-func (o *GatewayInfo) GetPortConfigs() []GatewayPortConfig {
-	if o == nil || IsNil(o.PortConfigs) {
-		var ret []GatewayPortConfig
+// GetUpPort returns the UpPort field value if set, zero value otherwise.
+func (o *GatewayInfo) GetUpPort() WiredPortV3DTO {
+	if o == nil || IsNil(o.UpPort) {
+		var ret WiredPortV3DTO
 		return ret
 	}
-	return o.PortConfigs
+	return *o.UpPort
 }
 
-// GetPortConfigsOk returns a tuple with the PortConfigs field value if set, nil otherwise
+// GetUpPortOk returns a tuple with the UpPort field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GatewayInfo) GetPortConfigsOk() ([]GatewayPortConfig, bool) {
-	if o == nil || IsNil(o.PortConfigs) {
+func (o *GatewayInfo) GetUpPortOk() (*WiredPortV3DTO, bool) {
+	if o == nil || IsNil(o.UpPort) {
 		return nil, false
 	}
-	return o.PortConfigs, true
+	return o.UpPort, true
 }
 
-// HasPortConfigs returns a boolean if a field has been set.
-func (o *GatewayInfo) HasPortConfigs() bool {
-	if o != nil && !IsNil(o.PortConfigs) {
+// HasUpPort returns a boolean if a field has been set.
+func (o *GatewayInfo) HasUpPort() bool {
+	if o != nil && !IsNil(o.UpPort) {
 		return true
 	}
 
 	return false
 }
 
-// SetPortConfigs gets a reference to the given []GatewayPortConfig and assigns it to the PortConfigs field.
-func (o *GatewayInfo) SetPortConfigs(v []GatewayPortConfig) {
-	o.PortConfigs = v
-}
-
-// GetShowModel returns the ShowModel field value if set, zero value otherwise.
-func (o *GatewayInfo) GetShowModel() string {
-	if o == nil || IsNil(o.ShowModel) {
-		var ret string
-		return ret
-	}
-	return *o.ShowModel
-}
-
-// GetShowModelOk returns a tuple with the ShowModel field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *GatewayInfo) GetShowModelOk() (*string, bool) {
-	if o == nil || IsNil(o.ShowModel) {
-		return nil, false
-	}
-	return o.ShowModel, true
-}
-
-// HasShowModel returns a boolean if a field has been set.
-func (o *GatewayInfo) HasShowModel() bool {
-	if o != nil && !IsNil(o.ShowModel) {
-		return true
-	}
-
-	return false
-}
-
-// SetShowModel gets a reference to the given string and assigns it to the ShowModel field.
-func (o *GatewayInfo) SetShowModel(v string) {
-	o.ShowModel = &v
-}
-
-// GetTemp returns the Temp field value if set, zero value otherwise.
-func (o *GatewayInfo) GetTemp() int32 {
-	if o == nil || IsNil(o.Temp) {
-		var ret int32
-		return ret
-	}
-	return *o.Temp
-}
-
-// GetTempOk returns a tuple with the Temp field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *GatewayInfo) GetTempOk() (*int32, bool) {
-	if o == nil || IsNil(o.Temp) {
-		return nil, false
-	}
-	return o.Temp, true
-}
-
-// HasTemp returns a boolean if a field has been set.
-func (o *GatewayInfo) HasTemp() bool {
-	if o != nil && !IsNil(o.Temp) {
-		return true
-	}
-
-	return false
-}
-
-// SetTemp gets a reference to the given int32 and assigns it to the Temp field.
-func (o *GatewayInfo) SetTemp(v int32) {
-	o.Temp = &v
-}
-
-// GetUptime returns the Uptime field value if set, zero value otherwise.
-func (o *GatewayInfo) GetUptime() string {
-	if o == nil || IsNil(o.Uptime) {
-		var ret string
-		return ret
-	}
-	return *o.Uptime
-}
-
-// GetUptimeOk returns a tuple with the Uptime field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *GatewayInfo) GetUptimeOk() (*string, bool) {
-	if o == nil || IsNil(o.Uptime) {
-		return nil, false
-	}
-	return o.Uptime, true
-}
-
-// HasUptime returns a boolean if a field has been set.
-func (o *GatewayInfo) HasUptime() bool {
-	if o != nil && !IsNil(o.Uptime) {
-		return true
-	}
-
-	return false
-}
-
-// SetUptime gets a reference to the given string and assigns it to the Uptime field.
-func (o *GatewayInfo) SetUptime(v string) {
-	o.Uptime = &v
+// SetUpPort gets a reference to the given WiredPortV3DTO and assigns it to the UpPort field.
+func (o *GatewayInfo) SetUpPort(v WiredPortV3DTO) {
+	o.UpPort = &v
 }
 
 func (o GatewayInfo) MarshalJSON() ([]byte, error) {
@@ -490,44 +320,29 @@ func (o GatewayInfo) MarshalJSON() ([]byte, error) {
 
 func (o GatewayInfo) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.CpuUtil) {
-		toSerialize["cpuUtil"] = o.CpuUtil
+	if !IsNil(o.Duplex) {
+		toSerialize["duplex"] = o.Duplex
 	}
-	if !IsNil(o.FirmwareVersion) {
-		toSerialize["firmwareVersion"] = o.FirmwareVersion
+	if !IsNil(o.LinkSpeed) {
+		toSerialize["linkSpeed"] = o.LinkSpeed
 	}
-	if !IsNil(o.Ip) {
-		toSerialize["ip"] = o.Ip
+	if !IsNil(o.RxDropPkts) {
+		toSerialize["rxDropPkts"] = o.RxDropPkts
 	}
-	if !IsNil(o.Ipv6List) {
-		toSerialize["ipv6List"] = o.Ipv6List
+	if !IsNil(o.RxErrPkts) {
+		toSerialize["rxErrPkts"] = o.RxErrPkts
 	}
-	if !IsNil(o.LastSeen) {
-		toSerialize["lastSeen"] = o.LastSeen
+	if !IsNil(o.TxDropPkts) {
+		toSerialize["txDropPkts"] = o.TxDropPkts
 	}
-	if !IsNil(o.Mac) {
-		toSerialize["mac"] = o.Mac
+	if !IsNil(o.TxErrPkts) {
+		toSerialize["txErrPkts"] = o.TxErrPkts
 	}
-	if !IsNil(o.MemUtil) {
-		toSerialize["memUtil"] = o.MemUtil
+	if !IsNil(o.UpLinkPort) {
+		toSerialize["upLinkPort"] = o.UpLinkPort
 	}
-	if !IsNil(o.MultiChipGateway) {
-		toSerialize["multiChipGateway"] = o.MultiChipGateway
-	}
-	if !IsNil(o.MultiChipInfos) {
-		toSerialize["multiChipInfos"] = o.MultiChipInfos
-	}
-	if !IsNil(o.PortConfigs) {
-		toSerialize["portConfigs"] = o.PortConfigs
-	}
-	if !IsNil(o.ShowModel) {
-		toSerialize["showModel"] = o.ShowModel
-	}
-	if !IsNil(o.Temp) {
-		toSerialize["temp"] = o.Temp
-	}
-	if !IsNil(o.Uptime) {
-		toSerialize["uptime"] = o.Uptime
+	if !IsNil(o.UpPort) {
+		toSerialize["upPort"] = o.UpPort
 	}
 	return toSerialize, nil
 }

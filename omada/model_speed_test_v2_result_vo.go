@@ -19,7 +19,9 @@ var _ MappedNullable = &SpeedTestV2ResultVO{}
 
 // SpeedTestV2ResultVO struct for SpeedTestV2ResultVO
 type SpeedTestV2ResultVO struct {
+	// The list of speed test results for each port.
 	PortSpeedResults []SpeedTestV2ResultItemVO `json:"portSpeedResults,omitempty"`
+	// The status of speed test. 0: not started, 1: success, 2: in progress
 	Status *int32 `json:"status,omitempty"`
 }
 

@@ -17,7 +17,7 @@ import (
 // checks if the IspInfoVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &IspInfoVO{}
 
-// IspInfoVO Isp info.
+// IspInfoVO struct for IspInfoVO
 type IspInfoVO struct {
 	// Isp info detail.
 	IspArr []IspVO `json:"ispArr,omitempty"`

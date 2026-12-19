@@ -19,7 +19,7 @@ var _ MappedNullable = &DeviceRememberConfig{}
 
 // DeviceRememberConfig struct for DeviceRememberConfig
 type DeviceRememberConfig struct {
-	// The remember configuration of the device, 0 means disable, 1 means enable, 2 means follow site.
+	// The remember configuration of the device, it should be a value as follows: 0 means disable, 1 means enable, 2 means follow site.
 	Remember *int32 `json:"remember,omitempty"`
 }
 

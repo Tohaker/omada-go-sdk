@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**LteWanSetting** | Pointer to [**LteWanSettingOpenApiVO**](LteWanSettingOpenApiVO.md) |  | [optional] 
+**LteWanSetting** | Pointer to [**LteWanSettingOpenApiVO**](LteWanSettingOpenApiVO.md) | The setting of the WAN lte. | [optional] 
 **Type** | **int32** | The Type of the Internet port as follows: 0: WAN; 1: USB; 2: LTE; 3: DSL. | 
-**UsbLteSetting** | Pointer to [**UsbLteSettingOpenApiVO**](UsbLteSettingOpenApiVO.md) |  | [optional] 
-**WanPortSetting** | Pointer to [**WanPortSettingOpenApiVO**](WanPortSettingOpenApiVO.md) |  | [optional] 
+**UsbLteSetting** | Pointer to [**UsbLteSettingOpenApiVO**](UsbLteSettingOpenApiVO.md) | The setting of the USB lte. | [optional] 
+**WanPortSetting** | Pointer to [**WanPortSettingOpenApiVO**](WanPortSettingOpenApiVO.md) | The setting of the WAN port. | [optional] 
 
 ## Methods
 

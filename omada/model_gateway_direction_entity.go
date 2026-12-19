@@ -19,9 +19,9 @@ var _ MappedNullable = &GatewayDirectionEntity{}
 
 // GatewayDirectionEntity Only for Gateway.
 type GatewayDirectionEntity struct {
-	// Whether select LAN->LAN direction, which conflicts with other directions
+	// Whether to select LAN->LAN direction, which conflicts with other directions. true: select LAN->LAN direction; false: do not select LAN->LAN direction.
 	LanToLan *bool `json:"lanToLan,omitempty"`
-	// Whether select LAN->WAN direction
+	// Whether to select LAN->WAN direction. true: select LAN->WAN direction; false: do not select LAN->WAN direction.
 	LanToWan *bool `json:"lanToWan,omitempty"`
 	// Selected VPN IDs
 	VpnInIds []string `json:"vpnInIds,omitempty"`

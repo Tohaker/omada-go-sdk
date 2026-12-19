@@ -4,11 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AverageSignal** | Pointer to [**ClientDistributionVO**](ClientDistributionVO.md) |  | [optional] 
-**PoorSignal** | Pointer to [**ClientDistributionVO**](ClientDistributionVO.md) |  | [optional] 
-**StableSignal** | Pointer to [**ClientDistributionVO**](ClientDistributionVO.md) |  | [optional] 
-**StrongSignal** | Pointer to [**ClientDistributionVO**](ClientDistributionVO.md) |  | [optional] 
-**WeakSignal** | Pointer to [**ClientDistributionVO**](ClientDistributionVO.md) |  | [optional] 
+**AverageSignal** | Pointer to [**ClientDistributionVO**](ClientDistributionVO.md) | Client signal distribution statistics for RSSI from -65 dBm inclusive to -55 dBm exclusive. | [optional] 
+**PoorSignal** | Pointer to [**ClientDistributionVO**](ClientDistributionVO.md) | Client signal distribution statistics for RSSI of -72 dBm or lower. | [optional] 
+**StableSignal** | Pointer to [**ClientDistributionVO**](ClientDistributionVO.md) | Client signal distribution statistics for RSSI from -55 dBm inclusive to -45 dBm exclusive. | [optional] 
+**StrongSignal** | Pointer to [**ClientDistributionVO**](ClientDistributionVO.md) | Client signal distribution statistics for RSSI of -45 dBm or higher. | [optional] 
+**WeakSignal** | Pointer to [**ClientDistributionVO**](ClientDistributionVO.md) | Client signal distribution statistics for RSSI above -72 dBm and below -65 dBm. | [optional] 
 
 ## Methods
 

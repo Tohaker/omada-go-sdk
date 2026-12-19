@@ -19,7 +19,7 @@ import (
 // checks if the TelephoneNumberAdvancedSettingOsgOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &TelephoneNumberAdvancedSettingOsgOpenApiVO{}
 
-// TelephoneNumberAdvancedSettingOsgOpenApiVO Advanced settings.
+// TelephoneNumberAdvancedSettingOsgOpenApiVO struct for TelephoneNumberAdvancedSettingOsgOpenApiVO
 type TelephoneNumberAdvancedSettingOsgOpenApiVO struct {
 	// Interface ID, for example: if interfaceType is LAN network, interfaceId should be LAN network ID. LAN Network can be created using 'Create LAN network' interface, and LAN Network ID can be obtained from 'Get LAN network list' interface. When parameter [interfaceType] is 0 or 1, parameter [interfaceId] should not be empty.
 	InterfaceId *string `json:"interfaceId,omitempty"`
@@ -27,7 +27,7 @@ type TelephoneNumberAdvancedSettingOsgOpenApiVO struct {
 	InterfaceType int32 `json:"interfaceType"`
 	// The country code of telephone number.
 	Locale *string `json:"locale,omitempty"`
-	// The no answer time of telephone number.
+	// The no answer time of telephone number. Unit: second.
 	NoAnswerTime *int32 `json:"noAnswerTime,omitempty"`
 	// Whether to enable t38 Support.
 	T38Support *bool `json:"t38Support,omitempty"`

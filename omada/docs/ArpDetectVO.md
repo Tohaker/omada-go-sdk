@@ -10,15 +10,16 @@ Name | Type | Description | Notes
 **DeviceModelVersion** | Pointer to **string** | Model version of device,for example:3.0 | [optional] 
 **DeviceName** | Pointer to **string** | The name of the device. | [optional] 
 **DeviceType** | Pointer to **string** | Device type:ap、gateway、switch、olt | [optional] 
-**Devices** | Pointer to [**[]DeviceVO**](DeviceVO.md) | The devices selected to create entries. | [optional] 
+**Devices** | Pointer to [**[]DhcpPortSelectionDevice**](DhcpPortSelectionDevice.md) | The devices selected to create entries. This parameter is required when performing the creation operation. | [optional] 
 **DhcpSnoopPorts** | Pointer to [**[]PortVO**](PortVO.md) | The ports dhcp snooping selected. | [optional] 
+**Enable** | Pointer to **bool** | The enable status of the impb entry. | [optional] 
 **Id** | Pointer to **string** | The primary id of the arp detection. | [optional] 
-**Impbs** | Pointer to [**[]ImpbVO**](ImpbVO.md) | The impbs selected. | [optional] 
-**Mac** | Pointer to **string** | The mac of the general device. | [optional] 
+**Impbs** | Pointer to [**[]ImpbVO**](ImpbVO.md) | The impbs selected. This parameter is required when performing the modification operation. | [optional] 
+**Mac** | Pointer to **string** | The mac of the general device. This parameter is required when performing the modification operation. | [optional] 
 **Name** | Pointer to **string** | The name of the arp detect. | [optional] 
 **OmadacId** | Pointer to **string** | The id of the omada the arp detect belongs to. | [optional] 
-**OswStack** | Pointer to [**OswStackInfoVO**](OswStackInfoVO.md) |  | [optional] 
-**Ports** | Pointer to [**[]PortVO**](PortVO.md) | The ports selected. | [optional] 
+**OswStack** | Pointer to [**OswStackInfoVO**](OswStackInfoVO.md) | The osw stack. | [optional] 
+**Ports** | Pointer to [**[]PortVO**](PortVO.md) | The ports selected. This parameter is required when performing the modification operation. | [optional] 
 **ShowModel** | Pointer to **string** | The client showModel | [optional] 
 **SiteId** | Pointer to **string** | The id of the site the arp detect belongs to. | [optional] 
 **StackId** | Pointer to **string** | The stack of the stack device. | [optional] 
@@ -197,20 +198,20 @@ HasDeviceType returns a boolean if a field has been set.
 
 ### GetDevices
 
-`func (o *ArpDetectVO) GetDevices() []DeviceVO`
+`func (o *ArpDetectVO) GetDevices() []DhcpPortSelectionDevice`
 
 GetDevices returns the Devices field if non-nil, zero value otherwise.
 
 ### GetDevicesOk
 
-`func (o *ArpDetectVO) GetDevicesOk() (*[]DeviceVO, bool)`
+`func (o *ArpDetectVO) GetDevicesOk() (*[]DhcpPortSelectionDevice, bool)`
 
 GetDevicesOk returns a tuple with the Devices field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDevices
 
-`func (o *ArpDetectVO) SetDevices(v []DeviceVO)`
+`func (o *ArpDetectVO) SetDevices(v []DhcpPortSelectionDevice)`
 
 SetDevices sets Devices field to given value.
 
@@ -244,6 +245,31 @@ SetDhcpSnoopPorts sets DhcpSnoopPorts field to given value.
 `func (o *ArpDetectVO) HasDhcpSnoopPorts() bool`
 
 HasDhcpSnoopPorts returns a boolean if a field has been set.
+
+### GetEnable
+
+`func (o *ArpDetectVO) GetEnable() bool`
+
+GetEnable returns the Enable field if non-nil, zero value otherwise.
+
+### GetEnableOk
+
+`func (o *ArpDetectVO) GetEnableOk() (*bool, bool)`
+
+GetEnableOk returns a tuple with the Enable field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEnable
+
+`func (o *ArpDetectVO) SetEnable(v bool)`
+
+SetEnable sets Enable field to given value.
+
+### HasEnable
+
+`func (o *ArpDetectVO) HasEnable() bool`
+
+HasEnable returns a boolean if a field has been set.
 
 ### GetId
 

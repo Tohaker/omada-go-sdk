@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AlertEmailSetting** | Pointer to [**AlertEmailSettingVO**](AlertEmailSettingVO.md) |  | [optional] 
-**Email** | Pointer to [**NotificationConfigurationOpenApiVO**](NotificationConfigurationOpenApiVO.md) |  | [optional] 
+**AlertEmailSetting** | Pointer to [**AlertEmailSettingVO**](AlertEmailSettingVO.md) | Abnormal Alert Email(This config applies to the Abnormal &gt; Notification site view). | [optional] 
+**Email** | Pointer to [**NotificationConfigurationOpenApiVO**](NotificationConfigurationOpenApiVO.md) | Email Alerts List(This config applies to the Abnormal &gt; Notification site view). | [optional] 
 **Recipients** | Pointer to [**[]RecipientsVO**](RecipientsVO.md) | Recipients of the incident notifiction | [optional] 
 **Resource** | Pointer to **int32** | The incident notifiction setting creation resource, such as: 0: new created, 1: from template, 2: override. | [optional] 
 

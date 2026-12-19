@@ -19,7 +19,7 @@ import (
 // checks if the Dot1xGuestVlanSettingOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &Dot1xGuestVlanSettingOpenApiVO{}
 
-// Dot1xGuestVlanSettingOpenApiVO Guest VLAN configuration used for EAP 802.1x authentication. Supports three modes: 0 = None, 1 = By Network, 2 = By VLAN ID. Parameter [guestVlanSetting] should not be null when [enable] is TRUE.
+// Dot1xGuestVlanSettingOpenApiVO struct for Dot1xGuestVlanSettingOpenApiVO
 type Dot1xGuestVlanSettingOpenApiVO struct {
 	// Actual VLAN ID to apply when the selected LAN network is a Multi-VLAN network. Valid range: 1-4094.
 	BridgeVlan *int32 `json:"bridgeVlan,omitempty"`

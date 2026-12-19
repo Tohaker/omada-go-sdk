@@ -19,8 +19,9 @@ var _ MappedNullable = &DeviceInterfaces{}
 
 // DeviceInterfaces struct for DeviceInterfaces
 type DeviceInterfaces struct {
+	// Interface list of the device.
 	Interfaces []InterfaceInfo `json:"interfaces,omitempty"`
-	// Whether the device supports reporting port layout information.
+	// true: The device supports reporting port layout information; false: The device does not support reporting port layout information; null: Not applicable (the device is not a switch).
 	SupportLayout *bool `json:"supportLayout,omitempty"`
 }
 

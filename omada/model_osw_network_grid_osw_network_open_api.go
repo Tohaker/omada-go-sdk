@@ -23,6 +23,7 @@ type OswNetworkGridOswNetworkOpenApi struct {
 	CurrentPage *int32 `json:"currentPage,omitempty"`
 	// Number of entries per page.
 	CurrentSize *int32 `json:"currentSize,omitempty"`
+	// Items on the current page.
 	Data []OswNetworkOpenApi `json:"data,omitempty"`
 	// Switch supports ipv6 or not.
 	SupportIpv6 *bool `json:"supportIpv6,omitempty"`

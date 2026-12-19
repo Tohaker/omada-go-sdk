@@ -4,20 +4,20 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Cards** | Pointer to **string** |  | [optional] 
-**DayOfMonth** | Pointer to **int32** |  | [optional] 
-**DayOfWeek** | Pointer to **int32** |  | [optional] 
-**EmailList** | Pointer to **[]string** |  | [optional] 
-**Enable** | **bool** |  | 
-**Hour** | Pointer to **int32** |  | [optional] 
-**Minute** | Pointer to **int32** |  | [optional] 
-**MonthOfYear** | Pointer to **int32** |  | [optional] 
-**ReportName** | Pointer to **string** |  | [optional] 
-**ReportType** | Pointer to **int32** |  | [optional] 
-**Tab** | Pointer to **int32** |  | [optional] 
-**TabIdList** | Pointer to **[]string** |  | [optional] 
-**Time** | Pointer to **int64** |  | [optional] 
-**TimingType** | Pointer to **int32** |  | [optional] 
+**Cards** | Pointer to **string** | Report cards | [optional] 
+**DayOfMonth** | Pointer to **int32** | Day of month for timingType 3 (Monthly) or 4 (Yearly). Range: 1-31. | [optional] 
+**DayOfWeek** | Pointer to **int32** | Day of week for timingType 2 (Weekly). 0: Sunday through 6: Saturday. | [optional] 
+**EmailList** | Pointer to **[]string** | Recipient email list. Required when enable is true; can be omitted when enable is false. | [optional] 
+**Enable** | **bool** | Whether scheduled report generation and delivery is enabled | 
+**Hour** | Pointer to **int32** | Hour of day in the controller timezone. Range: 0-23. Required when enable is true. | [optional] 
+**Minute** | Pointer to **int32** | Minute of hour. Range: 0-59. Required when enable is true. | [optional] 
+**MonthOfYear** | Pointer to **int32** | Month of year for timingType 4 (Yearly). Range: 1-12. | [optional] 
+**ReportName** | Pointer to **string** | Report name | [optional] 
+**ReportType** | Pointer to **int32** | Report format. 0: PDF, 1: CSV. | [optional] 
+**Tab** | Pointer to **int32** | Report tab. 0: Summary, 1: Wireless Summary, 2: Wired Summary, 3: Wireless Devices, 4: Wired Devices, 5: SSID, 6: Client, 7: Application. 100 is a compatibility value with no corresponding tab; use null for multi-tab reports. | [optional] 
+**TabIdList** | Pointer to **[]string** | Report tab ID list | [optional] 
+**Time** | Pointer to **int64** | Scheduled report time as a Unix timestamp in milliseconds. Used when timingType is 5 (Later Send). | [optional] 
+**TimingType** | Pointer to **int32** | Schedule frequency. 1: Daily, 2: Weekly, 3: Monthly, 4: Yearly, 5: Later Send. Required when enable is true. | [optional] 
 
 ## Methods
 

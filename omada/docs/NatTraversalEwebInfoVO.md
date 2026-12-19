@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AutoLoginToken** | Pointer to **string** | Nat traversal tunnel auto login token | [optional] 
+**CompletedEwebUrl** | Pointer to **string** | Nat traversal tunnel completed eweb URL | [optional] 
 **EwebHost** | Pointer to **string** | Nat traversal tunnel eweb host | [optional] 
 
 ## Methods
@@ -50,6 +51,31 @@ SetAutoLoginToken sets AutoLoginToken field to given value.
 `func (o *NatTraversalEwebInfoVO) HasAutoLoginToken() bool`
 
 HasAutoLoginToken returns a boolean if a field has been set.
+
+### GetCompletedEwebUrl
+
+`func (o *NatTraversalEwebInfoVO) GetCompletedEwebUrl() string`
+
+GetCompletedEwebUrl returns the CompletedEwebUrl field if non-nil, zero value otherwise.
+
+### GetCompletedEwebUrlOk
+
+`func (o *NatTraversalEwebInfoVO) GetCompletedEwebUrlOk() (*string, bool)`
+
+GetCompletedEwebUrlOk returns a tuple with the CompletedEwebUrl field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCompletedEwebUrl
+
+`func (o *NatTraversalEwebInfoVO) SetCompletedEwebUrl(v string)`
+
+SetCompletedEwebUrl sets CompletedEwebUrl field to given value.
+
+### HasCompletedEwebUrl
+
+`func (o *NatTraversalEwebInfoVO) HasCompletedEwebUrl() bool`
+
+HasCompletedEwebUrl returns a boolean if a field has been set.
 
 ### GetEwebHost
 

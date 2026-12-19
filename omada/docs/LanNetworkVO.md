@@ -4,22 +4,24 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Site** | Pointer to **string** | Site ID | [optional] 
 **AccessControlRule** | Pointer to **bool** | Show AccessControlRule is enabled or not | [optional] 
 **AllLan** | Pointer to **bool** | When Internet pre-config is closed or Internet pre-config is Universal, allLAN is \&quot;true\&quot;; after adopting gateway, allLAN is \&quot;false\&quot;. | [optional] 
+**AllowInternetAccess** | Pointer to **bool** | Whether the devices in this network are allowed to access the Internet. | [optional] 
 **Application** | Pointer to **int32** | Effective device type should be a value as follows: 0: Gateway and Switch; 1: Switch | [optional] 
 **ArpDetectionEnable** | Pointer to **bool** | Enable arp detection. Only valid when deviceType is 1 and gateway supports this feature. | [optional] 
+**ConflictWithDefaultLan** | Pointer to **bool** | DHCP server conflict with default LAN status | [optional] 
 **DeviceMac** | Pointer to **string** | DHCP Server Device mac. Only valid when deviceType is 1 or 2. When deviceType is 1, deviceMac can be empty when there is no gateway in the site. | [optional] 
 **DeviceType** | Pointer to **int32** | DHCP Server Device type. It should be a value as follows: 0:External Device 1:gateway 2:switch 3:none | [optional] 
-**DhcpGuard** | Pointer to [**DhcpServersSetting**](DhcpServersSetting.md) |  | [optional] 
-**DhcpIp** | Pointer to [**DhcpIpVO**](DhcpIpVO.md) |  | [optional] 
+**DhcpGuard** | Pointer to [**DhcpGuardVO**](DhcpGuardVO.md) | Legal DHCP Server | [optional] 
+**DhcpIp** | Pointer to [**DhcpIpVO**](DhcpIpVO.md) | The dhcp ip and mask info obtained from device. | [optional] 
 **DhcpL2RelayEnable** | Pointer to **bool** | The switch of DHCP L2 relay | [optional] 
-**DhcpRelay** | Pointer to [**OswDhcpRelayVO**](OswDhcpRelayVO.md) |  | [optional] 
-**DhcpServer** | Pointer to [**OswDhcpServerVO**](OswDhcpServerVO.md) |  | [optional] 
+**DhcpRelay** | Pointer to [**OswDhcpRelayVO**](OswDhcpRelayVO.md) | Network DHCP relay settings. Only valid when deviceType is 2 and mode is 2 | [optional] 
+**DhcpServer** | Pointer to [**OswDhcpServerVO**](OswDhcpServerVO.md) | Network DHCP server settings. Only valid when deviceType is 2 and mode is 1. | [optional] 
 **DhcpServerNum** | Pointer to **int32** | The number of dhcp server devices in effect, Only valid when vlanType is 0. | [optional] 
-**DhcpSettings** | Pointer to [**DhcpSettingInfo**](DhcpSettingInfo.md) |  | [optional] 
-**Dhcpv6Guard** | Pointer to [**Dhcpv6ServersSetting**](Dhcpv6ServersSetting.md) |  | [optional] 
+**DhcpSettings** | Pointer to [**DhcpSettingsVO**](DhcpSettingsVO.md) | Configure DHCP settings | [optional] 
+**Dhcpv6Guard** | Pointer to [**Dhcpv6GuardVO**](Dhcpv6GuardVO.md) | Legal DHCPv6 Server | [optional] 
 **Domain** | Pointer to **string** | The domain of this network | [optional] 
+**ExistAllowInternetAccess** | Pointer to **bool** | Whether Allow Internet Access is configured. | [optional] 
 **ExistArpDetection** | Pointer to **bool** | Whether Arp Detection is configured. | [optional] 
 **ExistCustomDhcpOption** | Pointer to **bool** | Whether custom DHCP Options has been configured. | [optional] 
 **ExistDhcpNextServer** | Pointer to **bool** | Whether DHCP Next Server has been configured. | [optional] 
@@ -30,14 +32,14 @@ Name | Type | Description | Notes
 **GatewaySubnet** | Pointer to **string** | When purpose is interface, gateway subnet is needed. Format: IP/Mask | [optional] 
 **Id** | Pointer to **string** | LAN network ID | [optional] 
 **IgmpSnoopEnable** | **bool** | Enable IGMP snooping | 
-**Interface** | Pointer to **bool** |  | [optional] 
 **InterfaceIds** | Pointer to **[]string** | Gateway LAN port IDs (acquired from \&quot;Check WAN/LAN status\&quot;) | [optional] 
-**Ip** | Pointer to [**OswIpSettingVO**](OswIpSettingVO.md) |  | [optional] 
+**Ip** | Pointer to [**OswIpSettingVO**](OswIpSettingVO.md) | Network IP setting. Only valid when deviceType is 2. | [optional] 
 **Isolation** | Pointer to **bool** | Whether network isolated. | [optional] 
-**LanNeworkIpv6Config** | Pointer to [**LanNetworkIPV6Config**](LanNetworkIPV6Config.md) |  | [optional] 
+**LanNetworkIpv6Config** | Pointer to [**LanNetworkIpv6ConfigVO**](LanNetworkIpv6ConfigVO.md) | LAN network IPv6 config | [optional] 
 **MldSnoopEnable** | Pointer to **bool** | Enable MLD snooping | [optional] 
 **Mode** | Pointer to **int32** | DHCP mode. 0: None 1: DHCP Server 2: DHCP Relay. Only valid when deviceType is 2. | [optional] 
 **Name** | **string** | LAN network name should contain 1 to 128 characters. | 
+**Order** | Pointer to **int32** | Order of the network created | [optional] 
 **OrigName** | Pointer to **string** | Original name | [optional] 
 **Portal** | Pointer to **bool** | Show portal is enabled or not | [optional] 
 **PortalId** | Pointer to **string** | Show portal ID | [optional] 
@@ -48,6 +50,7 @@ Name | Type | Description | Notes
 **QueueId** | Pointer to **int32** | QoS queue Id. | [optional] 
 **RateLimit** | Pointer to **bool** | Show RateLimit is enabled or not | [optional] 
 **Resource** | Pointer to **int32** | Resource is a value as follows: 0: new created; 1: from template; 2: override | [optional] 
+**Site** | Pointer to **string** | Site ID | [optional] 
 **StackId** | Pointer to **string** | DHCP Server Device stackId. Only valid when deviceType is 2 and the selected device is stack | [optional] 
 **State** | Pointer to **int32** | Network delivering state. It should be a value as follows: 0: not in delivering 1:delivering 2. deliver done | [optional] 
 **SubnetOverride** | Pointer to **bool** | Subnet override | [optional] 
@@ -76,31 +79,6 @@ will change when the set of required properties is changed
 NewLanNetworkVOWithDefaults instantiates a new LanNetworkVO object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
-
-### GetSite
-
-`func (o *LanNetworkVO) GetSite() string`
-
-GetSite returns the Site field if non-nil, zero value otherwise.
-
-### GetSiteOk
-
-`func (o *LanNetworkVO) GetSiteOk() (*string, bool)`
-
-GetSiteOk returns a tuple with the Site field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetSite
-
-`func (o *LanNetworkVO) SetSite(v string)`
-
-SetSite sets Site field to given value.
-
-### HasSite
-
-`func (o *LanNetworkVO) HasSite() bool`
-
-HasSite returns a boolean if a field has been set.
 
 ### GetAccessControlRule
 
@@ -152,6 +130,31 @@ SetAllLan sets AllLan field to given value.
 
 HasAllLan returns a boolean if a field has been set.
 
+### GetAllowInternetAccess
+
+`func (o *LanNetworkVO) GetAllowInternetAccess() bool`
+
+GetAllowInternetAccess returns the AllowInternetAccess field if non-nil, zero value otherwise.
+
+### GetAllowInternetAccessOk
+
+`func (o *LanNetworkVO) GetAllowInternetAccessOk() (*bool, bool)`
+
+GetAllowInternetAccessOk returns a tuple with the AllowInternetAccess field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAllowInternetAccess
+
+`func (o *LanNetworkVO) SetAllowInternetAccess(v bool)`
+
+SetAllowInternetAccess sets AllowInternetAccess field to given value.
+
+### HasAllowInternetAccess
+
+`func (o *LanNetworkVO) HasAllowInternetAccess() bool`
+
+HasAllowInternetAccess returns a boolean if a field has been set.
+
 ### GetApplication
 
 `func (o *LanNetworkVO) GetApplication() int32`
@@ -201,6 +204,31 @@ SetArpDetectionEnable sets ArpDetectionEnable field to given value.
 `func (o *LanNetworkVO) HasArpDetectionEnable() bool`
 
 HasArpDetectionEnable returns a boolean if a field has been set.
+
+### GetConflictWithDefaultLan
+
+`func (o *LanNetworkVO) GetConflictWithDefaultLan() bool`
+
+GetConflictWithDefaultLan returns the ConflictWithDefaultLan field if non-nil, zero value otherwise.
+
+### GetConflictWithDefaultLanOk
+
+`func (o *LanNetworkVO) GetConflictWithDefaultLanOk() (*bool, bool)`
+
+GetConflictWithDefaultLanOk returns a tuple with the ConflictWithDefaultLan field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetConflictWithDefaultLan
+
+`func (o *LanNetworkVO) SetConflictWithDefaultLan(v bool)`
+
+SetConflictWithDefaultLan sets ConflictWithDefaultLan field to given value.
+
+### HasConflictWithDefaultLan
+
+`func (o *LanNetworkVO) HasConflictWithDefaultLan() bool`
+
+HasConflictWithDefaultLan returns a boolean if a field has been set.
 
 ### GetDeviceMac
 
@@ -254,20 +282,20 @@ HasDeviceType returns a boolean if a field has been set.
 
 ### GetDhcpGuard
 
-`func (o *LanNetworkVO) GetDhcpGuard() DhcpServersSetting`
+`func (o *LanNetworkVO) GetDhcpGuard() DhcpGuardVO`
 
 GetDhcpGuard returns the DhcpGuard field if non-nil, zero value otherwise.
 
 ### GetDhcpGuardOk
 
-`func (o *LanNetworkVO) GetDhcpGuardOk() (*DhcpServersSetting, bool)`
+`func (o *LanNetworkVO) GetDhcpGuardOk() (*DhcpGuardVO, bool)`
 
 GetDhcpGuardOk returns a tuple with the DhcpGuard field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDhcpGuard
 
-`func (o *LanNetworkVO) SetDhcpGuard(v DhcpServersSetting)`
+`func (o *LanNetworkVO) SetDhcpGuard(v DhcpGuardVO)`
 
 SetDhcpGuard sets DhcpGuard field to given value.
 
@@ -404,20 +432,20 @@ HasDhcpServerNum returns a boolean if a field has been set.
 
 ### GetDhcpSettings
 
-`func (o *LanNetworkVO) GetDhcpSettings() DhcpSettingInfo`
+`func (o *LanNetworkVO) GetDhcpSettings() DhcpSettingsVO`
 
 GetDhcpSettings returns the DhcpSettings field if non-nil, zero value otherwise.
 
 ### GetDhcpSettingsOk
 
-`func (o *LanNetworkVO) GetDhcpSettingsOk() (*DhcpSettingInfo, bool)`
+`func (o *LanNetworkVO) GetDhcpSettingsOk() (*DhcpSettingsVO, bool)`
 
 GetDhcpSettingsOk returns a tuple with the DhcpSettings field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDhcpSettings
 
-`func (o *LanNetworkVO) SetDhcpSettings(v DhcpSettingInfo)`
+`func (o *LanNetworkVO) SetDhcpSettings(v DhcpSettingsVO)`
 
 SetDhcpSettings sets DhcpSettings field to given value.
 
@@ -429,20 +457,20 @@ HasDhcpSettings returns a boolean if a field has been set.
 
 ### GetDhcpv6Guard
 
-`func (o *LanNetworkVO) GetDhcpv6Guard() Dhcpv6ServersSetting`
+`func (o *LanNetworkVO) GetDhcpv6Guard() Dhcpv6GuardVO`
 
 GetDhcpv6Guard returns the Dhcpv6Guard field if non-nil, zero value otherwise.
 
 ### GetDhcpv6GuardOk
 
-`func (o *LanNetworkVO) GetDhcpv6GuardOk() (*Dhcpv6ServersSetting, bool)`
+`func (o *LanNetworkVO) GetDhcpv6GuardOk() (*Dhcpv6GuardVO, bool)`
 
 GetDhcpv6GuardOk returns a tuple with the Dhcpv6Guard field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDhcpv6Guard
 
-`func (o *LanNetworkVO) SetDhcpv6Guard(v Dhcpv6ServersSetting)`
+`func (o *LanNetworkVO) SetDhcpv6Guard(v Dhcpv6GuardVO)`
 
 SetDhcpv6Guard sets Dhcpv6Guard field to given value.
 
@@ -476,6 +504,31 @@ SetDomain sets Domain field to given value.
 `func (o *LanNetworkVO) HasDomain() bool`
 
 HasDomain returns a boolean if a field has been set.
+
+### GetExistAllowInternetAccess
+
+`func (o *LanNetworkVO) GetExistAllowInternetAccess() bool`
+
+GetExistAllowInternetAccess returns the ExistAllowInternetAccess field if non-nil, zero value otherwise.
+
+### GetExistAllowInternetAccessOk
+
+`func (o *LanNetworkVO) GetExistAllowInternetAccessOk() (*bool, bool)`
+
+GetExistAllowInternetAccessOk returns a tuple with the ExistAllowInternetAccess field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetExistAllowInternetAccess
+
+`func (o *LanNetworkVO) SetExistAllowInternetAccess(v bool)`
+
+SetExistAllowInternetAccess sets ExistAllowInternetAccess field to given value.
+
+### HasExistAllowInternetAccess
+
+`func (o *LanNetworkVO) HasExistAllowInternetAccess() bool`
+
+HasExistAllowInternetAccess returns a boolean if a field has been set.
 
 ### GetExistArpDetection
 
@@ -722,31 +775,6 @@ and a boolean to check if the value has been set.
 SetIgmpSnoopEnable sets IgmpSnoopEnable field to given value.
 
 
-### GetInterface
-
-`func (o *LanNetworkVO) GetInterface() bool`
-
-GetInterface returns the Interface field if non-nil, zero value otherwise.
-
-### GetInterfaceOk
-
-`func (o *LanNetworkVO) GetInterfaceOk() (*bool, bool)`
-
-GetInterfaceOk returns a tuple with the Interface field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetInterface
-
-`func (o *LanNetworkVO) SetInterface(v bool)`
-
-SetInterface sets Interface field to given value.
-
-### HasInterface
-
-`func (o *LanNetworkVO) HasInterface() bool`
-
-HasInterface returns a boolean if a field has been set.
-
 ### GetInterfaceIds
 
 `func (o *LanNetworkVO) GetInterfaceIds() []string`
@@ -822,30 +850,30 @@ SetIsolation sets Isolation field to given value.
 
 HasIsolation returns a boolean if a field has been set.
 
-### GetLanNeworkIpv6Config
+### GetLanNetworkIpv6Config
 
-`func (o *LanNetworkVO) GetLanNeworkIpv6Config() LanNetworkIPV6Config`
+`func (o *LanNetworkVO) GetLanNetworkIpv6Config() LanNetworkIpv6ConfigVO`
 
-GetLanNeworkIpv6Config returns the LanNeworkIpv6Config field if non-nil, zero value otherwise.
+GetLanNetworkIpv6Config returns the LanNetworkIpv6Config field if non-nil, zero value otherwise.
 
-### GetLanNeworkIpv6ConfigOk
+### GetLanNetworkIpv6ConfigOk
 
-`func (o *LanNetworkVO) GetLanNeworkIpv6ConfigOk() (*LanNetworkIPV6Config, bool)`
+`func (o *LanNetworkVO) GetLanNetworkIpv6ConfigOk() (*LanNetworkIpv6ConfigVO, bool)`
 
-GetLanNeworkIpv6ConfigOk returns a tuple with the LanNeworkIpv6Config field if it's non-nil, zero value otherwise
+GetLanNetworkIpv6ConfigOk returns a tuple with the LanNetworkIpv6Config field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetLanNeworkIpv6Config
+### SetLanNetworkIpv6Config
 
-`func (o *LanNetworkVO) SetLanNeworkIpv6Config(v LanNetworkIPV6Config)`
+`func (o *LanNetworkVO) SetLanNetworkIpv6Config(v LanNetworkIpv6ConfigVO)`
 
-SetLanNeworkIpv6Config sets LanNeworkIpv6Config field to given value.
+SetLanNetworkIpv6Config sets LanNetworkIpv6Config field to given value.
 
-### HasLanNeworkIpv6Config
+### HasLanNetworkIpv6Config
 
-`func (o *LanNetworkVO) HasLanNeworkIpv6Config() bool`
+`func (o *LanNetworkVO) HasLanNetworkIpv6Config() bool`
 
-HasLanNeworkIpv6Config returns a boolean if a field has been set.
+HasLanNetworkIpv6Config returns a boolean if a field has been set.
 
 ### GetMldSnoopEnable
 
@@ -916,6 +944,31 @@ and a boolean to check if the value has been set.
 
 SetName sets Name field to given value.
 
+
+### GetOrder
+
+`func (o *LanNetworkVO) GetOrder() int32`
+
+GetOrder returns the Order field if non-nil, zero value otherwise.
+
+### GetOrderOk
+
+`func (o *LanNetworkVO) GetOrderOk() (*int32, bool)`
+
+GetOrderOk returns a tuple with the Order field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOrder
+
+`func (o *LanNetworkVO) SetOrder(v int32)`
+
+SetOrder sets Order field to given value.
+
+### HasOrder
+
+`func (o *LanNetworkVO) HasOrder() bool`
+
+HasOrder returns a boolean if a field has been set.
 
 ### GetOrigName
 
@@ -1161,6 +1214,31 @@ SetResource sets Resource field to given value.
 `func (o *LanNetworkVO) HasResource() bool`
 
 HasResource returns a boolean if a field has been set.
+
+### GetSite
+
+`func (o *LanNetworkVO) GetSite() string`
+
+GetSite returns the Site field if non-nil, zero value otherwise.
+
+### GetSiteOk
+
+`func (o *LanNetworkVO) GetSiteOk() (*string, bool)`
+
+GetSiteOk returns a tuple with the Site field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSite
+
+`func (o *LanNetworkVO) SetSite(v string)`
+
+SetSite sets Site field to given value.
+
+### HasSite
+
+`func (o *LanNetworkVO) HasSite() bool`
+
+HasSite returns a boolean if a field has been set.
 
 ### GetStackId
 

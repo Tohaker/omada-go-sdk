@@ -21,8 +21,8 @@ var _ MappedNullable = &AddFilterEntity{}
 
 // AddFilterEntity struct for AddFilterEntity
 type AddFilterEntity struct {
-	// Description of filter. It should be 1 - 128 characters
-	Description string `json:"description"`
+	// Description of filter. It should be 0 - 128 characters
+	Description *string `json:"description,omitempty"`
 	// Filter name. It should be 1 - 128 characters
 	FilterName string `json:"filterName"`
 	// Rule ID list can be obtained from 'Get rule list' interface.
@@ -35,9 +35,8 @@ type _AddFilterEntity AddFilterEntity
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAddFilterEntity(description string, filterName string, rules []int32) *AddFilterEntity {
+func NewAddFilterEntity(filterName string, rules []int32) *AddFilterEntity {
 	this := AddFilterEntity{}
-	this.Description = description
 	this.FilterName = filterName
 	this.Rules = rules
 	return &this
@@ -51,28 +50,36 @@ func NewAddFilterEntityWithDefaults() *AddFilterEntity {
 	return &this
 }
 
-// GetDescription returns the Description field value
+// GetDescription returns the Description field value if set, zero value otherwise.
 func (o *AddFilterEntity) GetDescription() string {
-	if o == nil {
+	if o == nil || IsNil(o.Description) {
 		var ret string
 		return ret
 	}
-
-	return o.Description
+	return *o.Description
 }
 
-// GetDescriptionOk returns a tuple with the Description field value
+// GetDescriptionOk returns a tuple with the Description field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *AddFilterEntity) GetDescriptionOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Description) {
 		return nil, false
 	}
-	return &o.Description, true
+	return o.Description, true
 }
 
-// SetDescription sets field value
+// HasDescription returns a boolean if a field has been set.
+func (o *AddFilterEntity) HasDescription() bool {
+	if o != nil && !IsNil(o.Description) {
+		return true
+	}
+
+	return false
+}
+
+// SetDescription gets a reference to the given string and assigns it to the Description field.
 func (o *AddFilterEntity) SetDescription(v string) {
-	o.Description = v
+	o.Description = &v
 }
 
 // GetFilterName returns the FilterName field value
@@ -133,7 +140,9 @@ func (o AddFilterEntity) MarshalJSON() ([]byte, error) {
 
 func (o AddFilterEntity) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["description"] = o.Description
+	if !IsNil(o.Description) {
+		toSerialize["description"] = o.Description
+	}
 	toSerialize["filterName"] = o.FilterName
 	toSerialize["rules"] = o.Rules
 	return toSerialize, nil
@@ -144,7 +153,6 @@ func (o *AddFilterEntity) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
-		"description",
 		"filterName",
 		"rules",
 	}

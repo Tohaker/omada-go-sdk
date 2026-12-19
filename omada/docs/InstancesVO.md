@@ -4,12 +4,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Cost** | Pointer to **int32** | cost | [optional] 
+**Cost** | Pointer to **int32** | cost should be between 0 and 2000000. When costMode is 1 (custom), cost is required and should be between 1 and 2000000. | [optional] 
 **CostMode** | Pointer to **int32** | costMode, 0: auto / 1: custom | [optional] 
-**Id** | Pointer to **int32** | mstp instanceId | [optional] 
-**Priority** | Pointer to **int32** | priority | [optional] 
+**Id** | Pointer to **int32** | mstp instanceId should be greater than or equal to 1. Required when stp is 0 (MSTP). | [optional] 
+**Priority** | Pointer to **int32** | priority should be an integer from 0 to 240 and divisible by 16. | [optional] 
 **Stp** | Pointer to **int32** | stp, 0: MSTP / 1: RPVST | [optional] 
-**Vlan** | Pointer to **string** | rpvst vlanId | [optional] 
+**Vlan** | Pointer to **string** | rpvst vlanId. Required when stp is 1 (RPVST). | [optional] 
 
 ## Methods
 

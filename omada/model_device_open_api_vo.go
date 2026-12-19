@@ -17,10 +17,10 @@ import (
 // checks if the DeviceOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &DeviceOpenApiVO{}
 
-// DeviceOpenApiVO Telephony devices.
+// DeviceOpenApiVO struct for DeviceOpenApiVO
 type DeviceOpenApiVO struct {
 	// telephony device id
-	TelephonyDeviceId *int32 `json:"telephony device id,omitempty"`
+	Id *int32 `json:"id,omitempty"`
 }
 
 // NewDeviceOpenApiVO instantiates a new DeviceOpenApiVO object
@@ -40,36 +40,36 @@ func NewDeviceOpenApiVOWithDefaults() *DeviceOpenApiVO {
 	return &this
 }
 
-// GetTelephonyDeviceId returns the TelephonyDeviceId field value if set, zero value otherwise.
-func (o *DeviceOpenApiVO) GetTelephonyDeviceId() int32 {
-	if o == nil || IsNil(o.TelephonyDeviceId) {
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *DeviceOpenApiVO) GetId() int32 {
+	if o == nil || IsNil(o.Id) {
 		var ret int32
 		return ret
 	}
-	return *o.TelephonyDeviceId
+	return *o.Id
 }
 
-// GetTelephonyDeviceIdOk returns a tuple with the TelephonyDeviceId field value if set, nil otherwise
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *DeviceOpenApiVO) GetTelephonyDeviceIdOk() (*int32, bool) {
-	if o == nil || IsNil(o.TelephonyDeviceId) {
+func (o *DeviceOpenApiVO) GetIdOk() (*int32, bool) {
+	if o == nil || IsNil(o.Id) {
 		return nil, false
 	}
-	return o.TelephonyDeviceId, true
+	return o.Id, true
 }
 
-// HasTelephonyDeviceId returns a boolean if a field has been set.
-func (o *DeviceOpenApiVO) HasTelephonyDeviceId() bool {
-	if o != nil && !IsNil(o.TelephonyDeviceId) {
+// HasId returns a boolean if a field has been set.
+func (o *DeviceOpenApiVO) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
 		return true
 	}
 
 	return false
 }
 
-// SetTelephonyDeviceId gets a reference to the given int32 and assigns it to the TelephonyDeviceId field.
-func (o *DeviceOpenApiVO) SetTelephonyDeviceId(v int32) {
-	o.TelephonyDeviceId = &v
+// SetId gets a reference to the given int32 and assigns it to the Id field.
+func (o *DeviceOpenApiVO) SetId(v int32) {
+	o.Id = &v
 }
 
 func (o DeviceOpenApiVO) MarshalJSON() ([]byte, error) {
@@ -82,8 +82,8 @@ func (o DeviceOpenApiVO) MarshalJSON() ([]byte, error) {
 
 func (o DeviceOpenApiVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.TelephonyDeviceId) {
-		toSerialize["telephony device id"] = o.TelephonyDeviceId
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
 	}
 	return toSerialize, nil
 }

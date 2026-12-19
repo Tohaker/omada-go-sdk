@@ -4,20 +4,20 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**LDAPSetting** | Pointer to [**LdapSettingOpenApiVO**](LdapSettingOpenApiVO.md) |  | [optional] 
 **AuthType** | Pointer to **int32** | Authentication type of the SSL VPN server should be a value as follows: 0: local; 1: radius; 2: LDAP. It is required when parameter [status] is true. | [optional] 
-**ExitAtIdle** | Pointer to **bool** | Whether to exit when idle.  It is required when parameter [status] is true. | [optional] 
-**ExitTime** | Pointer to **int32** | Exit time should be within the range of 5–3600(s). It is required when parameter [exitAtIdle] is true. | [optional] 
-**IpLockSetting** | Pointer to [**LockSettingOpenApiVO**](LockSettingOpenApiVO.md) |  | [optional] 
+**ExitAtIdle** | Pointer to **bool** | Whether to exit when idle. true: exit when idle; false: do not exit when idle. It is required when parameter [status] is true. | [optional] 
+**ExitTime** | Pointer to **int32** | Exit time should be within the range of 5–3600. It is required when parameter [exitAtIdle] is true. Unit: second. | [optional] 
+**IpLockSetting** | Pointer to [**LockSettingOpenApiVO**](LockSettingOpenApiVO.md) | IP lock config. It is required when parameter [status] is true. | [optional] 
 **IpPoolEnd** | Pointer to **string** | The end IP of the IP pool. It is required when parameter [status] is true. | [optional] 
 **IpPoolStart** | Pointer to **string** | The start IP of the IP pool. It is required when parameter [status] is true. | [optional] 
-**NameLockSetting** | Pointer to [**LockSettingOpenApiVO**](LockSettingOpenApiVO.md) |  | [optional] 
+**LdapSetting** | Pointer to [**LdapSettingOpenApiVO**](LdapSettingOpenApiVO.md) | It is required when parameter [authType] is 2. | [optional] 
+**NameLockSetting** | Pointer to [**LockSettingOpenApiVO**](LockSettingOpenApiVO.md) | Name lock config. It is required when parameter [status] is true. | [optional] 
 **PrimaryDns** | Pointer to **string** | Primary DNS Server of the SSL VPN server. It is required when parameter [status] is true. | [optional] 
-**RadiusSetting** | Pointer to [**RadiusSettingOpenApiVO**](RadiusSettingOpenApiVO.md) |  | [optional] 
+**RadiusSetting** | Pointer to [**RadiusSettingOpenApiVO**](RadiusSettingOpenApiVO.md) | It is required when parameter [authType] is 1. | [optional] 
 **SecondaryDns** | Pointer to **string** | Secondary DNS Server of the SSL VPN server. | [optional] 
 **ServicePort** | Pointer to **int32** | Service port of the SSL VPN server. Default value is 1194. It is required when parameter [status] is true, and it should be within the range of 1–65535 | [optional] 
-**Status** | **bool** | Status of the SSL VPN server. | 
-**TotalTraffic** | Pointer to **bool** | Whether to proxy all traffic. It is required when parameter [status] is true. | [optional] 
+**Status** | **bool** | Status of the SSL VPN server. true: enabled; false: disabled. Required. | 
+**TotalTraffic** | Pointer to **bool** | Whether to proxy all traffic. true: proxy all traffic; false: do not proxy all traffic. It is required when parameter [status] is true. | [optional] 
 **WanPort** | Pointer to **string** | WAN port ID of the SSL VPN server. It is required when parameter [status] is true. WAN port ID can be obtained from &#39;Get internet basic info&#39; interface | [optional] 
 
 ## Methods
@@ -38,31 +38,6 @@ will change when the set of required properties is changed
 NewSslVpnServerConfigOpenApiVOWithDefaults instantiates a new SslVpnServerConfigOpenApiVO object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
-
-### GetLDAPSetting
-
-`func (o *SslVpnServerConfigOpenApiVO) GetLDAPSetting() LdapSettingOpenApiVO`
-
-GetLDAPSetting returns the LDAPSetting field if non-nil, zero value otherwise.
-
-### GetLDAPSettingOk
-
-`func (o *SslVpnServerConfigOpenApiVO) GetLDAPSettingOk() (*LdapSettingOpenApiVO, bool)`
-
-GetLDAPSettingOk returns a tuple with the LDAPSetting field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetLDAPSetting
-
-`func (o *SslVpnServerConfigOpenApiVO) SetLDAPSetting(v LdapSettingOpenApiVO)`
-
-SetLDAPSetting sets LDAPSetting field to given value.
-
-### HasLDAPSetting
-
-`func (o *SslVpnServerConfigOpenApiVO) HasLDAPSetting() bool`
-
-HasLDAPSetting returns a boolean if a field has been set.
 
 ### GetAuthType
 
@@ -213,6 +188,31 @@ SetIpPoolStart sets IpPoolStart field to given value.
 `func (o *SslVpnServerConfigOpenApiVO) HasIpPoolStart() bool`
 
 HasIpPoolStart returns a boolean if a field has been set.
+
+### GetLdapSetting
+
+`func (o *SslVpnServerConfigOpenApiVO) GetLdapSetting() LdapSettingOpenApiVO`
+
+GetLdapSetting returns the LdapSetting field if non-nil, zero value otherwise.
+
+### GetLdapSettingOk
+
+`func (o *SslVpnServerConfigOpenApiVO) GetLdapSettingOk() (*LdapSettingOpenApiVO, bool)`
+
+GetLdapSettingOk returns a tuple with the LdapSetting field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLdapSetting
+
+`func (o *SslVpnServerConfigOpenApiVO) SetLdapSetting(v LdapSettingOpenApiVO)`
+
+SetLdapSetting sets LdapSetting field to given value.
+
+### HasLdapSetting
+
+`func (o *SslVpnServerConfigOpenApiVO) HasLdapSetting() bool`
+
+HasLdapSetting returns a boolean if a field has been set.
 
 ### GetNameLockSetting
 

@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **CurrentPage** | Pointer to **int32** | Current page number. | [optional] 
 **CurrentSize** | Pointer to **int32** | Number of entries per page. | [optional] 
-**Data** | Pointer to [**[]WireguardPeerDetailOpenApiVO**](WireguardPeerDetailOpenApiVO.md) |  | [optional] 
+**Data** | Pointer to [**[]WireguardPeerDetailOpenApiVO**](WireguardPeerDetailOpenApiVO.md) | Items on the current page. | [optional] 
 **SupportDomain** | Pointer to **bool** | Whether peer supports inputting domain. | [optional] 
 **TotalRows** | Pointer to **int64** | Total rows of all items. | [optional] 
 

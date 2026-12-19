@@ -19,9 +19,9 @@ var _ MappedNullable = &SiteSupportSwitchOpenApiVO{}
 
 // SiteSupportSwitchOpenApiVO struct for SiteSupportSwitchOpenApiVO
 type SiteSupportSwitchOpenApiVO struct {
-	// Whether the site supports adopting Agile Series Switches
+	// Whether the site supports adopting Agile Series Switches. true: Agile Series Switches can be adopted; false: they cannot be adopted.
 	SupportES *bool `json:"supportES,omitempty"`
-	// Whether the site supports adopting Non-Agile Series Switches
+	// Whether the site supports adopting Non-Agile Series Switches. true: Non-Agile Series Switches can be adopted; false: they cannot be adopted.
 	SupportL2 *bool `json:"supportL2,omitempty"`
 }
 

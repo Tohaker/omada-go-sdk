@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Enable** | **bool** | Whether to enable channel limit. | 
+**Enable** | **bool** | Whether to enable channel limit. true: channel limit is enabled; false: channel limit is disabled. Required. | 
 
 ## Methods
 

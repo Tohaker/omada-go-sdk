@@ -19,7 +19,7 @@ import (
 // checks if the OsgSsidOverrideOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OsgSsidOverrideOpenApiVO{}
 
-// OsgSsidOverrideOpenApiVO Overrided SSID List
+// OsgSsidOverrideOpenApiVO struct for OsgSsidOverrideOpenApiVO
 type OsgSsidOverrideOpenApiVO struct {
 	// Band. Deprecated, use supportBands instead
 	// Deprecated

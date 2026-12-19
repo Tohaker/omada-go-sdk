@@ -4,15 +4,15 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Mac** | Pointer to **string** | The mac of the general device. | [optional] 
-**Ports** | Pointer to [**[]PortVO**](PortVO.md) | The ports selected. | [optional] 
-**StackId** | Pointer to **string** | The stack of the stack device. | [optional] 
+**Mac** | Pointer to **string** | The mac of the general device. This parameter is required when the device is a standalone unit. | [optional] 
+**Ports** | [**[]PortVO**](PortVO.md) | The ports selected. | 
+**StackId** | Pointer to **string** | The stack of the stack device. This parameter is required when the device is in a stack group. | [optional] 
 
 ## Methods
 
 ### NewDhcpSnoopImbpVO
 
-`func NewDhcpSnoopImbpVO() *DhcpSnoopImbpVO`
+`func NewDhcpSnoopImbpVO(ports []PortVO, ) *DhcpSnoopImbpVO`
 
 NewDhcpSnoopImbpVO instantiates a new DhcpSnoopImbpVO object
 This constructor will assign default values to properties that have it defined,
@@ -71,11 +71,6 @@ and a boolean to check if the value has been set.
 
 SetPorts sets Ports field to given value.
 
-### HasPorts
-
-`func (o *DhcpSnoopImbpVO) HasPorts() bool`
-
-HasPorts returns a boolean if a field has been set.
 
 ### GetStackId
 

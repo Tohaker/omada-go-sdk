@@ -17,7 +17,7 @@ import (
 // checks if the IPsecFailoverStatusOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &IPsecFailoverStatusOpenApiVO{}
 
-// IPsecFailoverStatusOpenApiVO Setting of the IPSec failover.
+// IPsecFailoverStatusOpenApiVO struct for IPsecFailoverStatusOpenApiVO
 type IPsecFailoverStatusOpenApiVO struct {
 	// Backup WAN of the IPSec failover.
 	BackupWan *string `json:"backupWan,omitempty"`

@@ -25,13 +25,18 @@ type LanNetworkOpenApiV3GridVOLanNetworkQueryOpenApiV3VO struct {
 	CurrentPage *int32 `json:"currentPage,omitempty"`
 	// Number of entries per page.
 	CurrentSize *int32 `json:"currentSize,omitempty"`
+	// Items on the current page.
 	Data []LanNetworkQueryOpenApiV3VO `json:"data,omitempty"`
+	// The preset DHCP options available for the LAN network.
+	DhcpPresetOptions []DhcpOptionAppVO `json:"dhcpPresetOptions,omitempty"`
 	// The size of DHCP range pool supported by the lan network DHCP.
 	DhcpRangePoolSize *int32 `json:"dhcpRangePoolSize,omitempty"`
 	// The number of interface supported by current gateway.
 	InterfaceNum *int32 `json:"interfaceNum,omitempty"`
 	// The name of the model that supports IgmpSnooping under site.
 	OsgSupportIgmpSnooping []string `json:"osgSupportIgmpSnooping,omitempty"`
+	// Whether it supports Allow Internet Access.
+	SupportAllowInternetAccess *bool `json:"supportAllowInternetAccess,omitempty"`
 	// Whether ARP Detection is supported of the lan network.
 	SupportArpDetection *bool `json:"supportArpDetection,omitempty"`
 	// Whether custom DHCP option configuration is supported of the lan netowrk.
@@ -205,6 +210,38 @@ func (o *LanNetworkOpenApiV3GridVOLanNetworkQueryOpenApiV3VO) SetData(v []LanNet
 	o.Data = v
 }
 
+// GetDhcpPresetOptions returns the DhcpPresetOptions field value if set, zero value otherwise.
+func (o *LanNetworkOpenApiV3GridVOLanNetworkQueryOpenApiV3VO) GetDhcpPresetOptions() []DhcpOptionAppVO {
+	if o == nil || IsNil(o.DhcpPresetOptions) {
+		var ret []DhcpOptionAppVO
+		return ret
+	}
+	return o.DhcpPresetOptions
+}
+
+// GetDhcpPresetOptionsOk returns a tuple with the DhcpPresetOptions field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *LanNetworkOpenApiV3GridVOLanNetworkQueryOpenApiV3VO) GetDhcpPresetOptionsOk() ([]DhcpOptionAppVO, bool) {
+	if o == nil || IsNil(o.DhcpPresetOptions) {
+		return nil, false
+	}
+	return o.DhcpPresetOptions, true
+}
+
+// HasDhcpPresetOptions returns a boolean if a field has been set.
+func (o *LanNetworkOpenApiV3GridVOLanNetworkQueryOpenApiV3VO) HasDhcpPresetOptions() bool {
+	if o != nil && !IsNil(o.DhcpPresetOptions) {
+		return true
+	}
+
+	return false
+}
+
+// SetDhcpPresetOptions gets a reference to the given []DhcpOptionAppVO and assigns it to the DhcpPresetOptions field.
+func (o *LanNetworkOpenApiV3GridVOLanNetworkQueryOpenApiV3VO) SetDhcpPresetOptions(v []DhcpOptionAppVO) {
+	o.DhcpPresetOptions = v
+}
+
 // GetDhcpRangePoolSize returns the DhcpRangePoolSize field value if set, zero value otherwise.
 func (o *LanNetworkOpenApiV3GridVOLanNetworkQueryOpenApiV3VO) GetDhcpRangePoolSize() int32 {
 	if o == nil || IsNil(o.DhcpRangePoolSize) {
@@ -299,6 +336,38 @@ func (o *LanNetworkOpenApiV3GridVOLanNetworkQueryOpenApiV3VO) HasOsgSupportIgmpS
 // SetOsgSupportIgmpSnooping gets a reference to the given []string and assigns it to the OsgSupportIgmpSnooping field.
 func (o *LanNetworkOpenApiV3GridVOLanNetworkQueryOpenApiV3VO) SetOsgSupportIgmpSnooping(v []string) {
 	o.OsgSupportIgmpSnooping = v
+}
+
+// GetSupportAllowInternetAccess returns the SupportAllowInternetAccess field value if set, zero value otherwise.
+func (o *LanNetworkOpenApiV3GridVOLanNetworkQueryOpenApiV3VO) GetSupportAllowInternetAccess() bool {
+	if o == nil || IsNil(o.SupportAllowInternetAccess) {
+		var ret bool
+		return ret
+	}
+	return *o.SupportAllowInternetAccess
+}
+
+// GetSupportAllowInternetAccessOk returns a tuple with the SupportAllowInternetAccess field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *LanNetworkOpenApiV3GridVOLanNetworkQueryOpenApiV3VO) GetSupportAllowInternetAccessOk() (*bool, bool) {
+	if o == nil || IsNil(o.SupportAllowInternetAccess) {
+		return nil, false
+	}
+	return o.SupportAllowInternetAccess, true
+}
+
+// HasSupportAllowInternetAccess returns a boolean if a field has been set.
+func (o *LanNetworkOpenApiV3GridVOLanNetworkQueryOpenApiV3VO) HasSupportAllowInternetAccess() bool {
+	if o != nil && !IsNil(o.SupportAllowInternetAccess) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportAllowInternetAccess gets a reference to the given bool and assigns it to the SupportAllowInternetAccess field.
+func (o *LanNetworkOpenApiV3GridVOLanNetworkQueryOpenApiV3VO) SetSupportAllowInternetAccess(v bool) {
+	o.SupportAllowInternetAccess = &v
 }
 
 // GetSupportArpDetection returns the SupportArpDetection field value if set, zero value otherwise.
@@ -739,6 +808,9 @@ func (o LanNetworkOpenApiV3GridVOLanNetworkQueryOpenApiV3VO) ToMap() (map[string
 	if !IsNil(o.Data) {
 		toSerialize["data"] = o.Data
 	}
+	if !IsNil(o.DhcpPresetOptions) {
+		toSerialize["dhcpPresetOptions"] = o.DhcpPresetOptions
+	}
 	if !IsNil(o.DhcpRangePoolSize) {
 		toSerialize["dhcpRangePoolSize"] = o.DhcpRangePoolSize
 	}
@@ -747,6 +819,9 @@ func (o LanNetworkOpenApiV3GridVOLanNetworkQueryOpenApiV3VO) ToMap() (map[string
 	}
 	if !IsNil(o.OsgSupportIgmpSnooping) {
 		toSerialize["osgSupportIgmpSnooping"] = o.OsgSupportIgmpSnooping
+	}
+	if !IsNil(o.SupportAllowInternetAccess) {
+		toSerialize["supportAllowInternetAccess"] = o.SupportAllowInternetAccess
 	}
 	if !IsNil(o.SupportArpDetection) {
 		toSerialize["supportArpDetection"] = o.SupportArpDetection

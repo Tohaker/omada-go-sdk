@@ -17,12 +17,14 @@ import (
 // checks if the DevicePorts type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &DevicePorts{}
 
-// DevicePorts Device ports info.
+// DevicePorts struct for DevicePorts
 type DevicePorts struct {
 	// List of device ports supporting port schedule.
 	PortIds []int32 `json:"portIds,omitempty"`
 	// Device total ports number.
 	PortNum *int32 `json:"portNum,omitempty"`
+	// Standard port, only for switch.
+	StandardPorts []OswStandPortVO `json:"standardPorts,omitempty"`
 }
 
 // NewDevicePorts instantiates a new DevicePorts object
@@ -106,6 +108,38 @@ func (o *DevicePorts) SetPortNum(v int32) {
 	o.PortNum = &v
 }
 
+// GetStandardPorts returns the StandardPorts field value if set, zero value otherwise.
+func (o *DevicePorts) GetStandardPorts() []OswStandPortVO {
+	if o == nil || IsNil(o.StandardPorts) {
+		var ret []OswStandPortVO
+		return ret
+	}
+	return o.StandardPorts
+}
+
+// GetStandardPortsOk returns a tuple with the StandardPorts field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DevicePorts) GetStandardPortsOk() ([]OswStandPortVO, bool) {
+	if o == nil || IsNil(o.StandardPorts) {
+		return nil, false
+	}
+	return o.StandardPorts, true
+}
+
+// HasStandardPorts returns a boolean if a field has been set.
+func (o *DevicePorts) HasStandardPorts() bool {
+	if o != nil && !IsNil(o.StandardPorts) {
+		return true
+	}
+
+	return false
+}
+
+// SetStandardPorts gets a reference to the given []OswStandPortVO and assigns it to the StandardPorts field.
+func (o *DevicePorts) SetStandardPorts(v []OswStandPortVO) {
+	o.StandardPorts = v
+}
+
 func (o DevicePorts) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -121,6 +155,9 @@ func (o DevicePorts) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.PortNum) {
 		toSerialize["portNum"] = o.PortNum
+	}
+	if !IsNil(o.StandardPorts) {
+		toSerialize["standardPorts"] = o.StandardPorts
 	}
 	return toSerialize, nil
 }

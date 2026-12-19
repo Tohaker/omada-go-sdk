@@ -4,13 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**DhcpOptions** | Pointer to [**[]WanDhcpOptionOpenApiVO**](WanDhcpOptionOpenApiVO.md) |  | [optional] 
+**DhcpOptions** | Pointer to [**[]WanDhcpOptionOpenApiVO**](WanDhcpOptionOpenApiVO.md) | The list of DHCP options. | [optional] 
 **Hostname** | Pointer to **string** | Host name | [optional] 
 **Mtu** | **int32** | 576-1500, default:1500. | 
 **PrimaryDns** | Pointer to **string** | Primary DNS | [optional] 
 **SecondaryDns** | Pointer to **string** | Secondary DNS | [optional] 
 **UnicastDhcp** | Pointer to **bool** | Unicast DHCP | [optional] 
-**WanMultipleIps** | Pointer to [**[]WanMultipleIpOpenApiVO**](WanMultipleIpOpenApiVO.md) |  | [optional] 
+**WanMultipleIps** | Pointer to [**[]WanMultipleIpOpenApiVO**](WanMultipleIpOpenApiVO.md) | The list of multiple WAN IP addresses. | [optional] 
 
 ## Methods
 

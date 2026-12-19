@@ -5,13 +5,13 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AuthType** | **int32** | 0:Auto; 1:PAP; 2:CHAP. | 
-**AutoConfig** | Pointer to [**AutoConfigOpenApiVO**](AutoConfigOpenApiVO.md) |  | [optional] 
+**AutoConfig** | Pointer to [**AutoConfigOpenApiVO**](AutoConfigOpenApiVO.md) | It is required when [configType] is 0. | [optional] 
 **ConfigType** | **int32** | 0: Auto; 1：Manually | 
 **ConnectionMode** | **int32** | 1: Connect Automatically, 2: Connect Manually. | 
-**DhcpOptions** | Pointer to [**[]WanDhcpOptionOpenApiVO**](WanDhcpOptionOpenApiVO.md) |  | [optional] 
-**DnsConfig** | Pointer to [**DnsConfigOpenApiVO**](DnsConfigOpenApiVO.md) |  | [optional] 
+**DhcpOptions** | Pointer to [**[]WanDhcpOptionOpenApiVO**](WanDhcpOptionOpenApiVO.md) | DHCP options for the USB LTE WAN connection. | [optional] 
+**DnsConfig** | Pointer to [**DnsConfigOpenApiVO**](DnsConfigOpenApiVO.md) | It is required when [dnsEnable] is true. | [optional] 
 **DnsEnable** | **bool** | 0:off,1:on. | 
-**ManuallyConfig** | Pointer to [**ManuallyConfigOpenApiVO**](ManuallyConfigOpenApiVO.md) |  | [optional] 
+**ManuallyConfig** | Pointer to [**ManuallyConfigOpenApiVO**](ManuallyConfigOpenApiVO.md) | It is required when [configType] is 1. | [optional] 
 **MtuSize** | **int32** | MTU ranges from 576 ~ 1500. | 
 **Pin** | Pointer to **string** | It is required when [usbModemMsgId] is 1 or 3. | [optional] 
 **PortDescription** | Pointer to **string** | Port description should contain 1 to 32 characters. | [optional] 

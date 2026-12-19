@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Enable** | **bool** |  | 
+**Enable** | **bool** | Whether IGMP proxy is enabled. | 
 **FeatureDescription** | Pointer to [**[]FeatureInfoVO**](FeatureInfoVO.md) | Gateway Feature Description. | [optional] 
 **Version** | **int32** | Version should be one of the following values: 2:v2; 3:v3. | 
 **VirtualWanId** | Pointer to **string** | Virtual WAN ID, can be obtained from &#39;Query virtual WAN list&#39; interface. At least one of the WAN Port IDs or Virtual WAN Port IDs should not be null. | [optional] 

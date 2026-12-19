@@ -4,8 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**Id** | Pointer to **string** | Webhook ID, unified primary ID | [optional] 
 **WebhookEnable** | Pointer to **bool** | Audit or Omada Log Notification Enable for Disable Webhook | [optional] 
-**WebhookId** | Pointer to **string** | Webhook ID | [optional] 
+**WebhookId** | Pointer to **string** | Webhook ID, kept for backward compatibility and equivalent to id. This field will be removed in a future release; use id instead. | [optional] 
 
 ## Methods
 
@@ -25,6 +26,31 @@ will change when the set of required properties is changed
 NewWebhookConfigOpenApiVOWithDefaults instantiates a new WebhookConfigOpenApiVO object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetId
+
+`func (o *WebhookConfigOpenApiVO) GetId() string`
+
+GetId returns the Id field if non-nil, zero value otherwise.
+
+### GetIdOk
+
+`func (o *WebhookConfigOpenApiVO) GetIdOk() (*string, bool)`
+
+GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetId
+
+`func (o *WebhookConfigOpenApiVO) SetId(v string)`
+
+SetId sets Id field to given value.
+
+### HasId
+
+`func (o *WebhookConfigOpenApiVO) HasId() bool`
+
+HasId returns a boolean if a field has been set.
 
 ### GetWebhookEnable
 

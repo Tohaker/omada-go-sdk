@@ -19,9 +19,9 @@ var _ MappedNullable = &VpnServerDetailVO{}
 
 // VpnServerDetailVO struct for VpnServerDetailVO
 type VpnServerDetailVO struct {
-	LDAPSetting *LdapSettingOpenApiVO `json:"LDAPSetting,omitempty"`
 	// Account auth of the VPN, only for server OpenVPN.
 	AccountAuth *bool `json:"accountAuth,omitempty"`
+	// Advanced setting list of the VPN, only for IPSec type.
 	AdvancedSetting *VpnAdvancedSettingOpenApiVO `json:"advancedSetting,omitempty"`
 	// Authentication mode. 0: Local; 1: LDAP.
 	AuthMode *int32 `json:"authMode,omitempty"`
@@ -43,13 +43,15 @@ type VpnServerDetailVO struct {
 	Encryption *int32 `json:"encryption,omitempty"`
 	// Whether to exit when idle.
 	ExitAtIdle *bool `json:"exitAtIdle,omitempty"`
-	// Exit time should be within the range of 5–3600(s). It is required when parameter [exitAtIdle] is true.
+	// Exit time should be within the range of 5–3600(s). It is required when parameter [exitAtIdle] is true. Unit: millisecond.
 	ExitTime *int32 `json:"exitTime,omitempty"`
 	// Gateway Feature Description.
 	FeatureDescription []FeatureInfoVO `json:"featureDescription,omitempty"`
 	// ID of the VPN.
 	Id *string `json:"id,omitempty"`
+	// IP lock config.
 	IpLockSetting *LockSettingOpenApiVO `json:"ipLockSetting,omitempty"`
+	// IP pool of the VPN.
 	IpPool *IPSubnetsVO `json:"ipPool,omitempty"`
 	// The end IP of the IP pool.
 	IpPoolEnd *string `json:"ipPoolEnd,omitempty"`
@@ -59,22 +61,29 @@ type VpnServerDetailVO struct {
 	IpPoolType *int32 `json:"ipPoolType,omitempty"`
 	// The keepalive second of WireGuard peer should be within the range of 0-65535.
 	KeepAlive *int32 `json:"keepAlive,omitempty"`
+	// LDAP profile ID.
 	LdapProfile *string `json:"ldapProfile,omitempty"`
+	// Only for SSL VPN. It is required when parameter [authType] is 2.
+	LdapSetting *LdapSettingOpenApiVO `json:"ldapSetting,omitempty"`
 	// The MTU of WireGuard VPN should be within the range of 576-1440.
 	Mtu *int32 `json:"mtu,omitempty"`
 	// VPN name.
 	Name *string `json:"name,omitempty"`
+	// Name lock config.
 	NameLockSetting *LockSettingOpenApiVO `json:"nameLockSetting,omitempty"`
 	// Network list of the VPN. 
 	NetworkList []string `json:"networkList,omitempty"`
 	// Network type. 0: network list; 1: custom networks.
 	NetworkType *int32 `json:"networkType,omitempty"`
+	// Enable the OpenVPN High Performance Mode. The High Performance Mode only supports OpenVPN connections using DATA_V2 packets. Devices supporting only DATA_V1 packets cannot use this feature.
+	OpenVpnDco *bool `json:"openVpnDco,omitempty"`
 	// Pre-shared key of the VPN.
 	PreSharedKey *string `json:"preSharedKey,omitempty"`
 	// The private key of WireGuard VPN must have 44 character of base64 and end with '='.
 	PrivateKey *string `json:"privateKey,omitempty"`
 	// The public key of WireGuard VPN must have 44 character of base64 and end with '='.
 	PublicKey *string `json:"publicKey,omitempty"`
+	// It is required when parameter [authType] is 1.
 	RadiusSetting *RadiusAuthSettingOpenApiVO `json:"radiusSetting,omitempty"`
 	// Remote IP of the VPN.
 	RemoteIp *string `json:"remoteIp,omitempty"`
@@ -111,38 +120,6 @@ func NewVpnServerDetailVO() *VpnServerDetailVO {
 func NewVpnServerDetailVOWithDefaults() *VpnServerDetailVO {
 	this := VpnServerDetailVO{}
 	return &this
-}
-
-// GetLDAPSetting returns the LDAPSetting field value if set, zero value otherwise.
-func (o *VpnServerDetailVO) GetLDAPSetting() LdapSettingOpenApiVO {
-	if o == nil || IsNil(o.LDAPSetting) {
-		var ret LdapSettingOpenApiVO
-		return ret
-	}
-	return *o.LDAPSetting
-}
-
-// GetLDAPSettingOk returns a tuple with the LDAPSetting field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *VpnServerDetailVO) GetLDAPSettingOk() (*LdapSettingOpenApiVO, bool) {
-	if o == nil || IsNil(o.LDAPSetting) {
-		return nil, false
-	}
-	return o.LDAPSetting, true
-}
-
-// HasLDAPSetting returns a boolean if a field has been set.
-func (o *VpnServerDetailVO) HasLDAPSetting() bool {
-	if o != nil && !IsNil(o.LDAPSetting) {
-		return true
-	}
-
-	return false
-}
-
-// SetLDAPSetting gets a reference to the given LdapSettingOpenApiVO and assigns it to the LDAPSetting field.
-func (o *VpnServerDetailVO) SetLDAPSetting(v LdapSettingOpenApiVO) {
-	o.LDAPSetting = &v
 }
 
 // GetAccountAuth returns the AccountAuth field value if set, zero value otherwise.
@@ -849,6 +826,38 @@ func (o *VpnServerDetailVO) SetLdapProfile(v string) {
 	o.LdapProfile = &v
 }
 
+// GetLdapSetting returns the LdapSetting field value if set, zero value otherwise.
+func (o *VpnServerDetailVO) GetLdapSetting() LdapSettingOpenApiVO {
+	if o == nil || IsNil(o.LdapSetting) {
+		var ret LdapSettingOpenApiVO
+		return ret
+	}
+	return *o.LdapSetting
+}
+
+// GetLdapSettingOk returns a tuple with the LdapSetting field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *VpnServerDetailVO) GetLdapSettingOk() (*LdapSettingOpenApiVO, bool) {
+	if o == nil || IsNil(o.LdapSetting) {
+		return nil, false
+	}
+	return o.LdapSetting, true
+}
+
+// HasLdapSetting returns a boolean if a field has been set.
+func (o *VpnServerDetailVO) HasLdapSetting() bool {
+	if o != nil && !IsNil(o.LdapSetting) {
+		return true
+	}
+
+	return false
+}
+
+// SetLdapSetting gets a reference to the given LdapSettingOpenApiVO and assigns it to the LdapSetting field.
+func (o *VpnServerDetailVO) SetLdapSetting(v LdapSettingOpenApiVO) {
+	o.LdapSetting = &v
+}
+
 // GetMtu returns the Mtu field value if set, zero value otherwise.
 func (o *VpnServerDetailVO) GetMtu() int32 {
 	if o == nil || IsNil(o.Mtu) {
@@ -1007,6 +1016,38 @@ func (o *VpnServerDetailVO) HasNetworkType() bool {
 // SetNetworkType gets a reference to the given int32 and assigns it to the NetworkType field.
 func (o *VpnServerDetailVO) SetNetworkType(v int32) {
 	o.NetworkType = &v
+}
+
+// GetOpenVpnDco returns the OpenVpnDco field value if set, zero value otherwise.
+func (o *VpnServerDetailVO) GetOpenVpnDco() bool {
+	if o == nil || IsNil(o.OpenVpnDco) {
+		var ret bool
+		return ret
+	}
+	return *o.OpenVpnDco
+}
+
+// GetOpenVpnDcoOk returns a tuple with the OpenVpnDco field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *VpnServerDetailVO) GetOpenVpnDcoOk() (*bool, bool) {
+	if o == nil || IsNil(o.OpenVpnDco) {
+		return nil, false
+	}
+	return o.OpenVpnDco, true
+}
+
+// HasOpenVpnDco returns a boolean if a field has been set.
+func (o *VpnServerDetailVO) HasOpenVpnDco() bool {
+	if o != nil && !IsNil(o.OpenVpnDco) {
+		return true
+	}
+
+	return false
+}
+
+// SetOpenVpnDco gets a reference to the given bool and assigns it to the OpenVpnDco field.
+func (o *VpnServerDetailVO) SetOpenVpnDco(v bool) {
+	o.OpenVpnDco = &v
 }
 
 // GetPreSharedKey returns the PreSharedKey field value if set, zero value otherwise.
@@ -1435,9 +1476,6 @@ func (o VpnServerDetailVO) MarshalJSON() ([]byte, error) {
 
 func (o VpnServerDetailVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.LDAPSetting) {
-		toSerialize["LDAPSetting"] = o.LDAPSetting
-	}
 	if !IsNil(o.AccountAuth) {
 		toSerialize["accountAuth"] = o.AccountAuth
 	}
@@ -1504,6 +1542,9 @@ func (o VpnServerDetailVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.LdapProfile) {
 		toSerialize["ldapProfile"] = o.LdapProfile
 	}
+	if !IsNil(o.LdapSetting) {
+		toSerialize["ldapSetting"] = o.LdapSetting
+	}
 	if !IsNil(o.Mtu) {
 		toSerialize["mtu"] = o.Mtu
 	}
@@ -1518,6 +1559,9 @@ func (o VpnServerDetailVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.NetworkType) {
 		toSerialize["networkType"] = o.NetworkType
+	}
+	if !IsNil(o.OpenVpnDco) {
+		toSerialize["openVpnDco"] = o.OpenVpnDco
 	}
 	if !IsNil(o.PreSharedKey) {
 		toSerialize["preSharedKey"] = o.PreSharedKey

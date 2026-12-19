@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ChannelLimit** | Pointer to [**ChannelLimitSettingVO**](ChannelLimitSettingVO.md) |  | [optional] 
+**ChannelLimit** | Pointer to [**ChannelLimitSettingVO**](ChannelLimitSettingVO.md) | Site channel limit. | [optional] 
 
 ## Methods
 

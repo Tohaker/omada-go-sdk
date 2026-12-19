@@ -25,6 +25,8 @@ type Dot1xSwitchInfoOpenApiVO struct {
 	AddedInAdvanced *bool `json:"addedInAdvanced,omitempty"`
 	// Auth VRF ID
 	AuthVrfId *string `json:"authVrfId,omitempty"`
+	// List of ports using both 802.1X and MAB authentication (perform 802.1X first, and perform MAB after 802.1X fails), corresponding to ports whose authType is 3.
+	HybridAuthPorts []int32 `json:"hybridAuthPorts,omitempty"`
 	// Switch MAC address
 	Mac *string `json:"mac,omitempty"`
 	// Switch model
@@ -35,12 +37,16 @@ type Dot1xSwitchInfoOpenApiVO struct {
 	PortConfigured *bool `json:"portConfigured,omitempty"`
 	// Switch port information
 	Ports []Dot1xPortInfoOpenApiVO `json:"ports,omitempty"`
+	// List of ports that support single MAB Authentication.
+	SingleMabAuthPorts []int32 `json:"singleMabAuthPorts,omitempty"`
 	// Device status
 	Status *string `json:"status,omitempty"`
 	// Device status category, 0: Disconnected, 1: Connected, 2: Pending,3: Heartbeat Missed, 4: Isolated
 	StatusCategory *int32 `json:"statusCategory,omitempty"`
 	// Whether the switch supports single MAB Authentication.If not supported, it will not take effect when configuring single MAB authentication for the port of the switch.
 	SupportSingleMabAuth *bool `json:"supportSingleMabAuth,omitempty"`
+	// Whether the switch supports enabling both Mac-based and VLAN assignment simultaneously.
+	SupportVlanAssignmentByMac *bool `json:"supportVlanAssignmentByMac,omitempty"`
 	// Whether the switch supports VRF
 	SupportVrf *bool `json:"supportVrf,omitempty"`
 	// Switch firmwareVersion
@@ -158,6 +164,38 @@ func (o *Dot1xSwitchInfoOpenApiVO) HasAuthVrfId() bool {
 // SetAuthVrfId gets a reference to the given string and assigns it to the AuthVrfId field.
 func (o *Dot1xSwitchInfoOpenApiVO) SetAuthVrfId(v string) {
 	o.AuthVrfId = &v
+}
+
+// GetHybridAuthPorts returns the HybridAuthPorts field value if set, zero value otherwise.
+func (o *Dot1xSwitchInfoOpenApiVO) GetHybridAuthPorts() []int32 {
+	if o == nil || IsNil(o.HybridAuthPorts) {
+		var ret []int32
+		return ret
+	}
+	return o.HybridAuthPorts
+}
+
+// GetHybridAuthPortsOk returns a tuple with the HybridAuthPorts field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Dot1xSwitchInfoOpenApiVO) GetHybridAuthPortsOk() ([]int32, bool) {
+	if o == nil || IsNil(o.HybridAuthPorts) {
+		return nil, false
+	}
+	return o.HybridAuthPorts, true
+}
+
+// HasHybridAuthPorts returns a boolean if a field has been set.
+func (o *Dot1xSwitchInfoOpenApiVO) HasHybridAuthPorts() bool {
+	if o != nil && !IsNil(o.HybridAuthPorts) {
+		return true
+	}
+
+	return false
+}
+
+// SetHybridAuthPorts gets a reference to the given []int32 and assigns it to the HybridAuthPorts field.
+func (o *Dot1xSwitchInfoOpenApiVO) SetHybridAuthPorts(v []int32) {
+	o.HybridAuthPorts = v
 }
 
 // GetMac returns the Mac field value if set, zero value otherwise.
@@ -320,6 +358,38 @@ func (o *Dot1xSwitchInfoOpenApiVO) SetPorts(v []Dot1xPortInfoOpenApiVO) {
 	o.Ports = v
 }
 
+// GetSingleMabAuthPorts returns the SingleMabAuthPorts field value if set, zero value otherwise.
+func (o *Dot1xSwitchInfoOpenApiVO) GetSingleMabAuthPorts() []int32 {
+	if o == nil || IsNil(o.SingleMabAuthPorts) {
+		var ret []int32
+		return ret
+	}
+	return o.SingleMabAuthPorts
+}
+
+// GetSingleMabAuthPortsOk returns a tuple with the SingleMabAuthPorts field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Dot1xSwitchInfoOpenApiVO) GetSingleMabAuthPortsOk() ([]int32, bool) {
+	if o == nil || IsNil(o.SingleMabAuthPorts) {
+		return nil, false
+	}
+	return o.SingleMabAuthPorts, true
+}
+
+// HasSingleMabAuthPorts returns a boolean if a field has been set.
+func (o *Dot1xSwitchInfoOpenApiVO) HasSingleMabAuthPorts() bool {
+	if o != nil && !IsNil(o.SingleMabAuthPorts) {
+		return true
+	}
+
+	return false
+}
+
+// SetSingleMabAuthPorts gets a reference to the given []int32 and assigns it to the SingleMabAuthPorts field.
+func (o *Dot1xSwitchInfoOpenApiVO) SetSingleMabAuthPorts(v []int32) {
+	o.SingleMabAuthPorts = v
+}
+
 // GetStatus returns the Status field value if set, zero value otherwise.
 func (o *Dot1xSwitchInfoOpenApiVO) GetStatus() string {
 	if o == nil || IsNil(o.Status) {
@@ -416,6 +486,38 @@ func (o *Dot1xSwitchInfoOpenApiVO) SetSupportSingleMabAuth(v bool) {
 	o.SupportSingleMabAuth = &v
 }
 
+// GetSupportVlanAssignmentByMac returns the SupportVlanAssignmentByMac field value if set, zero value otherwise.
+func (o *Dot1xSwitchInfoOpenApiVO) GetSupportVlanAssignmentByMac() bool {
+	if o == nil || IsNil(o.SupportVlanAssignmentByMac) {
+		var ret bool
+		return ret
+	}
+	return *o.SupportVlanAssignmentByMac
+}
+
+// GetSupportVlanAssignmentByMacOk returns a tuple with the SupportVlanAssignmentByMac field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Dot1xSwitchInfoOpenApiVO) GetSupportVlanAssignmentByMacOk() (*bool, bool) {
+	if o == nil || IsNil(o.SupportVlanAssignmentByMac) {
+		return nil, false
+	}
+	return o.SupportVlanAssignmentByMac, true
+}
+
+// HasSupportVlanAssignmentByMac returns a boolean if a field has been set.
+func (o *Dot1xSwitchInfoOpenApiVO) HasSupportVlanAssignmentByMac() bool {
+	if o != nil && !IsNil(o.SupportVlanAssignmentByMac) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportVlanAssignmentByMac gets a reference to the given bool and assigns it to the SupportVlanAssignmentByMac field.
+func (o *Dot1xSwitchInfoOpenApiVO) SetSupportVlanAssignmentByMac(v bool) {
+	o.SupportVlanAssignmentByMac = &v
+}
+
 // GetSupportVrf returns the SupportVrf field value if set, zero value otherwise.
 func (o *Dot1xSwitchInfoOpenApiVO) GetSupportVrf() bool {
 	if o == nil || IsNil(o.SupportVrf) {
@@ -499,6 +601,9 @@ func (o Dot1xSwitchInfoOpenApiVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.AuthVrfId) {
 		toSerialize["authVrfId"] = o.AuthVrfId
 	}
+	if !IsNil(o.HybridAuthPorts) {
+		toSerialize["hybridAuthPorts"] = o.HybridAuthPorts
+	}
 	if !IsNil(o.Mac) {
 		toSerialize["mac"] = o.Mac
 	}
@@ -514,6 +619,9 @@ func (o Dot1xSwitchInfoOpenApiVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Ports) {
 		toSerialize["ports"] = o.Ports
 	}
+	if !IsNil(o.SingleMabAuthPorts) {
+		toSerialize["singleMabAuthPorts"] = o.SingleMabAuthPorts
+	}
 	if !IsNil(o.Status) {
 		toSerialize["status"] = o.Status
 	}
@@ -522,6 +630,9 @@ func (o Dot1xSwitchInfoOpenApiVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.SupportSingleMabAuth) {
 		toSerialize["supportSingleMabAuth"] = o.SupportSingleMabAuth
+	}
+	if !IsNil(o.SupportVlanAssignmentByMac) {
+		toSerialize["supportVlanAssignmentByMac"] = o.SupportVlanAssignmentByMac
 	}
 	if !IsNil(o.SupportVrf) {
 		toSerialize["supportVrf"] = o.SupportVrf

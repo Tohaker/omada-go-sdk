@@ -20,7 +20,7 @@ var _ MappedNullable = &DeleteGlobalThreatOpenApiVO{}
 // DeleteGlobalThreatOpenApiVO struct for DeleteGlobalThreatOpenApiVO
 type DeleteGlobalThreatOpenApiVO struct {
 	// The global view needs to pass in a site ID.
-	ThreatId []SiteTimeIdOpenApiVO `json:"threatId,omitempty"`
+	ThreatIds []SiteTimeIdOpenApiVO `json:"threatIds,omitempty"`
 }
 
 // NewDeleteGlobalThreatOpenApiVO instantiates a new DeleteGlobalThreatOpenApiVO object
@@ -40,36 +40,36 @@ func NewDeleteGlobalThreatOpenApiVOWithDefaults() *DeleteGlobalThreatOpenApiVO {
 	return &this
 }
 
-// GetThreatId returns the ThreatId field value if set, zero value otherwise.
-func (o *DeleteGlobalThreatOpenApiVO) GetThreatId() []SiteTimeIdOpenApiVO {
-	if o == nil || IsNil(o.ThreatId) {
+// GetThreatIds returns the ThreatIds field value if set, zero value otherwise.
+func (o *DeleteGlobalThreatOpenApiVO) GetThreatIds() []SiteTimeIdOpenApiVO {
+	if o == nil || IsNil(o.ThreatIds) {
 		var ret []SiteTimeIdOpenApiVO
 		return ret
 	}
-	return o.ThreatId
+	return o.ThreatIds
 }
 
-// GetThreatIdOk returns a tuple with the ThreatId field value if set, nil otherwise
+// GetThreatIdsOk returns a tuple with the ThreatIds field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *DeleteGlobalThreatOpenApiVO) GetThreatIdOk() ([]SiteTimeIdOpenApiVO, bool) {
-	if o == nil || IsNil(o.ThreatId) {
+func (o *DeleteGlobalThreatOpenApiVO) GetThreatIdsOk() ([]SiteTimeIdOpenApiVO, bool) {
+	if o == nil || IsNil(o.ThreatIds) {
 		return nil, false
 	}
-	return o.ThreatId, true
+	return o.ThreatIds, true
 }
 
-// HasThreatId returns a boolean if a field has been set.
-func (o *DeleteGlobalThreatOpenApiVO) HasThreatId() bool {
-	if o != nil && !IsNil(o.ThreatId) {
+// HasThreatIds returns a boolean if a field has been set.
+func (o *DeleteGlobalThreatOpenApiVO) HasThreatIds() bool {
+	if o != nil && !IsNil(o.ThreatIds) {
 		return true
 	}
 
 	return false
 }
 
-// SetThreatId gets a reference to the given []SiteTimeIdOpenApiVO and assigns it to the ThreatId field.
-func (o *DeleteGlobalThreatOpenApiVO) SetThreatId(v []SiteTimeIdOpenApiVO) {
-	o.ThreatId = v
+// SetThreatIds gets a reference to the given []SiteTimeIdOpenApiVO and assigns it to the ThreatIds field.
+func (o *DeleteGlobalThreatOpenApiVO) SetThreatIds(v []SiteTimeIdOpenApiVO) {
+	o.ThreatIds = v
 }
 
 func (o DeleteGlobalThreatOpenApiVO) MarshalJSON() ([]byte, error) {
@@ -82,8 +82,8 @@ func (o DeleteGlobalThreatOpenApiVO) MarshalJSON() ([]byte, error) {
 
 func (o DeleteGlobalThreatOpenApiVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.ThreatId) {
-		toSerialize["threatId"] = o.ThreatId
+	if !IsNil(o.ThreatIds) {
+		toSerialize["threatIds"] = o.ThreatIds
 	}
 	return toSerialize, nil
 }

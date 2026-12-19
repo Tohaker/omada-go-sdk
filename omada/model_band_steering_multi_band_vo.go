@@ -19,9 +19,9 @@ import (
 // checks if the BandSteeringMultiBandVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &BandSteeringMultiBandVO{}
 
-// BandSteeringMultiBandVO Site band steering.
+// BandSteeringMultiBandVO struct for BandSteeringMultiBandVO
 type BandSteeringMultiBandVO struct {
-	// Mode should be a value as follows: 0: Disable; 1: Prefer 5GHz/6GHz; 2: Balance
+	// Mode should be a value as follows: 0: Disable; 1: Prefer 5 GHz/6 GHz; 2: Balance. Required.
 	Mode int32 `json:"mode"`
 }
 

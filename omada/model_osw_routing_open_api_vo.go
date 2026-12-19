@@ -25,6 +25,8 @@ type OswRoutingOpenApiVO struct {
 	DestinationIp *string `json:"destinationIp,omitempty"`
 	// Distance.
 	Distance *int32 `json:"distance,omitempty"`
+	// Routing ID.
+	Id *int32 `json:"id,omitempty"`
 	// Interface Name
 	InterfaceName []string `json:"interfaceName,omitempty"`
 	// Switch Mac.
@@ -44,7 +46,8 @@ type OswRoutingOpenApiVO struct {
 	// Destination IP list.
 	// Deprecated
 	OswDestinationIps []string `json:"oswDestinationIps,omitempty"`
-	StackMsg *StackMsgOpenApiVO `json:"stackMsg,omitempty"`
+	// The information of the stack to which it belongs.
+	StackMsgOpenApiVO *StackMsgOpenApiVO `json:"stackMsgOpenApiVO,omitempty"`
 	// Type
 	Type *string `json:"type,omitempty"`
 }
@@ -160,6 +163,38 @@ func (o *OswRoutingOpenApiVO) HasDistance() bool {
 // SetDistance gets a reference to the given int32 and assigns it to the Distance field.
 func (o *OswRoutingOpenApiVO) SetDistance(v int32) {
 	o.Distance = &v
+}
+
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *OswRoutingOpenApiVO) GetId() int32 {
+	if o == nil || IsNil(o.Id) {
+		var ret int32
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswRoutingOpenApiVO) GetIdOk() (*int32, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *OswRoutingOpenApiVO) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given int32 and assigns it to the Id field.
+func (o *OswRoutingOpenApiVO) SetId(v int32) {
+	o.Id = &v
 }
 
 // GetInterfaceName returns the InterfaceName field value if set, zero value otherwise.
@@ -453,36 +488,36 @@ func (o *OswRoutingOpenApiVO) SetOswDestinationIps(v []string) {
 	o.OswDestinationIps = v
 }
 
-// GetStackMsg returns the StackMsg field value if set, zero value otherwise.
-func (o *OswRoutingOpenApiVO) GetStackMsg() StackMsgOpenApiVO {
-	if o == nil || IsNil(o.StackMsg) {
+// GetStackMsgOpenApiVO returns the StackMsgOpenApiVO field value if set, zero value otherwise.
+func (o *OswRoutingOpenApiVO) GetStackMsgOpenApiVO() StackMsgOpenApiVO {
+	if o == nil || IsNil(o.StackMsgOpenApiVO) {
 		var ret StackMsgOpenApiVO
 		return ret
 	}
-	return *o.StackMsg
+	return *o.StackMsgOpenApiVO
 }
 
-// GetStackMsgOk returns a tuple with the StackMsg field value if set, nil otherwise
+// GetStackMsgOpenApiVOOk returns a tuple with the StackMsgOpenApiVO field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *OswRoutingOpenApiVO) GetStackMsgOk() (*StackMsgOpenApiVO, bool) {
-	if o == nil || IsNil(o.StackMsg) {
+func (o *OswRoutingOpenApiVO) GetStackMsgOpenApiVOOk() (*StackMsgOpenApiVO, bool) {
+	if o == nil || IsNil(o.StackMsgOpenApiVO) {
 		return nil, false
 	}
-	return o.StackMsg, true
+	return o.StackMsgOpenApiVO, true
 }
 
-// HasStackMsg returns a boolean if a field has been set.
-func (o *OswRoutingOpenApiVO) HasStackMsg() bool {
-	if o != nil && !IsNil(o.StackMsg) {
+// HasStackMsgOpenApiVO returns a boolean if a field has been set.
+func (o *OswRoutingOpenApiVO) HasStackMsgOpenApiVO() bool {
+	if o != nil && !IsNil(o.StackMsgOpenApiVO) {
 		return true
 	}
 
 	return false
 }
 
-// SetStackMsg gets a reference to the given StackMsgOpenApiVO and assigns it to the StackMsg field.
-func (o *OswRoutingOpenApiVO) SetStackMsg(v StackMsgOpenApiVO) {
-	o.StackMsg = &v
+// SetStackMsgOpenApiVO gets a reference to the given StackMsgOpenApiVO and assigns it to the StackMsgOpenApiVO field.
+func (o *OswRoutingOpenApiVO) SetStackMsgOpenApiVO(v StackMsgOpenApiVO) {
+	o.StackMsgOpenApiVO = &v
 }
 
 // GetType returns the Type field value if set, zero value otherwise.
@@ -536,6 +571,9 @@ func (o OswRoutingOpenApiVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Distance) {
 		toSerialize["distance"] = o.Distance
 	}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
+	}
 	if !IsNil(o.InterfaceName) {
 		toSerialize["interfaceName"] = o.InterfaceName
 	}
@@ -563,8 +601,8 @@ func (o OswRoutingOpenApiVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.OswDestinationIps) {
 		toSerialize["oswDestinationIps"] = o.OswDestinationIps
 	}
-	if !IsNil(o.StackMsg) {
-		toSerialize["stackMsg"] = o.StackMsg
+	if !IsNil(o.StackMsgOpenApiVO) {
+		toSerialize["stackMsgOpenApiVO"] = o.StackMsgOpenApiVO
 	}
 	if !IsNil(o.Type) {
 		toSerialize["type"] = o.Type

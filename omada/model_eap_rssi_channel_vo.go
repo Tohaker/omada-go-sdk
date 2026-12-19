@@ -19,16 +19,27 @@ var _ MappedNullable = &EapRssiChannelVO{}
 
 // EapRssiChannelVO struct for EapRssiChannelVO
 type EapRssiChannelVO struct {
+	// Number of clients connected to this EAP.
 	ClientsCount *int32 `json:"clientsCount,omitempty"`
+	// EAP health score.
 	HealthScore *int32 `json:"healthScore,omitempty"`
+	// EAP MAC address, returned in the MAC display format configured for the system.
 	Mac *string `json:"mac,omitempty"`
+	// EAP device model.
 	Model *string `json:"model,omitempty"`
+	// EAP model version.
 	ModelVersion *string `json:"modelVersion,omitempty"`
+	// EAP name.
 	Name *string `json:"name,omitempty"`
+	// EAP wireless received signal strength RSSI, in dBm.
 	Rssi *int32 `json:"rssi,omitempty"`
+	// EAP wireless signal level.
 	SignalLevel *int32 `json:"signalLevel,omitempty"`
+	// Total traffic of EAP clients, in bytes.
 	Traffic *int64 `json:"traffic,omitempty"`
+	// Percentage of EAP client traffic among total traffic.
 	TrafficPercent *int32 `json:"trafficPercent,omitempty"`
+	// EAP device type.
 	Type *string `json:"type,omitempty"`
 }
 

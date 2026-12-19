@@ -21,9 +21,15 @@ var _ MappedNullable = &VlanOuiModeVO{}
 
 // VlanOuiModeVO struct for VlanOuiModeVO
 type VlanOuiModeVO struct {
+	// The name of the network.
+	NetworkName *string `json:"networkName,omitempty"`
+	// The ID of the OUI profile used by the rule.
 	OuiProfileId string `json:"ouiProfileId"`
+	// The name of the OUI profile used by the rule.
 	OuiProfileName *string `json:"ouiProfileName,omitempty"`
+	// The priority of the OUI-based VLAN. It should be within the range of 0-7.
 	Priority int32 `json:"priority"`
+	// The VLAN ID of the rule. It should be within the range of 1-4094.
 	VlanId int32 `json:"vlanId"`
 }
 
@@ -47,6 +53,38 @@ func NewVlanOuiModeVO(ouiProfileId string, priority int32, vlanId int32) *VlanOu
 func NewVlanOuiModeVOWithDefaults() *VlanOuiModeVO {
 	this := VlanOuiModeVO{}
 	return &this
+}
+
+// GetNetworkName returns the NetworkName field value if set, zero value otherwise.
+func (o *VlanOuiModeVO) GetNetworkName() string {
+	if o == nil || IsNil(o.NetworkName) {
+		var ret string
+		return ret
+	}
+	return *o.NetworkName
+}
+
+// GetNetworkNameOk returns a tuple with the NetworkName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *VlanOuiModeVO) GetNetworkNameOk() (*string, bool) {
+	if o == nil || IsNil(o.NetworkName) {
+		return nil, false
+	}
+	return o.NetworkName, true
+}
+
+// HasNetworkName returns a boolean if a field has been set.
+func (o *VlanOuiModeVO) HasNetworkName() bool {
+	if o != nil && !IsNil(o.NetworkName) {
+		return true
+	}
+
+	return false
+}
+
+// SetNetworkName gets a reference to the given string and assigns it to the NetworkName field.
+func (o *VlanOuiModeVO) SetNetworkName(v string) {
+	o.NetworkName = &v
 }
 
 // GetOuiProfileId returns the OuiProfileId field value
@@ -163,6 +201,9 @@ func (o VlanOuiModeVO) MarshalJSON() ([]byte, error) {
 
 func (o VlanOuiModeVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.NetworkName) {
+		toSerialize["networkName"] = o.NetworkName
+	}
 	toSerialize["ouiProfileId"] = o.OuiProfileId
 	if !IsNil(o.OuiProfileName) {
 		toSerialize["ouiProfileName"] = o.OuiProfileName

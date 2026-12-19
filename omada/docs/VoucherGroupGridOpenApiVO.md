@@ -6,8 +6,9 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ApplyToAllPortals** | Pointer to **bool** | Is the voucher effective for all portals, including all newly created portals | [optional] 
 **CreatedTime** | Pointer to **int64** | Create timestamp for the voucher group, unit: millisecond | [optional] 
-**CreatorName** | Pointer to **string** | Role of the creator of the voucher group | [optional] 
-**Currency** | Pointer to **string** | Currency Short Code of voucher. For the values of Currency Short Code, refer to section 5.4.2 of the Open API Access Guide. | [optional] 
+**CreatorName** | Pointer to **string** | Username of the creator of the voucher group | [optional] 
+**CreatorRole** | Pointer to **string** | Role of the creator of the voucher group | [optional] 
+**Currency** | Pointer to **string** | Currency Short Code of voucher. For the values of Currency Short Code, refer to section 7.4.1 of the OpenAPI Access Guide. | [optional] 
 **CurrentPage** | Pointer to **int32** | Current page number | [optional] 
 **CurrentSize** | Pointer to **int32** | Number of entries per page | [optional] 
 **Data** | Pointer to [**[]SimpleVoucherOpenApiVO**](SimpleVoucherOpenApiVO.md) | Voucher pagination data of the voucher group | [optional] 
@@ -25,9 +26,9 @@ Name | Type | Description | Notes
 **Name** | Pointer to **string** | Voucher group ID | [optional] 
 **PortalNames** | Pointer to **[]string** | Bound portal name list | [optional] 
 **PrintComments** | Pointer to **string** | Print comments of the voucher group | [optional] 
-**RateLimit** | Pointer to [**RateLimitOpenApiVO**](RateLimitOpenApiVO.md) |  | [optional] 
-**Schedule** | Pointer to [**VoucherScheduleOpenApiVO**](VoucherScheduleOpenApiVO.md) |  | [optional] 
-**StatisticsCount** | Pointer to [**StatisticsCountOpenApiVO**](StatisticsCountOpenApiVO.md) |  | [optional] 
+**RateLimit** | Pointer to [**RateLimitOpenApiVO**](RateLimitOpenApiVO.md) | Rate limit configuring. | [optional] 
+**Schedule** | Pointer to [**VoucherScheduleOpenApiVO**](VoucherScheduleOpenApiVO.md) | Specified time period that voucher can be used. When parameter [validityType] is 2, parameter [schedule] is required | [optional] 
+**StatisticsCount** | Pointer to [**StatisticsCountOpenApiVO**](StatisticsCountOpenApiVO.md) | Represents the quantity of statistics for the voucher group, unaffected by search | [optional] 
 **TimingType** | Pointer to **int32** | The timing type of the voucher. It should be a value as follows: 0: Timing by time, clients can use vouchers for specified time duration. 1: Timing by usage, clients can use vouchers for the duration of actual usage | [optional] 
 **TotalAmount** | Pointer to **string** | Total voucher amount of the voucher group, unaffected by search | [optional] 
 **TotalCount** | Pointer to **int32** | Total voucher counts of the voucher group, affected by search | [optional] 
@@ -41,7 +42,7 @@ Name | Type | Description | Notes
 **UsedAmount** | Pointer to **string** | Used voucher amount of the voucher group, unaffected by search | [optional] 
 **UsedCount** | Pointer to **int32** | Used voucher counts of the voucher group, affected by search | [optional] 
 **ValidityType** | Pointer to **int32** | The validity type of the voucher. It should be a value as follows: 0: Voucher can be used at any time, parameter [effectiveTime], [expirationTime] and [schedule] should be null. 1: Voucher can be used between the effective time and expiration time, parameter [effectiveTime] and [expirationTime] should not be null, parameter [schedule] should be null. 2: Voucher can be used within a specified time period by schedule, parameter [effectiveTime] and [expirationTime] should be null, parameter [schedule] should not be null | [optional] 
-**VoucherPattern** | Pointer to [**VoucherPatternOpenApiVO**](VoucherPatternOpenApiVO.md) |  | [optional] 
+**VoucherPattern** | Pointer to [**VoucherPatternOpenApiVO**](VoucherPatternOpenApiVO.md) | Voucher pattern  | [optional] 
 
 ## Methods
 
@@ -136,6 +137,31 @@ SetCreatorName sets CreatorName field to given value.
 `func (o *VoucherGroupGridOpenApiVO) HasCreatorName() bool`
 
 HasCreatorName returns a boolean if a field has been set.
+
+### GetCreatorRole
+
+`func (o *VoucherGroupGridOpenApiVO) GetCreatorRole() string`
+
+GetCreatorRole returns the CreatorRole field if non-nil, zero value otherwise.
+
+### GetCreatorRoleOk
+
+`func (o *VoucherGroupGridOpenApiVO) GetCreatorRoleOk() (*string, bool)`
+
+GetCreatorRoleOk returns a tuple with the CreatorRole field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCreatorRole
+
+`func (o *VoucherGroupGridOpenApiVO) SetCreatorRole(v string)`
+
+SetCreatorRole sets CreatorRole field to given value.
+
+### HasCreatorRole
+
+`func (o *VoucherGroupGridOpenApiVO) HasCreatorRole() bool`
+
+HasCreatorRole returns a boolean if a field has been set.
 
 ### GetCurrency
 

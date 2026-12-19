@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Enable** | Pointer to **bool** | Whether to enable DNS Cache. Options: &#39;true&#39; or &#39;false&#39;. | [optional] 
-**Ttl** | Pointer to **int32** | TTL should be within the range of 1 or 86400. | [optional] 
+**Ttl** | Pointer to **int32** | TTL should be within the range of 1-86400. | [optional] 
 
 ## Methods
 

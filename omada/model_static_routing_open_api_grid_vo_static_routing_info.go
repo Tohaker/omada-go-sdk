@@ -23,6 +23,7 @@ type StaticRoutingOpenApiGridVOStaticRoutingInfo struct {
 	CurrentPage *int32 `json:"currentPage,omitempty"`
 	// Number of entries per page.
 	CurrentSize *int32 `json:"currentSize,omitempty"`
+	// Items on the current page.
 	Data []StaticRoutingInfo `json:"data,omitempty"`
 	// Whether this feature is supported for the DS-Lite or Map-E WAN connection types.
 	SupportByDsLiteAndMapE *bool `json:"supportByDsLiteAndMapE,omitempty"`

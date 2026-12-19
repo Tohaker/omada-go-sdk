@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Enable** | Pointer to **bool** |  | [optional] 
-**PortId** | Pointer to **int32** |  | [optional] 
-**PortName** | Pointer to **string** |  | [optional] 
+**Enable** | Pointer to **bool** | Enable or disable PoE power supply for the port. | [optional] 
+**PortId** | Pointer to **int32** | Port Id. | [optional] 
+**PortName** | Pointer to **string** | Port name. | [optional] 
 
 ## Methods
 

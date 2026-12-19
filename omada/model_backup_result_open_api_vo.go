@@ -19,6 +19,10 @@ var _ MappedNullable = &BackupResultOpenApiVO{}
 
 // BackupResultOpenApiVO struct for BackupResultOpenApiVO
 type BackupResultOpenApiVO struct {
+	// Backup type should be a value as follows: backup 、autobackup、support
+	BackupType *string `json:"backupType,omitempty"`
+	// Backup percent.
+	Percent *int32 `json:"percent,omitempty"`
 	// Backup status should be a value as follows: 0: finished or init; 1: backup running.
 	Status *int32 `json:"status,omitempty"`
 }
@@ -38,6 +42,70 @@ func NewBackupResultOpenApiVO() *BackupResultOpenApiVO {
 func NewBackupResultOpenApiVOWithDefaults() *BackupResultOpenApiVO {
 	this := BackupResultOpenApiVO{}
 	return &this
+}
+
+// GetBackupType returns the BackupType field value if set, zero value otherwise.
+func (o *BackupResultOpenApiVO) GetBackupType() string {
+	if o == nil || IsNil(o.BackupType) {
+		var ret string
+		return ret
+	}
+	return *o.BackupType
+}
+
+// GetBackupTypeOk returns a tuple with the BackupType field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *BackupResultOpenApiVO) GetBackupTypeOk() (*string, bool) {
+	if o == nil || IsNil(o.BackupType) {
+		return nil, false
+	}
+	return o.BackupType, true
+}
+
+// HasBackupType returns a boolean if a field has been set.
+func (o *BackupResultOpenApiVO) HasBackupType() bool {
+	if o != nil && !IsNil(o.BackupType) {
+		return true
+	}
+
+	return false
+}
+
+// SetBackupType gets a reference to the given string and assigns it to the BackupType field.
+func (o *BackupResultOpenApiVO) SetBackupType(v string) {
+	o.BackupType = &v
+}
+
+// GetPercent returns the Percent field value if set, zero value otherwise.
+func (o *BackupResultOpenApiVO) GetPercent() int32 {
+	if o == nil || IsNil(o.Percent) {
+		var ret int32
+		return ret
+	}
+	return *o.Percent
+}
+
+// GetPercentOk returns a tuple with the Percent field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *BackupResultOpenApiVO) GetPercentOk() (*int32, bool) {
+	if o == nil || IsNil(o.Percent) {
+		return nil, false
+	}
+	return o.Percent, true
+}
+
+// HasPercent returns a boolean if a field has been set.
+func (o *BackupResultOpenApiVO) HasPercent() bool {
+	if o != nil && !IsNil(o.Percent) {
+		return true
+	}
+
+	return false
+}
+
+// SetPercent gets a reference to the given int32 and assigns it to the Percent field.
+func (o *BackupResultOpenApiVO) SetPercent(v int32) {
+	o.Percent = &v
 }
 
 // GetStatus returns the Status field value if set, zero value otherwise.
@@ -82,6 +150,12 @@ func (o BackupResultOpenApiVO) MarshalJSON() ([]byte, error) {
 
 func (o BackupResultOpenApiVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.BackupType) {
+		toSerialize["backupType"] = o.BackupType
+	}
+	if !IsNil(o.Percent) {
+		toSerialize["percent"] = o.Percent
+	}
 	if !IsNil(o.Status) {
 		toSerialize["status"] = o.Status
 	}

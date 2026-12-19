@@ -37,6 +37,21 @@ func Test_omada_SSLVPNAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test SSLVPNAPIService BatchDeleteLockedSslVpnTunnelV2", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.SSLVPNAPI.BatchDeleteLockedSslVpnTunnelV2(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test SSLVPNAPIService BatchDeleteSslVpnUserGroup", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -45,6 +60,21 @@ func Test_omada_SSLVPNAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.SSLVPNAPI.BatchDeleteSslVpnUserGroup(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test SSLVPNAPIService BatchDeleteSslVpnUserGroupV2", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.SSLVPNAPI.BatchDeleteSslVpnUserGroupV2(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -158,15 +188,15 @@ func Test_omada_SSLVPNAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test SSLVPNAPIService DeleteLockedSslVpnUser", func(t *testing.T) {
+	t.Run("Test SSLVPNAPIService DeleteLockedSslVpnUserByOpenApiV2ByVersionHeader", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
 		var siteId string
-		var id string
+		var lockedUserId string
 
-		resp, httpRes, err := apiClient.SSLVPNAPI.DeleteLockedSslVpnUser(context.Background(), omadacId, siteId, id).Execute()
+		resp, httpRes, err := apiClient.SSLVPNAPI.DeleteLockedSslVpnUserByOpenApiV2ByVersionHeader(context.Background(), omadacId, siteId, lockedUserId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -174,15 +204,15 @@ func Test_omada_SSLVPNAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test SSLVPNAPIService DeleteSslVpnResource", func(t *testing.T) {
+	t.Run("Test SSLVPNAPIService DeleteSslVpnResourceByOpenApiV2ByVersionHeader", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
 		var siteId string
-		var id string
+		var resourceId string
 
-		resp, httpRes, err := apiClient.SSLVPNAPI.DeleteSslVpnResource(context.Background(), omadacId, siteId, id).Execute()
+		resp, httpRes, err := apiClient.SSLVPNAPI.DeleteSslVpnResourceByOpenApiV2ByVersionHeader(context.Background(), omadacId, siteId, resourceId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -190,15 +220,15 @@ func Test_omada_SSLVPNAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test SSLVPNAPIService DeleteSslVpnResourceGroup", func(t *testing.T) {
+	t.Run("Test SSLVPNAPIService DeleteSslVpnResourceGroupByOpenApiV2ByVersionHeader", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
 		var siteId string
-		var id string
+		var resourceGroupId string
 
-		resp, httpRes, err := apiClient.SSLVPNAPI.DeleteSslVpnResourceGroup(context.Background(), omadacId, siteId, id).Execute()
+		resp, httpRes, err := apiClient.SSLVPNAPI.DeleteSslVpnResourceGroupByOpenApiV2ByVersionHeader(context.Background(), omadacId, siteId, resourceGroupId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -212,9 +242,9 @@ func Test_omada_SSLVPNAPIService(t *testing.T) {
 
 		var omadacId string
 		var siteId string
-		var id string
+		var userId string
 
-		resp, httpRes, err := apiClient.SSLVPNAPI.DeleteSslVpnUser(context.Background(), omadacId, siteId, id).Execute()
+		resp, httpRes, err := apiClient.SSLVPNAPI.DeleteSslVpnUser(context.Background(), omadacId, siteId, userId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -222,15 +252,15 @@ func Test_omada_SSLVPNAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test SSLVPNAPIService DeleteSslVpnUserGroup", func(t *testing.T) {
+	t.Run("Test SSLVPNAPIService DeleteSslVpnUserGroupByOpenApiV2ByVersionHeader", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
 		var siteId string
-		var id string
+		var userGroupId string
 
-		resp, httpRes, err := apiClient.SSLVPNAPI.DeleteSslVpnUserGroup(context.Background(), omadacId, siteId, id).Execute()
+		resp, httpRes, err := apiClient.SSLVPNAPI.DeleteSslVpnUserGroupByOpenApiV2ByVersionHeader(context.Background(), omadacId, siteId, userGroupId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -360,6 +390,22 @@ func Test_omada_SSLVPNAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test SSLVPNAPIService GetGridSslVpnUserInGroupV2ByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var userGroupId string
+
+		resp, httpRes, err := apiClient.SSLVPNAPI.GetGridSslVpnUserInGroupV2ByVersionHeader(context.Background(), omadacId, siteId, userGroupId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test SSLVPNAPIService GetLockedSslVpnTunnuels", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -466,15 +512,15 @@ func Test_omada_SSLVPNAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test SSLVPNAPIService ModifyLockedSslVpnUser", func(t *testing.T) {
+	t.Run("Test SSLVPNAPIService ModifyLockedSslVpnUserByOpenApiV2ByVersionHeader", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
 		var siteId string
-		var id string
+		var lockedUserId string
 
-		resp, httpRes, err := apiClient.SSLVPNAPI.ModifyLockedSslVpnUser(context.Background(), omadacId, siteId, id).Execute()
+		resp, httpRes, err := apiClient.SSLVPNAPI.ModifyLockedSslVpnUserByOpenApiV2ByVersionHeader(context.Background(), omadacId, siteId, lockedUserId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -482,15 +528,15 @@ func Test_omada_SSLVPNAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test SSLVPNAPIService ModifySslVpnResource", func(t *testing.T) {
+	t.Run("Test SSLVPNAPIService ModifySslVpnResourceByOpenApiV2ByVersionHeader", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
 		var siteId string
-		var id string
+		var resourceId string
 
-		resp, httpRes, err := apiClient.SSLVPNAPI.ModifySslVpnResource(context.Background(), omadacId, siteId, id).Execute()
+		resp, httpRes, err := apiClient.SSLVPNAPI.ModifySslVpnResourceByOpenApiV2ByVersionHeader(context.Background(), omadacId, siteId, resourceId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -498,15 +544,15 @@ func Test_omada_SSLVPNAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test SSLVPNAPIService ModifySslVpnResourceGroup", func(t *testing.T) {
+	t.Run("Test SSLVPNAPIService ModifySslVpnResourceGroupByOpenApiV2ByVersionHeader", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
 		var siteId string
-		var id string
+		var resourceGroupId string
 
-		resp, httpRes, err := apiClient.SSLVPNAPI.ModifySslVpnResourceGroup(context.Background(), omadacId, siteId, id).Execute()
+		resp, httpRes, err := apiClient.SSLVPNAPI.ModifySslVpnResourceGroupByOpenApiV2ByVersionHeader(context.Background(), omadacId, siteId, resourceGroupId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -535,9 +581,9 @@ func Test_omada_SSLVPNAPIService(t *testing.T) {
 
 		var omadacId string
 		var siteId string
-		var id string
+		var userId string
 
-		resp, httpRes, err := apiClient.SSLVPNAPI.ModifySslVpnUser(context.Background(), omadacId, siteId, id).Execute()
+		resp, httpRes, err := apiClient.SSLVPNAPI.ModifySslVpnUser(context.Background(), omadacId, siteId, userId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -545,15 +591,15 @@ func Test_omada_SSLVPNAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test SSLVPNAPIService ModifySslVpnUserGroup", func(t *testing.T) {
+	t.Run("Test SSLVPNAPIService ModifySslVpnUserGroupByOpenApiV2ByVersionHeader", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
 		var siteId string
-		var id string
+		var userGroupId string
 
-		resp, httpRes, err := apiClient.SSLVPNAPI.ModifySslVpnUserGroup(context.Background(), omadacId, siteId, id).Execute()
+		resp, httpRes, err := apiClient.SSLVPNAPI.ModifySslVpnUserGroupByOpenApiV2ByVersionHeader(context.Background(), omadacId, siteId, userGroupId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

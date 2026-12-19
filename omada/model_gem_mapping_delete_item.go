@@ -19,7 +19,7 @@ import (
 // checks if the GemMappingDeleteItem type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &GemMappingDeleteItem{}
 
-// GemMappingDeleteItem gemMappingList
+// GemMappingDeleteItem struct for GemMappingDeleteItem
 type GemMappingDeleteItem struct {
 	// GemMappingId should be within the range of 1 to 8,and should not be null
 	GemMappingId int32 `json:"gemMappingId"`

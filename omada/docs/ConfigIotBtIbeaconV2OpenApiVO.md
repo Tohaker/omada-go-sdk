@@ -4,20 +4,20 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AdvInterval** | Pointer to **int32** | Advertising interval in milliseconds.(500 by default) | [optional] 
+**AdvInterval** | Pointer to **int32** | Advertising interval in milliseconds (500 by default). Unit: millisecond. It should be within the range of 100–10000. | [optional] 
 **Enable** | Pointer to **bool** | Whether to enable the Bluetooth Advertising setting.(Disable by default) | [optional] 
-**MacList** | **[]string** | List of device MAC addresses bound to this configuration. | 
-**Major** | **string** | The major value of adverting ibeacon packet, indicating a larger group. | 
-**MeasurePower** | Pointer to **int32** | RSSI Calibration Value. The parameter [measurePower] is used to input the RSSI measured at a 1-meter distance from the device, enabling positioning functionality.(-65 by default) | [optional] 
-**Minor** | **string** | The minor value of adverting ibeacon packet, indicating a smaller group. | 
+**MacList** | Pointer to **[]string** | List of device MAC addresses bound to this configuration. Required for custom profile. | [optional] 
+**Major** | **string** | The major value of adverting ibeacon packet, indicating a larger group. It should be 4 hexadecimal digits. | 
+**MeasurePower** | Pointer to **int32** | RSSI Calibration Value. The parameter [measurePower] is used to input the RSSI measured at a 1-meter distance from the device, enabling positioning functionality.(-65 by default). It should be within the range of -97–0. | [optional] 
+**Minor** | **string** | The minor value of adverting ibeacon packet, indicating a smaller group. It should be 4 hexadecimal digits. | 
 **Name** | **string** | The Bluetooth Advertising seting name. The name of built-in entry are not allowed to be modified. | 
-**Uuid** | **string** | The UUID (Universally Unique Identifier) of the advertising ibeacon packet. | 
+**Uuid** | **string** | The UUID (Universally Unique Identifier) of the advertising ibeacon packet. It should be 32 hexadecimal digits. | 
 
 ## Methods
 
 ### NewConfigIotBtIbeaconV2OpenApiVO
 
-`func NewConfigIotBtIbeaconV2OpenApiVO(macList []string, major string, minor string, name string, uuid string, ) *ConfigIotBtIbeaconV2OpenApiVO`
+`func NewConfigIotBtIbeaconV2OpenApiVO(major string, minor string, name string, uuid string, ) *ConfigIotBtIbeaconV2OpenApiVO`
 
 NewConfigIotBtIbeaconV2OpenApiVO instantiates a new ConfigIotBtIbeaconV2OpenApiVO object
 This constructor will assign default values to properties that have it defined,
@@ -101,6 +101,11 @@ and a boolean to check if the value has been set.
 
 SetMacList sets MacList field to given value.
 
+### HasMacList
+
+`func (o *ConfigIotBtIbeaconV2OpenApiVO) HasMacList() bool`
+
+HasMacList returns a boolean if a field has been set.
 
 ### GetMajor
 

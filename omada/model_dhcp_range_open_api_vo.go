@@ -17,7 +17,7 @@ import (
 // checks if the DhcpRangeOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &DhcpRangeOpenApiVO{}
 
-// DhcpRangeOpenApiVO The list of DHCP Range, which size can't be more than \"dhcpRangePoolSize\", \"dhcpRangePoolSize\" can be obtained from 'Get LAN network list' interface.
+// DhcpRangeOpenApiVO struct for DhcpRangeOpenApiVO
 type DhcpRangeOpenApiVO struct {
 	// DHCP Range End IP
 	IpaddrEnd *string `json:"ipaddrEnd,omitempty"`

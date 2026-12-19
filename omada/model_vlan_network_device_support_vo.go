@@ -17,7 +17,7 @@ import (
 // checks if the VlanNetworkDeviceSupportVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &VlanNetworkDeviceSupportVO{}
 
-// VlanNetworkDeviceSupportVO The map key is device mac. The map value is the device info
+// VlanNetworkDeviceSupportVO struct for VlanNetworkDeviceSupportVO
 type VlanNetworkDeviceSupportVO struct {
 	// Device mac
 	Mac *string `json:"mac,omitempty"`

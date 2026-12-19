@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ConfigRanges** | Pointer to [**[]DhcpRangeOpenApiVO**](DhcpRangeOpenApiVO.md) | Dhcp Server Config Ranges | [optional] 
 **DhcpServerEnable** | Pointer to **bool** | Whether DHCP Server is enabled | [optional] 
-**DhcpSettingsAuto** | Pointer to **bool** | Whether DHCP Setting is auto | [optional] 
+**DhcpSettingAuto** | Pointer to **bool** | Whether DHCP Setting is auto | [optional] 
 **Mac** | Pointer to **string** | Dhcp Server Mac | [optional] 
 **Model** | Pointer to **string** | Device Model | [optional] 
 **ModelVersion** | Pointer to **string** | Device Model Version | [optional] 
@@ -85,30 +85,30 @@ SetDhcpServerEnable sets DhcpServerEnable field to given value.
 
 HasDhcpServerEnable returns a boolean if a field has been set.
 
-### GetDhcpSettingsAuto
+### GetDhcpSettingAuto
 
-`func (o *BriefServerDeviceVO) GetDhcpSettingsAuto() bool`
+`func (o *BriefServerDeviceVO) GetDhcpSettingAuto() bool`
 
-GetDhcpSettingsAuto returns the DhcpSettingsAuto field if non-nil, zero value otherwise.
+GetDhcpSettingAuto returns the DhcpSettingAuto field if non-nil, zero value otherwise.
 
-### GetDhcpSettingsAutoOk
+### GetDhcpSettingAutoOk
 
-`func (o *BriefServerDeviceVO) GetDhcpSettingsAutoOk() (*bool, bool)`
+`func (o *BriefServerDeviceVO) GetDhcpSettingAutoOk() (*bool, bool)`
 
-GetDhcpSettingsAutoOk returns a tuple with the DhcpSettingsAuto field if it's non-nil, zero value otherwise
+GetDhcpSettingAutoOk returns a tuple with the DhcpSettingAuto field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetDhcpSettingsAuto
+### SetDhcpSettingAuto
 
-`func (o *BriefServerDeviceVO) SetDhcpSettingsAuto(v bool)`
+`func (o *BriefServerDeviceVO) SetDhcpSettingAuto(v bool)`
 
-SetDhcpSettingsAuto sets DhcpSettingsAuto field to given value.
+SetDhcpSettingAuto sets DhcpSettingAuto field to given value.
 
-### HasDhcpSettingsAuto
+### HasDhcpSettingAuto
 
-`func (o *BriefServerDeviceVO) HasDhcpSettingsAuto() bool`
+`func (o *BriefServerDeviceVO) HasDhcpSettingAuto() bool`
 
-HasDhcpSettingsAuto returns a boolean if a field has been set.
+HasDhcpSettingAuto returns a boolean if a field has been set.
 
 ### GetMac
 

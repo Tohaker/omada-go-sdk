@@ -19,6 +19,7 @@ var _ MappedNullable = &ResponseDataVOWireguardSummaryOpenApiVO{}
 
 // ResponseDataVOWireguardSummaryOpenApiVO struct for ResponseDataVOWireguardSummaryOpenApiVO
 type ResponseDataVOWireguardSummaryOpenApiVO struct {
+	// List of data objects returned by this operation.
 	Data []WireguardSummaryOpenApiVO `json:"data,omitempty"`
 }
 

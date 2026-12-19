@@ -19,7 +19,7 @@ import (
 // checks if the SiteImportOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SiteImportOpenApiVO{}
 
-// SiteImportOpenApiVO Site import config list. max size 300.
+// SiteImportOpenApiVO struct for SiteImportOpenApiVO
 type SiteImportOpenApiVO struct {
 	// File path of site backup config file.
 	FilePath string `json:"filePath"`

@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**QueryDhcpLeaseTimeParamVOS** | [**[]QueryDhcpLeaseTimeParamVO**](QueryDhcpLeaseTimeParamVO.md) |  | 
+**QueryDhcpLeaseTimeParamVOS** | [**[]QueryDhcpLeaseTimeParamVO**](QueryDhcpLeaseTimeParamVO.md) | Client identifier list for querying DHCP lease time; each item contains a MAC address and IP address. | 
 
 ## Methods
 

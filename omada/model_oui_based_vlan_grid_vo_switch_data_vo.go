@@ -23,6 +23,7 @@ type OuiBasedVlanGridVOSwitchDataVO struct {
 	CurrentPage *int32 `json:"currentPage,omitempty"`
 	// Number of entries per page.
 	CurrentSize *int32 `json:"currentSize,omitempty"`
+	// Items on the current page.
 	Data []SwitchDataVO `json:"data,omitempty"`
 	// Total rows of all items support auto add vlan.
 	SupportAutoAddVlanRows *int64 `json:"supportAutoAddVlanRows,omitempty"`

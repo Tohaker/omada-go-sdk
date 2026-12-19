@@ -1,20 +1,20 @@
 # HotspotOperatorsAPI
 
-All URIs are relative to *https://use1-omada-northbound.tplinkcloud.com*
+All URIs are relative to *http://localhost:8088*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**CreateHotspotOperator**](HotspotOperatorsAPI.md#createhotspotoperator) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/operators | Create a new hotspot operator
-[**DeleteHotspotOperator**](HotspotOperatorsAPI.md#deletehotspotoperator) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/operators/{id} | Delete an existing hotspot operator
-[**GetHotspotOperatorDetail**](HotspotOperatorsAPI.md#gethotspotoperatordetail) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/operators/{id} | Get hotspot operator detail
+[**DeleteHotspotOperator**](HotspotOperatorsAPI.md#deletehotspotoperator) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/operators/{operatorId} | Delete an existing hotspot operator
+[**GetHotspotOperatorDetail**](HotspotOperatorsAPI.md#gethotspotoperatordetail) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/operators/{operatorId} | Get hotspot operator detail
 [**GetHotspotOperatorList**](HotspotOperatorsAPI.md#gethotspotoperatorlist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/operators | Get hotspot operators list
-[**ModifyHotspotOperator**](HotspotOperatorsAPI.md#modifyhotspotoperator) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/operators/{id} | Modify an existing hotspot operator
+[**ModifyHotspotOperator**](HotspotOperatorsAPI.md#modifyhotspotoperator) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/hotspot/operators/{operatorId} | Modify an existing hotspot operator
 
 
 
 ## CreateHotspotOperator
 
-> OperationResponse CreateHotspotOperator(ctx, omadacId, siteId).HotspotOperator(hotspotOperator).Execute()
+> OperationResponseResponseIdVO CreateHotspotOperator(ctx, omadacId, siteId).HotspotOperator(hotspotOperator).Execute()
 
 Create a new hotspot operator
 
@@ -44,7 +44,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `HotspotOperatorsAPI.CreateHotspotOperator``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `CreateHotspotOperator`: OperationResponse
+	// response from `CreateHotspotOperator`: OperationResponseResponseIdVO
 	fmt.Fprintf(os.Stdout, "Response from `HotspotOperatorsAPI.CreateHotspotOperator`: %v\n", resp)
 }
 ```
@@ -71,7 +71,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**OperationResponse**](OperationResponse.md)
+[**OperationResponseResponseIdVO**](OperationResponseResponseIdVO.md)
 
 ### Authorization
 
@@ -89,7 +89,7 @@ Name | Type | Description  | Notes
 
 ## DeleteHotspotOperator
 
-> OperationResponse DeleteHotspotOperator(ctx, omadacId, siteId, id).Execute()
+> OperationResponse DeleteHotspotOperator(ctx, omadacId, siteId, operatorId).Execute()
 
 Delete an existing hotspot operator
 
@@ -110,11 +110,11 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	id := "id_example" // string | Hotspot Operator ID
+	operatorId := "operatorId_example" // string | Hotspot Operator ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.HotspotOperatorsAPI.DeleteHotspotOperator(context.Background(), omadacId, siteId, id).Execute()
+	resp, r, err := apiClient.HotspotOperatorsAPI.DeleteHotspotOperator(context.Background(), omadacId, siteId, operatorId).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `HotspotOperatorsAPI.DeleteHotspotOperator``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -132,7 +132,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**id** | **string** | Hotspot Operator ID | 
+**operatorId** | **string** | Hotspot Operator ID | 
 
 ### Other Parameters
 
@@ -165,7 +165,7 @@ Name | Type | Description  | Notes
 
 ## GetHotspotOperatorDetail
 
-> OperationResponseOperatorResponse GetHotspotOperatorDetail(ctx, omadacId, siteId, id).Execute()
+> OperationResponseOperatorResponse GetHotspotOperatorDetail(ctx, omadacId, siteId, operatorId).Execute()
 
 Get hotspot operator detail
 
@@ -186,11 +186,11 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	id := "id_example" // string | Hotspot Operator ID
+	operatorId := "operatorId_example" // string | Hotspot Operator ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.HotspotOperatorsAPI.GetHotspotOperatorDetail(context.Background(), omadacId, siteId, id).Execute()
+	resp, r, err := apiClient.HotspotOperatorsAPI.GetHotspotOperatorDetail(context.Background(), omadacId, siteId, operatorId).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `HotspotOperatorsAPI.GetHotspotOperatorDetail``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -208,7 +208,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**id** | **string** | Hotspot Operator ID | 
+**operatorId** | **string** | Hotspot Operator ID | 
 
 ### Other Parameters
 
@@ -262,8 +262,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 	sortsName := "sortsName_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
 	searchKey := "searchKey_example" // string | Fuzzy query parameters, support field name,note (optional)
 
@@ -297,8 +297,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
  **sortsName** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
  **searchKey** | **string** | Fuzzy query parameters, support field name,note | 
 
@@ -322,7 +322,7 @@ Name | Type | Description  | Notes
 
 ## ModifyHotspotOperator
 
-> OperationResponseString ModifyHotspotOperator(ctx, omadacId, siteId, id).HotspotOperator(hotspotOperator).Execute()
+> OperationResponseString ModifyHotspotOperator(ctx, omadacId, siteId, operatorId).HotspotOperator(hotspotOperator).Execute()
 
 Modify an existing hotspot operator
 
@@ -343,12 +343,12 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	id := "id_example" // string | Hotspot Operator ID
+	operatorId := "operatorId_example" // string | Hotspot Operator ID
 	hotspotOperator := *openapiclient.NewHotspotOperator("Name_example", "Password_example", []string{"SelectedSites_example"}) // HotspotOperator | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.HotspotOperatorsAPI.ModifyHotspotOperator(context.Background(), omadacId, siteId, id).HotspotOperator(hotspotOperator).Execute()
+	resp, r, err := apiClient.HotspotOperatorsAPI.ModifyHotspotOperator(context.Background(), omadacId, siteId, operatorId).HotspotOperator(hotspotOperator).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `HotspotOperatorsAPI.ModifyHotspotOperator``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -366,7 +366,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**id** | **string** | Hotspot Operator ID | 
+**operatorId** | **string** | Hotspot Operator ID | 
 
 ### Other Parameters
 

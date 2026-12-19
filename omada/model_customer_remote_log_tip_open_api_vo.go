@@ -27,6 +27,8 @@ type CustomerRemoteLogTipOpenApiVO struct {
 	Host *string `json:"host,omitempty"`
 	// Port of the remote log server, port should be within the range of 1-65535
 	Port *int32 `json:"port,omitempty"`
+	// Protocol of the remote log setting, 0 for default, 1 for RFC 5424, 2 for RFC 3164
+	Protocol *int32 `json:"protocol,omitempty"`
 }
 
 type _CustomerRemoteLogTipOpenApiVO CustomerRemoteLogTipOpenApiVO
@@ -137,6 +139,38 @@ func (o *CustomerRemoteLogTipOpenApiVO) SetPort(v int32) {
 	o.Port = &v
 }
 
+// GetProtocol returns the Protocol field value if set, zero value otherwise.
+func (o *CustomerRemoteLogTipOpenApiVO) GetProtocol() int32 {
+	if o == nil || IsNil(o.Protocol) {
+		var ret int32
+		return ret
+	}
+	return *o.Protocol
+}
+
+// GetProtocolOk returns a tuple with the Protocol field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CustomerRemoteLogTipOpenApiVO) GetProtocolOk() (*int32, bool) {
+	if o == nil || IsNil(o.Protocol) {
+		return nil, false
+	}
+	return o.Protocol, true
+}
+
+// HasProtocol returns a boolean if a field has been set.
+func (o *CustomerRemoteLogTipOpenApiVO) HasProtocol() bool {
+	if o != nil && !IsNil(o.Protocol) {
+		return true
+	}
+
+	return false
+}
+
+// SetProtocol gets a reference to the given int32 and assigns it to the Protocol field.
+func (o *CustomerRemoteLogTipOpenApiVO) SetProtocol(v int32) {
+	o.Protocol = &v
+}
+
 func (o CustomerRemoteLogTipOpenApiVO) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -153,6 +187,9 @@ func (o CustomerRemoteLogTipOpenApiVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Port) {
 		toSerialize["port"] = o.Port
+	}
+	if !IsNil(o.Protocol) {
+		toSerialize["protocol"] = o.Protocol
 	}
 	return toSerialize, nil
 }

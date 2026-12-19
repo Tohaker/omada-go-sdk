@@ -19,6 +19,7 @@ var _ MappedNullable = &SiteMeshSetting{}
 
 // SiteMeshSetting Site mesh setting.
 type SiteMeshSetting struct {
+	// Site mesh.
 	Mesh *MeshSettingVO `json:"mesh,omitempty"`
 }
 

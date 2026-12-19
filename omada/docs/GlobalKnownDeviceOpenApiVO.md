@@ -4,14 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CpuUtil** | Pointer to **int32** | Device cpuUtil | [optional] 
+**CpuUtil** | Pointer to **int32** | Real-time CPU utilization percentage; for example, 1 means 1%. | [optional] 
 **DeviceSeriesType** | Pointer to **int32** | Device series type. 0 means basic, 1 means pro. | [optional] 
 **Ip** | Pointer to **string** | Device IP | [optional] 
-**Ipv6** | Pointer to **[]string** | Device IPv6 list | [optional] 
-**LastSeen** | Pointer to **int64** | Device lastSeen | [optional] 
+**Ipv6List** | Pointer to **[]string** | Device IPv6 list | [optional] 
+**LastSeen** | Pointer to **int64** | Last time the device was seen, as a Unix timestamp in milliseconds. | [optional] 
 **LicenseStatus** | Pointer to **int32** | Device license status(Only for cloud base) should be a value as follows: 0: unActive; 1: Unbind; 2: Expired; 3: active | [optional] 
 **Mac** | Pointer to **string** | Device MAC | [optional] 
-**MemUtil** | Pointer to **int32** | Device memUtil | [optional] 
+**MemUtil** | Pointer to **int32** | Real-time memory utilization percentage; for example, 50 means 50%. | [optional] 
 **Model** | Pointer to **string** | Device model name | [optional] 
 **Name** | Pointer to **string** | Device name | [optional] 
 **NeedActive** | Pointer to **bool** | Device license status(Only for cloud base).If the value is true, the device is ready to be activated;If the value is false, the device cannot be activated or has already been activated. | [optional] 
@@ -21,7 +21,7 @@ Name | Type | Description | Notes
 **Subtype** | Pointer to **string** | Switch subtype should be a value as follows: smart: Non-Agile Series Switch; es: Agile Series Switch. | [optional] 
 **TagName** | Pointer to **string** | Device tag name | [optional] 
 **Type** | Pointer to **string** | Device type | [optional] 
-**Uptime** | Pointer to **string** | Device uptime | [optional] 
+**Uptime** | Pointer to **string** | Device running duration in a human-readable format, for example: 0 days 00:44:09. | [optional] 
 
 ## Methods
 
@@ -117,30 +117,30 @@ SetIp sets Ip field to given value.
 
 HasIp returns a boolean if a field has been set.
 
-### GetIpv6
+### GetIpv6List
 
-`func (o *GlobalKnownDeviceOpenApiVO) GetIpv6() []string`
+`func (o *GlobalKnownDeviceOpenApiVO) GetIpv6List() []string`
 
-GetIpv6 returns the Ipv6 field if non-nil, zero value otherwise.
+GetIpv6List returns the Ipv6List field if non-nil, zero value otherwise.
 
-### GetIpv6Ok
+### GetIpv6ListOk
 
-`func (o *GlobalKnownDeviceOpenApiVO) GetIpv6Ok() (*[]string, bool)`
+`func (o *GlobalKnownDeviceOpenApiVO) GetIpv6ListOk() (*[]string, bool)`
 
-GetIpv6Ok returns a tuple with the Ipv6 field if it's non-nil, zero value otherwise
+GetIpv6ListOk returns a tuple with the Ipv6List field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetIpv6
+### SetIpv6List
 
-`func (o *GlobalKnownDeviceOpenApiVO) SetIpv6(v []string)`
+`func (o *GlobalKnownDeviceOpenApiVO) SetIpv6List(v []string)`
 
-SetIpv6 sets Ipv6 field to given value.
+SetIpv6List sets Ipv6List field to given value.
 
-### HasIpv6
+### HasIpv6List
 
-`func (o *GlobalKnownDeviceOpenApiVO) HasIpv6() bool`
+`func (o *GlobalKnownDeviceOpenApiVO) HasIpv6List() bool`
 
-HasIpv6 returns a boolean if a field has been set.
+HasIpv6List returns a boolean if a field has been set.
 
 ### GetLastSeen
 

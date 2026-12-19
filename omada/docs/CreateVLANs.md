@@ -5,9 +5,9 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Application** | Pointer to **int32** | Effective device type should be a value as follows: 0: Gateway and Switch; 1: Switch | [optional] 
-**DhcpGuard** | Pointer to [**DhcpServersSetting**](DhcpServersSetting.md) |  | [optional] 
+**DhcpGuard** | Pointer to [**DhcpServersSetting**](DhcpServersSetting.md) | Legal DHCP Server | [optional] 
 **DhcpL2RelayEnable** | Pointer to **bool** | The switch of DHCP L2 relay | [optional] 
-**Dhcpv6Guard** | Pointer to [**Dhcpv6ServersSetting**](Dhcpv6ServersSetting.md) |  | [optional] 
+**Dhcpv6Guard** | Pointer to [**Dhcpv6ServersSetting**](Dhcpv6ServersSetting.md) | Legal DHCPv6 Server | [optional] 
 **IgmpSnoopEnable** | **bool** | Enable IGMP snooping | 
 **MldSnoopEnable** | Pointer to **bool** | Enable MLD snooping | [optional] 
 **Name** | **string** | LAN network name should contain 1 to 128 characters. | 

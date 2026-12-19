@@ -10,12 +10,12 @@ Name | Type | Description | Notes
 **DeviceModelVersion** | Pointer to **string** | Model version of device,for example:3.0 | [optional] 
 **DeviceName** | Pointer to **string** | The name of the device. | [optional] 
 **DeviceType** | Pointer to **string** | Device type:ap、gateway、switch、olt | [optional] 
-**Devices** | Pointer to [**[]DeviceVO**](DeviceVO.md) | The devices selected to create entries. | [optional] 
+**Devices** | Pointer to [**[]DhcpPortSelectionDevice**](DhcpPortSelectionDevice.md) | The devices selected to create entries. | [optional] 
 **Id** | Pointer to **string** | The primary id of the dhcp snoop. | [optional] 
 **Mac** | Pointer to **string** | The mac of the general device. | [optional] 
 **Name** | Pointer to **string** | The name of the dhcp snoop. | [optional] 
 **OmadacId** | Pointer to **string** | The id of the omada the dhcp snoop belongs to. | [optional] 
-**OswStack** | Pointer to [**OswStackInfoVO**](OswStackInfoVO.md) |  | [optional] 
+**OswStack** | Pointer to [**OswStackInfoVO**](OswStackInfoVO.md) | The osw stack. | [optional] 
 **Ports** | Pointer to [**[]PortVO**](PortVO.md) | The ports selected. | [optional] 
 **ShowModel** | Pointer to **string** | The client showModel | [optional] 
 **SiteId** | Pointer to **string** | The id of the site the dhcp snoop belongs to. | [optional] 
@@ -195,20 +195,20 @@ HasDeviceType returns a boolean if a field has been set.
 
 ### GetDevices
 
-`func (o *DhcpSnoopVO) GetDevices() []DeviceVO`
+`func (o *DhcpSnoopVO) GetDevices() []DhcpPortSelectionDevice`
 
 GetDevices returns the Devices field if non-nil, zero value otherwise.
 
 ### GetDevicesOk
 
-`func (o *DhcpSnoopVO) GetDevicesOk() (*[]DeviceVO, bool)`
+`func (o *DhcpSnoopVO) GetDevicesOk() (*[]DhcpPortSelectionDevice, bool)`
 
 GetDevicesOk returns a tuple with the Devices field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDevices
 
-`func (o *DhcpSnoopVO) SetDevices(v []DeviceVO)`
+`func (o *DhcpSnoopVO) SetDevices(v []DhcpPortSelectionDevice)`
 
 SetDevices sets Devices field to given value.
 

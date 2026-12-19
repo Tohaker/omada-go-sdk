@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**PortList** | [**[]PortParamVO**](PortParamVO.md) |  | 
+**PortList** | [**[]PortParamVO**](PortParamVO.md) | Ports whose counters are to be cleared. Each item contains the port number and the switch MAC. | 
 
 ## Methods
 

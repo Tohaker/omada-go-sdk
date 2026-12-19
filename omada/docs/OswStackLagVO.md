@@ -4,11 +4,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**LagId** | **int32** | Lag ID | 
+**Id** | Pointer to **int32** | Lag ID | [optional] 
+**LagId** | **int32** | Lag ID, should be greater than or equal to 1. The field will be removed in a future release; use id instead. | 
 **LagType** | Pointer to **int32** | LagType should be a value as follows: 1: Static LAG; 2: LACP; 3: LACP-Active; 4: LACP-Passive | [optional] 
 **MlagEnable** | Pointer to **bool** | Indicates whether M-LAG port is enabled | [optional] 
 **MlagName** | Pointer to **string** | M-LAG group Name | [optional] 
-**MlagPeerSetting** | Pointer to [**OswMlagPeerSettingVO**](OswMlagPeerSettingVO.md) |  | [optional] 
+**MlagPeerSetting** | Pointer to [**OswMlagPeerSettingVO**](OswMlagPeerSettingVO.md) | M-LAG group peer device setting | [optional] 
 **Ports** | Pointer to **[]int32** | Lag ports | [optional] 
 **StackId** | Pointer to **string** | Stack ID | [optional] 
 **StandPorts** | Pointer to [**[]OswStandPortVO**](OswStandPortVO.md) | Standard LAG Ports | [optional] 
@@ -31,6 +32,31 @@ will change when the set of required properties is changed
 NewOswStackLagVOWithDefaults instantiates a new OswStackLagVO object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetId
+
+`func (o *OswStackLagVO) GetId() int32`
+
+GetId returns the Id field if non-nil, zero value otherwise.
+
+### GetIdOk
+
+`func (o *OswStackLagVO) GetIdOk() (*int32, bool)`
+
+GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetId
+
+`func (o *OswStackLagVO) SetId(v int32)`
+
+SetId sets Id field to given value.
+
+### HasId
+
+`func (o *OswStackLagVO) HasId() bool`
+
+HasId returns a boolean if a field has been set.
 
 ### GetLagId
 

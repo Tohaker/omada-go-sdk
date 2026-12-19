@@ -17,7 +17,7 @@ import (
 // checks if the BgPicCoordinatesOfLibraryOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &BgPicCoordinatesOfLibraryOpenApiVO{}
 
-// BgPicCoordinatesOfLibraryOpenApiVO Library mobile background picture coordinates.
+// BgPicCoordinatesOfLibraryOpenApiVO struct for BgPicCoordinatesOfLibraryOpenApiVO
 type BgPicCoordinatesOfLibraryOpenApiVO struct {
 	// Height of background picture coordinates.
 	Height *int32 `json:"height,omitempty"`

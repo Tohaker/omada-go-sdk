@@ -19,7 +19,7 @@ import (
 // checks if the OswVrrpDeviceOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswVrrpDeviceOpenApiVO{}
 
-// OswVrrpDeviceOpenApiVO Up to 8 entries are allowed for the deviceList, and it cannot be empty.
+// OswVrrpDeviceOpenApiVO struct for OswVrrpDeviceOpenApiVO
 type OswVrrpDeviceOpenApiVO struct {
 	// Device type.
 	DeviceSeriesType *int32 `json:"deviceSeriesType,omitempty"`

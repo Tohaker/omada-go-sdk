@@ -19,7 +19,7 @@ import (
 // checks if the Dhcpv6ServersSetting type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &Dhcpv6ServersSetting{}
 
-// Dhcpv6ServersSetting Legal DHCPv6 Server
+// Dhcpv6ServersSetting struct for Dhcpv6ServersSetting
 type Dhcpv6ServersSetting struct {
 	// DHCPv6 Server IP1
 	Dhcpv6Svr1 *string `json:"dhcpv6Svr1,omitempty"`

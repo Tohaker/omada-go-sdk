@@ -27,10 +27,14 @@ type CertProfileDetailOpenApiVO struct {
 	ExpiresOn *string `json:"expiresOn,omitempty"`
 	// Certificate authority profile file name
 	FileName *string `json:"fileName,omitempty"`
+	// Certificate format should be a value as follows: 0: X509; 1: DER.
+	Format *int32 `json:"format,omitempty"`
 	// Certificate authority profile file issued on, such as : Fri Nov 01 16:54:19 CST 2024
 	IssuedOn *string `json:"issuedOn,omitempty"`
 	// Certificate authority profile file issuer, such as : L=$$$$, CN=TLSGenSelfSignedRootCA 2024-11-01T16:54:19.242005
 	Issuer *string `json:"issuer,omitempty"`
+	// Certificate profile name defined by the user.
+	Name *string `json:"name,omitempty"`
 	// Certificate authority profile file rsa Key Size, such as : 3
 	RsaKeySize *string `json:"rsaKeySize,omitempty"`
 	// Cert profile serial number, such as 1.
@@ -190,6 +194,38 @@ func (o *CertProfileDetailOpenApiVO) SetFileName(v string) {
 	o.FileName = &v
 }
 
+// GetFormat returns the Format field value if set, zero value otherwise.
+func (o *CertProfileDetailOpenApiVO) GetFormat() int32 {
+	if o == nil || IsNil(o.Format) {
+		var ret int32
+		return ret
+	}
+	return *o.Format
+}
+
+// GetFormatOk returns a tuple with the Format field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CertProfileDetailOpenApiVO) GetFormatOk() (*int32, bool) {
+	if o == nil || IsNil(o.Format) {
+		return nil, false
+	}
+	return o.Format, true
+}
+
+// HasFormat returns a boolean if a field has been set.
+func (o *CertProfileDetailOpenApiVO) HasFormat() bool {
+	if o != nil && !IsNil(o.Format) {
+		return true
+	}
+
+	return false
+}
+
+// SetFormat gets a reference to the given int32 and assigns it to the Format field.
+func (o *CertProfileDetailOpenApiVO) SetFormat(v int32) {
+	o.Format = &v
+}
+
 // GetIssuedOn returns the IssuedOn field value if set, zero value otherwise.
 func (o *CertProfileDetailOpenApiVO) GetIssuedOn() string {
 	if o == nil || IsNil(o.IssuedOn) {
@@ -252,6 +288,38 @@ func (o *CertProfileDetailOpenApiVO) HasIssuer() bool {
 // SetIssuer gets a reference to the given string and assigns it to the Issuer field.
 func (o *CertProfileDetailOpenApiVO) SetIssuer(v string) {
 	o.Issuer = &v
+}
+
+// GetName returns the Name field value if set, zero value otherwise.
+func (o *CertProfileDetailOpenApiVO) GetName() string {
+	if o == nil || IsNil(o.Name) {
+		var ret string
+		return ret
+	}
+	return *o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CertProfileDetailOpenApiVO) GetNameOk() (*string, bool) {
+	if o == nil || IsNil(o.Name) {
+		return nil, false
+	}
+	return o.Name, true
+}
+
+// HasName returns a boolean if a field has been set.
+func (o *CertProfileDetailOpenApiVO) HasName() bool {
+	if o != nil && !IsNil(o.Name) {
+		return true
+	}
+
+	return false
+}
+
+// SetName gets a reference to the given string and assigns it to the Name field.
+func (o *CertProfileDetailOpenApiVO) SetName(v string) {
+	o.Name = &v
 }
 
 // GetRsaKeySize returns the RsaKeySize field value if set, zero value otherwise.
@@ -468,11 +536,17 @@ func (o CertProfileDetailOpenApiVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.FileName) {
 		toSerialize["fileName"] = o.FileName
 	}
+	if !IsNil(o.Format) {
+		toSerialize["format"] = o.Format
+	}
 	if !IsNil(o.IssuedOn) {
 		toSerialize["issuedOn"] = o.IssuedOn
 	}
 	if !IsNil(o.Issuer) {
 		toSerialize["issuer"] = o.Issuer
+	}
+	if !IsNil(o.Name) {
+		toSerialize["name"] = o.Name
 	}
 	if !IsNil(o.RsaKeySize) {
 		toSerialize["rsaKeySize"] = o.RsaKeySize

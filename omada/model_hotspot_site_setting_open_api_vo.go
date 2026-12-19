@@ -19,7 +19,7 @@ var _ MappedNullable = &HotspotSiteSettingOpenApiVO{}
 
 // HotspotSiteSettingOpenApiVO struct for HotspotSiteSettingOpenApiVO
 type HotspotSiteSettingOpenApiVO struct {
-	// Currency Short Code of voucher. For the values of Currency Short Code, refer to section 5.4.2 of the Open API Access Guide.
+	// Currency Short Code of voucher. For the values of Currency Short Code, refer to section 7.4.1 of the OpenAPI Access Guide.
 	Currency *string `json:"currency,omitempty"`
 }
 

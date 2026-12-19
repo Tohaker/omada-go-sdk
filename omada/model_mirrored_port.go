@@ -17,7 +17,7 @@ import (
 // checks if the MirroredPort type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &MirroredPort{}
 
-// MirroredPort Monitored Port
+// MirroredPort struct for MirroredPort
 type MirroredPort struct {
 	// Port
 	Port *int32 `json:"port,omitempty"`

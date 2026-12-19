@@ -19,46 +19,87 @@ var _ MappedNullable = &VpnTunnelStatusVO{}
 
 // VpnTunnelStatusVO struct for VpnTunnelStatusVO
 type VpnTunnelStatusVO struct {
+	// AH authentication algorithm
 	AhAuthentication *string `json:"ahAuthentication,omitempty"`
+	// Authentication type: 0 Local, 1 LDAP, 2 Radius
 	AuthType *int32 `json:"authType,omitempty"`
+	// Client mode: Client or NEM (Network Extension Mode)
 	ClientMode *int32 `json:"clientMode,omitempty"`
+	// Number of connected remote peers
 	ConnectedNum *int64 `json:"connectedNum,omitempty"`
+	// Security association direction: in or out
 	Direction *string `json:"direction,omitempty"`
+	// Number of disconnected remote peers
 	DisconnectedNum *int64 `json:"disconnectedNum,omitempty"`
+	// Remote VPN DNS server
 	Dns *string `json:"dns,omitempty"`
+	// Downstream traffic in bytes
 	DownBytes *int64 `json:"downBytes,omitempty"`
+	// Number of downstream packets
 	DownPkts *int64 `json:"downPkts,omitempty"`
+	// ESP authentication algorithm
 	EspAuthentication *string `json:"espAuthentication,omitempty"`
+	// ESP encryption algorithm
 	EspEncryption *string `json:"espEncryption,omitempty"`
+	// VPN tunnel entry ID
 	Id *string `json:"id,omitempty"`
+	// VPN interface name
 	InterfaceName *string `json:"interfaceName,omitempty"`
+	// Server IP pool
 	IpPool *string `json:"ipPool,omitempty"`
+	// End IP address of the IP pool
 	IpPoolEnd *string `json:"ipPoolEnd,omitempty"`
+	// Start IP address of the IP pool
 	IpPoolStart *string `json:"ipPoolStart,omitempty"`
+	// IP pool type: 0 IP address/mask, 1 IP address range
 	IpPoolType *int32 `json:"ipPoolType,omitempty"`
+	// Local tunnel IP address
 	LocalIp *string `json:"localIp,omitempty"`
+	// Local peer IP address
 	LocalPeerIp *string `json:"localPeerIp,omitempty"`
+	// Local security association subnet
 	LocalSa *string `json:"localSa,omitempty"`
+	// Login IP address
 	LoginIp *string `json:"loginIp,omitempty"`
+	// Login time of the VPN tunnel as a UNIX timestamp. Unit: millisecond.
 	LoginTime *int64 `json:"loginTime,omitempty"`
+	// VPN tunnel name
 	Name *string `json:"name,omitempty"`
+	// VPN listening port
 	Port *int32 `json:"port,omitempty"`
+	// Authentication and encryption protocol
 	Protocol *string `json:"protocol,omitempty"`
+	// Remote tunnel IP address
 	RemoteIp *string `json:"remoteIp,omitempty"`
+	// Remote peer IP address
 	RemotePeerIp *string `json:"remotePeerIp,omitempty"`
+	// Remote security association subnet
 	RemoteSa *string `json:"remoteSa,omitempty"`
+	// Client-to-site VPN type: 0 VPN server, 1 VPN client
 	ServerType *int32 `json:"serverType,omitempty"`
+	// VPN service port
 	ServicePort *int32 `json:"servicePort,omitempty"`
+	// Security Parameter Index of the security association
 	Spi *int64 `json:"spi,omitempty"`
+	// VPN tunnel status
 	Status *int32 `json:"status,omitempty"`
+	// Total number of remote peers
 	TotalRemoteNum *int64 `json:"totalRemoteNum,omitempty"`
+	// Upstream traffic in bytes
 	UpBytes *int64 `json:"upBytes,omitempty"`
+	// Number of upstream packets
 	UpPkts *int64 `json:"upPkts,omitempty"`
+	// VPN tunnel uptime from connection start, accurate to minutes
 	Uptime *string `json:"uptime,omitempty"`
+	// VPN user ID
 	UserId *int32 `json:"userId,omitempty"`
+	// Remote peer username
 	UserName *string `json:"userName,omitempty"`
+	// Virtual IP address
 	VirtualIp *string `json:"virtualIp,omitempty"`
+	// VPN configuration ID
 	VpnId *string `json:"vpnId,omitempty"`
+	// VPN type: 0 L2TP, 1 PPTP, 2 IPSec, 3 OpenVPN, 4 WireGuard, 5 SSL VPN
 	VpnType *int32 `json:"vpnType,omitempty"`
 }
 

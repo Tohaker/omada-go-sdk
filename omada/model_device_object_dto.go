@@ -17,7 +17,7 @@ import (
 // checks if the DeviceObjectDTO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &DeviceObjectDTO{}
 
-// DeviceObjectDTO Device objects map used by this advice. Key is MAC address, value is device info.
+// DeviceObjectDTO struct for DeviceObjectDTO
 type DeviceObjectDTO struct {
 	// AP temperature thresholds.
 	ApTempThresholds []int32 `json:"apTempThresholds,omitempty"`

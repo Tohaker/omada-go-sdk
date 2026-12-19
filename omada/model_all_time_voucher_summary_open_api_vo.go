@@ -19,12 +19,17 @@ var _ MappedNullable = &AllTimeVoucherSummaryOpenApiVO{}
 
 // AllTimeVoucherSummaryOpenApiVO struct for AllTimeVoucherSummaryOpenApiVO
 type AllTimeVoucherSummaryOpenApiVO struct {
+	// Summary of all created vouchers, including deleted vouchers
 	Created *VoucherSummaryOpenApiVO `json:"created,omitempty"`
+	// Summary of current vouchers
 	Current *VoucherSummaryOpenApiVO `json:"current,omitempty"`
+	// Summary of expired vouchers
 	Expired *VoucherSummaryOpenApiVO `json:"expired,omitempty"`
-	Inuse *VoucherSummaryOpenApiVO `json:"inuse,omitempty"`
+	// Summary of in use vouchers
+	InUse *VoucherSummaryOpenApiVO `json:"inUse,omitempty"`
 	// Whether the controller support voucher traffic statistics
 	SupportVoucherTrafficStat *bool `json:"supportVoucherTrafficStat,omitempty"`
+	// Summary of unused vouchers
 	Unused *VoucherSummaryOpenApiVO `json:"unused,omitempty"`
 }
 
@@ -141,36 +146,36 @@ func (o *AllTimeVoucherSummaryOpenApiVO) SetExpired(v VoucherSummaryOpenApiVO) {
 	o.Expired = &v
 }
 
-// GetInuse returns the Inuse field value if set, zero value otherwise.
-func (o *AllTimeVoucherSummaryOpenApiVO) GetInuse() VoucherSummaryOpenApiVO {
-	if o == nil || IsNil(o.Inuse) {
+// GetInUse returns the InUse field value if set, zero value otherwise.
+func (o *AllTimeVoucherSummaryOpenApiVO) GetInUse() VoucherSummaryOpenApiVO {
+	if o == nil || IsNil(o.InUse) {
 		var ret VoucherSummaryOpenApiVO
 		return ret
 	}
-	return *o.Inuse
+	return *o.InUse
 }
 
-// GetInuseOk returns a tuple with the Inuse field value if set, nil otherwise
+// GetInUseOk returns a tuple with the InUse field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *AllTimeVoucherSummaryOpenApiVO) GetInuseOk() (*VoucherSummaryOpenApiVO, bool) {
-	if o == nil || IsNil(o.Inuse) {
+func (o *AllTimeVoucherSummaryOpenApiVO) GetInUseOk() (*VoucherSummaryOpenApiVO, bool) {
+	if o == nil || IsNil(o.InUse) {
 		return nil, false
 	}
-	return o.Inuse, true
+	return o.InUse, true
 }
 
-// HasInuse returns a boolean if a field has been set.
-func (o *AllTimeVoucherSummaryOpenApiVO) HasInuse() bool {
-	if o != nil && !IsNil(o.Inuse) {
+// HasInUse returns a boolean if a field has been set.
+func (o *AllTimeVoucherSummaryOpenApiVO) HasInUse() bool {
+	if o != nil && !IsNil(o.InUse) {
 		return true
 	}
 
 	return false
 }
 
-// SetInuse gets a reference to the given VoucherSummaryOpenApiVO and assigns it to the Inuse field.
-func (o *AllTimeVoucherSummaryOpenApiVO) SetInuse(v VoucherSummaryOpenApiVO) {
-	o.Inuse = &v
+// SetInUse gets a reference to the given VoucherSummaryOpenApiVO and assigns it to the InUse field.
+func (o *AllTimeVoucherSummaryOpenApiVO) SetInUse(v VoucherSummaryOpenApiVO) {
+	o.InUse = &v
 }
 
 // GetSupportVoucherTrafficStat returns the SupportVoucherTrafficStat field value if set, zero value otherwise.
@@ -256,8 +261,8 @@ func (o AllTimeVoucherSummaryOpenApiVO) ToMap() (map[string]interface{}, error) 
 	if !IsNil(o.Expired) {
 		toSerialize["expired"] = o.Expired
 	}
-	if !IsNil(o.Inuse) {
-		toSerialize["inuse"] = o.Inuse
+	if !IsNil(o.InUse) {
+		toSerialize["inUse"] = o.InUse
 	}
 	if !IsNil(o.SupportVoucherTrafficStat) {
 		toSerialize["supportVoucherTrafficStat"] = o.SupportVoucherTrafficStat

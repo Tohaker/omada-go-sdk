@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Name** | Pointer to **string** |  | [optional] 
-**TotalClients** | Pointer to **int32** |  | [optional] 
-**TotalDistribution** | Pointer to **float64** |  | [optional] 
+**Name** | Pointer to **string** | Device name. | [optional] 
+**TotalClients** | Pointer to **int32** | Number of clients on this device. | [optional] 
+**TotalDistribution** | Pointer to **float64** | Percentage of this device&#39;s clients among all clients on devices of the same type. | [optional] 
 
 ## Methods
 

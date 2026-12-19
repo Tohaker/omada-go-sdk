@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AffectedPorts** | Pointer to [**OswPortAndLagNetworkVO**](OswPortAndLagNetworkVO.md) |  | [optional] 
+**AffectedPorts** | Pointer to [**OswPortAndLagNetworkVO**](OswPortAndLagNetworkVO.md) | The ports info that are affected by the network. | [optional] 
 **Clients** | Pointer to [**[]OswClientVO**](OswClientVO.md) | Switch downlink clients. | [optional] 
-**EsDetail** | Pointer to [**ESDetailVO**](ESDetailVO.md) |  | [optional] 
+**EsDetail** | Pointer to [**ESDetailVO**](ESDetailVO.md) | Agile Series Switch Detail | [optional] 
 **SupportLayout** | Pointer to **bool** | Whether the device supports reporting port layout information. | [optional] 
 
 ## Methods

@@ -17,7 +17,7 @@ import (
 // checks if the MacTimeScoreListVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &MacTimeScoreListVO{}
 
-// MacTimeScoreListVO Health timeline
+// MacTimeScoreListVO struct for MacTimeScoreListVO
 type MacTimeScoreListVO struct {
 	// Mac address
 	Mac *string `json:"mac,omitempty"`

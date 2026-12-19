@@ -19,7 +19,7 @@ import (
 // checks if the DnsConfigOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &DnsConfigOpenApiVO{}
 
-// DnsConfigOpenApiVO It is required when [dnsEnable] is true.
+// DnsConfigOpenApiVO struct for DnsConfigOpenApiVO
 type DnsConfigOpenApiVO struct {
 	// Primary DNS
 	Primary string `json:"primary"`

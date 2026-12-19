@@ -4,16 +4,16 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AnnexType** | Pointer to **int32** |  | [optional] 
-**DslModulationType** | Pointer to **int32** |  | [optional] 
+**AnnexType** | Pointer to **int32** | DSL annex type. | [optional] 
+**DslModulationType** | Pointer to **int32** | DSL modulation type. | [optional] 
 **InternetState** | Pointer to **int32** | Virtual Wan internet state, 0-disconnected; 1-connected; | [optional] 
-**LineStatus** | Pointer to **int32** |  | [optional] 
-**Mac** | Pointer to **string** |  | [optional] 
+**LineStatus** | Pointer to **int32** | DSL line status, 0: up, 1: down, 2: initializing, 3: establishing. | [optional] 
+**Mac** | Pointer to **string** | Virtual WAN MAC address. | [optional] 
 **Name** | Pointer to **string** | Virtual wan name | [optional] 
-**OnlineDetection** | Pointer to **int32** |  | [optional] 
+**OnlineDetection** | Pointer to **int32** | Virtual WAN online detection status, 0: offline, 1: online. | [optional] 
 **Proto** | Pointer to **string** | Virtual WAN ipv4 proto type. | [optional] 
 **Status** | Pointer to **int32** | Virtual Wan status, 0-disconnected; 1-connected; | [optional] 
-**Type** | Pointer to **int32** |  | [optional] 
+**Type** | Pointer to **int32** | Associated physical WAN type. | [optional] 
 **VirtualWanId** | Pointer to **string** | Virtual Wan Id | [optional] 
 **WanPortIpv4Config** | Pointer to [**OsgVirtualWanIpv4ConfigVO**](OsgVirtualWanIpv4ConfigVO.md) |  | [optional] 
 

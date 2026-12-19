@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **DhcpNextServer** | Pointer to **string** | The dhcpNextServer should be valid IP address, which is used in optional set next DHCP server. | [optional] 
-**DhcpPoolMask** | Pointer to **int32** |  | [optional] 
+**DhcpPoolMask** | Pointer to **int32** | The subnet mask length of the DHCP pool, ranging from 0 to 30. | [optional] 
 **Dhcpns** | Pointer to **string** | Setup DHCP server: \&quot;auto\&quot; or \&quot;manual\&quot; | [optional] 
 **Enable** | Pointer to **bool** | When value is true, DHCP server is enabled | [optional] 
 **Gateway** | Pointer to **string** | Manual Setup of DHCP Gateway IP | [optional] 

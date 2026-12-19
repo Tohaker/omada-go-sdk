@@ -21,9 +21,9 @@ var _ MappedNullable = &DownloadCaptureFileConfig{}
 
 // DownloadCaptureFileConfig struct for DownloadCaptureFileConfig
 type DownloadCaptureFileConfig struct {
-	// A GUID based on the timestamp.
+	// A GUID based on the timestamp. Required.
 	RequestId string `json:"requestId"`
-	// Parameter [stack] indicates whether the device supports stacking.
+	// true: The device supports stacking; false: The device does not support stacking; null: The information is unavailable.
 	Stack *bool `json:"stack,omitempty"`
 }
 

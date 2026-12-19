@@ -19,6 +19,7 @@ var _ MappedNullable = &PlanUpgradeModelInfo{}
 
 // PlanUpgradeModelInfo struct for PlanUpgradeModelInfo
 type PlanUpgradeModelInfo struct {
+	// List of model upgrade information included in the plan upgrade task.
 	ModelList []ModelUpgradeInfo `json:"modelList,omitempty"`
 }
 

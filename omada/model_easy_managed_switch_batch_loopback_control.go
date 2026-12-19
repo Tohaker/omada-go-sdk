@@ -23,7 +23,7 @@ var _ MappedNullable = &EasyManagedSwitchBatchLoopbackControl{}
 type EasyManagedSwitchBatchLoopbackControl struct {
 	// LoopbackDetectEnable
 	LoopbackDetectEnable *bool `json:"loopbackDetectEnable,omitempty"`
-	// priority
+	// priority, should be an integer from 0 to 61440 and divisible by 4096. Required when stp is not 0.
 	Priority *int32 `json:"priority,omitempty"`
 	// STP should be a value as follows: 0: OFF 1: STP 2: RSTP 3: MSTP 
 	Stp *int32 `json:"stp,omitempty"`

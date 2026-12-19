@@ -4,17 +4,17 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**DiscoveryMode** | Pointer to **int32** | Discovery Mode, which can only be one of the following two types: 0:Manual and 1:Auto. | [optional] 
-**Mac** | Pointer to **string** | Root Node MAC address, like AA-BB-CC-DD-EE-FF. | [optional] 
-**MacList** | Pointer to **[]string** | MultiSwitch Node MAC list. | [optional] 
-**SpecificType** | Pointer to **int32** | MultiSwitch Node SpecificType, which can only be one of the following two types: 0:Mlag and 1:Vrrp. | [optional] 
-**Type** | Pointer to **string** | Root Node Type, which can only be one of the following three types: switch, olt and other. | [optional] 
+**DiscoveryMode** | Pointer to **int32** | Discovery mode, which can only be one of the following two types: 0:Manual and 1:Auto. | [optional] 
+**Mac** | Pointer to **string** | Root node MAC address, like AA-BB-CC-DD-EE-FF. | [optional] 
+**MacList** | Pointer to **[]string** | MultiSwitch node MAC list. | [optional] 
+**SpecificType** | Pointer to **int32** | MultiSwitch node specificType, which can only be one of the following two types: 0:Mlag and 1:Vrrp. | [optional] 
+**Type** | **string** | Root node type, which can only be one of the following three types: mlag/vrrp, switch, olt, ap and other. | 
 
 ## Methods
 
 ### NewTopologyRootNode
 
-`func NewTopologyRootNode() *TopologyRootNode`
+`func NewTopologyRootNode(type_ string, ) *TopologyRootNode`
 
 NewTopologyRootNode instantiates a new TopologyRootNode object
 This constructor will assign default values to properties that have it defined,
@@ -148,11 +148,6 @@ and a boolean to check if the value has been set.
 
 SetType sets Type field to given value.
 
-### HasType
-
-`func (o *TopologyRootNode) HasType() bool`
-
-HasType returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

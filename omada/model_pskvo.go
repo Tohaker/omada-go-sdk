@@ -19,7 +19,7 @@ import (
 // checks if the PSKVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &PSKVO{}
 
-// PSKVO PSK List In the PPSK Profile
+// PSKVO struct for PSKVO
 type PSKVO struct {
 	// Mac Bound With PSK
 	Mac *string `json:"mac,omitempty"`

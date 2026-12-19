@@ -4,7 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**UserId** | Pointer to **string** | User ID | [optional] 
+**Id** | Pointer to **string** | The unique identifier of the created user. | [optional] 
+**UserId** | Pointer to **string** | User ID. This field will be removed in a future release; use id instead. | [optional] 
 
 ## Methods
 
@@ -24,6 +25,31 @@ will change when the set of required properties is changed
 NewCreateUserResultVOWithDefaults instantiates a new CreateUserResultVO object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetId
+
+`func (o *CreateUserResultVO) GetId() string`
+
+GetId returns the Id field if non-nil, zero value otherwise.
+
+### GetIdOk
+
+`func (o *CreateUserResultVO) GetIdOk() (*string, bool)`
+
+GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetId
+
+`func (o *CreateUserResultVO) SetId(v string)`
+
+SetId sets Id field to given value.
+
+### HasId
+
+`func (o *CreateUserResultVO) HasId() bool`
+
+HasId returns a boolean if a field has been set.
 
 ### GetUserId
 

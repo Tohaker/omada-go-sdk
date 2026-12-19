@@ -19,10 +19,15 @@ var _ MappedNullable = &WifiClientInfoVO{}
 
 // WifiClientInfoVO struct for WifiClientInfoVO
 type WifiClientInfoVO struct {
+	// Wireless access capacity information list
 	AccessCapacityList []AccessCapacityInfoVO `json:"accessCapacityList,omitempty"`
+	// Client access time information list
 	AccessTimeList []ClientAccessTimeInfoVO `json:"accessTimeList,omitempty"`
+	// Channel interference information list
 	ChannelInterfList []ChannelInterInfoVO `json:"channelInterfList,omitempty"`
+	// Channel utilization information list
 	ChannelUtilList []ChannelUtilInfoVO `json:"channelUtilList,omitempty"`
+	// RSSI information list
 	RssiList []RssiInfoVO `json:"rssiList,omitempty"`
 }
 

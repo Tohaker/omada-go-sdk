@@ -19,28 +19,51 @@ var _ MappedNullable = &ExistSiteSettingVO{}
 
 // ExistSiteSettingVO struct for ExistSiteSettingVO
 type ExistSiteSettingVO struct {
+	// Whether the disable NAT configuration exists.
 	DisableNat *bool `json:"disableNat,omitempty"`
+	// Whether the DNS cache configuration exists.
 	DnsCache *bool `json:"dnsCache,omitempty"`
+	// Whether the DNS proxy configuration exists.
 	DnsProxy *bool `json:"dnsProxy,omitempty"`
+	// Whether the Google LDAP configuration exists.
 	GoogleLdap *bool `json:"googleLdap,omitempty"`
+	// Whether the IP-MAC binding configuration exists.
 	IpMacBinding *bool `json:"ipMacBinding,omitempty"`
+	// Whether the IDS/IPS configuration exists.
 	IpsIds *bool `json:"ipsIds,omitempty"`
+	// Whether the IPsec failover configuration exists.
 	IpsecFailover *bool `json:"ipsecFailover,omitempty"`
+	// Whether the LAN DNS configuration exists.
 	LanDns *bool `json:"lanDns,omitempty"`
+	// Whether the MAC filter configuration exists.
 	MacFilter *bool `json:"macFilter,omitempty"`
+	// Whether the one-to-one NAT configuration exists.
 	OneToOneNat *bool `json:"oneToOneNat,omitempty"`
+	// Whether the policy routing configuration exists.
 	PolicyRouting *bool `json:"policyRouting,omitempty"`
+	// Whether the gateway QoS configuration exists.
 	Qos *bool `json:"qos,omitempty"`
+	// Whether the IPTV or IGMP configuration exists.
 	ServiceIptv *bool `json:"serviceIptv,omitempty"`
+	// Whether the service type (Gateway QoS service) configuration exists.
 	ServiceType *bool `json:"serviceType,omitempty"`
+	// Whether the site-to-site VPN configuration exists.
 	SiteToSiteVpn *bool `json:"siteToSiteVpn,omitempty"`
+	// Whether the SSL VPN configuration exists.
 	SslVpn *bool `json:"sslVpn,omitempty"`
+	// Whether the VPN configuration exists.
 	SubVpn *bool `json:"subVpn,omitempty"`
+	// Whether the URL category configuration exists.
 	UrlCategory *bool `json:"urlCategory,omitempty"`
+	// Whether the virtual WAN configuration exists.
 	VirtualWan *bool `json:"virtualWan,omitempty"`
+	// Whether the VPN client configuration exists.
 	VpnClient *bool `json:"vpnClient,omitempty"`
+	// Whether the VPN server configuration exists.
 	VpnServer *bool `json:"vpnServer,omitempty"`
+	// Whether the VPN user configuration exists.
 	VpnUser *bool `json:"vpnUser,omitempty"`
+	// Whether the WireGuard configuration exists.
 	Wireguard *bool `json:"wireguard,omitempty"`
 }
 

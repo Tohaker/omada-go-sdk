@@ -21,7 +21,7 @@ var _ MappedNullable = &SiteLedSetting{}
 
 // SiteLedSetting Site led setting
 type SiteLedSetting struct {
-	// Whether to enable led
+	// Whether to enable led. true: the LED is enabled; false: the LED is disabled. Required.
 	Enable bool `json:"enable"`
 }
 

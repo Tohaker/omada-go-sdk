@@ -21,12 +21,12 @@ var _ MappedNullable = &AutofindConfigDTO{}
 
 // AutofindConfigDTO struct for AutofindConfigDTO
 type AutofindConfigDTO struct {
-	// Configure the actions corresponding to received DDM messages on the optical port.If aging time status is 'No-Aging',AgingTime should be null;If aging time status is 'Timeout',AgingTime should not be null and should be within the range of 100 to 300s.
+	// Configure the actions corresponding to received DDM messages on the optical port. Unit: second.If aging time status is 'No-Aging',AgingTime should be null;If aging time status is 'Timeout',AgingTime should not be null and should be within the range of 100 to 300s.
 	AgingTime *int32 `json:"agingTime,omitempty"`
-	// Configure the DDM (Digital Diagnostic Monitoring) feature enable status for the optical port.AgingTimeStatus should be a value as follows:TIMEOUT,NO_AGING
+	// Aging time status should be a value as follows: TIMEOUT; NO_AGING.
 	AgingTimeStatus string `json:"agingTimeStatus"`
-	// Auto find interval should be within the range of 1 to 10s
-	AutofindInterval int32 `json:"autofindInterval"`
+	// Auto find interval should be within the range of 1 to 10s. Unit: second.
+	AutofindInterval *int32 `json:"autofindInterval,omitempty"`
 	// Pon port collection.e.g.,'GPON 1/1/1'、'GPON 1/1/1-3'、'GPON 1/1/1-3,GPON 1/1/5,GPON 1/1/7-8'
 	PonPort *string `json:"ponPort,omitempty"`
 }
@@ -37,10 +37,9 @@ type _AutofindConfigDTO AutofindConfigDTO
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAutofindConfigDTO(agingTimeStatus string, autofindInterval int32) *AutofindConfigDTO {
+func NewAutofindConfigDTO(agingTimeStatus string) *AutofindConfigDTO {
 	this := AutofindConfigDTO{}
 	this.AgingTimeStatus = agingTimeStatus
-	this.AutofindInterval = autofindInterval
 	return &this
 }
 
@@ -108,28 +107,36 @@ func (o *AutofindConfigDTO) SetAgingTimeStatus(v string) {
 	o.AgingTimeStatus = v
 }
 
-// GetAutofindInterval returns the AutofindInterval field value
+// GetAutofindInterval returns the AutofindInterval field value if set, zero value otherwise.
 func (o *AutofindConfigDTO) GetAutofindInterval() int32 {
-	if o == nil {
+	if o == nil || IsNil(o.AutofindInterval) {
 		var ret int32
 		return ret
 	}
-
-	return o.AutofindInterval
+	return *o.AutofindInterval
 }
 
-// GetAutofindIntervalOk returns a tuple with the AutofindInterval field value
+// GetAutofindIntervalOk returns a tuple with the AutofindInterval field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *AutofindConfigDTO) GetAutofindIntervalOk() (*int32, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.AutofindInterval) {
 		return nil, false
 	}
-	return &o.AutofindInterval, true
+	return o.AutofindInterval, true
 }
 
-// SetAutofindInterval sets field value
+// HasAutofindInterval returns a boolean if a field has been set.
+func (o *AutofindConfigDTO) HasAutofindInterval() bool {
+	if o != nil && !IsNil(o.AutofindInterval) {
+		return true
+	}
+
+	return false
+}
+
+// SetAutofindInterval gets a reference to the given int32 and assigns it to the AutofindInterval field.
 func (o *AutofindConfigDTO) SetAutofindInterval(v int32) {
-	o.AutofindInterval = v
+	o.AutofindInterval = &v
 }
 
 // GetPonPort returns the PonPort field value if set, zero value otherwise.
@@ -178,7 +185,9 @@ func (o AutofindConfigDTO) ToMap() (map[string]interface{}, error) {
 		toSerialize["agingTime"] = o.AgingTime
 	}
 	toSerialize["agingTimeStatus"] = o.AgingTimeStatus
-	toSerialize["autofindInterval"] = o.AutofindInterval
+	if !IsNil(o.AutofindInterval) {
+		toSerialize["autofindInterval"] = o.AutofindInterval
+	}
 	if !IsNil(o.PonPort) {
 		toSerialize["ponPort"] = o.PonPort
 	}
@@ -191,7 +200,6 @@ func (o *AutofindConfigDTO) UnmarshalJSON(data []byte) (err error) {
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"agingTimeStatus",
-		"autofindInterval",
 	}
 
 	allProperties := make(map[string]interface{})

@@ -19,8 +19,11 @@ var _ MappedNullable = &ClientSummaryVO{}
 
 // ClientSummaryVO struct for ClientSummaryVO
 type ClientSummaryVO struct {
+	// Total number of clients.
 	Total *int32 `json:"total,omitempty"`
+	// Number of wired clients.
 	WiredClient *int32 `json:"wiredClient,omitempty"`
+	// Number of wireless clients.
 	WirelessClient *int32 `json:"wirelessClient,omitempty"`
 }
 

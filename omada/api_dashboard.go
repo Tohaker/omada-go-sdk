@@ -25,23 +25,26 @@ type DashboardAPI interface {
 	/*
 	BatchConfigTab Batch set tab config
 
-	Batch set tab configurations, add or delete tabs.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.<br/>-34701  -  This tab does not exist in the dashboard.<br/>-34702  -  This tab name already exists.<br/>-34704  -  Non-overall tabs do not allow editing system cards.
+	Batch set tab configurations, add or delete tabs. This API has no replacement and is scheduled for removal on the specified date.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.<br/>-34701  -  This tab does not exist in the dashboard.<br/>-34702  -  This tab name already exists.<br/>-34704  -  Non-overall tabs do not allow editing system cards.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return DashboardAPIBatchConfigTabRequest
+
+	Deprecated
 	*/
 	BatchConfigTab(ctx context.Context, omadacId string, siteId string) DashboardAPIBatchConfigTabRequest
 
 	// BatchConfigTabExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	BatchConfigTabExecute(r DashboardAPIBatchConfigTabRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	ConfigBandwidthForWanPorts Set site dashboard wan bandwidth
+	ConfigBandwidthForWanPorts Set site dashboard WAN bandwidth
 
-	Set site dashboard wan bandwidth of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Set site dashboard WAN bandwidth of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -57,55 +60,61 @@ type DashboardAPI interface {
 	/*
 	CreateTab Create new tab
 
-	Create tab.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.<br/>-34702  -  This tab name already exists.<br/>-34703  -  The number of tabs has reached the limit.
+	Create tab. This operation is not idempotent. Duplicate requests may create multiple resources. This API has no replacement and is scheduled for removal on the specified date.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.<br/>-34702  -  This tab name already exists.<br/>-34703  -  The number of tabs has reached the limit.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return DashboardAPICreateTabRequest
+
+	Deprecated
 	*/
 	CreateTab(ctx context.Context, omadacId string, siteId string) DashboardAPICreateTabRequest
 
 	// CreateTabExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	CreateTabExecute(r DashboardAPICreateTabRequest) (*OperationResponseWithoutResult, *http.Response, error)
-
-	/*
-	GetActiveAps Get the most active eap list
-
-	Obtain the top 5 APs with the highest device traffic within the time range (in Bytes)..<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param omadacId Omada ID
-	@param siteId Site ID
-	@return DashboardAPIGetActiveApsRequest
-	*/
-	GetActiveAps(ctx context.Context, omadacId string, siteId string) DashboardAPIGetActiveApsRequest
-
-	// GetActiveApsExecute executes the request
-	//  @return OperationResponseListActiveDevice
-	GetActiveApsExecute(r DashboardAPIGetActiveApsRequest) (*OperationResponseListActiveDevice, *http.Response, error)
 
 	/*
 	GetActiveApsV2 Get the most active eap list
 
-	Obtain the top 5 APs with the highest device traffic within the time range (in Bytes)..<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+	Obtain the top 5 APs with the highest device traffic within the time range (in Bytes)..<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return DashboardAPIGetActiveApsV2Request
+
+	Deprecated
 	*/
 	GetActiveApsV2(ctx context.Context, omadacId string, siteId string) DashboardAPIGetActiveApsV2Request
 
 	// GetActiveApsV2Execute executes the request
 	//  @return OperationResponseGetActiveDeviceV2OpenApiVO
+	// Deprecated
 	GetActiveApsV2Execute(r DashboardAPIGetActiveApsV2Request) (*OperationResponseGetActiveDeviceV2OpenApiVO, *http.Response, error)
+
+	/*
+	GetActiveApsV2ByVersionHeader Get the most active EAP list V2
+
+	Obtain the top 5 APs with the highest device traffic within the time range (in Bytes).<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return DashboardAPIGetActiveApsV2ByVersionHeaderRequest
+	*/
+	GetActiveApsV2ByVersionHeader(ctx context.Context, omadacId string, siteId string) DashboardAPIGetActiveApsV2ByVersionHeaderRequest
+
+	// GetActiveApsV2ByVersionHeaderExecute executes the request
+	//  @return OperationResponseGetActiveDeviceV2OpenApiVO
+	GetActiveApsV2ByVersionHeaderExecute(r DashboardAPIGetActiveApsV2ByVersionHeaderRequest) (*OperationResponseGetActiveDeviceV2OpenApiVO, *http.Response, error)
 
 	/*
 	GetActiveSwitches Get most active switch list
 
-	Obtain the top 5 switches with the highest device traffic within the time range (in Bytes)<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+	Obtain the top 5 switches with the highest device traffic within the time range (in Bytes)<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -121,23 +130,42 @@ type DashboardAPI interface {
 	/*
 	GetAllNetworkActivity Get grid dashboard open network activity statistic list
 
-	<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+	<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return DashboardAPIGetAllNetworkActivityRequest
+
+	Deprecated
 	*/
 	GetAllNetworkActivity(ctx context.Context, omadacId string, siteId string) DashboardAPIGetAllNetworkActivityRequest
 
 	// GetAllNetworkActivityExecute executes the request
 	//  @return OperationResponseNetworkActivityVO
+	// Deprecated
 	GetAllNetworkActivityExecute(r DashboardAPIGetAllNetworkActivityRequest) (*OperationResponseNetworkActivityVO, *http.Response, error)
+
+	/*
+	GetAllNetworkActivityList Get grid dashboard open network activity statistic list
+
+	<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return DashboardAPIGetAllNetworkActivityListRequest
+	*/
+	GetAllNetworkActivityList(ctx context.Context, omadacId string, siteId string) DashboardAPIGetAllNetworkActivityListRequest
+
+	// GetAllNetworkActivityListExecute executes the request
+	//  @return OperationResponseNetworkActivityVO
+	GetAllNetworkActivityListExecute(r DashboardAPIGetAllNetworkActivityListRequest) (*OperationResponseNetworkActivityVO, *http.Response, error)
 
 	/*
 	GetCardTopology Get network overview
 
-	Obtain the statistic info of devices.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+	Obtain the statistic info of devices.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -153,7 +181,7 @@ type DashboardAPI interface {
 	/*
 	GetChannels Get channel distribution and usage
 
-	Get channel distribution and usage.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+	Get channel distribution and usage.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -167,25 +195,25 @@ type DashboardAPI interface {
 	GetChannelsExecute(r DashboardAPIGetChannelsRequest) (*OperationResponseApChannelStats, *http.Response, error)
 
 	/*
-	GetGatewayIspLoad Get site dashboard isp load inform
+	GetGatewayIspLoadV2ByVersionHeader Get site dashboard ISP load inform and port info V2
 
-	Get site dashboard isp load inform of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Get site dashboard isp load inform and port info of the site with the given omadacId and siteId. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@return DashboardAPIGetGatewayIspLoadRequest
+	@return DashboardAPIGetGatewayIspLoadV2ByVersionHeaderRequest
 	*/
-	GetGatewayIspLoad(ctx context.Context, omadacId string, siteId string) DashboardAPIGetGatewayIspLoadRequest
+	GetGatewayIspLoadV2ByVersionHeader(ctx context.Context, omadacId string, siteId string) DashboardAPIGetGatewayIspLoadV2ByVersionHeaderRequest
 
-	// GetGatewayIspLoadExecute executes the request
-	//  @return OperationResponseDashboardIspLoadDetailVO
-	GetGatewayIspLoadExecute(r DashboardAPIGetGatewayIspLoadRequest) (*OperationResponseDashboardIspLoadDetailVO, *http.Response, error)
+	// GetGatewayIspLoadV2ByVersionHeaderExecute executes the request
+	//  @return OperationResponseDashboardIspLoadDetailV2VO
+	GetGatewayIspLoadV2ByVersionHeaderExecute(r DashboardAPIGetGatewayIspLoadV2ByVersionHeaderRequest) (*OperationResponseDashboardIspLoadDetailV2VO, *http.Response, error)
 
 	/*
 	GetGridDashboardIpsecTunnelStats Get grid dashboard lpsec tunnel statistic list
 
-	Obtain the status, IP address, and other information of the established IPsec VPN connection<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+	Obtain the status, IP address, and other information of the established IPsec VPN connection<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -199,9 +227,9 @@ type DashboardAPI interface {
 	GetGridDashboardIpsecTunnelStatsExecute(r DashboardAPIGetGridDashboardIpsecTunnelStatsRequest) (*OperationResponseListIpsecVpnStats, *http.Response, error)
 
 	/*
-	GetGridDashboardOpenVpnTunnelStats Get grid dashboard open vpn tunnel statistic list
+	GetGridDashboardOpenVpnTunnelStats Get grid dashboard open VPN tunnel statistic list
 
-	Obtain the status, traffic, and other information of the established open VPN connection<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+	Obtain the status, traffic, and other information of the established open VPN connection<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -217,7 +245,7 @@ type DashboardAPI interface {
 	/*
 	GetGridDashboardTunnelStats Get grid dashboard tunnel statistic list
 
-	Get the status, IP address, and other information of the established dashboard tunnel statistic VPN connection<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+	Get the status, IP address, and other information of the established dashboard tunnel statistic VPN connection<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -233,7 +261,7 @@ type DashboardAPI interface {
 	/*
 	GetInterference Get top interference
 
-	Obtain the 5 APs with the highest interference intensity in different frequency bands within the time range<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+	Obtain the 5 APs with the highest interference intensity in different frequency bands within the time range<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -247,9 +275,9 @@ type DashboardAPI interface {
 	GetInterferenceExecute(r DashboardAPIGetInterferenceRequest) (*OperationResponseApInterferences, *http.Response, error)
 
 	/*
-	GetIspLoad Get isp load info
+	GetIspLoad Get ISP load info
 
-	Obtain IPS load data for the gateway within the time range.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+	Obtain IPS load data for the gateway within the time range.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -265,7 +293,7 @@ type DashboardAPI interface {
 	/*
 	GetOverview Get site overview diagram info
 
-	Get site overview diagram info.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+	Get site overview diagram info.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -279,9 +307,9 @@ type DashboardAPI interface {
 	GetOverviewExecute(r DashboardAPIGetOverviewRequest) (*OperationResponseGetDashboardOverview, *http.Response, error)
 
 	/*
-	GetPoeUsage Get poe usage
+	GetPoeUsage Get PoE usage
 
-	Obtain the PoE usage of the switch within the time range<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+	Obtain the PoE usage of the switch within the time range<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -297,7 +325,7 @@ type DashboardAPI interface {
 	/*
 	GetRetryAndDroppedRate Get retried rate and dropped rate
 
-	Get retried rate and dropped rate.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+	Get retried rate and dropped rate.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -311,43 +339,99 @@ type DashboardAPI interface {
 	GetRetryAndDroppedRateExecute(r DashboardAPIGetRetryAndDroppedRateRequest) (*OperationResponseRetryDropRate, *http.Response, error)
 
 	/*
+	GetServiceDetectionV2 Get service latency detection list
+
+	Get service latency detection list.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return DashboardAPIGetServiceDetectionV2Request
+	*/
+	GetServiceDetectionV2(ctx context.Context, omadacId string, siteId string) DashboardAPIGetServiceDetectionV2Request
+
+	// GetServiceDetectionV2Execute executes the request
+	//  @return OperationResponseOsgServiceDetectionVO
+	GetServiceDetectionV2Execute(r DashboardAPIGetServiceDetectionV2Request) (*OperationResponseOsgServiceDetectionVO, *http.Response, error)
+
+	/*
+	GetSpeedTestResult Get speed test result
+
+	Get Speed Test Result.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
+	@return DashboardAPIGetSpeedTestResultRequest
+	*/
+	GetSpeedTestResult(ctx context.Context, omadacId string, siteId string, gatewayMac string) DashboardAPIGetSpeedTestResultRequest
+
+	// GetSpeedTestResultExecute executes the request
+	//  @return OperationResponseSpeedTestV2ResultVO
+	GetSpeedTestResultExecute(r DashboardAPIGetSpeedTestResultRequest) (*OperationResponseSpeedTestV2ResultVO, *http.Response, error)
+
+	/*
+	GetSpeedTestResultDateList List date list of speed test results
+
+	List date list of speed test results.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
+	@return DashboardAPIGetSpeedTestResultDateListRequest
+	*/
+	GetSpeedTestResultDateList(ctx context.Context, omadacId string, siteId string, gatewayMac string) DashboardAPIGetSpeedTestResultDateListRequest
+
+	// GetSpeedTestResultDateListExecute executes the request
+	//  @return OperationResponseGridVOSpeedTestV2ResultItemOpenApiVO
+	GetSpeedTestResultDateListExecute(r DashboardAPIGetSpeedTestResultDateListRequest) (*OperationResponseGridVOSpeedTestV2ResultItemOpenApiVO, *http.Response, error)
+
+	/*
 	GetSpeedTestV2Result Get Speed Test Result
 
-	Get Speed Test Result.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Get Speed Test Result.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
 	@return DashboardAPIGetSpeedTestV2ResultRequest
+
+	Deprecated
 	*/
 	GetSpeedTestV2Result(ctx context.Context, omadacId string, siteId string, gatewayMac string) DashboardAPIGetSpeedTestV2ResultRequest
 
 	// GetSpeedTestV2ResultExecute executes the request
 	//  @return OperationResponseSpeedTestV2ResultVO
+	// Deprecated
 	GetSpeedTestV2ResultExecute(r DashboardAPIGetSpeedTestV2ResultRequest) (*OperationResponseSpeedTestV2ResultVO, *http.Response, error)
 
 	/*
 	GetSpeedTestV2ResultDateList Get date list of speed test results
 
-	Get date list of speed test results.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Get date list of speed test results.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
 	@return DashboardAPIGetSpeedTestV2ResultDateListRequest
+
+	Deprecated
 	*/
 	GetSpeedTestV2ResultDateList(ctx context.Context, omadacId string, siteId string, gatewayMac string) DashboardAPIGetSpeedTestV2ResultDateListRequest
 
 	// GetSpeedTestV2ResultDateListExecute executes the request
 	//  @return OperationResponseGridVOSpeedTestV2ResultItemOpenApiVO
+	// Deprecated
 	GetSpeedTestV2ResultDateListExecute(r DashboardAPIGetSpeedTestV2ResultDateListRequest) (*OperationResponseGridVOSpeedTestV2ResultItemOpenApiVO, *http.Response, error)
 
 	/*
 	GetSwitchSummary Get switch summary
 
-	Get switch summary<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+	Get switch summary<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -361,9 +445,9 @@ type DashboardAPI interface {
 	GetSwitchSummaryExecute(r DashboardAPIGetSwitchSummaryRequest) (*OperationResponseSwitchSummary, *http.Response, error)
 
 	/*
-	GetTop5Aps Get Top 5 Aps
+	GetTop5Aps Get top 5 APs
 
-	Get Top 5 Aps.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Get Top 5 APs.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -377,9 +461,9 @@ type DashboardAPI interface {
 	GetTop5ApsExecute(r DashboardAPIGetTop5ApsRequest) (*OperationResponseTopApByRtDropVO, *http.Response, error)
 
 	/*
-	GetTopCpuUsageWithTimeRange Get top device cpu usage
+	GetTopCpuUsageWithTimeRange Get top device CPU usage
 
-	Obtain the top 5 CPU usage devices within the time range<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+	Obtain the top 5 CPU usage devices within the time range<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -395,7 +479,7 @@ type DashboardAPI interface {
 	/*
 	GetTopMemoryUsageWithTimeRange Get top device memory usage
 
-	Obtain the top 5 memory usage devices within the time range<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+	Obtain the top 5 memory usage devices within the time range<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -411,7 +495,7 @@ type DashboardAPI interface {
 	/*
 	GetTrafficActivities Get traffic activity
 
-	Obtain AP and Switch traffic Activities within the time range<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+	Obtain AP and Switch traffic Activities within the time range<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -427,7 +511,7 @@ type DashboardAPI interface {
 	/*
 	GetTrafficDistribution Get traffic distribution
 
-	Obtain wired/wireless traffic distribution data within the time range<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+	Obtain wired/wireless traffic distribution data within the time range<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -441,9 +525,9 @@ type DashboardAPI interface {
 	GetTrafficDistributionExecute(r DashboardAPIGetTrafficDistributionRequest) (*OperationResponseTrafficDistribution, *http.Response, error)
 
 	/*
-	GetWifiSummary Get wifi summary
+	GetWifiSummary Get Wi-Fi summary
 
-	Get wifi summary.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+	Get Wi-Fi summary.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -459,7 +543,7 @@ type DashboardAPI interface {
 	/*
 	ListAllTabs Get tab list
 
-	Get tab list.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.
+	Get tab list.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -475,7 +559,7 @@ type DashboardAPI interface {
 	/*
 	ListTabs Get tab without overall tab list
 
-	Get tabs without Overall Tab.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.
+	Get tabs without Overall Tab.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -491,52 +575,78 @@ type DashboardAPI interface {
 	/*
 	RemoveTab Delete an existing tab
 
-	Delete an existing tab.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.<br/>-34705  -  Overall tab not allowed to be deleted.
+	Delete an existing tab. This API has no replacement and is scheduled for removal on the specified date.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.<br/>-34705  -  Overall tab not allowed to be deleted.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param tabId Tab ID
+	@param tabId tab ID
 	@return DashboardAPIRemoveTabRequest
+
+	Deprecated
 	*/
 	RemoveTab(ctx context.Context, omadacId string, siteId string, tabId string) DashboardAPIRemoveTabRequest
 
 	// RemoveTabExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	RemoveTabExecute(r DashboardAPIRemoveTabRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	StartSpeedTest Start speed test
+
+	Start Speed Test.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
+	@return DashboardAPIStartSpeedTestRequest
+	*/
+	StartSpeedTest(ctx context.Context, omadacId string, siteId string, gatewayMac string) DashboardAPIStartSpeedTestRequest
+
+	// StartSpeedTestExecute executes the request
+	//  @return OperationResponseStartSpeedTestV2ResultVO
+	StartSpeedTestExecute(r DashboardAPIStartSpeedTestRequest) (*OperationResponseStartSpeedTestV2ResultVO, *http.Response, error)
 
 	/*
 	StartSpeedTestV2 Start Speed Test
 
-	Start Speed Test.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Start Speed Test.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
 	@return DashboardAPIStartSpeedTestV2Request
+
+	Deprecated
 	*/
 	StartSpeedTestV2(ctx context.Context, omadacId string, siteId string, gatewayMac string) DashboardAPIStartSpeedTestV2Request
 
 	// StartSpeedTestV2Execute executes the request
 	//  @return OperationResponseStartSpeedTestV2ResultVO
+	// Deprecated
 	StartSpeedTestV2Execute(r DashboardAPIStartSpeedTestV2Request) (*OperationResponseStartSpeedTestV2ResultVO, *http.Response, error)
 
 	/*
 	UpdateTab Modify an existing tab
 
-	Modify an existing tab.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.<br/>-34701  -  This tab does not exist in the dashboard.<br/>-34702  -  This tab name already exists.<br/>-34704  -  Non-overall tabs do not allow editing system cards.
+	Modify an existing tab. This API has no replacement and is scheduled for removal on the specified date.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.<br/>-34701  -  This tab does not exist in the dashboard.<br/>-34702  -  This tab name already exists.<br/>-34704  -  Non-overall tabs do not allow editing system cards.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param tabId Tab ID
+	@param tabId tab ID
 	@return DashboardAPIUpdateTabRequest
+
+	Deprecated
 	*/
 	UpdateTab(ctx context.Context, omadacId string, siteId string, tabId string) DashboardAPIUpdateTabRequest
 
 	// UpdateTabExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	UpdateTabExecute(r DashboardAPIUpdateTabRequest) (*OperationResponseWithoutResult, *http.Response, error)
 }
 
@@ -563,12 +673,14 @@ func (r DashboardAPIBatchConfigTabRequest) Execute() (*OperationResponseWithoutR
 /*
 BatchConfigTab Batch set tab config
 
-Batch set tab configurations, add or delete tabs.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.<br/>-34701  -  This tab does not exist in the dashboard.<br/>-34702  -  This tab name already exists.<br/>-34704  -  Non-overall tabs do not allow editing system cards.
+Batch set tab configurations, add or delete tabs. This API has no replacement and is scheduled for removal on the specified date.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.<br/>-34701  -  This tab does not exist in the dashboard.<br/>-34702  -  This tab name already exists.<br/>-34704  -  Non-overall tabs do not allow editing system cards.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return DashboardAPIBatchConfigTabRequest
+
+Deprecated
 */
 func (a *DashboardAPIService) BatchConfigTab(ctx context.Context, omadacId string, siteId string) DashboardAPIBatchConfigTabRequest {
 	return DashboardAPIBatchConfigTabRequest{
@@ -581,6 +693,7 @@ func (a *DashboardAPIService) BatchConfigTab(ctx context.Context, omadacId strin
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *DashboardAPIService) BatchConfigTabExecute(r DashboardAPIBatchConfigTabRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPatch
@@ -693,9 +806,9 @@ func (r DashboardAPIConfigBandwidthForWanPortsRequest) Execute() (*OperationResp
 }
 
 /*
-ConfigBandwidthForWanPorts Set site dashboard wan bandwidth
+ConfigBandwidthForWanPorts Set site dashboard WAN bandwidth
 
-Set site dashboard wan bandwidth of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Set site dashboard WAN bandwidth of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -827,12 +940,14 @@ func (r DashboardAPICreateTabRequest) Execute() (*OperationResponseWithoutResult
 /*
 CreateTab Create new tab
 
-Create tab.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.<br/>-34702  -  This tab name already exists.<br/>-34703  -  The number of tabs has reached the limit.
+Create tab. This operation is not idempotent. Duplicate requests may create multiple resources. This API has no replacement and is scheduled for removal on the specified date.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.<br/>-34702  -  This tab name already exists.<br/>-34703  -  The number of tabs has reached the limit.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return DashboardAPICreateTabRequest
+
+Deprecated
 */
 func (a *DashboardAPIService) CreateTab(ctx context.Context, omadacId string, siteId string) DashboardAPICreateTabRequest {
 	return DashboardAPICreateTabRequest{
@@ -845,6 +960,7 @@ func (a *DashboardAPIService) CreateTab(ctx context.Context, omadacId string, si
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *DashboardAPIService) CreateTabExecute(r DashboardAPICreateTabRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -939,149 +1055,6 @@ func (a *DashboardAPIService) CreateTabExecute(r DashboardAPICreateTabRequest) (
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type DashboardAPIGetActiveApsRequest struct {
-	ctx context.Context
-	ApiService DashboardAPI
-	omadacId string
-	siteId string
-	start *int64
-	end *int64
-}
-
-// Start timestamp, in seconds, such as 1682000000
-func (r DashboardAPIGetActiveApsRequest) Start(start int64) DashboardAPIGetActiveApsRequest {
-	r.start = &start
-	return r
-}
-
-// End timestamp, in seconds, such as 1682000000
-func (r DashboardAPIGetActiveApsRequest) End(end int64) DashboardAPIGetActiveApsRequest {
-	r.end = &end
-	return r
-}
-
-func (r DashboardAPIGetActiveApsRequest) Execute() (*OperationResponseListActiveDevice, *http.Response, error) {
-	return r.ApiService.GetActiveApsExecute(r)
-}
-
-/*
-GetActiveAps Get the most active eap list
-
-Obtain the top 5 APs with the highest device traffic within the time range (in Bytes)..<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param omadacId Omada ID
- @param siteId Site ID
- @return DashboardAPIGetActiveApsRequest
-*/
-func (a *DashboardAPIService) GetActiveAps(ctx context.Context, omadacId string, siteId string) DashboardAPIGetActiveApsRequest {
-	return DashboardAPIGetActiveApsRequest{
-		ApiService: a,
-		ctx: ctx,
-		omadacId: omadacId,
-		siteId: siteId,
-	}
-}
-
-// Execute executes the request
-//  @return OperationResponseListActiveDevice
-func (a *DashboardAPIService) GetActiveApsExecute(r DashboardAPIGetActiveApsRequest) (*OperationResponseListActiveDevice, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OperationResponseListActiveDevice
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DashboardAPIService.GetActiveAps")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/dashboard/most-active-eaps"
-	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.start == nil {
-		return localVarReturnValue, nil, reportError("start is required and must be specified")
-	}
-	if r.end == nil {
-		return localVarReturnValue, nil, reportError("end is required and must be specified")
-	}
-
-	parameterAddToHeaderOrQuery(localVarQueryParams, "start", r.start, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "end", r.end, "form", "")
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
 type DashboardAPIGetActiveApsV2Request struct {
 	ctx context.Context
 	ApiService DashboardAPI
@@ -1117,12 +1090,14 @@ func (r DashboardAPIGetActiveApsV2Request) Execute() (*OperationResponseGetActiv
 /*
 GetActiveApsV2 Get the most active eap list
 
-Obtain the top 5 APs with the highest device traffic within the time range (in Bytes)..<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+Obtain the top 5 APs with the highest device traffic within the time range (in Bytes)..<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return DashboardAPIGetActiveApsV2Request
+
+Deprecated
 */
 func (a *DashboardAPIService) GetActiveApsV2(ctx context.Context, omadacId string, siteId string) DashboardAPIGetActiveApsV2Request {
 	return DashboardAPIGetActiveApsV2Request{
@@ -1135,6 +1110,7 @@ func (a *DashboardAPIService) GetActiveApsV2(ctx context.Context, omadacId strin
 
 // Execute executes the request
 //  @return OperationResponseGetActiveDeviceV2OpenApiVO
+// Deprecated
 func (a *DashboardAPIService) GetActiveApsV2Execute(r DashboardAPIGetActiveApsV2Request) (*OperationResponseGetActiveDeviceV2OpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -1236,6 +1212,171 @@ func (a *DashboardAPIService) GetActiveApsV2Execute(r DashboardAPIGetActiveApsV2
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type DashboardAPIGetActiveApsV2ByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService DashboardAPI
+	omadacId string
+	siteId string
+	start *int64
+	end *int64
+	apiVersion *string
+	deviceNum *int32
+}
+
+// Start timestamp, in seconds, such as 1682000000
+func (r DashboardAPIGetActiveApsV2ByVersionHeaderRequest) Start(start int64) DashboardAPIGetActiveApsV2ByVersionHeaderRequest {
+	r.start = &start
+	return r
+}
+
+// End timestamp, in seconds, such as 1682000000
+func (r DashboardAPIGetActiveApsV2ByVersionHeaderRequest) End(end int64) DashboardAPIGetActiveApsV2ByVersionHeaderRequest {
+	r.end = &end
+	return r
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r DashboardAPIGetActiveApsV2ByVersionHeaderRequest) ApiVersion(apiVersion string) DashboardAPIGetActiveApsV2ByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+// The number of most active APs acquired.
+func (r DashboardAPIGetActiveApsV2ByVersionHeaderRequest) DeviceNum(deviceNum int32) DashboardAPIGetActiveApsV2ByVersionHeaderRequest {
+	r.deviceNum = &deviceNum
+	return r
+}
+
+func (r DashboardAPIGetActiveApsV2ByVersionHeaderRequest) Execute() (*OperationResponseGetActiveDeviceV2OpenApiVO, *http.Response, error) {
+	return r.ApiService.GetActiveApsV2ByVersionHeaderExecute(r)
+}
+
+/*
+GetActiveApsV2ByVersionHeader Get the most active EAP list V2
+
+Obtain the top 5 APs with the highest device traffic within the time range (in Bytes).<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return DashboardAPIGetActiveApsV2ByVersionHeaderRequest
+*/
+func (a *DashboardAPIService) GetActiveApsV2ByVersionHeader(ctx context.Context, omadacId string, siteId string) DashboardAPIGetActiveApsV2ByVersionHeaderRequest {
+	return DashboardAPIGetActiveApsV2ByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseGetActiveDeviceV2OpenApiVO
+func (a *DashboardAPIService) GetActiveApsV2ByVersionHeaderExecute(r DashboardAPIGetActiveApsV2ByVersionHeaderRequest) (*OperationResponseGetActiveDeviceV2OpenApiVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseGetActiveDeviceV2OpenApiVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DashboardAPIService.GetActiveApsV2ByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/dashboard/most-active-eaps"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.start == nil {
+		return localVarReturnValue, nil, reportError("start is required and must be specified")
+	}
+	if r.end == nil {
+		return localVarReturnValue, nil, reportError("end is required and must be specified")
+	}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+	if r.deviceNum == nil {
+		return localVarReturnValue, nil, reportError("deviceNum is required and must be specified")
+	}
+
+	parameterAddToHeaderOrQuery(localVarQueryParams, "start", r.start, "form", "")
+	parameterAddToHeaderOrQuery(localVarQueryParams, "end", r.end, "form", "")
+	parameterAddToHeaderOrQuery(localVarQueryParams, "deviceNum", r.deviceNum, "form", "")
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type DashboardAPIGetActiveSwitchesRequest struct {
 	ctx context.Context
 	ApiService DashboardAPI
@@ -1264,7 +1405,7 @@ func (r DashboardAPIGetActiveSwitchesRequest) Execute() (*OperationResponseListA
 /*
 GetActiveSwitches Get most active switch list
 
-Obtain the top 5 switches with the highest device traffic within the time range (in Bytes)<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+Obtain the top 5 switches with the highest device traffic within the time range (in Bytes)<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1407,12 +1548,14 @@ func (r DashboardAPIGetAllNetworkActivityRequest) Execute() (*OperationResponseN
 /*
 GetAllNetworkActivity Get grid dashboard open network activity statistic list
 
-<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return DashboardAPIGetAllNetworkActivityRequest
+
+Deprecated
 */
 func (a *DashboardAPIService) GetAllNetworkActivity(ctx context.Context, omadacId string, siteId string) DashboardAPIGetAllNetworkActivityRequest {
 	return DashboardAPIGetAllNetworkActivityRequest{
@@ -1425,6 +1568,7 @@ func (a *DashboardAPIService) GetAllNetworkActivity(ctx context.Context, omadacI
 
 // Execute executes the request
 //  @return OperationResponseNetworkActivityVO
+// Deprecated
 func (a *DashboardAPIService) GetAllNetworkActivityExecute(r DashboardAPIGetAllNetworkActivityRequest) (*OperationResponseNetworkActivityVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -1522,6 +1666,149 @@ func (a *DashboardAPIService) GetAllNetworkActivityExecute(r DashboardAPIGetAllN
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type DashboardAPIGetAllNetworkActivityListRequest struct {
+	ctx context.Context
+	ApiService DashboardAPI
+	omadacId string
+	siteId string
+	start *int64
+	end *int64
+}
+
+// Start timestamp, in seconds, such as 1682000000
+func (r DashboardAPIGetAllNetworkActivityListRequest) Start(start int64) DashboardAPIGetAllNetworkActivityListRequest {
+	r.start = &start
+	return r
+}
+
+// End timestamp, in seconds, such as 1682000000
+func (r DashboardAPIGetAllNetworkActivityListRequest) End(end int64) DashboardAPIGetAllNetworkActivityListRequest {
+	r.end = &end
+	return r
+}
+
+func (r DashboardAPIGetAllNetworkActivityListRequest) Execute() (*OperationResponseNetworkActivityVO, *http.Response, error) {
+	return r.ApiService.GetAllNetworkActivityListExecute(r)
+}
+
+/*
+GetAllNetworkActivityList Get grid dashboard open network activity statistic list
+
+<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return DashboardAPIGetAllNetworkActivityListRequest
+*/
+func (a *DashboardAPIService) GetAllNetworkActivityList(ctx context.Context, omadacId string, siteId string) DashboardAPIGetAllNetworkActivityListRequest {
+	return DashboardAPIGetAllNetworkActivityListRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseNetworkActivityVO
+func (a *DashboardAPIService) GetAllNetworkActivityListExecute(r DashboardAPIGetAllNetworkActivityListRequest) (*OperationResponseNetworkActivityVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseNetworkActivityVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DashboardAPIService.GetAllNetworkActivityList")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/dashboard/all-network-activity"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.start == nil {
+		return localVarReturnValue, nil, reportError("start is required and must be specified")
+	}
+	if r.end == nil {
+		return localVarReturnValue, nil, reportError("end is required and must be specified")
+	}
+
+	parameterAddToHeaderOrQuery(localVarQueryParams, "start", r.start, "form", "")
+	parameterAddToHeaderOrQuery(localVarQueryParams, "end", r.end, "form", "")
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type DashboardAPIGetCardTopologyRequest struct {
 	ctx context.Context
 	ApiService DashboardAPI
@@ -1536,7 +1823,7 @@ func (r DashboardAPIGetCardTopologyRequest) Execute() (*OperationResponseListCar
 /*
 GetCardTopology Get network overview
 
-Obtain the statistic info of devices.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+Obtain the statistic info of devices.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1657,7 +1944,7 @@ func (r DashboardAPIGetChannelsRequest) Execute() (*OperationResponseApChannelSt
 /*
 GetChannels Get channel distribution and usage
 
-Get channel distribution and usage.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+Get channel distribution and usage.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1764,29 +2051,36 @@ func (a *DashboardAPIService) GetChannelsExecute(r DashboardAPIGetChannelsReques
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type DashboardAPIGetGatewayIspLoadRequest struct {
+type DashboardAPIGetGatewayIspLoadV2ByVersionHeaderRequest struct {
 	ctx context.Context
 	ApiService DashboardAPI
 	omadacId string
 	siteId string
+	apiVersion *string
 }
 
-func (r DashboardAPIGetGatewayIspLoadRequest) Execute() (*OperationResponseDashboardIspLoadDetailVO, *http.Response, error) {
-	return r.ApiService.GetGatewayIspLoadExecute(r)
+// API version. Must be set to v2 for this endpoint.
+func (r DashboardAPIGetGatewayIspLoadV2ByVersionHeaderRequest) ApiVersion(apiVersion string) DashboardAPIGetGatewayIspLoadV2ByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r DashboardAPIGetGatewayIspLoadV2ByVersionHeaderRequest) Execute() (*OperationResponseDashboardIspLoadDetailV2VO, *http.Response, error) {
+	return r.ApiService.GetGatewayIspLoadV2ByVersionHeaderExecute(r)
 }
 
 /*
-GetGatewayIspLoad Get site dashboard isp load inform
+GetGatewayIspLoadV2ByVersionHeader Get site dashboard ISP load inform and port info V2
 
-Get site dashboard isp load inform of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Get site dashboard isp load inform and port info of the site with the given omadacId and siteId. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @return DashboardAPIGetGatewayIspLoadRequest
+ @return DashboardAPIGetGatewayIspLoadV2ByVersionHeaderRequest
 */
-func (a *DashboardAPIService) GetGatewayIspLoad(ctx context.Context, omadacId string, siteId string) DashboardAPIGetGatewayIspLoadRequest {
-	return DashboardAPIGetGatewayIspLoadRequest{
+func (a *DashboardAPIService) GetGatewayIspLoadV2ByVersionHeader(ctx context.Context, omadacId string, siteId string) DashboardAPIGetGatewayIspLoadV2ByVersionHeaderRequest {
+	return DashboardAPIGetGatewayIspLoadV2ByVersionHeaderRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -1795,16 +2089,16 @@ func (a *DashboardAPIService) GetGatewayIspLoad(ctx context.Context, omadacId st
 }
 
 // Execute executes the request
-//  @return OperationResponseDashboardIspLoadDetailVO
-func (a *DashboardAPIService) GetGatewayIspLoadExecute(r DashboardAPIGetGatewayIspLoadRequest) (*OperationResponseDashboardIspLoadDetailVO, *http.Response, error) {
+//  @return OperationResponseDashboardIspLoadDetailV2VO
+func (a *DashboardAPIService) GetGatewayIspLoadV2ByVersionHeaderExecute(r DashboardAPIGetGatewayIspLoadV2ByVersionHeaderRequest) (*OperationResponseDashboardIspLoadDetailV2VO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponseDashboardIspLoadDetailVO
+		localVarReturnValue  *OperationResponseDashboardIspLoadDetailV2VO
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DashboardAPIService.GetGatewayIspLoad")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DashboardAPIService.GetGatewayIspLoadV2ByVersionHeader")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -1816,6 +2110,9 @@ func (a *DashboardAPIService) GetGatewayIspLoadExecute(r DashboardAPIGetGatewayI
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
 
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -1834,6 +2131,7 @@ func (a *DashboardAPIService) GetGatewayIspLoadExecute(r DashboardAPIGetGatewayI
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -1899,7 +2197,7 @@ func (r DashboardAPIGetGridDashboardIpsecTunnelStatsRequest) Execute() (*Operati
 /*
 GetGridDashboardIpsecTunnelStats Get grid dashboard lpsec tunnel statistic list
 
-Obtain the status, IP address, and other information of the established IPsec VPN connection<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+Obtain the status, IP address, and other information of the established IPsec VPN connection<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2014,7 +2312,7 @@ type DashboardAPIGetGridDashboardOpenVpnTunnelStatsRequest struct {
 	type_ *int32
 }
 
-// type: 0:Server, 1:Client
+// Type should be a value as follows: 0:Server,1:Client
 func (r DashboardAPIGetGridDashboardOpenVpnTunnelStatsRequest) Type_(type_ int32) DashboardAPIGetGridDashboardOpenVpnTunnelStatsRequest {
 	r.type_ = &type_
 	return r
@@ -2025,9 +2323,9 @@ func (r DashboardAPIGetGridDashboardOpenVpnTunnelStatsRequest) Execute() (*Opera
 }
 
 /*
-GetGridDashboardOpenVpnTunnelStats Get grid dashboard open vpn tunnel statistic list
+GetGridDashboardOpenVpnTunnelStats Get grid dashboard open VPN tunnel statistic list
 
-Obtain the status, traffic, and other information of the established open VPN connection<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+Obtain the status, traffic, and other information of the established open VPN connection<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2159,7 +2457,7 @@ func (r DashboardAPIGetGridDashboardTunnelStatsRequest) Execute() (*OperationRes
 /*
 GetGridDashboardTunnelStats Get grid dashboard tunnel statistic list
 
-Get the status, IP address, and other information of the established dashboard tunnel statistic VPN connection<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+Get the status, IP address, and other information of the established dashboard tunnel statistic VPN connection<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2284,7 +2582,7 @@ func (r DashboardAPIGetInterferenceRequest) Execute() (*OperationResponseApInter
 /*
 GetInterference Get top interference
 
-Obtain the 5 APs with the highest interference intensity in different frequency bands within the time range<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+Obtain the 5 APs with the highest interference intensity in different frequency bands within the time range<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2417,9 +2715,9 @@ func (r DashboardAPIGetIspLoadRequest) Execute() (*OperationResponseListIspLoad,
 }
 
 /*
-GetIspLoad Get isp load info
+GetIspLoad Get ISP load info
 
-Obtain IPS load data for the gateway within the time range.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+Obtain IPS load data for the gateway within the time range.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2548,7 +2846,7 @@ func (r DashboardAPIGetOverviewRequest) Execute() (*OperationResponseGetDashboar
 /*
 GetOverview Get site overview diagram info
 
-Get site overview diagram info.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+Get site overview diagram info.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2667,9 +2965,9 @@ func (r DashboardAPIGetPoeUsageRequest) Execute() (*OperationResponseListPoeUsag
 }
 
 /*
-GetPoeUsage Get poe usage
+GetPoeUsage Get PoE usage
 
-Obtain the PoE usage of the switch within the time range<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+Obtain the PoE usage of the switch within the time range<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2804,7 +3102,7 @@ func (r DashboardAPIGetRetryAndDroppedRateRequest) Execute() (*OperationResponse
 /*
 GetRetryAndDroppedRate Get retried rate and dropped rate
 
-Get retried rate and dropped rate.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+Get retried rate and dropped rate.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2919,6 +3217,388 @@ func (a *DashboardAPIService) GetRetryAndDroppedRateExecute(r DashboardAPIGetRet
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type DashboardAPIGetServiceDetectionV2Request struct {
+	ctx context.Context
+	ApiService DashboardAPI
+	omadacId string
+	siteId string
+}
+
+func (r DashboardAPIGetServiceDetectionV2Request) Execute() (*OperationResponseOsgServiceDetectionVO, *http.Response, error) {
+	return r.ApiService.GetServiceDetectionV2Execute(r)
+}
+
+/*
+GetServiceDetectionV2 Get service latency detection list
+
+Get service latency detection list.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return DashboardAPIGetServiceDetectionV2Request
+*/
+func (a *DashboardAPIService) GetServiceDetectionV2(ctx context.Context, omadacId string, siteId string) DashboardAPIGetServiceDetectionV2Request {
+	return DashboardAPIGetServiceDetectionV2Request{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseOsgServiceDetectionVO
+func (a *DashboardAPIService) GetServiceDetectionV2Execute(r DashboardAPIGetServiceDetectionV2Request) (*OperationResponseOsgServiceDetectionVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseOsgServiceDetectionVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DashboardAPIService.GetServiceDetectionV2")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/dashboard/delay-sense"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type DashboardAPIGetSpeedTestResultRequest struct {
+	ctx context.Context
+	ApiService DashboardAPI
+	omadacId string
+	siteId string
+	gatewayMac string
+}
+
+func (r DashboardAPIGetSpeedTestResultRequest) Execute() (*OperationResponseSpeedTestV2ResultVO, *http.Response, error) {
+	return r.ApiService.GetSpeedTestResultExecute(r)
+}
+
+/*
+GetSpeedTestResult Get speed test result
+
+Get Speed Test Result.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
+ @return DashboardAPIGetSpeedTestResultRequest
+*/
+func (a *DashboardAPIService) GetSpeedTestResult(ctx context.Context, omadacId string, siteId string, gatewayMac string) DashboardAPIGetSpeedTestResultRequest {
+	return DashboardAPIGetSpeedTestResultRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		gatewayMac: gatewayMac,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseSpeedTestV2ResultVO
+func (a *DashboardAPIService) GetSpeedTestResultExecute(r DashboardAPIGetSpeedTestResultRequest) (*OperationResponseSpeedTestV2ResultVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseSpeedTestV2ResultVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DashboardAPIService.GetSpeedTestResult")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/speed-test-result"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"gatewayMac"+"}", url.PathEscape(parameterValueToString(r.gatewayMac, "gatewayMac")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type DashboardAPIGetSpeedTestResultDateListRequest struct {
+	ctx context.Context
+	ApiService DashboardAPI
+	omadacId string
+	siteId string
+	gatewayMac string
+	openApiQuerySpeedTestDateListVO *OpenApiQuerySpeedTestDateListVO
+}
+
+func (r DashboardAPIGetSpeedTestResultDateListRequest) OpenApiQuerySpeedTestDateListVO(openApiQuerySpeedTestDateListVO OpenApiQuerySpeedTestDateListVO) DashboardAPIGetSpeedTestResultDateListRequest {
+	r.openApiQuerySpeedTestDateListVO = &openApiQuerySpeedTestDateListVO
+	return r
+}
+
+func (r DashboardAPIGetSpeedTestResultDateListRequest) Execute() (*OperationResponseGridVOSpeedTestV2ResultItemOpenApiVO, *http.Response, error) {
+	return r.ApiService.GetSpeedTestResultDateListExecute(r)
+}
+
+/*
+GetSpeedTestResultDateList List date list of speed test results
+
+List date list of speed test results.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
+ @return DashboardAPIGetSpeedTestResultDateListRequest
+*/
+func (a *DashboardAPIService) GetSpeedTestResultDateList(ctx context.Context, omadacId string, siteId string, gatewayMac string) DashboardAPIGetSpeedTestResultDateListRequest {
+	return DashboardAPIGetSpeedTestResultDateListRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		gatewayMac: gatewayMac,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseGridVOSpeedTestV2ResultItemOpenApiVO
+func (a *DashboardAPIService) GetSpeedTestResultDateListExecute(r DashboardAPIGetSpeedTestResultDateListRequest) (*OperationResponseGridVOSpeedTestV2ResultItemOpenApiVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseGridVOSpeedTestV2ResultItemOpenApiVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DashboardAPIService.GetSpeedTestResultDateList")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/speed-test-result/date-list"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"gatewayMac"+"}", url.PathEscape(parameterValueToString(r.gatewayMac, "gatewayMac")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.openApiQuerySpeedTestDateListVO == nil {
+		return localVarReturnValue, nil, reportError("openApiQuerySpeedTestDateListVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.openApiQuerySpeedTestDateListVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type DashboardAPIGetSpeedTestV2ResultRequest struct {
 	ctx context.Context
 	ApiService DashboardAPI
@@ -2934,13 +3614,15 @@ func (r DashboardAPIGetSpeedTestV2ResultRequest) Execute() (*OperationResponseSp
 /*
 GetSpeedTestV2Result Get Speed Test Result
 
-Get Speed Test Result.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Get Speed Test Result.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
  @return DashboardAPIGetSpeedTestV2ResultRequest
+
+Deprecated
 */
 func (a *DashboardAPIService) GetSpeedTestV2Result(ctx context.Context, omadacId string, siteId string, gatewayMac string) DashboardAPIGetSpeedTestV2ResultRequest {
 	return DashboardAPIGetSpeedTestV2ResultRequest{
@@ -2954,6 +3636,7 @@ func (a *DashboardAPIService) GetSpeedTestV2Result(ctx context.Context, omadacId
 
 // Execute executes the request
 //  @return OperationResponseSpeedTestV2ResultVO
+// Deprecated
 func (a *DashboardAPIService) GetSpeedTestV2ResultExecute(r DashboardAPIGetSpeedTestV2ResultRequest) (*OperationResponseSpeedTestV2ResultVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -3065,13 +3748,15 @@ func (r DashboardAPIGetSpeedTestV2ResultDateListRequest) Execute() (*OperationRe
 /*
 GetSpeedTestV2ResultDateList Get date list of speed test results
 
-Get date list of speed test results.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Get date list of speed test results.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
  @return DashboardAPIGetSpeedTestV2ResultDateListRequest
+
+Deprecated
 */
 func (a *DashboardAPIService) GetSpeedTestV2ResultDateList(ctx context.Context, omadacId string, siteId string, gatewayMac string) DashboardAPIGetSpeedTestV2ResultDateListRequest {
 	return DashboardAPIGetSpeedTestV2ResultDateListRequest{
@@ -3085,6 +3770,7 @@ func (a *DashboardAPIService) GetSpeedTestV2ResultDateList(ctx context.Context, 
 
 // Execute executes the request
 //  @return OperationResponseGridVOSpeedTestV2ResultItemOpenApiVO
+// Deprecated
 func (a *DashboardAPIService) GetSpeedTestV2ResultDateListExecute(r DashboardAPIGetSpeedTestV2ResultDateListRequest) (*OperationResponseGridVOSpeedTestV2ResultItemOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -3208,7 +3894,7 @@ func (r DashboardAPIGetSwitchSummaryRequest) Execute() (*OperationResponseSwitch
 /*
 GetSwitchSummary Get switch summary
 
-Get switch summary<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+Get switch summary<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3349,9 +4035,9 @@ func (r DashboardAPIGetTop5ApsRequest) Execute() (*OperationResponseTopApByRtDro
 }
 
 /*
-GetTop5Aps Get Top 5 Aps
+GetTop5Aps Get top 5 APs
 
-Get Top 5 Aps.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Get Top 5 APs.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3492,9 +4178,9 @@ func (r DashboardAPIGetTopCpuUsageWithTimeRangeRequest) Execute() (*OperationRes
 }
 
 /*
-GetTopCpuUsageWithTimeRange Get top device cpu usage
+GetTopCpuUsageWithTimeRange Get top device CPU usage
 
-Obtain the top 5 CPU usage devices within the time range<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+Obtain the top 5 CPU usage devices within the time range<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3637,7 +4323,7 @@ func (r DashboardAPIGetTopMemoryUsageWithTimeRangeRequest) Execute() (*Operation
 /*
 GetTopMemoryUsageWithTimeRange Get top device memory usage
 
-Obtain the top 5 memory usage devices within the time range<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+Obtain the top 5 memory usage devices within the time range<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3780,7 +4466,7 @@ func (r DashboardAPIGetTrafficActivitiesRequest) Execute() (*OperationResponseTr
 /*
 GetTrafficActivities Get traffic activity
 
-Obtain AP and Switch traffic Activities within the time range<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+Obtain AP and Switch traffic Activities within the time range<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3923,7 +4609,7 @@ func (r DashboardAPIGetTrafficDistributionRequest) Execute() (*OperationResponse
 /*
 GetTrafficDistribution Get traffic distribution
 
-Obtain wired/wireless traffic distribution data within the time range<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+Obtain wired/wireless traffic distribution data within the time range<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4064,9 +4750,9 @@ func (r DashboardAPIGetWifiSummaryRequest) Execute() (*OperationResponseWifiSumm
 }
 
 /*
-GetWifiSummary Get wifi summary
+GetWifiSummary Get Wi-Fi summary
 
-Get wifi summary.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+Get Wi-Fi summary.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4195,7 +4881,7 @@ func (r DashboardAPIListAllTabsRequest) Execute() (*OperationResponseListListTab
 /*
 ListAllTabs Get tab list
 
-Get tab list.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.
+Get tab list.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4316,7 +5002,7 @@ func (r DashboardAPIListTabsRequest) Execute() (*OperationResponseListListTabs, 
 /*
 ListTabs Get tab without overall tab list
 
-Get tabs without Overall Tab.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.
+Get tabs without Overall Tab.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4438,13 +5124,15 @@ func (r DashboardAPIRemoveTabRequest) Execute() (*OperationResponseWithoutResult
 /*
 RemoveTab Delete an existing tab
 
-Delete an existing tab.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.<br/>-34705  -  Overall tab not allowed to be deleted.
+Delete an existing tab. This API has no replacement and is scheduled for removal on the specified date.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.<br/>-34705  -  Overall tab not allowed to be deleted.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param tabId Tab ID
+ @param tabId tab ID
  @return DashboardAPIRemoveTabRequest
+
+Deprecated
 */
 func (a *DashboardAPIService) RemoveTab(ctx context.Context, omadacId string, siteId string, tabId string) DashboardAPIRemoveTabRequest {
 	return DashboardAPIRemoveTabRequest{
@@ -4458,6 +5146,7 @@ func (a *DashboardAPIService) RemoveTab(ctx context.Context, omadacId string, si
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *DashboardAPIService) RemoveTabExecute(r DashboardAPIRemoveTabRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
@@ -4548,6 +5237,142 @@ func (a *DashboardAPIService) RemoveTabExecute(r DashboardAPIRemoveTabRequest) (
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type DashboardAPIStartSpeedTestRequest struct {
+	ctx context.Context
+	ApiService DashboardAPI
+	omadacId string
+	siteId string
+	gatewayMac string
+	openApiSpeedTestSelectPortsVO *OpenApiSpeedTestSelectPortsVO
+}
+
+func (r DashboardAPIStartSpeedTestRequest) OpenApiSpeedTestSelectPortsVO(openApiSpeedTestSelectPortsVO OpenApiSpeedTestSelectPortsVO) DashboardAPIStartSpeedTestRequest {
+	r.openApiSpeedTestSelectPortsVO = &openApiSpeedTestSelectPortsVO
+	return r
+}
+
+func (r DashboardAPIStartSpeedTestRequest) Execute() (*OperationResponseStartSpeedTestV2ResultVO, *http.Response, error) {
+	return r.ApiService.StartSpeedTestExecute(r)
+}
+
+/*
+StartSpeedTest Start speed test
+
+Start Speed Test.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
+ @return DashboardAPIStartSpeedTestRequest
+*/
+func (a *DashboardAPIService) StartSpeedTest(ctx context.Context, omadacId string, siteId string, gatewayMac string) DashboardAPIStartSpeedTestRequest {
+	return DashboardAPIStartSpeedTestRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		gatewayMac: gatewayMac,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseStartSpeedTestV2ResultVO
+func (a *DashboardAPIService) StartSpeedTestExecute(r DashboardAPIStartSpeedTestRequest) (*OperationResponseStartSpeedTestV2ResultVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseStartSpeedTestV2ResultVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DashboardAPIService.StartSpeedTest")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/speed-test"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"gatewayMac"+"}", url.PathEscape(parameterValueToString(r.gatewayMac, "gatewayMac")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.openApiSpeedTestSelectPortsVO == nil {
+		return localVarReturnValue, nil, reportError("openApiSpeedTestSelectPortsVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.openApiSpeedTestSelectPortsVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type DashboardAPIStartSpeedTestV2Request struct {
 	ctx context.Context
 	ApiService DashboardAPI
@@ -4569,13 +5394,15 @@ func (r DashboardAPIStartSpeedTestV2Request) Execute() (*OperationResponseStartS
 /*
 StartSpeedTestV2 Start Speed Test
 
-Start Speed Test.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Start Speed Test.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
  @return DashboardAPIStartSpeedTestV2Request
+
+Deprecated
 */
 func (a *DashboardAPIService) StartSpeedTestV2(ctx context.Context, omadacId string, siteId string, gatewayMac string) DashboardAPIStartSpeedTestV2Request {
 	return DashboardAPIStartSpeedTestV2Request{
@@ -4589,6 +5416,7 @@ func (a *DashboardAPIService) StartSpeedTestV2(ctx context.Context, omadacId str
 
 // Execute executes the request
 //  @return OperationResponseStartSpeedTestV2ResultVO
+// Deprecated
 func (a *DashboardAPIService) StartSpeedTestV2Execute(r DashboardAPIStartSpeedTestV2Request) (*OperationResponseStartSpeedTestV2ResultVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -4705,13 +5533,15 @@ func (r DashboardAPIUpdateTabRequest) Execute() (*OperationResponseWithoutResult
 /*
 UpdateTab Modify an existing tab
 
-Modify an existing tab.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.<br/>-34701  -  This tab does not exist in the dashboard.<br/>-34702  -  This tab name already exists.<br/>-34704  -  Non-overall tabs do not allow editing system cards.
+Modify an existing tab. This API has no replacement and is scheduled for removal on the specified date.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.<br/>-34701  -  This tab does not exist in the dashboard.<br/>-34702  -  This tab name already exists.<br/>-34704  -  Non-overall tabs do not allow editing system cards.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param tabId Tab ID
+ @param tabId tab ID
  @return DashboardAPIUpdateTabRequest
+
+Deprecated
 */
 func (a *DashboardAPIService) UpdateTab(ctx context.Context, omadacId string, siteId string, tabId string) DashboardAPIUpdateTabRequest {
 	return DashboardAPIUpdateTabRequest{
@@ -4725,6 +5555,7 @@ func (a *DashboardAPIService) UpdateTab(ctx context.Context, omadacId string, si
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *DashboardAPIService) UpdateTabExecute(r DashboardAPIUpdateTabRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPatch

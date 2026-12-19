@@ -19,7 +19,7 @@ import (
 // checks if the TermsOfServiceUrlVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &TermsOfServiceUrlVO{}
 
-// TermsOfServiceUrlVO Terms of service url texts, match the termsOfServiceText and turn the matching characters into an openable link, Up to 3 entries are allowed for the list.
+// TermsOfServiceUrlVO struct for TermsOfServiceUrlVO
 type TermsOfServiceUrlVO struct {
 	// Terms of service URL content.
 	Content string `json:"content"`

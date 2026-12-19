@@ -5,9 +5,9 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **CurrentVersion** | Pointer to **[]string** | Current version number. | [optional] 
-**FromRollback** | Pointer to **bool** | Is it from rollback? | [optional] 
+**FromRollback** | Pointer to **bool** | Is it from rollback? true: created from rollback; false: not created from rollback. | [optional] 
 **Id** | Pointer to **string** | ID. | [optional] 
-**ModelTypeInfo** | Pointer to [**ModelTypeInfoOpenApiVO**](ModelTypeInfoOpenApiVO.md) |  | [optional] 
+**ModelTypeInfo** | Pointer to [**ModelTypeInfoOpenApiVO**](ModelTypeInfoOpenApiVO.md) | Model type information. | [optional] 
 **Operator** | Pointer to **string** | operator. | [optional] 
 **ScheduledUpgradeTime** | Pointer to **string** | Plan upgrade time. | [optional] 
 **SiteNames** | Pointer to **[]string** | Site names where the model is located. | [optional] 

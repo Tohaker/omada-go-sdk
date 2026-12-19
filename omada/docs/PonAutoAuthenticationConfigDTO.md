@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AuthenticationMethod** | Pointer to **string** | Authentication mode used by the automatically discovered ONU.AuthenticationMethod should be a value as follows:PASSWORD_AUTH,SN_AUTH,LOID_AUTH,SN_AND_PASSWORD_AUTH,LOID_AND_PASSWORD_AUTH | [optional] 
-**AutoAuthenticationStatus** | Pointer to **string** | Auto authentication status should be a value as follows:ENABLE,DISABLE | [optional] 
-**DiscoveryMode** | Pointer to **string** | ONU auto discovery mode.DiscoveryMode should be a value as follows:ALWAYS_ON,ONCE_ON  | [optional] 
-**OnuMatchMode** | Pointer to **string** | ONU match mode of automatic authentication.OnuMatchMode should be a value as follows:ALL_ONU,EQUID_AUTH,EQUID_SWVER_AUTH,VENDOR_AUTH | [optional] 
+**AuthenticationMethod** | Pointer to **string** | Authentication method should be a value as follows: PASSWORD_AUTH; SN_AUTH; LOID_AUTH; SN_AND_PASSWORD_AUTH; LOID_AND_PASSWORD_AUTH. | [optional] 
+**AutoAuthenticationStatus** | Pointer to **string** | Auto authentication status should be a value as follows:ENABLE,DISABLE. | [optional] 
+**DiscoveryMode** | Pointer to **string** | ONU auto discovery mode.DiscoveryMode should be a value as follows:ALWAYS_ON,ONCE_ON. | [optional] 
+**OnuMatchMode** | Pointer to **string** | ONU match mode should be a value as follows: ALL_ONU; EQUID_AUTH; EQUID_SWVER_AUTH; VENDOR_AUTH. | [optional] 
 **PonPort** | **string** | Pon port.e.g.GPON 1/0/1 | 
 **ReRegisterAuthentication** | Pointer to **string** | Re-Register-Authentication | [optional] 
 

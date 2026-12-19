@@ -17,7 +17,7 @@ import (
 // checks if the ClientMACIPSetting type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ClientMACIPSetting{}
 
-// ClientMACIPSetting List of ip and client mac.
+// ClientMACIPSetting struct for ClientMACIPSetting
 type ClientMACIPSetting struct {
 	// Fixed IP address.
 	Ip *string `json:"ip,omitempty"`

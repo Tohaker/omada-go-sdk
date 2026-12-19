@@ -23,17 +23,28 @@ type SsidOpenApiVO struct {
 	Band *int32 `json:"band,omitempty"`
 	// SSID broadcast config status. True: enable, false: disable.
 	Broadcast *bool `json:"broadcast,omitempty"`
+	// Choose devices should be a value as follows: 0: Select all devices; 1: Select devices individually.
 	ChooseDevices *int32 `json:"chooseDevices,omitempty"`
-	// SSID Enable status.
-	Description *bool `json:"description,omitempty"`
+	// SSID device type, identify which devices this SSID will take effect; The lowest bit indicates whether [EAP] is included, the second low bit indicates whether [Gateway] is included, 1 means included while 0 means not included; For example, 3(11) means that EAP/Gateway is enabled, 1(01) means that EAP is enabled.
+	DeviceType *int32 `json:"deviceType,omitempty"`
+	// SSID 802.11r config status. true: enabled; false: disabled.
+	Enable11r *bool `json:"enable11r,omitempty"`
 	// SSID guest network config status. True: enable, false: disable.
 	GuestNetEnable *bool `json:"guestNetEnable,omitempty"`
+	// SSID password visibility. true: hidden; false: visible.
+	HidePwd *bool `json:"hidePwd,omitempty"`
 	// SSID ID
 	Id *string `json:"id,omitempty"`
+	// SSID MLO config status. true: enabled; false: disabled.
+	MloEnable *bool `json:"mloEnable,omitempty"`
 	// SSID name. It should contain 1 to 32 UTF-8 characters.
 	Name *string `json:"name,omitempty"`
+	// SSID PMF mode. It should be a value as follows: 1: Mandatory; 2: Capable; 3: Disable.
+	PmfMode *int32 `json:"pmfMode,omitempty"`
 	// SSID security mode; Security should be a value as follows: 0: None; 2: WPA-Enterprise; 3: WPA-Personal; 4: PPSK without RADIUS; 5: PPSK with RADIUS.
 	Security *int32 `json:"security,omitempty"`
+	// SSID enable status. true: enabled; false: disabled.
+	SsidEnable *bool `json:"ssidEnable,omitempty"`
 	// SSID ID, kept for backward compatibility and equivalent to id. This field will be removed in a future release; use id instead.
 	// Deprecated
 	SsidId *string `json:"ssidId,omitempty"`
@@ -41,7 +52,7 @@ type SsidOpenApiVO struct {
 	VlanEnable *bool `json:"vlanEnable,omitempty"`
 	// SSID VLAN ID. This field is required when Parameter [vlanEnable] is true; It should be within the range of 1–4094.
 	VlanId *int32 `json:"vlanId,omitempty"`
-	// SSID VLAN POOL IDs. This field is required when Parameter [vlanEnable] is true; The numbers contain in it should be within the range of 1–4094.
+	// SSID VLAN pool IDs. This field is required when Parameter [vlanEnable] is true; The numbers contain in it should be within the range of 1–4094.
 	VlanPoolIds *string `json:"vlanPoolIds,omitempty"`
 }
 
@@ -158,36 +169,68 @@ func (o *SsidOpenApiVO) SetChooseDevices(v int32) {
 	o.ChooseDevices = &v
 }
 
-// GetDescription returns the Description field value if set, zero value otherwise.
-func (o *SsidOpenApiVO) GetDescription() bool {
-	if o == nil || IsNil(o.Description) {
-		var ret bool
+// GetDeviceType returns the DeviceType field value if set, zero value otherwise.
+func (o *SsidOpenApiVO) GetDeviceType() int32 {
+	if o == nil || IsNil(o.DeviceType) {
+		var ret int32
 		return ret
 	}
-	return *o.Description
+	return *o.DeviceType
 }
 
-// GetDescriptionOk returns a tuple with the Description field value if set, nil otherwise
+// GetDeviceTypeOk returns a tuple with the DeviceType field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *SsidOpenApiVO) GetDescriptionOk() (*bool, bool) {
-	if o == nil || IsNil(o.Description) {
+func (o *SsidOpenApiVO) GetDeviceTypeOk() (*int32, bool) {
+	if o == nil || IsNil(o.DeviceType) {
 		return nil, false
 	}
-	return o.Description, true
+	return o.DeviceType, true
 }
 
-// HasDescription returns a boolean if a field has been set.
-func (o *SsidOpenApiVO) HasDescription() bool {
-	if o != nil && !IsNil(o.Description) {
+// HasDeviceType returns a boolean if a field has been set.
+func (o *SsidOpenApiVO) HasDeviceType() bool {
+	if o != nil && !IsNil(o.DeviceType) {
 		return true
 	}
 
 	return false
 }
 
-// SetDescription gets a reference to the given bool and assigns it to the Description field.
-func (o *SsidOpenApiVO) SetDescription(v bool) {
-	o.Description = &v
+// SetDeviceType gets a reference to the given int32 and assigns it to the DeviceType field.
+func (o *SsidOpenApiVO) SetDeviceType(v int32) {
+	o.DeviceType = &v
+}
+
+// GetEnable11r returns the Enable11r field value if set, zero value otherwise.
+func (o *SsidOpenApiVO) GetEnable11r() bool {
+	if o == nil || IsNil(o.Enable11r) {
+		var ret bool
+		return ret
+	}
+	return *o.Enable11r
+}
+
+// GetEnable11rOk returns a tuple with the Enable11r field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SsidOpenApiVO) GetEnable11rOk() (*bool, bool) {
+	if o == nil || IsNil(o.Enable11r) {
+		return nil, false
+	}
+	return o.Enable11r, true
+}
+
+// HasEnable11r returns a boolean if a field has been set.
+func (o *SsidOpenApiVO) HasEnable11r() bool {
+	if o != nil && !IsNil(o.Enable11r) {
+		return true
+	}
+
+	return false
+}
+
+// SetEnable11r gets a reference to the given bool and assigns it to the Enable11r field.
+func (o *SsidOpenApiVO) SetEnable11r(v bool) {
+	o.Enable11r = &v
 }
 
 // GetGuestNetEnable returns the GuestNetEnable field value if set, zero value otherwise.
@@ -222,6 +265,38 @@ func (o *SsidOpenApiVO) SetGuestNetEnable(v bool) {
 	o.GuestNetEnable = &v
 }
 
+// GetHidePwd returns the HidePwd field value if set, zero value otherwise.
+func (o *SsidOpenApiVO) GetHidePwd() bool {
+	if o == nil || IsNil(o.HidePwd) {
+		var ret bool
+		return ret
+	}
+	return *o.HidePwd
+}
+
+// GetHidePwdOk returns a tuple with the HidePwd field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SsidOpenApiVO) GetHidePwdOk() (*bool, bool) {
+	if o == nil || IsNil(o.HidePwd) {
+		return nil, false
+	}
+	return o.HidePwd, true
+}
+
+// HasHidePwd returns a boolean if a field has been set.
+func (o *SsidOpenApiVO) HasHidePwd() bool {
+	if o != nil && !IsNil(o.HidePwd) {
+		return true
+	}
+
+	return false
+}
+
+// SetHidePwd gets a reference to the given bool and assigns it to the HidePwd field.
+func (o *SsidOpenApiVO) SetHidePwd(v bool) {
+	o.HidePwd = &v
+}
+
 // GetId returns the Id field value if set, zero value otherwise.
 func (o *SsidOpenApiVO) GetId() string {
 	if o == nil || IsNil(o.Id) {
@@ -252,6 +327,38 @@ func (o *SsidOpenApiVO) HasId() bool {
 // SetId gets a reference to the given string and assigns it to the Id field.
 func (o *SsidOpenApiVO) SetId(v string) {
 	o.Id = &v
+}
+
+// GetMloEnable returns the MloEnable field value if set, zero value otherwise.
+func (o *SsidOpenApiVO) GetMloEnable() bool {
+	if o == nil || IsNil(o.MloEnable) {
+		var ret bool
+		return ret
+	}
+	return *o.MloEnable
+}
+
+// GetMloEnableOk returns a tuple with the MloEnable field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SsidOpenApiVO) GetMloEnableOk() (*bool, bool) {
+	if o == nil || IsNil(o.MloEnable) {
+		return nil, false
+	}
+	return o.MloEnable, true
+}
+
+// HasMloEnable returns a boolean if a field has been set.
+func (o *SsidOpenApiVO) HasMloEnable() bool {
+	if o != nil && !IsNil(o.MloEnable) {
+		return true
+	}
+
+	return false
+}
+
+// SetMloEnable gets a reference to the given bool and assigns it to the MloEnable field.
+func (o *SsidOpenApiVO) SetMloEnable(v bool) {
+	o.MloEnable = &v
 }
 
 // GetName returns the Name field value if set, zero value otherwise.
@@ -286,6 +393,38 @@ func (o *SsidOpenApiVO) SetName(v string) {
 	o.Name = &v
 }
 
+// GetPmfMode returns the PmfMode field value if set, zero value otherwise.
+func (o *SsidOpenApiVO) GetPmfMode() int32 {
+	if o == nil || IsNil(o.PmfMode) {
+		var ret int32
+		return ret
+	}
+	return *o.PmfMode
+}
+
+// GetPmfModeOk returns a tuple with the PmfMode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SsidOpenApiVO) GetPmfModeOk() (*int32, bool) {
+	if o == nil || IsNil(o.PmfMode) {
+		return nil, false
+	}
+	return o.PmfMode, true
+}
+
+// HasPmfMode returns a boolean if a field has been set.
+func (o *SsidOpenApiVO) HasPmfMode() bool {
+	if o != nil && !IsNil(o.PmfMode) {
+		return true
+	}
+
+	return false
+}
+
+// SetPmfMode gets a reference to the given int32 and assigns it to the PmfMode field.
+func (o *SsidOpenApiVO) SetPmfMode(v int32) {
+	o.PmfMode = &v
+}
+
 // GetSecurity returns the Security field value if set, zero value otherwise.
 func (o *SsidOpenApiVO) GetSecurity() int32 {
 	if o == nil || IsNil(o.Security) {
@@ -316,6 +455,38 @@ func (o *SsidOpenApiVO) HasSecurity() bool {
 // SetSecurity gets a reference to the given int32 and assigns it to the Security field.
 func (o *SsidOpenApiVO) SetSecurity(v int32) {
 	o.Security = &v
+}
+
+// GetSsidEnable returns the SsidEnable field value if set, zero value otherwise.
+func (o *SsidOpenApiVO) GetSsidEnable() bool {
+	if o == nil || IsNil(o.SsidEnable) {
+		var ret bool
+		return ret
+	}
+	return *o.SsidEnable
+}
+
+// GetSsidEnableOk returns a tuple with the SsidEnable field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SsidOpenApiVO) GetSsidEnableOk() (*bool, bool) {
+	if o == nil || IsNil(o.SsidEnable) {
+		return nil, false
+	}
+	return o.SsidEnable, true
+}
+
+// HasSsidEnable returns a boolean if a field has been set.
+func (o *SsidOpenApiVO) HasSsidEnable() bool {
+	if o != nil && !IsNil(o.SsidEnable) {
+		return true
+	}
+
+	return false
+}
+
+// SetSsidEnable gets a reference to the given bool and assigns it to the SsidEnable field.
+func (o *SsidOpenApiVO) SetSsidEnable(v bool) {
+	o.SsidEnable = &v
 }
 
 // GetSsidId returns the SsidId field value if set, zero value otherwise.
@@ -468,20 +639,35 @@ func (o SsidOpenApiVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ChooseDevices) {
 		toSerialize["chooseDevices"] = o.ChooseDevices
 	}
-	if !IsNil(o.Description) {
-		toSerialize["description"] = o.Description
+	if !IsNil(o.DeviceType) {
+		toSerialize["deviceType"] = o.DeviceType
+	}
+	if !IsNil(o.Enable11r) {
+		toSerialize["enable11r"] = o.Enable11r
 	}
 	if !IsNil(o.GuestNetEnable) {
 		toSerialize["guestNetEnable"] = o.GuestNetEnable
 	}
+	if !IsNil(o.HidePwd) {
+		toSerialize["hidePwd"] = o.HidePwd
+	}
 	if !IsNil(o.Id) {
 		toSerialize["id"] = o.Id
+	}
+	if !IsNil(o.MloEnable) {
+		toSerialize["mloEnable"] = o.MloEnable
 	}
 	if !IsNil(o.Name) {
 		toSerialize["name"] = o.Name
 	}
+	if !IsNil(o.PmfMode) {
+		toSerialize["pmfMode"] = o.PmfMode
+	}
 	if !IsNil(o.Security) {
 		toSerialize["security"] = o.Security
+	}
+	if !IsNil(o.SsidEnable) {
+		toSerialize["ssidEnable"] = o.SsidEnable
 	}
 	if !IsNil(o.SsidId) {
 		toSerialize["ssidId"] = o.SsidId

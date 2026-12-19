@@ -4,14 +4,15 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**DslSetting** | Pointer to [**VirtualWanDslOpenApiVO**](VirtualWanDslOpenApiVO.md) |  | [optional] 
-**Id** | Pointer to **string** | Virtual WAN ID. | [optional] 
+**DslSetting** | Pointer to [**VirtualWanDslOpenApiVO**](VirtualWanDslOpenApiVO.md) | Virtual WAN DSL setting. | [optional] 
+**Id** | Pointer to **string** | Virtual WAN ID, unified primary ID | [optional] 
 **Name** | Pointer to **string** | Virtual WAN name.  | [optional] 
 **PhysicalWanId** | Pointer to **string** | Physical WAN ID. | [optional] 
 **PhysicalWanName** | Pointer to **string** | Physical WAN name. | [optional] 
 **PhysicalWanPortId** | Pointer to **int32** | Physical WAN port ID. | [optional] 
 **Status** | Pointer to **bool** | Virtual WAN status. | [optional] 
-**WanPortIpv4Setting** | Pointer to [**VirtualWanIpv4SettingInfoOpenApiVO**](VirtualWanIpv4SettingInfoOpenApiVO.md) |  | [optional] 
+**VirtualWanId** | Pointer to **string** | Virtual WAN ID, kept for backward compatibility and equivalent to id. This field will be removed in a future release; use id instead. | [optional] 
+**WanPortIpv4Setting** | Pointer to [**VirtualWanIpv4SettingInfoOpenApiVO**](VirtualWanIpv4SettingInfoOpenApiVO.md) | Virtual WAN port IPv4 setting. | [optional] 
 
 ## Methods
 
@@ -206,6 +207,31 @@ SetStatus sets Status field to given value.
 `func (o *VirtualWanInfoOpenApiVO) HasStatus() bool`
 
 HasStatus returns a boolean if a field has been set.
+
+### GetVirtualWanId
+
+`func (o *VirtualWanInfoOpenApiVO) GetVirtualWanId() string`
+
+GetVirtualWanId returns the VirtualWanId field if non-nil, zero value otherwise.
+
+### GetVirtualWanIdOk
+
+`func (o *VirtualWanInfoOpenApiVO) GetVirtualWanIdOk() (*string, bool)`
+
+GetVirtualWanIdOk returns a tuple with the VirtualWanId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetVirtualWanId
+
+`func (o *VirtualWanInfoOpenApiVO) SetVirtualWanId(v string)`
+
+SetVirtualWanId sets VirtualWanId field to given value.
+
+### HasVirtualWanId
+
+`func (o *VirtualWanInfoOpenApiVO) HasVirtualWanId() bool`
+
+HasVirtualWanId returns a boolean if a field has been set.
 
 ### GetWanPortIpv4Setting
 

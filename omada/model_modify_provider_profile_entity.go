@@ -21,6 +21,7 @@ var _ MappedNullable = &ModifyProviderProfileEntity{}
 type ModifyProviderProfileEntity struct {
 	// Provider profile name
 	ProfileName *string `json:"profileName,omitempty"`
+	// Telephony provider settings
 	ProviderSettings *ModifyProviderSettingOpenApiVO `json:"providerSettings,omitempty"`
 }
 

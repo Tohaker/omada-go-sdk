@@ -29,9 +29,9 @@ type PlanFirmwareUpgradeCreateInfo struct {
 	Minute *int32 `json:"minute,omitempty"`
 	// The month of the year selected by the user, It should be within the range of 1-12
 	MonthOfYear *int32 `json:"monthOfYear,omitempty"`
-	// The type of upgrade execution time, where 0 represents now and 1 represents the specified time
+	// The type of upgrade execution time, where 0 represents now and 1 represents the specified time. Required.
 	ScheduleType int32 `json:"scheduleType"`
-	// List of site ID selected by the user
+	// List of site ID selected by the user. Required.
 	Sites []string `json:"sites"`
 	// The year selected by the user
 	Year *int32 `json:"year,omitempty"`

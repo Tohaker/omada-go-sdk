@@ -21,6 +21,7 @@ var _ MappedNullable = &RFPlanningDeployConfig{}
 
 // RFPlanningDeployConfig struct for RFPlanningDeployConfig
 type RFPlanningDeployConfig struct {
+	// Custom setting. Cannot be null when parameter [mode] is 1.
 	CustomSetting *CustomSettingVO `json:"customSetting,omitempty"`
 	// 0: Auto configuration. 1: Custom configuration.
 	Mode int32 `json:"mode"`

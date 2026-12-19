@@ -19,6 +19,8 @@ var _ MappedNullable = &RrmIncompatibleApOpenApiVO{}
 
 // RrmIncompatibleApOpenApiVO struct for RrmIncompatibleApOpenApiVO
 type RrmIncompatibleApOpenApiVO struct {
+	// Device IP address.
+	Ip *string `json:"ip,omitempty"`
 	// Device MAC.
 	Mac *string `json:"mac,omitempty"`
 	// Device model.
@@ -54,6 +56,38 @@ func NewRrmIncompatibleApOpenApiVO() *RrmIncompatibleApOpenApiVO {
 func NewRrmIncompatibleApOpenApiVOWithDefaults() *RrmIncompatibleApOpenApiVO {
 	this := RrmIncompatibleApOpenApiVO{}
 	return &this
+}
+
+// GetIp returns the Ip field value if set, zero value otherwise.
+func (o *RrmIncompatibleApOpenApiVO) GetIp() string {
+	if o == nil || IsNil(o.Ip) {
+		var ret string
+		return ret
+	}
+	return *o.Ip
+}
+
+// GetIpOk returns a tuple with the Ip field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RrmIncompatibleApOpenApiVO) GetIpOk() (*string, bool) {
+	if o == nil || IsNil(o.Ip) {
+		return nil, false
+	}
+	return o.Ip, true
+}
+
+// HasIp returns a boolean if a field has been set.
+func (o *RrmIncompatibleApOpenApiVO) HasIp() bool {
+	if o != nil && !IsNil(o.Ip) {
+		return true
+	}
+
+	return false
+}
+
+// SetIp gets a reference to the given string and assigns it to the Ip field.
+func (o *RrmIncompatibleApOpenApiVO) SetIp(v string) {
+	o.Ip = &v
 }
 
 // GetMac returns the Mac field value if set, zero value otherwise.
@@ -354,6 +388,9 @@ func (o RrmIncompatibleApOpenApiVO) MarshalJSON() ([]byte, error) {
 
 func (o RrmIncompatibleApOpenApiVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Ip) {
+		toSerialize["ip"] = o.Ip
+	}
 	if !IsNil(o.Mac) {
 		toSerialize["mac"] = o.Mac
 	}

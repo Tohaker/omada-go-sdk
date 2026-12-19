@@ -21,11 +21,11 @@ var _ MappedNullable = &UpdateSsidMacFilterOpenApiVO{}
 
 // UpdateSsidMacFilterOpenApiVO struct for UpdateSsidMacFilterOpenApiVO
 type UpdateSsidMacFilterOpenApiVO struct {
-	// SSID MAC Filter global config status. True: enable, false: disable.
+	// SSID MAC Filter global config status. true: enabled; false: disabled. Required.
 	MacFilterEnable bool `json:"macFilterEnable"`
 	// This field represents MAC Group Profile ID. MAC Group Profile can be created using Create a new group profile interface, and MAC Group Profile ID can be obtained from Get group profile list by type interface.
 	MacFilterId *string `json:"macFilterId,omitempty"`
-	// This field represents OUI Profile ID list. OUI Profile can be created using Create OUI profile interface, and OUI Profile ID can be obtained from Get OUI profile summary list interface(This configuration applies to the Pro Site of the Omada Pro Controller only).
+	// This field represents OUI Profile ID list. OUI Profile can be created using Create OUI profile interface, and OUI Profile ID can be obtained from Get OUI profile summary list interface
 	OuiProfileIdList []string `json:"ouiProfileIdList,omitempty"`
 	// SSID MAC Filter policy config mode; It should be a value as follows: 0: Deny List, 1: Allow List.
 	Policy *int32 `json:"policy,omitempty"`

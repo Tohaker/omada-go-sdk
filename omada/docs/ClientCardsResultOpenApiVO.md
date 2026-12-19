@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Rssi** | Pointer to [**ClientCardDataVO**](ClientCardDataVO.md) |  | [optional] 
-**Snr** | Pointer to [**ClientCardDataVO**](ClientCardDataVO.md) |  | [optional] 
+**Rssi** | Pointer to [**ClientCardDataVO**](ClientCardDataVO.md) | RSSI distribution card data. Only present when &#39;rssi&#39; is requested. | [optional] 
+**Snr** | Pointer to [**ClientCardDataVO**](ClientCardDataVO.md) | SNR distribution card data. Only present when &#39;snr&#39; is requested. | [optional] 
 
 ## Methods
 

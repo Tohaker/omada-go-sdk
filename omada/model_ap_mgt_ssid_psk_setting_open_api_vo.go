@@ -19,7 +19,7 @@ import (
 // checks if the ApMgtSsidPskSettingOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ApMgtSsidPskSettingOpenApiVO{}
 
-// ApMgtSsidPskSettingOpenApiVO WPA-Personal SSID config. This is necessary when the value of security is 3(WPA-Personal).
+// ApMgtSsidPskSettingOpenApiVO struct for ApMgtSsidPskSettingOpenApiVO
 type ApMgtSsidPskSettingOpenApiVO struct {
 	// WPA-Personal encryption. This is necessary when the value of security is 3(WPA-Personal); It should be a value as follows: 1: Auto; 3: AES.
 	EncryptionPsk int32 `json:"encryptionPsk"`

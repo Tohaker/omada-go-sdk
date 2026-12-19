@@ -27,7 +27,7 @@ type ApPowerSavingConfigOpenApiVO struct {
 	EndTimeH *int32 `json:"endTimeH,omitempty"`
 	// End time of trigger by time(unit: minute); It should be within the range of 0–59.
 	EndTimeM *int32 `json:"endTimeM,omitempty"`
-	// Idle duration config of trigger by band.
+	// Idle duration config of trigger by band. Unit: second.
 	IdleDuration *int32 `json:"idleDuration,omitempty"`
 	// Power Saving Mode of device. 0: OFF, 1: Standard( based on the user‑specified time and/or band settings ), 2: Smart, 3: Deep Power‑Saving
 	Mode *int32 `json:"mode,omitempty"`

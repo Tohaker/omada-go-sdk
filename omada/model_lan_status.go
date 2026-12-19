@@ -25,6 +25,7 @@ type LanStatus struct {
 	Ip *string `json:"ip,omitempty"`
 	// Lan name
 	LanName *string `json:"lanName,omitempty"`
+	// Lan ipv6 config
 	LanPortIpv6Config *OsgLanPortIpv6ConfigVO `json:"lanPortIpv6Config,omitempty"`
 	// Lan rx
 	Rx *int64 `json:"rx,omitempty"`

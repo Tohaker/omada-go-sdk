@@ -4,12 +4,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**L3AccessSetting** | Pointer to [**ApL3AccessVO**](ApL3AccessVO.md) |  | [optional] 
+**L3AccessSetting** | Pointer to [**ApL3AccessVO**](ApL3AccessVO.md) | EAP L3 Accessibility setting. | [optional] 
 **LldpEnable** | Pointer to **int32** | Parameter [lldpEnable] should be a value as follows: 0:off; 1:on; 2:Use Site Settings. | [optional] 
 **LoopbackDetectEnable** | Pointer to **bool** | Whether to enable loopback detection. | [optional] 
-**MvlanSetting** | Pointer to [**ApMvlanSettingOpenApiVO**](ApMvlanSettingOpenApiVO.md) |  | [optional] 
-**Snmp** | Pointer to [**ApSnmpVO**](ApSnmpVO.md) |  | [optional] 
-**VoipVlanSetting** | Pointer to [**ApVoipVlanSettingOpenApiVO**](ApVoipVlanSettingOpenApiVO.md) |  | [optional] 
+**MvlanSetting** | Pointer to [**ApMvlanSettingOpenApiVO**](ApMvlanSettingOpenApiVO.md) | Management VLAN setting. | [optional] 
+**Snmp** | Pointer to [**ApSnmpVO**](ApSnmpVO.md) | Snmp Setting. | [optional] 
+**VoipVlanSetting** | Pointer to [**ApVoipVlanSettingOpenApiVO**](ApVoipVlanSettingOpenApiVO.md) | VoIP VLAN setting. | [optional] 
 
 ## Methods
 

@@ -17,7 +17,7 @@ import (
 // checks if the CallLogDeviceOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &CallLogDeviceOpenApiVO{}
 
-// CallLogDeviceOpenApiVO The telephonyDevice description of callLog.
+// CallLogDeviceOpenApiVO struct for CallLogDeviceOpenApiVO
 type CallLogDeviceOpenApiVO struct {
 	// The device mac name of callLog.
 	DeviceMac *string `json:"deviceMac,omitempty"`

@@ -4,11 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**RadioSetting2g** | Pointer to [**ApRadioSettingopenApiVO**](ApRadioSettingopenApiVO.md) |  | [optional] 
-**RadioSetting5g** | Pointer to [**ApRadioSettingopenApiVO**](ApRadioSettingopenApiVO.md) |  | [optional] 
-**RadioSetting5g1** | Pointer to [**ApRadioSettingopenApiVO**](ApRadioSettingopenApiVO.md) |  | [optional] 
-**RadioSetting5g2** | Pointer to [**ApRadioSettingopenApiVO**](ApRadioSettingopenApiVO.md) |  | [optional] 
-**RadioSetting6g** | Pointer to [**ApRadioSettingopenApiVO**](ApRadioSettingopenApiVO.md) |  | [optional] 
+**RadioSetting2g** | Pointer to [**ApRadioSettingopenApiVO**](ApRadioSettingopenApiVO.md) | Radio setting of 2.4 GHz. | [optional] 
+**RadioSetting5g** | Pointer to [**ApRadioSettingopenApiVO**](ApRadioSettingopenApiVO.md) | Radio setting of 5 GHz. | [optional] 
+**RadioSetting5g1** | Pointer to [**ApRadioSettingopenApiVO**](ApRadioSettingopenApiVO.md) | Radio setting of 5 GHz-1. | [optional] 
+**RadioSetting5g2** | Pointer to [**ApRadioSettingopenApiVO**](ApRadioSettingopenApiVO.md) | Radio setting of 5 GHz-2. | [optional] 
+**RadioSetting6g** | Pointer to [**ApRadioSettingopenApiVO**](ApRadioSettingopenApiVO.md) | Radio setting of 6 GHz. | [optional] 
 
 ## Methods
 

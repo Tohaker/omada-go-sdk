@@ -17,7 +17,7 @@ import (
 // checks if the WifiCallingTrafficOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &WifiCallingTrafficOpenApiVO{}
 
-// WifiCallingTrafficOpenApiVO Top k ePDGs based on voice call traffic statistics.
+// WifiCallingTrafficOpenApiVO struct for WifiCallingTrafficOpenApiVO
 type WifiCallingTrafficOpenApiVO struct {
 	// Ap MAC.
 	ApMac *string `json:"apMac,omitempty"`
@@ -37,7 +37,7 @@ type WifiCallingTrafficOpenApiVO struct {
 	DeviceType *string `json:"deviceType,omitempty"`
 	// EPDG domain name or IP.
 	Domain *string `json:"domain,omitempty"`
-	// End time of the voice call.
+	// End time of the voice call, unit: millisecond.
 	EndTime *int64 `json:"endTime,omitempty"`
 	// Client ip or ipv6.
 	Ip *string `json:"ip,omitempty"`
@@ -47,7 +47,7 @@ type WifiCallingTrafficOpenApiVO struct {
 	Priority *int32 `json:"priority,omitempty"`
 	// The name of the SSID that the client is connected to.
 	Ssid *string `json:"ssid,omitempty"`
-	// Start time of the voice call.
+	// Start time of the voice call, unit: millisecond.
 	StartTime *int64 `json:"startTime,omitempty"`
 	// Total traffic.
 	TotalTraffic *int64 `json:"totalTraffic,omitempty"`

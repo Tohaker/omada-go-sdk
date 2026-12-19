@@ -17,11 +17,16 @@ import (
 // checks if the VlanNetworkAffectingInternetDetailVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &VlanNetworkAffectingInternetDetailVO{}
 
-// VlanNetworkAffectingInternetDetailVO Internet Info, only valid when enable WAN Settings Overrides.
+// VlanNetworkAffectingInternetDetailVO struct for VlanNetworkAffectingInternetDetailVO
 type VlanNetworkAffectingInternetDetailVO struct {
-	// Affected Internet gateway port list.
+	// Affected gateway port list.
+	AffectedGatewayPorts *OsgPortNetworkVO `json:"affectedGatewayPorts,omitempty"`
+	// Affected gateway port list.
 	AffectedPorts []int32 `json:"affectedPorts,omitempty"`
-	InternetVO *CheckWanLanStatusVO `json:"internetVO,omitempty"`
+	// Internet Detail.
+	InternetDetailVO *CheckWanLanStatusVO `json:"internetDetailVO,omitempty"`
+	// Ports using this VLAN as the Native Network.
+	NativeVlanPorts []int32 `json:"nativeVlanPorts,omitempty"`
 }
 
 // NewVlanNetworkAffectingInternetDetailVO instantiates a new VlanNetworkAffectingInternetDetailVO object
@@ -39,6 +44,38 @@ func NewVlanNetworkAffectingInternetDetailVO() *VlanNetworkAffectingInternetDeta
 func NewVlanNetworkAffectingInternetDetailVOWithDefaults() *VlanNetworkAffectingInternetDetailVO {
 	this := VlanNetworkAffectingInternetDetailVO{}
 	return &this
+}
+
+// GetAffectedGatewayPorts returns the AffectedGatewayPorts field value if set, zero value otherwise.
+func (o *VlanNetworkAffectingInternetDetailVO) GetAffectedGatewayPorts() OsgPortNetworkVO {
+	if o == nil || IsNil(o.AffectedGatewayPorts) {
+		var ret OsgPortNetworkVO
+		return ret
+	}
+	return *o.AffectedGatewayPorts
+}
+
+// GetAffectedGatewayPortsOk returns a tuple with the AffectedGatewayPorts field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *VlanNetworkAffectingInternetDetailVO) GetAffectedGatewayPortsOk() (*OsgPortNetworkVO, bool) {
+	if o == nil || IsNil(o.AffectedGatewayPorts) {
+		return nil, false
+	}
+	return o.AffectedGatewayPorts, true
+}
+
+// HasAffectedGatewayPorts returns a boolean if a field has been set.
+func (o *VlanNetworkAffectingInternetDetailVO) HasAffectedGatewayPorts() bool {
+	if o != nil && !IsNil(o.AffectedGatewayPorts) {
+		return true
+	}
+
+	return false
+}
+
+// SetAffectedGatewayPorts gets a reference to the given OsgPortNetworkVO and assigns it to the AffectedGatewayPorts field.
+func (o *VlanNetworkAffectingInternetDetailVO) SetAffectedGatewayPorts(v OsgPortNetworkVO) {
+	o.AffectedGatewayPorts = &v
 }
 
 // GetAffectedPorts returns the AffectedPorts field value if set, zero value otherwise.
@@ -73,36 +110,68 @@ func (o *VlanNetworkAffectingInternetDetailVO) SetAffectedPorts(v []int32) {
 	o.AffectedPorts = v
 }
 
-// GetInternetVO returns the InternetVO field value if set, zero value otherwise.
-func (o *VlanNetworkAffectingInternetDetailVO) GetInternetVO() CheckWanLanStatusVO {
-	if o == nil || IsNil(o.InternetVO) {
+// GetInternetDetailVO returns the InternetDetailVO field value if set, zero value otherwise.
+func (o *VlanNetworkAffectingInternetDetailVO) GetInternetDetailVO() CheckWanLanStatusVO {
+	if o == nil || IsNil(o.InternetDetailVO) {
 		var ret CheckWanLanStatusVO
 		return ret
 	}
-	return *o.InternetVO
+	return *o.InternetDetailVO
 }
 
-// GetInternetVOOk returns a tuple with the InternetVO field value if set, nil otherwise
+// GetInternetDetailVOOk returns a tuple with the InternetDetailVO field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *VlanNetworkAffectingInternetDetailVO) GetInternetVOOk() (*CheckWanLanStatusVO, bool) {
-	if o == nil || IsNil(o.InternetVO) {
+func (o *VlanNetworkAffectingInternetDetailVO) GetInternetDetailVOOk() (*CheckWanLanStatusVO, bool) {
+	if o == nil || IsNil(o.InternetDetailVO) {
 		return nil, false
 	}
-	return o.InternetVO, true
+	return o.InternetDetailVO, true
 }
 
-// HasInternetVO returns a boolean if a field has been set.
-func (o *VlanNetworkAffectingInternetDetailVO) HasInternetVO() bool {
-	if o != nil && !IsNil(o.InternetVO) {
+// HasInternetDetailVO returns a boolean if a field has been set.
+func (o *VlanNetworkAffectingInternetDetailVO) HasInternetDetailVO() bool {
+	if o != nil && !IsNil(o.InternetDetailVO) {
 		return true
 	}
 
 	return false
 }
 
-// SetInternetVO gets a reference to the given CheckWanLanStatusVO and assigns it to the InternetVO field.
-func (o *VlanNetworkAffectingInternetDetailVO) SetInternetVO(v CheckWanLanStatusVO) {
-	o.InternetVO = &v
+// SetInternetDetailVO gets a reference to the given CheckWanLanStatusVO and assigns it to the InternetDetailVO field.
+func (o *VlanNetworkAffectingInternetDetailVO) SetInternetDetailVO(v CheckWanLanStatusVO) {
+	o.InternetDetailVO = &v
+}
+
+// GetNativeVlanPorts returns the NativeVlanPorts field value if set, zero value otherwise.
+func (o *VlanNetworkAffectingInternetDetailVO) GetNativeVlanPorts() []int32 {
+	if o == nil || IsNil(o.NativeVlanPorts) {
+		var ret []int32
+		return ret
+	}
+	return o.NativeVlanPorts
+}
+
+// GetNativeVlanPortsOk returns a tuple with the NativeVlanPorts field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *VlanNetworkAffectingInternetDetailVO) GetNativeVlanPortsOk() ([]int32, bool) {
+	if o == nil || IsNil(o.NativeVlanPorts) {
+		return nil, false
+	}
+	return o.NativeVlanPorts, true
+}
+
+// HasNativeVlanPorts returns a boolean if a field has been set.
+func (o *VlanNetworkAffectingInternetDetailVO) HasNativeVlanPorts() bool {
+	if o != nil && !IsNil(o.NativeVlanPorts) {
+		return true
+	}
+
+	return false
+}
+
+// SetNativeVlanPorts gets a reference to the given []int32 and assigns it to the NativeVlanPorts field.
+func (o *VlanNetworkAffectingInternetDetailVO) SetNativeVlanPorts(v []int32) {
+	o.NativeVlanPorts = v
 }
 
 func (o VlanNetworkAffectingInternetDetailVO) MarshalJSON() ([]byte, error) {
@@ -115,11 +184,17 @@ func (o VlanNetworkAffectingInternetDetailVO) MarshalJSON() ([]byte, error) {
 
 func (o VlanNetworkAffectingInternetDetailVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.AffectedGatewayPorts) {
+		toSerialize["affectedGatewayPorts"] = o.AffectedGatewayPorts
+	}
 	if !IsNil(o.AffectedPorts) {
 		toSerialize["affectedPorts"] = o.AffectedPorts
 	}
-	if !IsNil(o.InternetVO) {
-		toSerialize["internetVO"] = o.InternetVO
+	if !IsNil(o.InternetDetailVO) {
+		toSerialize["internetDetailVO"] = o.InternetDetailVO
+	}
+	if !IsNil(o.NativeVlanPorts) {
+		toSerialize["nativeVlanPorts"] = o.NativeVlanPorts
 	}
 	return toSerialize, nil
 }

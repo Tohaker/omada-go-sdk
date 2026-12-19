@@ -43,7 +43,9 @@ type VoipDevice struct {
 	TelephoneNumberAdvancedSetting map[string]interface{} `json:"telephoneNumberAdvancedSetting,omitempty"`
 	// The type of voip device.
 	Type *string `json:"type,omitempty"`
+	// The configuration of voip device.
 	VoipDeviceApConfiguration *VoipDeviceApConfigurationOpenApiVO `json:"voipDeviceApConfiguration,omitempty"`
+	// The configuration of voip device.
 	VoipDeviceOsgConfiguration *VoipDeviceOsgConfigurationOpenApiVO `json:"voipDeviceOsgConfiguration,omitempty"`
 	// IP address of VoIP VLAN.
 	VoipVlanIp *string `json:"voipVlanIp,omitempty"`

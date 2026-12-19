@@ -21,15 +21,15 @@ var _ MappedNullable = &DeleteSiteEventLogListOpenApiVO{}
 
 // DeleteSiteEventLogListOpenApiVO struct for DeleteSiteEventLogListOpenApiVO
 type DeleteSiteEventLogListOpenApiVO struct {
-	// The end timeStamp of the delete site event log, unit: MS.
+	// The end timeStamp of the delete site event log, unit: millisecond
 	EndTime int64 `json:"endTime"`
-	// The module of the delete site event log; It is required when [selectType] is 'all', filterModule should be a value as follows: ['System', 'Device', 'Client'].
+	// The module of the delete site event log; filterModule should be a value as follows: ['System', 'Device', 'Client'].
 	FilterModule *string `json:"filterModule,omitempty"`
-	// Select the logs to delete; Log ID list can be obtained from 'Get site event log list' interface.
+	// Select the logs to delete(When selectType is exclude or include, the input logs cannot be empty); Log ID list can be obtained from 'Get site event log list' interface.
 	Logs []string `json:"logs,omitempty"`
 	// Select type of logs. include: include selected logs, exclude: all but exclude selected logs, all: include all logs(Parameter [logs] need input '[]').
 	SelectType string `json:"selectType"`
-	// The start timeStamp of the delete site event log, unit: MS.
+	// The start timeStamp of the delete site event log, unit: millisecond
 	StartTime int64 `json:"startTime"`
 }
 

@@ -21,6 +21,10 @@ var _ MappedNullable = &UploadFirmwareResInfo{}
 type UploadFirmwareResInfo struct {
 	// The ID returned from uploading the upgrade file.
 	Id *string `json:"id,omitempty"`
+	// The total limit size of the uploaded firmware in this controller, in MB. If the uploaded firmware exceeds this limit, other properties will be null.
+	LimitSize *int64 `json:"limitSize,omitempty"`
+	// The resolve status of the uploaded firmware model, 0: upload success and resolve success, 1: upload success but resolve failed. If resolve failed, please use the id returned to edit the model for the uploaded firmware by API: /openapi/v1/{omadacId}/upgrade/firmwares/{firmwareId}, or record of this firmware will not be returned from API: /openapi/v1/{omadacId}/upgrade/firmwares.
+	ResolveStatus *int32 `json:"resolveStatus,omitempty"`
 }
 
 // NewUploadFirmwareResInfo instantiates a new UploadFirmwareResInfo object
@@ -72,6 +76,70 @@ func (o *UploadFirmwareResInfo) SetId(v string) {
 	o.Id = &v
 }
 
+// GetLimitSize returns the LimitSize field value if set, zero value otherwise.
+func (o *UploadFirmwareResInfo) GetLimitSize() int64 {
+	if o == nil || IsNil(o.LimitSize) {
+		var ret int64
+		return ret
+	}
+	return *o.LimitSize
+}
+
+// GetLimitSizeOk returns a tuple with the LimitSize field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UploadFirmwareResInfo) GetLimitSizeOk() (*int64, bool) {
+	if o == nil || IsNil(o.LimitSize) {
+		return nil, false
+	}
+	return o.LimitSize, true
+}
+
+// HasLimitSize returns a boolean if a field has been set.
+func (o *UploadFirmwareResInfo) HasLimitSize() bool {
+	if o != nil && !IsNil(o.LimitSize) {
+		return true
+	}
+
+	return false
+}
+
+// SetLimitSize gets a reference to the given int64 and assigns it to the LimitSize field.
+func (o *UploadFirmwareResInfo) SetLimitSize(v int64) {
+	o.LimitSize = &v
+}
+
+// GetResolveStatus returns the ResolveStatus field value if set, zero value otherwise.
+func (o *UploadFirmwareResInfo) GetResolveStatus() int32 {
+	if o == nil || IsNil(o.ResolveStatus) {
+		var ret int32
+		return ret
+	}
+	return *o.ResolveStatus
+}
+
+// GetResolveStatusOk returns a tuple with the ResolveStatus field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UploadFirmwareResInfo) GetResolveStatusOk() (*int32, bool) {
+	if o == nil || IsNil(o.ResolveStatus) {
+		return nil, false
+	}
+	return o.ResolveStatus, true
+}
+
+// HasResolveStatus returns a boolean if a field has been set.
+func (o *UploadFirmwareResInfo) HasResolveStatus() bool {
+	if o != nil && !IsNil(o.ResolveStatus) {
+		return true
+	}
+
+	return false
+}
+
+// SetResolveStatus gets a reference to the given int32 and assigns it to the ResolveStatus field.
+func (o *UploadFirmwareResInfo) SetResolveStatus(v int32) {
+	o.ResolveStatus = &v
+}
+
 func (o UploadFirmwareResInfo) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -84,6 +152,12 @@ func (o UploadFirmwareResInfo) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.Id) {
 		toSerialize["id"] = o.Id
+	}
+	if !IsNil(o.LimitSize) {
+		toSerialize["limitSize"] = o.LimitSize
+	}
+	if !IsNil(o.ResolveStatus) {
+		toSerialize["resolveStatus"] = o.ResolveStatus
 	}
 	return toSerialize, nil
 }

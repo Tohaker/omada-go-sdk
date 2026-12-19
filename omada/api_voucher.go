@@ -24,9 +24,41 @@ import (
 type VoucherAPI interface {
 
 	/*
+	BatchDeleteVoucherGroups Batch delete existing voucher groups
+
+	Delete selected Voucher Groups with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return VoucherAPIBatchDeleteVoucherGroupsRequest
+	*/
+	BatchDeleteVoucherGroups(ctx context.Context, omadacId string, siteId string) VoucherAPIBatchDeleteVoucherGroupsRequest
+
+	// BatchDeleteVoucherGroupsExecute executes the request
+	//  @return OperationResponseWithoutResult
+	BatchDeleteVoucherGroupsExecute(r VoucherAPIBatchDeleteVoucherGroupsRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	BatchDeleteVouchers Batch delete existing vouchers
+
+	Delete selected vouchers with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return VoucherAPIBatchDeleteVouchersRequest
+	*/
+	BatchDeleteVouchers(ctx context.Context, omadacId string, siteId string) VoucherAPIBatchDeleteVouchersRequest
+
+	// BatchDeleteVouchersExecute executes the request
+	//  @return OperationResponseWithoutResult
+	BatchDeleteVouchersExecute(r VoucherAPIBatchDeleteVouchersRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
 	ClearInvalidVouchersInSelectedGroups Delete expired vouchers in voucher groups
 
-	Delete expired vouchers in selected voucher group.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+	Delete expired vouchers in selected voucher group.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -42,12 +74,12 @@ type VoucherAPI interface {
 	/*
 	ClearInvalidVouchersInaGroup Delete expired vouchers in a voucher group
 
-	Delete expired vouchers in a voucher group.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+	Delete expired vouchers in a voucher group.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param groupId Voucher Group ID
+	@param groupId Voucher group ID
 	@return VoucherAPIClearInvalidVouchersInaGroupRequest
 	*/
 	ClearInvalidVouchersInaGroup(ctx context.Context, omadacId string, siteId string, groupId string) VoucherAPIClearInvalidVouchersInaGroupRequest
@@ -57,9 +89,9 @@ type VoucherAPI interface {
 	ClearInvalidVouchersInaGroupExecute(r VoucherAPIClearInvalidVouchersInaGroupRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	CreateVoucherGroup Create a new Voucher Group
+	CreateVoucherGroup Create a new voucher group
 
-	Create a Voucher Group with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33732  -  The Rate Limit profile does not exist.<br/>-42010  -  The number of vouchers has reached the limit. New vouchers cannot be created.<br/>-42036  -  Please select at least one portal before creating vouchers.<br/>-42059  -  Duplicated voucher group name.<br/>-42060  -  Currency is not supported.<br/>-42061  -  You are creating voucher groups with different currency in same site, this will prevent collecting incoming amount of vouchers.<br/>-42062  -  One or more portals may not exist.<br/>-42063  -  The expiration time cannot exceed 1000 days.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+	Create a Voucher Group with the given params. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-33732  -  The Rate Limit profile does not exist.<br/>-42010  -  The number of vouchers has reached the limit. New vouchers cannot be created.<br/>-42036  -  Please select at least one portal before creating vouchers.<br/>-42059  -  Duplicated voucher group name.<br/>-42060  -  Currency is not supported.<br/>-42061  -  You are creating voucher groups with different currency in same site, this will prevent collecting incoming amount of vouchers.<br/>-42062  -  One or more portals may not exist.<br/>-42063  -  The expiration time cannot exceed 1000 days.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -75,45 +107,48 @@ type VoucherAPI interface {
 	/*
 	DeleteSelectedVoucherGroups Delete selected Voucher Groups
 
-	Delete selected Voucher Groups with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+	Delete selected Voucher Groups with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return VoucherAPIDeleteSelectedVoucherGroupsRequest
+
+	Deprecated
 	*/
 	DeleteSelectedVoucherGroups(ctx context.Context, omadacId string, siteId string) VoucherAPIDeleteSelectedVoucherGroupsRequest
 
 	// DeleteSelectedVoucherGroupsExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	DeleteSelectedVoucherGroupsExecute(r VoucherAPIDeleteSelectedVoucherGroupsRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	DeleteVoucher Delete an existing voucher
 
-	Delete an existing voucher with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+	Delete an existing voucher with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param id Voucher ID
+	@param voucherId Voucher ID
 	@return VoucherAPIDeleteVoucherRequest
 	*/
-	DeleteVoucher(ctx context.Context, omadacId string, siteId string, id string) VoucherAPIDeleteVoucherRequest
+	DeleteVoucher(ctx context.Context, omadacId string, siteId string, voucherId string) VoucherAPIDeleteVoucherRequest
 
 	// DeleteVoucherExecute executes the request
 	//  @return OperationResponseWithoutResult
 	DeleteVoucherExecute(r VoucherAPIDeleteVoucherRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	DeleteVoucherGroup Delete an existing Voucher Group
+	DeleteVoucherGroup Delete an existing voucher group
 
-	Delete an existing Voucher Group with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+	Delete an existing Voucher Group with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param groupId Voucher Group ID
+	@param groupId Voucher group ID
 	@return VoucherAPIDeleteVoucherGroupRequest
 	*/
 	DeleteVoucherGroup(ctx context.Context, omadacId string, siteId string, groupId string) VoucherAPIDeleteVoucherGroupRequest
@@ -125,23 +160,26 @@ type VoucherAPI interface {
 	/*
 	DeleteVouchers Delete selected vouchers
 
-	Delete selected vouchers with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+	Deprecated batch/delete path; use the batch-delete endpoint.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return VoucherAPIDeleteVouchersRequest
+
+	Deprecated
 	*/
 	DeleteVouchers(ctx context.Context, omadacId string, siteId string) VoucherAPIDeleteVouchersRequest
 
 	// DeleteVouchersExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	DeleteVouchersExecute(r VoucherAPIDeleteVouchersRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	EditVoucherGroupPattern Edit voucher group pattern
 
-	Edit vouvhcer group pattern.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34338  -  Some SSIDs do not exist.<br/>-34340  -  Some lan networks do not exist.<br/>-42068  -  Wrong SSID or Network was selected in the Voucher pattern.<br/>-42069  -  The Logo image of the Voucher pattern does not exist.
+	Edit vouvhcer group pattern.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34338  -  Some SSIDs do not exist.<br/>-34340  -  Some lan networks do not exist.<br/>-42068  -  Wrong SSID or Network was selected in the Voucher pattern.<br/>-42069  -  The Logo image of the Voucher pattern does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -158,7 +196,7 @@ type VoucherAPI interface {
 	/*
 	ExportVouchersWithSiteByCloudAccess Export voucher list to file
 
-	Export voucher list to file.<br/><br/>The interface requires one of the permissions: <br/>Site Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+	Export voucher list to file. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Site Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -174,7 +212,7 @@ type VoucherAPI interface {
 	/*
 	GetAllTimeVoucherSummary Get voucher summary
 
-	Get voucher summary of all time in the site.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+	Get voucher summary of all time in the site.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -190,7 +228,7 @@ type VoucherAPI interface {
 	/*
 	GetAllTimeVoucherSummaryForGroup Get voucher summary for voucher group
 
-	Get voucher summary of all time in the voucher group.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+	Get voucher summary of all time in the voucher group.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -205,9 +243,9 @@ type VoucherAPI interface {
 	GetAllTimeVoucherSummaryForGroupExecute(r VoucherAPIGetAllTimeVoucherSummaryForGroupRequest) (*OperationResponseAllTimeVoucherSummaryOpenApiVO, *http.Response, error)
 
 	/*
-	GetGridVoucherGroups Get Voucher Group List
+	GetGridVoucherGroups Get voucher group list
 
-	Get Voucher Group List with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+	Get Voucher Group List with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -223,7 +261,7 @@ type VoucherAPI interface {
 	/*
 	GetGroupConfigLimit Get voucher group config limit
 
-	Get voucher group config limit.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+	Get voucher group config limit.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -239,15 +277,15 @@ type VoucherAPI interface {
 	/*
 	GetVoucher Get a voucher
 
-	Get a voucher with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+	Get a voucher with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param id Voucher ID
+	@param voucherId Voucher ID
 	@return VoucherAPIGetVoucherRequest
 	*/
-	GetVoucher(ctx context.Context, omadacId string, siteId string, id string) VoucherAPIGetVoucherRequest
+	GetVoucher(ctx context.Context, omadacId string, siteId string, voucherId string) VoucherAPIGetVoucherRequest
 
 	// GetVoucherExecute executes the request
 	//  @return OperationResponseVoucherOpenApiVO
@@ -256,7 +294,7 @@ type VoucherAPI interface {
 	/*
 	GetVoucherCurrencyCandidates Get voucher currency candidates
 
-	Get voucher currency candidates.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+	Get voucher currency candidates.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -272,7 +310,7 @@ type VoucherAPI interface {
 	/*
 	GetVoucherDistributionByDuration Get voucher distribution by duration
 
-	Get voucher distribution by duration.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+	Get voucher distribution by duration.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -288,12 +326,12 @@ type VoucherAPI interface {
 	/*
 	GetVoucherDistributionByDurationForGroup Get voucher distribution of voucher group by duration
 
-	Get voucher distribution of voucher group by duration.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+	Get voucher distribution of voucher group by duration.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param groupId groupId
+	@param groupId Voucher group ID
 	@return VoucherAPIGetVoucherDistributionByDurationForGroupRequest
 	*/
 	GetVoucherDistributionByDurationForGroup(ctx context.Context, omadacId string, siteId string, groupId string) VoucherAPIGetVoucherDistributionByDurationForGroupRequest
@@ -305,7 +343,7 @@ type VoucherAPI interface {
 	/*
 	GetVoucherDistributionByPrice Get voucher distribution by price
 
-	Get voucher distribution by price.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+	Get voucher distribution by price.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -321,12 +359,12 @@ type VoucherAPI interface {
 	/*
 	GetVoucherDistributionByPriceForGroup Get voucher distribution of voucher group by price
 
-	Get voucher distribution of voucher group by price.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+	Get voucher distribution of voucher group by price.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param groupId groupId
+	@param groupId Voucher group ID
 	@return VoucherAPIGetVoucherDistributionByPriceForGroupRequest
 	*/
 	GetVoucherDistributionByPriceForGroup(ctx context.Context, omadacId string, siteId string, groupId string) VoucherAPIGetVoucherDistributionByPriceForGroupRequest
@@ -336,14 +374,14 @@ type VoucherAPI interface {
 	GetVoucherDistributionByPriceForGroupExecute(r VoucherAPIGetVoucherDistributionByPriceForGroupRequest) (*OperationResponseGridVOVoucherUnitPriceDistributionOpenApiVO, *http.Response, error)
 
 	/*
-	GetVoucherGroupDetail Get Voucher Group Detail
+	GetVoucherGroupDetail Get voucher group detail
 
-	Get Voucher Group Detail with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+	Get Voucher Group Detail with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param groupId Voucher Group ID
+	@param groupId Voucher group ID
 	@return VoucherAPIGetVoucherGroupDetailRequest
 	*/
 	GetVoucherGroupDetail(ctx context.Context, omadacId string, siteId string, groupId string) VoucherAPIGetVoucherGroupDetailRequest
@@ -355,7 +393,7 @@ type VoucherAPI interface {
 	/*
 	GetVoucherGroupOptions Get voucher group options
 
-	Get voucher group options.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+	Get voucher group options.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -371,7 +409,7 @@ type VoucherAPI interface {
 	/*
 	GetVoucherHistoryStatistics Get voucher history statistics
 
-	Get voucher history statistics.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+	Get voucher history statistics.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -387,12 +425,12 @@ type VoucherAPI interface {
 	/*
 	GetVoucherHistoryStatisticsForGroup Get voucher history statistics of voucher group
 
-	Get voucher history statistics of voucher group.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+	Get voucher history statistics of voucher group.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param groupId groupId
+	@param groupId Voucher group ID
 	@return VoucherAPIGetVoucherHistoryStatisticsForGroupRequest
 	*/
 	GetVoucherHistoryStatisticsForGroup(ctx context.Context, omadacId string, siteId string, groupId string) VoucherAPIGetVoucherHistoryStatisticsForGroupRequest
@@ -404,7 +442,7 @@ type VoucherAPI interface {
 	/*
 	GetVoucherLogo Get voucher logo
 
-	Get voucher logo<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only
+	Get voucher logo. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -421,7 +459,7 @@ type VoucherAPI interface {
 	/*
 	ModifyHotspotSetting Modify voucher currency
 
-	Modify voucher currency of the site.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+	Modify voucher currency of the site.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -435,9 +473,9 @@ type VoucherAPI interface {
 	ModifyHotspotSettingExecute(r VoucherAPIModifyHotspotSettingRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	PrintSelectedVoucherGroups Get unused vouchers in selected voucher groups
+	PrintSelectedVoucherGroups Query unused vouchers in selected voucher groups
 
-	Get unused vouchers brief information in selected voucher groups.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+	Get unused vouchers brief information in selected voucher groups.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -453,12 +491,12 @@ type VoucherAPI interface {
 	/*
 	PrintVoucherGroup Get unused vouchers in voucher group
 
-	Get unused vouchers brief information in a voucher group.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+	Get unused vouchers brief information in a voucher group.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param groupId Voucher Group ID
+	@param groupId Voucher group ID
 	@return VoucherAPIPrintVoucherGroupRequest
 	*/
 	PrintVoucherGroup(ctx context.Context, omadacId string, siteId string, groupId string) VoucherAPIPrintVoucherGroupRequest
@@ -468,9 +506,9 @@ type VoucherAPI interface {
 	PrintVoucherGroupExecute(r VoucherAPIPrintVoucherGroupRequest) (*OperationResponseListVoucherBriefOpenApiVO, *http.Response, error)
 
 	/*
-	PrintVouchers Get selected vouchers in a voucher group
+	PrintVouchers Query selected vouchers in a voucher group
 
-	Get selected vouchers brief in a voucher group.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+	Get selected vouchers brief in a voucher group.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -486,7 +524,7 @@ type VoucherAPI interface {
 	/*
 	UploadVoucherLogo Upload voucher logo
 
-	Upload voucher logo<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify
+	Upload voucher logo. The uploaded file must comply with the format and size limits defined by this interface.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -502,6 +540,270 @@ type VoucherAPI interface {
 
 // VoucherAPIService VoucherAPI service
 type VoucherAPIService service
+
+type VoucherAPIBatchDeleteVoucherGroupsRequest struct {
+	ctx context.Context
+	ApiService VoucherAPI
+	omadacId string
+	siteId string
+	selectVoucherGroupOpenApiVO *SelectVoucherGroupOpenApiVO
+}
+
+func (r VoucherAPIBatchDeleteVoucherGroupsRequest) SelectVoucherGroupOpenApiVO(selectVoucherGroupOpenApiVO SelectVoucherGroupOpenApiVO) VoucherAPIBatchDeleteVoucherGroupsRequest {
+	r.selectVoucherGroupOpenApiVO = &selectVoucherGroupOpenApiVO
+	return r
+}
+
+func (r VoucherAPIBatchDeleteVoucherGroupsRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.BatchDeleteVoucherGroupsExecute(r)
+}
+
+/*
+BatchDeleteVoucherGroups Batch delete existing voucher groups
+
+Delete selected Voucher Groups with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return VoucherAPIBatchDeleteVoucherGroupsRequest
+*/
+func (a *VoucherAPIService) BatchDeleteVoucherGroups(ctx context.Context, omadacId string, siteId string) VoucherAPIBatchDeleteVoucherGroupsRequest {
+	return VoucherAPIBatchDeleteVoucherGroupsRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *VoucherAPIService) BatchDeleteVoucherGroupsExecute(r VoucherAPIBatchDeleteVoucherGroupsRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VoucherAPIService.BatchDeleteVoucherGroups")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/hotspot/voucher-groups/batch-delete"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.selectVoucherGroupOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("selectVoucherGroupOpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.selectVoucherGroupOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type VoucherAPIBatchDeleteVouchersRequest struct {
+	ctx context.Context
+	ApiService VoucherAPI
+	omadacId string
+	siteId string
+	selectIdsOpenApiVO *SelectIdsOpenApiVO
+}
+
+func (r VoucherAPIBatchDeleteVouchersRequest) SelectIdsOpenApiVO(selectIdsOpenApiVO SelectIdsOpenApiVO) VoucherAPIBatchDeleteVouchersRequest {
+	r.selectIdsOpenApiVO = &selectIdsOpenApiVO
+	return r
+}
+
+func (r VoucherAPIBatchDeleteVouchersRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.BatchDeleteVouchersExecute(r)
+}
+
+/*
+BatchDeleteVouchers Batch delete existing vouchers
+
+Delete selected vouchers with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return VoucherAPIBatchDeleteVouchersRequest
+*/
+func (a *VoucherAPIService) BatchDeleteVouchers(ctx context.Context, omadacId string, siteId string) VoucherAPIBatchDeleteVouchersRequest {
+	return VoucherAPIBatchDeleteVouchersRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *VoucherAPIService) BatchDeleteVouchersExecute(r VoucherAPIBatchDeleteVouchersRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VoucherAPIService.BatchDeleteVouchers")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/hotspot/vouchers/batch-delete"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.selectIdsOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("selectIdsOpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.selectIdsOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
 
 type VoucherAPIClearInvalidVouchersInSelectedGroupsRequest struct {
 	ctx context.Context
@@ -523,7 +825,7 @@ func (r VoucherAPIClearInvalidVouchersInSelectedGroupsRequest) Execute() (*Opera
 /*
 ClearInvalidVouchersInSelectedGroups Delete expired vouchers in voucher groups
 
-Delete expired vouchers in selected voucher group.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+Delete expired vouchers in selected voucher group.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -650,12 +952,12 @@ func (r VoucherAPIClearInvalidVouchersInaGroupRequest) Execute() (*OperationResp
 /*
 ClearInvalidVouchersInaGroup Delete expired vouchers in a voucher group
 
-Delete expired vouchers in a voucher group.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+Delete expired vouchers in a voucher group.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param groupId Voucher Group ID
+ @param groupId Voucher group ID
  @return VoucherAPIClearInvalidVouchersInaGroupRequest
 */
 func (a *VoucherAPIService) ClearInvalidVouchersInaGroup(ctx context.Context, omadacId string, siteId string, groupId string) VoucherAPIClearInvalidVouchersInaGroupRequest {
@@ -778,9 +1080,9 @@ func (r VoucherAPICreateVoucherGroupRequest) Execute() (*OperationResponseCreate
 }
 
 /*
-CreateVoucherGroup Create a new Voucher Group
+CreateVoucherGroup Create a new voucher group
 
-Create a Voucher Group with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33732  -  The Rate Limit profile does not exist.<br/>-42010  -  The number of vouchers has reached the limit. New vouchers cannot be created.<br/>-42036  -  Please select at least one portal before creating vouchers.<br/>-42059  -  Duplicated voucher group name.<br/>-42060  -  Currency is not supported.<br/>-42061  -  You are creating voucher groups with different currency in same site, this will prevent collecting incoming amount of vouchers.<br/>-42062  -  One or more portals may not exist.<br/>-42063  -  The expiration time cannot exceed 1000 days.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+Create a Voucher Group with the given params. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-33732  -  The Rate Limit profile does not exist.<br/>-42010  -  The number of vouchers has reached the limit. New vouchers cannot be created.<br/>-42036  -  Please select at least one portal before creating vouchers.<br/>-42059  -  Duplicated voucher group name.<br/>-42060  -  Currency is not supported.<br/>-42061  -  You are creating voucher groups with different currency in same site, this will prevent collecting incoming amount of vouchers.<br/>-42062  -  One or more portals may not exist.<br/>-42063  -  The expiration time cannot exceed 1000 days.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -912,12 +1214,14 @@ func (r VoucherAPIDeleteSelectedVoucherGroupsRequest) Execute() (*OperationRespo
 /*
 DeleteSelectedVoucherGroups Delete selected Voucher Groups
 
-Delete selected Voucher Groups with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+Delete selected Voucher Groups with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return VoucherAPIDeleteSelectedVoucherGroupsRequest
+
+Deprecated
 */
 func (a *VoucherAPIService) DeleteSelectedVoucherGroups(ctx context.Context, omadacId string, siteId string) VoucherAPIDeleteSelectedVoucherGroupsRequest {
 	return VoucherAPIDeleteSelectedVoucherGroupsRequest{
@@ -930,6 +1234,7 @@ func (a *VoucherAPIService) DeleteSelectedVoucherGroups(ctx context.Context, oma
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *VoucherAPIService) DeleteSelectedVoucherGroupsExecute(r VoucherAPIDeleteSelectedVoucherGroupsRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -1029,7 +1334,7 @@ type VoucherAPIDeleteVoucherRequest struct {
 	ApiService VoucherAPI
 	omadacId string
 	siteId string
-	id string
+	voucherId string
 }
 
 func (r VoucherAPIDeleteVoucherRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
@@ -1039,21 +1344,21 @@ func (r VoucherAPIDeleteVoucherRequest) Execute() (*OperationResponseWithoutResu
 /*
 DeleteVoucher Delete an existing voucher
 
-Delete an existing voucher with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+Delete an existing voucher with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param id Voucher ID
+ @param voucherId Voucher ID
  @return VoucherAPIDeleteVoucherRequest
 */
-func (a *VoucherAPIService) DeleteVoucher(ctx context.Context, omadacId string, siteId string, id string) VoucherAPIDeleteVoucherRequest {
+func (a *VoucherAPIService) DeleteVoucher(ctx context.Context, omadacId string, siteId string, voucherId string) VoucherAPIDeleteVoucherRequest {
 	return VoucherAPIDeleteVoucherRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
 		siteId: siteId,
-		id: id,
+		voucherId: voucherId,
 	}
 }
 
@@ -1072,10 +1377,10 @@ func (a *VoucherAPIService) DeleteVoucherExecute(r VoucherAPIDeleteVoucherReques
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/hotspot/vouchers/{id}"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/hotspot/vouchers/{voucherId}"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"voucherId"+"}", url.PathEscape(parameterValueToString(r.voucherId, "voucherId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -1162,14 +1467,14 @@ func (r VoucherAPIDeleteVoucherGroupRequest) Execute() (*OperationResponseWithou
 }
 
 /*
-DeleteVoucherGroup Delete an existing Voucher Group
+DeleteVoucherGroup Delete an existing voucher group
 
-Delete an existing Voucher Group with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+Delete an existing Voucher Group with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param groupId Voucher Group ID
+ @param groupId Voucher group ID
  @return VoucherAPIDeleteVoucherGroupRequest
 */
 func (a *VoucherAPIService) DeleteVoucherGroup(ctx context.Context, omadacId string, siteId string, groupId string) VoucherAPIDeleteVoucherGroupRequest {
@@ -1294,12 +1599,14 @@ func (r VoucherAPIDeleteVouchersRequest) Execute() (*OperationResponseWithoutRes
 /*
 DeleteVouchers Delete selected vouchers
 
-Delete selected vouchers with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+Deprecated batch/delete path; use the batch-delete endpoint.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return VoucherAPIDeleteVouchersRequest
+
+Deprecated
 */
 func (a *VoucherAPIService) DeleteVouchers(ctx context.Context, omadacId string, siteId string) VoucherAPIDeleteVouchersRequest {
 	return VoucherAPIDeleteVouchersRequest{
@@ -1312,6 +1619,7 @@ func (a *VoucherAPIService) DeleteVouchers(ctx context.Context, omadacId string,
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *VoucherAPIService) DeleteVouchersExecute(r VoucherAPIDeleteVouchersRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -1427,7 +1735,7 @@ func (r VoucherAPIEditVoucherGroupPatternRequest) Execute() (*OperationResponse,
 /*
 EditVoucherGroupPattern Edit voucher group pattern
 
-Edit vouvhcer group pattern.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34338  -  Some SSIDs do not exist.<br/>-34340  -  Some lan networks do not exist.<br/>-42068  -  Wrong SSID or Network was selected in the Voucher pattern.<br/>-42069  -  The Logo image of the Voucher pattern does not exist.
+Edit vouvhcer group pattern.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34338  -  Some SSIDs do not exist.<br/>-34340  -  Some lan networks do not exist.<br/>-42068  -  Wrong SSID or Network was selected in the Voucher pattern.<br/>-42069  -  The Logo image of the Voucher pattern does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1562,7 +1870,7 @@ func (r VoucherAPIExportVouchersWithSiteByCloudAccessRequest) Execute() (*Operat
 /*
 ExportVouchersWithSiteByCloudAccess Export voucher list to file
 
-Export voucher list to file.<br/><br/>The interface requires one of the permissions: <br/>Site Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+Export voucher list to file. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Site Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1688,7 +1996,7 @@ func (r VoucherAPIGetAllTimeVoucherSummaryRequest) Execute() (*OperationResponse
 /*
 GetAllTimeVoucherSummary Get voucher summary
 
-Get voucher summary of all time in the site.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+Get voucher summary of all time in the site.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1810,7 +2118,7 @@ func (r VoucherAPIGetAllTimeVoucherSummaryForGroupRequest) Execute() (*Operation
 /*
 GetAllTimeVoucherSummaryForGroup Get voucher summary for voucher group
 
-Get voucher summary of all time in the voucher group.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+Get voucher summary of all time in the voucher group.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1934,13 +2242,13 @@ type VoucherAPIGetGridVoucherGroupsRequest struct {
 	searchKey *string
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r VoucherAPIGetGridVoucherGroupsRequest) Page(page int32) VoucherAPIGetGridVoucherGroupsRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r VoucherAPIGetGridVoucherGroupsRequest) PageSize(pageSize int32) VoucherAPIGetGridVoucherGroupsRequest {
 	r.pageSize = &pageSize
 	return r
@@ -1981,9 +2289,9 @@ func (r VoucherAPIGetGridVoucherGroupsRequest) Execute() (*OperationResponseGrid
 }
 
 /*
-GetGridVoucherGroups Get Voucher Group List
+GetGridVoucherGroups Get voucher group list
 
-Get Voucher Group List with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+Get Voucher Group List with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2021,15 +2329,21 @@ func (a *VoucherAPIService) GetGridVoucherGroupsExecute(r VoucherAPIGetGridVouch
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.sortsName != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.name", r.sortsName, "form", "")
 	}
@@ -2127,7 +2441,7 @@ func (r VoucherAPIGetGroupConfigLimitRequest) Execute() (*OperationResponseListV
 /*
 GetGroupConfigLimit Get voucher group config limit
 
-Get voucher group config limit.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+Get voucher group config limit.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2239,7 +2553,7 @@ type VoucherAPIGetVoucherRequest struct {
 	ApiService VoucherAPI
 	omadacId string
 	siteId string
-	id string
+	voucherId string
 }
 
 func (r VoucherAPIGetVoucherRequest) Execute() (*OperationResponseVoucherOpenApiVO, *http.Response, error) {
@@ -2249,21 +2563,21 @@ func (r VoucherAPIGetVoucherRequest) Execute() (*OperationResponseVoucherOpenApi
 /*
 GetVoucher Get a voucher
 
-Get a voucher with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+Get a voucher with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param id Voucher ID
+ @param voucherId Voucher ID
  @return VoucherAPIGetVoucherRequest
 */
-func (a *VoucherAPIService) GetVoucher(ctx context.Context, omadacId string, siteId string, id string) VoucherAPIGetVoucherRequest {
+func (a *VoucherAPIService) GetVoucher(ctx context.Context, omadacId string, siteId string, voucherId string) VoucherAPIGetVoucherRequest {
 	return VoucherAPIGetVoucherRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
 		siteId: siteId,
-		id: id,
+		voucherId: voucherId,
 	}
 }
 
@@ -2282,10 +2596,10 @@ func (a *VoucherAPIService) GetVoucherExecute(r VoucherAPIGetVoucherRequest) (*O
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/hotspot/vouchers/{id}"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/hotspot/vouchers/{voucherId}"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"voucherId"+"}", url.PathEscape(parameterValueToString(r.voucherId, "voucherId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -2373,7 +2687,7 @@ func (r VoucherAPIGetVoucherCurrencyCandidatesRequest) Execute() (*OperationResp
 /*
 GetVoucherCurrencyCandidates Get voucher currency candidates
 
-Get voucher currency candidates.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+Get voucher currency candidates.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2487,6 +2801,8 @@ type VoucherAPIGetVoucherDistributionByDurationRequest struct {
 	siteId string
 	filtersTimeStart *int64
 	filtersTimeEnd *int64
+	page *int32
+	pageSize *int32
 }
 
 // Filter query parameters, support field time range: start timestamp (second).
@@ -2501,6 +2817,18 @@ func (r VoucherAPIGetVoucherDistributionByDurationRequest) FiltersTimeEnd(filter
 	return r
 }
 
+// Start page number. Start from 1. Defaults to 1.
+func (r VoucherAPIGetVoucherDistributionByDurationRequest) Page(page int32) VoucherAPIGetVoucherDistributionByDurationRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
+func (r VoucherAPIGetVoucherDistributionByDurationRequest) PageSize(pageSize int32) VoucherAPIGetVoucherDistributionByDurationRequest {
+	r.pageSize = &pageSize
+	return r
+}
+
 func (r VoucherAPIGetVoucherDistributionByDurationRequest) Execute() (*OperationResponseGridVOVoucherDurationDistributionOpenApiVO, *http.Response, error) {
 	return r.ApiService.GetVoucherDistributionByDurationExecute(r)
 }
@@ -2508,7 +2836,7 @@ func (r VoucherAPIGetVoucherDistributionByDurationRequest) Execute() (*Operation
 /*
 GetVoucherDistributionByDuration Get voucher distribution by duration
 
-Get voucher distribution by duration.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+Get voucher distribution by duration.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2553,6 +2881,20 @@ func (a *VoucherAPIService) GetVoucherDistributionByDurationExecute(r VoucherAPI
 		return localVarReturnValue, nil, reportError("filtersTimeEnd is required and must be specified")
 	}
 
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	parameterAddToHeaderOrQuery(localVarQueryParams, "filters.timeStart", r.filtersTimeStart, "form", "")
 	parameterAddToHeaderOrQuery(localVarQueryParams, "filters.timeEnd", r.filtersTimeEnd, "form", "")
 	// to determine the Content-Type header
@@ -2628,23 +2970,11 @@ type VoucherAPIGetVoucherDistributionByDurationForGroupRequest struct {
 	ApiService VoucherAPI
 	omadacId string
 	siteId string
-	page *int32
-	pageSize *int32
+	groupId string
 	filtersTimeStart *int64
 	filtersTimeEnd *int64
-	groupId string
-}
-
-// Start page number. Start from 1.
-func (r VoucherAPIGetVoucherDistributionByDurationForGroupRequest) Page(page int32) VoucherAPIGetVoucherDistributionByDurationForGroupRequest {
-	r.page = &page
-	return r
-}
-
-// Number of entries per page. It should be within the range of 1–1000.
-func (r VoucherAPIGetVoucherDistributionByDurationForGroupRequest) PageSize(pageSize int32) VoucherAPIGetVoucherDistributionByDurationForGroupRequest {
-	r.pageSize = &pageSize
-	return r
+	page *int32
+	pageSize *int32
 }
 
 // Filter query parameters, support field time range: start timestamp (second).
@@ -2659,6 +2989,18 @@ func (r VoucherAPIGetVoucherDistributionByDurationForGroupRequest) FiltersTimeEn
 	return r
 }
 
+// Start page number. Start from 1. Defaults to 1.
+func (r VoucherAPIGetVoucherDistributionByDurationForGroupRequest) Page(page int32) VoucherAPIGetVoucherDistributionByDurationForGroupRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
+func (r VoucherAPIGetVoucherDistributionByDurationForGroupRequest) PageSize(pageSize int32) VoucherAPIGetVoucherDistributionByDurationForGroupRequest {
+	r.pageSize = &pageSize
+	return r
+}
+
 func (r VoucherAPIGetVoucherDistributionByDurationForGroupRequest) Execute() (*OperationResponseGridVOVoucherDurationDistributionOpenApiVO, *http.Response, error) {
 	return r.ApiService.GetVoucherDistributionByDurationForGroupExecute(r)
 }
@@ -2666,12 +3008,12 @@ func (r VoucherAPIGetVoucherDistributionByDurationForGroupRequest) Execute() (*O
 /*
 GetVoucherDistributionByDurationForGroup Get voucher distribution of voucher group by duration
 
-Get voucher distribution of voucher group by duration.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+Get voucher distribution of voucher group by duration.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param groupId groupId
+ @param groupId Voucher group ID
  @return VoucherAPIGetVoucherDistributionByDurationForGroupRequest
 */
 func (a *VoucherAPIService) GetVoucherDistributionByDurationForGroup(ctx context.Context, omadacId string, siteId string, groupId string) VoucherAPIGetVoucherDistributionByDurationForGroupRequest {
@@ -2707,12 +3049,6 @@ func (a *VoucherAPIService) GetVoucherDistributionByDurationForGroupExecute(r Vo
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 	if r.filtersTimeStart == nil {
 		return localVarReturnValue, nil, reportError("filtersTimeStart is required and must be specified")
 	}
@@ -2720,8 +3056,20 @@ func (a *VoucherAPIService) GetVoucherDistributionByDurationForGroupExecute(r Vo
 		return localVarReturnValue, nil, reportError("filtersTimeEnd is required and must be specified")
 	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	parameterAddToHeaderOrQuery(localVarQueryParams, "filters.timeStart", r.filtersTimeStart, "form", "")
 	parameterAddToHeaderOrQuery(localVarQueryParams, "filters.timeEnd", r.filtersTimeEnd, "form", "")
 	// to determine the Content-Type header
@@ -2799,6 +3147,8 @@ type VoucherAPIGetVoucherDistributionByPriceRequest struct {
 	siteId string
 	filtersTimeStart *int64
 	filtersTimeEnd *int64
+	page *int32
+	pageSize *int32
 }
 
 // Filter query parameters, support field time range: start timestamp (second).
@@ -2813,6 +3163,18 @@ func (r VoucherAPIGetVoucherDistributionByPriceRequest) FiltersTimeEnd(filtersTi
 	return r
 }
 
+// Start page number. Start from 1. Defaults to 1.
+func (r VoucherAPIGetVoucherDistributionByPriceRequest) Page(page int32) VoucherAPIGetVoucherDistributionByPriceRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
+func (r VoucherAPIGetVoucherDistributionByPriceRequest) PageSize(pageSize int32) VoucherAPIGetVoucherDistributionByPriceRequest {
+	r.pageSize = &pageSize
+	return r
+}
+
 func (r VoucherAPIGetVoucherDistributionByPriceRequest) Execute() (*OperationResponseGridVOVoucherUnitPriceDistributionOpenApiVO, *http.Response, error) {
 	return r.ApiService.GetVoucherDistributionByPriceExecute(r)
 }
@@ -2820,7 +3182,7 @@ func (r VoucherAPIGetVoucherDistributionByPriceRequest) Execute() (*OperationRes
 /*
 GetVoucherDistributionByPrice Get voucher distribution by price
 
-Get voucher distribution by price.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+Get voucher distribution by price.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2865,6 +3227,20 @@ func (a *VoucherAPIService) GetVoucherDistributionByPriceExecute(r VoucherAPIGet
 		return localVarReturnValue, nil, reportError("filtersTimeEnd is required and must be specified")
 	}
 
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	parameterAddToHeaderOrQuery(localVarQueryParams, "filters.timeStart", r.filtersTimeStart, "form", "")
 	parameterAddToHeaderOrQuery(localVarQueryParams, "filters.timeEnd", r.filtersTimeEnd, "form", "")
 	// to determine the Content-Type header
@@ -2940,23 +3316,11 @@ type VoucherAPIGetVoucherDistributionByPriceForGroupRequest struct {
 	ApiService VoucherAPI
 	omadacId string
 	siteId string
-	page *int32
-	pageSize *int32
+	groupId string
 	filtersTimeStart *int64
 	filtersTimeEnd *int64
-	groupId string
-}
-
-// Start page number. Start from 1.
-func (r VoucherAPIGetVoucherDistributionByPriceForGroupRequest) Page(page int32) VoucherAPIGetVoucherDistributionByPriceForGroupRequest {
-	r.page = &page
-	return r
-}
-
-// Number of entries per page. It should be within the range of 1–1000.
-func (r VoucherAPIGetVoucherDistributionByPriceForGroupRequest) PageSize(pageSize int32) VoucherAPIGetVoucherDistributionByPriceForGroupRequest {
-	r.pageSize = &pageSize
-	return r
+	page *int32
+	pageSize *int32
 }
 
 // Filter query parameters, support field time range: start timestamp (second).
@@ -2971,6 +3335,18 @@ func (r VoucherAPIGetVoucherDistributionByPriceForGroupRequest) FiltersTimeEnd(f
 	return r
 }
 
+// Start page number. Start from 1. Defaults to 1.
+func (r VoucherAPIGetVoucherDistributionByPriceForGroupRequest) Page(page int32) VoucherAPIGetVoucherDistributionByPriceForGroupRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
+func (r VoucherAPIGetVoucherDistributionByPriceForGroupRequest) PageSize(pageSize int32) VoucherAPIGetVoucherDistributionByPriceForGroupRequest {
+	r.pageSize = &pageSize
+	return r
+}
+
 func (r VoucherAPIGetVoucherDistributionByPriceForGroupRequest) Execute() (*OperationResponseGridVOVoucherUnitPriceDistributionOpenApiVO, *http.Response, error) {
 	return r.ApiService.GetVoucherDistributionByPriceForGroupExecute(r)
 }
@@ -2978,12 +3354,12 @@ func (r VoucherAPIGetVoucherDistributionByPriceForGroupRequest) Execute() (*Oper
 /*
 GetVoucherDistributionByPriceForGroup Get voucher distribution of voucher group by price
 
-Get voucher distribution of voucher group by price.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+Get voucher distribution of voucher group by price.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param groupId groupId
+ @param groupId Voucher group ID
  @return VoucherAPIGetVoucherDistributionByPriceForGroupRequest
 */
 func (a *VoucherAPIService) GetVoucherDistributionByPriceForGroup(ctx context.Context, omadacId string, siteId string, groupId string) VoucherAPIGetVoucherDistributionByPriceForGroupRequest {
@@ -3019,12 +3395,6 @@ func (a *VoucherAPIService) GetVoucherDistributionByPriceForGroupExecute(r Vouch
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 	if r.filtersTimeStart == nil {
 		return localVarReturnValue, nil, reportError("filtersTimeStart is required and must be specified")
 	}
@@ -3032,8 +3402,20 @@ func (a *VoucherAPIService) GetVoucherDistributionByPriceForGroupExecute(r Vouch
 		return localVarReturnValue, nil, reportError("filtersTimeEnd is required and must be specified")
 	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	parameterAddToHeaderOrQuery(localVarQueryParams, "filters.timeStart", r.filtersTimeStart, "form", "")
 	parameterAddToHeaderOrQuery(localVarQueryParams, "filters.timeEnd", r.filtersTimeEnd, "form", "")
 	// to determine the Content-Type header
@@ -3117,13 +3499,13 @@ type VoucherAPIGetVoucherGroupDetailRequest struct {
 	searchKey *string
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r VoucherAPIGetVoucherGroupDetailRequest) Page(page int32) VoucherAPIGetVoucherGroupDetailRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r VoucherAPIGetVoucherGroupDetailRequest) PageSize(pageSize int32) VoucherAPIGetVoucherGroupDetailRequest {
 	r.pageSize = &pageSize
 	return r
@@ -3152,14 +3534,14 @@ func (r VoucherAPIGetVoucherGroupDetailRequest) Execute() (*OperationResponseVou
 }
 
 /*
-GetVoucherGroupDetail Get Voucher Group Detail
+GetVoucherGroupDetail Get voucher group detail
 
-Get Voucher Group Detail with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+Get Voucher Group Detail with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param groupId Voucher Group ID
+ @param groupId Voucher group ID
  @return VoucherAPIGetVoucherGroupDetailRequest
 */
 func (a *VoucherAPIService) GetVoucherGroupDetail(ctx context.Context, omadacId string, siteId string, groupId string) VoucherAPIGetVoucherGroupDetailRequest {
@@ -3195,15 +3577,21 @@ func (a *VoucherAPIService) GetVoucherGroupDetailExecute(r VoucherAPIGetVoucherG
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.sortsCode != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.code", r.sortsCode, "form", "")
 	}
@@ -3290,13 +3678,13 @@ type VoucherAPIGetVoucherGroupOptionsRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r VoucherAPIGetVoucherGroupOptionsRequest) Page(page int32) VoucherAPIGetVoucherGroupOptionsRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r VoucherAPIGetVoucherGroupOptionsRequest) PageSize(pageSize int32) VoucherAPIGetVoucherGroupOptionsRequest {
 	r.pageSize = &pageSize
 	return r
@@ -3309,7 +3697,7 @@ func (r VoucherAPIGetVoucherGroupOptionsRequest) Execute() (*OperationResponseGr
 /*
 GetVoucherGroupOptions Get voucher group options
 
-Get voucher group options.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+Get voucher group options.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3347,15 +3735,21 @@ func (a *VoucherAPIService) GetVoucherGroupOptionsExecute(r VoucherAPIGetVoucher
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -3452,7 +3846,7 @@ func (r VoucherAPIGetVoucherHistoryStatisticsRequest) Execute() (*OperationRespo
 /*
 GetVoucherHistoryStatistics Get voucher history statistics
 
-Get voucher history statistics.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+Get voucher history statistics.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3572,9 +3966,9 @@ type VoucherAPIGetVoucherHistoryStatisticsForGroupRequest struct {
 	ApiService VoucherAPI
 	omadacId string
 	siteId string
+	groupId string
 	filtersTimeStart *int64
 	filtersTimeEnd *int64
-	groupId string
 }
 
 // Filter query parameters, support field time range: start timestamp (second).
@@ -3596,12 +3990,12 @@ func (r VoucherAPIGetVoucherHistoryStatisticsForGroupRequest) Execute() (*Operat
 /*
 GetVoucherHistoryStatisticsForGroup Get voucher history statistics of voucher group
 
-Get voucher history statistics of voucher group.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+Get voucher history statistics of voucher group.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param groupId groupId
+ @param groupId Voucher group ID
  @return VoucherAPIGetVoucherHistoryStatisticsForGroupRequest
 */
 func (a *VoucherAPIService) GetVoucherHistoryStatisticsForGroup(ctx context.Context, omadacId string, siteId string, groupId string) VoucherAPIGetVoucherHistoryStatisticsForGroupRequest {
@@ -3729,7 +4123,7 @@ func (r VoucherAPIGetVoucherLogoRequest) Execute() (*OperationResponseObject, *h
 /*
 GetVoucherLogo Get voucher logo
 
-Get voucher logo<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only
+Get voucher logo. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3859,7 +4253,7 @@ func (r VoucherAPIModifyHotspotSettingRequest) Execute() (*OperationResponseWith
 /*
 ModifyHotspotSetting Modify voucher currency
 
-Modify voucher currency of the site.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+Modify voucher currency of the site.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3989,9 +4383,9 @@ func (r VoucherAPIPrintSelectedVoucherGroupsRequest) Execute() (*OperationRespon
 }
 
 /*
-PrintSelectedVoucherGroups Get unused vouchers in selected voucher groups
+PrintSelectedVoucherGroups Query unused vouchers in selected voucher groups
 
-Get unused vouchers brief information in selected voucher groups.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+Get unused vouchers brief information in selected voucher groups.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4118,12 +4512,12 @@ func (r VoucherAPIPrintVoucherGroupRequest) Execute() (*OperationResponseListVou
 /*
 PrintVoucherGroup Get unused vouchers in voucher group
 
-Get unused vouchers brief information in a voucher group.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+Get unused vouchers brief information in a voucher group.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param groupId Voucher Group ID
+ @param groupId Voucher group ID
  @return VoucherAPIPrintVoucherGroupRequest
 */
 func (a *VoucherAPIService) PrintVoucherGroup(ctx context.Context, omadacId string, siteId string, groupId string) VoucherAPIPrintVoucherGroupRequest {
@@ -4246,9 +4640,9 @@ func (r VoucherAPIPrintVouchersRequest) Execute() (*OperationResponseListVoucher
 }
 
 /*
-PrintVouchers Get selected vouchers in a voucher group
+PrintVouchers Query selected vouchers in a voucher group
 
-Get selected vouchers brief in a voucher group.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The access token has expired. Please re-initiate the refreshToken process to obtain the access token.
+Get selected vouchers brief in a voucher group.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44111  -  The Grant Type is Invalid.<br/>-44112  -  The Access Token has expired.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4387,7 +4781,7 @@ func (r VoucherAPIUploadVoucherLogoRequest) Execute() (*OperationResponsePortalP
 /*
 UploadVoucherLogo Upload voucher logo
 
-Upload voucher logo<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Manager Modify
+Upload voucher logo. The uploaded file must comply with the format and size limits defined by this interface.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID

@@ -19,8 +19,11 @@ var _ MappedNullable = &WlanOptDashBoardOpenApiVO{}
 
 // WlanOptDashBoardOpenApiVO struct for WlanOptDashBoardOpenApiVO
 type WlanOptDashBoardOpenApiVO struct {
+	// The RRM 2G radio metrics displayed on the WIFI Dashboard page.
 	WlanOptDashBoardDetail2g *WlanOptDashBoardDetailOpenApiVO `json:"wlanOptDashBoardDetail2g,omitempty"`
+	// The RRM 5G radio metrics displayed on the WIFI Dashboard page.
 	WlanOptDashBoardDetail5g *WlanOptDashBoardDetailOpenApiVO `json:"wlanOptDashBoardDetail5g,omitempty"`
+	// The RRM 6G radio metrics displayed on the WIFI Dashboard page.
 	WlanOptDashBoardDetail6g *WlanOptDashBoardDetailOpenApiVO `json:"wlanOptDashBoardDetail6g,omitempty"`
 }
 

@@ -21,11 +21,11 @@ var _ MappedNullable = &CreateWlanGroupOpenApiVO{}
 
 // CreateWlanGroupOpenApiVO struct for CreateWlanGroupOpenApiVO
 type CreateWlanGroupOpenApiVO struct {
-	// Whether to clone SSID list from other WLAN group.
+	// Whether to clone SSID list from other WLAN group. true: clone; false: do not clone. Required.
 	Clone bool `json:"clone"`
 	// WLAN group ID that needs to be cloned. Parameter [clonedWlanId] should not be null when Parameter [clone] is true.
 	ClonedWlanId *string `json:"clonedWlanId,omitempty"`
-	// WLAN group name should contain 1 to 128 characters.
+	// WLAN group name should contain 1 to 128 characters. Required.
 	Name string `json:"name"`
 }
 

@@ -21,6 +21,7 @@ var _ MappedNullable = &VirtualWanIpv4PppoaOpenApiVO{}
 
 // VirtualWanIpv4PppoaOpenApiVO VirtualWanIpv4PppoaOpenApiVO
 type VirtualWanIpv4PppoaOpenApiVO struct {
+	// PPPoA connection configuration.
 	Connect *string `json:"connect,omitempty"`
 	// Primary DNS server.
 	Dns1 *string `json:"dns1,omitempty"`
@@ -48,7 +49,7 @@ type VirtualWanIpv4PppoaOpenApiVO struct {
 	Netmask *string `json:"netmask,omitempty"`
 	// Password. Parameter [password] should contain 1 to 255 ASCII characters.
 	Password string `json:"password"`
-	// It is required when [linkType] is 0. Unit: Second.
+	// It is required when [linkType] is 0. Unit: second.
 	RedialInterval int32 `json:"redialInterval"`
 	// Parameter [service] should be 1 ~ 128 visible ASCII characters.
 	Service *string `json:"service,omitempty"`

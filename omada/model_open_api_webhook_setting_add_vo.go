@@ -21,13 +21,13 @@ var _ MappedNullable = &OpenApiWebhookSettingAddVO{}
 
 // OpenApiWebhookSettingAddVO struct for OpenApiWebhookSettingAddVO
 type OpenApiWebhookSettingAddVO struct {
-	// Webhook name. It should contain 1 to 128 characters.
+	// Webhook name. It should contain 1 to 128 characters. Required.
 	Name string `json:"name"`
-	// Webhook retry policy. It should be a value as follows: 0:None, 1:Important (Up to 5 retries over 60 minutes), 2:Critical (Up to 5 retries over 24 hours)
+	// Webhook retry policy. It should be a value as follows: 0:None, 1:Important (Up to 5 retries over 60 minutes), 2:Critical (Up to 5 retries over 24 hours). Required.
 	RetryPolicy int32 `json:"retryPolicy"`
 	// Webhook Sharded Secret. It should contain 0 to 128 characters.
 	ShardedSecret *string `json:"shardedSecret,omitempty"`
-	// Webhook template, it should be a value as follow: 0:Omada template, 1:Google chat template. Example: 0. 
+	// Webhook template, it should be a value as follow: 0:Omada template, 1:Google chat template. Example: 0. Required.
 	Template int32 `json:"template"`
 	// Webhook URL List. Up to 3 entries are allowed for the URL list
 	UrlList []string `json:"urlList"`

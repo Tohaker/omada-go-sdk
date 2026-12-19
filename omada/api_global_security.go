@@ -25,52 +25,106 @@ type GlobalSecurityAPI interface {
 	/*
 	AddBlockedCountry Add Blocked Country
 
-	Add blocked countries to list<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
+	Add blocked countries to list<br/><br/>The interface requires one of the permissions: <br/>Global Security Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@return GlobalSecurityAPIAddBlockedCountryRequest
+
+	Deprecated
 	*/
 	AddBlockedCountry(ctx context.Context, omadacId string) GlobalSecurityAPIAddBlockedCountryRequest
 
 	// AddBlockedCountryExecute executes the request
 	//  @return OperationResponse
+	// Deprecated
 	AddBlockedCountryExecute(r GlobalSecurityAPIAddBlockedCountryRequest) (*OperationResponse, *http.Response, error)
+
+	/*
+	BatchDeleteGlobalThreatList Batch delete global threat list
+
+	Batch delete archived global threats by request body.<br/><br/>The interface requires one of the permissions: <br/>Global Security Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@return GlobalSecurityAPIBatchDeleteGlobalThreatListRequest
+	*/
+	BatchDeleteGlobalThreatList(ctx context.Context, omadacId string) GlobalSecurityAPIBatchDeleteGlobalThreatListRequest
+
+	// BatchDeleteGlobalThreatListExecute executes the request
+	//  @return OperationResponse
+	BatchDeleteGlobalThreatListExecute(r GlobalSecurityAPIBatchDeleteGlobalThreatListRequest) (*OperationResponse, *http.Response, error)
+
+	/*
+	CreateBatchAdd Add blocked Country
+
+	Add blocked countries to list<br/><br/>The interface requires one of the permissions: <br/>Global Security Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@return GlobalSecurityAPICreateBatchAddRequest
+	*/
+	CreateBatchAdd(ctx context.Context, omadacId string) GlobalSecurityAPICreateBatchAddRequest
+
+	// CreateBatchAddExecute executes the request
+	//  @return OperationResponse
+	CreateBatchAddExecute(r GlobalSecurityAPICreateBatchAddRequest) (*OperationResponse, *http.Response, error)
 
 	/*
 	DelBlockedCountry Delete blocked countries.
 
-	Delete blocked countries.<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
+	Delete blocked countries.<br/><br/>The interface requires one of the permissions: <br/>Global Security Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@return GlobalSecurityAPIDelBlockedCountryRequest
+
+	Deprecated
 	*/
 	DelBlockedCountry(ctx context.Context, omadacId string) GlobalSecurityAPIDelBlockedCountryRequest
 
 	// DelBlockedCountryExecute executes the request
 	//  @return OperationResponse
+	// Deprecated
 	DelBlockedCountryExecute(r GlobalSecurityAPIDelBlockedCountryRequest) (*OperationResponse, *http.Response, error)
 
 	/*
-	DeleteGlobalThreatList Delete Global Threat List
+	DeleteBlockedCountries Batch delete existing blocked countries
 
-	Delete archived threats in batches<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
+	Delete blocked countries.<br/><br/>The interface requires one of the permissions: <br/>Global Security Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@return GlobalSecurityAPIDeleteBlockedCountriesRequest
+	*/
+	DeleteBlockedCountries(ctx context.Context, omadacId string) GlobalSecurityAPIDeleteBlockedCountriesRequest
+
+	// DeleteBlockedCountriesExecute executes the request
+	//  @return OperationResponseWithoutResult
+	DeleteBlockedCountriesExecute(r GlobalSecurityAPIDeleteBlockedCountriesRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	DeleteGlobalThreatList Delete global threat list
+
+	Deprecated delete path; use the batch-delete endpoint.<br/><br/>The interface requires one of the permissions: <br/>Global Security Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@return GlobalSecurityAPIDeleteGlobalThreatListRequest
+
+	Deprecated
 	*/
 	DeleteGlobalThreatList(ctx context.Context, omadacId string) GlobalSecurityAPIDeleteGlobalThreatListRequest
 
 	// DeleteGlobalThreatListExecute executes the request
 	//  @return OperationResponse
+	// Deprecated
 	DeleteGlobalThreatListExecute(r GlobalSecurityAPIDeleteGlobalThreatListRequest) (*OperationResponse, *http.Response, error)
 
 	/*
-	GetBlockedCountries Get Blocked Countries
+	GetBlockedCountries Query blocked countries
 
-	Get the list of blocked countries<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager View Only
+	Get the list of blocked countries<br/><br/>The interface requires one of the permissions: <br/>Global Security Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -83,9 +137,9 @@ type GlobalSecurityAPI interface {
 	GetBlockedCountriesExecute(r GlobalSecurityAPIGetBlockedCountriesRequest) (*OperationResponseBlockedCountryOpenApiVO, *http.Response, error)
 
 	/*
-	GetCountryThreats Get Country Threats
+	GetCountryThreats Query Country Threats
 
-	Get threats from individual countries<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager View Only
+	Get threats from individual countries<br/><br/>The interface requires one of the permissions: <br/>Global Security Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -98,9 +152,9 @@ type GlobalSecurityAPI interface {
 	GetCountryThreatsExecute(r GlobalSecurityAPIGetCountryThreatsRequest) (*OperationResponseGridVOIpsThreatOpenApiVO, *http.Response, error)
 
 	/*
-	GetGlobalCategory Get Global Category
+	GetGlobalCategory Query global category
 
-	The number of threats to attack countries is displayed in categories<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager View Only
+	The number of threats to attack countries is displayed in categories<br/><br/>The interface requires one of the permissions: <br/>Global Security Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -113,9 +167,9 @@ type GlobalSecurityAPI interface {
 	GetGlobalCategoryExecute(r GlobalSecurityAPIGetGlobalCategoryRequest) (*OperationResponseThreatMapCategoryOpenApiVO, *http.Response, error)
 
 	/*
-	GetGlobalThreatList Get Global Threat List
+	GetGlobalThreatList Get global threat list
 
-	Get the global view threat management list<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager View Only
+	Get the global view threat management list<br/><br/>The interface requires one of the permissions: <br/>Global Security Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -128,9 +182,9 @@ type GlobalSecurityAPI interface {
 	GetGlobalThreatListExecute(r GlobalSecurityAPIGetGlobalThreatListRequest) (*OperationResponseGridVOIpsThreatOpenApiVO, *http.Response, error)
 
 	/*
-	GetGlobalThreatMap Get Global Threat Map
+	GetGlobalThreatMap Query global threat map
 
-	Get the data for the initial page of the threat map<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager View Only
+	Get the data for the initial page of the threat map<br/><br/>The interface requires one of the permissions: <br/>Global Security Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -143,9 +197,9 @@ type GlobalSecurityAPI interface {
 	GetGlobalThreatMapExecute(r GlobalSecurityAPIGetGlobalThreatMapRequest) (*OperationResponseGetThreatMapOpenApiVO, *http.Response, error)
 
 	/*
-	GetGlobalTopThreatList Get Global Top Threat List
+	GetGlobalTopThreatList Get global top threat list
 
-	Get the number of threats in the global view top5<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager View Only
+	Get the number of threats in the global view top5<br/><br/>The interface requires one of the permissions: <br/>Global Security Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -158,9 +212,9 @@ type GlobalSecurityAPI interface {
 	GetGlobalTopThreatListExecute(r GlobalSecurityAPIGetGlobalTopThreatListRequest) (*OperationResponseTop5ThreatNumOpenApiVO, *http.Response, error)
 
 	/*
-	GetThreatCount Get Threat Count
+	GetThreatCount Get threat count
 
-	Get the global view of the number of threats by severity level<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager View Only
+	Get the global view of the number of threats by severity level<br/><br/>The interface requires one of the permissions: <br/>Global Security Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -173,9 +227,9 @@ type GlobalSecurityAPI interface {
 	GetThreatCountExecute(r GlobalSecurityAPIGetThreatCountRequest) (*OperationResponseThreatSeverityOpenApiVO, *http.Response, error)
 
 	/*
-	OperateGlobalThreats Operate Global Threats
+	OperateGlobalThreats Operate global Threats
 
-	Perform operations on threats in batches<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
+	Perform operations on threats in batches<br/><br/>The interface requires one of the permissions: <br/>Global Security Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -210,11 +264,13 @@ func (r GlobalSecurityAPIAddBlockedCountryRequest) Execute() (*OperationResponse
 /*
 AddBlockedCountry Add Blocked Country
 
-Add blocked countries to list<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
+Add blocked countries to list<br/><br/>The interface requires one of the permissions: <br/>Global Security Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @return GlobalSecurityAPIAddBlockedCountryRequest
+
+Deprecated
 */
 func (a *GlobalSecurityAPIService) AddBlockedCountry(ctx context.Context, omadacId string) GlobalSecurityAPIAddBlockedCountryRequest {
 	return GlobalSecurityAPIAddBlockedCountryRequest{
@@ -226,6 +282,7 @@ func (a *GlobalSecurityAPIService) AddBlockedCountry(ctx context.Context, omadac
 
 // Execute executes the request
 //  @return OperationResponse
+// Deprecated
 func (a *GlobalSecurityAPIService) AddBlockedCountryExecute(r GlobalSecurityAPIAddBlockedCountryRequest) (*OperationResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -240,6 +297,262 @@ func (a *GlobalSecurityAPIService) AddBlockedCountryExecute(r GlobalSecurityAPIA
 	}
 
 	localVarPath := localBasePath + "/openapi/v1/{omadacId}/security/blocked-country/add"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.opsBlockedCountryOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("opsBlockedCountryOpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.opsBlockedCountryOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type GlobalSecurityAPIBatchDeleteGlobalThreatListRequest struct {
+	ctx context.Context
+	ApiService GlobalSecurityAPI
+	omadacId string
+	deleteGlobalThreatOpenApiVO *DeleteGlobalThreatOpenApiVO
+}
+
+func (r GlobalSecurityAPIBatchDeleteGlobalThreatListRequest) DeleteGlobalThreatOpenApiVO(deleteGlobalThreatOpenApiVO DeleteGlobalThreatOpenApiVO) GlobalSecurityAPIBatchDeleteGlobalThreatListRequest {
+	r.deleteGlobalThreatOpenApiVO = &deleteGlobalThreatOpenApiVO
+	return r
+}
+
+func (r GlobalSecurityAPIBatchDeleteGlobalThreatListRequest) Execute() (*OperationResponse, *http.Response, error) {
+	return r.ApiService.BatchDeleteGlobalThreatListExecute(r)
+}
+
+/*
+BatchDeleteGlobalThreatList Batch delete global threat list
+
+Batch delete archived global threats by request body.<br/><br/>The interface requires one of the permissions: <br/>Global Security Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @return GlobalSecurityAPIBatchDeleteGlobalThreatListRequest
+*/
+func (a *GlobalSecurityAPIService) BatchDeleteGlobalThreatList(ctx context.Context, omadacId string) GlobalSecurityAPIBatchDeleteGlobalThreatListRequest {
+	return GlobalSecurityAPIBatchDeleteGlobalThreatListRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponse
+func (a *GlobalSecurityAPIService) BatchDeleteGlobalThreatListExecute(r GlobalSecurityAPIBatchDeleteGlobalThreatListRequest) (*OperationResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GlobalSecurityAPIService.BatchDeleteGlobalThreatList")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/ips/threat/batch-delete"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.deleteGlobalThreatOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("deleteGlobalThreatOpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.deleteGlobalThreatOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type GlobalSecurityAPICreateBatchAddRequest struct {
+	ctx context.Context
+	ApiService GlobalSecurityAPI
+	omadacId string
+	opsBlockedCountryOpenApiVO *OpsBlockedCountryOpenApiVO
+}
+
+func (r GlobalSecurityAPICreateBatchAddRequest) OpsBlockedCountryOpenApiVO(opsBlockedCountryOpenApiVO OpsBlockedCountryOpenApiVO) GlobalSecurityAPICreateBatchAddRequest {
+	r.opsBlockedCountryOpenApiVO = &opsBlockedCountryOpenApiVO
+	return r
+}
+
+func (r GlobalSecurityAPICreateBatchAddRequest) Execute() (*OperationResponse, *http.Response, error) {
+	return r.ApiService.CreateBatchAddExecute(r)
+}
+
+/*
+CreateBatchAdd Add blocked Country
+
+Add blocked countries to list<br/><br/>The interface requires one of the permissions: <br/>Global Security Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @return GlobalSecurityAPICreateBatchAddRequest
+*/
+func (a *GlobalSecurityAPIService) CreateBatchAdd(ctx context.Context, omadacId string) GlobalSecurityAPICreateBatchAddRequest {
+	return GlobalSecurityAPICreateBatchAddRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponse
+func (a *GlobalSecurityAPIService) CreateBatchAddExecute(r GlobalSecurityAPICreateBatchAddRequest) (*OperationResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GlobalSecurityAPIService.CreateBatchAdd")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/security/blocked-country/batch-add"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -338,11 +651,13 @@ func (r GlobalSecurityAPIDelBlockedCountryRequest) Execute() (*OperationResponse
 /*
 DelBlockedCountry Delete blocked countries.
 
-Delete blocked countries.<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
+Delete blocked countries.<br/><br/>The interface requires one of the permissions: <br/>Global Security Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @return GlobalSecurityAPIDelBlockedCountryRequest
+
+Deprecated
 */
 func (a *GlobalSecurityAPIService) DelBlockedCountry(ctx context.Context, omadacId string) GlobalSecurityAPIDelBlockedCountryRequest {
 	return GlobalSecurityAPIDelBlockedCountryRequest{
@@ -354,6 +669,7 @@ func (a *GlobalSecurityAPIService) DelBlockedCountry(ctx context.Context, omadac
 
 // Execute executes the request
 //  @return OperationResponse
+// Deprecated
 func (a *GlobalSecurityAPIService) DelBlockedCountryExecute(r GlobalSecurityAPIDelBlockedCountryRequest) (*OperationResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
@@ -368,6 +684,134 @@ func (a *GlobalSecurityAPIService) DelBlockedCountryExecute(r GlobalSecurityAPID
 	}
 
 	localVarPath := localBasePath + "/openapi/v1/{omadacId}/security/blocked-country"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.opsBlockedCountryOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("opsBlockedCountryOpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.opsBlockedCountryOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type GlobalSecurityAPIDeleteBlockedCountriesRequest struct {
+	ctx context.Context
+	ApiService GlobalSecurityAPI
+	omadacId string
+	opsBlockedCountryOpenApiVO *OpsBlockedCountryOpenApiVO
+}
+
+func (r GlobalSecurityAPIDeleteBlockedCountriesRequest) OpsBlockedCountryOpenApiVO(opsBlockedCountryOpenApiVO OpsBlockedCountryOpenApiVO) GlobalSecurityAPIDeleteBlockedCountriesRequest {
+	r.opsBlockedCountryOpenApiVO = &opsBlockedCountryOpenApiVO
+	return r
+}
+
+func (r GlobalSecurityAPIDeleteBlockedCountriesRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.DeleteBlockedCountriesExecute(r)
+}
+
+/*
+DeleteBlockedCountries Batch delete existing blocked countries
+
+Delete blocked countries.<br/><br/>The interface requires one of the permissions: <br/>Global Security Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @return GlobalSecurityAPIDeleteBlockedCountriesRequest
+*/
+func (a *GlobalSecurityAPIService) DeleteBlockedCountries(ctx context.Context, omadacId string) GlobalSecurityAPIDeleteBlockedCountriesRequest {
+	return GlobalSecurityAPIDeleteBlockedCountriesRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *GlobalSecurityAPIService) DeleteBlockedCountriesExecute(r GlobalSecurityAPIDeleteBlockedCountriesRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GlobalSecurityAPIService.DeleteBlockedCountries")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/security/blocked-country/batch-delete"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -464,13 +908,15 @@ func (r GlobalSecurityAPIDeleteGlobalThreatListRequest) Execute() (*OperationRes
 }
 
 /*
-DeleteGlobalThreatList Delete Global Threat List
+DeleteGlobalThreatList Delete global threat list
 
-Delete archived threats in batches<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
+Deprecated delete path; use the batch-delete endpoint.<br/><br/>The interface requires one of the permissions: <br/>Global Security Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @return GlobalSecurityAPIDeleteGlobalThreatListRequest
+
+Deprecated
 */
 func (a *GlobalSecurityAPIService) DeleteGlobalThreatList(ctx context.Context, omadacId string) GlobalSecurityAPIDeleteGlobalThreatListRequest {
 	return GlobalSecurityAPIDeleteGlobalThreatListRequest{
@@ -482,6 +928,7 @@ func (a *GlobalSecurityAPIService) DeleteGlobalThreatList(ctx context.Context, o
 
 // Execute executes the request
 //  @return OperationResponse
+// Deprecated
 func (a *GlobalSecurityAPIService) DeleteGlobalThreatListExecute(r GlobalSecurityAPIDeleteGlobalThreatListRequest) (*OperationResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -592,9 +1039,9 @@ func (r GlobalSecurityAPIGetBlockedCountriesRequest) Execute() (*OperationRespon
 }
 
 /*
-GetBlockedCountries Get Blocked Countries
+GetBlockedCountries Query blocked countries
 
-Get the list of blocked countries<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager View Only
+Get the list of blocked countries<br/><br/>The interface requires one of the permissions: <br/>Global Security Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -720,9 +1167,9 @@ func (r GlobalSecurityAPIGetCountryThreatsRequest) Execute() (*OperationResponse
 }
 
 /*
-GetCountryThreats Get Country Threats
+GetCountryThreats Query Country Threats
 
-Get threats from individual countries<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager View Only
+Get threats from individual countries<br/><br/>The interface requires one of the permissions: <br/>Global Security Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -848,9 +1295,9 @@ func (r GlobalSecurityAPIGetGlobalCategoryRequest) Execute() (*OperationResponse
 }
 
 /*
-GetGlobalCategory Get Global Category
+GetGlobalCategory Query global category
 
-The number of threats to attack countries is displayed in categories<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager View Only
+The number of threats to attack countries is displayed in categories<br/><br/>The interface requires one of the permissions: <br/>Global Security Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -964,11 +1411,11 @@ type GlobalSecurityAPIGetGlobalThreatListRequest struct {
 	ApiService GlobalSecurityAPI
 	omadacId string
 	archived *bool
-	page *int32
-	pageSize *int32
 	filtersStartTime *int64
 	filtersEndTime *int64
 	siteList *string
+	page *int32
+	pageSize *int32
 	filtersSeverity *int32
 	sortsTime *string
 	searchKey *string
@@ -980,25 +1427,13 @@ func (r GlobalSecurityAPIGetGlobalThreatListRequest) Archived(archived bool) Glo
 	return r
 }
 
-// Start page number. Start from 1.
-func (r GlobalSecurityAPIGetGlobalThreatListRequest) Page(page int32) GlobalSecurityAPIGetGlobalThreatListRequest {
-	r.page = &page
-	return r
-}
-
-// Number of entries per page. It should be within the range of 1–1000.
-func (r GlobalSecurityAPIGetGlobalThreatListRequest) PageSize(pageSize int32) GlobalSecurityAPIGetGlobalThreatListRequest {
-	r.pageSize = &pageSize
-	return r
-}
-
-// Start timestamp, in seconds, such as 1682000000
+// Start time in milliseconds
 func (r GlobalSecurityAPIGetGlobalThreatListRequest) FiltersStartTime(filtersStartTime int64) GlobalSecurityAPIGetGlobalThreatListRequest {
 	r.filtersStartTime = &filtersStartTime
 	return r
 }
 
-// End timestamp, in seconds, such as 1682000000
+// End time in milliseconds
 func (r GlobalSecurityAPIGetGlobalThreatListRequest) FiltersEndTime(filtersEndTime int64) GlobalSecurityAPIGetGlobalThreatListRequest {
 	r.filtersEndTime = &filtersEndTime
 	return r
@@ -1007,6 +1442,18 @@ func (r GlobalSecurityAPIGetGlobalThreatListRequest) FiltersEndTime(filtersEndTi
 // sites are separated by &#39;,&#39;. If no value is passed, all sites are selected by default.
 func (r GlobalSecurityAPIGetGlobalThreatListRequest) SiteList(siteList string) GlobalSecurityAPIGetGlobalThreatListRequest {
 	r.siteList = &siteList
+	return r
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r GlobalSecurityAPIGetGlobalThreatListRequest) Page(page int32) GlobalSecurityAPIGetGlobalThreatListRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
+func (r GlobalSecurityAPIGetGlobalThreatListRequest) PageSize(pageSize int32) GlobalSecurityAPIGetGlobalThreatListRequest {
+	r.pageSize = &pageSize
 	return r
 }
 
@@ -1033,9 +1480,9 @@ func (r GlobalSecurityAPIGetGlobalThreatListRequest) Execute() (*OperationRespon
 }
 
 /*
-GetGlobalThreatList Get Global Threat List
+GetGlobalThreatList Get global threat list
 
-Get the global view threat management list<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager View Only
+Get the global view threat management list<br/><br/>The interface requires one of the permissions: <br/>Global Security Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1073,12 +1520,6 @@ func (a *GlobalSecurityAPIService) GetGlobalThreatListExecute(r GlobalSecurityAP
 	if r.archived == nil {
 		return localVarReturnValue, nil, reportError("archived is required and must be specified")
 	}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 	if r.filtersStartTime == nil {
 		return localVarReturnValue, nil, reportError("filtersStartTime is required and must be specified")
 	}
@@ -1090,8 +1531,20 @@ func (a *GlobalSecurityAPIService) GetGlobalThreatListExecute(r GlobalSecurityAP
 		parameterAddToHeaderOrQuery(localVarQueryParams, "siteList", r.siteList, "form", "")
 	}
 	parameterAddToHeaderOrQuery(localVarQueryParams, "archived", r.archived, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	parameterAddToHeaderOrQuery(localVarQueryParams, "filters.startTime", r.filtersStartTime, "form", "")
 	parameterAddToHeaderOrQuery(localVarQueryParams, "filters.endTime", r.filtersEndTime, "form", "")
 	if r.filtersSeverity != nil {
@@ -1188,9 +1641,9 @@ func (r GlobalSecurityAPIGetGlobalThreatMapRequest) Execute() (*OperationRespons
 }
 
 /*
-GetGlobalThreatMap Get Global Threat Map
+GetGlobalThreatMap Query global threat map
 
-Get the data for the initial page of the threat map<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager View Only
+Get the data for the initial page of the threat map<br/><br/>The interface requires one of the permissions: <br/>Global Security Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1307,13 +1760,13 @@ type GlobalSecurityAPIGetGlobalTopThreatListRequest struct {
 	endTime *int64
 }
 
-// Start Time
+// Start time of the query range, in milliseconds.
 func (r GlobalSecurityAPIGetGlobalTopThreatListRequest) StartTime(startTime int64) GlobalSecurityAPIGetGlobalTopThreatListRequest {
 	r.startTime = &startTime
 	return r
 }
 
-// End Time
+// End time of the query range, in milliseconds.
 func (r GlobalSecurityAPIGetGlobalTopThreatListRequest) EndTime(endTime int64) GlobalSecurityAPIGetGlobalTopThreatListRequest {
 	r.endTime = &endTime
 	return r
@@ -1324,9 +1777,9 @@ func (r GlobalSecurityAPIGetGlobalTopThreatListRequest) Execute() (*OperationRes
 }
 
 /*
-GetGlobalTopThreatList Get Global Top Threat List
+GetGlobalTopThreatList Get global top threat list
 
-Get the number of threats in the global view top5<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager View Only
+Get the number of threats in the global view top5<br/><br/>The interface requires one of the permissions: <br/>Global Security Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1446,13 +1899,13 @@ type GlobalSecurityAPIGetThreatCountRequest struct {
 	endTime *int64
 }
 
-// Start Time
+// Start time of the query range, in milliseconds.
 func (r GlobalSecurityAPIGetThreatCountRequest) StartTime(startTime int64) GlobalSecurityAPIGetThreatCountRequest {
 	r.startTime = &startTime
 	return r
 }
 
-// End Time
+// End time of the query range, in milliseconds.
 func (r GlobalSecurityAPIGetThreatCountRequest) EndTime(endTime int64) GlobalSecurityAPIGetThreatCountRequest {
 	r.endTime = &endTime
 	return r
@@ -1463,9 +1916,9 @@ func (r GlobalSecurityAPIGetThreatCountRequest) Execute() (*OperationResponseThr
 }
 
 /*
-GetThreatCount Get Threat Count
+GetThreatCount Get threat count
 
-Get the global view of the number of threats by severity level<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager View Only
+Get the global view of the number of threats by severity level<br/><br/>The interface requires one of the permissions: <br/>Global Security Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1594,9 +2047,9 @@ func (r GlobalSecurityAPIOperateGlobalThreatsRequest) Execute() (*OperationRespo
 }
 
 /*
-OperateGlobalThreats Operate Global Threats
+OperateGlobalThreats Operate global Threats
 
-Perform operations on threats in batches<br/><br/>The interface requires one of the permissions: <br/>Global Threat Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
+Perform operations on threats in batches<br/><br/>The interface requires one of the permissions: <br/>Global Security Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID

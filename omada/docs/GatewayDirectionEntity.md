@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**LanToLan** | Pointer to **bool** | Whether select LAN-&gt;LAN direction, which conflicts with other directions | [optional] 
-**LanToWan** | Pointer to **bool** | Whether select LAN-&gt;WAN direction | [optional] 
+**LanToLan** | Pointer to **bool** | Whether to select LAN-&gt;LAN direction, which conflicts with other directions. true: select LAN-&gt;LAN direction; false: do not select LAN-&gt;LAN direction. | [optional] 
+**LanToWan** | Pointer to **bool** | Whether to select LAN-&gt;WAN direction. true: select LAN-&gt;WAN direction; false: do not select LAN-&gt;WAN direction. | [optional] 
 **VpnInIds** | Pointer to **[]string** | Selected VPN IDs | [optional] 
 **WanInIds** | Pointer to **[]string** | Selected WAN port IDs | [optional] 
 

@@ -25,11 +25,11 @@ type SiteConfigurationAPI interface {
 	/*
 	GetBandSteeringSetting Get site band steering setting
 
-	Get site band steering setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Map Manager View Only<br/>Site Hotspot Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	Get site band steering setting<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Map Page View Only<br/>Site Hotspot Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
-	@param siteId site_id
+	@param siteId Site ID
 	@return SiteConfigurationAPIGetBandSteeringSettingRequest
 	*/
 	GetBandSteeringSetting(ctx context.Context, omadacId string, siteId string) SiteConfigurationAPIGetBandSteeringSettingRequest
@@ -41,11 +41,11 @@ type SiteConfigurationAPI interface {
 	/*
 	GetBeaconControlSetting Get site beacon control setting
 
-	Get site beacon control setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Map Manager View Only<br/>Site Hotspot Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	Get site beacon control setting<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Map Page View Only<br/>Site Hotspot Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
-	@param siteId site_id
+	@param siteId Site ID
 	@return SiteConfigurationAPIGetBeaconControlSettingRequest
 	*/
 	GetBeaconControlSetting(ctx context.Context, omadacId string, siteId string) SiteConfigurationAPIGetBeaconControlSettingRequest
@@ -57,11 +57,11 @@ type SiteConfigurationAPI interface {
 	/*
 	GetChannelLimitSetting Get site channel limit setting
 
-	Get site channel limit setting. This interface has been deprecated. Please use the following interface instead: Get ap channel limit config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Map Manager View Only<br/>Site Hotspot Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	Get site channel limit setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Map Page View Only<br/>Site Hotspot Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
-	@param siteId site_id
+	@param siteId Site ID
 	@return SiteConfigurationAPIGetChannelLimitSettingRequest
 
 	Deprecated
@@ -76,7 +76,7 @@ type SiteConfigurationAPI interface {
 	/*
 	GetDisasterModeStatus Get the status of disaster modes in Japan
 
-	Get the status of disaster modes in Japan<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only
+	Get the status of disaster modes in Japan<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -92,7 +92,7 @@ type SiteConfigurationAPI interface {
 	/*
 	GetExistSiteSettingByOpenApi Query site setting exist or not
 
-	Query site setting exist or not<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	Query site setting exist or not<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -112,7 +112,7 @@ type SiteConfigurationAPI interface {
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
-	@param siteId site_id
+	@param siteId Site ID
 	@return SiteConfigurationAPIGetJumboSettingRequest
 	*/
 	GetJumboSetting(ctx context.Context, omadacId string, siteId string) SiteConfigurationAPIGetJumboSettingRequest
@@ -122,13 +122,13 @@ type SiteConfigurationAPI interface {
 	GetJumboSettingExecute(r SiteConfigurationAPIGetJumboSettingRequest) (*OperationResponseSiteJumboOpenApiVO, *http.Response, error)
 
 	/*
-	GetLagHashAlgSetting Get site lag hash algorithm setting
+	GetLagHashAlgSetting Get site LAG hash algorithm setting
 
 	Get site lag hash algorithm setting<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
-	@param siteId site_id
+	@param siteId Site ID
 	@return SiteConfigurationAPIGetLagHashAlgSettingRequest
 	*/
 	GetLagHashAlgSetting(ctx context.Context, omadacId string, siteId string) SiteConfigurationAPIGetLagHashAlgSettingRequest
@@ -138,13 +138,13 @@ type SiteConfigurationAPI interface {
 	GetLagHashAlgSettingExecute(r SiteConfigurationAPIGetLagHashAlgSettingRequest) (*OperationResponseSiteLagHashAlgOpenApiVO, *http.Response, error)
 
 	/*
-	GetLldpSetting Get site lldp setting
+	GetLldpSetting Get site LLDP setting
 
-	Get site lldp setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Map Manager View Only<br/>Site Hotspot Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	Get site lldp setting<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Map Page View Only<br/>Site Hotspot Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
-	@param siteId site_id
+	@param siteId Site ID
 	@return SiteConfigurationAPIGetLldpSettingRequest
 	*/
 	GetLldpSetting(ctx context.Context, omadacId string, siteId string) SiteConfigurationAPIGetLldpSettingRequest
@@ -156,11 +156,11 @@ type SiteConfigurationAPI interface {
 	/*
 	GetMeshSetting Get site mesh setting
 
-	Get site mesh setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Map Manager View Only<br/>Site Hotspot Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	Get site mesh setting<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Map Page View Only<br/>Site Hotspot Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
-	@param siteId site_id
+	@param siteId Site ID
 	@return SiteConfigurationAPIGetMeshSettingRequest
 	*/
 	GetMeshSetting(ctx context.Context, omadacId string, siteId string) SiteConfigurationAPIGetMeshSettingRequest
@@ -172,11 +172,11 @@ type SiteConfigurationAPI interface {
 	/*
 	GetMulticastRateLimitByOpenApi Get site multicast rate limit setting
 
-	Get site multicast rate limit setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Map Manager View Only<br/>Site Hotspot Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	Get site multicast rate limit setting<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Map Page View Only<br/>Site Hotspot Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
-	@param siteId Omada ID
+	@param siteId Site ID
 	@return SiteConfigurationAPIGetMulticastRateLimitByOpenApiRequest
 	*/
 	GetMulticastRateLimitByOpenApi(ctx context.Context, omadacId string, siteId string) SiteConfigurationAPIGetMulticastRateLimitByOpenApiRequest
@@ -204,7 +204,7 @@ type SiteConfigurationAPI interface {
 	/*
 	GetPortalLogoutDomainSetting Get portal logout domain setting
 
-	Get portal logout domain setting<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only<br/>Site Settings Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	Get portal logout domain setting<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Page View Only<br/>Site Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -220,11 +220,11 @@ type SiteConfigurationAPI interface {
 	/*
 	GetRemoteLoggingSetting Get site remote logging setting
 
-	Get site remote logging setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Map Manager View Only<br/>Site Hotspot Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	Get site remote logging setting<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Map Page View Only<br/>Site Hotspot Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
-	@param siteId site_id
+	@param siteId Site ID
 	@return SiteConfigurationAPIGetRemoteLoggingSettingRequest
 	*/
 	GetRemoteLoggingSetting(ctx context.Context, omadacId string, siteId string) SiteConfigurationAPIGetRemoteLoggingSettingRequest
@@ -236,11 +236,11 @@ type SiteConfigurationAPI interface {
 	/*
 	GetRoamingSetting Get site roaming setting
 
-	Get site roaming setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Map Manager View Only<br/>Site Hotspot Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	Get site roaming setting<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Map Page View Only<br/>Site Hotspot Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
-	@param siteId site_id
+	@param siteId Site ID
 	@return SiteConfigurationAPIGetRoamingSettingRequest
 	*/
 	GetRoamingSetting(ctx context.Context, omadacId string, siteId string) SiteConfigurationAPIGetRoamingSettingRequest
@@ -250,13 +250,13 @@ type SiteConfigurationAPI interface {
 	GetRoamingSettingExecute(r SiteConfigurationAPIGetRoamingSettingRequest) (*OperationResponseSiteRoamingSetting, *http.Response, error)
 
 	/*
-	GetSiteLedSetting Get site led setting
+	GetSiteLedSetting Get site LED setting
 
 	Get site led setting<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
-	@param siteId site_id
+	@param siteId Site ID
 	@return SiteConfigurationAPIGetSiteLedSettingRequest
 	*/
 	GetSiteLedSetting(ctx context.Context, omadacId string, siteId string) SiteConfigurationAPIGetSiteLedSettingRequest
@@ -268,7 +268,7 @@ type SiteConfigurationAPI interface {
 	/*
 	GetSiteRememberSettingByOpenApi Get site remember device setting
 
-	Get site remember device setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only
+	Get site remember device setting<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Global Other Setting View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -282,7 +282,7 @@ type SiteConfigurationAPI interface {
 	GetSiteRememberSettingByOpenApiExecute(r SiteConfigurationAPIGetSiteRememberSettingByOpenApiRequest) (*OperationResponseSiteRememberDeviceSetting, *http.Response, error)
 
 	/*
-	GetSiteSettingCap Get site capabilities.
+	GetSiteSettingCap Get site capabilities
 
 	Get site capabilities.
 
@@ -300,7 +300,7 @@ type SiteConfigurationAPI interface {
 	/*
 	GetSiteSpecification Get site functional specifications
 
-	Get site functional specifications(Return value only after adopting low-specification equipment).<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
+	Get site functional specifications(Return value only after adopting low-specification equipment).<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only<br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -332,7 +332,7 @@ type SiteConfigurationAPI interface {
 	/*
 	ModifyDisasterModeStatus Modify the status of disaster modes in Japan
 
-	Modify the status of disaster modes in Japan<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify
+	Modify the status of disaster modes in Japan<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -348,7 +348,7 @@ type SiteConfigurationAPI interface {
 	/*
 	ModifySiteRememberSettingByOpenApi Modify site remember device setting
 
-	Modify site remember device setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify
+	Modify site remember device setting<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Global Other Setting Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -362,9 +362,25 @@ type SiteConfigurationAPI interface {
 	ModifySiteRememberSettingByOpenApiExecute(r SiteConfigurationAPIModifySiteRememberSettingByOpenApiRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
+	QuerySiteConfigVer1 Query site config version
+
+	Query Site Config Version<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return SiteConfigurationAPIQuerySiteConfigVer1Request
+	*/
+	QuerySiteConfigVer1(ctx context.Context, omadacId string, siteId string) SiteConfigurationAPIQuerySiteConfigVer1Request
+
+	// QuerySiteConfigVer1Execute executes the request
+	//  @return OperationResponseSiteConfigVersionVO
+	QuerySiteConfigVer1Execute(r SiteConfigurationAPIQuerySiteConfigVer1Request) (*OperationResponseSiteConfigVersionVO, *http.Response, error)
+
+	/*
 	UpdateBandSteeringSetting Modify site band steering setting
 
-	Modify site band steering setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	Modify site band steering setting<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Global Dashboard Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -380,7 +396,7 @@ type SiteConfigurationAPI interface {
 	/*
 	UpdateBeaconControlSetting Modify site beacon control setting
 
-	Modify site beacon control setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	Modify site beacon control setting<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Global Dashboard Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -396,11 +412,11 @@ type SiteConfigurationAPI interface {
 	/*
 	UpdateChannelLimitSetting Modify site channel limit setting
 
-	Modify site channel limit setting. This interface has been deprecated. Please use the following interface instead: Modify ap channel limit config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	Modify site channel limit setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Global Dashboard Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
-	@param siteId site_id
+	@param siteId Site ID
 	@return SiteConfigurationAPIUpdateChannelLimitSettingRequest
 
 	Deprecated
@@ -413,13 +429,13 @@ type SiteConfigurationAPI interface {
 	UpdateChannelLimitSettingExecute(r SiteConfigurationAPIUpdateChannelLimitSettingRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	UpdateLldpSetting Modify site lldp setting
+	UpdateLldpSetting Modify site LLDP setting
 
-	Modify site lldp setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	Modify site lldp setting<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Global Dashboard Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
-	@param siteId site_id
+	@param siteId Site ID
 	@return SiteConfigurationAPIUpdateLldpSettingRequest
 	*/
 	UpdateLldpSetting(ctx context.Context, omadacId string, siteId string) SiteConfigurationAPIUpdateLldpSettingRequest
@@ -431,7 +447,7 @@ type SiteConfigurationAPI interface {
 	/*
 	UpdateMcastRateLimitSettingByOpenApi Modify site multicast rate limit setting
 
-	Modify site multicast rate limit setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	Modify site multicast rate limit setting<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Global Dashboard Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -447,11 +463,11 @@ type SiteConfigurationAPI interface {
 	/*
 	UpdateMeshSetting Modify site mesh setting
 
-	Modify site mesh setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	Modify site mesh setting<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Global Dashboard Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
-	@param siteId site_id
+	@param siteId Site ID
 	@return SiteConfigurationAPIUpdateMeshSettingRequest
 	*/
 	UpdateMeshSetting(ctx context.Context, omadacId string, siteId string) SiteConfigurationAPIUpdateMeshSettingRequest
@@ -463,7 +479,7 @@ type SiteConfigurationAPI interface {
 	/*
 	UpdatePortalLogoutDomainSetting Modify portal logout domain setting
 
-	Modify portal logout domain setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	Modify portal logout domain setting<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Global Dashboard Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -479,7 +495,7 @@ type SiteConfigurationAPI interface {
 	/*
 	UpdateRemoteLoggingSetting Modify site remote logging setting
 
-	Modify site remote logging setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	Modify site remote logging setting<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Global Dashboard Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -495,7 +511,7 @@ type SiteConfigurationAPI interface {
 	/*
 	UpdateRoamingSetting Modify site roaming setting
 
-	Modify site roaming setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	Modify site roaming setting<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Global Dashboard Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -515,7 +531,7 @@ type SiteConfigurationAPI interface {
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
-	@param siteId site_id
+	@param siteId Site ID
 	@return SiteConfigurationAPIUpdateSiteJumboSettingRequest
 	*/
 	UpdateSiteJumboSetting(ctx context.Context, omadacId string, siteId string) SiteConfigurationAPIUpdateSiteJumboSettingRequest
@@ -525,13 +541,13 @@ type SiteConfigurationAPI interface {
 	UpdateSiteJumboSettingExecute(r SiteConfigurationAPIUpdateSiteJumboSettingRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	UpdateSiteLagHashAlgSetting Modify site lag hash algorithm setting
+	UpdateSiteLagHashAlgSetting Modify site LAG hash algorithm setting
 
 	Modify site lag hash algorithm setting<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
-	@param siteId site_id
+	@param siteId Site ID
 	@return SiteConfigurationAPIUpdateSiteLagHashAlgSettingRequest
 	*/
 	UpdateSiteLagHashAlgSetting(ctx context.Context, omadacId string, siteId string) SiteConfigurationAPIUpdateSiteLagHashAlgSettingRequest
@@ -541,13 +557,13 @@ type SiteConfigurationAPI interface {
 	UpdateSiteLagHashAlgSettingExecute(r SiteConfigurationAPIUpdateSiteLagHashAlgSettingRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	UpdateSiteLedSetting Modify site led setting
+	UpdateSiteLedSetting Modify site LED setting
 
-	Modify site led setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	Modify site led setting<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
-	@param siteId site_id
+	@param siteId Site ID
 	@return SiteConfigurationAPIUpdateSiteLedSettingRequest
 	*/
 	UpdateSiteLedSetting(ctx context.Context, omadacId string, siteId string) SiteConfigurationAPIUpdateSiteLedSettingRequest
@@ -574,11 +590,11 @@ func (r SiteConfigurationAPIGetBandSteeringSettingRequest) Execute() (*Operation
 /*
 GetBandSteeringSetting Get site band steering setting
 
-Get site band steering setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Map Manager View Only<br/>Site Hotspot Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+Get site band steering setting<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Map Page View Only<br/>Site Hotspot Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
- @param siteId site_id
+ @param siteId Site ID
  @return SiteConfigurationAPIGetBandSteeringSettingRequest
 */
 func (a *SiteConfigurationAPIService) GetBandSteeringSetting(ctx context.Context, omadacId string, siteId string) SiteConfigurationAPIGetBandSteeringSettingRequest {
@@ -695,11 +711,11 @@ func (r SiteConfigurationAPIGetBeaconControlSettingRequest) Execute() (*Operatio
 /*
 GetBeaconControlSetting Get site beacon control setting
 
-Get site beacon control setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Map Manager View Only<br/>Site Hotspot Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+Get site beacon control setting<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Map Page View Only<br/>Site Hotspot Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
- @param siteId site_id
+ @param siteId Site ID
  @return SiteConfigurationAPIGetBeaconControlSettingRequest
 */
 func (a *SiteConfigurationAPIService) GetBeaconControlSetting(ctx context.Context, omadacId string, siteId string) SiteConfigurationAPIGetBeaconControlSettingRequest {
@@ -816,11 +832,11 @@ func (r SiteConfigurationAPIGetChannelLimitSettingRequest) Execute() (*Operation
 /*
 GetChannelLimitSetting Get site channel limit setting
 
-Get site channel limit setting. This interface has been deprecated. Please use the following interface instead: Get ap channel limit config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Map Manager View Only<br/>Site Hotspot Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+Get site channel limit setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Map Page View Only<br/>Site Hotspot Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
- @param siteId site_id
+ @param siteId Site ID
  @return SiteConfigurationAPIGetChannelLimitSettingRequest
 
 Deprecated
@@ -940,7 +956,7 @@ func (r SiteConfigurationAPIGetDisasterModeStatusRequest) Execute() (*OperationR
 /*
 GetDisasterModeStatus Get the status of disaster modes in Japan
 
-Get the status of disaster modes in Japan<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only
+Get the status of disaster modes in Japan<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1061,7 +1077,7 @@ func (r SiteConfigurationAPIGetExistSiteSettingByOpenApiRequest) Execute() (*Ope
 /*
 GetExistSiteSettingByOpenApi Query site setting exist or not
 
-Query site setting exist or not<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+Query site setting exist or not<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1186,7 +1202,7 @@ Get site jumbo setting<br/><br/>The interface requires one of the permissions: <
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
- @param siteId site_id
+ @param siteId Site ID
  @return SiteConfigurationAPIGetJumboSettingRequest
 */
 func (a *SiteConfigurationAPIService) GetJumboSetting(ctx context.Context, omadacId string, siteId string) SiteConfigurationAPIGetJumboSettingRequest {
@@ -1301,13 +1317,13 @@ func (r SiteConfigurationAPIGetLagHashAlgSettingRequest) Execute() (*OperationRe
 }
 
 /*
-GetLagHashAlgSetting Get site lag hash algorithm setting
+GetLagHashAlgSetting Get site LAG hash algorithm setting
 
 Get site lag hash algorithm setting<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
- @param siteId site_id
+ @param siteId Site ID
  @return SiteConfigurationAPIGetLagHashAlgSettingRequest
 */
 func (a *SiteConfigurationAPIService) GetLagHashAlgSetting(ctx context.Context, omadacId string, siteId string) SiteConfigurationAPIGetLagHashAlgSettingRequest {
@@ -1422,13 +1438,13 @@ func (r SiteConfigurationAPIGetLldpSettingRequest) Execute() (*OperationResponse
 }
 
 /*
-GetLldpSetting Get site lldp setting
+GetLldpSetting Get site LLDP setting
 
-Get site lldp setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Map Manager View Only<br/>Site Hotspot Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+Get site lldp setting<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Map Page View Only<br/>Site Hotspot Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
- @param siteId site_id
+ @param siteId Site ID
  @return SiteConfigurationAPIGetLldpSettingRequest
 */
 func (a *SiteConfigurationAPIService) GetLldpSetting(ctx context.Context, omadacId string, siteId string) SiteConfigurationAPIGetLldpSettingRequest {
@@ -1545,11 +1561,11 @@ func (r SiteConfigurationAPIGetMeshSettingRequest) Execute() (*OperationResponse
 /*
 GetMeshSetting Get site mesh setting
 
-Get site mesh setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Map Manager View Only<br/>Site Hotspot Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+Get site mesh setting<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Map Page View Only<br/>Site Hotspot Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
- @param siteId site_id
+ @param siteId Site ID
  @return SiteConfigurationAPIGetMeshSettingRequest
 */
 func (a *SiteConfigurationAPIService) GetMeshSetting(ctx context.Context, omadacId string, siteId string) SiteConfigurationAPIGetMeshSettingRequest {
@@ -1666,11 +1682,11 @@ func (r SiteConfigurationAPIGetMulticastRateLimitByOpenApiRequest) Execute() (*O
 /*
 GetMulticastRateLimitByOpenApi Get site multicast rate limit setting
 
-Get site multicast rate limit setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Map Manager View Only<br/>Site Hotspot Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+Get site multicast rate limit setting<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Map Page View Only<br/>Site Hotspot Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
- @param siteId Omada ID
+ @param siteId Site ID
  @return SiteConfigurationAPIGetMulticastRateLimitByOpenApiRequest
 */
 func (a *SiteConfigurationAPIService) GetMulticastRateLimitByOpenApi(ctx context.Context, omadacId string, siteId string) SiteConfigurationAPIGetMulticastRateLimitByOpenApiRequest {
@@ -1908,7 +1924,7 @@ func (r SiteConfigurationAPIGetPortalLogoutDomainSettingRequest) Execute() (*Ope
 /*
 GetPortalLogoutDomainSetting Get portal logout domain setting
 
-Get portal logout domain setting<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only<br/>Site Settings Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+Get portal logout domain setting<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Page View Only<br/>Site Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2029,11 +2045,11 @@ func (r SiteConfigurationAPIGetRemoteLoggingSettingRequest) Execute() (*Operatio
 /*
 GetRemoteLoggingSetting Get site remote logging setting
 
-Get site remote logging setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Map Manager View Only<br/>Site Hotspot Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+Get site remote logging setting<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Map Page View Only<br/>Site Hotspot Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
- @param siteId site_id
+ @param siteId Site ID
  @return SiteConfigurationAPIGetRemoteLoggingSettingRequest
 */
 func (a *SiteConfigurationAPIService) GetRemoteLoggingSetting(ctx context.Context, omadacId string, siteId string) SiteConfigurationAPIGetRemoteLoggingSettingRequest {
@@ -2150,11 +2166,11 @@ func (r SiteConfigurationAPIGetRoamingSettingRequest) Execute() (*OperationRespo
 /*
 GetRoamingSetting Get site roaming setting
 
-Get site roaming setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Map Manager View Only<br/>Site Hotspot Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+Get site roaming setting<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Map Page View Only<br/>Site Hotspot Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
- @param siteId site_id
+ @param siteId Site ID
  @return SiteConfigurationAPIGetRoamingSettingRequest
 */
 func (a *SiteConfigurationAPIService) GetRoamingSetting(ctx context.Context, omadacId string, siteId string) SiteConfigurationAPIGetRoamingSettingRequest {
@@ -2269,13 +2285,13 @@ func (r SiteConfigurationAPIGetSiteLedSettingRequest) Execute() (*OperationRespo
 }
 
 /*
-GetSiteLedSetting Get site led setting
+GetSiteLedSetting Get site LED setting
 
 Get site led setting<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
- @param siteId site_id
+ @param siteId Site ID
  @return SiteConfigurationAPIGetSiteLedSettingRequest
 */
 func (a *SiteConfigurationAPIService) GetSiteLedSetting(ctx context.Context, omadacId string, siteId string) SiteConfigurationAPIGetSiteLedSettingRequest {
@@ -2392,7 +2408,7 @@ func (r SiteConfigurationAPIGetSiteRememberSettingByOpenApiRequest) Execute() (*
 /*
 GetSiteRememberSettingByOpenApi Get site remember device setting
 
-Get site remember device setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only
+Get site remember device setting<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Global Other Setting View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2511,7 +2527,7 @@ func (r SiteConfigurationAPIGetSiteSettingCapRequest) Execute() (*OperationRespo
 }
 
 /*
-GetSiteSettingCap Get site capabilities.
+GetSiteSettingCap Get site capabilities
 
 Get site capabilities.
 
@@ -2634,7 +2650,7 @@ func (r SiteConfigurationAPIGetSiteSpecificationRequest) Execute() (*OperationRe
 /*
 GetSiteSpecification Get site functional specifications
 
-Get site functional specifications(Return value only after adopting low-specification equipment).<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
+Get site functional specifications(Return value only after adopting low-specification equipment).<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only<br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2882,7 +2898,7 @@ func (r SiteConfigurationAPIModifyDisasterModeStatusRequest) Execute() (*Operati
 /*
 ModifyDisasterModeStatus Modify the status of disaster modes in Japan
 
-Modify the status of disaster modes in Japan<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify
+Modify the status of disaster modes in Japan<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3014,7 +3030,7 @@ func (r SiteConfigurationAPIModifySiteRememberSettingByOpenApiRequest) Execute()
 /*
 ModifySiteRememberSettingByOpenApi Modify site remember device setting
 
-Modify site remember device setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify
+Modify site remember device setting<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Global Other Setting Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3126,6 +3142,127 @@ func (a *SiteConfigurationAPIService) ModifySiteRememberSettingByOpenApiExecute(
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type SiteConfigurationAPIQuerySiteConfigVer1Request struct {
+	ctx context.Context
+	ApiService SiteConfigurationAPI
+	omadacId string
+	siteId string
+}
+
+func (r SiteConfigurationAPIQuerySiteConfigVer1Request) Execute() (*OperationResponseSiteConfigVersionVO, *http.Response, error) {
+	return r.ApiService.QuerySiteConfigVer1Execute(r)
+}
+
+/*
+QuerySiteConfigVer1 Query site config version
+
+Query Site Config Version<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return SiteConfigurationAPIQuerySiteConfigVer1Request
+*/
+func (a *SiteConfigurationAPIService) QuerySiteConfigVer1(ctx context.Context, omadacId string, siteId string) SiteConfigurationAPIQuerySiteConfigVer1Request {
+	return SiteConfigurationAPIQuerySiteConfigVer1Request{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseSiteConfigVersionVO
+func (a *SiteConfigurationAPIService) QuerySiteConfigVer1Execute(r SiteConfigurationAPIQuerySiteConfigVer1Request) (*OperationResponseSiteConfigVersionVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseSiteConfigVersionVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SiteConfigurationAPIService.QuerySiteConfigVer1")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/setting/gateway-feature-version"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type SiteConfigurationAPIUpdateBandSteeringSettingRequest struct {
 	ctx context.Context
 	ApiService SiteConfigurationAPI
@@ -3146,7 +3283,7 @@ func (r SiteConfigurationAPIUpdateBandSteeringSettingRequest) Execute() (*Operat
 /*
 UpdateBandSteeringSetting Modify site band steering setting
 
-Modify site band steering setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+Modify site band steering setting<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Global Dashboard Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3278,7 +3415,7 @@ func (r SiteConfigurationAPIUpdateBeaconControlSettingRequest) Execute() (*Opera
 /*
 UpdateBeaconControlSetting Modify site beacon control setting
 
-Modify site beacon control setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+Modify site beacon control setting<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Global Dashboard Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3410,11 +3547,11 @@ func (r SiteConfigurationAPIUpdateChannelLimitSettingRequest) Execute() (*Operat
 /*
 UpdateChannelLimitSetting Modify site channel limit setting
 
-Modify site channel limit setting. This interface has been deprecated. Please use the following interface instead: Modify ap channel limit config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+Modify site channel limit setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Global Dashboard Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
- @param siteId site_id
+ @param siteId Site ID
  @return SiteConfigurationAPIUpdateChannelLimitSettingRequest
 
 Deprecated
@@ -3543,13 +3680,13 @@ func (r SiteConfigurationAPIUpdateLldpSettingRequest) Execute() (*OperationRespo
 }
 
 /*
-UpdateLldpSetting Modify site lldp setting
+UpdateLldpSetting Modify site LLDP setting
 
-Modify site lldp setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+Modify site lldp setting<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Global Dashboard Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
- @param siteId site_id
+ @param siteId Site ID
  @return SiteConfigurationAPIUpdateLldpSettingRequest
 */
 func (a *SiteConfigurationAPIService) UpdateLldpSetting(ctx context.Context, omadacId string, siteId string) SiteConfigurationAPIUpdateLldpSettingRequest {
@@ -3677,7 +3814,7 @@ func (r SiteConfigurationAPIUpdateMcastRateLimitSettingByOpenApiRequest) Execute
 /*
 UpdateMcastRateLimitSettingByOpenApi Modify site multicast rate limit setting
 
-Modify site multicast rate limit setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+Modify site multicast rate limit setting<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Global Dashboard Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3809,11 +3946,11 @@ func (r SiteConfigurationAPIUpdateMeshSettingRequest) Execute() (*OperationRespo
 /*
 UpdateMeshSetting Modify site mesh setting
 
-Modify site mesh setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+Modify site mesh setting<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Global Dashboard Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
- @param siteId site_id
+ @param siteId Site ID
  @return SiteConfigurationAPIUpdateMeshSettingRequest
 */
 func (a *SiteConfigurationAPIService) UpdateMeshSetting(ctx context.Context, omadacId string, siteId string) SiteConfigurationAPIUpdateMeshSettingRequest {
@@ -3941,7 +4078,7 @@ func (r SiteConfigurationAPIUpdatePortalLogoutDomainSettingRequest) Execute() (*
 /*
 UpdatePortalLogoutDomainSetting Modify portal logout domain setting
 
-Modify portal logout domain setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+Modify portal logout domain setting<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Global Dashboard Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4073,7 +4210,7 @@ func (r SiteConfigurationAPIUpdateRemoteLoggingSettingRequest) Execute() (*Opera
 /*
 UpdateRemoteLoggingSetting Modify site remote logging setting
 
-Modify site remote logging setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+Modify site remote logging setting<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Global Dashboard Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4205,7 +4342,7 @@ func (r SiteConfigurationAPIUpdateRoamingSettingRequest) Execute() (*OperationRe
 /*
 UpdateRoamingSetting Modify site roaming setting
 
-Modify site roaming setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+Modify site roaming setting<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Global Dashboard Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4341,7 +4478,7 @@ Modify site jumbo setting<br/><br/>The interface requires one of the permissions
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
- @param siteId site_id
+ @param siteId Site ID
  @return SiteConfigurationAPIUpdateSiteJumboSettingRequest
 */
 func (a *SiteConfigurationAPIService) UpdateSiteJumboSetting(ctx context.Context, omadacId string, siteId string) SiteConfigurationAPIUpdateSiteJumboSettingRequest {
@@ -4467,13 +4604,13 @@ func (r SiteConfigurationAPIUpdateSiteLagHashAlgSettingRequest) Execute() (*Oper
 }
 
 /*
-UpdateSiteLagHashAlgSetting Modify site lag hash algorithm setting
+UpdateSiteLagHashAlgSetting Modify site LAG hash algorithm setting
 
 Modify site lag hash algorithm setting<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
- @param siteId site_id
+ @param siteId Site ID
  @return SiteConfigurationAPIUpdateSiteLagHashAlgSettingRequest
 */
 func (a *SiteConfigurationAPIService) UpdateSiteLagHashAlgSetting(ctx context.Context, omadacId string, siteId string) SiteConfigurationAPIUpdateSiteLagHashAlgSettingRequest {
@@ -4599,13 +4736,13 @@ func (r SiteConfigurationAPIUpdateSiteLedSettingRequest) Execute() (*OperationRe
 }
 
 /*
-UpdateSiteLedSetting Modify site led setting
+UpdateSiteLedSetting Modify site LED setting
 
-Modify site led setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+Modify site led setting<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
- @param siteId site_id
+ @param siteId Site ID
  @return SiteConfigurationAPIUpdateSiteLedSettingRequest
 */
 func (a *SiteConfigurationAPIService) UpdateSiteLedSetting(ctx context.Context, omadacId string, siteId string) SiteConfigurationAPIUpdateSiteLedSettingRequest {

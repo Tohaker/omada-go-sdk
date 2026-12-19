@@ -21,7 +21,7 @@ var _ MappedNullable = &UpdateSsidLoadBalanceOpenApiVO{}
 
 // UpdateSsidLoadBalanceOpenApiVO struct for UpdateSsidLoadBalanceOpenApiVO
 type UpdateSsidLoadBalanceOpenApiVO struct {
-	// SSID Load Balance global config status. True: enable, false: disable.
+	// SSID Load Balance global config status. true: enabled; false: disabled. Required.
 	Enable bool `json:"enable"`
 }
 

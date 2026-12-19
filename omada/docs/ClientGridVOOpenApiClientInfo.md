@@ -4,11 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ClientStat** | Pointer to [**ClientStatVO**](ClientStatVO.md) |  | [optional] 
-**ClientTypeStat** | Pointer to [**ClientTypeStatVO**](ClientTypeStatVO.md) |  | [optional] 
+**ClientStat** | Pointer to [**ClientStatInfo**](ClientStatInfo.md) |  | [optional] 
+**ClientTypeStat** | Pointer to [**ClientTypeStatInfo**](ClientTypeStatInfo.md) |  | [optional] 
 **CurrentPage** | Pointer to **int32** | Current page number. | [optional] 
 **CurrentSize** | Pointer to **int32** | Number of entries per page. | [optional] 
-**Data** | Pointer to [**[]OpenApiClientInfo**](OpenApiClientInfo.md) |  | [optional] 
+**Data** | Pointer to [**[]OpenApiClientInfo**](OpenApiClientInfo.md) | Items on the current page. | [optional] 
 **TotalRows** | Pointer to **int64** | Total rows of all items. | [optional] 
 
 ## Methods
@@ -32,20 +32,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetClientStat
 
-`func (o *ClientGridVOOpenApiClientInfo) GetClientStat() ClientStatVO`
+`func (o *ClientGridVOOpenApiClientInfo) GetClientStat() ClientStatInfo`
 
 GetClientStat returns the ClientStat field if non-nil, zero value otherwise.
 
 ### GetClientStatOk
 
-`func (o *ClientGridVOOpenApiClientInfo) GetClientStatOk() (*ClientStatVO, bool)`
+`func (o *ClientGridVOOpenApiClientInfo) GetClientStatOk() (*ClientStatInfo, bool)`
 
 GetClientStatOk returns a tuple with the ClientStat field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetClientStat
 
-`func (o *ClientGridVOOpenApiClientInfo) SetClientStat(v ClientStatVO)`
+`func (o *ClientGridVOOpenApiClientInfo) SetClientStat(v ClientStatInfo)`
 
 SetClientStat sets ClientStat field to given value.
 
@@ -57,20 +57,20 @@ HasClientStat returns a boolean if a field has been set.
 
 ### GetClientTypeStat
 
-`func (o *ClientGridVOOpenApiClientInfo) GetClientTypeStat() ClientTypeStatVO`
+`func (o *ClientGridVOOpenApiClientInfo) GetClientTypeStat() ClientTypeStatInfo`
 
 GetClientTypeStat returns the ClientTypeStat field if non-nil, zero value otherwise.
 
 ### GetClientTypeStatOk
 
-`func (o *ClientGridVOOpenApiClientInfo) GetClientTypeStatOk() (*ClientTypeStatVO, bool)`
+`func (o *ClientGridVOOpenApiClientInfo) GetClientTypeStatOk() (*ClientTypeStatInfo, bool)`
 
 GetClientTypeStatOk returns a tuple with the ClientTypeStat field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetClientTypeStat
 
-`func (o *ClientGridVOOpenApiClientInfo) SetClientTypeStat(v ClientTypeStatVO)`
+`func (o *ClientGridVOOpenApiClientInfo) SetClientTypeStat(v ClientTypeStatInfo)`
 
 SetClientTypeStat sets ClientTypeStat field to given value.
 

@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Enable** | **bool** | Whether to enable led | 
+**Enable** | **bool** | Whether to enable led. true: the LED is enabled; false: the LED is disabled. Required. | 
 
 ## Methods
 

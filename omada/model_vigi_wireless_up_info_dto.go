@@ -17,17 +17,17 @@ import (
 // checks if the VigiWirelessUpInfoDTO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &VigiWirelessUpInfoDTO{}
 
-// VigiWirelessUpInfoDTO Wireless Vigi UpLink Info
+// VigiWirelessUpInfoDTO struct for VigiWirelessUpInfoDTO
 type VigiWirelessUpInfoDTO struct {
-	// Wireless Vigi Channel
+	// Wireless VIGI channel.
 	Channel *int32 `json:"channel,omitempty"`
-	// Vigi MultiLink In MLO Mode
+	// Per-band link information for VIGI MLO mode.
 	MultiLink []MultiLinkEntryDTO `json:"multiLink,omitempty"`
-	// Wireless Vigi Radio
+	// Wireless VIGI radio band.
 	Radio *int32 `json:"radio,omitempty"`
-	// Wireless Vigi Ssid
+	// Wireless VIGI SSID.
 	Ssid *string `json:"ssid,omitempty"`
-	// Whether The Vigi Supports 5g2 Or Not
+	// Whether the VIGI device supports the second 5 GHz radio.
 	Support5g2 *bool `json:"support5g2,omitempty"`
 }
 

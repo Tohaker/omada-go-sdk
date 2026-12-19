@@ -21,9 +21,13 @@ var _ MappedNullable = &SshSettingVO{}
 
 // SshSettingVO struct for SshSettingVO
 type SshSettingVO struct {
+	// Whether layer 3 access is allowed
 	Layer3Access *bool `json:"layer3Access,omitempty"`
+	// Data Source. Resource should be a value as follows: 0: new created; 1: from template; 2: override
 	Resource *int32 `json:"resource,omitempty"`
+	// Whether SSH is enabled
 	SshEnable bool `json:"sshEnable"`
+	// SSH server port
 	SshServerPort *int32 `json:"sshServerPort,omitempty"`
 }
 

@@ -25,12 +25,12 @@ type WiFiCallingTrafficAPI interface {
 	/*
 	ExportBatchFullChannelDetectResultData Export wi-fi calling traffic summary
 
-	Export wi-fi calling traffic summary.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	Export wi-fi calling traffic summary. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param format export data format
+	@param format File format. 0: CSV, 1: XLSX
 	@return WiFiCallingTrafficAPIExportBatchFullChannelDetectResultDataRequest
 	*/
 	ExportBatchFullChannelDetectResultData(ctx context.Context, omadacId string, siteId string, format string) WiFiCallingTrafficAPIExportBatchFullChannelDetectResultDataRequest
@@ -40,9 +40,9 @@ type WiFiCallingTrafficAPI interface {
 	ExportBatchFullChannelDetectResultDataExecute(r WiFiCallingTrafficAPIExportBatchFullChannelDetectResultDataRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	GetGridWifiCallingTrafficResult Get Wi-Fi Calling Summary
+	GetGridWifiCallingTrafficResult Get wi-fi calling summary
 
-	Get Wi-Fi Calling Summary.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+	Get Wi-Fi Calling Summary.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -95,12 +95,12 @@ func (r WiFiCallingTrafficAPIExportBatchFullChannelDetectResultDataRequest) Exec
 /*
 ExportBatchFullChannelDetectResultData Export wi-fi calling traffic summary
 
-Export wi-fi calling traffic summary.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+Export wi-fi calling traffic summary. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param format export data format
+ @param format File format. 0: CSV, 1: XLSX
  @return WiFiCallingTrafficAPIExportBatchFullChannelDetectResultDataRequest
 */
 func (a *WiFiCallingTrafficAPIService) ExportBatchFullChannelDetectResultData(ctx context.Context, omadacId string, siteId string, format string) WiFiCallingTrafficAPIExportBatchFullChannelDetectResultDataRequest {
@@ -225,11 +225,11 @@ type WiFiCallingTrafficAPIGetGridWifiCallingTrafficResultRequest struct {
 	queryTopEPDG *bool
 	queryClients *bool
 	queryClientsByMac *bool
-	page *int32
-	pageSize *int32
 	filtersTimeStart *int64
 	filtersTimeEnd *int64
-	topK *int32
+	topK *string
+	page *int32
+	pageSize *int32
 	sortsApName *string
 	sortsCarrierName *string
 	sortsWifiCallingProfileName *string
@@ -247,7 +247,7 @@ type WiFiCallingTrafficAPIGetGridWifiCallingTrafficResultRequest struct {
 	searchKey *string
 }
 
-// Whether to query top k ssids by traffic.
+// Whether to query top k SSIDs by traffic.
 func (r WiFiCallingTrafficAPIGetGridWifiCallingTrafficResultRequest) QueryTopSsid(queryTopSsid bool) WiFiCallingTrafficAPIGetGridWifiCallingTrafficResultRequest {
 	r.queryTopSsid = &queryTopSsid
 	return r
@@ -271,17 +271,6 @@ func (r WiFiCallingTrafficAPIGetGridWifiCallingTrafficResultRequest) QueryClient
 	return r
 }
 
-func (r WiFiCallingTrafficAPIGetGridWifiCallingTrafficResultRequest) Page(page int32) WiFiCallingTrafficAPIGetGridWifiCallingTrafficResultRequest {
-	r.page = &page
-	return r
-}
-
-// Number of entries per page. It should be within the range of 1–1000.
-func (r WiFiCallingTrafficAPIGetGridWifiCallingTrafficResultRequest) PageSize(pageSize int32) WiFiCallingTrafficAPIGetGridWifiCallingTrafficResultRequest {
-	r.pageSize = &pageSize
-	return r
-}
-
 // Filter query parameters, support field time range: start timestamp (second).
 func (r WiFiCallingTrafficAPIGetGridWifiCallingTrafficResultRequest) FiltersTimeStart(filtersTimeStart int64) WiFiCallingTrafficAPIGetGridWifiCallingTrafficResultRequest {
 	r.filtersTimeStart = &filtersTimeStart
@@ -294,9 +283,21 @@ func (r WiFiCallingTrafficAPIGetGridWifiCallingTrafficResultRequest) FiltersTime
 	return r
 }
 
-// Get the top-k SSIDs or EPDGs based on voice call traffic statistics. Parameter [topK] should not be null when parameter [queryTopEPDG] or parameter [queryTopEPDG] is true.
-func (r WiFiCallingTrafficAPIGetGridWifiCallingTrafficResultRequest) TopK(topK int32) WiFiCallingTrafficAPIGetGridWifiCallingTrafficResultRequest {
+// Get the top-k SSIDs or EPDGs based on voice call traffic statistics. It is ignored when both [queryTopSsid] and [queryTopEPDG] are false. Defaults to 5 when omitted and either [queryTopSsid] or [queryTopEPDG] is true.
+func (r WiFiCallingTrafficAPIGetGridWifiCallingTrafficResultRequest) TopK(topK string) WiFiCallingTrafficAPIGetGridWifiCallingTrafficResultRequest {
 	r.topK = &topK
+	return r
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r WiFiCallingTrafficAPIGetGridWifiCallingTrafficResultRequest) Page(page int32) WiFiCallingTrafficAPIGetGridWifiCallingTrafficResultRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
+func (r WiFiCallingTrafficAPIGetGridWifiCallingTrafficResultRequest) PageSize(pageSize int32) WiFiCallingTrafficAPIGetGridWifiCallingTrafficResultRequest {
+	r.pageSize = &pageSize
 	return r
 }
 
@@ -395,9 +396,9 @@ func (r WiFiCallingTrafficAPIGetGridWifiCallingTrafficResultRequest) Execute() (
 }
 
 /*
-GetGridWifiCallingTrafficResult Get Wi-Fi Calling Summary
+GetGridWifiCallingTrafficResult Get wi-fi calling summary
 
-Get Wi-Fi Calling Summary.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+Get Wi-Fi Calling Summary.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -447,12 +448,6 @@ func (a *WiFiCallingTrafficAPIService) GetGridWifiCallingTrafficResultExecute(r 
 	if r.queryClientsByMac == nil {
 		return localVarReturnValue, nil, reportError("queryClientsByMac is required and must be specified")
 	}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 	if r.filtersTimeStart == nil {
 		return localVarReturnValue, nil, reportError("filtersTimeStart is required and must be specified")
 	}
@@ -467,8 +462,20 @@ func (a *WiFiCallingTrafficAPIService) GetGridWifiCallingTrafficResultExecute(r 
 	parameterAddToHeaderOrQuery(localVarQueryParams, "queryTopEPDG", r.queryTopEPDG, "form", "")
 	parameterAddToHeaderOrQuery(localVarQueryParams, "queryClients", r.queryClients, "form", "")
 	parameterAddToHeaderOrQuery(localVarQueryParams, "queryClientsByMac", r.queryClientsByMac, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.sortsApName != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.apName", r.sortsApName, "form", "")
 	}

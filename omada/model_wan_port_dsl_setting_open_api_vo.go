@@ -19,7 +19,7 @@ import (
 // checks if the WanPortDslSettingOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &WanPortDslSettingOpenApiVO{}
 
-// WanPortDslSettingOpenApiVO DSL settings. Only for DSL WAN.
+// WanPortDslSettingOpenApiVO struct for WanPortDslSettingOpenApiVO
 type WanPortDslSettingOpenApiVO struct {
 	// Encap mode assigned by your ISP. 0: LLC, 1: VC-MUX, 2: VC/MUX, 3: 1483 Bridged IP LLC, 4: 1483 Routed IP LLC
 	EncapMode *int32 `json:"encapMode,omitempty"`

@@ -25,7 +25,9 @@ type BatchModifyVoipDeviceSettingEntity struct {
 	DeviceMacList []string `json:"deviceMacList"`
 	// skipConfirm indicates whether to skip the query of \"#'s conflict\" of voip device settings. false: Not to skip the query. true: Skip the query and the device(s) will give priority to the \"end with #\" configuration. 
 	SkipConfirm bool `json:"skipConfirm"`
+	// Advanced settings.
 	TelephoneNumberAdvancedSetting *TelephoneNumberAdvancedSettingApOpenApiVO `json:"telephoneNumberAdvancedSetting,omitempty"`
+	// Telephony settings.
 	VoipDeviceConfiguration *BatchModifyVoipDeviceConfigurationEntity `json:"voipDeviceConfiguration,omitempty"`
 }
 

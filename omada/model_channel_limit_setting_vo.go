@@ -19,9 +19,9 @@ import (
 // checks if the ChannelLimitSettingVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ChannelLimitSettingVO{}
 
-// ChannelLimitSettingVO Site channel limit.
+// ChannelLimitSettingVO struct for ChannelLimitSettingVO
 type ChannelLimitSettingVO struct {
-	// Whether to enable channel limit.
+	// Whether to enable channel limit. true: channel limit is enabled; false: channel limit is disabled. Required.
 	Enable bool `json:"enable"`
 }
 

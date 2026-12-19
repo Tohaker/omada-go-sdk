@@ -17,7 +17,7 @@ import (
 // checks if the TopTrafficClientInfo type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &TopTrafficClientInfo{}
 
-// TopTrafficClientInfo Top traffic clients.
+// TopTrafficClientInfo struct for TopTrafficClientInfo
 type TopTrafficClientInfo struct {
 	// Client MAC.
 	Mac *string `json:"mac,omitempty"`

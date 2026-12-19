@@ -23,7 +23,8 @@ type ApplicationStatTraffic struct {
 	ActiveUser *int32 `json:"activeUser,omitempty"`
 	// The description of the application.
 	ApplicationDescription *string `json:"applicationDescription,omitempty"`
-	// The id of the application.
+	// The id of the application. This field will be removed in a future release; use id instead.
+	// Deprecated
 	ApplicationId *int32 `json:"applicationId,omitempty"`
 	// The name of the application.
 	ApplicationName *string `json:"applicationName,omitempty"`
@@ -31,14 +32,16 @@ type ApplicationStatTraffic struct {
 	Block *int64 `json:"block,omitempty"`
 	// The clients info.
 	Clients []ClientTrafficWithApplications `json:"clients,omitempty"`
-	// The number of clients using the app.
-	ClientsCount *int32 `json:"clientsCount,omitempty"`
 	// The download traffic used by the app.
 	Download *int64 `json:"download,omitempty"`
 	// The id of the family.
 	FamilyId *int32 `json:"familyId,omitempty"`
 	// The name of the family.
 	FamilyName *string `json:"familyName,omitempty"`
+	// The id of the application, unified primary ID.
+	Id *int32 `json:"id,omitempty"`
+	// The number of clients using the app.
+	TotalClients *int32 `json:"totalClients,omitempty"`
 	// The total amount of traffic used by the app.
 	Traffic *int64 `json:"traffic,omitempty"`
 	// The percentage of traffic used by the app.
@@ -129,6 +132,7 @@ func (o *ApplicationStatTraffic) SetApplicationDescription(v string) {
 }
 
 // GetApplicationId returns the ApplicationId field value if set, zero value otherwise.
+// Deprecated
 func (o *ApplicationStatTraffic) GetApplicationId() int32 {
 	if o == nil || IsNil(o.ApplicationId) {
 		var ret int32
@@ -139,6 +143,7 @@ func (o *ApplicationStatTraffic) GetApplicationId() int32 {
 
 // GetApplicationIdOk returns a tuple with the ApplicationId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *ApplicationStatTraffic) GetApplicationIdOk() (*int32, bool) {
 	if o == nil || IsNil(o.ApplicationId) {
 		return nil, false
@@ -156,6 +161,7 @@ func (o *ApplicationStatTraffic) HasApplicationId() bool {
 }
 
 // SetApplicationId gets a reference to the given int32 and assigns it to the ApplicationId field.
+// Deprecated
 func (o *ApplicationStatTraffic) SetApplicationId(v int32) {
 	o.ApplicationId = &v
 }
@@ -256,38 +262,6 @@ func (o *ApplicationStatTraffic) SetClients(v []ClientTrafficWithApplications) {
 	o.Clients = v
 }
 
-// GetClientsCount returns the ClientsCount field value if set, zero value otherwise.
-func (o *ApplicationStatTraffic) GetClientsCount() int32 {
-	if o == nil || IsNil(o.ClientsCount) {
-		var ret int32
-		return ret
-	}
-	return *o.ClientsCount
-}
-
-// GetClientsCountOk returns a tuple with the ClientsCount field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ApplicationStatTraffic) GetClientsCountOk() (*int32, bool) {
-	if o == nil || IsNil(o.ClientsCount) {
-		return nil, false
-	}
-	return o.ClientsCount, true
-}
-
-// HasClientsCount returns a boolean if a field has been set.
-func (o *ApplicationStatTraffic) HasClientsCount() bool {
-	if o != nil && !IsNil(o.ClientsCount) {
-		return true
-	}
-
-	return false
-}
-
-// SetClientsCount gets a reference to the given int32 and assigns it to the ClientsCount field.
-func (o *ApplicationStatTraffic) SetClientsCount(v int32) {
-	o.ClientsCount = &v
-}
-
 // GetDownload returns the Download field value if set, zero value otherwise.
 func (o *ApplicationStatTraffic) GetDownload() int64 {
 	if o == nil || IsNil(o.Download) {
@@ -382,6 +356,70 @@ func (o *ApplicationStatTraffic) HasFamilyName() bool {
 // SetFamilyName gets a reference to the given string and assigns it to the FamilyName field.
 func (o *ApplicationStatTraffic) SetFamilyName(v string) {
 	o.FamilyName = &v
+}
+
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *ApplicationStatTraffic) GetId() int32 {
+	if o == nil || IsNil(o.Id) {
+		var ret int32
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ApplicationStatTraffic) GetIdOk() (*int32, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *ApplicationStatTraffic) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given int32 and assigns it to the Id field.
+func (o *ApplicationStatTraffic) SetId(v int32) {
+	o.Id = &v
+}
+
+// GetTotalClients returns the TotalClients field value if set, zero value otherwise.
+func (o *ApplicationStatTraffic) GetTotalClients() int32 {
+	if o == nil || IsNil(o.TotalClients) {
+		var ret int32
+		return ret
+	}
+	return *o.TotalClients
+}
+
+// GetTotalClientsOk returns a tuple with the TotalClients field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ApplicationStatTraffic) GetTotalClientsOk() (*int32, bool) {
+	if o == nil || IsNil(o.TotalClients) {
+		return nil, false
+	}
+	return o.TotalClients, true
+}
+
+// HasTotalClients returns a boolean if a field has been set.
+func (o *ApplicationStatTraffic) HasTotalClients() bool {
+	if o != nil && !IsNil(o.TotalClients) {
+		return true
+	}
+
+	return false
+}
+
+// SetTotalClients gets a reference to the given int32 and assigns it to the TotalClients field.
+func (o *ApplicationStatTraffic) SetTotalClients(v int32) {
+	o.TotalClients = &v
 }
 
 // GetTraffic returns the Traffic field value if set, zero value otherwise.
@@ -508,9 +546,6 @@ func (o ApplicationStatTraffic) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Clients) {
 		toSerialize["clients"] = o.Clients
 	}
-	if !IsNil(o.ClientsCount) {
-		toSerialize["clientsCount"] = o.ClientsCount
-	}
 	if !IsNil(o.Download) {
 		toSerialize["download"] = o.Download
 	}
@@ -519,6 +554,12 @@ func (o ApplicationStatTraffic) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.FamilyName) {
 		toSerialize["familyName"] = o.FamilyName
+	}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
+	}
+	if !IsNil(o.TotalClients) {
+		toSerialize["totalClients"] = o.TotalClients
 	}
 	if !IsNil(o.Traffic) {
 		toSerialize["traffic"] = o.Traffic

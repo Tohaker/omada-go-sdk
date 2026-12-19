@@ -12,8 +12,8 @@ Name | Type | Description | Notes
 **LteWanSettings** | Pointer to [**[]LteWanPortSettingOpenApiVO**](LteWanPortSettingOpenApiVO.md) | A list of LTE wan setting. | [optional] 
 **NetworkNames** | Pointer to **[]string** | A list of the name of the LanNetwork entry that was invalidated on the frontend. | [optional] 
 **OmadacId** | Pointer to **string** | Omadac ID. | [optional] 
-**OsgPortInfo** | Pointer to [**OsgPortInfoOpenApiVO**](OsgPortInfoOpenApiVO.md) |  | [optional] 
-**PortOnlineStatus** | Pointer to [**PortOnlineStatusOpenApiVO**](PortOnlineStatusOpenApiVO.md) |  | [optional] 
+**OsgPortInfo** | Pointer to [**OsgPortInfoOpenApiVO**](OsgPortInfoOpenApiVO.md) | Gateway port info. | [optional] 
+**PortOnlineStatus** | Pointer to [**PortOnlineStatusOpenApiVO**](PortOnlineStatusOpenApiVO.md) | Port online status. | [optional] 
 **PortUuids** | Pointer to **[]string** | The list of wan port UUID. | [optional] 
 **Resource** | Pointer to **int32** | Resource of data. | [optional] 
 **SiteId** | **string** | Site ID. | 
@@ -39,7 +39,7 @@ Name | Type | Description | Notes
 **Unit** | Pointer to **int32** | Unit. | [optional] 
 **UnmatchedWans** | Pointer to **[]string** | A list of the name of the WAN port that was invalidated on the frontend. | [optional] 
 **UsbLteSettings** | Pointer to [**[]UsbLteSettingOpenApiVO**](UsbLteSettingOpenApiVO.md) | A list of USB LTE setting. | [optional] 
-**WanLoadBalance** | Pointer to [**WanLoadBalanceOpenApiVO**](WanLoadBalanceOpenApiVO.md) |  | [optional] 
+**WanLoadBalance** | Pointer to [**WanLoadBalanceOpenApiVO**](WanLoadBalanceOpenApiVO.md) | Load balancing configuration for multi-WAN interfaces. | [optional] 
 **WanPortSettings** | Pointer to [**[]WanPortSettingOpenApiVO**](WanPortSettingOpenApiVO.md) | A list of wan port setting. | [optional] 
 
 ## Methods

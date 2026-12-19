@@ -19,6 +19,8 @@ var _ MappedNullable = &VirtualWanAvailableOpenApiVO{}
 
 // VirtualWanAvailableOpenApiVO VirtualWanAvailableInfo
 type VirtualWanAvailableOpenApiVO struct {
+	// ID of virtualWanId,unified primary ID
+	Id *string `json:"id,omitempty"`
 	// Virtual WAN IPv4 proto.
 	Ipv4Proto *string `json:"ipv4Proto,omitempty"`
 	// Port max bandwidth.
@@ -32,8 +34,8 @@ type VirtualWanAvailableOpenApiVO struct {
 	// Physical WAN port type, 0: WAN; 1:WAN/LAN; 2:LAN; 3:SFP WAN; 4:USB LTE WAN; 5: LTE WAN; 6:DSL WAN;
 	Type *int32 `json:"type,omitempty"`
 	// Virtual WAN Entry ID.
-	VirtualEntryId *int32 `json:"virtualEntryId,omitempty"`
-	// Virtual WAN ID.
+	VirtualWanEntryId *int32 `json:"virtualWanEntryId,omitempty"`
+	// Virtual WAN ID. This field will be removed in a future release; use id instead.
 	VirtualWanId *string `json:"virtualWanId,omitempty"`
 	// Virtual WAN weight.
 	Weight *int32 `json:"weight,omitempty"`
@@ -54,6 +56,38 @@ func NewVirtualWanAvailableOpenApiVO() *VirtualWanAvailableOpenApiVO {
 func NewVirtualWanAvailableOpenApiVOWithDefaults() *VirtualWanAvailableOpenApiVO {
 	this := VirtualWanAvailableOpenApiVO{}
 	return &this
+}
+
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *VirtualWanAvailableOpenApiVO) GetId() string {
+	if o == nil || IsNil(o.Id) {
+		var ret string
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *VirtualWanAvailableOpenApiVO) GetIdOk() (*string, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *VirtualWanAvailableOpenApiVO) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given string and assigns it to the Id field.
+func (o *VirtualWanAvailableOpenApiVO) SetId(v string) {
+	o.Id = &v
 }
 
 // GetIpv4Proto returns the Ipv4Proto field value if set, zero value otherwise.
@@ -248,36 +282,36 @@ func (o *VirtualWanAvailableOpenApiVO) SetType(v int32) {
 	o.Type = &v
 }
 
-// GetVirtualEntryId returns the VirtualEntryId field value if set, zero value otherwise.
-func (o *VirtualWanAvailableOpenApiVO) GetVirtualEntryId() int32 {
-	if o == nil || IsNil(o.VirtualEntryId) {
+// GetVirtualWanEntryId returns the VirtualWanEntryId field value if set, zero value otherwise.
+func (o *VirtualWanAvailableOpenApiVO) GetVirtualWanEntryId() int32 {
+	if o == nil || IsNil(o.VirtualWanEntryId) {
 		var ret int32
 		return ret
 	}
-	return *o.VirtualEntryId
+	return *o.VirtualWanEntryId
 }
 
-// GetVirtualEntryIdOk returns a tuple with the VirtualEntryId field value if set, nil otherwise
+// GetVirtualWanEntryIdOk returns a tuple with the VirtualWanEntryId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *VirtualWanAvailableOpenApiVO) GetVirtualEntryIdOk() (*int32, bool) {
-	if o == nil || IsNil(o.VirtualEntryId) {
+func (o *VirtualWanAvailableOpenApiVO) GetVirtualWanEntryIdOk() (*int32, bool) {
+	if o == nil || IsNil(o.VirtualWanEntryId) {
 		return nil, false
 	}
-	return o.VirtualEntryId, true
+	return o.VirtualWanEntryId, true
 }
 
-// HasVirtualEntryId returns a boolean if a field has been set.
-func (o *VirtualWanAvailableOpenApiVO) HasVirtualEntryId() bool {
-	if o != nil && !IsNil(o.VirtualEntryId) {
+// HasVirtualWanEntryId returns a boolean if a field has been set.
+func (o *VirtualWanAvailableOpenApiVO) HasVirtualWanEntryId() bool {
+	if o != nil && !IsNil(o.VirtualWanEntryId) {
 		return true
 	}
 
 	return false
 }
 
-// SetVirtualEntryId gets a reference to the given int32 and assigns it to the VirtualEntryId field.
-func (o *VirtualWanAvailableOpenApiVO) SetVirtualEntryId(v int32) {
-	o.VirtualEntryId = &v
+// SetVirtualWanEntryId gets a reference to the given int32 and assigns it to the VirtualWanEntryId field.
+func (o *VirtualWanAvailableOpenApiVO) SetVirtualWanEntryId(v int32) {
+	o.VirtualWanEntryId = &v
 }
 
 // GetVirtualWanId returns the VirtualWanId field value if set, zero value otherwise.
@@ -354,6 +388,9 @@ func (o VirtualWanAvailableOpenApiVO) MarshalJSON() ([]byte, error) {
 
 func (o VirtualWanAvailableOpenApiVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
+	}
 	if !IsNil(o.Ipv4Proto) {
 		toSerialize["ipv4Proto"] = o.Ipv4Proto
 	}
@@ -372,8 +409,8 @@ func (o VirtualWanAvailableOpenApiVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Type) {
 		toSerialize["type"] = o.Type
 	}
-	if !IsNil(o.VirtualEntryId) {
-		toSerialize["virtualEntryId"] = o.VirtualEntryId
+	if !IsNil(o.VirtualWanEntryId) {
+		toSerialize["virtualWanEntryId"] = o.VirtualWanEntryId
 	}
 	if !IsNil(o.VirtualWanId) {
 		toSerialize["virtualWanId"] = o.VirtualWanId

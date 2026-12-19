@@ -4,13 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**IgmpForward** | Pointer to [**OntEthPortIGMPForwardDTO**](OntEthPortIGMPForwardDTO.md) |  | [optional] 
+**IgmpForward** | Pointer to [**OntEthPortIGMPForwardDTO**](OntEthPortIGMPForwardDTO.md) | IgmpForward | [optional] 
 **MaxMacCount** | Pointer to **int32** | MaxMacCount should be within the range of 0 to 255 | [optional] 
 **PortId** | **int32** | Port ID | 
-**PriorityPolicy** | Pointer to **string** | Priority policy should be a value as follows:UNCONCERN,ASSIGNED,COPY_COS | [optional] 
-**QinQ** | Pointer to **string** | QinQ mode,qinQ should be a value as follows:UNCONCERN;DISABLE;ENABLE | [optional] 
+**PriorityPolicy** | Pointer to **string** | Priority policy should be a value as follows:UNCONCERN,ASSIGNED,COPY_COS. | [optional] 
+**QinQ** | Pointer to **string** | QinQ mode,qinQ should be a value as follows:UNCONCERN;DISABLE;ENABLE. | [optional] 
 **TlsVlan** | Pointer to **string** | Tls vlan | [optional] 
-**VlanConfig** | Pointer to [**OntEthPortVlanConfigDTO**](OntEthPortVlanConfigDTO.md) |  | [optional] 
+**VlanConfig** | Pointer to [**OntEthPortVlanConfigDTO**](OntEthPortVlanConfigDTO.md) | Configure the VLAN TAG processing mode of the ONT port | [optional] 
 
 ## Methods
 

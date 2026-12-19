@@ -17,7 +17,7 @@ import (
 // checks if the BatchUpdateTab type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &BatchUpdateTab{}
 
-// BatchUpdateTab Edit Tab Parameters
+// BatchUpdateTab struct for BatchUpdateTab
 type BatchUpdateTab struct {
 	// Card list displayed in Tab. Each number indicates a type of card. card should be a value as follows:  0: Controller Snapshot, 101: Alerts, 102: ISP Load, 103: L2TP/PPTP VPN, 104: Channel Distribution and Usage, 105: Most Active EAPs, 106: Most Active Switches, 108: WiFi/Switching Summary, 109: Traffic Distribution, 110: Traffic Activities, 111: Clients Distribution, 112: Retry Rate/Dropped Rate, 117: Top Device CPU/Memory Usage, 118: IPSEC VPN, 119: OPEN VPN, 120: SSL VPN, 200: Most Active Clients, 201: Longest client uptime, 202: Clients Freq Distribution, 203: Clients Activities, 204: Clients Association Activities, 205: Association Failures, 206: Clients Association Time Distribution, 207: Clients SSID Distribution, 208: Clients RSSI Distribution
 	Cards []int32 `json:"cards,omitempty"`

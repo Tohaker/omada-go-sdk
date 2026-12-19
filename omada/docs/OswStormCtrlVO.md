@@ -7,11 +7,11 @@ Name | Type | Description | Notes
 **Action** | **int32** | Action should be a value as follows: 0: drop; 1: shutdown | 
 **Broadcast** | Pointer to **int32** | Broadcast | [optional] 
 **BroadcastEnable** | **bool** | Indicates whether broadcast is enabled | 
-**LimitRange** | Pointer to [**OswStormCtrlLimitRangeVO**](OswStormCtrlLimitRangeVO.md) |  | [optional] 
+**LimitRange** | Pointer to [**OswStormCtrlLimitRangeVO**](OswStormCtrlLimitRangeVO.md) | The maximum rate limits for Broadcast/Multicast/Unknown Unicast. | [optional] 
 **Multicast** | Pointer to **int32** | Multicast | [optional] 
 **MulticastEnable** | **bool** | Indicates whether multicast is enabled | 
 **RateMode** | Pointer to **int32** | RateMode should be a value as follows: 0: ratio; 1: kbps | [optional] 
-**RecoverTime** | Pointer to **int32** | Recover Time | [optional] 
+**RecoverTime** | Pointer to **int32** | Recover Time. Unit: second. Required when action is 1 (shutdown). | [optional] 
 **UnknownUnicast** | Pointer to **int32** | Unknown Unicast | [optional] 
 **UnknownUnicastEnable** | **bool** | Indicates whether unknown unicast is enabled | 
 

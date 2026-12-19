@@ -23,27 +23,29 @@ var _ MappedNullable = &NatTraversalTunnelVO{}
 type NatTraversalTunnelVO struct {
 	// App type of the remote access tunnel for the local target device. 21:HTTP, 22:HTTPS, 31:SSH, 32:TELNET.
 	AppType *int32 `json:"appType,omitempty"`
-	// If the remote access tunnel enabled auto login.
+	// If the remote access tunnel enabled auto login. true: Auto login is enabled; false: Auto login is disabled.
 	AutoLogin *bool `json:"autoLogin,omitempty"`
 	// Client's type of the remote access tunnel for the client.
 	ClientDeviceType *string `json:"clientDeviceType,omitempty"`
-	// Client's manager of the remote access tunnel for the client.
+	// Client's manager of the remote access tunnel for the client. true: The client is the manager of the remote access tunnel; false: The client is not the manager of the remote access tunnel.
 	ClientManager *bool `json:"clientManager,omitempty"`
 	// Client's model of the remote access tunnel for the client.
 	ClientModel *string `json:"clientModel,omitempty"`
 	// Client's name of the remote access tunnel for the client.
 	ClientName *string `json:"clientName,omitempty"`
-	// Closure time of the remote access tunnel.
+	// Closure time of the remote access tunnel. unit: millisecond
 	ClosureTime *int64 `json:"closureTime,omitempty"`
-	// If the remote access tunnel is a custom tunnel.
+	// Nat traversal tunnel completed eweb URL
+	CompletedEwebUrl *string `json:"completedEwebUrl,omitempty"`
+	// If the remote access tunnel is a custom tunnel. true: The remote access tunnel is a custom tunnel; false: The remote access tunnel is not a custom tunnel.
 	CustomTunnel *bool `json:"customTunnel,omitempty"`
 	// Valid duration time of the remote access tunnel, 1-24 hours.
 	Duration *int32 `json:"duration,omitempty"`
-	// If the HTTP Login is enabled in global settings.
+	// If the HTTP Login is enabled in global settings. true: HTTP Login is enabled; false: HTTP Login is disabled.
 	EnableHttp *bool `json:"enableHttp,omitempty"`
-	// If the HTTPs Login is enabled in global settings.
+	// If the HTTPs Login is enabled in global settings. true: HTTPs Login is enabled; false: HTTPs Login is disabled.
 	EnableHttps *bool `json:"enableHttps,omitempty"`
-	// If the SSH Login is enabled in site settings.
+	// If the SSH Login is enabled in site settings. true: SSH Login is enabled; false: SSH Login is disabled.
 	EnableSsh *bool `json:"enableSsh,omitempty"`
 	// Nat traversal tunnel eweb host
 	EwebHost *string `json:"ewebHost,omitempty"`
@@ -55,25 +57,29 @@ type NatTraversalTunnelVO struct {
 	LocalAddress *string `json:"localAddress,omitempty"`
 	// Mac of the local target device.
 	LocalMac *string `json:"localMac,omitempty"`
-	// Port of the local target device's service.
+	// Port of the local target device's service. Required.
 	LocalPort int32 `json:"localPort"`
 	// Name of the remote access tunnel.
 	Name *string `json:"name,omitempty"`
-	// Open Status of the remote access tunnel.
+	// Open Status of the remote access tunnel. true: The remote access tunnel is open; false: The remote access tunnel is closed.
 	OpenStatus *bool `json:"openStatus,omitempty"`
-	// Status of the remote access tunnel. 0: Disconnected, 1: Connected, 2: Opening, -1: Heartbeat Missed, -2: Expired.
+	// Status of the remote access tunnel. 0: Disconnected, 1: Connected, 2: Connecting, -1: Heartbeat Missed, -2: Expired.
 	Status *int32 `json:"status,omitempty"`
-	// If the remote access tunnel supports HTTP and HTTPS connections.
+	// If the remote access tunnel supports HTTP and HTTPS connections. true: Supports HTTP and HTTPS connections; false: Does not support HTTP and HTTPS connections.
 	SupportHttpHttpsTunnel *bool `json:"supportHttpHttpsTunnel,omitempty"`
-	// If the remote access tunnel supports SSH and telnet connections.
+	// If the remote access tunnel supports SSH and telnet connections. true: Supports SSH and telnet connections; false: Does not support SSH and telnet connections.
 	SupportSshTelnetTunnel *bool `json:"supportSshTelnetTunnel,omitempty"`
-	// If the remote access tunnel supports web auto login.
+	// If the remote access tunnel supports SSH connections. true: Supports SSH connections; false: Does not support SSH connections.
+	SupportSshTunnel *bool `json:"supportSshTunnel,omitempty"`
+	// If the remote access tunnel supports Telnet connections. true: Supports Telnet connections; false: Does not support Telnet connections.
+	SupportTelnetTunnel *bool `json:"supportTelnetTunnel,omitempty"`
+	// If the remote access tunnel supports web auto login. true: Supports web auto login; false: Does not support web auto login.
 	SupportWebAutoLogin *bool `json:"supportWebAutoLogin,omitempty"`
 	// Entry of the remote access tunnel.1: custom tunnel 2: device tunnel 3:device detail 4:client detail
 	TunnelEntryType *int32 `json:"tunnelEntryType,omitempty"`
 	// Tunnel ID of the remote access tunnel.
 	TunnelId *int32 `json:"tunnelId,omitempty"`
-	// Type of the remote access tunnel.
+	// Type of the device of the remote access tunnel.
 	Type *string `json:"type,omitempty"`
 }
 
@@ -319,6 +325,38 @@ func (o *NatTraversalTunnelVO) HasClosureTime() bool {
 // SetClosureTime gets a reference to the given int64 and assigns it to the ClosureTime field.
 func (o *NatTraversalTunnelVO) SetClosureTime(v int64) {
 	o.ClosureTime = &v
+}
+
+// GetCompletedEwebUrl returns the CompletedEwebUrl field value if set, zero value otherwise.
+func (o *NatTraversalTunnelVO) GetCompletedEwebUrl() string {
+	if o == nil || IsNil(o.CompletedEwebUrl) {
+		var ret string
+		return ret
+	}
+	return *o.CompletedEwebUrl
+}
+
+// GetCompletedEwebUrlOk returns a tuple with the CompletedEwebUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *NatTraversalTunnelVO) GetCompletedEwebUrlOk() (*string, bool) {
+	if o == nil || IsNil(o.CompletedEwebUrl) {
+		return nil, false
+	}
+	return o.CompletedEwebUrl, true
+}
+
+// HasCompletedEwebUrl returns a boolean if a field has been set.
+func (o *NatTraversalTunnelVO) HasCompletedEwebUrl() bool {
+	if o != nil && !IsNil(o.CompletedEwebUrl) {
+		return true
+	}
+
+	return false
+}
+
+// SetCompletedEwebUrl gets a reference to the given string and assigns it to the CompletedEwebUrl field.
+func (o *NatTraversalTunnelVO) SetCompletedEwebUrl(v string) {
+	o.CompletedEwebUrl = &v
 }
 
 // GetCustomTunnel returns the CustomTunnel field value if set, zero value otherwise.
@@ -825,6 +863,70 @@ func (o *NatTraversalTunnelVO) SetSupportSshTelnetTunnel(v bool) {
 	o.SupportSshTelnetTunnel = &v
 }
 
+// GetSupportSshTunnel returns the SupportSshTunnel field value if set, zero value otherwise.
+func (o *NatTraversalTunnelVO) GetSupportSshTunnel() bool {
+	if o == nil || IsNil(o.SupportSshTunnel) {
+		var ret bool
+		return ret
+	}
+	return *o.SupportSshTunnel
+}
+
+// GetSupportSshTunnelOk returns a tuple with the SupportSshTunnel field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *NatTraversalTunnelVO) GetSupportSshTunnelOk() (*bool, bool) {
+	if o == nil || IsNil(o.SupportSshTunnel) {
+		return nil, false
+	}
+	return o.SupportSshTunnel, true
+}
+
+// HasSupportSshTunnel returns a boolean if a field has been set.
+func (o *NatTraversalTunnelVO) HasSupportSshTunnel() bool {
+	if o != nil && !IsNil(o.SupportSshTunnel) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportSshTunnel gets a reference to the given bool and assigns it to the SupportSshTunnel field.
+func (o *NatTraversalTunnelVO) SetSupportSshTunnel(v bool) {
+	o.SupportSshTunnel = &v
+}
+
+// GetSupportTelnetTunnel returns the SupportTelnetTunnel field value if set, zero value otherwise.
+func (o *NatTraversalTunnelVO) GetSupportTelnetTunnel() bool {
+	if o == nil || IsNil(o.SupportTelnetTunnel) {
+		var ret bool
+		return ret
+	}
+	return *o.SupportTelnetTunnel
+}
+
+// GetSupportTelnetTunnelOk returns a tuple with the SupportTelnetTunnel field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *NatTraversalTunnelVO) GetSupportTelnetTunnelOk() (*bool, bool) {
+	if o == nil || IsNil(o.SupportTelnetTunnel) {
+		return nil, false
+	}
+	return o.SupportTelnetTunnel, true
+}
+
+// HasSupportTelnetTunnel returns a boolean if a field has been set.
+func (o *NatTraversalTunnelVO) HasSupportTelnetTunnel() bool {
+	if o != nil && !IsNil(o.SupportTelnetTunnel) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportTelnetTunnel gets a reference to the given bool and assigns it to the SupportTelnetTunnel field.
+func (o *NatTraversalTunnelVO) SetSupportTelnetTunnel(v bool) {
+	o.SupportTelnetTunnel = &v
+}
+
 // GetSupportWebAutoLogin returns the SupportWebAutoLogin field value if set, zero value otherwise.
 func (o *NatTraversalTunnelVO) GetSupportWebAutoLogin() bool {
 	if o == nil || IsNil(o.SupportWebAutoLogin) {
@@ -984,6 +1086,9 @@ func (o NatTraversalTunnelVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ClosureTime) {
 		toSerialize["closureTime"] = o.ClosureTime
 	}
+	if !IsNil(o.CompletedEwebUrl) {
+		toSerialize["completedEwebUrl"] = o.CompletedEwebUrl
+	}
 	if !IsNil(o.CustomTunnel) {
 		toSerialize["customTunnel"] = o.CustomTunnel
 	}
@@ -1029,6 +1134,12 @@ func (o NatTraversalTunnelVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.SupportSshTelnetTunnel) {
 		toSerialize["supportSshTelnetTunnel"] = o.SupportSshTelnetTunnel
+	}
+	if !IsNil(o.SupportSshTunnel) {
+		toSerialize["supportSshTunnel"] = o.SupportSshTunnel
+	}
+	if !IsNil(o.SupportTelnetTunnel) {
+		toSerialize["supportTelnetTunnel"] = o.SupportTelnetTunnel
 	}
 	if !IsNil(o.SupportWebAutoLogin) {
 		toSerialize["supportWebAutoLogin"] = o.SupportWebAutoLogin

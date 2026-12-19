@@ -17,7 +17,7 @@ import (
 // checks if the ClientTrafficFilterOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ClientTrafficFilterOpenApiVO{}
 
-// ClientTrafficFilterOpenApiVO Client traffic filtering condition
+// ClientTrafficFilterOpenApiVO struct for ClientTrafficFilterOpenApiVO
 type ClientTrafficFilterOpenApiVO struct {
 	// Network name
 	Network *string `json:"network,omitempty"`

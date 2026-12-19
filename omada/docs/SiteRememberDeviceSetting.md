@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Remember** | Pointer to **bool** | Site remember device. | [optional] 
+**Remember** | Pointer to **bool** | Site remember device. true: the site remembers devices; false: the site does not remember devices. | [optional] 
 
 ## Methods
 

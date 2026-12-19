@@ -4,15 +4,15 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**BandCtrl** | Pointer to [**BandCtrlVO**](BandCtrlVO.md) |  | [optional] 
+**BandCtrl** | Pointer to [**BandCtrlVO**](BandCtrlVO.md) | BandCtrl | [optional] 
 **BandWidthCtrlType** | **int32** | BandWidthCtrlType should be a value as follows: 0: off, 1: rate limit, 2: storming control | 
 **CreateByNewUI** | Pointer to **bool** | Mark whether the profile is created by the new UI | [optional] 
-**DhcpL2RelaySettings** | Pointer to [**DhcpL2RelayVO**](DhcpL2RelayVO.md) |  | [optional] 
+**DhcpL2RelaySettings** | Pointer to [**DhcpL2RelayVO**](DhcpL2RelayVO.md) | DHCPL2 Relay Settings | [optional] 
 **Dot1pPriority** | Pointer to **int32** | 802.1p Priority | [optional] 
 **Dot1x** | **int32** | Dot1x should be a value as follows: 0: force unauthorized, 1: force authorized, 2:auto | 
 **EeeEnable** | Pointer to **bool** | EEE enable status | [optional] 
 **EsEnable** | Pointer to **bool** | ES enable status | [optional] 
-**EsEnableTagBridgeVlanMap** | Pointer to **map[string][]int32** | Es enable tagged bridge vlan map | [optional] 
+**EsEnableTaggedBridgeVlanMap** | Pointer to **map[string][]int32** | Networks on which ES enable tagging is configured. The map key is the network ID, and the map value is the set of VLAN IDs enabled with ES tagging. | [optional] 
 **EsEnableTaggedNetworkIds** | Pointer to **[]string** | ES enable tagged network ids | [optional] 
 **EsTaggedModified** | Pointer to **bool** | Indicates whether ES Tagged is modified | [optional] 
 **FastLeaveEnable** | Pointer to **bool** | IGMP Snooping fast leave enable status | [optional] 
@@ -30,17 +30,19 @@ Name | Type | Description | Notes
 **NetworkTagsSetting** | **int32** | network Tags configuration mode should be a value as follows: 0:allow all, 1:block all, 2:custom | 
 **Poe** | **int32** | PoE should be a value as follows: 0: off, 1: on, 2: \&quot;do not modify\&quot; | 
 **PortIsolationEnable** | **bool** | Port-isolation enable status | 
+**PortSecurityLldpSetting** | Pointer to [**PortSecurityLldpVO**](PortSecurityLldpVO.md) | Port security lldp setting | [optional] 
+**PortSecurityMacLearningSetting** | Pointer to [**PortSecurityLearnModeVO**](PortSecurityLearnModeVO.md) | Port security mac learning setting | [optional] 
 **ProhibitModify** | Pointer to **bool** | Marks profiles that cannot be modified | [optional] 
 **Resource** | Pointer to **int32** | resource | [optional] 
 **SpanningTreeEnable** | **bool** | SpanningTree enable status | 
-**SpanningTreeSetting** | Pointer to [**SpanningTreeSettingVO**](SpanningTreeSettingVO.md) |  | [optional] 
-**StormCtrl** | Pointer to [**StormCtrlVO**](StormCtrlVO.md) |  | [optional] 
-**TagBridgeVlanMap** | Pointer to **map[string][]int32** | Tag Network Bridge Vlan Map | [optional] 
+**SpanningTreeSetting** | Pointer to [**SpanningTreeSettingVO**](SpanningTreeSettingVO.md) | SpanningTree Settings | [optional] 
+**StormCtrl** | Pointer to [**StormCtrlVO**](StormCtrlVO.md) | StormCtrl | [optional] 
+**TagBridgeVlanMap** | Pointer to **map[string][]int32** | Tagged VLANs configured on each bridge VLAN. The map key is the bridge VLAN ID, and the map value is the set of tagged VLAN IDs. | [optional] 
 **TagNetworkIds** | Pointer to **[]string** | Tag Network IDs | [optional] 
 **TopoNotifyEnable** | Pointer to **bool** | TopoNotify enable status | [optional] 
 **TrustMode** | Pointer to **int32** | Trust mode | [optional] 
 **Type** | Pointer to **int32** | Type should be a value as follows: 0: LAN profile-ALL, 1: LAN profile-Disable, 2: LAN Profile except ALL and Disable | [optional] 
-**UntagBridgeVlanMap** | Pointer to **map[string][]int32** | Untag Network Bridge Vlan Map | [optional] 
+**UntagBridgeVlanMap** | Pointer to **map[string][]int32** | Untagged VLANs configured on each bridge VLAN. The map key is the bridge VLAN ID, and the map value is the set of untagged VLAN IDs. | [optional] 
 **UntagNetworkIds** | Pointer to **[]string** | Untag Network IDs | [optional] 
 **VlanConfigEnable** | **bool** | Vlan configuration enable status | 
 **VoiceBridgeVlan** | Pointer to **int32** | Voice Network Bridge Vlan | [optional] 
@@ -258,30 +260,30 @@ SetEsEnable sets EsEnable field to given value.
 
 HasEsEnable returns a boolean if a field has been set.
 
-### GetEsEnableTagBridgeVlanMap
+### GetEsEnableTaggedBridgeVlanMap
 
-`func (o *LanProfileInfoOpenApiVO) GetEsEnableTagBridgeVlanMap() map[string][]int32`
+`func (o *LanProfileInfoOpenApiVO) GetEsEnableTaggedBridgeVlanMap() map[string][]int32`
 
-GetEsEnableTagBridgeVlanMap returns the EsEnableTagBridgeVlanMap field if non-nil, zero value otherwise.
+GetEsEnableTaggedBridgeVlanMap returns the EsEnableTaggedBridgeVlanMap field if non-nil, zero value otherwise.
 
-### GetEsEnableTagBridgeVlanMapOk
+### GetEsEnableTaggedBridgeVlanMapOk
 
-`func (o *LanProfileInfoOpenApiVO) GetEsEnableTagBridgeVlanMapOk() (*map[string][]int32, bool)`
+`func (o *LanProfileInfoOpenApiVO) GetEsEnableTaggedBridgeVlanMapOk() (*map[string][]int32, bool)`
 
-GetEsEnableTagBridgeVlanMapOk returns a tuple with the EsEnableTagBridgeVlanMap field if it's non-nil, zero value otherwise
+GetEsEnableTaggedBridgeVlanMapOk returns a tuple with the EsEnableTaggedBridgeVlanMap field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetEsEnableTagBridgeVlanMap
+### SetEsEnableTaggedBridgeVlanMap
 
-`func (o *LanProfileInfoOpenApiVO) SetEsEnableTagBridgeVlanMap(v map[string][]int32)`
+`func (o *LanProfileInfoOpenApiVO) SetEsEnableTaggedBridgeVlanMap(v map[string][]int32)`
 
-SetEsEnableTagBridgeVlanMap sets EsEnableTagBridgeVlanMap field to given value.
+SetEsEnableTaggedBridgeVlanMap sets EsEnableTaggedBridgeVlanMap field to given value.
 
-### HasEsEnableTagBridgeVlanMap
+### HasEsEnableTaggedBridgeVlanMap
 
-`func (o *LanProfileInfoOpenApiVO) HasEsEnableTagBridgeVlanMap() bool`
+`func (o *LanProfileInfoOpenApiVO) HasEsEnableTaggedBridgeVlanMap() bool`
 
-HasEsEnableTagBridgeVlanMap returns a boolean if a field has been set.
+HasEsEnableTaggedBridgeVlanMap returns a boolean if a field has been set.
 
 ### GetEsEnableTaggedNetworkIds
 
@@ -677,6 +679,56 @@ and a boolean to check if the value has been set.
 
 SetPortIsolationEnable sets PortIsolationEnable field to given value.
 
+
+### GetPortSecurityLldpSetting
+
+`func (o *LanProfileInfoOpenApiVO) GetPortSecurityLldpSetting() PortSecurityLldpVO`
+
+GetPortSecurityLldpSetting returns the PortSecurityLldpSetting field if non-nil, zero value otherwise.
+
+### GetPortSecurityLldpSettingOk
+
+`func (o *LanProfileInfoOpenApiVO) GetPortSecurityLldpSettingOk() (*PortSecurityLldpVO, bool)`
+
+GetPortSecurityLldpSettingOk returns a tuple with the PortSecurityLldpSetting field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPortSecurityLldpSetting
+
+`func (o *LanProfileInfoOpenApiVO) SetPortSecurityLldpSetting(v PortSecurityLldpVO)`
+
+SetPortSecurityLldpSetting sets PortSecurityLldpSetting field to given value.
+
+### HasPortSecurityLldpSetting
+
+`func (o *LanProfileInfoOpenApiVO) HasPortSecurityLldpSetting() bool`
+
+HasPortSecurityLldpSetting returns a boolean if a field has been set.
+
+### GetPortSecurityMacLearningSetting
+
+`func (o *LanProfileInfoOpenApiVO) GetPortSecurityMacLearningSetting() PortSecurityLearnModeVO`
+
+GetPortSecurityMacLearningSetting returns the PortSecurityMacLearningSetting field if non-nil, zero value otherwise.
+
+### GetPortSecurityMacLearningSettingOk
+
+`func (o *LanProfileInfoOpenApiVO) GetPortSecurityMacLearningSettingOk() (*PortSecurityLearnModeVO, bool)`
+
+GetPortSecurityMacLearningSettingOk returns a tuple with the PortSecurityMacLearningSetting field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPortSecurityMacLearningSetting
+
+`func (o *LanProfileInfoOpenApiVO) SetPortSecurityMacLearningSetting(v PortSecurityLearnModeVO)`
+
+SetPortSecurityMacLearningSetting sets PortSecurityMacLearningSetting field to given value.
+
+### HasPortSecurityMacLearningSetting
+
+`func (o *LanProfileInfoOpenApiVO) HasPortSecurityMacLearningSetting() bool`
+
+HasPortSecurityMacLearningSetting returns a boolean if a field has been set.
 
 ### GetProhibitModify
 

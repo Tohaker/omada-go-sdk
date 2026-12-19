@@ -8,16 +8,20 @@ Name | Type | Description | Notes
 **BlockedVlans** | Pointer to **string** | Blocked Vlans | [optional] 
 **ChassisId** | Pointer to **string** | Chassis ID | [optional] 
 **ChassisIdSubtype** | Pointer to **string** | Chassis ID Subtype | [optional] 
+**DownCauseModules** | Pointer to **[]int32** | List of modules that caused the port down. Values: 0: Link Down, 1: Admin Down, 2: LBD, 3: Storm Control (Broadcast), 4: Storm Control (Multicast), 5: DDM, 6: DLDP, 7: MFD, 8: MAD, 9: MLAG, 10: NETSEC (ARP Protection). | [optional] 
 **Duplex** | Pointer to **int32** | Duplex should be a value as follows: 1: Half; 2: Full | [optional] 
 **FecMode** | Pointer to **int32** | The configured FEC Mode | [optional] 
 **FecRealMode** | Pointer to **int32** | The actual effective FEC Mode | [optional] 
+**GlobalBlockedIds** | Pointer to **[]string** | Global blocked ID list. Reported only when the block module is LBD, MSTP, or ERPS. For LBD, the list contains VLAN IDs; for MSTP, Instance IDs; for ERPS, Ring IDs. | [optional] 
+**Id** | Pointer to **string** | Port ID, unified primary ID | [optional] 
 **LinkSpeed** | Pointer to **int32** | LinkSpeed should be a value as follows: 1: 10Mbps; 2: 100Mbps; 3: 1000Mbps; 4: 10Gbps | [optional] 
 **LinkStatus** | Pointer to **int32** | LinkStatus should be a value as follows: 0: link down; 1: link up | [optional] 
 **Poe** | Pointer to **bool** | Indicates whether PoE power supply is in use | [optional] 
 **PoePower** | Pointer to **float64** | PoE Power | [optional] 
 **Port** | Pointer to **int32** | Port Number | [optional] 
-**PortId** | Pointer to **string** | Port ID | [optional] 
+**PortId** | Pointer to **string** | Port ID, kept for backward compatibility and equivalent to id. This field will be removed in a future release; use id instead | [optional] 
 **PortIdSubtype** | Pointer to **string** | Port ID Subtype | [optional] 
+**Rj45ModuleStatus** | Pointer to **int32** | RJ45 Module Status | [optional] 
 **Rx** | Pointer to **int64** | Rx, in bytes | [optional] 
 **RxRate** | Pointer to **int64** | Rx rate, in bit/s | [optional] 
 **StkStatus** | Pointer to **int32** | Stk Status | [optional] 
@@ -146,6 +150,31 @@ SetChassisIdSubtype sets ChassisIdSubtype field to given value.
 
 HasChassisIdSubtype returns a boolean if a field has been set.
 
+### GetDownCauseModules
+
+`func (o *OswPortStatusVO) GetDownCauseModules() []int32`
+
+GetDownCauseModules returns the DownCauseModules field if non-nil, zero value otherwise.
+
+### GetDownCauseModulesOk
+
+`func (o *OswPortStatusVO) GetDownCauseModulesOk() (*[]int32, bool)`
+
+GetDownCauseModulesOk returns a tuple with the DownCauseModules field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDownCauseModules
+
+`func (o *OswPortStatusVO) SetDownCauseModules(v []int32)`
+
+SetDownCauseModules sets DownCauseModules field to given value.
+
+### HasDownCauseModules
+
+`func (o *OswPortStatusVO) HasDownCauseModules() bool`
+
+HasDownCauseModules returns a boolean if a field has been set.
+
 ### GetDuplex
 
 `func (o *OswPortStatusVO) GetDuplex() int32`
@@ -220,6 +249,56 @@ SetFecRealMode sets FecRealMode field to given value.
 `func (o *OswPortStatusVO) HasFecRealMode() bool`
 
 HasFecRealMode returns a boolean if a field has been set.
+
+### GetGlobalBlockedIds
+
+`func (o *OswPortStatusVO) GetGlobalBlockedIds() []string`
+
+GetGlobalBlockedIds returns the GlobalBlockedIds field if non-nil, zero value otherwise.
+
+### GetGlobalBlockedIdsOk
+
+`func (o *OswPortStatusVO) GetGlobalBlockedIdsOk() (*[]string, bool)`
+
+GetGlobalBlockedIdsOk returns a tuple with the GlobalBlockedIds field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetGlobalBlockedIds
+
+`func (o *OswPortStatusVO) SetGlobalBlockedIds(v []string)`
+
+SetGlobalBlockedIds sets GlobalBlockedIds field to given value.
+
+### HasGlobalBlockedIds
+
+`func (o *OswPortStatusVO) HasGlobalBlockedIds() bool`
+
+HasGlobalBlockedIds returns a boolean if a field has been set.
+
+### GetId
+
+`func (o *OswPortStatusVO) GetId() string`
+
+GetId returns the Id field if non-nil, zero value otherwise.
+
+### GetIdOk
+
+`func (o *OswPortStatusVO) GetIdOk() (*string, bool)`
+
+GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetId
+
+`func (o *OswPortStatusVO) SetId(v string)`
+
+SetId sets Id field to given value.
+
+### HasId
+
+`func (o *OswPortStatusVO) HasId() bool`
+
+HasId returns a boolean if a field has been set.
 
 ### GetLinkSpeed
 
@@ -395,6 +474,31 @@ SetPortIdSubtype sets PortIdSubtype field to given value.
 `func (o *OswPortStatusVO) HasPortIdSubtype() bool`
 
 HasPortIdSubtype returns a boolean if a field has been set.
+
+### GetRj45ModuleStatus
+
+`func (o *OswPortStatusVO) GetRj45ModuleStatus() int32`
+
+GetRj45ModuleStatus returns the Rj45ModuleStatus field if non-nil, zero value otherwise.
+
+### GetRj45ModuleStatusOk
+
+`func (o *OswPortStatusVO) GetRj45ModuleStatusOk() (*int32, bool)`
+
+GetRj45ModuleStatusOk returns a tuple with the Rj45ModuleStatus field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRj45ModuleStatus
+
+`func (o *OswPortStatusVO) SetRj45ModuleStatus(v int32)`
+
+SetRj45ModuleStatus sets Rj45ModuleStatus field to given value.
+
+### HasRj45ModuleStatus
+
+`func (o *OswPortStatusVO) HasRj45ModuleStatus() bool`
+
+HasRj45ModuleStatus returns a boolean if a field has been set.
 
 ### GetRx
 

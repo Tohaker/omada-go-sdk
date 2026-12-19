@@ -17,7 +17,7 @@ import (
 // checks if the WidthRangeVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &WidthRangeVO{}
 
-// WidthRangeVO Channel width range. Parameter [widthRange] should not be null when parameter [widthSelectEn] is true. 
+// WidthRangeVO struct for WidthRangeVO
 type WidthRangeVO struct {
 	// Maximum channel width in 5 GHz. Parameter [maxWidth5g] should be 20,40,80,160,240.
 	MaxWidth5g *int32 `json:"maxWidth5g,omitempty"`

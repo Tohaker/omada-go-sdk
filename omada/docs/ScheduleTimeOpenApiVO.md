@@ -5,10 +5,10 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **DayType** | **int32** | Time range schedule time day type, 1 to 7 indicates Monday to Sunday, if parameter [dayMode] is 0 to 2, the input value for this field should be 0. | 
-**EndTimeH** | **int32** | Time range schedule end time (unit: hour); It should be within the range of 0–24. | 
-**EndTimeM** | **int32** | Time range schedule end time (unit: minute); It should be a value as follows: [0, 15, 30, 45]. | 
-**StartTimeH** | **int32** | Time range schedule start time (unit: hour); It should be within the range of 0–24. | 
-**StartTimeM** | **int32** | Time range schedule start time (unit: minute); It should be a value as follows: [0, 15, 30, 45]. | 
+**EndTimeH** | **int32** | Time range schedule end time (unit: hour); It should be within the range of 0–24. When the value is 24, parameter [endTimeM] can only be 0. | 
+**EndTimeM** | **int32** | Time range schedule end time (unit: minute); It should be a value as follows: [0, 15, 30, 45]. It can only be 0 when parameter [endTimeH] is 24. | 
+**StartTimeH** | **int32** | Time range schedule start time (unit: hour); It should be within the range of 0–24. When the value is 24, parameter [startTimeM] can only be 0. | 
+**StartTimeM** | **int32** | Time range schedule start time (unit: minute); It should be a value as follows: [0, 15, 30, 45]. It can only be 0 when parameter [startTimeH] is 24. | 
 
 ## Methods
 

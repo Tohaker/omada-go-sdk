@@ -17,7 +17,7 @@ import (
 // checks if the PPSKRateLimitSettingVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &PPSKRateLimitSettingVO{}
 
-// PPSKRateLimitSettingVO PPSK Profile Rate Limit config.
+// PPSKRateLimitSettingVO struct for PPSKRateLimitSettingVO
 type PPSKRateLimitSettingVO struct {
 	// Downlink speed limit value. When the value of Parameter [downLimitType] is 0(Kbps), downLimit should be within the range of 1–10485760; when the value of Parameter [downLimitType] is 1(Mbps), downLimit should be within the range of 1-10240.
 	DownLimit *int32 `json:"downLimit,omitempty"`
@@ -26,7 +26,7 @@ type PPSKRateLimitSettingVO struct {
 	// Downlink speed limit unit config; DownLimitType should be a value as follows: 0: Kbps; 1: Mbps.
 	DownLimitType *int32 `json:"downLimitType,omitempty"`
 	// This field represents Rate limit profile ID. Rate limit profile can be created using 'Create rate limit profile' interface, and Rate limit profile ID can be obtained from 'Get rate limit profile list' interface
-	RateLimitProfileId *string `json:"rateLimitProfileId,omitempty"`
+	RateLimitId *string `json:"rateLimitId,omitempty"`
 	// Uplink speed limit value. When the value of Parameter [upLimitType] is 0(Kbps), upLimit should be within the range of 1–10485760; when the value of Parameter [upLimitType] is 1(Mbps), upLimit should be within the range of 1-10240.
 	UpLimit *int32 `json:"upLimit,omitempty"`
 	// Whether to limit uplink speed; This field is required when select custom setting. True: enable, false: disable.
@@ -148,36 +148,36 @@ func (o *PPSKRateLimitSettingVO) SetDownLimitType(v int32) {
 	o.DownLimitType = &v
 }
 
-// GetRateLimitProfileId returns the RateLimitProfileId field value if set, zero value otherwise.
-func (o *PPSKRateLimitSettingVO) GetRateLimitProfileId() string {
-	if o == nil || IsNil(o.RateLimitProfileId) {
+// GetRateLimitId returns the RateLimitId field value if set, zero value otherwise.
+func (o *PPSKRateLimitSettingVO) GetRateLimitId() string {
+	if o == nil || IsNil(o.RateLimitId) {
 		var ret string
 		return ret
 	}
-	return *o.RateLimitProfileId
+	return *o.RateLimitId
 }
 
-// GetRateLimitProfileIdOk returns a tuple with the RateLimitProfileId field value if set, nil otherwise
+// GetRateLimitIdOk returns a tuple with the RateLimitId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PPSKRateLimitSettingVO) GetRateLimitProfileIdOk() (*string, bool) {
-	if o == nil || IsNil(o.RateLimitProfileId) {
+func (o *PPSKRateLimitSettingVO) GetRateLimitIdOk() (*string, bool) {
+	if o == nil || IsNil(o.RateLimitId) {
 		return nil, false
 	}
-	return o.RateLimitProfileId, true
+	return o.RateLimitId, true
 }
 
-// HasRateLimitProfileId returns a boolean if a field has been set.
-func (o *PPSKRateLimitSettingVO) HasRateLimitProfileId() bool {
-	if o != nil && !IsNil(o.RateLimitProfileId) {
+// HasRateLimitId returns a boolean if a field has been set.
+func (o *PPSKRateLimitSettingVO) HasRateLimitId() bool {
+	if o != nil && !IsNil(o.RateLimitId) {
 		return true
 	}
 
 	return false
 }
 
-// SetRateLimitProfileId gets a reference to the given string and assigns it to the RateLimitProfileId field.
-func (o *PPSKRateLimitSettingVO) SetRateLimitProfileId(v string) {
-	o.RateLimitProfileId = &v
+// SetRateLimitId gets a reference to the given string and assigns it to the RateLimitId field.
+func (o *PPSKRateLimitSettingVO) SetRateLimitId(v string) {
+	o.RateLimitId = &v
 }
 
 // GetUpLimit returns the UpLimit field value if set, zero value otherwise.
@@ -295,8 +295,8 @@ func (o PPSKRateLimitSettingVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.DownLimitType) {
 		toSerialize["downLimitType"] = o.DownLimitType
 	}
-	if !IsNil(o.RateLimitProfileId) {
-		toSerialize["rateLimitProfileId"] = o.RateLimitProfileId
+	if !IsNil(o.RateLimitId) {
+		toSerialize["rateLimitId"] = o.RateLimitId
 	}
 	if !IsNil(o.UpLimit) {
 		toSerialize["upLimit"] = o.UpLimit

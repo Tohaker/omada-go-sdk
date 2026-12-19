@@ -7,8 +7,8 @@ Name | Type | Description | Notes
 **Alert** | **bool** | Log Notification Enable or Disable Alert | 
 **Email** | **bool** | Log Notification Enable or Disable Email | 
 **Event** | **bool** | Log Notification Enable or Disable Event | 
-**Key** | **string** | For the values of Log Notification Key, refer to section 5.6.1 of the Open API Access | 
-**Webhook** | Pointer to **bool** | Log Notification Category Enable or Disable Webhook (This config applies to the Omada Pro Controller only and should not bu null) | [optional] 
+**Key** | **string** | For the values of Log Notification Key, refer to section 7.6.1 of the OpenAPI Access Guide | 
+**Webhook** | Pointer to **bool** | Log Notification Category Enable or Disable Webhook | [optional] 
 
 ## Methods
 

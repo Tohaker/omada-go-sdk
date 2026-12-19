@@ -4,7 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Enable** | **bool** | Email Reminder switch status | 
+**Enable** | **bool** | Email Reminder switch status. true: enabled; false: disabled. Required. | 
+**ExistEmail** | Pointer to **bool** | Whether email of current user exists. true: exist; false: not exist. | [optional] 
 
 ## Methods
 
@@ -44,6 +45,31 @@ and a boolean to check if the value has been set.
 
 SetEnable sets Enable field to given value.
 
+
+### GetExistEmail
+
+`func (o *UpgradeSettingEmailReminder) GetExistEmail() bool`
+
+GetExistEmail returns the ExistEmail field if non-nil, zero value otherwise.
+
+### GetExistEmailOk
+
+`func (o *UpgradeSettingEmailReminder) GetExistEmailOk() (*bool, bool)`
+
+GetExistEmailOk returns a tuple with the ExistEmail field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetExistEmail
+
+`func (o *UpgradeSettingEmailReminder) SetExistEmail(v bool)`
+
+SetExistEmail sets ExistEmail field to given value.
+
+### HasExistEmail
+
+`func (o *UpgradeSettingEmailReminder) HasExistEmail() bool`
+
+HasExistEmail returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

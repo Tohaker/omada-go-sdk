@@ -4,15 +4,15 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Available** | Pointer to **bool** | Available of the SSL VPN user | [optional] 
-**ConcurrentNumber** | **int32** | Concurrent number of the SSL VPN user | 
+**Available** | Pointer to **bool** | Available of the SSL VPN user. true: available; false: expired or unavailable. | [optional] 
+**ConcurrentNumber** | **int32** | Concurrent number of the SSL VPN user. Required. | 
 **GroupId** | Pointer to **string** | Group ID of the SSL VPN user. User group can be created using &#39;Create SSL VPN user group&#39; interface, and User Group ID can be obtained from &#39;Get user group list for SSL VPN server&#39; interface. | [optional] 
 **GroupName** | Pointer to **string** | Group name of the SSL VPN user | [optional] 
 **Id** | Pointer to **string** | ID of the SSL VPN user | [optional] 
-**Name** | **string** | Name of the SSL VPN user | 
-**Password** | **string** | Password of the SSL VPN user | 
-**Status** | **bool** | Status of the SSL VPN user | 
-**Validity** | **string** | Validity of the SSL VPN user | 
+**Name** | **string** | Name of the SSL VPN user. Required. | 
+**Password** | **string** | Password of the SSL VPN user. Required. | 
+**Status** | **bool** | Status of the SSL VPN user. true: enabled; false: disabled. Required. | 
+**Validity** | **string** | Validity of the SSL VPN user. Required. | 
 
 ## Methods
 

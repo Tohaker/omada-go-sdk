@@ -19,10 +19,12 @@ var _ MappedNullable = &SimplifiedDigitMapProfile{}
 
 // SimplifiedDigitMapProfile struct for SimplifiedDigitMapProfile
 type SimplifiedDigitMapProfile struct {
-	// Digit map profile ID.
+	// Digit map profile ID. kept for backward compatibility and equivalent to id. This field will be removed in a future release; use id instead.
 	DigitMapProfileId *string `json:"digitMapProfileId,omitempty"`
 	// Digit map profile name.
 	DigitMapProfileName *string `json:"digitMapProfileName,omitempty"`
+	// Digit map profile ID
+	Id *string `json:"id,omitempty"`
 }
 
 // NewSimplifiedDigitMapProfile instantiates a new SimplifiedDigitMapProfile object
@@ -106,6 +108,38 @@ func (o *SimplifiedDigitMapProfile) SetDigitMapProfileName(v string) {
 	o.DigitMapProfileName = &v
 }
 
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *SimplifiedDigitMapProfile) GetId() string {
+	if o == nil || IsNil(o.Id) {
+		var ret string
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SimplifiedDigitMapProfile) GetIdOk() (*string, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *SimplifiedDigitMapProfile) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given string and assigns it to the Id field.
+func (o *SimplifiedDigitMapProfile) SetId(v string) {
+	o.Id = &v
+}
+
 func (o SimplifiedDigitMapProfile) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -121,6 +155,9 @@ func (o SimplifiedDigitMapProfile) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.DigitMapProfileName) {
 		toSerialize["digitMapProfileName"] = o.DigitMapProfileName
+	}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
 	}
 	return toSerialize, nil
 }

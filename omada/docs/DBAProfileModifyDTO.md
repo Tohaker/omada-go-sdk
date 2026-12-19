@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Assure** | Pointer to **int32** | The value for guaranteed bandwidth is required when the Type is set to ASSURE, ASSURE_MAX, or FIX_ASSURE_MAX. Assure should be within the range of 128 to 1200000, with the unit in kbit/s. | [optional] 
 **DbaId** | **int32** | DBA ID should be within the range of 1 to 512 and should not be null | 
-**Fix** | Pointer to **int32** | The value for fixed bandwidth is required when the Type is set to FIX or FIX_ASSURE_MAX. Fix should be within the range of 128 to 720000, with the unit in kbit/s. | [optional] 
+**Fix** | Pointer to **int32** | The value for fixed bandwidth is required when the Type is set to FIX or FIX_ASSURE_MAX. Fix should be within the range of 128 to 920256, with the unit in kbit/s. | [optional] 
 **Max** | Pointer to **int32** | The value for maximum bandwidth is required when the Type is set to MAX, ASSURE_MAX, or FIX_ASSURE_MAX. Max should be within the range of 128 to 1244160, with the unit in kbit/s. | [optional] 
 **Name** | Pointer to **string** | Name of DBA profile should contain 1 to 32 characters including digits, upper and lower letters, and the following six characters: -@_:/. . | [optional] 
 **Type** | Pointer to **string** | DBA bandwidth allocation methods.Type should be a value as follows: FIX, ASSURE, MAX, ASSURE_MAX, and FIX_ASSURE_MAX. The default value is FIX. | [optional] 

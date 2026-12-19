@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Failures** | Pointer to **int32** |  | [optional] 
-**Successes** | Pointer to **int32** |  | [optional] 
+**Failures** | Pointer to **int32** | Number of items processed unsuccessfully | [optional] 
+**Successes** | Pointer to **int32** | Number of items processed successfully | [optional] 
 
 ## Methods
 

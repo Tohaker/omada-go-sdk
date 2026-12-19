@@ -12,8 +12,6 @@ package omada
 
 import (
 	"encoding/json"
-	"bytes"
-	"fmt"
 )
 
 // checks if the ClientTrafficOpenApiQueryDataV2VO type satisfies the MappedNullable interface at compile time
@@ -25,28 +23,28 @@ type ClientTrafficOpenApiQueryDataV2VO struct {
 	ClientTrafficFilters []ClientTrafficFilterOpenApiVO `json:"clientTrafficFilters,omitempty"`
 	// End timestamp, in seconds, such as 1682000000
 	End *int64 `json:"end,omitempty"`
-	// Filter [family] in the form of Map. When the value of the [family] key is empty, return an empty result.
+	// Filter conditions in key/value form. The map key is the filter field (supported field: family), and the map value is the filter value; an empty family value returns an empty result.
 	Filters map[string]map[string]interface{} `json:"filters,omitempty"`
-	// Start from 1.
-	Page int32 `json:"page"`
-	// It should be within the range of 1–100.
-	PageSize int32 `json:"pageSize"`
-	// Sort rule, key: sort field, value: sort direction, value parameter may be one of asc or desc.
+	// Start from 1. Defaults to 1.
+	Page *int32 `json:"page,omitempty"`
+	// It should be within the range of 1–100. Defaults to 20.
+	PageSize *int32 `json:"pageSize,omitempty"`
+	// Sort rules in key/value form. The map key is a sortable field name, and the map value is the sort direction (asc or desc).
 	Sorts *map[string]string `json:"sorts,omitempty"`
 	// Start timestamp, in seconds, such as 1682000000
 	Start *int64 `json:"start,omitempty"`
 }
 
-type _ClientTrafficOpenApiQueryDataV2VO ClientTrafficOpenApiQueryDataV2VO
-
 // NewClientTrafficOpenApiQueryDataV2VO instantiates a new ClientTrafficOpenApiQueryDataV2VO object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewClientTrafficOpenApiQueryDataV2VO(page int32, pageSize int32) *ClientTrafficOpenApiQueryDataV2VO {
+func NewClientTrafficOpenApiQueryDataV2VO() *ClientTrafficOpenApiQueryDataV2VO {
 	this := ClientTrafficOpenApiQueryDataV2VO{}
-	this.Page = page
-	this.PageSize = pageSize
+	var page int32 = 1
+	this.Page = &page
+	var pageSize int32 = 20
+	this.PageSize = &pageSize
 	return &this
 }
 
@@ -55,6 +53,10 @@ func NewClientTrafficOpenApiQueryDataV2VO(page int32, pageSize int32) *ClientTra
 // but it doesn't guarantee that properties required by API are set
 func NewClientTrafficOpenApiQueryDataV2VOWithDefaults() *ClientTrafficOpenApiQueryDataV2VO {
 	this := ClientTrafficOpenApiQueryDataV2VO{}
+	var page int32 = 1
+	this.Page = &page
+	var pageSize int32 = 20
+	this.PageSize = &pageSize
 	return &this
 }
 
@@ -154,52 +156,68 @@ func (o *ClientTrafficOpenApiQueryDataV2VO) SetFilters(v map[string]map[string]i
 	o.Filters = v
 }
 
-// GetPage returns the Page field value
+// GetPage returns the Page field value if set, zero value otherwise.
 func (o *ClientTrafficOpenApiQueryDataV2VO) GetPage() int32 {
-	if o == nil {
+	if o == nil || IsNil(o.Page) {
 		var ret int32
 		return ret
 	}
-
-	return o.Page
+	return *o.Page
 }
 
-// GetPageOk returns a tuple with the Page field value
+// GetPageOk returns a tuple with the Page field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *ClientTrafficOpenApiQueryDataV2VO) GetPageOk() (*int32, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Page) {
 		return nil, false
 	}
-	return &o.Page, true
+	return o.Page, true
 }
 
-// SetPage sets field value
+// HasPage returns a boolean if a field has been set.
+func (o *ClientTrafficOpenApiQueryDataV2VO) HasPage() bool {
+	if o != nil && !IsNil(o.Page) {
+		return true
+	}
+
+	return false
+}
+
+// SetPage gets a reference to the given int32 and assigns it to the Page field.
 func (o *ClientTrafficOpenApiQueryDataV2VO) SetPage(v int32) {
-	o.Page = v
+	o.Page = &v
 }
 
-// GetPageSize returns the PageSize field value
+// GetPageSize returns the PageSize field value if set, zero value otherwise.
 func (o *ClientTrafficOpenApiQueryDataV2VO) GetPageSize() int32 {
-	if o == nil {
+	if o == nil || IsNil(o.PageSize) {
 		var ret int32
 		return ret
 	}
-
-	return o.PageSize
+	return *o.PageSize
 }
 
-// GetPageSizeOk returns a tuple with the PageSize field value
+// GetPageSizeOk returns a tuple with the PageSize field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *ClientTrafficOpenApiQueryDataV2VO) GetPageSizeOk() (*int32, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.PageSize) {
 		return nil, false
 	}
-	return &o.PageSize, true
+	return o.PageSize, true
 }
 
-// SetPageSize sets field value
+// HasPageSize returns a boolean if a field has been set.
+func (o *ClientTrafficOpenApiQueryDataV2VO) HasPageSize() bool {
+	if o != nil && !IsNil(o.PageSize) {
+		return true
+	}
+
+	return false
+}
+
+// SetPageSize gets a reference to the given int32 and assigns it to the PageSize field.
 func (o *ClientTrafficOpenApiQueryDataV2VO) SetPageSize(v int32) {
-	o.PageSize = v
+	o.PageSize = &v
 }
 
 // GetSorts returns the Sorts field value if set, zero value otherwise.
@@ -285,8 +303,12 @@ func (o ClientTrafficOpenApiQueryDataV2VO) ToMap() (map[string]interface{}, erro
 	if !IsNil(o.Filters) {
 		toSerialize["filters"] = o.Filters
 	}
-	toSerialize["page"] = o.Page
-	toSerialize["pageSize"] = o.PageSize
+	if !IsNil(o.Page) {
+		toSerialize["page"] = o.Page
+	}
+	if !IsNil(o.PageSize) {
+		toSerialize["pageSize"] = o.PageSize
+	}
 	if !IsNil(o.Sorts) {
 		toSerialize["sorts"] = o.Sorts
 	}
@@ -294,44 +316,6 @@ func (o ClientTrafficOpenApiQueryDataV2VO) ToMap() (map[string]interface{}, erro
 		toSerialize["start"] = o.Start
 	}
 	return toSerialize, nil
-}
-
-func (o *ClientTrafficOpenApiQueryDataV2VO) UnmarshalJSON(data []byte) (err error) {
-	// This validates that all required properties are included in the JSON object
-	// by unmarshalling the object into a generic map with string keys and checking
-	// that every required field exists as a key in the generic map.
-	requiredProperties := []string{
-		"page",
-		"pageSize",
-	}
-
-	allProperties := make(map[string]interface{})
-
-	err = json.Unmarshal(data, &allProperties)
-
-	if err != nil {
-		return err;
-	}
-
-	for _, requiredProperty := range(requiredProperties) {
-		if _, exists := allProperties[requiredProperty]; !exists {
-			return fmt.Errorf("no value given for required property %v", requiredProperty)
-		}
-	}
-
-	varClientTrafficOpenApiQueryDataV2VO := _ClientTrafficOpenApiQueryDataV2VO{}
-
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varClientTrafficOpenApiQueryDataV2VO)
-
-	if err != nil {
-		return err
-	}
-
-	*o = ClientTrafficOpenApiQueryDataV2VO(varClientTrafficOpenApiQueryDataV2VO)
-
-	return err
 }
 
 type NullableClientTrafficOpenApiQueryDataV2VO struct {

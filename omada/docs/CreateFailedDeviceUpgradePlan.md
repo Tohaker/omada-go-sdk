@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**UpgradeIdList** | Pointer to **[]string** | Upgrade ID list | [optional] 
+**UpgradeIds** | Pointer to **[]string** | Upgrade ID list | [optional] 
 
 ## Methods
 
@@ -25,30 +25,30 @@ NewCreateFailedDeviceUpgradePlanWithDefaults instantiates a new CreateFailedDevi
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
 
-### GetUpgradeIdList
+### GetUpgradeIds
 
-`func (o *CreateFailedDeviceUpgradePlan) GetUpgradeIdList() []string`
+`func (o *CreateFailedDeviceUpgradePlan) GetUpgradeIds() []string`
 
-GetUpgradeIdList returns the UpgradeIdList field if non-nil, zero value otherwise.
+GetUpgradeIds returns the UpgradeIds field if non-nil, zero value otherwise.
 
-### GetUpgradeIdListOk
+### GetUpgradeIdsOk
 
-`func (o *CreateFailedDeviceUpgradePlan) GetUpgradeIdListOk() (*[]string, bool)`
+`func (o *CreateFailedDeviceUpgradePlan) GetUpgradeIdsOk() (*[]string, bool)`
 
-GetUpgradeIdListOk returns a tuple with the UpgradeIdList field if it's non-nil, zero value otherwise
+GetUpgradeIdsOk returns a tuple with the UpgradeIds field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetUpgradeIdList
+### SetUpgradeIds
 
-`func (o *CreateFailedDeviceUpgradePlan) SetUpgradeIdList(v []string)`
+`func (o *CreateFailedDeviceUpgradePlan) SetUpgradeIds(v []string)`
 
-SetUpgradeIdList sets UpgradeIdList field to given value.
+SetUpgradeIds sets UpgradeIds field to given value.
 
-### HasUpgradeIdList
+### HasUpgradeIds
 
-`func (o *CreateFailedDeviceUpgradePlan) HasUpgradeIdList() bool`
+`func (o *CreateFailedDeviceUpgradePlan) HasUpgradeIds() bool`
 
-HasUpgradeIdList returns a boolean if a field has been set.
+HasUpgradeIds returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

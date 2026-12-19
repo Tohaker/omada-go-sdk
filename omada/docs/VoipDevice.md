@@ -15,8 +15,8 @@ Name | Type | Description | Notes
 **StatusCategory** | Pointer to **int32** | The status category of voip device. | [optional] 
 **TelephoneNumberAdvancedSetting** | Pointer to **map[string]interface{}** | The telephone number advanced setting of voip device. | [optional] 
 **Type** | Pointer to **string** | The type of voip device. | [optional] 
-**VoipDeviceApConfiguration** | Pointer to [**VoipDeviceApConfigurationOpenApiVO**](VoipDeviceApConfigurationOpenApiVO.md) |  | [optional] 
-**VoipDeviceOsgConfiguration** | Pointer to [**VoipDeviceOsgConfigurationOpenApiVO**](VoipDeviceOsgConfigurationOpenApiVO.md) |  | [optional] 
+**VoipDeviceApConfiguration** | Pointer to [**VoipDeviceApConfigurationOpenApiVO**](VoipDeviceApConfigurationOpenApiVO.md) | The configuration of voip device. | [optional] 
+**VoipDeviceOsgConfiguration** | Pointer to [**VoipDeviceOsgConfigurationOpenApiVO**](VoipDeviceOsgConfigurationOpenApiVO.md) | The configuration of voip device. | [optional] 
 **VoipVlanIp** | Pointer to **string** | IP address of VoIP VLAN. | [optional] 
 **WirelessLinked** | **bool** | Whether to enable wireless linked. | 
 

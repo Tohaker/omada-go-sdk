@@ -23,7 +23,7 @@ type Message struct {
 	Content *string `json:"content,omitempty"`
 	// Item ID.
 	Id *int32 `json:"id,omitempty"`
-	// Time.
+	// Time, unit:second.
 	Time *int64 `json:"time,omitempty"`
 }
 

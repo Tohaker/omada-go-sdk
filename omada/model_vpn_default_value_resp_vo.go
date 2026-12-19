@@ -23,7 +23,7 @@ type VpnDefaultValueRespVO struct {
 	Port *int32 `json:"port,omitempty"`
 	// Default tunnel IP for Wire Guard.
 	TunnelIp *string `json:"tunnelIp,omitempty"`
-	// Default VPN name for each VPN type.
+	// Default VPN name of each VPN type. The map key is the VPN type, and the map value is the default VPN name.
 	VpnName *map[string]string `json:"vpnName,omitempty"`
 }
 

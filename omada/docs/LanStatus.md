@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **ClientNum** | Pointer to **int32** | Lan client num | [optional] 
 **Ip** | Pointer to **string** | Ip | [optional] 
 **LanName** | Pointer to **string** | Lan name | [optional] 
-**LanPortIpv6Config** | Pointer to [**OsgLanPortIpv6ConfigVO**](OsgLanPortIpv6ConfigVO.md) |  | [optional] 
+**LanPortIpv6Config** | Pointer to [**OsgLanPortIpv6ConfigVO**](OsgLanPortIpv6ConfigVO.md) | Lan ipv6 config | [optional] 
 **Rx** | Pointer to **int64** | Lan rx | [optional] 
 **Tx** | Pointer to **int64** | Lan tx | [optional] 
 **Vlan** | Pointer to **int32** | vlan | [optional] 

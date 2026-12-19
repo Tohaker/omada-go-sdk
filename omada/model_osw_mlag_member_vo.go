@@ -17,10 +17,11 @@ import (
 // checks if the OswMlagMemberVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswMlagMemberVO{}
 
-// OswMlagMemberVO M-LAG Group member list
+// OswMlagMemberVO struct for OswMlagMemberVO
 type OswMlagMemberVO struct {
 	// whether to active the device(cloud base exclusive).
 	Active *bool `json:"active,omitempty"`
+	// Whether the device is added offline in advance.
 	AddedInAdvanced *bool `json:"addedInAdvanced,omitempty"`
 	// Category of license.
 	Category *string `json:"category,omitempty"`
@@ -48,7 +49,7 @@ type OswMlagMemberVO struct {
 	DadStatus *int32 `json:"dadStatus,omitempty"`
 	// Device type, 1: Gateway; 2: Switch; 3: Ap.
 	DeviceType *int32 `json:"deviceType,omitempty"`
-	// Expire timestamp of license(cloud base exclusive).
+	// Expire timestamp of license(cloud base exclusive). Unit: millisecond.
 	DueTime *int64 `json:"dueTime,omitempty"`
 	// Milliseconds from the current moment to the expiration time(cloud base exclusive)
 	DueTimeLeft *int64 `json:"dueTimeLeft,omitempty"`
@@ -61,11 +62,11 @@ type OswMlagMemberVO struct {
 	// Version of hardware,for example 1.0.
 	HwVersion *string `json:"hwVersion,omitempty"`
 	// Whether the device is in white list.
-	InWhiteList *bool `json:"inWhiteList,omitempty"`
+	InWhitelist *bool `json:"inWhitelist,omitempty"`
 	// IP
 	Ip *string `json:"ip,omitempty"`
 	// Device IPv6 list.
-	Ipv6 []string `json:"ipv6,omitempty"`
+	Ipv6List []string `json:"ipv6List,omitempty"`
 	// Keep Alive status should be a value as follows: 0: HEARTBEAT_MISSED; 1: HEARTBEAT_NORMAL.
 	KaStatus *int32 `json:"kaStatus,omitempty"`
 	// License status(cloud base exclusive).LicenseStatus should be a value as follows: 0:unActive 1:Unbind 2:Expired 3:active.
@@ -803,36 +804,36 @@ func (o *OswMlagMemberVO) SetHwVersion(v string) {
 	o.HwVersion = &v
 }
 
-// GetInWhiteList returns the InWhiteList field value if set, zero value otherwise.
-func (o *OswMlagMemberVO) GetInWhiteList() bool {
-	if o == nil || IsNil(o.InWhiteList) {
+// GetInWhitelist returns the InWhitelist field value if set, zero value otherwise.
+func (o *OswMlagMemberVO) GetInWhitelist() bool {
+	if o == nil || IsNil(o.InWhitelist) {
 		var ret bool
 		return ret
 	}
-	return *o.InWhiteList
+	return *o.InWhitelist
 }
 
-// GetInWhiteListOk returns a tuple with the InWhiteList field value if set, nil otherwise
+// GetInWhitelistOk returns a tuple with the InWhitelist field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *OswMlagMemberVO) GetInWhiteListOk() (*bool, bool) {
-	if o == nil || IsNil(o.InWhiteList) {
+func (o *OswMlagMemberVO) GetInWhitelistOk() (*bool, bool) {
+	if o == nil || IsNil(o.InWhitelist) {
 		return nil, false
 	}
-	return o.InWhiteList, true
+	return o.InWhitelist, true
 }
 
-// HasInWhiteList returns a boolean if a field has been set.
-func (o *OswMlagMemberVO) HasInWhiteList() bool {
-	if o != nil && !IsNil(o.InWhiteList) {
+// HasInWhitelist returns a boolean if a field has been set.
+func (o *OswMlagMemberVO) HasInWhitelist() bool {
+	if o != nil && !IsNil(o.InWhitelist) {
 		return true
 	}
 
 	return false
 }
 
-// SetInWhiteList gets a reference to the given bool and assigns it to the InWhiteList field.
-func (o *OswMlagMemberVO) SetInWhiteList(v bool) {
-	o.InWhiteList = &v
+// SetInWhitelist gets a reference to the given bool and assigns it to the InWhitelist field.
+func (o *OswMlagMemberVO) SetInWhitelist(v bool) {
+	o.InWhitelist = &v
 }
 
 // GetIp returns the Ip field value if set, zero value otherwise.
@@ -867,36 +868,36 @@ func (o *OswMlagMemberVO) SetIp(v string) {
 	o.Ip = &v
 }
 
-// GetIpv6 returns the Ipv6 field value if set, zero value otherwise.
-func (o *OswMlagMemberVO) GetIpv6() []string {
-	if o == nil || IsNil(o.Ipv6) {
+// GetIpv6List returns the Ipv6List field value if set, zero value otherwise.
+func (o *OswMlagMemberVO) GetIpv6List() []string {
+	if o == nil || IsNil(o.Ipv6List) {
 		var ret []string
 		return ret
 	}
-	return o.Ipv6
+	return o.Ipv6List
 }
 
-// GetIpv6Ok returns a tuple with the Ipv6 field value if set, nil otherwise
+// GetIpv6ListOk returns a tuple with the Ipv6List field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *OswMlagMemberVO) GetIpv6Ok() ([]string, bool) {
-	if o == nil || IsNil(o.Ipv6) {
+func (o *OswMlagMemberVO) GetIpv6ListOk() ([]string, bool) {
+	if o == nil || IsNil(o.Ipv6List) {
 		return nil, false
 	}
-	return o.Ipv6, true
+	return o.Ipv6List, true
 }
 
-// HasIpv6 returns a boolean if a field has been set.
-func (o *OswMlagMemberVO) HasIpv6() bool {
-	if o != nil && !IsNil(o.Ipv6) {
+// HasIpv6List returns a boolean if a field has been set.
+func (o *OswMlagMemberVO) HasIpv6List() bool {
+	if o != nil && !IsNil(o.Ipv6List) {
 		return true
 	}
 
 	return false
 }
 
-// SetIpv6 gets a reference to the given []string and assigns it to the Ipv6 field.
-func (o *OswMlagMemberVO) SetIpv6(v []string) {
-	o.Ipv6 = v
+// SetIpv6List gets a reference to the given []string and assigns it to the Ipv6List field.
+func (o *OswMlagMemberVO) SetIpv6List(v []string) {
+	o.Ipv6List = v
 }
 
 // GetKaStatus returns the KaStatus field value if set, zero value otherwise.
@@ -1708,14 +1709,14 @@ func (o OswMlagMemberVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.HwVersion) {
 		toSerialize["hwVersion"] = o.HwVersion
 	}
-	if !IsNil(o.InWhiteList) {
-		toSerialize["inWhiteList"] = o.InWhiteList
+	if !IsNil(o.InWhitelist) {
+		toSerialize["inWhitelist"] = o.InWhitelist
 	}
 	if !IsNil(o.Ip) {
 		toSerialize["ip"] = o.Ip
 	}
-	if !IsNil(o.Ipv6) {
-		toSerialize["ipv6"] = o.Ipv6
+	if !IsNil(o.Ipv6List) {
+		toSerialize["ipv6List"] = o.Ipv6List
 	}
 	if !IsNil(o.KaStatus) {
 		toSerialize["kaStatus"] = o.KaStatus

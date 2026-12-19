@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AirtimeFairness** | Pointer to [**AirtimeFairnessSettingVO**](AirtimeFairnessSettingVO.md) |  | [optional] 
-**BeaconControl** | Pointer to [**BeaconControlVO**](BeaconControlVO.md) |  | [optional] 
+**AirtimeFairness** | Pointer to [**AirtimeFairnessSettingVO**](AirtimeFairnessSettingVO.md) | Site airtimeFairness. | [optional] 
+**BeaconControl** | Pointer to [**BeaconControlVO**](BeaconControlVO.md) | Site beacon control. | [optional] 
 
 ## Methods
 

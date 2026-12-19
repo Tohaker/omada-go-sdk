@@ -17,10 +17,14 @@ import (
 // checks if the HealthStatisticsScoreVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &HealthStatisticsScoreVO{}
 
-// HealthStatisticsScoreVO Client health score detail
+// HealthStatisticsScoreVO struct for HealthStatisticsScoreVO
 type HealthStatisticsScoreVO struct {
 	// The number of average level device or client, whose health score is between 4 and 7
 	AverageCount *int32 `json:"averageCount,omitempty"`
+	// The number of calculating level device or client, whose health score is -4
+	CalculatingCount *int32 `json:"calculatingCount,omitempty"`
+	// The number of disconnected level device or client, whose health score is -3
+	DisconnectedCount *int32 `json:"disconnectedCount,omitempty"`
 	// The number of good level device or client, whose health score is between 8 and 10
 	GoodCount *int32 `json:"goodCount,omitempty"`
 	// The number of noData level device or client, whose health score is 0
@@ -76,6 +80,70 @@ func (o *HealthStatisticsScoreVO) HasAverageCount() bool {
 // SetAverageCount gets a reference to the given int32 and assigns it to the AverageCount field.
 func (o *HealthStatisticsScoreVO) SetAverageCount(v int32) {
 	o.AverageCount = &v
+}
+
+// GetCalculatingCount returns the CalculatingCount field value if set, zero value otherwise.
+func (o *HealthStatisticsScoreVO) GetCalculatingCount() int32 {
+	if o == nil || IsNil(o.CalculatingCount) {
+		var ret int32
+		return ret
+	}
+	return *o.CalculatingCount
+}
+
+// GetCalculatingCountOk returns a tuple with the CalculatingCount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *HealthStatisticsScoreVO) GetCalculatingCountOk() (*int32, bool) {
+	if o == nil || IsNil(o.CalculatingCount) {
+		return nil, false
+	}
+	return o.CalculatingCount, true
+}
+
+// HasCalculatingCount returns a boolean if a field has been set.
+func (o *HealthStatisticsScoreVO) HasCalculatingCount() bool {
+	if o != nil && !IsNil(o.CalculatingCount) {
+		return true
+	}
+
+	return false
+}
+
+// SetCalculatingCount gets a reference to the given int32 and assigns it to the CalculatingCount field.
+func (o *HealthStatisticsScoreVO) SetCalculatingCount(v int32) {
+	o.CalculatingCount = &v
+}
+
+// GetDisconnectedCount returns the DisconnectedCount field value if set, zero value otherwise.
+func (o *HealthStatisticsScoreVO) GetDisconnectedCount() int32 {
+	if o == nil || IsNil(o.DisconnectedCount) {
+		var ret int32
+		return ret
+	}
+	return *o.DisconnectedCount
+}
+
+// GetDisconnectedCountOk returns a tuple with the DisconnectedCount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *HealthStatisticsScoreVO) GetDisconnectedCountOk() (*int32, bool) {
+	if o == nil || IsNil(o.DisconnectedCount) {
+		return nil, false
+	}
+	return o.DisconnectedCount, true
+}
+
+// HasDisconnectedCount returns a boolean if a field has been set.
+func (o *HealthStatisticsScoreVO) HasDisconnectedCount() bool {
+	if o != nil && !IsNil(o.DisconnectedCount) {
+		return true
+	}
+
+	return false
+}
+
+// SetDisconnectedCount gets a reference to the given int32 and assigns it to the DisconnectedCount field.
+func (o *HealthStatisticsScoreVO) SetDisconnectedCount(v int32) {
+	o.DisconnectedCount = &v
 }
 
 // GetGoodCount returns the GoodCount field value if set, zero value otherwise.
@@ -186,6 +254,12 @@ func (o HealthStatisticsScoreVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.AverageCount) {
 		toSerialize["averageCount"] = o.AverageCount
+	}
+	if !IsNil(o.CalculatingCount) {
+		toSerialize["calculatingCount"] = o.CalculatingCount
+	}
+	if !IsNil(o.DisconnectedCount) {
+		toSerialize["disconnectedCount"] = o.DisconnectedCount
 	}
 	if !IsNil(o.GoodCount) {
 		toSerialize["goodCount"] = o.GoodCount

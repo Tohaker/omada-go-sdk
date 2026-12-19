@@ -4,12 +4,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AgingTime** | Pointer to **int32** | The system automatically removes a device&#39;s registry entry if no data reports are received within a predefined aging period.&lt;br/&gt;When format &#x3D; 0, The parameter aging time should be within the range of 30-86400.&lt;br/&gt;When format &#x3D; 1, The parameter aging time should be within the range of 1-1440.&lt;br/&gt;When format &#x3D; 2, The parameter aging time should be within the range of 1-24.&lt;br/&gt; | [optional] 
-**ConsoleMode** | Pointer to **int32** | Bluetooth consle mode should be a value as follow:[0:auto, 1:on, 2:off]. | [optional] 
+**AgingTime** | Pointer to **int32** | The system automatically removes a device&#39;s registry entry if no data reports are received within a predefined aging period.&lt;br/&gt;. Unit: second.When format &#x3D; 0, The parameter aging time should be within the range of 30-86400.&lt;br/&gt;When format &#x3D; 1, The parameter aging time should be within the range of 1-1440.&lt;br/&gt;When format &#x3D; 2, The parameter aging time should be within the range of 1-24.&lt;br/&gt; | [optional] 
+**ConsoleMode** | Pointer to **int32** | Bluetooth console mode should be a value as follows:[0:auto, 1:on, 2:off]. | [optional] 
 **Enable** | **bool** | Bluetooth enable. | 
 **Format** | Pointer to **int32** | The parameter [format] should be a value as follows: [0:second 1:minute; 2:hour] | [optional] 
-**Passcode** | Pointer to **string** | Bluetooth consle passcode. | [optional] 
-**Resource** | Pointer to **int32** |  | [optional] 
+**Passcode** | Pointer to **string** | Bluetooth console passcode. | [optional] 
+**Resource** | Pointer to **int32** | Data Source. Resource should be a value as follows: 0: new created; 1: from template; 2: override | [optional] 
 **TransmitPower** | Pointer to **int32** | Broadcast transmission power.&lt;br /&gt;The parameter [transmitPower] should be a value as follows:[-20, -18, -15, -12, -10, -9, -6, -5, -3, 0, 1, 2, 3, 4, 5, 14, 15, 16, 17, 18, 19, 20].(0 by default) | [optional] 
 
 ## Methods

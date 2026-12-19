@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**DeviceKey** | **string** | Device Key. | 
+**DeviceKey** | **string** | Device Key. Required. | 
 
 ## Methods
 

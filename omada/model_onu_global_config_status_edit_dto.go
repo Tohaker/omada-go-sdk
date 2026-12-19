@@ -21,7 +21,7 @@ var _ MappedNullable = &OnuGlobalConfigStatusEditDTO{}
 
 // OnuGlobalConfigStatusEditDTO struct for OnuGlobalConfigStatusEditDTO
 type OnuGlobalConfigStatusEditDTO struct {
-	// Whether to enable ONU isolation,onuIsolation should be a value as follows:ENABLE,DISABLE
+	// Whether to enable ONU isolation,onuIsolation should be a value as follows:ENABLE,DISABLE.
 	OnuIsolation string `json:"onuIsolation"`
 }
 

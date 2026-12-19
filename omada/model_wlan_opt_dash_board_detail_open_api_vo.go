@@ -17,11 +17,15 @@ import (
 // checks if the WlanOptDashBoardDetailOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &WlanOptDashBoardDetailOpenApiVO{}
 
-// WlanOptDashBoardDetailOpenApiVO The RRM 6G radio metrics displayed on the WIFI Dashboard page.
+// WlanOptDashBoardDetailOpenApiVO struct for WlanOptDashBoardDetailOpenApiVO
 type WlanOptDashBoardDetailOpenApiVO struct {
+	// The current detail of ap density displayed on the WIFI Dashboard page.
 	ApDensityCurrentDetail *ApDensityCurrentDetailOpenApiVO `json:"apDensityCurrentDetail,omitempty"`
+	// The trend of ap density displayed on the WIFI Dashboard page.
 	ApDensityTrendDetail *ApDensityTrendDetailOpenApiVO `json:"apDensityTrendDetail,omitempty"`
+	// The current detail of CCI metrics displayed on the WIFI Dashboard page.
 	CciCurrentDetail *CciCurrentDetailOpenApiVO `json:"cciCurrentDetail,omitempty"`
+	// The trend of CCI metrics displayed on the WIFI Dashboard page.
 	CciTrendDetail *CciTrendDetailOpenApiVO `json:"cciTrendDetail,omitempty"`
 }
 

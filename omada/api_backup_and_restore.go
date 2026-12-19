@@ -17,10 +17,41 @@ import (
 	"net/http"
 	"net/url"
 	"strings"
+	"reflect"
 )
 
 
 type BackupAndRestoreAPI interface {
+
+	/*
+	BackupData Backup data
+
+	Backup data. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@return BackupAndRestoreAPIBackupDataRequest
+	*/
+	BackupData(ctx context.Context, omadacId string) BackupAndRestoreAPIBackupDataRequest
+
+	// BackupDataExecute executes the request
+	//  @return OperationResponseBackupFileListVO
+	BackupDataExecute(r BackupAndRestoreAPIBackupDataRequest) (*OperationResponseBackupFileListVO, *http.Response, error)
+
+	/*
+	BackupDataFileServer Backup data to file server
+
+	Backup data to file server.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@return BackupAndRestoreAPIBackupDataFileServerRequest
+	*/
+	BackupDataFileServer(ctx context.Context, omadacId string) BackupAndRestoreAPIBackupDataFileServerRequest
+
+	// BackupDataFileServerExecute executes the request
+	//  @return OperationResponseBackupFileListVO
+	BackupDataFileServerExecute(r BackupAndRestoreAPIBackupDataFileServerRequest) (*OperationResponseBackupFileListVO, *http.Response, error)
 
 	/*
 	BackupFileServer Backup controller config to file server
@@ -38,24 +69,9 @@ type BackupAndRestoreAPI interface {
 	BackupFileServerExecute(r BackupAndRestoreAPIBackupFileServerRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	BackupSelfServer Backup controller config to cloud server
-
-	Backup controller config to cloud server. <br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30301  -  Backing up...<br/>-30304  -  Restoring...<br/>-30309  -  Failed to back up the configurations.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param omadacId Omada ID
-	@return BackupAndRestoreAPIBackupSelfServerRequest
-	*/
-	BackupSelfServer(ctx context.Context, omadacId string) BackupAndRestoreAPIBackupSelfServerRequest
-
-	// BackupSelfServerExecute executes the request
-	//  @return OperationResponseWithoutResult
-	BackupSelfServerExecute(r BackupAndRestoreAPIBackupSelfServerRequest) (*OperationResponseWithoutResult, *http.Response, error)
-
-	/*
 	BackupSitesFileServer Backup multi sites config to file server
 
-	Backup multi sites config to file server. At most 300 sites can backup.<br/><br/>The interface requires one of the permissions: <br/>Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30301  -  Backing up...<br/>-30304  -  Restoring...<br/>-30309  -  Failed to back up the configurations.<br/>-30320  -  Failed to connect to the file server. The file server may not exist or it is temporarily unavailable. Please check the information and your network connection, and try again.
+	Backup multi sites config to file server. At most 300 sites can backup.<br/><br/>The interface requires one of the permissions: <br/>Site Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30301  -  Backing up...<br/>-30304  -  Restoring...<br/>-30309  -  Failed to back up the configurations.<br/>-30320  -  Failed to connect to the file server. The file server may not exist or it is temporarily unavailable. Please check the information and your network connection, and try again.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -70,7 +86,7 @@ type BackupAndRestoreAPI interface {
 	/*
 	BackupSitesSelfServer Backup multi sites config to self server
 
-	Backup multi sites config to self server. At most 300 sites can backup.<br/><br/>The interface requires one of the permissions: <br/>Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30301  -  Backing up...<br/>-30304  -  Restoring...<br/>-30309  -  Failed to back up the configurations.
+	Backup multi sites config to self server. At most 300 sites can backup.<br/><br/>The interface requires one of the permissions: <br/>Site Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30301  -  Backing up...<br/>-30304  -  Restoring...<br/>-30309  -  Failed to back up the configurations.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -83,24 +99,129 @@ type BackupAndRestoreAPI interface {
 	BackupSitesSelfServerExecute(r BackupAndRestoreAPIBackupSitesSelfServerRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	GetBackupResult Get controller backup result
+	CancelBackupData Cancel data backup
 
-	Get controller backup result.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30309  -  Failed to back up the configurations.
+	Cancel data backup.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
-	@return BackupAndRestoreAPIGetBackupResultRequest
+	@return BackupAndRestoreAPICancelBackupDataRequest
 	*/
-	GetBackupResult(ctx context.Context, omadacId string) BackupAndRestoreAPIGetBackupResultRequest
+	CancelBackupData(ctx context.Context, omadacId string) BackupAndRestoreAPICancelBackupDataRequest
 
-	// GetBackupResultExecute executes the request
-	//  @return BackupResultOpenApiVO
-	GetBackupResultExecute(r BackupAndRestoreAPIGetBackupResultRequest) (*BackupResultOpenApiVO, *http.Response, error)
+	// CancelBackupDataExecute executes the request
+	//  @return OperationResponseBackupFileListVO
+	CancelBackupDataExecute(r BackupAndRestoreAPICancelBackupDataRequest) (*OperationResponseBackupFileListVO, *http.Response, error)
+
+	/*
+	CreateCloudBackup Create cloud backup
+
+	Manually create a cloud backup. This interface is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30301  -  Backing up...<br/>-30309  -  Failed to back up the configurations.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@return BackupAndRestoreAPICreateCloudBackupRequest
+	*/
+	CreateCloudBackup(ctx context.Context, omadacId string) BackupAndRestoreAPICreateCloudBackupRequest
+
+	// CreateCloudBackupExecute executes the request
+	//  @return OperationResponseWithoutResult
+	CreateCloudBackupExecute(r BackupAndRestoreAPICreateCloudBackupRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	DeleteBackupFiles Batch delete existing backup files
+
+	Delete backup files by request body.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/>Site Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@return BackupAndRestoreAPIDeleteBackupFilesRequest
+	*/
+	DeleteBackupFiles(ctx context.Context, omadacId string) BackupAndRestoreAPIDeleteBackupFilesRequest
+
+	// DeleteBackupFilesExecute executes the request
+	//  @return OperationResponseWithoutResult
+	DeleteBackupFilesExecute(r BackupAndRestoreAPIDeleteBackupFilesRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	DownloadBackupFile Download backup file
+
+	Download the specified backup file from the aggregated backup file list. For local disk / file server / cloud server sources, the file is returned as a binary stream. For cloud backup source, a JSON envelope is returned whose result contains a time-limited pre-signed downloadUrl and fileName; the client must download the file from downloadUrl directly. Errors are returned as the standard JSON response envelope.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/>Site Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@return BackupAndRestoreAPIDownloadBackupFileRequest
+	*/
+	DownloadBackupFile(ctx context.Context, omadacId string) BackupAndRestoreAPIDownloadBackupFileRequest
+
+	// DownloadBackupFileExecute executes the request
+	//  @return CloudBackupDownloadUrlOpenApiVO
+	DownloadBackupFileExecute(r BackupAndRestoreAPIDownloadBackupFileRequest) (*CloudBackupDownloadUrlOpenApiVO, *http.Response, error)
+
+	/*
+	ExecuteCloudBackupRestore Execute cloud backup restore
+
+	Start the restore process<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30304  -  Restoring...<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@return BackupAndRestoreAPIExecuteCloudBackupRestoreRequest
+	*/
+	ExecuteCloudBackupRestore(ctx context.Context, omadacId string) BackupAndRestoreAPIExecuteCloudBackupRestoreRequest
+
+	// ExecuteCloudBackupRestoreExecute executes the request
+	//  @return OperationResponseWithoutResult
+	ExecuteCloudBackupRestoreExecute(r BackupAndRestoreAPIExecuteCloudBackupRestoreRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	GetControllerBackupResult Get controller backup result V2
+
+	Get controller backup result. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30309  -  Failed to back up the configurations.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@return BackupAndRestoreAPIGetControllerBackupResultRequest
+	*/
+	GetControllerBackupResult(ctx context.Context, omadacId string) BackupAndRestoreAPIGetControllerBackupResultRequest
+
+	// GetControllerBackupResultExecute executes the request
+	//  @return OperationResponseBackupResultOpenApiV2VO
+	GetControllerBackupResultExecute(r BackupAndRestoreAPIGetControllerBackupResultRequest) (*OperationResponseBackupResultOpenApiV2VO, *http.Response, error)
+
+	/*
+	GetLocalDiskBackupFileList Get controller backup file list in local disk
+
+	Get controller backup file list in local disk, including manual backup files and auto backup files in the default auto backup directory and USB storage. Only supported by Local Controller.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@return BackupAndRestoreAPIGetLocalDiskBackupFileListRequest
+	*/
+	GetLocalDiskBackupFileList(ctx context.Context, omadacId string) BackupAndRestoreAPIGetLocalDiskBackupFileListRequest
+
+	// GetLocalDiskBackupFileListExecute executes the request
+	//  @return OperationResponseLocalBackupFileListOpenApiVO
+	GetLocalDiskBackupFileListExecute(r BackupAndRestoreAPIGetLocalDiskBackupFileListRequest) (*OperationResponseLocalBackupFileListOpenApiVO, *http.Response, error)
+
+	/*
+	GetManualBackupFileList Get manual backup file list of controller level
+
+	Get manual backup file list of controller level. The files may come from local disk, file server or cloud server.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@return BackupAndRestoreAPIGetManualBackupFileListRequest
+	*/
+	GetManualBackupFileList(ctx context.Context, omadacId string) BackupAndRestoreAPIGetManualBackupFileListRequest
+
+	// GetManualBackupFileListExecute executes the request
+	//  @return OperationResponseGridVOBackupFileInfoOpenApiVO
+	GetManualBackupFileListExecute(r BackupAndRestoreAPIGetManualBackupFileListRequest) (*OperationResponseGridVOBackupFileInfoOpenApiVO, *http.Response, error)
 
 	/*
 	GetRestoreResult Get controller restore result
 
-	Get controller restore result.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/>Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30303  -  Failed to restore because the file is incompatible.<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.<br/>-30307  -  Invalid configuration file. Please select the configuration file of the same integrated gateway model.<br/>-30317  -  Cannot restore a site-level backup file into the controller. Please go to global Dashboard > Site List to import<br/>-30318  -  Invalid file. To restore controller data, please go to Settings > Maintenance > Backup & Restore.<br/>-30319  -  Failed to restore due to database anomaly, please try again later.<br/>-30326  -  The devices in the customer configuration file are duplicate with the adopted devices and cannot be imported.
+	Get controller restore result.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/>Site Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30303  -  Failed to restore because the file is incompatible.<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.<br/>-30307  -  Invalid configuration file. Please select the configuration file of the same integrated router model.<br/>-30317  -  Invalid controller data file. Note: For the site data file, you can import data at Dashboard > Site List.<br/>-30318  -  Invalid site data file. Note: For the controller data file, you can restore data at Settings > Maintenance > Backup & Restore.<br/>-30319  -  Failed to restore due to database anomaly, please try again later.<br/>-30326  -  The devices in the customer configuration file are duplicate with the adopted devices and cannot be imported.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -109,8 +230,23 @@ type BackupAndRestoreAPI interface {
 	GetRestoreResult(ctx context.Context, omadacId string) BackupAndRestoreAPIGetRestoreResultRequest
 
 	// GetRestoreResultExecute executes the request
-	//  @return RestoreResultVO
-	GetRestoreResultExecute(r BackupAndRestoreAPIGetRestoreResultRequest) (*RestoreResultVO, *http.Response, error)
+	//  @return OperationResponseRestoreResultVO
+	GetRestoreResultExecute(r BackupAndRestoreAPIGetRestoreResultRequest) (*OperationResponseRestoreResultVO, *http.Response, error)
+
+	/*
+	GetScheduledBackupFileList Get scheduled backup file list of controller level
+
+	Get scheduled task backup file list of controller level. The files may come from local disk, file server or cloud server.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@return BackupAndRestoreAPIGetScheduledBackupFileListRequest
+	*/
+	GetScheduledBackupFileList(ctx context.Context, omadacId string) BackupAndRestoreAPIGetScheduledBackupFileListRequest
+
+	// GetScheduledBackupFileListExecute executes the request
+	//  @return OperationResponseGridVOBackupFileInfoOpenApiVO
+	GetScheduledBackupFileListExecute(r BackupAndRestoreAPIGetScheduledBackupFileListRequest) (*OperationResponseGridVOBackupFileInfoOpenApiVO, *http.Response, error)
 
 	/*
 	GetSelfServerFileList Get controller backup file list in self server
@@ -124,13 +260,13 @@ type BackupAndRestoreAPI interface {
 	GetSelfServerFileList(ctx context.Context, omadacId string) BackupAndRestoreAPIGetSelfServerFileListRequest
 
 	// GetSelfServerFileListExecute executes the request
-	//  @return BackupFileListVO
-	GetSelfServerFileListExecute(r BackupAndRestoreAPIGetSelfServerFileListRequest) (*BackupFileListVO, *http.Response, error)
+	//  @return OperationResponseBackupFileListVO
+	GetSelfServerFileListExecute(r BackupAndRestoreAPIGetSelfServerFileListRequest) (*OperationResponseBackupFileListVO, *http.Response, error)
 
 	/*
 	GetSelfServerSiteFileList Get site backup file list in self server
 
-	Get site backup file list in self server.<br/><br/>The interface requires one of the permissions: <br/>Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
+	Get site backup file list in self server.<br/><br/>The interface requires one of the permissions: <br/>Site Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -140,13 +276,13 @@ type BackupAndRestoreAPI interface {
 	GetSelfServerSiteFileList(ctx context.Context, omadacId string, siteId string) BackupAndRestoreAPIGetSelfServerSiteFileListRequest
 
 	// GetSelfServerSiteFileListExecute executes the request
-	//  @return BackupFileListVO
-	GetSelfServerSiteFileListExecute(r BackupAndRestoreAPIGetSelfServerSiteFileListRequest) (*BackupFileListVO, *http.Response, error)
+	//  @return OperationResponseBackupFileListVO
+	GetSelfServerSiteFileListExecute(r BackupAndRestoreAPIGetSelfServerSiteFileListRequest) (*OperationResponseBackupFileListVO, *http.Response, error)
 
 	/*
 	GetSiteBackupResult Get site backup result
 
-	Get site backup result.<br/><br/>The interface requires one of the permissions: <br/>Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30309  -  Failed to back up the configurations.
+	Get site backup result.<br/><br/>The interface requires one of the permissions: <br/>Site Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30309  -  Failed to back up the configurations.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -156,8 +292,54 @@ type BackupAndRestoreAPI interface {
 	GetSiteBackupResult(ctx context.Context, omadacId string, siteId string) BackupAndRestoreAPIGetSiteBackupResultRequest
 
 	// GetSiteBackupResultExecute executes the request
-	//  @return BackupResultOpenApiVO
-	GetSiteBackupResultExecute(r BackupAndRestoreAPIGetSiteBackupResultRequest) (*BackupResultOpenApiVO, *http.Response, error)
+	//  @return OperationResponseBackupResultOpenApiVO
+	GetSiteBackupResultExecute(r BackupAndRestoreAPIGetSiteBackupResultRequest) (*OperationResponseBackupResultOpenApiVO, *http.Response, error)
+
+	/*
+	GetSiteManualBackupFileList Get manual backup file list of site level
+
+	Get manual backup file list of site level. The files may come from local disk and file server.<br/><br/>The interface requires one of the permissions: <br/>Site Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return BackupAndRestoreAPIGetSiteManualBackupFileListRequest
+	*/
+	GetSiteManualBackupFileList(ctx context.Context, omadacId string, siteId string) BackupAndRestoreAPIGetSiteManualBackupFileListRequest
+
+	// GetSiteManualBackupFileListExecute executes the request
+	//  @return OperationResponseGridVOBackupFileInfoOpenApiVO
+	GetSiteManualBackupFileListExecute(r BackupAndRestoreAPIGetSiteManualBackupFileListRequest) (*OperationResponseGridVOBackupFileInfoOpenApiVO, *http.Response, error)
+
+	/*
+	ListCloudBackups List cloud backups
+
+	List all cloud backups for the controller<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@return BackupAndRestoreAPIListCloudBackupsRequest
+	*/
+	ListCloudBackups(ctx context.Context, omadacId string) BackupAndRestoreAPIListCloudBackupsRequest
+
+	// ListCloudBackupsExecute executes the request
+	//  @return OperationResponseCloudBackupFileListOpenApiVO
+	ListCloudBackupsExecute(r BackupAndRestoreAPIListCloudBackupsRequest) (*OperationResponseCloudBackupFileListOpenApiVO, *http.Response, error)
+
+	/*
+	RestoreBackupFile Restore backup file
+
+	Restore the specified backup file from the aggregated backup file list. The file may come from local disk, file server or cloud server.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@return BackupAndRestoreAPIRestoreBackupFileRequest
+	*/
+	RestoreBackupFile(ctx context.Context, omadacId string) BackupAndRestoreAPIRestoreBackupFileRequest
+
+	// RestoreBackupFileExecute executes the request
+	//  @return OperationResponseWithoutResult
+	RestoreBackupFileExecute(r BackupAndRestoreAPIRestoreBackupFileRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	RestoreFileServer Restore controller config from file server
@@ -175,24 +357,40 @@ type BackupAndRestoreAPI interface {
 	RestoreFileServerExecute(r BackupAndRestoreAPIRestoreFileServerRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	RestoreSelfServer Restore controller config from cloud server
+	RestoreLocalDiskBackupFile Restore controller config from local disk
 
-	Restore controller config from cloud server.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30304  -  Restoring...<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.
+	Restore controller config from a backup file returned by the local disk backup file list. Only supported by Local Controller.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30304  -  Restoring...<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.<br/>-30339  -  The backup file does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
-	@return BackupAndRestoreAPIRestoreSelfServerRequest
+	@return BackupAndRestoreAPIRestoreLocalDiskBackupFileRequest
 	*/
-	RestoreSelfServer(ctx context.Context, omadacId string) BackupAndRestoreAPIRestoreSelfServerRequest
+	RestoreLocalDiskBackupFile(ctx context.Context, omadacId string) BackupAndRestoreAPIRestoreLocalDiskBackupFileRequest
 
-	// RestoreSelfServerExecute executes the request
+	// RestoreLocalDiskBackupFileExecute executes the request
 	//  @return OperationResponseWithoutResult
-	RestoreSelfServerExecute(r BackupAndRestoreAPIRestoreSelfServerRequest) (*OperationResponseWithoutResult, *http.Response, error)
+	RestoreLocalDiskBackupFileExecute(r BackupAndRestoreAPIRestoreLocalDiskBackupFileRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	RestoreSiteBackupFile Restore backup file of site
+
+	Restore the backup file to site. The file may come from local disk or file server.<br/><br/>The interface requires one of the permissions: <br/>Site Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return BackupAndRestoreAPIRestoreSiteBackupFileRequest
+	*/
+	RestoreSiteBackupFile(ctx context.Context, omadacId string, siteId string) BackupAndRestoreAPIRestoreSiteBackupFileRequest
+
+	// RestoreSiteBackupFileExecute executes the request
+	//  @return OperationResponseWithoutResult
+	RestoreSiteBackupFileExecute(r BackupAndRestoreAPIRestoreSiteBackupFileRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	RestoreSitesFileServer Restore multi sites config from file server
 
-	Restore multi sites config from file server. At most 300 sites can be restored.<br/><br/>The interface requires one of the permissions: <br/>Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30304  -  Restoring...<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.<br/>-30320  -  Failed to connect to the file server. The file server may not exist or it is temporarily unavailable. Please check the information and your network connection, and try again.
+	Restore multi sites config from file server. At most 300 sites can be restored.<br/><br/>The interface requires one of the permissions: <br/>Site Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30304  -  Restoring...<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.<br/>-30320  -  Failed to connect to the file server. The file server may not exist or it is temporarily unavailable. Please check the information and your network connection, and try again.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -207,7 +405,7 @@ type BackupAndRestoreAPI interface {
 	/*
 	RestoreSitesSelfServer Restore multi sites config from self server
 
-	Restore multi sites config from self server. At most 300 sites can be restored.<br/><br/>The interface requires one of the permissions: <br/>Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30304  -  Restoring...<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.
+	Restore multi sites config from self server. At most 300 sites can be restored.<br/><br/>The interface requires one of the permissions: <br/>Site Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30304  -  Restoring...<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -222,6 +420,283 @@ type BackupAndRestoreAPI interface {
 
 // BackupAndRestoreAPIService BackupAndRestoreAPI service
 type BackupAndRestoreAPIService service
+
+type BackupAndRestoreAPIBackupDataRequest struct {
+	ctx context.Context
+	ApiService BackupAndRestoreAPI
+	omadacId string
+	retention *int32
+	dataSheets *[]string
+}
+
+// Backup data retention, values are as follows: 0 :no limit others:7，30，60，90，180，365 
+func (r BackupAndRestoreAPIBackupDataRequest) Retention(retention int32) BackupAndRestoreAPIBackupDataRequest {
+	r.retention = &retention
+	return r
+}
+
+// Data to backup, values are as follows: knowClient,omadaLog, auditLog
+func (r BackupAndRestoreAPIBackupDataRequest) DataSheets(dataSheets []string) BackupAndRestoreAPIBackupDataRequest {
+	r.dataSheets = &dataSheets
+	return r
+}
+
+func (r BackupAndRestoreAPIBackupDataRequest) Execute() (*OperationResponseBackupFileListVO, *http.Response, error) {
+	return r.ApiService.BackupDataExecute(r)
+}
+
+/*
+BackupData Backup data
+
+Backup data. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @return BackupAndRestoreAPIBackupDataRequest
+*/
+func (a *BackupAndRestoreAPIService) BackupData(ctx context.Context, omadacId string) BackupAndRestoreAPIBackupDataRequest {
+	return BackupAndRestoreAPIBackupDataRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseBackupFileListVO
+func (a *BackupAndRestoreAPIService) BackupDataExecute(r BackupAndRestoreAPIBackupDataRequest) (*OperationResponseBackupFileListVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseBackupFileListVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BackupAndRestoreAPIService.BackupData")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/files/maintenance/backup-data"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.retention == nil {
+		return localVarReturnValue, nil, reportError("retention is required and must be specified")
+	}
+	if r.dataSheets == nil {
+		return localVarReturnValue, nil, reportError("dataSheets is required and must be specified")
+	}
+
+	parameterAddToHeaderOrQuery(localVarQueryParams, "retention", r.retention, "form", "")
+	{
+		t := *r.dataSheets
+		if reflect.TypeOf(t).Kind() == reflect.Slice {
+			s := reflect.ValueOf(t)
+			for i := 0; i < s.Len(); i++ {
+				parameterAddToHeaderOrQuery(localVarQueryParams, "dataSheets", s.Index(i).Interface(), "form", "multi")
+			}
+		} else {
+			parameterAddToHeaderOrQuery(localVarQueryParams, "dataSheets", t, "form", "multi")
+		}
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type BackupAndRestoreAPIBackupDataFileServerRequest struct {
+	ctx context.Context
+	ApiService BackupAndRestoreAPI
+	omadacId string
+	backupDataFileServerOpenApiVO *BackupDataFileServerOpenApiVO
+}
+
+func (r BackupAndRestoreAPIBackupDataFileServerRequest) BackupDataFileServerOpenApiVO(backupDataFileServerOpenApiVO BackupDataFileServerOpenApiVO) BackupAndRestoreAPIBackupDataFileServerRequest {
+	r.backupDataFileServerOpenApiVO = &backupDataFileServerOpenApiVO
+	return r
+}
+
+func (r BackupAndRestoreAPIBackupDataFileServerRequest) Execute() (*OperationResponseBackupFileListVO, *http.Response, error) {
+	return r.ApiService.BackupDataFileServerExecute(r)
+}
+
+/*
+BackupDataFileServer Backup data to file server
+
+Backup data to file server.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @return BackupAndRestoreAPIBackupDataFileServerRequest
+*/
+func (a *BackupAndRestoreAPIService) BackupDataFileServer(ctx context.Context, omadacId string) BackupAndRestoreAPIBackupDataFileServerRequest {
+	return BackupAndRestoreAPIBackupDataFileServerRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseBackupFileListVO
+func (a *BackupAndRestoreAPIService) BackupDataFileServerExecute(r BackupAndRestoreAPIBackupDataFileServerRequest) (*OperationResponseBackupFileListVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseBackupFileListVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BackupAndRestoreAPIService.BackupDataFileServer")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/maintenance/fileserver/backup-data"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.backupDataFileServerOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("backupDataFileServerOpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.backupDataFileServerOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
 
 type BackupAndRestoreAPIBackupFileServerRequest struct {
 	ctx context.Context
@@ -351,134 +826,6 @@ func (a *BackupAndRestoreAPIService) BackupFileServerExecute(r BackupAndRestoreA
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type BackupAndRestoreAPIBackupSelfServerRequest struct {
-	ctx context.Context
-	ApiService BackupAndRestoreAPI
-	omadacId string
-	selfGlobalBackupVO *SelfGlobalBackupVO
-}
-
-func (r BackupAndRestoreAPIBackupSelfServerRequest) SelfGlobalBackupVO(selfGlobalBackupVO SelfGlobalBackupVO) BackupAndRestoreAPIBackupSelfServerRequest {
-	r.selfGlobalBackupVO = &selfGlobalBackupVO
-	return r
-}
-
-func (r BackupAndRestoreAPIBackupSelfServerRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.BackupSelfServerExecute(r)
-}
-
-/*
-BackupSelfServer Backup controller config to cloud server
-
-Backup controller config to cloud server. <br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30301  -  Backing up...<br/>-30304  -  Restoring...<br/>-30309  -  Failed to back up the configurations.
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param omadacId Omada ID
- @return BackupAndRestoreAPIBackupSelfServerRequest
-*/
-func (a *BackupAndRestoreAPIService) BackupSelfServer(ctx context.Context, omadacId string) BackupAndRestoreAPIBackupSelfServerRequest {
-	return BackupAndRestoreAPIBackupSelfServerRequest{
-		ApiService: a,
-		ctx: ctx,
-		omadacId: omadacId,
-	}
-}
-
-// Execute executes the request
-//  @return OperationResponseWithoutResult
-func (a *BackupAndRestoreAPIService) BackupSelfServerExecute(r BackupAndRestoreAPIBackupSelfServerRequest) (*OperationResponseWithoutResult, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OperationResponseWithoutResult
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BackupAndRestoreAPIService.BackupSelfServer")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/maintenance/backup/self-server"
-	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.selfGlobalBackupVO == nil {
-		return localVarReturnValue, nil, reportError("selfGlobalBackupVO is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.selfGlobalBackupVO
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
 type BackupAndRestoreAPIBackupSitesFileServerRequest struct {
 	ctx context.Context
 	ApiService BackupAndRestoreAPI
@@ -498,7 +845,7 @@ func (r BackupAndRestoreAPIBackupSitesFileServerRequest) Execute() (*OperationRe
 /*
 BackupSitesFileServer Backup multi sites config to file server
 
-Backup multi sites config to file server. At most 300 sites can backup.<br/><br/>The interface requires one of the permissions: <br/>Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30301  -  Backing up...<br/>-30304  -  Restoring...<br/>-30309  -  Failed to back up the configurations.<br/>-30320  -  Failed to connect to the file server. The file server may not exist or it is temporarily unavailable. Please check the information and your network connection, and try again.
+Backup multi sites config to file server. At most 300 sites can backup.<br/><br/>The interface requires one of the permissions: <br/>Site Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30301  -  Backing up...<br/>-30304  -  Restoring...<br/>-30309  -  Failed to back up the configurations.<br/>-30320  -  Failed to connect to the file server. The file server may not exist or it is temporarily unavailable. Please check the information and your network connection, and try again.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -626,7 +973,7 @@ func (r BackupAndRestoreAPIBackupSitesSelfServerRequest) Execute() (*OperationRe
 /*
 BackupSitesSelfServer Backup multi sites config to self server
 
-Backup multi sites config to self server. At most 300 sites can backup.<br/><br/>The interface requires one of the permissions: <br/>Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30301  -  Backing up...<br/>-30304  -  Restoring...<br/>-30309  -  Failed to back up the configurations.
+Backup multi sites config to self server. At most 300 sites can backup.<br/><br/>The interface requires one of the permissions: <br/>Site Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30301  -  Backing up...<br/>-30304  -  Restoring...<br/>-30309  -  Failed to back up the configurations.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -735,27 +1082,27 @@ func (a *BackupAndRestoreAPIService) BackupSitesSelfServerExecute(r BackupAndRes
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type BackupAndRestoreAPIGetBackupResultRequest struct {
+type BackupAndRestoreAPICancelBackupDataRequest struct {
 	ctx context.Context
 	ApiService BackupAndRestoreAPI
 	omadacId string
 }
 
-func (r BackupAndRestoreAPIGetBackupResultRequest) Execute() (*BackupResultOpenApiVO, *http.Response, error) {
-	return r.ApiService.GetBackupResultExecute(r)
+func (r BackupAndRestoreAPICancelBackupDataRequest) Execute() (*OperationResponseBackupFileListVO, *http.Response, error) {
+	return r.ApiService.CancelBackupDataExecute(r)
 }
 
 /*
-GetBackupResult Get controller backup result
+CancelBackupData Cancel data backup
 
-Get controller backup result.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30309  -  Failed to back up the configurations.
+Cancel data backup.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
- @return BackupAndRestoreAPIGetBackupResultRequest
+ @return BackupAndRestoreAPICancelBackupDataRequest
 */
-func (a *BackupAndRestoreAPIService) GetBackupResult(ctx context.Context, omadacId string) BackupAndRestoreAPIGetBackupResultRequest {
-	return BackupAndRestoreAPIGetBackupResultRequest{
+func (a *BackupAndRestoreAPIService) CancelBackupData(ctx context.Context, omadacId string) BackupAndRestoreAPICancelBackupDataRequest {
+	return BackupAndRestoreAPICancelBackupDataRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -763,21 +1110,21 @@ func (a *BackupAndRestoreAPIService) GetBackupResult(ctx context.Context, omadac
 }
 
 // Execute executes the request
-//  @return BackupResultOpenApiVO
-func (a *BackupAndRestoreAPIService) GetBackupResultExecute(r BackupAndRestoreAPIGetBackupResultRequest) (*BackupResultOpenApiVO, *http.Response, error) {
+//  @return OperationResponseBackupFileListVO
+func (a *BackupAndRestoreAPIService) CancelBackupDataExecute(r BackupAndRestoreAPICancelBackupDataRequest) (*OperationResponseBackupFileListVO, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
+		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *BackupResultOpenApiVO
+		localVarReturnValue  *OperationResponseBackupFileListVO
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BackupAndRestoreAPIService.GetBackupResult")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BackupAndRestoreAPIService.CancelBackupData")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/maintenance/backup/result"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/maintenance/backup-data/cancel"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -852,20 +1199,952 @@ func (a *BackupAndRestoreAPIService) GetBackupResultExecute(r BackupAndRestoreAP
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type BackupAndRestoreAPICreateCloudBackupRequest struct {
+	ctx context.Context
+	ApiService BackupAndRestoreAPI
+	omadacId string
+	cloudBackupCreateOpenApiVO *CloudBackupCreateOpenApiVO
+}
+
+func (r BackupAndRestoreAPICreateCloudBackupRequest) CloudBackupCreateOpenApiVO(cloudBackupCreateOpenApiVO CloudBackupCreateOpenApiVO) BackupAndRestoreAPICreateCloudBackupRequest {
+	r.cloudBackupCreateOpenApiVO = &cloudBackupCreateOpenApiVO
+	return r
+}
+
+func (r BackupAndRestoreAPICreateCloudBackupRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.CreateCloudBackupExecute(r)
+}
+
+/*
+CreateCloudBackup Create cloud backup
+
+Manually create a cloud backup. This interface is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30301  -  Backing up...<br/>-30309  -  Failed to back up the configurations.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @return BackupAndRestoreAPICreateCloudBackupRequest
+*/
+func (a *BackupAndRestoreAPIService) CreateCloudBackup(ctx context.Context, omadacId string) BackupAndRestoreAPICreateCloudBackupRequest {
+	return BackupAndRestoreAPICreateCloudBackupRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *BackupAndRestoreAPIService) CreateCloudBackupExecute(r BackupAndRestoreAPICreateCloudBackupRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BackupAndRestoreAPIService.CreateCloudBackup")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/maintenance/cloud-backups"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.cloudBackupCreateOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("cloudBackupCreateOpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.cloudBackupCreateOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type BackupAndRestoreAPIDeleteBackupFilesRequest struct {
+	ctx context.Context
+	ApiService BackupAndRestoreAPI
+	omadacId string
+	backupFileAggregateOpenApiVO *BackupFileAggregateOpenApiVO
+}
+
+func (r BackupAndRestoreAPIDeleteBackupFilesRequest) BackupFileAggregateOpenApiVO(backupFileAggregateOpenApiVO BackupFileAggregateOpenApiVO) BackupAndRestoreAPIDeleteBackupFilesRequest {
+	r.backupFileAggregateOpenApiVO = &backupFileAggregateOpenApiVO
+	return r
+}
+
+func (r BackupAndRestoreAPIDeleteBackupFilesRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.DeleteBackupFilesExecute(r)
+}
+
+/*
+DeleteBackupFiles Batch delete existing backup files
+
+Delete backup files by request body.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/>Site Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @return BackupAndRestoreAPIDeleteBackupFilesRequest
+*/
+func (a *BackupAndRestoreAPIService) DeleteBackupFiles(ctx context.Context, omadacId string) BackupAndRestoreAPIDeleteBackupFilesRequest {
+	return BackupAndRestoreAPIDeleteBackupFilesRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *BackupAndRestoreAPIService) DeleteBackupFilesExecute(r BackupAndRestoreAPIDeleteBackupFilesRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BackupAndRestoreAPIService.DeleteBackupFiles")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/maintenance/server/backup-file/batch-delete"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.backupFileAggregateOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("backupFileAggregateOpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.backupFileAggregateOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type BackupAndRestoreAPIDownloadBackupFileRequest struct {
+	ctx context.Context
+	ApiService BackupAndRestoreAPI
+	omadacId string
+	backupFileAggregateOpenApiVO *BackupFileAggregateOpenApiVO
+}
+
+func (r BackupAndRestoreAPIDownloadBackupFileRequest) BackupFileAggregateOpenApiVO(backupFileAggregateOpenApiVO BackupFileAggregateOpenApiVO) BackupAndRestoreAPIDownloadBackupFileRequest {
+	r.backupFileAggregateOpenApiVO = &backupFileAggregateOpenApiVO
+	return r
+}
+
+func (r BackupAndRestoreAPIDownloadBackupFileRequest) Execute() (*CloudBackupDownloadUrlOpenApiVO, *http.Response, error) {
+	return r.ApiService.DownloadBackupFileExecute(r)
+}
+
+/*
+DownloadBackupFile Download backup file
+
+Download the specified backup file from the aggregated backup file list. For local disk / file server / cloud server sources, the file is returned as a binary stream. For cloud backup source, a JSON envelope is returned whose result contains a time-limited pre-signed downloadUrl and fileName; the client must download the file from downloadUrl directly. Errors are returned as the standard JSON response envelope.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/>Site Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @return BackupAndRestoreAPIDownloadBackupFileRequest
+*/
+func (a *BackupAndRestoreAPIService) DownloadBackupFile(ctx context.Context, omadacId string) BackupAndRestoreAPIDownloadBackupFileRequest {
+	return BackupAndRestoreAPIDownloadBackupFileRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+	}
+}
+
+// Execute executes the request
+//  @return CloudBackupDownloadUrlOpenApiVO
+func (a *BackupAndRestoreAPIService) DownloadBackupFileExecute(r BackupAndRestoreAPIDownloadBackupFileRequest) (*CloudBackupDownloadUrlOpenApiVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *CloudBackupDownloadUrlOpenApiVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BackupAndRestoreAPIService.DownloadBackupFile")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/files/maintenance/server/backup-file"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.backupFileAggregateOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("backupFileAggregateOpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json", "application/octet-stream"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.backupFileAggregateOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type BackupAndRestoreAPIExecuteCloudBackupRestoreRequest struct {
+	ctx context.Context
+	ApiService BackupAndRestoreAPI
+	omadacId string
+	cloudBackupRestoreOpenApiVO *CloudBackupRestoreOpenApiVO
+}
+
+func (r BackupAndRestoreAPIExecuteCloudBackupRestoreRequest) CloudBackupRestoreOpenApiVO(cloudBackupRestoreOpenApiVO CloudBackupRestoreOpenApiVO) BackupAndRestoreAPIExecuteCloudBackupRestoreRequest {
+	r.cloudBackupRestoreOpenApiVO = &cloudBackupRestoreOpenApiVO
+	return r
+}
+
+func (r BackupAndRestoreAPIExecuteCloudBackupRestoreRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.ExecuteCloudBackupRestoreExecute(r)
+}
+
+/*
+ExecuteCloudBackupRestore Execute cloud backup restore
+
+Start the restore process<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30304  -  Restoring...<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @return BackupAndRestoreAPIExecuteCloudBackupRestoreRequest
+*/
+func (a *BackupAndRestoreAPIService) ExecuteCloudBackupRestore(ctx context.Context, omadacId string) BackupAndRestoreAPIExecuteCloudBackupRestoreRequest {
+	return BackupAndRestoreAPIExecuteCloudBackupRestoreRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *BackupAndRestoreAPIService) ExecuteCloudBackupRestoreExecute(r BackupAndRestoreAPIExecuteCloudBackupRestoreRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BackupAndRestoreAPIService.ExecuteCloudBackupRestore")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/maintenance/cloud-backups/restore"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.cloudBackupRestoreOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("cloudBackupRestoreOpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.cloudBackupRestoreOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type BackupAndRestoreAPIGetControllerBackupResultRequest struct {
+	ctx context.Context
+	ApiService BackupAndRestoreAPI
+	omadacId string
+	apiVersion *string
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r BackupAndRestoreAPIGetControllerBackupResultRequest) ApiVersion(apiVersion string) BackupAndRestoreAPIGetControllerBackupResultRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r BackupAndRestoreAPIGetControllerBackupResultRequest) Execute() (*OperationResponseBackupResultOpenApiV2VO, *http.Response, error) {
+	return r.ApiService.GetControllerBackupResultExecute(r)
+}
+
+/*
+GetControllerBackupResult Get controller backup result V2
+
+Get controller backup result. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30309  -  Failed to back up the configurations.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @return BackupAndRestoreAPIGetControllerBackupResultRequest
+*/
+func (a *BackupAndRestoreAPIService) GetControllerBackupResult(ctx context.Context, omadacId string) BackupAndRestoreAPIGetControllerBackupResultRequest {
+	return BackupAndRestoreAPIGetControllerBackupResultRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseBackupResultOpenApiV2VO
+func (a *BackupAndRestoreAPIService) GetControllerBackupResultExecute(r BackupAndRestoreAPIGetControllerBackupResultRequest) (*OperationResponseBackupResultOpenApiV2VO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseBackupResultOpenApiV2VO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BackupAndRestoreAPIService.GetControllerBackupResult")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/maintenance/backup/result"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type BackupAndRestoreAPIGetLocalDiskBackupFileListRequest struct {
+	ctx context.Context
+	ApiService BackupAndRestoreAPI
+	omadacId string
+}
+
+func (r BackupAndRestoreAPIGetLocalDiskBackupFileListRequest) Execute() (*OperationResponseLocalBackupFileListOpenApiVO, *http.Response, error) {
+	return r.ApiService.GetLocalDiskBackupFileListExecute(r)
+}
+
+/*
+GetLocalDiskBackupFileList Get controller backup file list in local disk
+
+Get controller backup file list in local disk, including manual backup files and auto backup files in the default auto backup directory and USB storage. Only supported by Local Controller.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @return BackupAndRestoreAPIGetLocalDiskBackupFileListRequest
+*/
+func (a *BackupAndRestoreAPIService) GetLocalDiskBackupFileList(ctx context.Context, omadacId string) BackupAndRestoreAPIGetLocalDiskBackupFileListRequest {
+	return BackupAndRestoreAPIGetLocalDiskBackupFileListRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseLocalBackupFileListOpenApiVO
+func (a *BackupAndRestoreAPIService) GetLocalDiskBackupFileListExecute(r BackupAndRestoreAPIGetLocalDiskBackupFileListRequest) (*OperationResponseLocalBackupFileListOpenApiVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseLocalBackupFileListOpenApiVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BackupAndRestoreAPIService.GetLocalDiskBackupFileList")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/maintenance/local-backups"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type BackupAndRestoreAPIGetManualBackupFileListRequest struct {
+	ctx context.Context
+	ApiService BackupAndRestoreAPI
+	omadacId string
+	page *int32
+	pageSize *int32
+	sortsBackupTime *string
+	filtersBackupServerSource *string
+	searchKey *string
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r BackupAndRestoreAPIGetManualBackupFileListRequest) Page(page int32) BackupAndRestoreAPIGetManualBackupFileListRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
+func (r BackupAndRestoreAPIGetManualBackupFileListRequest) PageSize(pageSize int32) BackupAndRestoreAPIGetManualBackupFileListRequest {
+	r.pageSize = &pageSize
+	return r
+}
+
+// Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect
+func (r BackupAndRestoreAPIGetManualBackupFileListRequest) SortsBackupTime(sortsBackupTime string) BackupAndRestoreAPIGetManualBackupFileListRequest {
+	r.sortsBackupTime = &sortsBackupTime
+	return r
+}
+
+// Filter query parameters, support field backupServerSource. 0: File Server; 1: Cloud Server (Cloud Based Controller only); 2: Local Disk (Local Controller only); 3: Cloud Backup (Local Controller only). Use &#39;,&#39; to split multiple
+func (r BackupAndRestoreAPIGetManualBackupFileListRequest) FiltersBackupServerSource(filtersBackupServerSource string) BackupAndRestoreAPIGetManualBackupFileListRequest {
+	r.filtersBackupServerSource = &filtersBackupServerSource
+	return r
+}
+
+// Fuzzy query parameters, support field fileName
+func (r BackupAndRestoreAPIGetManualBackupFileListRequest) SearchKey(searchKey string) BackupAndRestoreAPIGetManualBackupFileListRequest {
+	r.searchKey = &searchKey
+	return r
+}
+
+func (r BackupAndRestoreAPIGetManualBackupFileListRequest) Execute() (*OperationResponseGridVOBackupFileInfoOpenApiVO, *http.Response, error) {
+	return r.ApiService.GetManualBackupFileListExecute(r)
+}
+
+/*
+GetManualBackupFileList Get manual backup file list of controller level
+
+Get manual backup file list of controller level. The files may come from local disk, file server or cloud server.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @return BackupAndRestoreAPIGetManualBackupFileListRequest
+*/
+func (a *BackupAndRestoreAPIService) GetManualBackupFileList(ctx context.Context, omadacId string) BackupAndRestoreAPIGetManualBackupFileListRequest {
+	return BackupAndRestoreAPIGetManualBackupFileListRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseGridVOBackupFileInfoOpenApiVO
+func (a *BackupAndRestoreAPIService) GetManualBackupFileListExecute(r BackupAndRestoreAPIGetManualBackupFileListRequest) (*OperationResponseGridVOBackupFileInfoOpenApiVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseGridVOBackupFileInfoOpenApiVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BackupAndRestoreAPIService.GetManualBackupFileList")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/maintenance/backup/file-list"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	if r.sortsBackupTime != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.backupTime", r.sortsBackupTime, "form", "")
+	}
+	if r.filtersBackupServerSource != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "filters.backupServerSource", r.filtersBackupServerSource, "form", "")
+	}
+	if r.searchKey != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "searchKey", r.searchKey, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type BackupAndRestoreAPIGetRestoreResultRequest struct {
 	ctx context.Context
 	ApiService BackupAndRestoreAPI
 	omadacId string
 }
 
-func (r BackupAndRestoreAPIGetRestoreResultRequest) Execute() (*RestoreResultVO, *http.Response, error) {
+func (r BackupAndRestoreAPIGetRestoreResultRequest) Execute() (*OperationResponseRestoreResultVO, *http.Response, error) {
 	return r.ApiService.GetRestoreResultExecute(r)
 }
 
 /*
 GetRestoreResult Get controller restore result
 
-Get controller restore result.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/>Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30303  -  Failed to restore because the file is incompatible.<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.<br/>-30307  -  Invalid configuration file. Please select the configuration file of the same integrated gateway model.<br/>-30317  -  Cannot restore a site-level backup file into the controller. Please go to global Dashboard > Site List to import<br/>-30318  -  Invalid file. To restore controller data, please go to Settings > Maintenance > Backup & Restore.<br/>-30319  -  Failed to restore due to database anomaly, please try again later.<br/>-30326  -  The devices in the customer configuration file are duplicate with the adopted devices and cannot be imported.
+Get controller restore result.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/>Site Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30303  -  Failed to restore because the file is incompatible.<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.<br/>-30307  -  Invalid configuration file. Please select the configuration file of the same integrated router model.<br/>-30317  -  Invalid controller data file. Note: For the site data file, you can import data at Dashboard > Site List.<br/>-30318  -  Invalid site data file. Note: For the controller data file, you can restore data at Settings > Maintenance > Backup & Restore.<br/>-30319  -  Failed to restore due to database anomaly, please try again later.<br/>-30326  -  The devices in the customer configuration file are duplicate with the adopted devices and cannot be imported.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -880,13 +2159,13 @@ func (a *BackupAndRestoreAPIService) GetRestoreResult(ctx context.Context, omada
 }
 
 // Execute executes the request
-//  @return RestoreResultVO
-func (a *BackupAndRestoreAPIService) GetRestoreResultExecute(r BackupAndRestoreAPIGetRestoreResultRequest) (*RestoreResultVO, *http.Response, error) {
+//  @return OperationResponseRestoreResultVO
+func (a *BackupAndRestoreAPIService) GetRestoreResultExecute(r BackupAndRestoreAPIGetRestoreResultRequest) (*OperationResponseRestoreResultVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *RestoreResultVO
+		localVarReturnValue  *OperationResponseRestoreResultVO
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BackupAndRestoreAPIService.GetRestoreResult")
@@ -969,13 +2248,188 @@ func (a *BackupAndRestoreAPIService) GetRestoreResultExecute(r BackupAndRestoreA
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type BackupAndRestoreAPIGetScheduledBackupFileListRequest struct {
+	ctx context.Context
+	ApiService BackupAndRestoreAPI
+	omadacId string
+	page *int32
+	pageSize *int32
+	sortsBackupTime *string
+	filtersBackupServerSource *string
+	searchKey *string
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r BackupAndRestoreAPIGetScheduledBackupFileListRequest) Page(page int32) BackupAndRestoreAPIGetScheduledBackupFileListRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
+func (r BackupAndRestoreAPIGetScheduledBackupFileListRequest) PageSize(pageSize int32) BackupAndRestoreAPIGetScheduledBackupFileListRequest {
+	r.pageSize = &pageSize
+	return r
+}
+
+// Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect
+func (r BackupAndRestoreAPIGetScheduledBackupFileListRequest) SortsBackupTime(sortsBackupTime string) BackupAndRestoreAPIGetScheduledBackupFileListRequest {
+	r.sortsBackupTime = &sortsBackupTime
+	return r
+}
+
+// Filter query parameters, support field backupServerSource. 0: File Server; 1: Cloud Server (Cloud Based Controller only); 2: Local Disk (Local Controller only); 3: Cloud Backup (Local Controller only). Use &#39;,&#39; to split multiple
+func (r BackupAndRestoreAPIGetScheduledBackupFileListRequest) FiltersBackupServerSource(filtersBackupServerSource string) BackupAndRestoreAPIGetScheduledBackupFileListRequest {
+	r.filtersBackupServerSource = &filtersBackupServerSource
+	return r
+}
+
+// Fuzzy query parameters, support field fileName
+func (r BackupAndRestoreAPIGetScheduledBackupFileListRequest) SearchKey(searchKey string) BackupAndRestoreAPIGetScheduledBackupFileListRequest {
+	r.searchKey = &searchKey
+	return r
+}
+
+func (r BackupAndRestoreAPIGetScheduledBackupFileListRequest) Execute() (*OperationResponseGridVOBackupFileInfoOpenApiVO, *http.Response, error) {
+	return r.ApiService.GetScheduledBackupFileListExecute(r)
+}
+
+/*
+GetScheduledBackupFileList Get scheduled backup file list of controller level
+
+Get scheduled task backup file list of controller level. The files may come from local disk, file server or cloud server.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @return BackupAndRestoreAPIGetScheduledBackupFileListRequest
+*/
+func (a *BackupAndRestoreAPIService) GetScheduledBackupFileList(ctx context.Context, omadacId string) BackupAndRestoreAPIGetScheduledBackupFileListRequest {
+	return BackupAndRestoreAPIGetScheduledBackupFileListRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseGridVOBackupFileInfoOpenApiVO
+func (a *BackupAndRestoreAPIService) GetScheduledBackupFileListExecute(r BackupAndRestoreAPIGetScheduledBackupFileListRequest) (*OperationResponseGridVOBackupFileInfoOpenApiVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseGridVOBackupFileInfoOpenApiVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BackupAndRestoreAPIService.GetScheduledBackupFileList")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/maintenance/auto-backup/file-list"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	if r.sortsBackupTime != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.backupTime", r.sortsBackupTime, "form", "")
+	}
+	if r.filtersBackupServerSource != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "filters.backupServerSource", r.filtersBackupServerSource, "form", "")
+	}
+	if r.searchKey != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "searchKey", r.searchKey, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type BackupAndRestoreAPIGetSelfServerFileListRequest struct {
 	ctx context.Context
 	ApiService BackupAndRestoreAPI
 	omadacId string
 }
 
-func (r BackupAndRestoreAPIGetSelfServerFileListRequest) Execute() (*BackupFileListVO, *http.Response, error) {
+func (r BackupAndRestoreAPIGetSelfServerFileListRequest) Execute() (*OperationResponseBackupFileListVO, *http.Response, error) {
 	return r.ApiService.GetSelfServerFileListExecute(r)
 }
 
@@ -997,13 +2451,13 @@ func (a *BackupAndRestoreAPIService) GetSelfServerFileList(ctx context.Context, 
 }
 
 // Execute executes the request
-//  @return BackupFileListVO
-func (a *BackupAndRestoreAPIService) GetSelfServerFileListExecute(r BackupAndRestoreAPIGetSelfServerFileListRequest) (*BackupFileListVO, *http.Response, error) {
+//  @return OperationResponseBackupFileListVO
+func (a *BackupAndRestoreAPIService) GetSelfServerFileListExecute(r BackupAndRestoreAPIGetSelfServerFileListRequest) (*OperationResponseBackupFileListVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *BackupFileListVO
+		localVarReturnValue  *OperationResponseBackupFileListVO
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BackupAndRestoreAPIService.GetSelfServerFileList")
@@ -1093,14 +2547,14 @@ type BackupAndRestoreAPIGetSelfServerSiteFileListRequest struct {
 	siteId string
 }
 
-func (r BackupAndRestoreAPIGetSelfServerSiteFileListRequest) Execute() (*BackupFileListVO, *http.Response, error) {
+func (r BackupAndRestoreAPIGetSelfServerSiteFileListRequest) Execute() (*OperationResponseBackupFileListVO, *http.Response, error) {
 	return r.ApiService.GetSelfServerSiteFileListExecute(r)
 }
 
 /*
 GetSelfServerSiteFileList Get site backup file list in self server
 
-Get site backup file list in self server.<br/><br/>The interface requires one of the permissions: <br/>Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
+Get site backup file list in self server.<br/><br/>The interface requires one of the permissions: <br/>Site Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1117,13 +2571,13 @@ func (a *BackupAndRestoreAPIService) GetSelfServerSiteFileList(ctx context.Conte
 }
 
 // Execute executes the request
-//  @return BackupFileListVO
-func (a *BackupAndRestoreAPIService) GetSelfServerSiteFileListExecute(r BackupAndRestoreAPIGetSelfServerSiteFileListRequest) (*BackupFileListVO, *http.Response, error) {
+//  @return OperationResponseBackupFileListVO
+func (a *BackupAndRestoreAPIService) GetSelfServerSiteFileListExecute(r BackupAndRestoreAPIGetSelfServerSiteFileListRequest) (*OperationResponseBackupFileListVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *BackupFileListVO
+		localVarReturnValue  *OperationResponseBackupFileListVO
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BackupAndRestoreAPIService.GetSelfServerSiteFileList")
@@ -1214,14 +2668,14 @@ type BackupAndRestoreAPIGetSiteBackupResultRequest struct {
 	siteId string
 }
 
-func (r BackupAndRestoreAPIGetSiteBackupResultRequest) Execute() (*BackupResultOpenApiVO, *http.Response, error) {
+func (r BackupAndRestoreAPIGetSiteBackupResultRequest) Execute() (*OperationResponseBackupResultOpenApiVO, *http.Response, error) {
 	return r.ApiService.GetSiteBackupResultExecute(r)
 }
 
 /*
 GetSiteBackupResult Get site backup result
 
-Get site backup result.<br/><br/>The interface requires one of the permissions: <br/>Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30309  -  Failed to back up the configurations.
+Get site backup result.<br/><br/>The interface requires one of the permissions: <br/>Site Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30309  -  Failed to back up the configurations.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1238,13 +2692,13 @@ func (a *BackupAndRestoreAPIService) GetSiteBackupResult(ctx context.Context, om
 }
 
 // Execute executes the request
-//  @return BackupResultOpenApiVO
-func (a *BackupAndRestoreAPIService) GetSiteBackupResultExecute(r BackupAndRestoreAPIGetSiteBackupResultRequest) (*BackupResultOpenApiVO, *http.Response, error) {
+//  @return OperationResponseBackupResultOpenApiVO
+func (a *BackupAndRestoreAPIService) GetSiteBackupResultExecute(r BackupAndRestoreAPIGetSiteBackupResultRequest) (*OperationResponseBackupResultOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *BackupResultOpenApiVO
+		localVarReturnValue  *OperationResponseBackupResultOpenApiVO
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BackupAndRestoreAPIService.GetSiteBackupResult")
@@ -1277,6 +2731,430 @@ func (a *BackupAndRestoreAPIService) GetSiteBackupResultExecute(r BackupAndResto
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type BackupAndRestoreAPIGetSiteManualBackupFileListRequest struct {
+	ctx context.Context
+	ApiService BackupAndRestoreAPI
+	omadacId string
+	siteId string
+	page *int32
+	pageSize *int32
+	sortsBackupTime *string
+	filtersBackupServerSource *string
+	searchKey *string
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r BackupAndRestoreAPIGetSiteManualBackupFileListRequest) Page(page int32) BackupAndRestoreAPIGetSiteManualBackupFileListRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
+func (r BackupAndRestoreAPIGetSiteManualBackupFileListRequest) PageSize(pageSize int32) BackupAndRestoreAPIGetSiteManualBackupFileListRequest {
+	r.pageSize = &pageSize
+	return r
+}
+
+// Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect
+func (r BackupAndRestoreAPIGetSiteManualBackupFileListRequest) SortsBackupTime(sortsBackupTime string) BackupAndRestoreAPIGetSiteManualBackupFileListRequest {
+	r.sortsBackupTime = &sortsBackupTime
+	return r
+}
+
+// Filter query parameters, support field backupServerSource. 0: File Server; 1: Cloud Server (Cloud Based Controller only); 2: Local Disk (Local Controller only). Use &#39;,&#39; to split multiple
+func (r BackupAndRestoreAPIGetSiteManualBackupFileListRequest) FiltersBackupServerSource(filtersBackupServerSource string) BackupAndRestoreAPIGetSiteManualBackupFileListRequest {
+	r.filtersBackupServerSource = &filtersBackupServerSource
+	return r
+}
+
+// Fuzzy query parameters, support field fileName
+func (r BackupAndRestoreAPIGetSiteManualBackupFileListRequest) SearchKey(searchKey string) BackupAndRestoreAPIGetSiteManualBackupFileListRequest {
+	r.searchKey = &searchKey
+	return r
+}
+
+func (r BackupAndRestoreAPIGetSiteManualBackupFileListRequest) Execute() (*OperationResponseGridVOBackupFileInfoOpenApiVO, *http.Response, error) {
+	return r.ApiService.GetSiteManualBackupFileListExecute(r)
+}
+
+/*
+GetSiteManualBackupFileList Get manual backup file list of site level
+
+Get manual backup file list of site level. The files may come from local disk and file server.<br/><br/>The interface requires one of the permissions: <br/>Site Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return BackupAndRestoreAPIGetSiteManualBackupFileListRequest
+*/
+func (a *BackupAndRestoreAPIService) GetSiteManualBackupFileList(ctx context.Context, omadacId string, siteId string) BackupAndRestoreAPIGetSiteManualBackupFileListRequest {
+	return BackupAndRestoreAPIGetSiteManualBackupFileListRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseGridVOBackupFileInfoOpenApiVO
+func (a *BackupAndRestoreAPIService) GetSiteManualBackupFileListExecute(r BackupAndRestoreAPIGetSiteManualBackupFileListRequest) (*OperationResponseGridVOBackupFileInfoOpenApiVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseGridVOBackupFileInfoOpenApiVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BackupAndRestoreAPIService.GetSiteManualBackupFileList")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/maintenance/backup/file-list"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	if r.sortsBackupTime != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.backupTime", r.sortsBackupTime, "form", "")
+	}
+	if r.filtersBackupServerSource != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "filters.backupServerSource", r.filtersBackupServerSource, "form", "")
+	}
+	if r.searchKey != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "searchKey", r.searchKey, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type BackupAndRestoreAPIListCloudBackupsRequest struct {
+	ctx context.Context
+	ApiService BackupAndRestoreAPI
+	omadacId string
+}
+
+func (r BackupAndRestoreAPIListCloudBackupsRequest) Execute() (*OperationResponseCloudBackupFileListOpenApiVO, *http.Response, error) {
+	return r.ApiService.ListCloudBackupsExecute(r)
+}
+
+/*
+ListCloudBackups List cloud backups
+
+List all cloud backups for the controller<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @return BackupAndRestoreAPIListCloudBackupsRequest
+*/
+func (a *BackupAndRestoreAPIService) ListCloudBackups(ctx context.Context, omadacId string) BackupAndRestoreAPIListCloudBackupsRequest {
+	return BackupAndRestoreAPIListCloudBackupsRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseCloudBackupFileListOpenApiVO
+func (a *BackupAndRestoreAPIService) ListCloudBackupsExecute(r BackupAndRestoreAPIListCloudBackupsRequest) (*OperationResponseCloudBackupFileListOpenApiVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseCloudBackupFileListOpenApiVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BackupAndRestoreAPIService.ListCloudBackups")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/maintenance/cloud-backups"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type BackupAndRestoreAPIRestoreBackupFileRequest struct {
+	ctx context.Context
+	ApiService BackupAndRestoreAPI
+	omadacId string
+	backupFileRestoreOpenApiVO *BackupFileRestoreOpenApiVO
+}
+
+func (r BackupAndRestoreAPIRestoreBackupFileRequest) BackupFileRestoreOpenApiVO(backupFileRestoreOpenApiVO BackupFileRestoreOpenApiVO) BackupAndRestoreAPIRestoreBackupFileRequest {
+	r.backupFileRestoreOpenApiVO = &backupFileRestoreOpenApiVO
+	return r
+}
+
+func (r BackupAndRestoreAPIRestoreBackupFileRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.RestoreBackupFileExecute(r)
+}
+
+/*
+RestoreBackupFile Restore backup file
+
+Restore the specified backup file from the aggregated backup file list. The file may come from local disk, file server or cloud server.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @return BackupAndRestoreAPIRestoreBackupFileRequest
+*/
+func (a *BackupAndRestoreAPIService) RestoreBackupFile(ctx context.Context, omadacId string) BackupAndRestoreAPIRestoreBackupFileRequest {
+	return BackupAndRestoreAPIRestoreBackupFileRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *BackupAndRestoreAPIService) RestoreBackupFileExecute(r BackupAndRestoreAPIRestoreBackupFileRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BackupAndRestoreAPIService.RestoreBackupFile")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/maintenance/server/restore"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.backupFileRestoreOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("backupFileRestoreOpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.backupFileRestoreOpenApiVO
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -1456,33 +3334,33 @@ func (a *BackupAndRestoreAPIService) RestoreFileServerExecute(r BackupAndRestore
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type BackupAndRestoreAPIRestoreSelfServerRequest struct {
+type BackupAndRestoreAPIRestoreLocalDiskBackupFileRequest struct {
 	ctx context.Context
 	ApiService BackupAndRestoreAPI
 	omadacId string
-	selfGlobalRestoreVO *SelfGlobalRestoreVO
+	localBackupRestoreOpenApiVO *LocalBackupRestoreOpenApiVO
 }
 
-func (r BackupAndRestoreAPIRestoreSelfServerRequest) SelfGlobalRestoreVO(selfGlobalRestoreVO SelfGlobalRestoreVO) BackupAndRestoreAPIRestoreSelfServerRequest {
-	r.selfGlobalRestoreVO = &selfGlobalRestoreVO
+func (r BackupAndRestoreAPIRestoreLocalDiskBackupFileRequest) LocalBackupRestoreOpenApiVO(localBackupRestoreOpenApiVO LocalBackupRestoreOpenApiVO) BackupAndRestoreAPIRestoreLocalDiskBackupFileRequest {
+	r.localBackupRestoreOpenApiVO = &localBackupRestoreOpenApiVO
 	return r
 }
 
-func (r BackupAndRestoreAPIRestoreSelfServerRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.RestoreSelfServerExecute(r)
+func (r BackupAndRestoreAPIRestoreLocalDiskBackupFileRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.RestoreLocalDiskBackupFileExecute(r)
 }
 
 /*
-RestoreSelfServer Restore controller config from cloud server
+RestoreLocalDiskBackupFile Restore controller config from local disk
 
-Restore controller config from cloud server.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30304  -  Restoring...<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.
+Restore controller config from a backup file returned by the local disk backup file list. Only supported by Local Controller.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30304  -  Restoring...<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.<br/>-30339  -  The backup file does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
- @return BackupAndRestoreAPIRestoreSelfServerRequest
+ @return BackupAndRestoreAPIRestoreLocalDiskBackupFileRequest
 */
-func (a *BackupAndRestoreAPIService) RestoreSelfServer(ctx context.Context, omadacId string) BackupAndRestoreAPIRestoreSelfServerRequest {
-	return BackupAndRestoreAPIRestoreSelfServerRequest{
+func (a *BackupAndRestoreAPIService) RestoreLocalDiskBackupFile(ctx context.Context, omadacId string) BackupAndRestoreAPIRestoreLocalDiskBackupFileRequest {
+	return BackupAndRestoreAPIRestoreLocalDiskBackupFileRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -1491,7 +3369,7 @@ func (a *BackupAndRestoreAPIService) RestoreSelfServer(ctx context.Context, omad
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
-func (a *BackupAndRestoreAPIService) RestoreSelfServerExecute(r BackupAndRestoreAPIRestoreSelfServerRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+func (a *BackupAndRestoreAPIService) RestoreLocalDiskBackupFileExecute(r BackupAndRestoreAPIRestoreLocalDiskBackupFileRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
@@ -1499,19 +3377,19 @@ func (a *BackupAndRestoreAPIService) RestoreSelfServerExecute(r BackupAndRestore
 		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BackupAndRestoreAPIService.RestoreSelfServer")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BackupAndRestoreAPIService.RestoreLocalDiskBackupFile")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/maintenance/restore/self-server"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/maintenance/local-backups/restore"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.selfGlobalRestoreVO == nil {
-		return localVarReturnValue, nil, reportError("selfGlobalRestoreVO is required and must be specified")
+	if r.localBackupRestoreOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("localBackupRestoreOpenApiVO is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -1532,7 +3410,139 @@ func (a *BackupAndRestoreAPIService) RestoreSelfServerExecute(r BackupAndRestore
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.selfGlobalRestoreVO
+	localVarPostBody = r.localBackupRestoreOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type BackupAndRestoreAPIRestoreSiteBackupFileRequest struct {
+	ctx context.Context
+	ApiService BackupAndRestoreAPI
+	omadacId string
+	siteId string
+	backupFileRestoreOpenApiVO *BackupFileRestoreOpenApiVO
+}
+
+func (r BackupAndRestoreAPIRestoreSiteBackupFileRequest) BackupFileRestoreOpenApiVO(backupFileRestoreOpenApiVO BackupFileRestoreOpenApiVO) BackupAndRestoreAPIRestoreSiteBackupFileRequest {
+	r.backupFileRestoreOpenApiVO = &backupFileRestoreOpenApiVO
+	return r
+}
+
+func (r BackupAndRestoreAPIRestoreSiteBackupFileRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.RestoreSiteBackupFileExecute(r)
+}
+
+/*
+RestoreSiteBackupFile Restore backup file of site
+
+Restore the backup file to site. The file may come from local disk or file server.<br/><br/>The interface requires one of the permissions: <br/>Site Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return BackupAndRestoreAPIRestoreSiteBackupFileRequest
+*/
+func (a *BackupAndRestoreAPIService) RestoreSiteBackupFile(ctx context.Context, omadacId string, siteId string) BackupAndRestoreAPIRestoreSiteBackupFileRequest {
+	return BackupAndRestoreAPIRestoreSiteBackupFileRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *BackupAndRestoreAPIService) RestoreSiteBackupFileExecute(r BackupAndRestoreAPIRestoreSiteBackupFileRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BackupAndRestoreAPIService.RestoreSiteBackupFile")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/maintenance/server/restore"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.backupFileRestoreOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("backupFileRestoreOpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.backupFileRestoreOpenApiVO
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -1603,7 +3613,7 @@ func (r BackupAndRestoreAPIRestoreSitesFileServerRequest) Execute() (*OperationR
 /*
 RestoreSitesFileServer Restore multi sites config from file server
 
-Restore multi sites config from file server. At most 300 sites can be restored.<br/><br/>The interface requires one of the permissions: <br/>Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30304  -  Restoring...<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.<br/>-30320  -  Failed to connect to the file server. The file server may not exist or it is temporarily unavailable. Please check the information and your network connection, and try again.
+Restore multi sites config from file server. At most 300 sites can be restored.<br/><br/>The interface requires one of the permissions: <br/>Site Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30304  -  Restoring...<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.<br/>-30320  -  Failed to connect to the file server. The file server may not exist or it is temporarily unavailable. Please check the information and your network connection, and try again.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1731,7 +3741,7 @@ func (r BackupAndRestoreAPIRestoreSitesSelfServerRequest) Execute() (*OperationR
 /*
 RestoreSitesSelfServer Restore multi sites config from self server
 
-Restore multi sites config from self server. At most 300 sites can be restored.<br/><br/>The interface requires one of the permissions: <br/>Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30304  -  Restoring...<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.
+Restore multi sites config from self server. At most 300 sites can be restored.<br/><br/>The interface requires one of the permissions: <br/>Site Maintenance Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30304  -  Restoring...<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID

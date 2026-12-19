@@ -21,7 +21,7 @@ var _ MappedNullable = &TagOpenApiVO{}
 
 // TagOpenApiVO struct for TagOpenApiVO
 type TagOpenApiVO struct {
-	// Tag name should contain 1 to 128 ASCII characters.
+	// Tag name should contain 1 to 128 ASCII characters. Required.
 	Name string `json:"name"`
 }
 

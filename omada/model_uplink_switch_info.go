@@ -17,7 +17,7 @@ import (
 // checks if the UplinkSwitchInfo type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &UplinkSwitchInfo{}
 
-// UplinkSwitchInfo Uplink switch info, exists when parameter [upDeviceType] is 1.
+// UplinkSwitchInfo struct for UplinkSwitchInfo
 type UplinkSwitchInfo struct {
 	// Duplex: 1:Half; 2:Full.
 	Duplex *int32 `json:"duplex,omitempty"`

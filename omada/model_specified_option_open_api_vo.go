@@ -17,14 +17,14 @@ import (
 // checks if the SpecifiedOptionOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SpecifiedOptionOpenApiVO{}
 
-// SpecifiedOptionOpenApiVO Specified option of the attack defense setting.
+// SpecifiedOptionOpenApiVO struct for SpecifiedOptionOpenApiVO
 type SpecifiedOptionOpenApiVO struct {
 	// No Operation Option of the attack defense setting.
 	NoOperationEnable *bool `json:"noOperationEnable,omitempty"`
 	// Record Route Option of the attack defense setting.
 	RecordRouteEnable *bool `json:"recordRouteEnable,omitempty"`
 	// Security Option of the attack defense setting.
-	SecurityOptionEnable *bool `json:"securityOptionEnable,omitempty"`
+	SecurityEnable *bool `json:"securityEnable,omitempty"`
 	// Stream Option of the attack defense setting.
 	StreamEnable *bool `json:"streamEnable,omitempty"`
 	// Timestamp Option of the attack defense setting.
@@ -112,36 +112,36 @@ func (o *SpecifiedOptionOpenApiVO) SetRecordRouteEnable(v bool) {
 	o.RecordRouteEnable = &v
 }
 
-// GetSecurityOptionEnable returns the SecurityOptionEnable field value if set, zero value otherwise.
-func (o *SpecifiedOptionOpenApiVO) GetSecurityOptionEnable() bool {
-	if o == nil || IsNil(o.SecurityOptionEnable) {
+// GetSecurityEnable returns the SecurityEnable field value if set, zero value otherwise.
+func (o *SpecifiedOptionOpenApiVO) GetSecurityEnable() bool {
+	if o == nil || IsNil(o.SecurityEnable) {
 		var ret bool
 		return ret
 	}
-	return *o.SecurityOptionEnable
+	return *o.SecurityEnable
 }
 
-// GetSecurityOptionEnableOk returns a tuple with the SecurityOptionEnable field value if set, nil otherwise
+// GetSecurityEnableOk returns a tuple with the SecurityEnable field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *SpecifiedOptionOpenApiVO) GetSecurityOptionEnableOk() (*bool, bool) {
-	if o == nil || IsNil(o.SecurityOptionEnable) {
+func (o *SpecifiedOptionOpenApiVO) GetSecurityEnableOk() (*bool, bool) {
+	if o == nil || IsNil(o.SecurityEnable) {
 		return nil, false
 	}
-	return o.SecurityOptionEnable, true
+	return o.SecurityEnable, true
 }
 
-// HasSecurityOptionEnable returns a boolean if a field has been set.
-func (o *SpecifiedOptionOpenApiVO) HasSecurityOptionEnable() bool {
-	if o != nil && !IsNil(o.SecurityOptionEnable) {
+// HasSecurityEnable returns a boolean if a field has been set.
+func (o *SpecifiedOptionOpenApiVO) HasSecurityEnable() bool {
+	if o != nil && !IsNil(o.SecurityEnable) {
 		return true
 	}
 
 	return false
 }
 
-// SetSecurityOptionEnable gets a reference to the given bool and assigns it to the SecurityOptionEnable field.
-func (o *SpecifiedOptionOpenApiVO) SetSecurityOptionEnable(v bool) {
-	o.SecurityOptionEnable = &v
+// SetSecurityEnable gets a reference to the given bool and assigns it to the SecurityEnable field.
+func (o *SpecifiedOptionOpenApiVO) SetSecurityEnable(v bool) {
+	o.SecurityEnable = &v
 }
 
 // GetStreamEnable returns the StreamEnable field value if set, zero value otherwise.
@@ -224,8 +224,8 @@ func (o SpecifiedOptionOpenApiVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.RecordRouteEnable) {
 		toSerialize["recordRouteEnable"] = o.RecordRouteEnable
 	}
-	if !IsNil(o.SecurityOptionEnable) {
-		toSerialize["securityOptionEnable"] = o.SecurityOptionEnable
+	if !IsNil(o.SecurityEnable) {
+		toSerialize["securityEnable"] = o.SecurityEnable
 	}
 	if !IsNil(o.StreamEnable) {
 		toSerialize["streamEnable"] = o.StreamEnable

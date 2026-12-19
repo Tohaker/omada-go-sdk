@@ -5,8 +5,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Description** | Pointer to **string** | Description should contain 1 to 512 characters. | [optional] 
-**Ip** | **string** | IP address, should be a valid IP format | 
-**Mask** | **int32** | IP mask, mask should be within the range of 1-32 | 
+**Ip** | **string** | IP address, should be a valid IP format. Required. | 
+**Mask** | **int32** | IP mask, mask should be within the range of 1-32. Required. | 
 
 ## Methods
 

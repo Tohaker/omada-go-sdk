@@ -4,11 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Mode** | Pointer to **int32** |  | [optional] 
-**Name** | Pointer to **string** |  | [optional] 
-**PhysicalType** | Pointer to **int32** |  | [optional] 
-**Port** | Pointer to **int32** |  | [optional] 
-**Type** | Pointer to **int32** |  | [optional] 
+**Mode** | Pointer to **int32** | Port working mode. 0: WAN, 1: LAN. | [optional] 
+**Name** | Pointer to **string** | Port name. | [optional] 
+**PhysicalType** | Pointer to **int32** | Physical port type. 0: normal copper port, 1: SFP port, 2: SFP+ port. | [optional] 
+**Port** | Pointer to **int32** | Port id. | [optional] 
+**Type** | Pointer to **int32** | Port type. 0: WAN, 1: WAN/LAN, 2: LAN, 3: PHY port. | [optional] 
 
 ## Methods
 

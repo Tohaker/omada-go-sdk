@@ -5,8 +5,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ArChannel** | Pointer to **int32** | Channel. | [optional] 
-**CaptureMode** | Pointer to **int32** | Capture mode. 0: Local packet capture; 1: Flow-mode packet capture. | [optional] 
-**Channel** | Pointer to **int32** | (Wireless)  0: 2.4GHz  1: 5GHz-1  2:5GHz-2 3: 6GHz | [optional] 
+**CaptureMode** | Pointer to **int32** | captureMode should be a value as follows: 0: Local packet capture; 1: Flow-mode packet capture. | [optional] 
+**Channel** | Pointer to **int32** | channel should be a value as follows: 0: 2.4GHz; 1: 5GHz-1; 2: 5GHz-2; 3: 6GHz. | [optional] 
 **DestIp** | Pointer to **string** | Destination IP address of the packet. | [optional] 
 **DestMac** | Pointer to **string** | Destination MAC address of the packet. | [optional] 
 **DestPort** | Pointer to **int32** | Destination L4 port of the packet. | [optional] 
@@ -14,13 +14,14 @@ Name | Type | Description | Notes
 **FilterRules** | Pointer to **string** | Filter rules. | [optional] 
 **InterfaceId** | Pointer to **string** | Interface ID, for example: if interfaceType is network, interfaceId should be LAN network ID. LAN Network can be created using &#39;Create LAN network&#39; interface, and LAN Network ID can be obtained from &#39;Get LAN network list&#39; interface. | [optional] 
 **InterfaceName** | Pointer to **string** | Interface name. | [optional] 
-**InterfaceType** | Pointer to **int32** | Interface type. 0: Wired; 1: Wireless; 2: LAN Network. | [optional] 
+**InterfaceType** | Pointer to **int32** | interfaceType should be a value as follows: 0: Wired; 1: Wireless; 2: LAN Network. | [optional] 
 **OtaFilterRules** | Pointer to **string** | Filter rules of air interface packet capture. | [optional] 
-**Protocol** | Pointer to **int32** | Packet type/protocol. It&#39;s required when a Switch captures packets. | [optional] 
+**Protocol** | Pointer to **int32** | protocol should be a value as follows: 0: ALL; 1: TCP; 2: UDP; 3: ICMP; 4: ICMPv6. Required when parameter [deviceType] is switch. | [optional] 
 **SinglePackageSize** | Pointer to **int64** | Single package size, in bytes. | [optional] 
 **SrcIp** | Pointer to **string** | IP address of the message sender. | [optional] 
-**SrcMac** | Pointer to **int32** | Source L4 port of the packet. | [optional] 
-**Stack** | Pointer to **bool** | Whether the device supports stacking. | [optional] 
+**SrcMac** | Pointer to **string** | Source MAC address of the packet. | [optional] 
+**SrcPort** | Pointer to **int32** | Source L4 port of the packet. | [optional] 
+**Stack** | Pointer to **bool** | true: The device supports stacking; false: The device does not support stacking; null: The device does not support stacking. | [optional] 
 **Unit** | Pointer to **int32** | Equipment unit ID. | [optional] 
 
 ## Methods
@@ -419,20 +420,20 @@ HasSrcIp returns a boolean if a field has been set.
 
 ### GetSrcMac
 
-`func (o *PackageCaptureConfig) GetSrcMac() int32`
+`func (o *PackageCaptureConfig) GetSrcMac() string`
 
 GetSrcMac returns the SrcMac field if non-nil, zero value otherwise.
 
 ### GetSrcMacOk
 
-`func (o *PackageCaptureConfig) GetSrcMacOk() (*int32, bool)`
+`func (o *PackageCaptureConfig) GetSrcMacOk() (*string, bool)`
 
 GetSrcMacOk returns a tuple with the SrcMac field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetSrcMac
 
-`func (o *PackageCaptureConfig) SetSrcMac(v int32)`
+`func (o *PackageCaptureConfig) SetSrcMac(v string)`
 
 SetSrcMac sets SrcMac field to given value.
 
@@ -441,6 +442,31 @@ SetSrcMac sets SrcMac field to given value.
 `func (o *PackageCaptureConfig) HasSrcMac() bool`
 
 HasSrcMac returns a boolean if a field has been set.
+
+### GetSrcPort
+
+`func (o *PackageCaptureConfig) GetSrcPort() int32`
+
+GetSrcPort returns the SrcPort field if non-nil, zero value otherwise.
+
+### GetSrcPortOk
+
+`func (o *PackageCaptureConfig) GetSrcPortOk() (*int32, bool)`
+
+GetSrcPortOk returns a tuple with the SrcPort field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSrcPort
+
+`func (o *PackageCaptureConfig) SetSrcPort(v int32)`
+
+SetSrcPort sets SrcPort field to given value.
+
+### HasSrcPort
+
+`func (o *PackageCaptureConfig) HasSrcPort() bool`
+
+HasSrcPort returns a boolean if a field has been set.
 
 ### GetStack
 

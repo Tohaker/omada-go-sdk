@@ -19,7 +19,7 @@ var _ MappedNullable = &TopologyOpenApiVO{}
 
 // TopologyOpenApiVO struct for TopologyOpenApiVO
 type TopologyOpenApiVO struct {
-	// Last Update Time
+	// Last Update Time. Unit: second.
 	LastUpdateTime *int64 `json:"lastUpdateTime,omitempty"`
 	// Site ID
 	SiteId *string `json:"siteId,omitempty"`

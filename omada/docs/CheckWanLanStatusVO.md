@@ -4,18 +4,18 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**WanList** | Pointer to [**[]OsgWanStatusVO**](OsgWanStatusVO.md) |  | [optional] 
-**AdoptedGateway** | Pointer to **bool** |  | [optional] 
-**HasGateway** | Pointer to **bool** |  | [optional] 
-**IptvPorts** | Pointer to **[]string** |  | [optional] 
-**Model** | Pointer to **string** |  | [optional] 
-**ModelVersion** | Pointer to **string** |  | [optional] 
-**NetworkComptent** | Pointer to **int32** |  | [optional] 
-**OsgAddInAdvance** | Pointer to **bool** |  | [optional] 
-**PortName** | Pointer to **map[string]string** |  | [optional] 
-**PreOsgModel** | Pointer to **int32** |  | [optional] 
-**SupportIpv6** | Pointer to **int32** |  | [optional] 
-**WirelessRouter** | Pointer to **bool** |  | [optional] 
+**WanList** | Pointer to [**[]OsgWanStatusVO**](OsgWanStatusVO.md) | The list of WAN statuses for each port. | [optional] 
+**AdoptedGateway** | Pointer to **bool** | Indicates whether the gateway has been adopted. | [optional] 
+**HasGateway** | Pointer to **bool** | Indicates whether the site has configured or adopted a gateway. | [optional] 
+**IptvPorts** | Pointer to **[]string** | The list of port IDs that are IPTV ports. | [optional] 
+**Model** | Pointer to **string** | The model name of the device. | [optional] 
+**ModelVersion** | Pointer to **string** | The model version of the device. | [optional] 
+**NetworkComptent** | Pointer to **int32** | Indicates whether the network component is present. | [optional] 
+**OsgAddInAdvance** | Pointer to **bool** | Indicates whether gateway is added in advance. | [optional] 
+**PortName** | Pointer to **map[string]string** | Port name map. The map key is the port ID; the map value is the display name of that port. | [optional] 
+**PreOsgModel** | Pointer to **int32** | The pre-Config gateway model information. | [optional] 
+**SupportIpv6** | Pointer to **int32** | Indicates whether IPv6 is supported. | [optional] 
+**WirelessRouter** | Pointer to **bool** | Indicates whether the device is a wireless router. | [optional] 
 
 ## Methods
 

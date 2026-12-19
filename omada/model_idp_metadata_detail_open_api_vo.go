@@ -26,7 +26,7 @@ type IdpMetadataDetailOpenApiVO struct {
 	// Entity url.
 	EntityUrl *string `json:"entityUrl,omitempty"`
 	// IdP ID(resource ID).
-	IdpId *string `json:"idpId,omitempty"`
+	Id *string `json:"id,omitempty"`
 	// Login url.
 	LoginUrl *string `json:"loginUrl,omitempty"`
 	// IdP name.
@@ -150,36 +150,36 @@ func (o *IdpMetadataDetailOpenApiVO) SetEntityUrl(v string) {
 	o.EntityUrl = &v
 }
 
-// GetIdpId returns the IdpId field value if set, zero value otherwise.
-func (o *IdpMetadataDetailOpenApiVO) GetIdpId() string {
-	if o == nil || IsNil(o.IdpId) {
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *IdpMetadataDetailOpenApiVO) GetId() string {
+	if o == nil || IsNil(o.Id) {
 		var ret string
 		return ret
 	}
-	return *o.IdpId
+	return *o.Id
 }
 
-// GetIdpIdOk returns a tuple with the IdpId field value if set, nil otherwise
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *IdpMetadataDetailOpenApiVO) GetIdpIdOk() (*string, bool) {
-	if o == nil || IsNil(o.IdpId) {
+func (o *IdpMetadataDetailOpenApiVO) GetIdOk() (*string, bool) {
+	if o == nil || IsNil(o.Id) {
 		return nil, false
 	}
-	return o.IdpId, true
+	return o.Id, true
 }
 
-// HasIdpId returns a boolean if a field has been set.
-func (o *IdpMetadataDetailOpenApiVO) HasIdpId() bool {
-	if o != nil && !IsNil(o.IdpId) {
+// HasId returns a boolean if a field has been set.
+func (o *IdpMetadataDetailOpenApiVO) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
 		return true
 	}
 
 	return false
 }
 
-// SetIdpId gets a reference to the given string and assigns it to the IdpId field.
-func (o *IdpMetadataDetailOpenApiVO) SetIdpId(v string) {
-	o.IdpId = &v
+// SetId gets a reference to the given string and assigns it to the Id field.
+func (o *IdpMetadataDetailOpenApiVO) SetId(v string) {
+	o.Id = &v
 }
 
 // GetLoginUrl returns the LoginUrl field value if set, zero value otherwise.
@@ -329,8 +329,8 @@ func (o IdpMetadataDetailOpenApiVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.EntityUrl) {
 		toSerialize["entityUrl"] = o.EntityUrl
 	}
-	if !IsNil(o.IdpId) {
-		toSerialize["idpId"] = o.IdpId
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
 	}
 	if !IsNil(o.LoginUrl) {
 		toSerialize["loginUrl"] = o.LoginUrl

@@ -17,7 +17,7 @@ import (
 // checks if the Dot1xPortInfoOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &Dot1xPortInfoOpenApiVO{}
 
-// Dot1xPortInfoOpenApiVO Switch port information
+// Dot1xPortInfoOpenApiVO struct for Dot1xPortInfoOpenApiVO
 type Dot1xPortInfoOpenApiVO struct {
 	// The auth type of the port. AuthType should be a value as follows: 0: Authentication not enabled, 1: Only 802.1x auth enabled, 2: Only MAB auth enabled, 3: Both 802.1x auth and MAB auth, it will perform 802.1x auth first, and perform MAB auth after 802.1x auth failed.
 	AuthType *int32 `json:"authType,omitempty"`

@@ -17,7 +17,7 @@ import (
 // checks if the OpenApiDispatchLogDetailVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OpenApiDispatchLogDetailVO{}
 
-// OpenApiDispatchLogDetailVO Dispatch Log Detail
+// OpenApiDispatchLogDetailVO struct for OpenApiDispatchLogDetailVO
 type OpenApiDispatchLogDetailVO struct {
 	// Webhook Attempt Number
 	AttemptNumber *int32 `json:"attemptNumber,omitempty"`

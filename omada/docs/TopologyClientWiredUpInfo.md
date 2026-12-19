@@ -6,8 +6,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Duplex** | Pointer to **int32** | Duplex, it should be a value as follows: 1:Half Duplex. | [optional] 
 **LinkSpeed** | Pointer to **int32** | Link Speed, it should be a value as follows: 1:10Mbps, 2:100Mbps, 3:1000Mbps, 4:2.5Gbps, 5:10Gbps, 6:5Gbps, 7:25Gbps. | [optional] 
-**Port** | Pointer to [**TopologyClientUplinkPort**](TopologyClientUplinkPort.md) |  | [optional] 
-**UpLinkPort** | Pointer to [**WiredPortV3DTO**](WiredPortV3DTO.md) |  | [optional] 
+**Port** | Pointer to [**TopologyClientUplinkPort**](TopologyClientUplinkPort.md) | Uplink port. | [optional] 
+**UpLinkPort** | Pointer to [**WiredPortV3DTO**](WiredPortV3DTO.md) | UpLink port. | [optional] 
 
 ## Methods
 

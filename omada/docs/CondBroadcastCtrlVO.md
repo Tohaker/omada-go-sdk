@@ -5,9 +5,9 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Condition** | Pointer to **int32** | 0: uplink down, 1: Internet down. | [optional] 
-**DownTime** | Pointer to **int32** | SSID Downlink Time | [optional] 
-**Enable** | Pointer to **bool** | enable | [optional] 
-**UpTime** | Pointer to **int32** | SSID Uplink Time | [optional] 
+**DownTime** | Pointer to **int32** | SSID Downlink Time, unit: second. | [optional] 
+**Enable** | Pointer to **bool** | Whether conditional broadcast control is enabled. true: enabled; false: disabled. | [optional] 
+**UpTime** | Pointer to **int32** | SSID Uplink Time, unit: second. | [optional] 
 
 ## Methods
 

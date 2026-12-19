@@ -4,20 +4,20 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AllowedServerAddress** | Pointer to **[]string** |  | [optional] 
-**Dns1** | Pointer to **string** |  | [optional] 
-**Dns2** | Pointer to **string** |  | [optional] 
-**FileName** | Pointer to **string** |  | [optional] 
-**Id** | Pointer to **string** |  | [optional] 
-**KeepAlive** | Pointer to **int32** |  | [optional] 
-**LocalIp** | Pointer to **string** |  | [optional] 
-**OpenVpnMode** | Pointer to **int32** |  | [optional] 
-**PreSharedKey** | Pointer to **string** |  | [optional] 
-**PrivateKey** | Pointer to **string** |  | [optional] 
-**PublicKey** | Pointer to **string** |  | [optional] 
-**RemoteIp** | Pointer to **string** |  | [optional] 
-**ServerPublicKey** | Pointer to **string** |  | [optional] 
-**ServicePort** | Pointer to **int32** |  | [optional] 
+**AllowedServerAddress** | Pointer to **[]string** | Allowed server addresses parsed from the WireGuard configuration. | [optional] 
+**Dns1** | Pointer to **string** | Primary DNS server parsed from the WireGuard configuration. | [optional] 
+**Dns2** | Pointer to **string** | Secondary DNS server parsed from the WireGuard configuration. | [optional] 
+**FileName** | Pointer to **string** | Original VPN certificate file name. | [optional] 
+**Id** | Pointer to **string** | ID of the VPN certificate. | [optional] 
+**KeepAlive** | Pointer to **int32** | WireGuard persistent keepalive interval. Range: 0-65535 seconds. | [optional] 
+**LocalIp** | Pointer to **string** | Tunnel IP address parsed from the WireGuard configuration. | [optional] 
+**OpenVpnMode** | Pointer to **int32** | OpenVPN authentication mode. 0: certificate only; 1: certificate and user. | [optional] 
+**PreSharedKey** | Pointer to **string** | Pre-shared key parsed from the WireGuard configuration. | [optional] 
+**PrivateKey** | Pointer to **string** | Private key parsed from the WireGuard configuration. | [optional] 
+**PublicKey** | Pointer to **string** | Public key derived from the WireGuard private key. | [optional] 
+**RemoteIp** | Pointer to **string** | Remote IP address parsed from the OpenVPN certificate or WireGuard configuration. | [optional] 
+**ServerPublicKey** | Pointer to **string** | Server public key parsed from the WireGuard configuration. | [optional] 
+**ServicePort** | Pointer to **int32** | Remote service port parsed from the OpenVPN certificate or WireGuard configuration. | [optional] 
 
 ## Methods
 

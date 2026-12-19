@@ -5,10 +5,10 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **EmailList** | Pointer to **[]string** | The email list to send report | [optional] 
-**End** | **int64** | The report end time | 
+**End** | **int64** | Report data end time as a Unix timestamp in milliseconds. | 
 **ReportName** | **string** | The report name | 
-**ReportType** | **int32** | The report type. 0 : pdf, 1 : csv. | 
-**Start** | **int64** | The report start time | 
+**ReportType** | **int32** | Report format. 0: PDF, 1: CSV. | 
+**Start** | **int64** | Report data start time as a Unix timestamp in milliseconds. | 
 **TabIdList** | **[]string** | The tab need to export | 
 
 ## Methods

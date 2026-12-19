@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Duplex** | Pointer to **int32** |  | [optional] 
-**LinkSpeed** | Pointer to **int32** |  | [optional] 
+**Duplex** | Pointer to **int32** | Port duplex mode, 0: auto, 1: half, 2: full. | [optional] 
+**LinkSpeed** | Pointer to **int32** | Port link speed, 0: auto, 1: 10M, 2: 100M, 3: 1000M, 4: 2.5G, 5: 10G, 6: 5G. | [optional] 
 
 ## Methods
 

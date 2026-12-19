@@ -19,7 +19,7 @@ var _ MappedNullable = &AnomalyAdviceVO{}
 
 // AnomalyAdviceVO struct for AnomalyAdviceVO
 type AnomalyAdviceVO struct {
-	// Content parameter map for rendering the advice content template.
+	// Content parameters for rendering the advice content template. The map key is the parameter name, and the map value is the parameter value.
 	ContentParams *map[string]string `json:"contentParams,omitempty"`
 	// Device objects map used by this advice. Key is MAC address, value is device info.
 	Devices *map[string]DeviceObjectDTO `json:"devices,omitempty"`

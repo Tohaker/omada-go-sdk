@@ -17,15 +17,17 @@ import (
 // checks if the SimQuotaSetting type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SimQuotaSetting{}
 
-// SimQuotaSetting When parameter [type] is 0, parameter [content] should not be null.
+// SimQuotaSetting struct for SimQuotaSetting
 type SimQuotaSetting struct {
-	// Sim card status.
+	// Sim card status should be a value as follows: 0: NO SIM; 1:UNKNOWN; 2:PIN_LOCK; 3:PIN_VERIFIED; 4:READY; 5:PUK_LOCK; 6:BLOCKED.
 	CardStatus *int32 `json:"cardStatus,omitempty"`
+	// Data quota setting.
 	DataSetting *QuotaDataSettingOpenApiVO `json:"dataSetting,omitempty"`
-	// Sim quota setting creation resource,such as: 0: new created, 1: from template, 2: override.
+	// Sim quota setting creation resource should be a value as follows: 0: new created, 1: from template, 2: override.
 	Resource *int32 `json:"resource,omitempty"`
-	// When device supports Dual-SIM card, using parameter [simCard] to point which card to configure. 1: SIM1; 2:SIM2.
+	// Parameter [simCard] should be a value as follows: 1: SIM1; 2: SIM2. When device supports Dual-SIM card, use it to point which card to configure.
 	SimCard *int32 `json:"simCard,omitempty"`
+	// SMS quota setting.
 	SmsSetting *QuotaSmsSettingOpenApiVO `json:"smsSetting,omitempty"`
 }
 

@@ -16,11 +16,12 @@ Name | Type | Description | Notes
 **FallbackMask** | Pointer to **string** | Fallback Mask, only for \&quot;dhcp\&quot; mode | [optional] 
 **Mode** | **string** | IpSetting parameter [mode] should be \&quot;static\&quot; or \&quot;dhcp\&quot; | 
 **NetId** | Pointer to **string** | Net ID, only for \&quot;dhcp\&quot; mode | [optional] 
+**Option12** | Pointer to **string** | DHCP option 12, only for \&quot;dhcp\&quot; mode | [optional] 
 **PreferredDNS** | Pointer to **string** | Preferred DNS, only for \&quot;static\&quot; mode | [optional] 
 **ServerMac** | Pointer to **string** | DHCP Server Mac, only for \&quot;dhcp\&quot; mode | [optional] 
 **ServerStackId** | Pointer to **string** | DHCP Server Stack ID, only for \&quot;dhcp\&quot; mode | [optional] 
 **ServerType** | Pointer to **string** | DHCP Server Type, only for \&quot;dhcp\&quot; mode | [optional] 
-**UseFoxedAddr** | Pointer to **bool** | Use Fixed Address, only for \&quot;dhcp\&quot; mode | [optional] 
+**UseFixedAddr** | Pointer to **bool** | Use Fixed Address, only for \&quot;dhcp\&quot; mode | [optional] 
 
 ## Methods
 
@@ -336,6 +337,31 @@ SetNetId sets NetId field to given value.
 
 HasNetId returns a boolean if a field has been set.
 
+### GetOption12
+
+`func (o *IpSettingVO) GetOption12() string`
+
+GetOption12 returns the Option12 field if non-nil, zero value otherwise.
+
+### GetOption12Ok
+
+`func (o *IpSettingVO) GetOption12Ok() (*string, bool)`
+
+GetOption12Ok returns a tuple with the Option12 field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOption12
+
+`func (o *IpSettingVO) SetOption12(v string)`
+
+SetOption12 sets Option12 field to given value.
+
+### HasOption12
+
+`func (o *IpSettingVO) HasOption12() bool`
+
+HasOption12 returns a boolean if a field has been set.
+
 ### GetPreferredDNS
 
 `func (o *IpSettingVO) GetPreferredDNS() string`
@@ -436,30 +462,30 @@ SetServerType sets ServerType field to given value.
 
 HasServerType returns a boolean if a field has been set.
 
-### GetUseFoxedAddr
+### GetUseFixedAddr
 
-`func (o *IpSettingVO) GetUseFoxedAddr() bool`
+`func (o *IpSettingVO) GetUseFixedAddr() bool`
 
-GetUseFoxedAddr returns the UseFoxedAddr field if non-nil, zero value otherwise.
+GetUseFixedAddr returns the UseFixedAddr field if non-nil, zero value otherwise.
 
-### GetUseFoxedAddrOk
+### GetUseFixedAddrOk
 
-`func (o *IpSettingVO) GetUseFoxedAddrOk() (*bool, bool)`
+`func (o *IpSettingVO) GetUseFixedAddrOk() (*bool, bool)`
 
-GetUseFoxedAddrOk returns a tuple with the UseFoxedAddr field if it's non-nil, zero value otherwise
+GetUseFixedAddrOk returns a tuple with the UseFixedAddr field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetUseFoxedAddr
+### SetUseFixedAddr
 
-`func (o *IpSettingVO) SetUseFoxedAddr(v bool)`
+`func (o *IpSettingVO) SetUseFixedAddr(v bool)`
 
-SetUseFoxedAddr sets UseFoxedAddr field to given value.
+SetUseFixedAddr sets UseFixedAddr field to given value.
 
-### HasUseFoxedAddr
+### HasUseFixedAddr
 
-`func (o *IpSettingVO) HasUseFoxedAddr() bool`
+`func (o *IpSettingVO) HasUseFixedAddr() bool`
 
-HasUseFoxedAddr returns a boolean if a field has been set.
+HasUseFixedAddr returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

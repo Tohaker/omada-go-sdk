@@ -4,9 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**LDAPSetting** | Pointer to [**LdapSettingOpenApiVO**](LdapSettingOpenApiVO.md) |  | [optional] 
 **AccountAuth** | Pointer to **bool** | Account auth of the VPN, only for server OpenVPN. | [optional] 
-**AdvancedSetting** | Pointer to [**VpnAdvancedSettingOpenApiVO**](VpnAdvancedSettingOpenApiVO.md) |  | [optional] 
+**AdvancedSetting** | Pointer to [**VpnAdvancedSettingOpenApiVO**](VpnAdvancedSettingOpenApiVO.md) | Advanced setting list of the VPN, only for IPSec type. | [optional] 
 **AuthMode** | Pointer to **int32** | Authentication mode. 0: Local; 1: LDAP. | [optional] 
 **Clients** | Pointer to [**[]ServerWireGuardClientsVO**](ServerWireGuardClientsVO.md) | WireGuard clients. | [optional] 
 **CustomNetwork** | Pointer to [**[]VpnIPSubnetsOpenApiVO**](VpnIPSubnetsOpenApiVO.md) | Custom networks of the VPN. | [optional] 
@@ -17,25 +16,27 @@ Name | Type | Description | Notes
 **DnsStatus** | Pointer to **bool** | Dns auto status. | [optional] 
 **Encryption** | Pointer to **int32** | Encryption type. Only L2TP can configure auto type. 0: Encrypted; 1: Unencrypted; 2: Auto. | [optional] 
 **ExitAtIdle** | Pointer to **bool** | Whether to exit when idle. | [optional] 
-**ExitTime** | Pointer to **int32** | Exit time should be within the range of 5–3600(s). It is required when parameter [exitAtIdle] is true. | [optional] 
+**ExitTime** | Pointer to **int32** | Exit time should be within the range of 5–3600(s). It is required when parameter [exitAtIdle] is true. Unit: millisecond. | [optional] 
 **FeatureDescription** | Pointer to [**[]FeatureInfoVO**](FeatureInfoVO.md) | Gateway Feature Description. | [optional] 
 **Id** | Pointer to **string** | ID of the VPN. | [optional] 
-**IpLockSetting** | Pointer to [**LockSettingOpenApiVO**](LockSettingOpenApiVO.md) |  | [optional] 
-**IpPool** | Pointer to [**IPSubnetsVO**](IPSubnetsVO.md) |  | [optional] 
+**IpLockSetting** | Pointer to [**LockSettingOpenApiVO**](LockSettingOpenApiVO.md) | IP lock config. | [optional] 
+**IpPool** | Pointer to [**IPSubnetsVO**](IPSubnetsVO.md) | IP pool of the VPN. | [optional] 
 **IpPoolEnd** | Pointer to **string** | The end IP of the IP pool. | [optional] 
 **IpPoolStart** | Pointer to **string** | The start IP of the IP pool. | [optional] 
 **IpPoolType** | Pointer to **int32** | IP pool type should be a value as follows: 0: Ip Address/Mask; 1: Ip Address Range. | [optional] 
 **KeepAlive** | Pointer to **int32** | The keepalive second of WireGuard peer should be within the range of 0-65535. | [optional] 
-**LdapProfile** | Pointer to **string** |  | [optional] 
+**LdapProfile** | Pointer to **string** | LDAP profile ID. | [optional] 
+**LdapSetting** | Pointer to [**LdapSettingOpenApiVO**](LdapSettingOpenApiVO.md) | Only for SSL VPN. It is required when parameter [authType] is 2. | [optional] 
 **Mtu** | Pointer to **int32** | The MTU of WireGuard VPN should be within the range of 576-1440. | [optional] 
 **Name** | Pointer to **string** | VPN name. | [optional] 
-**NameLockSetting** | Pointer to [**LockSettingOpenApiVO**](LockSettingOpenApiVO.md) |  | [optional] 
+**NameLockSetting** | Pointer to [**LockSettingOpenApiVO**](LockSettingOpenApiVO.md) | Name lock config. | [optional] 
 **NetworkList** | Pointer to **[]string** | Network list of the VPN.  | [optional] 
 **NetworkType** | Pointer to **int32** | Network type. 0: network list; 1: custom networks. | [optional] 
+**OpenVpnDco** | Pointer to **bool** | Enable the OpenVPN High Performance Mode. The High Performance Mode only supports OpenVPN connections using DATA_V2 packets. Devices supporting only DATA_V1 packets cannot use this feature. | [optional] 
 **PreSharedKey** | Pointer to **string** | Pre-shared key of the VPN. | [optional] 
 **PrivateKey** | Pointer to **string** | The private key of WireGuard VPN must have 44 character of base64 and end with &#39;&#x3D;&#39;. | [optional] 
 **PublicKey** | Pointer to **string** | The public key of WireGuard VPN must have 44 character of base64 and end with &#39;&#x3D;&#39;. | [optional] 
-**RadiusSetting** | Pointer to [**RadiusAuthSettingOpenApiVO**](RadiusAuthSettingOpenApiVO.md) |  | [optional] 
+**RadiusSetting** | Pointer to [**RadiusAuthSettingOpenApiVO**](RadiusAuthSettingOpenApiVO.md) | It is required when parameter [authType] is 1. | [optional] 
 **RemoteIp** | Pointer to **string** | Remote IP of the VPN. | [optional] 
 **ServicePort** | Pointer to **int32** | Service port for VPN server. | [optional] 
 **ServiceType** | Pointer to **int32** | Service type of the VPN. | [optional] 
@@ -64,31 +65,6 @@ will change when the set of required properties is changed
 NewVpnServerDetailVOWithDefaults instantiates a new VpnServerDetailVO object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
-
-### GetLDAPSetting
-
-`func (o *VpnServerDetailVO) GetLDAPSetting() LdapSettingOpenApiVO`
-
-GetLDAPSetting returns the LDAPSetting field if non-nil, zero value otherwise.
-
-### GetLDAPSettingOk
-
-`func (o *VpnServerDetailVO) GetLDAPSettingOk() (*LdapSettingOpenApiVO, bool)`
-
-GetLDAPSettingOk returns a tuple with the LDAPSetting field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetLDAPSetting
-
-`func (o *VpnServerDetailVO) SetLDAPSetting(v LdapSettingOpenApiVO)`
-
-SetLDAPSetting sets LDAPSetting field to given value.
-
-### HasLDAPSetting
-
-`func (o *VpnServerDetailVO) HasLDAPSetting() bool`
-
-HasLDAPSetting returns a boolean if a field has been set.
 
 ### GetAccountAuth
 
@@ -640,6 +616,31 @@ SetLdapProfile sets LdapProfile field to given value.
 
 HasLdapProfile returns a boolean if a field has been set.
 
+### GetLdapSetting
+
+`func (o *VpnServerDetailVO) GetLdapSetting() LdapSettingOpenApiVO`
+
+GetLdapSetting returns the LdapSetting field if non-nil, zero value otherwise.
+
+### GetLdapSettingOk
+
+`func (o *VpnServerDetailVO) GetLdapSettingOk() (*LdapSettingOpenApiVO, bool)`
+
+GetLdapSettingOk returns a tuple with the LdapSetting field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLdapSetting
+
+`func (o *VpnServerDetailVO) SetLdapSetting(v LdapSettingOpenApiVO)`
+
+SetLdapSetting sets LdapSetting field to given value.
+
+### HasLdapSetting
+
+`func (o *VpnServerDetailVO) HasLdapSetting() bool`
+
+HasLdapSetting returns a boolean if a field has been set.
+
 ### GetMtu
 
 `func (o *VpnServerDetailVO) GetMtu() int32`
@@ -764,6 +765,31 @@ SetNetworkType sets NetworkType field to given value.
 `func (o *VpnServerDetailVO) HasNetworkType() bool`
 
 HasNetworkType returns a boolean if a field has been set.
+
+### GetOpenVpnDco
+
+`func (o *VpnServerDetailVO) GetOpenVpnDco() bool`
+
+GetOpenVpnDco returns the OpenVpnDco field if non-nil, zero value otherwise.
+
+### GetOpenVpnDcoOk
+
+`func (o *VpnServerDetailVO) GetOpenVpnDcoOk() (*bool, bool)`
+
+GetOpenVpnDcoOk returns a tuple with the OpenVpnDco field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOpenVpnDco
+
+`func (o *VpnServerDetailVO) SetOpenVpnDco(v bool)`
+
+SetOpenVpnDco sets OpenVpnDco field to given value.
+
+### HasOpenVpnDco
+
+`func (o *VpnServerDetailVO) HasOpenVpnDco() bool`
+
+HasOpenVpnDco returns a boolean if a field has been set.
 
 ### GetPreSharedKey
 

@@ -17,11 +17,11 @@ import (
 // checks if the ChannelInfo type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ChannelInfo{}
 
-// ChannelInfo Channel list that device supports in 6 GHz.
+// ChannelInfo struct for ChannelInfo
 type ChannelInfo struct {
 	// Channel that device supports.
 	Channel *int32 `json:"channel,omitempty"`
-	// Whether the channel is DFS channel.
+	// true: The channel is a DFS channel; false: The channel is not a DFS channel; null: The DFS status is unavailable.
 	DfsFlag *bool `json:"dfsFlag,omitempty"`
 }
 

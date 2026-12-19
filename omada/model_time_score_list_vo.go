@@ -19,6 +19,7 @@ var _ MappedNullable = &TimeScoreListVO{}
 
 // TimeScoreListVO struct for TimeScoreListVO
 type TimeScoreListVO struct {
+	// Health score timeline
 	Scores []TimeScoreItemVO `json:"scores,omitempty"`
 }
 

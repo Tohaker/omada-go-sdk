@@ -19,7 +19,7 @@ import (
 // checks if the WebhookConfigEditOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &WebhookConfigEditOpenApiVO{}
 
-// WebhookConfigEditOpenApiVO Log Notification Webhook Config (This config applies to the Omada Pro Controller only)
+// WebhookConfigEditOpenApiVO struct for WebhookConfigEditOpenApiVO
 type WebhookConfigEditOpenApiVO struct {
 	// Audit or Omada Log Notification Enable for Disable Webhook
 	WebhookEnable bool `json:"webhookEnable"`

@@ -17,7 +17,7 @@ import (
 // checks if the ApChannel type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ApChannel{}
 
-// ApChannel List of 6G channel loads.
+// ApChannel struct for ApChannel
 type ApChannel struct {
 	// Channel.
 	Channel *int32 `json:"channel,omitempty"`

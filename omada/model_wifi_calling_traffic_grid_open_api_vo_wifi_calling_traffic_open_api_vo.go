@@ -23,6 +23,7 @@ type WifiCallingTrafficGridOpenApiVOWifiCallingTrafficOpenApiVO struct {
 	CurrentPage *int32 `json:"currentPage,omitempty"`
 	// Number of entries per page.
 	CurrentSize *int32 `json:"currentSize,omitempty"`
+	// Items on the current page.
 	Data []WifiCallingTrafficOpenApiVO `json:"data,omitempty"`
 	// Top k ePDGs based on voice call traffic statistics.
 	TopKEPDGs []WifiCallingTrafficOpenApiVO `json:"topKEPDGs,omitempty"`

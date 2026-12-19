@@ -1,23 +1,182 @@
 # BackupAndRestoreAPI
 
-All URIs are relative to *https://use1-omada-northbound.tplinkcloud.com*
+All URIs are relative to *http://localhost:8088*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**BackupData**](BackupAndRestoreAPI.md#backupdata) | **Get** /openapi/v1/{omadacId}/files/maintenance/backup-data | Backup data
+[**BackupDataFileServer**](BackupAndRestoreAPI.md#backupdatafileserver) | **Post** /openapi/v1/{omadacId}/maintenance/fileserver/backup-data | Backup data to file server
 [**BackupFileServer**](BackupAndRestoreAPI.md#backupfileserver) | **Post** /openapi/v1/{omadacId}/maintenance/backup/file-server | Backup controller config to file server
-[**BackupSelfServer**](BackupAndRestoreAPI.md#backupselfserver) | **Post** /openapi/v1/{omadacId}/maintenance/backup/self-server | Backup controller config to cloud server
 [**BackupSitesFileServer**](BackupAndRestoreAPI.md#backupsitesfileserver) | **Post** /openapi/v1/{omadacId}/sites/maintenance/multi-backup/file-server | Backup multi sites config to file server
 [**BackupSitesSelfServer**](BackupAndRestoreAPI.md#backupsitesselfserver) | **Post** /openapi/v1/{omadacId}/sites/maintenance/multi-backup/self-server | Backup multi sites config to self server
-[**GetBackupResult**](BackupAndRestoreAPI.md#getbackupresult) | **Get** /openapi/v1/{omadacId}/maintenance/backup/result | Get controller backup result
+[**CancelBackupData**](BackupAndRestoreAPI.md#cancelbackupdata) | **Post** /openapi/v1/{omadacId}/maintenance/backup-data/cancel | Cancel data backup
+[**CreateCloudBackup**](BackupAndRestoreAPI.md#createcloudbackup) | **Post** /openapi/v1/{omadacId}/maintenance/cloud-backups | Create cloud backup
+[**DeleteBackupFiles**](BackupAndRestoreAPI.md#deletebackupfiles) | **Post** /openapi/v1/{omadacId}/maintenance/server/backup-file/batch-delete | Batch delete existing backup files
+[**DownloadBackupFile**](BackupAndRestoreAPI.md#downloadbackupfile) | **Post** /openapi/v1/{omadacId}/files/maintenance/server/backup-file | Download backup file
+[**ExecuteCloudBackupRestore**](BackupAndRestoreAPI.md#executecloudbackuprestore) | **Post** /openapi/v1/{omadacId}/maintenance/cloud-backups/restore | Execute cloud backup restore
+[**GetControllerBackupResult**](BackupAndRestoreAPI.md#getcontrollerbackupresult) | **Get** /openapi/v1/{omadacId}/maintenance/backup/result | Get controller backup result V2
+[**GetLocalDiskBackupFileList**](BackupAndRestoreAPI.md#getlocaldiskbackupfilelist) | **Get** /openapi/v1/{omadacId}/maintenance/local-backups | Get controller backup file list in local disk
+[**GetManualBackupFileList**](BackupAndRestoreAPI.md#getmanualbackupfilelist) | **Get** /openapi/v1/{omadacId}/maintenance/backup/file-list | Get manual backup file list of controller level
 [**GetRestoreResult**](BackupAndRestoreAPI.md#getrestoreresult) | **Get** /openapi/v1/{omadacId}/maintenance/restore/result | Get controller restore result
+[**GetScheduledBackupFileList**](BackupAndRestoreAPI.md#getscheduledbackupfilelist) | **Get** /openapi/v1/{omadacId}/maintenance/auto-backup/file-list | Get scheduled backup file list of controller level
 [**GetSelfServerFileList**](BackupAndRestoreAPI.md#getselfserverfilelist) | **Get** /openapi/v1/{omadacId}/maintenance/backup/files | Get controller backup file list in self server
 [**GetSelfServerSiteFileList**](BackupAndRestoreAPI.md#getselfserversitefilelist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/maintenance/backup/files | Get site backup file list in self server
 [**GetSiteBackupResult**](BackupAndRestoreAPI.md#getsitebackupresult) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/backup/result | Get site backup result
+[**GetSiteManualBackupFileList**](BackupAndRestoreAPI.md#getsitemanualbackupfilelist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/maintenance/backup/file-list | Get manual backup file list of site level
+[**ListCloudBackups**](BackupAndRestoreAPI.md#listcloudbackups) | **Get** /openapi/v1/{omadacId}/maintenance/cloud-backups | List cloud backups
+[**RestoreBackupFile**](BackupAndRestoreAPI.md#restorebackupfile) | **Post** /openapi/v1/{omadacId}/maintenance/server/restore | Restore backup file
 [**RestoreFileServer**](BackupAndRestoreAPI.md#restorefileserver) | **Post** /openapi/v1/{omadacId}/maintenance/restore/file-server | Restore controller config from file server
-[**RestoreSelfServer**](BackupAndRestoreAPI.md#restoreselfserver) | **Post** /openapi/v1/{omadacId}/maintenance/restore/self-server | Restore controller config from cloud server
+[**RestoreLocalDiskBackupFile**](BackupAndRestoreAPI.md#restorelocaldiskbackupfile) | **Post** /openapi/v1/{omadacId}/maintenance/local-backups/restore | Restore controller config from local disk
+[**RestoreSiteBackupFile**](BackupAndRestoreAPI.md#restoresitebackupfile) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/maintenance/server/restore | Restore backup file of site
 [**RestoreSitesFileServer**](BackupAndRestoreAPI.md#restoresitesfileserver) | **Post** /openapi/v1/{omadacId}/sites/maintenance/multi-restore/file-server | Restore multi sites config from file server
 [**RestoreSitesSelfServer**](BackupAndRestoreAPI.md#restoresitesselfserver) | **Post** /openapi/v1/{omadacId}/sites/maintenance/multi-restore/self-server | Restore multi sites config from self server
 
+
+
+## BackupData
+
+> OperationResponseBackupFileListVO BackupData(ctx, omadacId).Retention(retention).DataSheets(dataSheets).Execute()
+
+Backup data
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	retention := int32(56) // int32 | Backup data retention, values are as follows: 0 :no limit others:7，30，60，90，180，365 
+	dataSheets := []string{"Inner_example"} // []string | Data to backup, values are as follows: knowClient,omadaLog, auditLog
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.BackupAndRestoreAPI.BackupData(context.Background(), omadacId).Retention(retention).DataSheets(dataSheets).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `BackupAndRestoreAPI.BackupData``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `BackupData`: OperationResponseBackupFileListVO
+	fmt.Fprintf(os.Stdout, "Response from `BackupAndRestoreAPI.BackupData`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiBackupDataRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **retention** | **int32** | Backup data retention, values are as follows: 0 :no limit others:7，30，60，90，180，365  | 
+ **dataSheets** | **[]string** | Data to backup, values are as follows: knowClient,omadaLog, auditLog | 
+
+### Return type
+
+[**OperationResponseBackupFileListVO**](OperationResponseBackupFileListVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## BackupDataFileServer
+
+> OperationResponseBackupFileListVO BackupDataFileServer(ctx, omadacId).BackupDataFileServerOpenApiVO(backupDataFileServerOpenApiVO).Execute()
+
+Backup data to file server
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	backupDataFileServerOpenApiVO := *openapiclient.NewBackupDataFileServerOpenApiVO(*openapiclient.NewFileServerOpenApiVO("Hostname_example", int32(123), "Protocol_example")) // BackupDataFileServerOpenApiVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.BackupAndRestoreAPI.BackupDataFileServer(context.Background(), omadacId).BackupDataFileServerOpenApiVO(backupDataFileServerOpenApiVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `BackupAndRestoreAPI.BackupDataFileServer``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `BackupDataFileServer`: OperationResponseBackupFileListVO
+	fmt.Fprintf(os.Stdout, "Response from `BackupAndRestoreAPI.BackupDataFileServer`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiBackupDataFileServerRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **backupDataFileServerOpenApiVO** | [**BackupDataFileServerOpenApiVO**](BackupDataFileServerOpenApiVO.md) |  | 
+
+### Return type
+
+[**OperationResponseBackupFileListVO**](OperationResponseBackupFileListVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
 
 
 ## BackupFileServer
@@ -73,78 +232,6 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
  **fileServerGlobalBackupVO** | [**FileServerGlobalBackupVO**](FileServerGlobalBackupVO.md) |  | 
-
-### Return type
-
-[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
-
-### Authorization
-
-[AccessToken](../README.md#accesstoken)
-
-### HTTP request headers
-
-- **Content-Type**: application/json
-- **Accept**: */*
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## BackupSelfServer
-
-> OperationResponseWithoutResult BackupSelfServer(ctx, omadacId).SelfGlobalBackupVO(selfGlobalBackupVO).Execute()
-
-Backup controller config to cloud server
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
-)
-
-func main() {
-	omadacId := "omadacId_example" // string | Omada ID
-	selfGlobalBackupVO := *openapiclient.NewSelfGlobalBackupVO(false) // SelfGlobalBackupVO | 
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.BackupAndRestoreAPI.BackupSelfServer(context.Background(), omadacId).SelfGlobalBackupVO(selfGlobalBackupVO).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `BackupAndRestoreAPI.BackupSelfServer``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `BackupSelfServer`: OperationResponseWithoutResult
-	fmt.Fprintf(os.Stdout, "Response from `BackupAndRestoreAPI.BackupSelfServer`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**omadacId** | **string** | Omada ID | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiBackupSelfServerRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
- **selfGlobalBackupVO** | [**SelfGlobalBackupVO**](SelfGlobalBackupVO.md) |  | 
 
 ### Return type
 
@@ -308,11 +395,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetBackupResult
+## CancelBackupData
 
-> BackupResultOpenApiVO GetBackupResult(ctx, omadacId).Execute()
+> OperationResponseBackupFileListVO CancelBackupData(ctx, omadacId).Execute()
 
-Get controller backup result
+Cancel data backup
 
 
 
@@ -333,13 +420,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.BackupAndRestoreAPI.GetBackupResult(context.Background(), omadacId).Execute()
+	resp, r, err := apiClient.BackupAndRestoreAPI.CancelBackupData(context.Background(), omadacId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `BackupAndRestoreAPI.GetBackupResult``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `BackupAndRestoreAPI.CancelBackupData``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetBackupResult`: BackupResultOpenApiVO
-	fmt.Fprintf(os.Stdout, "Response from `BackupAndRestoreAPI.GetBackupResult`: %v\n", resp)
+	// response from `CancelBackupData`: OperationResponseBackupFileListVO
+	fmt.Fprintf(os.Stdout, "Response from `BackupAndRestoreAPI.CancelBackupData`: %v\n", resp)
 }
 ```
 
@@ -353,7 +440,7 @@ Name | Type | Description  | Notes
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiGetBackupResultRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiCancelBackupDataRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
@@ -362,7 +449,517 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**BackupResultOpenApiVO**](BackupResultOpenApiVO.md)
+[**OperationResponseBackupFileListVO**](OperationResponseBackupFileListVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## CreateCloudBackup
+
+> OperationResponseWithoutResult CreateCloudBackup(ctx, omadacId).CloudBackupCreateOpenApiVO(cloudBackupCreateOpenApiVO).Execute()
+
+Create cloud backup
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	cloudBackupCreateOpenApiVO := *openapiclient.NewCloudBackupCreateOpenApiVO() // CloudBackupCreateOpenApiVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.BackupAndRestoreAPI.CreateCloudBackup(context.Background(), omadacId).CloudBackupCreateOpenApiVO(cloudBackupCreateOpenApiVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `BackupAndRestoreAPI.CreateCloudBackup``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CreateCloudBackup`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `BackupAndRestoreAPI.CreateCloudBackup`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateCloudBackupRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **cloudBackupCreateOpenApiVO** | [**CloudBackupCreateOpenApiVO**](CloudBackupCreateOpenApiVO.md) |  | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## DeleteBackupFiles
+
+> OperationResponseWithoutResult DeleteBackupFiles(ctx, omadacId).BackupFileAggregateOpenApiVO(backupFileAggregateOpenApiVO).Execute()
+
+Batch delete existing backup files
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	backupFileAggregateOpenApiVO := *openapiclient.NewBackupFileAggregateOpenApiVO(int32(123)) // BackupFileAggregateOpenApiVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.BackupAndRestoreAPI.DeleteBackupFiles(context.Background(), omadacId).BackupFileAggregateOpenApiVO(backupFileAggregateOpenApiVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `BackupAndRestoreAPI.DeleteBackupFiles``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `DeleteBackupFiles`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `BackupAndRestoreAPI.DeleteBackupFiles`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiDeleteBackupFilesRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **backupFileAggregateOpenApiVO** | [**BackupFileAggregateOpenApiVO**](BackupFileAggregateOpenApiVO.md) |  | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## DownloadBackupFile
+
+> CloudBackupDownloadUrlOpenApiVO DownloadBackupFile(ctx, omadacId).BackupFileAggregateOpenApiVO(backupFileAggregateOpenApiVO).Execute()
+
+Download backup file
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	backupFileAggregateOpenApiVO := *openapiclient.NewBackupFileAggregateOpenApiVO(int32(123)) // BackupFileAggregateOpenApiVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.BackupAndRestoreAPI.DownloadBackupFile(context.Background(), omadacId).BackupFileAggregateOpenApiVO(backupFileAggregateOpenApiVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `BackupAndRestoreAPI.DownloadBackupFile``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `DownloadBackupFile`: CloudBackupDownloadUrlOpenApiVO
+	fmt.Fprintf(os.Stdout, "Response from `BackupAndRestoreAPI.DownloadBackupFile`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiDownloadBackupFileRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **backupFileAggregateOpenApiVO** | [**BackupFileAggregateOpenApiVO**](BackupFileAggregateOpenApiVO.md) |  | 
+
+### Return type
+
+[**CloudBackupDownloadUrlOpenApiVO**](CloudBackupDownloadUrlOpenApiVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json, application/octet-stream
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ExecuteCloudBackupRestore
+
+> OperationResponseWithoutResult ExecuteCloudBackupRestore(ctx, omadacId).CloudBackupRestoreOpenApiVO(cloudBackupRestoreOpenApiVO).Execute()
+
+Execute cloud backup restore
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	cloudBackupRestoreOpenApiVO := *openapiclient.NewCloudBackupRestoreOpenApiVO("BackupId_example", false, false) // CloudBackupRestoreOpenApiVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.BackupAndRestoreAPI.ExecuteCloudBackupRestore(context.Background(), omadacId).CloudBackupRestoreOpenApiVO(cloudBackupRestoreOpenApiVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `BackupAndRestoreAPI.ExecuteCloudBackupRestore``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ExecuteCloudBackupRestore`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `BackupAndRestoreAPI.ExecuteCloudBackupRestore`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiExecuteCloudBackupRestoreRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **cloudBackupRestoreOpenApiVO** | [**CloudBackupRestoreOpenApiVO**](CloudBackupRestoreOpenApiVO.md) |  | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetControllerBackupResult
+
+> OperationResponseBackupResultOpenApiV2VO GetControllerBackupResult(ctx, omadacId).ApiVersion(apiVersion).Execute()
+
+Get controller backup result V2
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.BackupAndRestoreAPI.GetControllerBackupResult(context.Background(), omadacId).ApiVersion(apiVersion).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `BackupAndRestoreAPI.GetControllerBackupResult``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetControllerBackupResult`: OperationResponseBackupResultOpenApiV2VO
+	fmt.Fprintf(os.Stdout, "Response from `BackupAndRestoreAPI.GetControllerBackupResult`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetControllerBackupResultRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
+
+### Return type
+
+[**OperationResponseBackupResultOpenApiV2VO**](OperationResponseBackupResultOpenApiV2VO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetLocalDiskBackupFileList
+
+> OperationResponseLocalBackupFileListOpenApiVO GetLocalDiskBackupFileList(ctx, omadacId).Execute()
+
+Get controller backup file list in local disk
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.BackupAndRestoreAPI.GetLocalDiskBackupFileList(context.Background(), omadacId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `BackupAndRestoreAPI.GetLocalDiskBackupFileList``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetLocalDiskBackupFileList`: OperationResponseLocalBackupFileListOpenApiVO
+	fmt.Fprintf(os.Stdout, "Response from `BackupAndRestoreAPI.GetLocalDiskBackupFileList`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetLocalDiskBackupFileListRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+[**OperationResponseLocalBackupFileListOpenApiVO**](OperationResponseLocalBackupFileListOpenApiVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetManualBackupFileList
+
+> OperationResponseGridVOBackupFileInfoOpenApiVO GetManualBackupFileList(ctx, omadacId).Page(page).PageSize(pageSize).SortsBackupTime(sortsBackupTime).FiltersBackupServerSource(filtersBackupServerSource).SearchKey(searchKey).Execute()
+
+Get manual backup file list of controller level
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–100. Defaults to 20. (optional) (default to 20)
+	sortsBackupTime := "sortsBackupTime_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
+	filtersBackupServerSource := "filtersBackupServerSource_example" // string | Filter query parameters, support field backupServerSource. 0: File Server; 1: Cloud Server (Cloud Based Controller only); 2: Local Disk (Local Controller only); 3: Cloud Backup (Local Controller only). Use ',' to split multiple (optional)
+	searchKey := "searchKey_example" // string | Fuzzy query parameters, support field fileName (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.BackupAndRestoreAPI.GetManualBackupFileList(context.Background(), omadacId).Page(page).PageSize(pageSize).SortsBackupTime(sortsBackupTime).FiltersBackupServerSource(filtersBackupServerSource).SearchKey(searchKey).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `BackupAndRestoreAPI.GetManualBackupFileList``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetManualBackupFileList`: OperationResponseGridVOBackupFileInfoOpenApiVO
+	fmt.Fprintf(os.Stdout, "Response from `BackupAndRestoreAPI.GetManualBackupFileList`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetManualBackupFileListRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–100. Defaults to 20. | [default to 20]
+ **sortsBackupTime** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
+ **filtersBackupServerSource** | **string** | Filter query parameters, support field backupServerSource. 0: File Server; 1: Cloud Server (Cloud Based Controller only); 2: Local Disk (Local Controller only); 3: Cloud Backup (Local Controller only). Use &#39;,&#39; to split multiple | 
+ **searchKey** | **string** | Fuzzy query parameters, support field fileName | 
+
+### Return type
+
+[**OperationResponseGridVOBackupFileInfoOpenApiVO**](OperationResponseGridVOBackupFileInfoOpenApiVO.md)
 
 ### Authorization
 
@@ -380,7 +977,7 @@ Name | Type | Description  | Notes
 
 ## GetRestoreResult
 
-> RestoreResultVO GetRestoreResult(ctx, omadacId).Execute()
+> OperationResponseRestoreResultVO GetRestoreResult(ctx, omadacId).Execute()
 
 Get controller restore result
 
@@ -408,7 +1005,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `BackupAndRestoreAPI.GetRestoreResult``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetRestoreResult`: RestoreResultVO
+	// response from `GetRestoreResult`: OperationResponseRestoreResultVO
 	fmt.Fprintf(os.Stdout, "Response from `BackupAndRestoreAPI.GetRestoreResult`: %v\n", resp)
 }
 ```
@@ -432,7 +1029,87 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**RestoreResultVO**](RestoreResultVO.md)
+[**OperationResponseRestoreResultVO**](OperationResponseRestoreResultVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetScheduledBackupFileList
+
+> OperationResponseGridVOBackupFileInfoOpenApiVO GetScheduledBackupFileList(ctx, omadacId).Page(page).PageSize(pageSize).SortsBackupTime(sortsBackupTime).FiltersBackupServerSource(filtersBackupServerSource).SearchKey(searchKey).Execute()
+
+Get scheduled backup file list of controller level
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–100. Defaults to 20. (optional) (default to 20)
+	sortsBackupTime := "sortsBackupTime_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
+	filtersBackupServerSource := "filtersBackupServerSource_example" // string | Filter query parameters, support field backupServerSource. 0: File Server; 1: Cloud Server (Cloud Based Controller only); 2: Local Disk (Local Controller only); 3: Cloud Backup (Local Controller only). Use ',' to split multiple (optional)
+	searchKey := "searchKey_example" // string | Fuzzy query parameters, support field fileName (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.BackupAndRestoreAPI.GetScheduledBackupFileList(context.Background(), omadacId).Page(page).PageSize(pageSize).SortsBackupTime(sortsBackupTime).FiltersBackupServerSource(filtersBackupServerSource).SearchKey(searchKey).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `BackupAndRestoreAPI.GetScheduledBackupFileList``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetScheduledBackupFileList`: OperationResponseGridVOBackupFileInfoOpenApiVO
+	fmt.Fprintf(os.Stdout, "Response from `BackupAndRestoreAPI.GetScheduledBackupFileList`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetScheduledBackupFileListRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–100. Defaults to 20. | [default to 20]
+ **sortsBackupTime** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
+ **filtersBackupServerSource** | **string** | Filter query parameters, support field backupServerSource. 0: File Server; 1: Cloud Server (Cloud Based Controller only); 2: Local Disk (Local Controller only); 3: Cloud Backup (Local Controller only). Use &#39;,&#39; to split multiple | 
+ **searchKey** | **string** | Fuzzy query parameters, support field fileName | 
+
+### Return type
+
+[**OperationResponseGridVOBackupFileInfoOpenApiVO**](OperationResponseGridVOBackupFileInfoOpenApiVO.md)
 
 ### Authorization
 
@@ -450,7 +1127,7 @@ Name | Type | Description  | Notes
 
 ## GetSelfServerFileList
 
-> BackupFileListVO GetSelfServerFileList(ctx, omadacId).Execute()
+> OperationResponseBackupFileListVO GetSelfServerFileList(ctx, omadacId).Execute()
 
 Get controller backup file list in self server
 
@@ -478,7 +1155,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `BackupAndRestoreAPI.GetSelfServerFileList``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetSelfServerFileList`: BackupFileListVO
+	// response from `GetSelfServerFileList`: OperationResponseBackupFileListVO
 	fmt.Fprintf(os.Stdout, "Response from `BackupAndRestoreAPI.GetSelfServerFileList`: %v\n", resp)
 }
 ```
@@ -502,7 +1179,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**BackupFileListVO**](BackupFileListVO.md)
+[**OperationResponseBackupFileListVO**](OperationResponseBackupFileListVO.md)
 
 ### Authorization
 
@@ -520,7 +1197,7 @@ Name | Type | Description  | Notes
 
 ## GetSelfServerSiteFileList
 
-> BackupFileListVO GetSelfServerSiteFileList(ctx, omadacId, siteId).Execute()
+> OperationResponseBackupFileListVO GetSelfServerSiteFileList(ctx, omadacId, siteId).Execute()
 
 Get site backup file list in self server
 
@@ -549,7 +1226,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `BackupAndRestoreAPI.GetSelfServerSiteFileList``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetSelfServerSiteFileList`: BackupFileListVO
+	// response from `GetSelfServerSiteFileList`: OperationResponseBackupFileListVO
 	fmt.Fprintf(os.Stdout, "Response from `BackupAndRestoreAPI.GetSelfServerSiteFileList`: %v\n", resp)
 }
 ```
@@ -575,7 +1252,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**BackupFileListVO**](BackupFileListVO.md)
+[**OperationResponseBackupFileListVO**](OperationResponseBackupFileListVO.md)
 
 ### Authorization
 
@@ -593,7 +1270,7 @@ Name | Type | Description  | Notes
 
 ## GetSiteBackupResult
 
-> BackupResultOpenApiVO GetSiteBackupResult(ctx, omadacId, siteId).Execute()
+> OperationResponseBackupResultOpenApiVO GetSiteBackupResult(ctx, omadacId, siteId).Execute()
 
 Get site backup result
 
@@ -622,7 +1299,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `BackupAndRestoreAPI.GetSiteBackupResult``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetSiteBackupResult`: BackupResultOpenApiVO
+	// response from `GetSiteBackupResult`: OperationResponseBackupResultOpenApiVO
 	fmt.Fprintf(os.Stdout, "Response from `BackupAndRestoreAPI.GetSiteBackupResult`: %v\n", resp)
 }
 ```
@@ -648,7 +1325,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**BackupResultOpenApiVO**](BackupResultOpenApiVO.md)
+[**OperationResponseBackupResultOpenApiVO**](OperationResponseBackupResultOpenApiVO.md)
 
 ### Authorization
 
@@ -657,6 +1334,231 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetSiteManualBackupFileList
+
+> OperationResponseGridVOBackupFileInfoOpenApiVO GetSiteManualBackupFileList(ctx, omadacId, siteId).Page(page).PageSize(pageSize).SortsBackupTime(sortsBackupTime).FiltersBackupServerSource(filtersBackupServerSource).SearchKey(searchKey).Execute()
+
+Get manual backup file list of site level
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–100. Defaults to 20. (optional) (default to 20)
+	sortsBackupTime := "sortsBackupTime_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
+	filtersBackupServerSource := "filtersBackupServerSource_example" // string | Filter query parameters, support field backupServerSource. 0: File Server; 1: Cloud Server (Cloud Based Controller only); 2: Local Disk (Local Controller only). Use ',' to split multiple (optional)
+	searchKey := "searchKey_example" // string | Fuzzy query parameters, support field fileName (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.BackupAndRestoreAPI.GetSiteManualBackupFileList(context.Background(), omadacId, siteId).Page(page).PageSize(pageSize).SortsBackupTime(sortsBackupTime).FiltersBackupServerSource(filtersBackupServerSource).SearchKey(searchKey).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `BackupAndRestoreAPI.GetSiteManualBackupFileList``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetSiteManualBackupFileList`: OperationResponseGridVOBackupFileInfoOpenApiVO
+	fmt.Fprintf(os.Stdout, "Response from `BackupAndRestoreAPI.GetSiteManualBackupFileList`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetSiteManualBackupFileListRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–100. Defaults to 20. | [default to 20]
+ **sortsBackupTime** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
+ **filtersBackupServerSource** | **string** | Filter query parameters, support field backupServerSource. 0: File Server; 1: Cloud Server (Cloud Based Controller only); 2: Local Disk (Local Controller only). Use &#39;,&#39; to split multiple | 
+ **searchKey** | **string** | Fuzzy query parameters, support field fileName | 
+
+### Return type
+
+[**OperationResponseGridVOBackupFileInfoOpenApiVO**](OperationResponseGridVOBackupFileInfoOpenApiVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ListCloudBackups
+
+> OperationResponseCloudBackupFileListOpenApiVO ListCloudBackups(ctx, omadacId).Execute()
+
+List cloud backups
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.BackupAndRestoreAPI.ListCloudBackups(context.Background(), omadacId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `BackupAndRestoreAPI.ListCloudBackups``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ListCloudBackups`: OperationResponseCloudBackupFileListOpenApiVO
+	fmt.Fprintf(os.Stdout, "Response from `BackupAndRestoreAPI.ListCloudBackups`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiListCloudBackupsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+[**OperationResponseCloudBackupFileListOpenApiVO**](OperationResponseCloudBackupFileListOpenApiVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## RestoreBackupFile
+
+> OperationResponseWithoutResult RestoreBackupFile(ctx, omadacId).BackupFileRestoreOpenApiVO(backupFileRestoreOpenApiVO).Execute()
+
+Restore backup file
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	backupFileRestoreOpenApiVO := *openapiclient.NewBackupFileRestoreOpenApiVO(int32(123), false, false) // BackupFileRestoreOpenApiVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.BackupAndRestoreAPI.RestoreBackupFile(context.Background(), omadacId).BackupFileRestoreOpenApiVO(backupFileRestoreOpenApiVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `BackupAndRestoreAPI.RestoreBackupFile``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `RestoreBackupFile`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `BackupAndRestoreAPI.RestoreBackupFile`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiRestoreBackupFileRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **backupFileRestoreOpenApiVO** | [**BackupFileRestoreOpenApiVO**](BackupFileRestoreOpenApiVO.md) |  | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: */*
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -736,11 +1638,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## RestoreSelfServer
+## RestoreLocalDiskBackupFile
 
-> OperationResponseWithoutResult RestoreSelfServer(ctx, omadacId).SelfGlobalRestoreVO(selfGlobalRestoreVO).Execute()
+> OperationResponseWithoutResult RestoreLocalDiskBackupFile(ctx, omadacId).LocalBackupRestoreOpenApiVO(localBackupRestoreOpenApiVO).Execute()
 
-Restore controller config from cloud server
+Restore controller config from local disk
 
 
 
@@ -758,17 +1660,17 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	selfGlobalRestoreVO := *openapiclient.NewSelfGlobalRestoreVO("FileName_example") // SelfGlobalRestoreVO | 
+	localBackupRestoreOpenApiVO := *openapiclient.NewLocalBackupRestoreOpenApiVO("FileLocation_example", "FileName_example") // LocalBackupRestoreOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.BackupAndRestoreAPI.RestoreSelfServer(context.Background(), omadacId).SelfGlobalRestoreVO(selfGlobalRestoreVO).Execute()
+	resp, r, err := apiClient.BackupAndRestoreAPI.RestoreLocalDiskBackupFile(context.Background(), omadacId).LocalBackupRestoreOpenApiVO(localBackupRestoreOpenApiVO).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `BackupAndRestoreAPI.RestoreSelfServer``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `BackupAndRestoreAPI.RestoreLocalDiskBackupFile``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `RestoreSelfServer`: OperationResponseWithoutResult
-	fmt.Fprintf(os.Stdout, "Response from `BackupAndRestoreAPI.RestoreSelfServer`: %v\n", resp)
+	// response from `RestoreLocalDiskBackupFile`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `BackupAndRestoreAPI.RestoreLocalDiskBackupFile`: %v\n", resp)
 }
 ```
 
@@ -782,13 +1684,88 @@ Name | Type | Description  | Notes
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiRestoreSelfServerRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiRestoreLocalDiskBackupFileRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **selfGlobalRestoreVO** | [**SelfGlobalRestoreVO**](SelfGlobalRestoreVO.md) |  | 
+ **localBackupRestoreOpenApiVO** | [**LocalBackupRestoreOpenApiVO**](LocalBackupRestoreOpenApiVO.md) |  | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## RestoreSiteBackupFile
+
+> OperationResponseWithoutResult RestoreSiteBackupFile(ctx, omadacId, siteId).BackupFileRestoreOpenApiVO(backupFileRestoreOpenApiVO).Execute()
+
+Restore backup file of site
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	backupFileRestoreOpenApiVO := *openapiclient.NewBackupFileRestoreOpenApiVO(int32(123), false, false) // BackupFileRestoreOpenApiVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.BackupAndRestoreAPI.RestoreSiteBackupFile(context.Background(), omadacId, siteId).BackupFileRestoreOpenApiVO(backupFileRestoreOpenApiVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `BackupAndRestoreAPI.RestoreSiteBackupFile``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `RestoreSiteBackupFile`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `BackupAndRestoreAPI.RestoreSiteBackupFile`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiRestoreSiteBackupFileRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **backupFileRestoreOpenApiVO** | [**BackupFileRestoreOpenApiVO**](BackupFileRestoreOpenApiVO.md) |  | 
 
 ### Return type
 

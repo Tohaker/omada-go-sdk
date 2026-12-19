@@ -21,12 +21,20 @@ var _ MappedNullable = &UrlFilterGlobalOpenApiVO{}
 
 // UrlFilterGlobalOpenApiVO struct for UrlFilterGlobalOpenApiVO
 type UrlFilterGlobalOpenApiVO struct {
+	// Whether auto update adblocker.
+	AutoUpdateAdblocker *bool `json:"autoUpdateAdblocker,omitempty"`
 	// blockPage should be a value as follows: false: close; true: open.
 	BlockPage bool `json:"blockPage"`
 	// blockPageMessage of blockPage,when blockPage switch is open.
 	BlockPageMessage *string `json:"blockPageMessage,omitempty"`
 	// safeSearch should be a value as follows: false: close; true: open.
 	SafeSearch bool `json:"safeSearch"`
+	// safeSearchEngine should be a value as follows: 0: youtube; 1: google; 2: bing; 3: duckduckgo.
+	SafeSearchEngine []int32 `json:"safeSearchEngine,omitempty"`
+	// Whether the content filter support Safe Search Engine.
+	SupportSafeSearchEngine *bool `json:"supportSafeSearchEngine,omitempty"`
+	// The latest update time of adblocker database. Unit: second.
+	UpdateTime *int64 `json:"updateTime,omitempty"`
 }
 
 type _UrlFilterGlobalOpenApiVO UrlFilterGlobalOpenApiVO
@@ -48,6 +56,38 @@ func NewUrlFilterGlobalOpenApiVO(blockPage bool, safeSearch bool) *UrlFilterGlob
 func NewUrlFilterGlobalOpenApiVOWithDefaults() *UrlFilterGlobalOpenApiVO {
 	this := UrlFilterGlobalOpenApiVO{}
 	return &this
+}
+
+// GetAutoUpdateAdblocker returns the AutoUpdateAdblocker field value if set, zero value otherwise.
+func (o *UrlFilterGlobalOpenApiVO) GetAutoUpdateAdblocker() bool {
+	if o == nil || IsNil(o.AutoUpdateAdblocker) {
+		var ret bool
+		return ret
+	}
+	return *o.AutoUpdateAdblocker
+}
+
+// GetAutoUpdateAdblockerOk returns a tuple with the AutoUpdateAdblocker field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UrlFilterGlobalOpenApiVO) GetAutoUpdateAdblockerOk() (*bool, bool) {
+	if o == nil || IsNil(o.AutoUpdateAdblocker) {
+		return nil, false
+	}
+	return o.AutoUpdateAdblocker, true
+}
+
+// HasAutoUpdateAdblocker returns a boolean if a field has been set.
+func (o *UrlFilterGlobalOpenApiVO) HasAutoUpdateAdblocker() bool {
+	if o != nil && !IsNil(o.AutoUpdateAdblocker) {
+		return true
+	}
+
+	return false
+}
+
+// SetAutoUpdateAdblocker gets a reference to the given bool and assigns it to the AutoUpdateAdblocker field.
+func (o *UrlFilterGlobalOpenApiVO) SetAutoUpdateAdblocker(v bool) {
+	o.AutoUpdateAdblocker = &v
 }
 
 // GetBlockPage returns the BlockPage field value
@@ -130,6 +170,102 @@ func (o *UrlFilterGlobalOpenApiVO) SetSafeSearch(v bool) {
 	o.SafeSearch = v
 }
 
+// GetSafeSearchEngine returns the SafeSearchEngine field value if set, zero value otherwise.
+func (o *UrlFilterGlobalOpenApiVO) GetSafeSearchEngine() []int32 {
+	if o == nil || IsNil(o.SafeSearchEngine) {
+		var ret []int32
+		return ret
+	}
+	return o.SafeSearchEngine
+}
+
+// GetSafeSearchEngineOk returns a tuple with the SafeSearchEngine field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UrlFilterGlobalOpenApiVO) GetSafeSearchEngineOk() ([]int32, bool) {
+	if o == nil || IsNil(o.SafeSearchEngine) {
+		return nil, false
+	}
+	return o.SafeSearchEngine, true
+}
+
+// HasSafeSearchEngine returns a boolean if a field has been set.
+func (o *UrlFilterGlobalOpenApiVO) HasSafeSearchEngine() bool {
+	if o != nil && !IsNil(o.SafeSearchEngine) {
+		return true
+	}
+
+	return false
+}
+
+// SetSafeSearchEngine gets a reference to the given []int32 and assigns it to the SafeSearchEngine field.
+func (o *UrlFilterGlobalOpenApiVO) SetSafeSearchEngine(v []int32) {
+	o.SafeSearchEngine = v
+}
+
+// GetSupportSafeSearchEngine returns the SupportSafeSearchEngine field value if set, zero value otherwise.
+func (o *UrlFilterGlobalOpenApiVO) GetSupportSafeSearchEngine() bool {
+	if o == nil || IsNil(o.SupportSafeSearchEngine) {
+		var ret bool
+		return ret
+	}
+	return *o.SupportSafeSearchEngine
+}
+
+// GetSupportSafeSearchEngineOk returns a tuple with the SupportSafeSearchEngine field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UrlFilterGlobalOpenApiVO) GetSupportSafeSearchEngineOk() (*bool, bool) {
+	if o == nil || IsNil(o.SupportSafeSearchEngine) {
+		return nil, false
+	}
+	return o.SupportSafeSearchEngine, true
+}
+
+// HasSupportSafeSearchEngine returns a boolean if a field has been set.
+func (o *UrlFilterGlobalOpenApiVO) HasSupportSafeSearchEngine() bool {
+	if o != nil && !IsNil(o.SupportSafeSearchEngine) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportSafeSearchEngine gets a reference to the given bool and assigns it to the SupportSafeSearchEngine field.
+func (o *UrlFilterGlobalOpenApiVO) SetSupportSafeSearchEngine(v bool) {
+	o.SupportSafeSearchEngine = &v
+}
+
+// GetUpdateTime returns the UpdateTime field value if set, zero value otherwise.
+func (o *UrlFilterGlobalOpenApiVO) GetUpdateTime() int64 {
+	if o == nil || IsNil(o.UpdateTime) {
+		var ret int64
+		return ret
+	}
+	return *o.UpdateTime
+}
+
+// GetUpdateTimeOk returns a tuple with the UpdateTime field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UrlFilterGlobalOpenApiVO) GetUpdateTimeOk() (*int64, bool) {
+	if o == nil || IsNil(o.UpdateTime) {
+		return nil, false
+	}
+	return o.UpdateTime, true
+}
+
+// HasUpdateTime returns a boolean if a field has been set.
+func (o *UrlFilterGlobalOpenApiVO) HasUpdateTime() bool {
+	if o != nil && !IsNil(o.UpdateTime) {
+		return true
+	}
+
+	return false
+}
+
+// SetUpdateTime gets a reference to the given int64 and assigns it to the UpdateTime field.
+func (o *UrlFilterGlobalOpenApiVO) SetUpdateTime(v int64) {
+	o.UpdateTime = &v
+}
+
 func (o UrlFilterGlobalOpenApiVO) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -140,11 +276,23 @@ func (o UrlFilterGlobalOpenApiVO) MarshalJSON() ([]byte, error) {
 
 func (o UrlFilterGlobalOpenApiVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.AutoUpdateAdblocker) {
+		toSerialize["autoUpdateAdblocker"] = o.AutoUpdateAdblocker
+	}
 	toSerialize["blockPage"] = o.BlockPage
 	if !IsNil(o.BlockPageMessage) {
 		toSerialize["blockPageMessage"] = o.BlockPageMessage
 	}
 	toSerialize["safeSearch"] = o.SafeSearch
+	if !IsNil(o.SafeSearchEngine) {
+		toSerialize["safeSearchEngine"] = o.SafeSearchEngine
+	}
+	if !IsNil(o.SupportSafeSearchEngine) {
+		toSerialize["supportSafeSearchEngine"] = o.SupportSafeSearchEngine
+	}
+	if !IsNil(o.UpdateTime) {
+		toSerialize["updateTime"] = o.UpdateTime
+	}
 	return toSerialize, nil
 }
 

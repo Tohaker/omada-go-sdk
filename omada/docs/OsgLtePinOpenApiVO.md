@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **FirstTry** | Pointer to **bool** | Whether the first attempt was successful. | [optional] 
 **NewPinCode** | Pointer to **string** | New PIN code | [optional] 
 **PinCode** | Pointer to **string** | PIN code. | [optional] 
-**PinSetting** | Pointer to [**OsgLtePinSettingOpenApiVO**](OsgLtePinSettingOpenApiVO.md) |  | [optional] 
+**PinSetting** | Pointer to [**OsgLtePinSettingOpenApiVO**](OsgLtePinSettingOpenApiVO.md) | PIN settings. | [optional] 
 **PukCode** | Pointer to **string** | PUK code. | [optional] 
 **SimCard** | Pointer to **int32** | When the device supports Dual-SIM card, parameter [simCard] should not be null.1: SIM1; 2: SIM2. | [optional] 
 **Type** | Pointer to **int32** | Type of change: 1: Changing the PIN setting, 2: Changing the PIN code. | [optional] 

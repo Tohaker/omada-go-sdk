@@ -5,7 +5,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **DadLinkPort** | Pointer to **[]int32** | Set of DAD Link Ports | [optional] 
-**MlagId** | Pointer to **string** | M-LAG ID | [optional] 
+**Id** | Pointer to **string** | M-LAG ID, unified primary ID | [optional] 
+**MlagId** | Pointer to **string** | M-LAG ID, kept for backward compatibility and equivalent to id. This field will be removed in a future release; use id instead | [optional] 
 **MlagName** | Pointer to **string** | M-LAG Group Name | [optional] 
 **PeerLinkPort** | Pointer to **[]int32** | Set of Peer Link Ports | [optional] 
 **Priority** | Pointer to **int32** | M-LAG Priority | [optional] 
@@ -54,6 +55,31 @@ SetDadLinkPort sets DadLinkPort field to given value.
 `func (o *MlagMsgVO) HasDadLinkPort() bool`
 
 HasDadLinkPort returns a boolean if a field has been set.
+
+### GetId
+
+`func (o *MlagMsgVO) GetId() string`
+
+GetId returns the Id field if non-nil, zero value otherwise.
+
+### GetIdOk
+
+`func (o *MlagMsgVO) GetIdOk() (*string, bool)`
+
+GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetId
+
+`func (o *MlagMsgVO) SetId(v string)`
+
+SetId sets Id field to given value.
+
+### HasId
+
+`func (o *MlagMsgVO) HasId() bool`
+
+HasId returns a boolean if a field has been set.
 
 ### GetMlagId
 

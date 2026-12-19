@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AdvancedSetting** | Pointer to [**VpnAdvancedSettingOpenApiVO**](VpnAdvancedSettingOpenApiVO.md) |  | [optional] 
+**AdvancedSetting** | Pointer to [**VpnAdvancedSettingOpenApiVO**](VpnAdvancedSettingOpenApiVO.md) | Advanced setting list of the VPN, only for Manual IPSec type. | [optional] 
 **CustomNetwork** | Pointer to [**[]IPSubnetsVO**](IPSubnetsVO.md) | Custom networks of the VPN, only for Manual IPSec type. | [optional] 
 **Id** | Pointer to **string** | ID of the VPN. | [optional] 
 **Name** | **string** | Name should contain 1 to 63 characters. | 

@@ -17,7 +17,7 @@ import (
 // checks if the AlertLogStatOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &AlertLogStatOpenApiVO{}
 
-// AlertLogStatOpenApiVO Alert log statistic.
+// AlertLogStatOpenApiVO struct for AlertLogStatOpenApiVO
 type AlertLogStatOpenApiVO struct {
 	// Device alert log number.
 	DeviceLogNum *int64 `json:"deviceLogNum,omitempty"`

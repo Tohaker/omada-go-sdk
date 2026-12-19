@@ -29,7 +29,7 @@ type MailServerOpenApiVO struct {
 	Id *string `json:"id,omitempty"`
 	// The email address of the receiver, which can be the same as or different from the sender's email address.
 	Receiver string `json:"receiver"`
-	// Mail server setting creation resource, such as: 0: new created, 1: from template, 2: override.
+	// Resource should be a value as follows: 0: New created; 1: From template; 2: Override.
 	Resource *int32 `json:"resource,omitempty"`
 	// The email address of the sender.
 	Sender string `json:"sender"`

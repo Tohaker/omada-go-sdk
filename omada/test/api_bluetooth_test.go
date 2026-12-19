@@ -52,6 +52,21 @@ func Test_omada_BluetoothAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test BluetoothAPIService BatchDeleteBtIbeaconConfigV2ByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.BluetoothAPI.BatchDeleteBtIbeaconConfigV2ByVersionHeader(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test BluetoothAPIService BatchDeleteIotServer", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -67,14 +82,14 @@ func Test_omada_BluetoothAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test BluetoothAPIService BatchModifyBtIbeaconConfig", func(t *testing.T) {
+	t.Run("Test BluetoothAPIService BatchDeleteIotServerByPost", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
 		var siteId string
 
-		resp, httpRes, err := apiClient.BluetoothAPI.BatchModifyBtIbeaconConfig(context.Background(), omadacId, siteId).Execute()
+		resp, httpRes, err := apiClient.BluetoothAPI.BatchDeleteIotServerByPost(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -97,6 +112,21 @@ func Test_omada_BluetoothAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test BluetoothAPIService BatchModifyBtIbeaconConfigV2ByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.BluetoothAPI.BatchModifyBtIbeaconConfigV2ByVersionHeader(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test BluetoothAPIService BatchModifyIotDeviceTransmitPower", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -105,21 +135,6 @@ func Test_omada_BluetoothAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.BluetoothAPI.BatchModifyIotDeviceTransmitPower(context.Background(), omadacId, siteId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test BluetoothAPIService CreateBtIbeaconConfig", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var omadacId string
-		var siteId string
-
-		resp, httpRes, err := apiClient.BluetoothAPI.CreateBtIbeaconConfig(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -142,6 +157,21 @@ func Test_omada_BluetoothAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test BluetoothAPIService CreateBtIbeaconConfigV2ByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.BluetoothAPI.CreateBtIbeaconConfigV2ByVersionHeader(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test BluetoothAPIService CreateIotServer", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -157,15 +187,15 @@ func Test_omada_BluetoothAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test BluetoothAPIService DeleteBtIbeaconConfig", func(t *testing.T) {
+	t.Run("Test BluetoothAPIService DeleteBtIbeaconConfigV2", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
 		var siteId string
-		var id string
+		var configId string
 
-		resp, httpRes, err := apiClient.BluetoothAPI.DeleteBtIbeaconConfig(context.Background(), omadacId, siteId, id).Execute()
+		resp, httpRes, err := apiClient.BluetoothAPI.DeleteBtIbeaconConfigV2(context.Background(), omadacId, siteId, configId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -173,15 +203,15 @@ func Test_omada_BluetoothAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test BluetoothAPIService DeleteBtIbeaconConfigV2", func(t *testing.T) {
+	t.Run("Test BluetoothAPIService DeleteBtIbeaconConfigV2ByVersionHeader", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
 		var siteId string
-		var id string
+		var configId string
 
-		resp, httpRes, err := apiClient.BluetoothAPI.DeleteBtIbeaconConfigV2(context.Background(), omadacId, siteId, id).Execute()
+		resp, httpRes, err := apiClient.BluetoothAPI.DeleteBtIbeaconConfigV2ByVersionHeader(context.Background(), omadacId, siteId, configId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -195,9 +225,9 @@ func Test_omada_BluetoothAPIService(t *testing.T) {
 
 		var omadacId string
 		var siteId string
-		var id string
+		var serverId string
 
-		resp, httpRes, err := apiClient.BluetoothAPI.DeleteIotServer(context.Background(), omadacId, siteId, id).Execute()
+		resp, httpRes, err := apiClient.BluetoothAPI.DeleteIotServer(context.Background(), omadacId, siteId, serverId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -220,21 +250,6 @@ func Test_omada_BluetoothAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test BluetoothAPIService GetGridBtIbeaconList", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var omadacId string
-		var siteId string
-
-		resp, httpRes, err := apiClient.BluetoothAPI.GetGridBtIbeaconList(context.Background(), omadacId, siteId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
 	t.Run("Test BluetoothAPIService GetGridBtIbeaconListV2", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -243,6 +258,21 @@ func Test_omada_BluetoothAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.BluetoothAPI.GetGridBtIbeaconListV2(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test BluetoothAPIService GetGridBtIbeaconListV2ByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.BluetoothAPI.GetGridBtIbeaconListV2ByVersionHeader(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -310,15 +340,15 @@ func Test_omada_BluetoothAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test BluetoothAPIService ModifyBtIbeaconConfig", func(t *testing.T) {
+	t.Run("Test BluetoothAPIService ModifyBtIbeaconConfigV2", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
 		var siteId string
-		var id string
+		var configId string
 
-		resp, httpRes, err := apiClient.BluetoothAPI.ModifyBtIbeaconConfig(context.Background(), omadacId, siteId, id).Execute()
+		resp, httpRes, err := apiClient.BluetoothAPI.ModifyBtIbeaconConfigV2(context.Background(), omadacId, siteId, configId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -326,15 +356,15 @@ func Test_omada_BluetoothAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test BluetoothAPIService ModifyBtIbeaconConfigV2", func(t *testing.T) {
+	t.Run("Test BluetoothAPIService ModifyBtIbeaconConfigV2ByVersionHeader", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
 		var siteId string
-		var id string
+		var configId string
 
-		resp, httpRes, err := apiClient.BluetoothAPI.ModifyBtIbeaconConfigV2(context.Background(), omadacId, siteId, id).Execute()
+		resp, httpRes, err := apiClient.BluetoothAPI.ModifyBtIbeaconConfigV2ByVersionHeader(context.Background(), omadacId, siteId, configId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -378,9 +408,9 @@ func Test_omada_BluetoothAPIService(t *testing.T) {
 
 		var omadacId string
 		var siteId string
-		var id string
+		var serverId string
 
-		resp, httpRes, err := apiClient.BluetoothAPI.ModifyIotServer(context.Background(), omadacId, siteId, id).Execute()
+		resp, httpRes, err := apiClient.BluetoothAPI.ModifyIotServer(context.Background(), omadacId, siteId, serverId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

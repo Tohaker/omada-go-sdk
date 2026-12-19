@@ -19,12 +19,13 @@ var _ MappedNullable = &CallLogGridVOVoipCallLog{}
 
 // CallLogGridVOVoipCallLog struct for CallLogGridVOVoipCallLog
 type CallLogGridVOVoipCallLog struct {
+	Statistic *CallLogStatisticVO `json:"Statistic,omitempty"`
 	// Current page number.
 	CurrentPage *int32 `json:"currentPage,omitempty"`
 	// Number of entries per page.
 	CurrentSize *int32 `json:"currentSize,omitempty"`
+	// Items on the current page.
 	Data []VoipCallLog `json:"data,omitempty"`
-	Statistic *CallLogStatisticVO `json:"statistic,omitempty"`
 	// Total rows of all items.
 	TotalRows *int64 `json:"totalRows,omitempty"`
 }
@@ -44,6 +45,38 @@ func NewCallLogGridVOVoipCallLog() *CallLogGridVOVoipCallLog {
 func NewCallLogGridVOVoipCallLogWithDefaults() *CallLogGridVOVoipCallLog {
 	this := CallLogGridVOVoipCallLog{}
 	return &this
+}
+
+// GetStatistic returns the Statistic field value if set, zero value otherwise.
+func (o *CallLogGridVOVoipCallLog) GetStatistic() CallLogStatisticVO {
+	if o == nil || IsNil(o.Statistic) {
+		var ret CallLogStatisticVO
+		return ret
+	}
+	return *o.Statistic
+}
+
+// GetStatisticOk returns a tuple with the Statistic field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CallLogGridVOVoipCallLog) GetStatisticOk() (*CallLogStatisticVO, bool) {
+	if o == nil || IsNil(o.Statistic) {
+		return nil, false
+	}
+	return o.Statistic, true
+}
+
+// HasStatistic returns a boolean if a field has been set.
+func (o *CallLogGridVOVoipCallLog) HasStatistic() bool {
+	if o != nil && !IsNil(o.Statistic) {
+		return true
+	}
+
+	return false
+}
+
+// SetStatistic gets a reference to the given CallLogStatisticVO and assigns it to the Statistic field.
+func (o *CallLogGridVOVoipCallLog) SetStatistic(v CallLogStatisticVO) {
+	o.Statistic = &v
 }
 
 // GetCurrentPage returns the CurrentPage field value if set, zero value otherwise.
@@ -142,38 +175,6 @@ func (o *CallLogGridVOVoipCallLog) SetData(v []VoipCallLog) {
 	o.Data = v
 }
 
-// GetStatistic returns the Statistic field value if set, zero value otherwise.
-func (o *CallLogGridVOVoipCallLog) GetStatistic() CallLogStatisticVO {
-	if o == nil || IsNil(o.Statistic) {
-		var ret CallLogStatisticVO
-		return ret
-	}
-	return *o.Statistic
-}
-
-// GetStatisticOk returns a tuple with the Statistic field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *CallLogGridVOVoipCallLog) GetStatisticOk() (*CallLogStatisticVO, bool) {
-	if o == nil || IsNil(o.Statistic) {
-		return nil, false
-	}
-	return o.Statistic, true
-}
-
-// HasStatistic returns a boolean if a field has been set.
-func (o *CallLogGridVOVoipCallLog) HasStatistic() bool {
-	if o != nil && !IsNil(o.Statistic) {
-		return true
-	}
-
-	return false
-}
-
-// SetStatistic gets a reference to the given CallLogStatisticVO and assigns it to the Statistic field.
-func (o *CallLogGridVOVoipCallLog) SetStatistic(v CallLogStatisticVO) {
-	o.Statistic = &v
-}
-
 // GetTotalRows returns the TotalRows field value if set, zero value otherwise.
 func (o *CallLogGridVOVoipCallLog) GetTotalRows() int64 {
 	if o == nil || IsNil(o.TotalRows) {
@@ -216,6 +217,9 @@ func (o CallLogGridVOVoipCallLog) MarshalJSON() ([]byte, error) {
 
 func (o CallLogGridVOVoipCallLog) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Statistic) {
+		toSerialize["Statistic"] = o.Statistic
+	}
 	if !IsNil(o.CurrentPage) {
 		toSerialize["currentPage"] = o.CurrentPage
 	}
@@ -224,9 +228,6 @@ func (o CallLogGridVOVoipCallLog) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Data) {
 		toSerialize["data"] = o.Data
-	}
-	if !IsNil(o.Statistic) {
-		toSerialize["statistic"] = o.Statistic
 	}
 	if !IsNil(o.TotalRows) {
 		toSerialize["totalRows"] = o.TotalRows

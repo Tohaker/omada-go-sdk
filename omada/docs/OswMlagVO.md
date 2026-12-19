@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**DevicesNum** | Pointer to **int32** | Number of devices | [optional] 
+**DeviceNum** | Pointer to **int32** | Number of devices | [optional] 
 **GroupId** | Pointer to **string** | M-LAG group ID | [optional] 
 **Id** | Pointer to **string** | M-LAG ID | [optional] 
 **LocateEnable** | Pointer to **bool** | Indicates whether the locate function is enabled | [optional] 
@@ -32,30 +32,30 @@ NewOswMlagVOWithDefaults instantiates a new OswMlagVO object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
 
-### GetDevicesNum
+### GetDeviceNum
 
-`func (o *OswMlagVO) GetDevicesNum() int32`
+`func (o *OswMlagVO) GetDeviceNum() int32`
 
-GetDevicesNum returns the DevicesNum field if non-nil, zero value otherwise.
+GetDeviceNum returns the DeviceNum field if non-nil, zero value otherwise.
 
-### GetDevicesNumOk
+### GetDeviceNumOk
 
-`func (o *OswMlagVO) GetDevicesNumOk() (*int32, bool)`
+`func (o *OswMlagVO) GetDeviceNumOk() (*int32, bool)`
 
-GetDevicesNumOk returns a tuple with the DevicesNum field if it's non-nil, zero value otherwise
+GetDeviceNumOk returns a tuple with the DeviceNum field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetDevicesNum
+### SetDeviceNum
 
-`func (o *OswMlagVO) SetDevicesNum(v int32)`
+`func (o *OswMlagVO) SetDeviceNum(v int32)`
 
-SetDevicesNum sets DevicesNum field to given value.
+SetDeviceNum sets DeviceNum field to given value.
 
-### HasDevicesNum
+### HasDeviceNum
 
-`func (o *OswMlagVO) HasDevicesNum() bool`
+`func (o *OswMlagVO) HasDeviceNum() bool`
 
-HasDevicesNum returns a boolean if a field has been set.
+HasDeviceNum returns a boolean if a field has been set.
 
 ### GetGroupId
 

@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Contact** | Pointer to **string** |  | [optional] 
-**Location** | Pointer to **string** |  | [optional] 
-**Type** | Pointer to **int32** |  | [optional] 
+**Contact** | Pointer to **string** | SNMP contact. | [optional] 
+**Location** | Pointer to **string** | SNMP location. | [optional] 
+**Type** | Pointer to **int32** | SNMP setting type, 0: use site setting, 1: custom. | [optional] 
 
 ## Methods
 

@@ -19,14 +19,21 @@ var _ MappedNullable = &OswHealthDetailVO{}
 
 // OswHealthDetailVO struct for OswHealthDetailVO
 type OswHealthDetailVO struct {
+	// CPU health info and score.
 	Cpu *CommonSubHealthInfoDetailVO `json:"cpu,omitempty"`
+	// Error frame health info and score
 	ErrorFrame *FloatSubHealthInfoDetailVO `json:"errorFrame,omitempty"`
+	// incident health info and score
 	Incident *IncidentSubHealthInfoDetailVO `json:"incident,omitempty"`
+	// Port link error info and score
 	LinkError *LinkErrorHealthInfoDetailVO `json:"linkError,omitempty"`
+	// Memory health info and score
 	Memory *CommonSubHealthInfoDetailVO `json:"memory,omitempty"`
+	// Packet loss health info and score
 	PacketLoss *FloatSubHealthInfoDetailVO `json:"packetLoss,omitempty"`
 	// Device health score.
 	Score *int32 `json:"score,omitempty"`
+	// Temperature health info and score
 	Temperature *CommonSubHealthInfoDetailVO `json:"temperature,omitempty"`
 }
 

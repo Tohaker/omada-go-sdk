@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Name** | **string** | Port Schedule Name should contain 1 to 128 characters. | 
-**PortsMap** | **map[string][]int32** | Key:MAC(\&quot;String\&quot;), Value:Set of Ports(\&quot;Integer\&quot;) | 
+**PortsMap** | **map[string][]int32** | Ports configured in this port schedule. The map key is the switch MAC address, and the map value is the set of port IDs. | 
 **Status** | **bool** | Port Schedule Status. | 
 **TurnOnTime** | **string** | Time Range ID, cannot be empty. | 
 

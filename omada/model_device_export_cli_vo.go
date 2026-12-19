@@ -19,11 +19,11 @@ import (
 // checks if the DeviceExportCliVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &DeviceExportCliVO{}
 
-// DeviceExportCliVO Devices
+// DeviceExportCliVO struct for DeviceExportCliVO
 type DeviceExportCliVO struct {
 	// Device mac
 	DeviceMac string `json:"deviceMac"`
-	// The values of different user-defined variables.
+	// Values of the user-defined CLI variables. The map key is the variable name, and the map value is the variable value.
 	VariableMap *map[string]string `json:"variableMap,omitempty"`
 }
 

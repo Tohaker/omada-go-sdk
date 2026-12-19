@@ -17,7 +17,7 @@ import (
 // checks if the BatchModifyVoipDeviceConfigurationEntity type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &BatchModifyVoipDeviceConfigurationEntity{}
 
-// BatchModifyVoipDeviceConfigurationEntity Telephony settings.
+// BatchModifyVoipDeviceConfigurationEntity struct for BatchModifyVoipDeviceConfigurationEntity
 type BatchModifyVoipDeviceConfigurationEntity struct {
 	// Whether to enable callBlocking.
 	CallBlockingEnable *bool `json:"callBlockingEnable,omitempty"`

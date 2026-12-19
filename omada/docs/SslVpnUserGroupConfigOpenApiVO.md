@@ -4,16 +4,15 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**LdapAttribute** | Pointer to **string** | Attribute value used for LDAP authentication. It should contain 1 to 20 characters. | [optional] 
-**Name** | **string** | Name of the SSL VPN user group should contain 1 to 20 characters. | 
-**RadiusAttribute** | Pointer to **string** | Attribute value used for radius authentication. It should contain 1 to 20 characters. | [optional] 
-**ResourceGroupList** | Pointer to **[]string** | Resource group ID list of the SSL VPN user group. Resource group can be created using &#39;Create SSL VPN resource group&#39; interface, and Resource group ID can be obtained from &#39;Get resource group list for SSL VPN server&#39; interface. | [optional] 
+**Name** | **string** | Name of the SSL VPN user group should contain 1 to 20 characters. Required. | 
+**RadiusAttribute** | Pointer to **string** | Attribute value used for radius authentication. It should contain 0 to 20 characters. | [optional] 
+**ResourceGroupList** | **[]string** | Resource group ID list of the SSL VPN user group. Resource group can be created using &#39;Create SSL VPN resource group&#39; interface, and Resource group ID can be obtained from &#39;Get resource group list for SSL VPN server&#39; interface. | 
 
 ## Methods
 
 ### NewSslVpnUserGroupConfigOpenApiVO
 
-`func NewSslVpnUserGroupConfigOpenApiVO(name string, ) *SslVpnUserGroupConfigOpenApiVO`
+`func NewSslVpnUserGroupConfigOpenApiVO(name string, resourceGroupList []string, ) *SslVpnUserGroupConfigOpenApiVO`
 
 NewSslVpnUserGroupConfigOpenApiVO instantiates a new SslVpnUserGroupConfigOpenApiVO object
 This constructor will assign default values to properties that have it defined,
@@ -27,31 +26,6 @@ will change when the set of required properties is changed
 NewSslVpnUserGroupConfigOpenApiVOWithDefaults instantiates a new SslVpnUserGroupConfigOpenApiVO object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
-
-### GetLdapAttribute
-
-`func (o *SslVpnUserGroupConfigOpenApiVO) GetLdapAttribute() string`
-
-GetLdapAttribute returns the LdapAttribute field if non-nil, zero value otherwise.
-
-### GetLdapAttributeOk
-
-`func (o *SslVpnUserGroupConfigOpenApiVO) GetLdapAttributeOk() (*string, bool)`
-
-GetLdapAttributeOk returns a tuple with the LdapAttribute field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetLdapAttribute
-
-`func (o *SslVpnUserGroupConfigOpenApiVO) SetLdapAttribute(v string)`
-
-SetLdapAttribute sets LdapAttribute field to given value.
-
-### HasLdapAttribute
-
-`func (o *SslVpnUserGroupConfigOpenApiVO) HasLdapAttribute() bool`
-
-HasLdapAttribute returns a boolean if a field has been set.
 
 ### GetName
 
@@ -117,11 +91,6 @@ and a boolean to check if the value has been set.
 
 SetResourceGroupList sets ResourceGroupList field to given value.
 
-### HasResourceGroupList
-
-`func (o *SslVpnUserGroupConfigOpenApiVO) HasResourceGroupList() bool`
-
-HasResourceGroupList returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

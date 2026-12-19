@@ -19,13 +19,21 @@ var _ MappedNullable = &ApOverrideAuditLogVO{}
 
 // ApOverrideAuditLogVO struct for ApOverrideAuditLogVO
 type ApOverrideAuditLogVO struct {
+	// Global SSID.
 	GlobalSsid *string `json:"globalSsid,omitempty"`
+	// SSID name after modification.
 	NewSsidName *string `json:"newSsidName,omitempty"`
+	// VLAN ID after modification.
 	NewVlanId *string `json:"newVlanId,omitempty"`
+	// SSID name before modification.
 	OldSsidName *string `json:"oldSsidName,omitempty"`
+	// VLAN ID before modification.
 	OldVlanId *string `json:"oldVlanId,omitempty"`
+	// Whether the password was modified.
 	PasswordModified *bool `json:"passwordModified,omitempty"`
+	// Whether the SSID name was modified.
 	SsidNameModified *bool `json:"ssidNameModified,omitempty"`
+	// Whether the VLAN ID was modified.
 	VlanIdModified *bool `json:"vlanIdModified,omitempty"`
 }
 

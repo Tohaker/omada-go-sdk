@@ -17,7 +17,7 @@ import (
 // checks if the RFScanRadio type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &RFScanRadio{}
 
-// RFScanRadio Channel 6g
+// RFScanRadio struct for RFScanRadio
 type RFScanRadio struct {
 	// Channel number
 	Chan *int32 `json:"chan,omitempty"`

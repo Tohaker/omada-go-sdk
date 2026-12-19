@@ -19,12 +19,12 @@ import (
 // checks if the OswStackPortGroupVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswStackPortGroupVO{}
 
-// OswStackPortGroupVO Stack port list
+// OswStackPortGroupVO struct for OswStackPortGroupVO
 type OswStackPortGroupVO struct {
-	// The ID of the stack port aggregation group
-	ID int32 `json:"ID"`
 	// Stack port aggregation group link speed config
 	GroupSpeed *int32 `json:"groupSpeed,omitempty"`
+	// The ID of the stack port aggregation group
+	Id int32 `json:"id"`
 	// Name of the stacking port aggregation group
 	Name *string `json:"name,omitempty"`
 	// Stack port aggregation group member port
@@ -37,9 +37,9 @@ type _OswStackPortGroupVO OswStackPortGroupVO
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewOswStackPortGroupVO(iD int32) *OswStackPortGroupVO {
+func NewOswStackPortGroupVO(id int32) *OswStackPortGroupVO {
 	this := OswStackPortGroupVO{}
-	this.ID = iD
+	this.Id = id
 	return &this
 }
 
@@ -49,30 +49,6 @@ func NewOswStackPortGroupVO(iD int32) *OswStackPortGroupVO {
 func NewOswStackPortGroupVOWithDefaults() *OswStackPortGroupVO {
 	this := OswStackPortGroupVO{}
 	return &this
-}
-
-// GetID returns the ID field value
-func (o *OswStackPortGroupVO) GetID() int32 {
-	if o == nil {
-		var ret int32
-		return ret
-	}
-
-	return o.ID
-}
-
-// GetIDOk returns a tuple with the ID field value
-// and a boolean to check if the value has been set.
-func (o *OswStackPortGroupVO) GetIDOk() (*int32, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.ID, true
-}
-
-// SetID sets field value
-func (o *OswStackPortGroupVO) SetID(v int32) {
-	o.ID = v
 }
 
 // GetGroupSpeed returns the GroupSpeed field value if set, zero value otherwise.
@@ -105,6 +81,30 @@ func (o *OswStackPortGroupVO) HasGroupSpeed() bool {
 // SetGroupSpeed gets a reference to the given int32 and assigns it to the GroupSpeed field.
 func (o *OswStackPortGroupVO) SetGroupSpeed(v int32) {
 	o.GroupSpeed = &v
+}
+
+// GetId returns the Id field value
+func (o *OswStackPortGroupVO) GetId() int32 {
+	if o == nil {
+		var ret int32
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *OswStackPortGroupVO) GetIdOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *OswStackPortGroupVO) SetId(v int32) {
+	o.Id = v
 }
 
 // GetName returns the Name field value if set, zero value otherwise.
@@ -181,10 +181,10 @@ func (o OswStackPortGroupVO) MarshalJSON() ([]byte, error) {
 
 func (o OswStackPortGroupVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["ID"] = o.ID
 	if !IsNil(o.GroupSpeed) {
 		toSerialize["groupSpeed"] = o.GroupSpeed
 	}
+	toSerialize["id"] = o.Id
 	if !IsNil(o.Name) {
 		toSerialize["name"] = o.Name
 	}
@@ -199,7 +199,7 @@ func (o *OswStackPortGroupVO) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
-		"ID",
+		"id",
 	}
 
 	allProperties := make(map[string]interface{})

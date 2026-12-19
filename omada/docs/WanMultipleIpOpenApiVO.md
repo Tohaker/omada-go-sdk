@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Enable** | **bool** |  | 
-**Ip** | **string** |  | 
+**Enable** | **bool** | Whether this alias IP is enabled | 
+**Ip** | **string** | Alias IP address | 
 
 ## Methods
 

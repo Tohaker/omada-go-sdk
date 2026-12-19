@@ -19,8 +19,11 @@ var _ MappedNullable = &TopApByInterferenceVO{}
 
 // TopApByInterferenceVO struct for TopApByInterferenceVO
 type TopApByInterferenceVO struct {
+	// Top AP interference in the 2G band
 	TopAp2gInterList []ApInterferenceVO `json:"topAp2gInterList,omitempty"`
+	// Top AP interference in the 5G band
 	TopAp5gInterList []ApInterferenceVO `json:"topAp5gInterList,omitempty"`
+	// Top AP interference in the 6G band
 	TopAp6gInterList []ApInterferenceVO `json:"topAp6gInterList,omitempty"`
 }
 

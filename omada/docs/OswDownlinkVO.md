@@ -6,11 +6,14 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **BlockedType** | Pointer to **int32** | Blocked Type | [optional] 
 **BlockedVlans** | Pointer to **string** | Blocked Vlans | [optional] 
+**DataFromDb** | Pointer to **bool** | Indicates whether the data is from database. | [optional] 
+**DeviceId** | Pointer to **int64** | The deviceId of downlink device. | [optional] 
 **Duplex** | Pointer to **int32** | Duplex | [optional] 
 **HwVersion** | Pointer to **string** | HwVersion | [optional] 
-**Ip** | Pointer to **string** |  | [optional] 
+**Ip** | Pointer to **string** | IP Address | [optional] 
+**Ipv6List** | Pointer to **[]string** | The list of ipv6 address of downlink device | [optional] 
 **LagId** | Pointer to **int32** | LagId. If it is not null, it indicates that the port is a LAG port | [optional] 
-**LinkPeerPortInfo** | Pointer to [**OswPeerPortVO**](OswPeerPortVO.md) |  | [optional] 
+**LinkPeerPortInfo** | Pointer to [**OswPeerPortVO**](OswPeerPortVO.md) | Downlink Port Info | [optional] 
 **LinkSpeed** | Pointer to **int32** | Link Speed | [optional] 
 **Mac** | Pointer to **string** | The mac of downlink device | [optional] 
 **Model** | Pointer to **string** | The model of uplink device | [optional] 
@@ -25,7 +28,7 @@ Name | Type | Description | Notes
 **StpDiscarding** | Pointer to **bool** | STP Discarding | [optional] 
 **Tx** | Pointer to **int64** | Port total tx bytes | [optional] 
 **TxRate** | Pointer to **int64** | Port tx Rate | [optional] 
-**Type** | Pointer to **string** | The type of downlink device, it should be a value as follows: ap, gateway, switch(stack) | [optional] 
+**Type** | Pointer to **string** | The type of downlink device, it should be a value as follows: ap, gateway, switch, stack, olt, NVR, IPC | [optional] 
 
 ## Methods
 
@@ -95,6 +98,56 @@ SetBlockedVlans sets BlockedVlans field to given value.
 `func (o *OswDownlinkVO) HasBlockedVlans() bool`
 
 HasBlockedVlans returns a boolean if a field has been set.
+
+### GetDataFromDb
+
+`func (o *OswDownlinkVO) GetDataFromDb() bool`
+
+GetDataFromDb returns the DataFromDb field if non-nil, zero value otherwise.
+
+### GetDataFromDbOk
+
+`func (o *OswDownlinkVO) GetDataFromDbOk() (*bool, bool)`
+
+GetDataFromDbOk returns a tuple with the DataFromDb field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDataFromDb
+
+`func (o *OswDownlinkVO) SetDataFromDb(v bool)`
+
+SetDataFromDb sets DataFromDb field to given value.
+
+### HasDataFromDb
+
+`func (o *OswDownlinkVO) HasDataFromDb() bool`
+
+HasDataFromDb returns a boolean if a field has been set.
+
+### GetDeviceId
+
+`func (o *OswDownlinkVO) GetDeviceId() int64`
+
+GetDeviceId returns the DeviceId field if non-nil, zero value otherwise.
+
+### GetDeviceIdOk
+
+`func (o *OswDownlinkVO) GetDeviceIdOk() (*int64, bool)`
+
+GetDeviceIdOk returns a tuple with the DeviceId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDeviceId
+
+`func (o *OswDownlinkVO) SetDeviceId(v int64)`
+
+SetDeviceId sets DeviceId field to given value.
+
+### HasDeviceId
+
+`func (o *OswDownlinkVO) HasDeviceId() bool`
+
+HasDeviceId returns a boolean if a field has been set.
 
 ### GetDuplex
 
@@ -170,6 +223,31 @@ SetIp sets Ip field to given value.
 `func (o *OswDownlinkVO) HasIp() bool`
 
 HasIp returns a boolean if a field has been set.
+
+### GetIpv6List
+
+`func (o *OswDownlinkVO) GetIpv6List() []string`
+
+GetIpv6List returns the Ipv6List field if non-nil, zero value otherwise.
+
+### GetIpv6ListOk
+
+`func (o *OswDownlinkVO) GetIpv6ListOk() (*[]string, bool)`
+
+GetIpv6ListOk returns a tuple with the Ipv6List field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIpv6List
+
+`func (o *OswDownlinkVO) SetIpv6List(v []string)`
+
+SetIpv6List sets Ipv6List field to given value.
+
+### HasIpv6List
+
+`func (o *OswDownlinkVO) HasIpv6List() bool`
+
+HasIpv6List returns a boolean if a field has been set.
 
 ### GetLagId
 

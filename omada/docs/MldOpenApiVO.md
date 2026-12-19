@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Enable** | **bool** |  | 
+**Enable** | **bool** | Whether MLD proxy is enabled. | 
 **FeatureDescription** | Pointer to [**[]FeatureInfoVO**](FeatureInfoVO.md) | Gateway Feature Description. | [optional] 
 **Version** | **int32** | Version should be one of the following values: 1: v1; 2: v2. | 
 **WanPortId** | Pointer to **string** | WAN port ID can be obtained from &#39;Get internet basic info&#39; interface. At least one of the WAN Port IDs should not be null. Only IPv6-enabled WAN ports can be selected as MLD Interface. MLD does not support the 6to4 Tunnel and Pass-Through(Bridge) IPv6 dial-up modes. | [optional] 

@@ -17,12 +17,15 @@ Name | Type | Description | Notes
 **ShowModel** | Pointer to **string** | Model complex shown in the front end.Ap：model+(country)+modelVersion,EAP225(EU) v3.0  Gateway/Switch：model+modelVersion,Osg v3.0 | [optional] 
 **StackId** | Pointer to **string** | Stack Id | [optional] 
 **StackName** | Pointer to **string** | Stack name | [optional] 
-**StackOswData** | Pointer to [**OswStackDataVOOswDataVO**](OswStackDataVOOswDataVO.md) |  | [optional] 
-**Status** | Pointer to **int32** | Status of device,status should be a value as follows: 0:Disconnected;1:Disconnected(Migrating);10:Provisioning;11:Configuring;12:Upgrading;13:Rebooting;14:Connected;15:Connected(Wireless);16:Connected(Migrating);17:Connected(Wireless,Migrating);20:Pending;21:Pending(Wireless);22:Adopting;23:Adopting(Wireless);24:Adopt Failed;25:Adopt Failed(Wireless);26:Managed By Others;27:Managed By Others(Wireless);30:Heartbeat Missed;31:Heartbeat Missed(Wireless);32:Heartbeat Missed(Migrating);33:Heartbeat Missed(Wireless,Migrating);40:Isolated;41:Isolated(Migrating);50:Slice Configuring | [optional] 
+**StackOswData** | Pointer to [**OswStackDataVOOswDataVO**](OswStackDataVOOswDataVO.md) | stackOswData | [optional] 
+**Status** | Pointer to **int32** | Status of device,status should be a value as follows: 0:Disconnected;1:Disconnected(Migrating);10:Provisioning;11:Configuring;12:Upgrading;13:Rebooting;14:Connected;15:Connected(Wireless);16:Connected(Migrating);17:Connected(Wireless,Migrating);20:Pending;21:Pending(Wireless);22:Adopting;23:Adopting(Wireless);24:Adopt Failed;25:Adopt Failed(Wireless);26:Managed By Others;27:Managed By Others(Wireless);30:Heartbeat Missed;31:Heartbeat Missed(Wireless);32:Heartbeat Missed(Migrating);33:Heartbeat Missed(Wireless,Migrating);40:Isolated;41:Isolated(Migrating);50:Slice Configuring;100:Repeated;101:Not Initialized;102:Unsupport Firmware | [optional] 
+**SupportArpDetection** | Pointer to **bool** | Whether the device supports ARP detection. | [optional] 
+**SupportIpSourceGuard** | Pointer to **bool** | Whether the device supports IP source guard. | [optional] 
+**SupportIpSourceGuardLag** | Pointer to **bool** | Whether the device supports IP source guard for lag. | [optional] 
 **Type** | Pointer to **string** | Device type:ap、gateway、switch、olt | [optional] 
 **UnSelectedablePorts** | Pointer to [**[]PortVO**](PortVO.md) | The unSelectedable ports of the device. | [optional] 
 **Unit** | Pointer to **int32** | Unit | [optional] 
-**Uplink** | Pointer to [**OswUplinkVO**](OswUplinkVO.md) |  | [optional] 
+**Uplink** | Pointer to [**OswUplinkVO**](OswUplinkVO.md) | Uplink Omada device | [optional] 
 
 ## Methods
 
@@ -417,6 +420,81 @@ SetStatus sets Status field to given value.
 `func (o *OswDataVO) HasStatus() bool`
 
 HasStatus returns a boolean if a field has been set.
+
+### GetSupportArpDetection
+
+`func (o *OswDataVO) GetSupportArpDetection() bool`
+
+GetSupportArpDetection returns the SupportArpDetection field if non-nil, zero value otherwise.
+
+### GetSupportArpDetectionOk
+
+`func (o *OswDataVO) GetSupportArpDetectionOk() (*bool, bool)`
+
+GetSupportArpDetectionOk returns a tuple with the SupportArpDetection field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSupportArpDetection
+
+`func (o *OswDataVO) SetSupportArpDetection(v bool)`
+
+SetSupportArpDetection sets SupportArpDetection field to given value.
+
+### HasSupportArpDetection
+
+`func (o *OswDataVO) HasSupportArpDetection() bool`
+
+HasSupportArpDetection returns a boolean if a field has been set.
+
+### GetSupportIpSourceGuard
+
+`func (o *OswDataVO) GetSupportIpSourceGuard() bool`
+
+GetSupportIpSourceGuard returns the SupportIpSourceGuard field if non-nil, zero value otherwise.
+
+### GetSupportIpSourceGuardOk
+
+`func (o *OswDataVO) GetSupportIpSourceGuardOk() (*bool, bool)`
+
+GetSupportIpSourceGuardOk returns a tuple with the SupportIpSourceGuard field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSupportIpSourceGuard
+
+`func (o *OswDataVO) SetSupportIpSourceGuard(v bool)`
+
+SetSupportIpSourceGuard sets SupportIpSourceGuard field to given value.
+
+### HasSupportIpSourceGuard
+
+`func (o *OswDataVO) HasSupportIpSourceGuard() bool`
+
+HasSupportIpSourceGuard returns a boolean if a field has been set.
+
+### GetSupportIpSourceGuardLag
+
+`func (o *OswDataVO) GetSupportIpSourceGuardLag() bool`
+
+GetSupportIpSourceGuardLag returns the SupportIpSourceGuardLag field if non-nil, zero value otherwise.
+
+### GetSupportIpSourceGuardLagOk
+
+`func (o *OswDataVO) GetSupportIpSourceGuardLagOk() (*bool, bool)`
+
+GetSupportIpSourceGuardLagOk returns a tuple with the SupportIpSourceGuardLag field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSupportIpSourceGuardLag
+
+`func (o *OswDataVO) SetSupportIpSourceGuardLag(v bool)`
+
+SetSupportIpSourceGuardLag sets SupportIpSourceGuardLag field to given value.
+
+### HasSupportIpSourceGuardLag
+
+`func (o *OswDataVO) HasSupportIpSourceGuardLag() bool`
+
+HasSupportIpSourceGuardLag returns a boolean if a field has been set.
 
 ### GetType
 

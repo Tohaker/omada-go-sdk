@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**TopSwitchByPoePower** | Pointer to [**[]TopModelBaseVO**](TopModelBaseVO.md) |  | [optional] 
-**TopSwitchByTraffic** | Pointer to [**[]TopModelBaseVO**](TopModelBaseVO.md) |  | [optional] 
+**TopSwitchByPoePower** | Pointer to [**[]TopModelBaseVO**](TopModelBaseVO.md) | Top switches by PoE power | [optional] 
+**TopSwitchByTraffic** | Pointer to [**[]TopModelBaseVO**](TopModelBaseVO.md) | Top switches by traffic | [optional] 
 
 ## Methods
 

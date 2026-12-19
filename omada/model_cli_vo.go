@@ -27,7 +27,9 @@ type CliVO struct {
 	Devices []DeviceCliVO `json:"devices,omitempty"`
 	// CLI configuration ID
 	Id *string `json:"id,omitempty"`
+	// Model selection for the CLI configuration, the combination of model and modelVersion uniquely identifies the configuration.
 	Model *string `json:"model,omitempty"`
+	// Model version selection for the CLI configuration, the combination of model and modelVersion uniquely identifies the configuration.
 	ModelVersion *string `json:"modelVersion,omitempty"`
 	// CLI configuration name
 	Name *string `json:"name,omitempty"`

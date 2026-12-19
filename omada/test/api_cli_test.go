@@ -38,6 +38,22 @@ func Test_omada_CLIAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test CLIAPIService BatchDeleteCliConfigs", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var cliType string
+
+		resp, httpRes, err := apiClient.CLIAPI.BatchDeleteCliConfigs(context.Background(), omadacId, siteId, cliType).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test CLIAPIService CreateCliConfig", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -191,6 +207,22 @@ func Test_omada_CLIAPIService(t *testing.T) {
 		var configId string
 
 		resp, httpRes, err := apiClient.CLIAPI.ModifyCliConfig(context.Background(), omadacId, siteId, cliType, configId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test CLIAPIService ValidateDeviceCliName", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var cliType string
+
+		resp, httpRes, err := apiClient.CLIAPI.ValidateDeviceCliName(context.Background(), omadacId, siteId, cliType).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

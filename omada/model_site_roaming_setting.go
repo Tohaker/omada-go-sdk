@@ -21,6 +21,7 @@ var _ MappedNullable = &SiteRoamingSetting{}
 
 // SiteRoamingSetting Site roaming setting
 type SiteRoamingSetting struct {
+	// Site roaming. Required.
 	Roaming RoamingOpenApiVO `json:"roaming"`
 }
 

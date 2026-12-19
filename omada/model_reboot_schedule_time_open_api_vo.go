@@ -19,7 +19,7 @@ import (
 // checks if the RebootScheduleTimeOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &RebootScheduleTimeOpenApiVO{}
 
-// RebootScheduleTimeOpenApiVO Execution time setting.
+// RebootScheduleTimeOpenApiVO struct for RebootScheduleTimeOpenApiVO
 type RebootScheduleTimeOpenApiVO struct {
 	// It should be within the range of 1~31. Required when parameter [timingType] is 3.
 	DayOfMonth *int32 `json:"dayOfMonth,omitempty"`

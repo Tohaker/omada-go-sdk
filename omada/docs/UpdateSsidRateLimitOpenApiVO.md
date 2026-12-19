@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ClientRateLimit** | Pointer to [**RateLimitSettingOpenApiVO**](RateLimitSettingOpenApiVO.md) |  | [optional] 
-**SsidRateLimit** | Pointer to [**RateLimitSettingOpenApiVO**](RateLimitSettingOpenApiVO.md) |  | [optional] 
+**ClientRateLimit** | Pointer to [**RateLimitSettingOpenApiVO**](RateLimitSettingOpenApiVO.md) | Client rate limit config. | [optional] 
+**SsidRateLimit** | Pointer to [**RateLimitSettingOpenApiVO**](RateLimitSettingOpenApiVO.md) | SSID rate limit config. | [optional] 
 
 ## Methods
 

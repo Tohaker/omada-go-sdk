@@ -4,12 +4,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ForwardDelay** | Pointer to **int32** | forwardDelay should be between 4 and 30. | [optional] 
+**ForwardDelay** | Pointer to **int32** | forwardDelay should be between 4 and 30. Required when stp is 1 or 2. | [optional] 
 **LoopbackDetectEnable** | Pointer to **bool** | LoopbackDetectEnable | [optional] 
-**MaxAge** | Pointer to **int32** | maxAge should be between 6 and 40. | [optional] 
-**Priority** | Pointer to **int32** | priority | [optional] 
+**MaxAge** | Pointer to **int32** | maxAge should be between 6 and 40. Required when stp is 1 or 2. | [optional] 
+**Priority** | Pointer to **int32** | priority, should be an integer from 0 to 61440 and divisible by 4096. Required when stp is 1 or 2. | [optional] 
 **Stp** | Pointer to **int32** | STP should be a value as follows: 0: OFF 1: STP 2: RSTP | [optional] 
-**TxHoldCount** | Pointer to **int32** | txHoldCount should be between 1 and 10. | [optional] 
+**TxHoldCount** | Pointer to **int32** | txHoldCount should be between 1 and 10. Required when stp is 1 or 2. | [optional] 
 
 ## Methods
 

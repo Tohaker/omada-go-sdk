@@ -1,13 +1,13 @@
 # VRRPAPI
 
-All URIs are relative to *https://use1-omada-northbound.tplinkcloud.com*
+All URIs are relative to *http://localhost:8088*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**CreateOswVrrp**](VRRPAPI.md#createoswvrrp) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/osw-vrrp | Create Switch Vrrp
-[**DeleteOswVrrp**](VRRPAPI.md#deleteoswvrrp) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/osw-vrrp/{oswVrrpId} | Delete Switch Vrrp
-[**GetGridOswVrrp**](VRRPAPI.md#getgridoswvrrp) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/osw-vrrp | Get Switch Vrrp list
-[**ModifyOswVrrp**](VRRPAPI.md#modifyoswvrrp) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/osw-vrrp/{oswVrrpId} | Modify Switch Vrrp
+[**CreateOswVrrp**](VRRPAPI.md#createoswvrrp) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/osw-vrrp | Create switch VRRP
+[**DeleteOswVrrp**](VRRPAPI.md#deleteoswvrrp) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/osw-vrrp/{oswVrrpId} | Delete switch VRRP
+[**GetGridOswVrrp**](VRRPAPI.md#getgridoswvrrp) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/osw-vrrp | Get switch VRRP list
+[**ModifyOswVrrp**](VRRPAPI.md#modifyoswvrrp) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/osw-vrrp/{oswVrrpId} | Modify switch VRRP
 
 
 
@@ -15,7 +15,7 @@ Method | HTTP request | Description
 
 > OperationResponseResIdOpenApiVO CreateOswVrrp(ctx, omadacId, siteId).OswVrrpConfigOpenApiVO(oswVrrpConfigOpenApiVO).Execute()
 
-Create Switch Vrrp
+Create switch VRRP
 
 
 
@@ -34,7 +34,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	oswVrrpConfigOpenApiVO := *openapiclient.NewOswVrrpConfigOpenApiVO(int32(123), int32(123), int32(123), "Name_example", false, int32(123)) // OswVrrpConfigOpenApiVO | 
+	oswVrrpConfigOpenApiVO := *openapiclient.NewOswVrrpConfigOpenApiVO(int32(123), int32(123), int32(123), []openapiclient.OswVrrpDeviceConfigOpenApiVO{*openapiclient.NewOswVrrpDeviceConfigOpenApiVO("Mac_example", "Name_example", []string{"Networks_example"}, int32(123), "Type_example", int32(123))}, "Name_example", false, int32(123)) // OswVrrpConfigOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -90,7 +90,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult DeleteOswVrrp(ctx, omadacId, siteId, oswVrrpId).Execute()
 
-Delete Switch Vrrp
+Delete switch VRRP
 
 
 
@@ -109,7 +109,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	oswVrrpId := "oswVrrpId_example" // string | Osw Vrrp ID
+	oswVrrpId := "oswVrrpId_example" // string | OSW Vrrp ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -131,7 +131,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**oswVrrpId** | **string** | Osw Vrrp ID | 
+**oswVrrpId** | **string** | OSW Vrrp ID | 
 
 ### Other Parameters
 
@@ -166,7 +166,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseGridVOOswVrrpOpenApiVO GetGridOswVrrp(ctx, omadacId, siteId).Page(page).PageSize(pageSize).Execute()
 
-Get Switch Vrrp list
+Get switch VRRP list
 
 
 
@@ -185,8 +185,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -218,8 +218,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -243,7 +243,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult ModifyOswVrrp(ctx, omadacId, siteId, oswVrrpId).OswVrrpConfigOpenApiVO(oswVrrpConfigOpenApiVO).Execute()
 
-Modify Switch Vrrp
+Modify switch VRRP
 
 
 
@@ -262,8 +262,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	oswVrrpId := "oswVrrpId_example" // string | Osw Vrrp ID
-	oswVrrpConfigOpenApiVO := *openapiclient.NewOswVrrpConfigOpenApiVO(int32(123), int32(123), int32(123), "Name_example", false, int32(123)) // OswVrrpConfigOpenApiVO | 
+	oswVrrpId := "oswVrrpId_example" // string | OSW Vrrp ID
+	oswVrrpConfigOpenApiVO := *openapiclient.NewOswVrrpConfigOpenApiVO(int32(123), int32(123), int32(123), []openapiclient.OswVrrpDeviceConfigOpenApiVO{*openapiclient.NewOswVrrpDeviceConfigOpenApiVO("Mac_example", "Name_example", []string{"Networks_example"}, int32(123), "Type_example", int32(123))}, "Name_example", false, int32(123)) // OswVrrpConfigOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -285,7 +285,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**oswVrrpId** | **string** | Osw Vrrp ID | 
+**oswVrrpId** | **string** | OSW Vrrp ID | 
 
 ### Other Parameters
 

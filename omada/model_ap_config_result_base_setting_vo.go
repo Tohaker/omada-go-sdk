@@ -17,7 +17,7 @@ import (
 // checks if the ApConfigResultBaseSettingVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ApConfigResultBaseSettingVO{}
 
-// ApConfigResultBaseSettingVO vlan tagged setting config result
+// ApConfigResultBaseSettingVO struct for ApConfigResultBaseSettingVO
 type ApConfigResultBaseSettingVO struct {
 	// error code.
 	ErrorCode *int32 `json:"errorCode,omitempty"`

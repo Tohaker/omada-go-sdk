@@ -17,10 +17,11 @@ import (
 // checks if the Interference type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &Interference{}
 
-// Interference At most two types of interference data are reported in Inter, sorted in descending order of interference intensity
+// Interference struct for Interference
 type Interference struct {
 	// Interference should be within the range of -96 ~ -48
 	Inf *int32 `json:"inf,omitempty"`
+	// Interference data, the data refer to the interference intensity and the times of interferences, and they are used to create histograms.
 	InfData *InterferenceDataEntity `json:"infData,omitempty"`
 	// Interference Type should be a value as follows: 0: invalid parameter; 1: MWO; 2: CW; 3: WLAN; 4: FHSS.
 	InfType *int32 `json:"infType,omitempty"`

@@ -19,12 +19,15 @@ import (
 // checks if the OspfProcessAreaOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OspfProcessAreaOpenApiVO{}
 
-// OspfProcessAreaOpenApiVO  Up to 16 entries are allowed for the areaList.
+// OspfProcessAreaOpenApiVO struct for OspfProcessAreaOpenApiVO
 type OspfProcessAreaOpenApiVO struct {
-	// The 32 bit unsigned integer that uniquely identifies the area. It can be in decimal format or dotted decimal format.
-	AreaId string `json:"areaId"`
+	// kept for backward compatibility and equivalent to id. This field will be removed in a future release; use id instead
+	// Deprecated
+	AreaId *string `json:"areaId,omitempty"`
 	// OSPF area type should be a value as follows: 0: Normal, 1: Stub, or 2: NSSA.
 	AreaType int32 `json:"areaType"`
+	// The 32 bit unsigned integer that uniquely identifies the area. It can be in decimal format or dotted decimal format.
+	Id string `json:"id"`
 	// Up to 16 entries are allowed for the networkList.
 	NetworkList []OspfProcessAreaNetworkOpenApiVO `json:"networkList,omitempty"`
 }
@@ -35,10 +38,10 @@ type _OspfProcessAreaOpenApiVO OspfProcessAreaOpenApiVO
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewOspfProcessAreaOpenApiVO(areaId string, areaType int32) *OspfProcessAreaOpenApiVO {
+func NewOspfProcessAreaOpenApiVO(areaType int32, id string) *OspfProcessAreaOpenApiVO {
 	this := OspfProcessAreaOpenApiVO{}
-	this.AreaId = areaId
 	this.AreaType = areaType
+	this.Id = id
 	return &this
 }
 
@@ -50,28 +53,39 @@ func NewOspfProcessAreaOpenApiVOWithDefaults() *OspfProcessAreaOpenApiVO {
 	return &this
 }
 
-// GetAreaId returns the AreaId field value
+// GetAreaId returns the AreaId field value if set, zero value otherwise.
+// Deprecated
 func (o *OspfProcessAreaOpenApiVO) GetAreaId() string {
-	if o == nil {
+	if o == nil || IsNil(o.AreaId) {
 		var ret string
 		return ret
 	}
-
-	return o.AreaId
+	return *o.AreaId
 }
 
-// GetAreaIdOk returns a tuple with the AreaId field value
+// GetAreaIdOk returns a tuple with the AreaId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *OspfProcessAreaOpenApiVO) GetAreaIdOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.AreaId) {
 		return nil, false
 	}
-	return &o.AreaId, true
+	return o.AreaId, true
 }
 
-// SetAreaId sets field value
+// HasAreaId returns a boolean if a field has been set.
+func (o *OspfProcessAreaOpenApiVO) HasAreaId() bool {
+	if o != nil && !IsNil(o.AreaId) {
+		return true
+	}
+
+	return false
+}
+
+// SetAreaId gets a reference to the given string and assigns it to the AreaId field.
+// Deprecated
 func (o *OspfProcessAreaOpenApiVO) SetAreaId(v string) {
-	o.AreaId = v
+	o.AreaId = &v
 }
 
 // GetAreaType returns the AreaType field value
@@ -96,6 +110,30 @@ func (o *OspfProcessAreaOpenApiVO) GetAreaTypeOk() (*int32, bool) {
 // SetAreaType sets field value
 func (o *OspfProcessAreaOpenApiVO) SetAreaType(v int32) {
 	o.AreaType = v
+}
+
+// GetId returns the Id field value
+func (o *OspfProcessAreaOpenApiVO) GetId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value
+// and a boolean to check if the value has been set.
+func (o *OspfProcessAreaOpenApiVO) GetIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Id, true
+}
+
+// SetId sets field value
+func (o *OspfProcessAreaOpenApiVO) SetId(v string) {
+	o.Id = v
 }
 
 // GetNetworkList returns the NetworkList field value if set, zero value otherwise.
@@ -140,8 +178,11 @@ func (o OspfProcessAreaOpenApiVO) MarshalJSON() ([]byte, error) {
 
 func (o OspfProcessAreaOpenApiVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["areaId"] = o.AreaId
+	if !IsNil(o.AreaId) {
+		toSerialize["areaId"] = o.AreaId
+	}
 	toSerialize["areaType"] = o.AreaType
+	toSerialize["id"] = o.Id
 	if !IsNil(o.NetworkList) {
 		toSerialize["networkList"] = o.NetworkList
 	}
@@ -153,8 +194,8 @@ func (o *OspfProcessAreaOpenApiVO) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
-		"areaId",
 		"areaType",
+		"id",
 	}
 
 	allProperties := make(map[string]interface{})

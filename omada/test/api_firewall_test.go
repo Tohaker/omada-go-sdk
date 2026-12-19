@@ -37,6 +37,21 @@ func Test_omada_FirewallAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test FirewallAPIService GetFirewallDefaultSettings", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.FirewallAPI.GetFirewallDefaultSettings(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test FirewallAPIService GetFirewallSetting", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -45,6 +60,21 @@ func Test_omada_FirewallAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.FirewallAPI.GetFirewallSetting(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test FirewallAPIService GetFirewallSettings", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.FirewallAPI.GetFirewallSettings(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -67,6 +97,21 @@ func Test_omada_FirewallAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test FirewallAPIService ModifyFirewallSettings", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.FirewallAPI.ModifyFirewallSettings(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test FirewallAPIService ResetFirewallSetting", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -75,6 +120,21 @@ func Test_omada_FirewallAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.FirewallAPI.ResetFirewallSetting(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test FirewallAPIService ResetFirewallSettings", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.FirewallAPI.ResetFirewallSettings(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

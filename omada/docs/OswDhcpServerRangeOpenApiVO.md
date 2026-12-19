@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**EndIp** | **string** |  | 
-**StartIp** | **string** |  | 
+**EndIp** | **string** | End IP address of the DHCP server range. | 
+**StartIp** | **string** | Start IP address of the DHCP server range. | 
 
 ## Methods
 

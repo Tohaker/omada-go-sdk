@@ -4,11 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CallingCode** | Pointer to **string** | Calling code should contain 2 to 5 characters. Calling code must be entered when entering the country code. For the values of Calling code, refer to section 5.4.1 of the Open API Access Guide. | [optional] 
+**CallingCode** | Pointer to **string** | Calling code should contain 2 to 5 characters. Calling code must be entered when entering the country code. For the values of Calling code, refer to section 7.4.1 of the OpenAPI Access Guide. | [optional] 
 **Content** | Pointer to **string** | When parameter [type] is 0, parameter [content] should not be null. | [optional] 
 **Receiver** | **string** | Receiver number. | 
 **SimCard** | Pointer to **int32** | When the device supports Dual-SIM card, parameter [simCard] shoud not be null.1: SIM1; 2: SIM2. | [optional] 
-**Test** | Pointer to [**SimQuotaSetting**](SimQuotaSetting.md) |  | [optional] 
+**Test** | Pointer to [**SimQuotaSetting**](SimQuotaSetting.md) | When parameter [type] is 0, parameter [content] should not be null. | [optional] 
 **Type** | **int32** | Send type. 0: formal; 1: test | 
 
 ## Methods

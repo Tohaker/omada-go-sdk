@@ -17,7 +17,7 @@ import (
 // checks if the OswPortOuiBasedVlanVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswPortOuiBasedVlanVO{}
 
-// OswPortOuiBasedVlanVO Vlans configured in oui based rules.
+// OswPortOuiBasedVlanVO struct for OswPortOuiBasedVlanVO
 type OswPortOuiBasedVlanVO struct {
 	// The network configured in the osw port.
 	Networks []OuiBasedVlanNetworkVO `json:"networks,omitempty"`

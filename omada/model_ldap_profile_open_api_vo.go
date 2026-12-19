@@ -31,7 +31,10 @@ type LdapProfileOpenApiVO struct {
 	Filter *string `json:"filter,omitempty"`
 	// LDAP server group distinguish name, optional when parameter [type] is 1 or 2
 	GroupDn *string `json:"groupDn,omitempty"`
-	// LDAP profile ID
+	// LDAP profile ID, unified primary ID
+	Id *string `json:"id,omitempty"`
+	// LDAP profile ID. kept for backward compatibility and equivalent to id. This field will be removed in a future release; use id instead
+	// Deprecated
 	LdapProfileId *string `json:"ldapProfileId,omitempty"`
 	// LDAP profile name
 	Name *string `json:"name,omitempty"`
@@ -256,7 +259,40 @@ func (o *LdapProfileOpenApiVO) SetGroupDn(v string) {
 	o.GroupDn = &v
 }
 
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *LdapProfileOpenApiVO) GetId() string {
+	if o == nil || IsNil(o.Id) {
+		var ret string
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *LdapProfileOpenApiVO) GetIdOk() (*string, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *LdapProfileOpenApiVO) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given string and assigns it to the Id field.
+func (o *LdapProfileOpenApiVO) SetId(v string) {
+	o.Id = &v
+}
+
 // GetLdapProfileId returns the LdapProfileId field value if set, zero value otherwise.
+// Deprecated
 func (o *LdapProfileOpenApiVO) GetLdapProfileId() string {
 	if o == nil || IsNil(o.LdapProfileId) {
 		var ret string
@@ -267,6 +303,7 @@ func (o *LdapProfileOpenApiVO) GetLdapProfileId() string {
 
 // GetLdapProfileIdOk returns a tuple with the LdapProfileId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *LdapProfileOpenApiVO) GetLdapProfileIdOk() (*string, bool) {
 	if o == nil || IsNil(o.LdapProfileId) {
 		return nil, false
@@ -284,6 +321,7 @@ func (o *LdapProfileOpenApiVO) HasLdapProfileId() bool {
 }
 
 // SetLdapProfileId gets a reference to the given string and assigns it to the LdapProfileId field.
+// Deprecated
 func (o *LdapProfileOpenApiVO) SetLdapProfileId(v string) {
 	o.LdapProfileId = &v
 }
@@ -507,6 +545,9 @@ func (o LdapProfileOpenApiVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.GroupDn) {
 		toSerialize["groupDn"] = o.GroupDn
+	}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
 	}
 	if !IsNil(o.LdapProfileId) {
 		toSerialize["ldapProfileId"] = o.LdapProfileId

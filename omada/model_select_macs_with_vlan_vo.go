@@ -27,6 +27,8 @@ type SelectMacsWithVlanVO struct {
 	Vlan *int32 `json:"vlan,omitempty"`
 	// Network type, It should be a value as follows : 0:single vlan 1:multi vlan
 	VlanType int32 `json:"vlanType"`
+	// gatewayVlanVersion
+	VlanVersion *int32 `json:"vlanVersion,omitempty"`
 	// vlans, only valid when vlanType is 1 (multi vlan). VLAN format: 200, 1-100.
 	Vlans *string `json:"vlans,omitempty"`
 }
@@ -132,6 +134,38 @@ func (o *SelectMacsWithVlanVO) SetVlanType(v int32) {
 	o.VlanType = v
 }
 
+// GetVlanVersion returns the VlanVersion field value if set, zero value otherwise.
+func (o *SelectMacsWithVlanVO) GetVlanVersion() int32 {
+	if o == nil || IsNil(o.VlanVersion) {
+		var ret int32
+		return ret
+	}
+	return *o.VlanVersion
+}
+
+// GetVlanVersionOk returns a tuple with the VlanVersion field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SelectMacsWithVlanVO) GetVlanVersionOk() (*int32, bool) {
+	if o == nil || IsNil(o.VlanVersion) {
+		return nil, false
+	}
+	return o.VlanVersion, true
+}
+
+// HasVlanVersion returns a boolean if a field has been set.
+func (o *SelectMacsWithVlanVO) HasVlanVersion() bool {
+	if o != nil && !IsNil(o.VlanVersion) {
+		return true
+	}
+
+	return false
+}
+
+// SetVlanVersion gets a reference to the given int32 and assigns it to the VlanVersion field.
+func (o *SelectMacsWithVlanVO) SetVlanVersion(v int32) {
+	o.VlanVersion = &v
+}
+
 // GetVlans returns the Vlans field value if set, zero value otherwise.
 func (o *SelectMacsWithVlanVO) GetVlans() string {
 	if o == nil || IsNil(o.Vlans) {
@@ -179,6 +213,9 @@ func (o SelectMacsWithVlanVO) ToMap() (map[string]interface{}, error) {
 		toSerialize["vlan"] = o.Vlan
 	}
 	toSerialize["vlanType"] = o.VlanType
+	if !IsNil(o.VlanVersion) {
+		toSerialize["vlanVersion"] = o.VlanVersion
+	}
 	if !IsNil(o.Vlans) {
 		toSerialize["vlans"] = o.Vlans
 	}

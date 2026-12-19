@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AuthType** | Pointer to **int32** |  | [optional] 
-**Info** | Pointer to **string** |  | [optional] 
+**AuthType** | Pointer to **int32** | Client authentication type. | [optional] 
+**Info** | Pointer to **string** | Detailed client authentication information. | [optional] 
 
 ## Methods
 

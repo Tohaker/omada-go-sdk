@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **NewValue** | Pointer to **map[string]interface{}** | Configuration after modification, may be empty. | [optional] 
 **OldValue** | Pointer to **map[string]interface{}** | Configuration before modification, may be empty. | [optional] 
 **Operator** | Pointer to **string** | Operator | [optional] 
-**Resource** | Pointer to **string** | Log Creation Resource. It should be a value as follows: WEB、Open API | [optional] 
+**Resource** | Pointer to **string** | Log Creation Resource. It should be a value as follows: WEB、OpenAPI | [optional] 
 **Result** | Pointer to **string** | Operation Result, it should be a value as follows: Succeed、Failed | [optional] 
 **Time** | Pointer to **int64** | Log Creation TimeStamp, Unit:ms | [optional] 
 

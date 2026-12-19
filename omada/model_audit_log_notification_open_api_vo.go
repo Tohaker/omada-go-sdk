@@ -17,7 +17,7 @@ import (
 // checks if the AuditLogNotificationOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &AuditLogNotificationOpenApiVO{}
 
-// AuditLogNotificationOpenApiVO Audit Log Notification List
+// AuditLogNotificationOpenApiVO struct for AuditLogNotificationOpenApiVO
 type AuditLogNotificationOpenApiVO struct {
 	// Audit Log Notification Category Key
 	Key *string `json:"key,omitempty"`

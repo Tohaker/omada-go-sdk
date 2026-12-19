@@ -12,6 +12,8 @@ package omada
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the BatchDeleteCommonOpenApiVO type satisfies the MappedNullable interface at compile time
@@ -20,15 +22,18 @@ var _ MappedNullable = &BatchDeleteCommonOpenApiVO{}
 // BatchDeleteCommonOpenApiVO struct for BatchDeleteCommonOpenApiVO
 type BatchDeleteCommonOpenApiVO struct {
 	// A set of Bluetooth Advertising entry ids to be deleted.
-	Ids []string `json:"ids,omitempty"`
+	Ids []string `json:"ids"`
 }
+
+type _BatchDeleteCommonOpenApiVO BatchDeleteCommonOpenApiVO
 
 // NewBatchDeleteCommonOpenApiVO instantiates a new BatchDeleteCommonOpenApiVO object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewBatchDeleteCommonOpenApiVO() *BatchDeleteCommonOpenApiVO {
+func NewBatchDeleteCommonOpenApiVO(ids []string) *BatchDeleteCommonOpenApiVO {
 	this := BatchDeleteCommonOpenApiVO{}
+	this.Ids = ids
 	return &this
 }
 
@@ -40,34 +45,26 @@ func NewBatchDeleteCommonOpenApiVOWithDefaults() *BatchDeleteCommonOpenApiVO {
 	return &this
 }
 
-// GetIds returns the Ids field value if set, zero value otherwise.
+// GetIds returns the Ids field value
 func (o *BatchDeleteCommonOpenApiVO) GetIds() []string {
-	if o == nil || IsNil(o.Ids) {
+	if o == nil {
 		var ret []string
 		return ret
 	}
+
 	return o.Ids
 }
 
-// GetIdsOk returns a tuple with the Ids field value if set, nil otherwise
+// GetIdsOk returns a tuple with the Ids field value
 // and a boolean to check if the value has been set.
 func (o *BatchDeleteCommonOpenApiVO) GetIdsOk() ([]string, bool) {
-	if o == nil || IsNil(o.Ids) {
+	if o == nil {
 		return nil, false
 	}
 	return o.Ids, true
 }
 
-// HasIds returns a boolean if a field has been set.
-func (o *BatchDeleteCommonOpenApiVO) HasIds() bool {
-	if o != nil && !IsNil(o.Ids) {
-		return true
-	}
-
-	return false
-}
-
-// SetIds gets a reference to the given []string and assigns it to the Ids field.
+// SetIds sets field value
 func (o *BatchDeleteCommonOpenApiVO) SetIds(v []string) {
 	o.Ids = v
 }
@@ -82,10 +79,45 @@ func (o BatchDeleteCommonOpenApiVO) MarshalJSON() ([]byte, error) {
 
 func (o BatchDeleteCommonOpenApiVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Ids) {
-		toSerialize["ids"] = o.Ids
-	}
+	toSerialize["ids"] = o.Ids
 	return toSerialize, nil
+}
+
+func (o *BatchDeleteCommonOpenApiVO) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"ids",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varBatchDeleteCommonOpenApiVO := _BatchDeleteCommonOpenApiVO{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varBatchDeleteCommonOpenApiVO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = BatchDeleteCommonOpenApiVO(varBatchDeleteCommonOpenApiVO)
+
+	return err
 }
 
 type NullableBatchDeleteCommonOpenApiVO struct {

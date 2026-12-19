@@ -4,7 +4,6 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ClientUplinkDevice** | Pointer to [**ClientUplinkDevice**](ClientUplinkDevice.md) |  | [optional] 
 **ClientFlag** | Pointer to **bool** | Whether the device is a client | [optional] 
 **CustomId** | Pointer to **string** | The client Id | [optional] 
 **DeviceType** | Pointer to **int32** | The client type | [optional] 
@@ -23,6 +22,7 @@ Name | Type | Description | Notes
 **SpecialModel** | Pointer to **string** | The client specialModel | [optional] 
 **StatusCategory** | Pointer to **int32** | Whether the client is online | [optional] 
 **Type** | Pointer to **string** | The client type.Such as: ap, switch, gateway | [optional] 
+**UplinkDevice** | Pointer to [**ClientUplinkDevice**](ClientUplinkDevice.md) | The client uplinkDevice | [optional] 
 
 ## Methods
 
@@ -42,31 +42,6 @@ will change when the set of required properties is changed
 NewMonitorClientWithDefaults instantiates a new MonitorClient object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
-
-### GetClientUplinkDevice
-
-`func (o *MonitorClient) GetClientUplinkDevice() ClientUplinkDevice`
-
-GetClientUplinkDevice returns the ClientUplinkDevice field if non-nil, zero value otherwise.
-
-### GetClientUplinkDeviceOk
-
-`func (o *MonitorClient) GetClientUplinkDeviceOk() (*ClientUplinkDevice, bool)`
-
-GetClientUplinkDeviceOk returns a tuple with the ClientUplinkDevice field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetClientUplinkDevice
-
-`func (o *MonitorClient) SetClientUplinkDevice(v ClientUplinkDevice)`
-
-SetClientUplinkDevice sets ClientUplinkDevice field to given value.
-
-### HasClientUplinkDevice
-
-`func (o *MonitorClient) HasClientUplinkDevice() bool`
-
-HasClientUplinkDevice returns a boolean if a field has been set.
 
 ### GetClientFlag
 
@@ -512,6 +487,31 @@ SetType sets Type field to given value.
 `func (o *MonitorClient) HasType() bool`
 
 HasType returns a boolean if a field has been set.
+
+### GetUplinkDevice
+
+`func (o *MonitorClient) GetUplinkDevice() ClientUplinkDevice`
+
+GetUplinkDevice returns the UplinkDevice field if non-nil, zero value otherwise.
+
+### GetUplinkDeviceOk
+
+`func (o *MonitorClient) GetUplinkDeviceOk() (*ClientUplinkDevice, bool)`
+
+GetUplinkDeviceOk returns a tuple with the UplinkDevice field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetUplinkDevice
+
+`func (o *MonitorClient) SetUplinkDevice(v ClientUplinkDevice)`
+
+SetUplinkDevice sets UplinkDevice field to given value.
+
+### HasUplinkDevice
+
+`func (o *MonitorClient) HasUplinkDevice() bool`
+
+HasUplinkDevice returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

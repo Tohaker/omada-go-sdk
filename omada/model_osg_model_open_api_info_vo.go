@@ -19,7 +19,7 @@ import (
 // checks if the OsgModelOpenApiInfoVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OsgModelOpenApiInfoVO{}
 
-// OsgModelOpenApiInfoVO Model ID and name
+// OsgModelOpenApiInfoVO struct for OsgModelOpenApiInfoVO
 type OsgModelOpenApiInfoVO struct {
 	// Model ID
 	Id int32 `json:"id"`

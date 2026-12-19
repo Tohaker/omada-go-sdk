@@ -17,7 +17,7 @@ import (
 // checks if the LocationVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &LocationVO{}
 
-// LocationVO Device location information on the map; null indicates unplaced.
+// LocationVO struct for LocationVO
 type LocationVO struct {
 	// Angle
 	Angle *int32 `json:"angle,omitempty"`

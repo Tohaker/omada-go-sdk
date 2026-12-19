@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**LanTraffic** | Pointer to [**LanTraffic**](LanTraffic.md) |  | [optional] 
+**LanTraffic** | Pointer to [**LanTraffic**](LanTraffic.md) | LAN traffic info | [optional] 
 
 ## Methods
 

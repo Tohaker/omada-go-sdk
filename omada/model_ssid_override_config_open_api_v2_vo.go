@@ -19,7 +19,7 @@ import (
 // checks if the SsidOverrideConfigOpenApiV2VO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SsidOverrideConfigOpenApiV2VO{}
 
-// SsidOverrideConfigOpenApiV2VO SsidOverride Config List
+// SsidOverrideConfigOpenApiV2VO struct for SsidOverrideConfigOpenApiV2VO
 type SsidOverrideConfigOpenApiV2VO struct {
 	// SSID band should be a value as follows: 0: 2.4GHz; 1: 5GHz; 2: 6GHz
 	Band []int32 `json:"band,omitempty"`
@@ -39,7 +39,7 @@ type SsidOverrideConfigOpenApiV2VO struct {
 	VlanEnable *bool `json:"vlanEnable,omitempty"`
 	// VLAN ID
 	VlanId *int32 `json:"vlanId,omitempty"`
-	// VLAN POOL IDS
+	// VLAN Pool IDs
 	VlanPoolIds *string `json:"vlanPoolIds,omitempty"`
 }
 

@@ -6,6 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Description** | Pointer to **string** | Description should contain 1 to 64 characters. | [optional] 
 **Dmz** | **bool** | Whether to enable the DMZ | 
+**ExistAllDialingTypeWan** | Pointer to **bool** | Whether a WAN type that use non-static dialing exists. | [optional] 
 **ExternalIp** | **string** | External IP | 
 **Id** | Pointer to **string** | ID | [optional] 
 **InterfaceIds** | **[]string** | This field represents WAN port ID. WAN port ID can be obtained from can be obtained from &#39;Get internet basic info&#39; interface. | 
@@ -76,6 +77,31 @@ and a boolean to check if the value has been set.
 
 SetDmz sets Dmz field to given value.
 
+
+### GetExistAllDialingTypeWan
+
+`func (o *OtoNatInfoOpenApiVO) GetExistAllDialingTypeWan() bool`
+
+GetExistAllDialingTypeWan returns the ExistAllDialingTypeWan field if non-nil, zero value otherwise.
+
+### GetExistAllDialingTypeWanOk
+
+`func (o *OtoNatInfoOpenApiVO) GetExistAllDialingTypeWanOk() (*bool, bool)`
+
+GetExistAllDialingTypeWanOk returns a tuple with the ExistAllDialingTypeWan field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetExistAllDialingTypeWan
+
+`func (o *OtoNatInfoOpenApiVO) SetExistAllDialingTypeWan(v bool)`
+
+SetExistAllDialingTypeWan sets ExistAllDialingTypeWan field to given value.
+
+### HasExistAllDialingTypeWan
+
+`func (o *OtoNatInfoOpenApiVO) HasExistAllDialingTypeWan() bool`
+
+HasExistAllDialingTypeWan returns a boolean if a field has been set.
 
 ### GetExternalIp
 

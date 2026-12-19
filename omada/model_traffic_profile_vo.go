@@ -19,7 +19,7 @@ import (
 // checks if the TrafficProfileVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &TrafficProfileVO{}
 
-// TrafficProfileVO Content
+// TrafficProfileVO struct for TrafficProfileVO
 type TrafficProfileVO struct {
 	// CbsValue should be within the range of 2000 to 10240000
 	CbsValue *int32 `json:"cbsValue,omitempty"`
@@ -27,7 +27,7 @@ type TrafficProfileVO struct {
 	CirValue *int32 `json:"cirValue,omitempty"`
 	// Whether the Traffic Profile is in use; if it is in use, it cannot be deleted.
 	InUse *string `json:"inUse,omitempty"`
-	// Inner priority type of the traffic profile,innerPriority should be a value as follows ASSIGNED, NONE, USER_COS, USER_INNER_COS
+	// Inner priority should be a value as follows: ASSIGNED; NONE; USER_COS; USER_INNER_COS.
 	InnerPriority string `json:"innerPriority"`
 	// Inner priority value of the traffic profile.InnerPriorityValue should be within the range of 0 to 7
 	InnerPriorityValue *int32 `json:"innerPriorityValue,omitempty"`
@@ -37,9 +37,9 @@ type TrafficProfileVO struct {
 	PbsValue *int32 `json:"pbsValue,omitempty"`
 	// PirValue should be within the range of 128 to 10240000
 	PirValue *int32 `json:"pirValue,omitempty"`
-	// Priority type of the traffic profile.Priority should be a value as follows:ASSIGNED,USER_COS
+	// Priority should be a value as follows: ASSIGNED; USER_COS.
 	Priority string `json:"priority"`
-	// Traffic priority policy should be a value as follows:LOCAL_SETTING, TAG_IN_PACKAGE, TAG_IN_INGRESS_PACKAGE
+	// Traffic priority policy should be a value as follows: LOCAL_SETTING, TAG_IN_PACKAGE, TAG_IN_INGRESS_PACKAGE.
 	PriorityPolicy string `json:"priorityPolicy"`
 	// Priority value of the traffic profile.PriorityValue should be within the range of 0 to 7
 	PriorityValue int32 `json:"priorityValue"`

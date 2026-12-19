@@ -19,17 +19,17 @@ import (
 // checks if the DstTimeOpenApiDTO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &DstTimeOpenApiDTO{}
 
-// DstTimeOpenApiDTO DST end time config
+// DstTimeOpenApiDTO struct for DstTimeOpenApiDTO
 type DstTimeOpenApiDTO struct {
-	// Day of the DST config should be a value as follows: 1: Monday; 2: Tuesday; 3: Wednesday; 4: Thursday; 5: Friday; 6: Saturday; 7: Sunday.
+	// Day of the DST config should be a value as follows: 1: Monday; 2: Tuesday; 3: Wednesday; 4: Thursday; 5: Friday; 6: Saturday; 7: Sunday. Required.
 	Day int32 `json:"day"`
-	// Hour of the DST config should be within the range of 0–23.
+	// Hour of the DST config should be within the range of 0–23. Required.
 	Hour int32 `json:"hour"`
-	// Minute of the DST config should be within the range of 0–59.
+	// Minute of the DST config should be within the range of 0–59. Required.
 	Minute int32 `json:"minute"`
-	// Month of the DST config should be a value as follows: 1: January; 2: February; 3: March; 4: April; 5: May; 6: June; 7: July; 8: August; 9: September; 10: October; 11: November; 12: December.
+	// Month of the DST config should be a value as follows: 1: January; 2: February; 3: March; 4: April; 5: May; 6: June; 7: July; 8: August; 9: September; 10: October; 11: November; 12: December. Required.
 	Month int32 `json:"month"`
-	// Week of the DST config should be a value as follows: 1: 1st; 2: 2nd; 3: 3rd; 4: 4th; 5: Last.
+	// Week of the DST config should be a value as follows: 1: 1st; 2: 2nd; 3: 3rd; 4: 4th; 5: Last. Required.
 	Serial int32 `json:"serial"`
 }
 

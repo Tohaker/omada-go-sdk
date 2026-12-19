@@ -25,7 +25,7 @@ type OLTAPI interface {
 	/*
 	EditConfig Modify OLT description info
 
-	Modify OLT description info<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	Modify OLT description info<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -36,31 +36,13 @@ type OLTAPI interface {
 	EditConfig(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTAPIEditConfigRequest
 
 	// EditConfigExecute executes the request
-	//  @return DeviceResponseBodyVoid
-	EditConfigExecute(r OLTAPIEditConfigRequest) (*DeviceResponseBodyVoid, *http.Response, error)
+	//  @return OperationResponseDeviceResponseBodyVoid
+	EditConfigExecute(r OLTAPIEditConfigRequest) (*OperationResponseDeviceResponseBodyVoid, *http.Response, error)
 
 	/*
-	EditConfigForMsp Modify OLT description info(MSP mode)
+	EditLagsConfigList Batch modify ETH LAG(link Aggregation group) config
 
-	Modify OLT description info(MSP mode)<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param siteId Site ID
-	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
-	@param mspId mspId
-	@param customerId customerId
-	@return OLTAPIEditConfigForMspRequest
-	*/
-	EditConfigForMsp(ctx context.Context, siteId string, deviceMac string, mspId string, customerId string) OLTAPIEditConfigForMspRequest
-
-	// EditConfigForMspExecute executes the request
-	//  @return DeviceResponseBodyVoid
-	EditConfigForMspExecute(r OLTAPIEditConfigForMspRequest) (*DeviceResponseBodyVoid, *http.Response, error)
-
-	/*
-	EditLagsConfigList Batch modify ETH LAG(Link Aggregation Group) config
-
-	Batch modify ETH LAG(Link Aggregation Group) config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45007  -  The deviceResponseBody returned by the device has an error code other than 0
+	Batch modify ETH LAG(Link Aggregation Group) config<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.<br/>-45007  -  The deviceResponseBody returned by the device has an error code other than 0.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -71,13 +53,13 @@ type OLTAPI interface {
 	EditLagsConfigList(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTAPIEditLagsConfigListRequest
 
 	// EditLagsConfigListExecute executes the request
-	//  @return DeviceResponseBodyVoid
-	EditLagsConfigListExecute(r OLTAPIEditLagsConfigListRequest) (*DeviceResponseBodyVoid, *http.Response, error)
+	//  @return OperationResponseDeviceResponseBodyVoid
+	EditLagsConfigListExecute(r OLTAPIEditLagsConfigListRequest) (*OperationResponseDeviceResponseBodyVoid, *http.Response, error)
 
 	/*
-	EditManagementSystemInterfaces Modify OLT Management System Interface
+	EditManagementSystemInterfaces Modify OLT management System interface
 
-	Modify OLT Management System Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-45014  -  Interface ID error.<br/>-45015  -  Interface type error.<br/>-45016  -  Interface value error.<br/>-45017  -  The interface does not exist.
+	Modify OLT Management System Interface.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-45014  -  Interface ID error.<br/>-45015  -  Interface type error.<br/>-45016  -  Interface value error.<br/>-45017  -  The interface does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -92,9 +74,9 @@ type OLTAPI interface {
 	EditManagementSystemInterfacesExecute(r OLTAPIEditManagementSystemInterfacesRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	EditPortsConfigList Batch Modify ETH Unit1 port of olt
+	EditPortsConfigList Batch modify ETH Unit1 port of OLT
 
-	Batch Modify ETH Unit1 port of olt<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45007  -  The deviceResponseBody returned by the device has an error code other than 0
+	Batch Modify ETH Unit1 port of OLT<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.<br/>-45007  -  The deviceResponseBody returned by the device has an error code other than 0.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -105,13 +87,13 @@ type OLTAPI interface {
 	EditPortsConfigList(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTAPIEditPortsConfigListRequest
 
 	// EditPortsConfigListExecute executes the request
-	//  @return DeviceResponseBodyVoid
-	EditPortsConfigListExecute(r OLTAPIEditPortsConfigListRequest) (*DeviceResponseBodyVoid, *http.Response, error)
+	//  @return OperationResponseDeviceResponseBodyVoid
+	EditPortsConfigListExecute(r OLTAPIEditPortsConfigListRequest) (*OperationResponseDeviceResponseBodyVoid, *http.Response, error)
 
 	/*
 	GetConfig Get OLT description info
 
-	Get OLT description info<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	Get OLT description info<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -126,27 +108,9 @@ type OLTAPI interface {
 	GetConfigExecute(r OLTAPIGetConfigRequest) (*OperationResponseSystemInfoAppDTO, *http.Response, error)
 
 	/*
-	GetConfigForMsp Get OLT description info(MSP mode)
-
-	Get OLT description info(MSP mode)<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param siteId Site ID
-	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
-	@param mspId mspId
-	@param customerId customerId
-	@return OLTAPIGetConfigForMspRequest
-	*/
-	GetConfigForMsp(ctx context.Context, siteId string, deviceMac string, mspId string, customerId string) OLTAPIGetConfigForMspRequest
-
-	// GetConfigForMspExecute executes the request
-	//  @return OperationResponseSystemInfoAppDTO
-	GetConfigForMspExecute(r OLTAPIGetConfigForMspRequest) (*OperationResponseSystemInfoAppDTO, *http.Response, error)
-
-	/*
 	GetDetail Get OLT info
 
-	Get OLT info<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.
+	Get OLT info<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -161,9 +125,9 @@ type OLTAPI interface {
 	GetDetailExecute(r OLTAPIGetDetailRequest) (*OperationResponseOltDetailVO, *http.Response, error)
 
 	/*
-	GetEthAndPonList Get pon port and eth port of OLT
+	GetEthAndPonList Get PON port and ETH port of OLT
 
-	Get pon port and eth port of OLT<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	Get PON port and eth port of OLT<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -178,26 +142,9 @@ type OLTAPI interface {
 	GetEthAndPonListExecute(r OLTAPIGetEthAndPonListRequest) (*OperationResponseEthAndPonListDTO, *http.Response, error)
 
 	/*
-	GetEthAndPonListForMsp Get pon port and eth port of OLT(MSP mode)
+	GetLagsConfigList Get ETH LAG(link Aggregation group) config list
 
-	Get pon port and eth port of OLT(MSP mode)<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param mspId mspId
-	@param customerId customerId
-	@param siteId Site ID
-	@return OLTAPIGetEthAndPonListForMspRequest
-	*/
-	GetEthAndPonListForMsp(ctx context.Context, mspId string, customerId string, siteId string) OLTAPIGetEthAndPonListForMspRequest
-
-	// GetEthAndPonListForMspExecute executes the request
-	//  @return OperationResponseEthAndPonListDTO
-	GetEthAndPonListForMspExecute(r OLTAPIGetEthAndPonListForMspRequest) (*OperationResponseEthAndPonListDTO, *http.Response, error)
-
-	/*
-	GetLagsConfigList Get ETH LAG(Link Aggregation Group) config list
-
-	Get ETH LAG(Link Aggregation Group) config list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	Get ETH LAG(Link Aggregation Group) config list<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -212,44 +159,46 @@ type OLTAPI interface {
 	GetLagsConfigListExecute(r OLTAPIGetLagsConfigListRequest) (*OperationResponseListEthLagPortAppDTO, *http.Response, error)
 
 	/*
+	GetManagementSystemInterface Get OLT management System interface list
+
+	Get OLT Management System Interface list.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+	@return OLTAPIGetManagementSystemInterfaceRequest
+	*/
+	GetManagementSystemInterface(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTAPIGetManagementSystemInterfaceRequest
+
+	// GetManagementSystemInterfaceExecute executes the request
+	//  @return OperationResponseManagementSystemInterfaceDTO
+	GetManagementSystemInterfaceExecute(r OLTAPIGetManagementSystemInterfaceRequest) (*OperationResponseManagementSystemInterfaceDTO, *http.Response, error)
+
+	/*
 	GetManagementSystemInterfaces Get OLT Management System Interface list
 
-	Get OLT Management System Interface list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+	Get OLT Management System Interface list.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
 	@return OLTAPIGetManagementSystemInterfacesRequest
+
+	Deprecated
 	*/
 	GetManagementSystemInterfaces(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTAPIGetManagementSystemInterfacesRequest
 
 	// GetManagementSystemInterfacesExecute executes the request
 	//  @return OperationResponseManagementSystemInterfaceDTO
+	// Deprecated
 	GetManagementSystemInterfacesExecute(r OLTAPIGetManagementSystemInterfacesRequest) (*OperationResponseManagementSystemInterfaceDTO, *http.Response, error)
 
 	/*
-	GetOltDetailForMsp Get OLT info(MSP mode)
+	GetOltPortsDDMStatus Query DDM(Digital Diagnostic Monitoring) status list of OLT port list
 
-	Get OLT info(MSP mode)<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param siteId Site ID
-	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
-	@param mspId mspId
-	@param customerId customerId
-	@return OLTAPIGetOltDetailForMspRequest
-	*/
-	GetOltDetailForMsp(ctx context.Context, siteId string, deviceMac string, mspId string, customerId string) OLTAPIGetOltDetailForMspRequest
-
-	// GetOltDetailForMspExecute executes the request
-	//  @return OperationResponseOltDetailVO
-	GetOltDetailForMspExecute(r OLTAPIGetOltDetailForMspRequest) (*OperationResponseOltDetailVO, *http.Response, error)
-
-	/*
-	GetOltPortsDDMStatus Get DDM(Digital Diagnostic Monitoring) status list of OLT port list
-
-	Get DDM(Digital Diagnostic Monitoring) status list of OLT port list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	Get DDM(Digital Diagnostic Monitoring) status list of OLT port list<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -264,9 +213,9 @@ type OLTAPI interface {
 	GetOltPortsDDMStatusExecute(r OLTAPIGetOltPortsDDMStatusRequest) (*OperationResponseListDDMStatusResultVO, *http.Response, error)
 
 	/*
-	GetPortsConfigList Get ETH Unit1 port list of olt
+	GetPortsConfigList Get ETH Unit1 port list of OLT
 
-	Get ETH Unit1 port list of olt<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	Get ETH Unit1 port list of OLT<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -281,27 +230,9 @@ type OLTAPI interface {
 	GetPortsConfigListExecute(r OLTAPIGetPortsConfigListRequest) (*OperationResponseListEthUnit1PortAppDTO, *http.Response, error)
 
 	/*
-	GetPortsConfigListForMsp Get ETH Unit1 port list of olt(MSP mode)
+	ModifyOltConfig Modify OLT config
 
-	Get ETH Unit1 port list of olt(MSP mode)<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param siteId Site ID
-	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
-	@param mspId mspId
-	@param customerId customerId
-	@return OLTAPIGetPortsConfigListForMspRequest
-	*/
-	GetPortsConfigListForMsp(ctx context.Context, siteId string, deviceMac string, mspId string, customerId string) OLTAPIGetPortsConfigListForMspRequest
-
-	// GetPortsConfigListForMspExecute executes the request
-	//  @return OperationResponseListEthUnit1PortAppDTO
-	GetPortsConfigListForMspExecute(r OLTAPIGetPortsConfigListForMspRequest) (*OperationResponseListEthUnit1PortAppDTO, *http.Response, error)
-
-	/*
-	ModifyOltConfig Modify olt config
-
-	Modify olt config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39093  -  The length of the device name exceeds the limit.<br/>-45000  -  This OLT does not exist.
+	Modify OLT config<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-39093  -  The length of the device name exceeds the limit.<br/>-45000  -  This OLT does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -316,27 +247,9 @@ type OLTAPI interface {
 	ModifyOltConfigExecute(r OLTAPIModifyOltConfigRequest) (*OperationResponseOltDetailVO, *http.Response, error)
 
 	/*
-	ModifyOltConfigForMsp Modify olt config(MSP mode)
-
-	Modify olt config(MSP mode)<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39051  -  Operation failed. Please try again later.<br/>-39093  -  The length of the device name exceeds the limit.<br/>-45000  -  This OLT does not exist.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param mspId mspId
-	@param customerId customerId
-	@param siteId Site ID
-	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
-	@return OLTAPIModifyOltConfigForMspRequest
-	*/
-	ModifyOltConfigForMsp(ctx context.Context, mspId string, customerId string, siteId string, deviceMac string) OLTAPIModifyOltConfigForMspRequest
-
-	// ModifyOltConfigForMspExecute executes the request
-	//  @return OperationResponseOltDetailVO
-	ModifyOltConfigForMspExecute(r OLTAPIModifyOltConfigForMspRequest) (*OperationResponseOltDetailVO, *http.Response, error)
-
-	/*
 	MoveToSite Move OLT to another site
 
-	Move OLT to another site<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33000  -  This site does not exist.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
+	Move OLT to another site<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33000  -  This site does not exist.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -350,26 +263,9 @@ type OLTAPI interface {
 	MoveToSiteExecute(r OLTAPIMoveToSiteRequest) (*OperationResponseMoveSiteProcessVO, *http.Response, error)
 
 	/*
-	MspMoveToCustomer1 Move OLT to another customer(MSP mode)
-
-	Move OLT to another customer(MSP mode)<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33000  -  This site does not exist.<br/>-39050  -  This device does not exist.<br/>-39051  -  Operation failed. Please try again later.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param siteId Site ID
-	@param mspId mspId
-	@param customerId customerId
-	@return OLTAPIMspMoveToCustomer1Request
-	*/
-	MspMoveToCustomer1(ctx context.Context, siteId string, mspId string, customerId string) OLTAPIMspMoveToCustomer1Request
-
-	// MspMoveToCustomer1Execute executes the request
-	//  @return DeviceResponseBodyVoid
-	MspMoveToCustomer1Execute(r OLTAPIMspMoveToCustomer1Request) (*DeviceResponseBodyVoid, *http.Response, error)
-
-	/*
 	RebootNow Reboot OLT
 
-	Reboot OLT<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	Reboot OLT<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -401,14 +297,14 @@ func (r OLTAPIEditConfigRequest) SystemInfoAppModifyDTO(systemInfoAppModifyDTO S
 	return r
 }
 
-func (r OLTAPIEditConfigRequest) Execute() (*DeviceResponseBodyVoid, *http.Response, error) {
+func (r OLTAPIEditConfigRequest) Execute() (*OperationResponseDeviceResponseBodyVoid, *http.Response, error) {
 	return r.ApiService.EditConfigExecute(r)
 }
 
 /*
 EditConfig Modify OLT description info
 
-Modify OLT description info<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+Modify OLT description info<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -427,13 +323,13 @@ func (a *OLTAPIService) EditConfig(ctx context.Context, omadacId string, siteId 
 }
 
 // Execute executes the request
-//  @return DeviceResponseBodyVoid
-func (a *OLTAPIService) EditConfigExecute(r OLTAPIEditConfigRequest) (*DeviceResponseBodyVoid, *http.Response, error) {
+//  @return OperationResponseDeviceResponseBodyVoid
+func (a *OLTAPIService) EditConfigExecute(r OLTAPIEditConfigRequest) (*OperationResponseDeviceResponseBodyVoid, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *DeviceResponseBodyVoid
+		localVarReturnValue  *OperationResponseDeviceResponseBodyVoid
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OLTAPIService.EditConfig")
@@ -445,146 +341,6 @@ func (a *OLTAPIService) EditConfigExecute(r OLTAPIEditConfigRequest) (*DeviceRes
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"deviceMac"+"}", url.PathEscape(parameterValueToString(r.deviceMac, "deviceMac")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.systemInfoAppModifyDTO == nil {
-		return localVarReturnValue, nil, reportError("systemInfoAppModifyDTO is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.systemInfoAppModifyDTO
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type OLTAPIEditConfigForMspRequest struct {
-	ctx context.Context
-	ApiService OLTAPI
-	siteId string
-	deviceMac string
-	mspId string
-	customerId string
-	systemInfoAppModifyDTO *SystemInfoAppModifyDTO
-}
-
-func (r OLTAPIEditConfigForMspRequest) SystemInfoAppModifyDTO(systemInfoAppModifyDTO SystemInfoAppModifyDTO) OLTAPIEditConfigForMspRequest {
-	r.systemInfoAppModifyDTO = &systemInfoAppModifyDTO
-	return r
-}
-
-func (r OLTAPIEditConfigForMspRequest) Execute() (*DeviceResponseBodyVoid, *http.Response, error) {
-	return r.ApiService.EditConfigForMspExecute(r)
-}
-
-/*
-EditConfigForMsp Modify OLT description info(MSP mode)
-
-Modify OLT description info(MSP mode)<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param siteId Site ID
- @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
- @param mspId mspId
- @param customerId customerId
- @return OLTAPIEditConfigForMspRequest
-*/
-func (a *OLTAPIService) EditConfigForMsp(ctx context.Context, siteId string, deviceMac string, mspId string, customerId string) OLTAPIEditConfigForMspRequest {
-	return OLTAPIEditConfigForMspRequest{
-		ApiService: a,
-		ctx: ctx,
-		siteId: siteId,
-		deviceMac: deviceMac,
-		mspId: mspId,
-		customerId: customerId,
-	}
-}
-
-// Execute executes the request
-//  @return DeviceResponseBodyVoid
-func (a *OLTAPIService) EditConfigForMspExecute(r OLTAPIEditConfigForMspRequest) (*DeviceResponseBodyVoid, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *DeviceResponseBodyVoid
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OLTAPIService.EditConfigForMsp")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/olts/{deviceMac}/system/system-info/configs/edit"
-	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"deviceMac"+"}", url.PathEscape(parameterValueToString(r.deviceMac, "deviceMac")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"mspId"+"}", url.PathEscape(parameterValueToString(r.mspId, "mspId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"customerId"+"}", url.PathEscape(parameterValueToString(r.customerId, "customerId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -677,14 +433,14 @@ func (r OLTAPIEditLagsConfigListRequest) EthLagPortAppListDTO(ethLagPortAppListD
 	return r
 }
 
-func (r OLTAPIEditLagsConfigListRequest) Execute() (*DeviceResponseBodyVoid, *http.Response, error) {
+func (r OLTAPIEditLagsConfigListRequest) Execute() (*OperationResponseDeviceResponseBodyVoid, *http.Response, error) {
 	return r.ApiService.EditLagsConfigListExecute(r)
 }
 
 /*
-EditLagsConfigList Batch modify ETH LAG(Link Aggregation Group) config
+EditLagsConfigList Batch modify ETH LAG(link Aggregation group) config
 
-Batch modify ETH LAG(Link Aggregation Group) config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45007  -  The deviceResponseBody returned by the device has an error code other than 0
+Batch modify ETH LAG(Link Aggregation Group) config<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.<br/>-45007  -  The deviceResponseBody returned by the device has an error code other than 0.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -703,13 +459,13 @@ func (a *OLTAPIService) EditLagsConfigList(ctx context.Context, omadacId string,
 }
 
 // Execute executes the request
-//  @return DeviceResponseBodyVoid
-func (a *OLTAPIService) EditLagsConfigListExecute(r OLTAPIEditLagsConfigListRequest) (*DeviceResponseBodyVoid, *http.Response, error) {
+//  @return OperationResponseDeviceResponseBodyVoid
+func (a *OLTAPIService) EditLagsConfigListExecute(r OLTAPIEditLagsConfigListRequest) (*OperationResponseDeviceResponseBodyVoid, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *DeviceResponseBodyVoid
+		localVarReturnValue  *OperationResponseDeviceResponseBodyVoid
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OLTAPIService.EditLagsConfigList")
@@ -818,9 +574,9 @@ func (r OLTAPIEditManagementSystemInterfacesRequest) Execute() (*OperationRespon
 }
 
 /*
-EditManagementSystemInterfaces Modify OLT Management System Interface
+EditManagementSystemInterfaces Modify OLT management System interface
 
-Modify OLT Management System Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-45014  -  Interface ID error.<br/>-45015  -  Interface type error.<br/>-45016  -  Interface value error.<br/>-45017  -  The interface does not exist.
+Modify OLT Management System Interface.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-45014  -  Interface ID error.<br/>-45015  -  Interface type error.<br/>-45016  -  Interface value error.<br/>-45017  -  The interface does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -949,14 +705,14 @@ func (r OLTAPIEditPortsConfigListRequest) EthUnit1PortAppListDTO(ethUnit1PortApp
 	return r
 }
 
-func (r OLTAPIEditPortsConfigListRequest) Execute() (*DeviceResponseBodyVoid, *http.Response, error) {
+func (r OLTAPIEditPortsConfigListRequest) Execute() (*OperationResponseDeviceResponseBodyVoid, *http.Response, error) {
 	return r.ApiService.EditPortsConfigListExecute(r)
 }
 
 /*
-EditPortsConfigList Batch Modify ETH Unit1 port of olt
+EditPortsConfigList Batch modify ETH Unit1 port of OLT
 
-Batch Modify ETH Unit1 port of olt<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45007  -  The deviceResponseBody returned by the device has an error code other than 0
+Batch Modify ETH Unit1 port of OLT<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.<br/>-45007  -  The deviceResponseBody returned by the device has an error code other than 0.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -975,13 +731,13 @@ func (a *OLTAPIService) EditPortsConfigList(ctx context.Context, omadacId string
 }
 
 // Execute executes the request
-//  @return DeviceResponseBodyVoid
-func (a *OLTAPIService) EditPortsConfigListExecute(r OLTAPIEditPortsConfigListRequest) (*DeviceResponseBodyVoid, *http.Response, error) {
+//  @return OperationResponseDeviceResponseBodyVoid
+func (a *OLTAPIService) EditPortsConfigListExecute(r OLTAPIEditPortsConfigListRequest) (*OperationResponseDeviceResponseBodyVoid, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *DeviceResponseBodyVoid
+		localVarReturnValue  *OperationResponseDeviceResponseBodyVoid
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OLTAPIService.EditPortsConfigList")
@@ -1086,7 +842,7 @@ func (r OLTAPIGetConfigRequest) Execute() (*OperationResponseSystemInfoAppDTO, *
 /*
 GetConfig Get OLT description info
 
-Get OLT description info<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+Get OLT description info<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1196,135 +952,6 @@ func (a *OLTAPIService) GetConfigExecute(r OLTAPIGetConfigRequest) (*OperationRe
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type OLTAPIGetConfigForMspRequest struct {
-	ctx context.Context
-	ApiService OLTAPI
-	siteId string
-	deviceMac string
-	mspId string
-	customerId string
-}
-
-func (r OLTAPIGetConfigForMspRequest) Execute() (*OperationResponseSystemInfoAppDTO, *http.Response, error) {
-	return r.ApiService.GetConfigForMspExecute(r)
-}
-
-/*
-GetConfigForMsp Get OLT description info(MSP mode)
-
-Get OLT description info(MSP mode)<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param siteId Site ID
- @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
- @param mspId mspId
- @param customerId customerId
- @return OLTAPIGetConfigForMspRequest
-*/
-func (a *OLTAPIService) GetConfigForMsp(ctx context.Context, siteId string, deviceMac string, mspId string, customerId string) OLTAPIGetConfigForMspRequest {
-	return OLTAPIGetConfigForMspRequest{
-		ApiService: a,
-		ctx: ctx,
-		siteId: siteId,
-		deviceMac: deviceMac,
-		mspId: mspId,
-		customerId: customerId,
-	}
-}
-
-// Execute executes the request
-//  @return OperationResponseSystemInfoAppDTO
-func (a *OLTAPIService) GetConfigForMspExecute(r OLTAPIGetConfigForMspRequest) (*OperationResponseSystemInfoAppDTO, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OperationResponseSystemInfoAppDTO
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OLTAPIService.GetConfigForMsp")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/olts/{deviceMac}/system/system-info/configs"
-	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"deviceMac"+"}", url.PathEscape(parameterValueToString(r.deviceMac, "deviceMac")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"mspId"+"}", url.PathEscape(parameterValueToString(r.mspId, "mspId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"customerId"+"}", url.PathEscape(parameterValueToString(r.customerId, "customerId")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
 type OLTAPIGetDetailRequest struct {
 	ctx context.Context
 	ApiService OLTAPI
@@ -1340,7 +967,7 @@ func (r OLTAPIGetDetailRequest) Execute() (*OperationResponseOltDetailVO, *http.
 /*
 GetDetail Get OLT info
 
-Get OLT info<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.
+Get OLT info<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1463,9 +1090,9 @@ func (r OLTAPIGetEthAndPonListRequest) Execute() (*OperationResponseEthAndPonLis
 }
 
 /*
-GetEthAndPonList Get pon port and eth port of OLT
+GetEthAndPonList Get PON port and ETH port of OLT
 
-Get pon port and eth port of OLT<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+Get PON port and eth port of OLT<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1575,131 +1202,6 @@ func (a *OLTAPIService) GetEthAndPonListExecute(r OLTAPIGetEthAndPonListRequest)
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type OLTAPIGetEthAndPonListForMspRequest struct {
-	ctx context.Context
-	ApiService OLTAPI
-	mspId string
-	customerId string
-	siteId string
-}
-
-func (r OLTAPIGetEthAndPonListForMspRequest) Execute() (*OperationResponseEthAndPonListDTO, *http.Response, error) {
-	return r.ApiService.GetEthAndPonListForMspExecute(r)
-}
-
-/*
-GetEthAndPonListForMsp Get pon port and eth port of OLT(MSP mode)
-
-Get pon port and eth port of OLT(MSP mode)<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param mspId mspId
- @param customerId customerId
- @param siteId Site ID
- @return OLTAPIGetEthAndPonListForMspRequest
-*/
-func (a *OLTAPIService) GetEthAndPonListForMsp(ctx context.Context, mspId string, customerId string, siteId string) OLTAPIGetEthAndPonListForMspRequest {
-	return OLTAPIGetEthAndPonListForMspRequest{
-		ApiService: a,
-		ctx: ctx,
-		mspId: mspId,
-		customerId: customerId,
-		siteId: siteId,
-	}
-}
-
-// Execute executes the request
-//  @return OperationResponseEthAndPonListDTO
-func (a *OLTAPIService) GetEthAndPonListForMspExecute(r OLTAPIGetEthAndPonListForMspRequest) (*OperationResponseEthAndPonListDTO, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OperationResponseEthAndPonListDTO
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OLTAPIService.GetEthAndPonListForMsp")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/eth-port/and/pon-port/list"
-	localVarPath = strings.Replace(localVarPath, "{"+"mspId"+"}", url.PathEscape(parameterValueToString(r.mspId, "mspId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"customerId"+"}", url.PathEscape(parameterValueToString(r.customerId, "customerId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
 type OLTAPIGetLagsConfigListRequest struct {
 	ctx context.Context
 	ApiService OLTAPI
@@ -1713,9 +1215,9 @@ func (r OLTAPIGetLagsConfigListRequest) Execute() (*OperationResponseListEthLagP
 }
 
 /*
-GetLagsConfigList Get ETH LAG(Link Aggregation Group) config list
+GetLagsConfigList Get ETH LAG(link Aggregation group) config list
 
-Get ETH LAG(Link Aggregation Group) config list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+Get ETH LAG(Link Aggregation Group) config list<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1825,7 +1327,7 @@ func (a *OLTAPIService) GetLagsConfigListExecute(r OLTAPIGetLagsConfigListReques
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type OLTAPIGetManagementSystemInterfacesRequest struct {
+type OLTAPIGetManagementSystemInterfaceRequest struct {
 	ctx context.Context
 	ApiService OLTAPI
 	omadacId string
@@ -1833,23 +1335,23 @@ type OLTAPIGetManagementSystemInterfacesRequest struct {
 	deviceMac string
 }
 
-func (r OLTAPIGetManagementSystemInterfacesRequest) Execute() (*OperationResponseManagementSystemInterfaceDTO, *http.Response, error) {
-	return r.ApiService.GetManagementSystemInterfacesExecute(r)
+func (r OLTAPIGetManagementSystemInterfaceRequest) Execute() (*OperationResponseManagementSystemInterfaceDTO, *http.Response, error) {
+	return r.ApiService.GetManagementSystemInterfaceExecute(r)
 }
 
 /*
-GetManagementSystemInterfaces Get OLT Management System Interface list
+GetManagementSystemInterface Get OLT management System interface list
 
-Get OLT Management System Interface list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+Get OLT Management System Interface list.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
- @return OLTAPIGetManagementSystemInterfacesRequest
+ @return OLTAPIGetManagementSystemInterfaceRequest
 */
-func (a *OLTAPIService) GetManagementSystemInterfaces(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTAPIGetManagementSystemInterfacesRequest {
-	return OLTAPIGetManagementSystemInterfacesRequest{
+func (a *OLTAPIService) GetManagementSystemInterface(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTAPIGetManagementSystemInterfaceRequest {
+	return OLTAPIGetManagementSystemInterfaceRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -1860,7 +1362,7 @@ func (a *OLTAPIService) GetManagementSystemInterfaces(ctx context.Context, omada
 
 // Execute executes the request
 //  @return OperationResponseManagementSystemInterfaceDTO
-func (a *OLTAPIService) GetManagementSystemInterfacesExecute(r OLTAPIGetManagementSystemInterfacesRequest) (*OperationResponseManagementSystemInterfaceDTO, *http.Response, error) {
+func (a *OLTAPIService) GetManagementSystemInterfaceExecute(r OLTAPIGetManagementSystemInterfaceRequest) (*OperationResponseManagementSystemInterfaceDTO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -1868,12 +1370,12 @@ func (a *OLTAPIService) GetManagementSystemInterfacesExecute(r OLTAPIGetManageme
 		localVarReturnValue  *OperationResponseManagementSystemInterfaceDTO
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OLTAPIService.GetManagementSystemInterfaces")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OLTAPIService.GetManagementSystemInterface")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/system/management-system-interface/get"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/system/management-system-interface"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"deviceMac"+"}", url.PathEscape(parameterValueToString(r.deviceMac, "deviceMac")), -1)
@@ -1950,62 +1452,61 @@ func (a *OLTAPIService) GetManagementSystemInterfacesExecute(r OLTAPIGetManageme
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type OLTAPIGetOltDetailForMspRequest struct {
+type OLTAPIGetManagementSystemInterfacesRequest struct {
 	ctx context.Context
 	ApiService OLTAPI
+	omadacId string
 	siteId string
 	deviceMac string
-	mspId string
-	customerId string
 }
 
-func (r OLTAPIGetOltDetailForMspRequest) Execute() (*OperationResponseOltDetailVO, *http.Response, error) {
-	return r.ApiService.GetOltDetailForMspExecute(r)
+func (r OLTAPIGetManagementSystemInterfacesRequest) Execute() (*OperationResponseManagementSystemInterfaceDTO, *http.Response, error) {
+	return r.ApiService.GetManagementSystemInterfacesExecute(r)
 }
 
 /*
-GetOltDetailForMsp Get OLT info(MSP mode)
+GetManagementSystemInterfaces Get OLT Management System Interface list
 
-Get OLT info(MSP mode)<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.
+Get OLT Management System Interface list.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
  @param siteId Site ID
  @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
- @param mspId mspId
- @param customerId customerId
- @return OLTAPIGetOltDetailForMspRequest
+ @return OLTAPIGetManagementSystemInterfacesRequest
+
+Deprecated
 */
-func (a *OLTAPIService) GetOltDetailForMsp(ctx context.Context, siteId string, deviceMac string, mspId string, customerId string) OLTAPIGetOltDetailForMspRequest {
-	return OLTAPIGetOltDetailForMspRequest{
+func (a *OLTAPIService) GetManagementSystemInterfaces(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTAPIGetManagementSystemInterfacesRequest {
+	return OLTAPIGetManagementSystemInterfacesRequest{
 		ApiService: a,
 		ctx: ctx,
+		omadacId: omadacId,
 		siteId: siteId,
 		deviceMac: deviceMac,
-		mspId: mspId,
-		customerId: customerId,
 	}
 }
 
 // Execute executes the request
-//  @return OperationResponseOltDetailVO
-func (a *OLTAPIService) GetOltDetailForMspExecute(r OLTAPIGetOltDetailForMspRequest) (*OperationResponseOltDetailVO, *http.Response, error) {
+//  @return OperationResponseManagementSystemInterfaceDTO
+// Deprecated
+func (a *OLTAPIService) GetManagementSystemInterfacesExecute(r OLTAPIGetManagementSystemInterfacesRequest) (*OperationResponseManagementSystemInterfaceDTO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponseOltDetailVO
+		localVarReturnValue  *OperationResponseManagementSystemInterfaceDTO
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OLTAPIService.GetOltDetailForMsp")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OLTAPIService.GetManagementSystemInterfaces")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/olts/{deviceMac}"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/system/management-system-interface/get"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"deviceMac"+"}", url.PathEscape(parameterValueToString(r.deviceMac, "deviceMac")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"mspId"+"}", url.PathEscape(parameterValueToString(r.mspId, "mspId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"customerId"+"}", url.PathEscape(parameterValueToString(r.customerId, "customerId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -2098,9 +1599,9 @@ func (r OLTAPIGetOltPortsDDMStatusRequest) Execute() (*OperationResponseListDDMS
 }
 
 /*
-GetOltPortsDDMStatus Get DDM(Digital Diagnostic Monitoring) status list of OLT port list
+GetOltPortsDDMStatus Query DDM(Digital Diagnostic Monitoring) status list of OLT port list
 
-Get DDM(Digital Diagnostic Monitoring) status list of OLT port list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+Get DDM(Digital Diagnostic Monitoring) status list of OLT port list<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2228,9 +1729,9 @@ func (r OLTAPIGetPortsConfigListRequest) Execute() (*OperationResponseListEthUni
 }
 
 /*
-GetPortsConfigList Get ETH Unit1 port list of olt
+GetPortsConfigList Get ETH Unit1 port list of OLT
 
-Get ETH Unit1 port list of olt<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+Get ETH Unit1 port list of OLT<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2340,135 +1841,6 @@ func (a *OLTAPIService) GetPortsConfigListExecute(r OLTAPIGetPortsConfigListRequ
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type OLTAPIGetPortsConfigListForMspRequest struct {
-	ctx context.Context
-	ApiService OLTAPI
-	siteId string
-	deviceMac string
-	mspId string
-	customerId string
-}
-
-func (r OLTAPIGetPortsConfigListForMspRequest) Execute() (*OperationResponseListEthUnit1PortAppDTO, *http.Response, error) {
-	return r.ApiService.GetPortsConfigListForMspExecute(r)
-}
-
-/*
-GetPortsConfigListForMsp Get ETH Unit1 port list of olt(MSP mode)
-
-Get ETH Unit1 port list of olt(MSP mode)<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param siteId Site ID
- @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
- @param mspId mspId
- @param customerId customerId
- @return OLTAPIGetPortsConfigListForMspRequest
-*/
-func (a *OLTAPIService) GetPortsConfigListForMsp(ctx context.Context, siteId string, deviceMac string, mspId string, customerId string) OLTAPIGetPortsConfigListForMspRequest {
-	return OLTAPIGetPortsConfigListForMspRequest{
-		ApiService: a,
-		ctx: ctx,
-		siteId: siteId,
-		deviceMac: deviceMac,
-		mspId: mspId,
-		customerId: customerId,
-	}
-}
-
-// Execute executes the request
-//  @return OperationResponseListEthUnit1PortAppDTO
-func (a *OLTAPIService) GetPortsConfigListForMspExecute(r OLTAPIGetPortsConfigListForMspRequest) (*OperationResponseListEthUnit1PortAppDTO, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OperationResponseListEthUnit1PortAppDTO
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OLTAPIService.GetPortsConfigListForMsp")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/olts/{deviceMac}/l2-feature/eth-port/port/unit1/list"
-	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"deviceMac"+"}", url.PathEscape(parameterValueToString(r.deviceMac, "deviceMac")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"mspId"+"}", url.PathEscape(parameterValueToString(r.mspId, "mspId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"customerId"+"}", url.PathEscape(parameterValueToString(r.customerId, "customerId")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
 type OLTAPIModifyOltConfigRequest struct {
 	ctx context.Context
 	ApiService OLTAPI
@@ -2488,9 +1860,9 @@ func (r OLTAPIModifyOltConfigRequest) Execute() (*OperationResponseOltDetailVO, 
 }
 
 /*
-ModifyOltConfig Modify olt config
+ModifyOltConfig Modify OLT config
 
-Modify olt config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39093  -  The length of the device name exceeds the limit.<br/>-45000  -  This OLT does not exist.
+Modify OLT config<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-39093  -  The length of the device name exceeds the limit.<br/>-45000  -  This OLT does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2605,146 +1977,6 @@ func (a *OLTAPIService) ModifyOltConfigExecute(r OLTAPIModifyOltConfigRequest) (
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type OLTAPIModifyOltConfigForMspRequest struct {
-	ctx context.Context
-	ApiService OLTAPI
-	mspId string
-	customerId string
-	siteId string
-	deviceMac string
-	oltConfigModifyDTO *OltConfigModifyDTO
-}
-
-func (r OLTAPIModifyOltConfigForMspRequest) OltConfigModifyDTO(oltConfigModifyDTO OltConfigModifyDTO) OLTAPIModifyOltConfigForMspRequest {
-	r.oltConfigModifyDTO = &oltConfigModifyDTO
-	return r
-}
-
-func (r OLTAPIModifyOltConfigForMspRequest) Execute() (*OperationResponseOltDetailVO, *http.Response, error) {
-	return r.ApiService.ModifyOltConfigForMspExecute(r)
-}
-
-/*
-ModifyOltConfigForMsp Modify olt config(MSP mode)
-
-Modify olt config(MSP mode)<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39051  -  Operation failed. Please try again later.<br/>-39093  -  The length of the device name exceeds the limit.<br/>-45000  -  This OLT does not exist.
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param mspId mspId
- @param customerId customerId
- @param siteId Site ID
- @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
- @return OLTAPIModifyOltConfigForMspRequest
-*/
-func (a *OLTAPIService) ModifyOltConfigForMsp(ctx context.Context, mspId string, customerId string, siteId string, deviceMac string) OLTAPIModifyOltConfigForMspRequest {
-	return OLTAPIModifyOltConfigForMspRequest{
-		ApiService: a,
-		ctx: ctx,
-		mspId: mspId,
-		customerId: customerId,
-		siteId: siteId,
-		deviceMac: deviceMac,
-	}
-}
-
-// Execute executes the request
-//  @return OperationResponseOltDetailVO
-func (a *OLTAPIService) ModifyOltConfigForMspExecute(r OLTAPIModifyOltConfigForMspRequest) (*OperationResponseOltDetailVO, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodPatch
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OperationResponseOltDetailVO
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OLTAPIService.ModifyOltConfigForMsp")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/olts/{deviceMac}"
-	localVarPath = strings.Replace(localVarPath, "{"+"mspId"+"}", url.PathEscape(parameterValueToString(r.mspId, "mspId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"customerId"+"}", url.PathEscape(parameterValueToString(r.customerId, "customerId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"deviceMac"+"}", url.PathEscape(parameterValueToString(r.deviceMac, "deviceMac")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.oltConfigModifyDTO == nil {
-		return localVarReturnValue, nil, reportError("oltConfigModifyDTO is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.oltConfigModifyDTO
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
 type OLTAPIMoveToSiteRequest struct {
 	ctx context.Context
 	ApiService OLTAPI
@@ -2765,7 +1997,7 @@ func (r OLTAPIMoveToSiteRequest) Execute() (*OperationResponseMoveSiteProcessVO,
 /*
 MoveToSite Move OLT to another site
 
-Move OLT to another site<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33000  -  This site does not exist.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
+Move OLT to another site<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33000  -  This site does not exist.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2877,142 +2109,6 @@ func (a *OLTAPIService) MoveToSiteExecute(r OLTAPIMoveToSiteRequest) (*Operation
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type OLTAPIMspMoveToCustomer1Request struct {
-	ctx context.Context
-	ApiService OLTAPI
-	siteId string
-	mspId string
-	customerId string
-	moveToCustomerVO *MoveToCustomerVO
-}
-
-func (r OLTAPIMspMoveToCustomer1Request) MoveToCustomerVO(moveToCustomerVO MoveToCustomerVO) OLTAPIMspMoveToCustomer1Request {
-	r.moveToCustomerVO = &moveToCustomerVO
-	return r
-}
-
-func (r OLTAPIMspMoveToCustomer1Request) Execute() (*DeviceResponseBodyVoid, *http.Response, error) {
-	return r.ApiService.MspMoveToCustomer1Execute(r)
-}
-
-/*
-MspMoveToCustomer1 Move OLT to another customer(MSP mode)
-
-Move OLT to another customer(MSP mode)<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-33000  -  This site does not exist.<br/>-39050  -  This device does not exist.<br/>-39051  -  Operation failed. Please try again later.
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param siteId Site ID
- @param mspId mspId
- @param customerId customerId
- @return OLTAPIMspMoveToCustomer1Request
-*/
-func (a *OLTAPIService) MspMoveToCustomer1(ctx context.Context, siteId string, mspId string, customerId string) OLTAPIMspMoveToCustomer1Request {
-	return OLTAPIMspMoveToCustomer1Request{
-		ApiService: a,
-		ctx: ctx,
-		siteId: siteId,
-		mspId: mspId,
-		customerId: customerId,
-	}
-}
-
-// Execute executes the request
-//  @return DeviceResponseBodyVoid
-func (a *OLTAPIService) MspMoveToCustomer1Execute(r OLTAPIMspMoveToCustomer1Request) (*DeviceResponseBodyVoid, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *DeviceResponseBodyVoid
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OLTAPIService.MspMoveToCustomer1")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/cmd/olts/move"
-	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"mspId"+"}", url.PathEscape(parameterValueToString(r.mspId, "mspId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"customerId"+"}", url.PathEscape(parameterValueToString(r.customerId, "customerId")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.moveToCustomerVO == nil {
-		return localVarReturnValue, nil, reportError("moveToCustomerVO is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.moveToCustomerVO
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
 type OLTAPIRebootNowRequest struct {
 	ctx context.Context
 	ApiService OLTAPI
@@ -3028,7 +2124,7 @@ func (r OLTAPIRebootNowRequest) Execute() (*OperationResponseDeviceRebootAppDTO,
 /*
 RebootNow Reboot OLT
 
-Reboot OLT<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+Reboot OLT<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID

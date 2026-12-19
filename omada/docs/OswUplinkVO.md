@@ -8,9 +8,10 @@ Name | Type | Description | Notes
 **BlockedVlans** | Pointer to **string** | Blocked Vlans | [optional] 
 **Duplex** | Pointer to **int32** | Duplex | [optional] 
 **HwVersion** | Pointer to **string** | HwVersion | [optional] 
-**Ip** | Pointer to **string** |  | [optional] 
+**Ip** | Pointer to **string** | The IP address of uplink device | [optional] 
+**Ipv6List** | Pointer to **[]string** | The list of ipv6 address of uplink device | [optional] 
 **LagId** | Pointer to **int32** | LagId. If it is not null, it indicates that the port is a LAG port | [optional] 
-**LinkPeerPortInfo** | Pointer to [**OswPeerPortVO**](OswPeerPortVO.md) |  | [optional] 
+**LinkPeerPortInfo** | Pointer to [**OswPeerPortVO**](OswPeerPortVO.md) | Uplink Port Info | [optional] 
 **LinkSpeed** | Pointer to **int32** | Link Speed | [optional] 
 **Mac** | Pointer to **string** | The mac of uplink device | [optional] 
 **Model** | Pointer to **string** | The model of uplink device | [optional] 
@@ -25,7 +26,7 @@ Name | Type | Description | Notes
 **StpDiscarding** | Pointer to **bool** | STP Discarding | [optional] 
 **Tx** | Pointer to **int64** | Port total tx bytes | [optional] 
 **TxRate** | Pointer to **int64** | Tx Rate | [optional] 
-**Type** | Pointer to **string** | The type of uplink device, it should be a value as follows: ap, gateway, switch(stack) | [optional] 
+**Type** | Pointer to **string** | The type of uplink device, it should be a value as follows: ap, gateway, switch, stack, olt | [optional] 
 
 ## Methods
 
@@ -170,6 +171,31 @@ SetIp sets Ip field to given value.
 `func (o *OswUplinkVO) HasIp() bool`
 
 HasIp returns a boolean if a field has been set.
+
+### GetIpv6List
+
+`func (o *OswUplinkVO) GetIpv6List() []string`
+
+GetIpv6List returns the Ipv6List field if non-nil, zero value otherwise.
+
+### GetIpv6ListOk
+
+`func (o *OswUplinkVO) GetIpv6ListOk() (*[]string, bool)`
+
+GetIpv6ListOk returns a tuple with the Ipv6List field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIpv6List
+
+`func (o *OswUplinkVO) SetIpv6List(v []string)`
+
+SetIpv6List sets Ipv6List field to given value.
+
+### HasIpv6List
+
+`func (o *OswUplinkVO) HasIpv6List() bool`
+
+HasIpv6List returns a boolean if a field has been set.
 
 ### GetLagId
 

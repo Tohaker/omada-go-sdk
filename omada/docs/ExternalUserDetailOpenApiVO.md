@@ -4,15 +4,15 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**EndTime** | Pointer to **int64** | The end time of the user&#39;s validity period. time range: end timestamp (Millisecond). | [optional] 
+**EndTime** | Pointer to **int64** | The end time of the user&#39;s validity period. time range: end timestamp (Millisecond). Unit: millisecond. | [optional] 
 **Id** | Pointer to **string** | External user ID. | [optional] 
 **IdpId** | Pointer to **string** | The ID of IdP which is used by this user. | [optional] 
 **IdpName** | Pointer to **string** | The name of IdP which is used by this user. | [optional] 
 **Name** | Pointer to **string** | External user name. | [optional] 
-**Privilege** | Pointer to [**PrivilegeOpenApiVO**](PrivilegeOpenApiVO.md) |  | [optional] 
+**Privilege** | Pointer to [**PrivilegeOpenApiVO**](PrivilegeOpenApiVO.md) | The site&#39;s privilege of this user. | [optional] 
 **RoleId** | Pointer to **string** | The ID of role which is used by this user. | [optional] 
 **RoleName** | Pointer to **string** | The name of role which is used by this user. | [optional] 
-**StartTime** | Pointer to **int64** | The start time of the user&#39;s validity period. time range: start timestamp (Millisecond). | [optional] 
+**StartTime** | Pointer to **int64** | The start time of the user&#39;s validity period. time range: start timestamp (Millisecond). Unit: millisecond. | [optional] 
 **TemporaryEnable** | Pointer to **bool** | Whether the user wants to enable the temporary worker permission | [optional] 
 **TemporaryValidity** | Pointer to **int32** | Whether the temporary user is still valid | [optional] 
 

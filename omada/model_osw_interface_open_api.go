@@ -25,11 +25,13 @@ type OswInterfaceOpenApi struct {
 	InterfaceId *int32 `json:"interfaceId,omitempty"`
 	// Interface type. 0: Loopback; 1: VLAN.
 	InterfaceType int32 `json:"interfaceType"`
+	// Loopback Interface.
 	LoopbackInterface *OswLoopbackInterfaceVO `json:"loopbackInterface,omitempty"`
 	// Interface name.
 	Name *string `json:"name,omitempty"`
 	// Interface status. 0: disable, 1: enable.
 	Status *int32 `json:"status,omitempty"`
+	// VLAN Interface.
 	VlanInterface *OswNetworkVO `json:"vlanInterface,omitempty"`
 }
 

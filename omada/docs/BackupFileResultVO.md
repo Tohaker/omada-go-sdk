@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**BackupTime** | Pointer to **int64** | Backup time(ms). | [optional] 
+**BackupTime** | Pointer to **int64** | Backup time(ms). unit: millisecond | [optional] 
 **FileName** | Pointer to **string** | File name of backup file. Parameter [fileName] should be 1 - 128 ASCII characters. | [optional] 
 **Size** | Pointer to **int64** | Size of backup file(Byte). | [optional] 
 

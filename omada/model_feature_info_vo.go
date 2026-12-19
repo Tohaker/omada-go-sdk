@@ -17,13 +17,13 @@ import (
 // checks if the FeatureInfoVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &FeatureInfoVO{}
 
-// FeatureInfoVO Gateway Feature Description.
+// FeatureInfoVO struct for FeatureInfoVO
 type FeatureInfoVO struct {
 	// If the current gateway does not support this feature, then the [changeable] is false.
 	Changeable *bool `json:"changeable,omitempty"`
 	// Gateway feature name.
 	Feature *string `json:"feature,omitempty"`
-	// Gateway feature status: 0: The current gateway supports this feature. 1: The current gateway does not support this feature, but it is pre-configured. 2: The current gateway does not support this feature.
+	// Feature state should be a value as follows: 0: The current gateway supports this feature; 1: The current gateway does not support this feature, but it is preconfigured; 2: The current gateway does not support this feature.
 	FeatureState *int32 `json:"featureState,omitempty"`
 }
 

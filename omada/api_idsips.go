@@ -25,7 +25,7 @@ type IDSIPSAPI interface {
 	/*
 	CreateAllowList Create new allow list
 
-	Create new allow list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35202  -  The number of allow list entries has reached the limit.<br/>-35205  -  The adopted gateway does not support IDS/IPS configurations.
+	Create new allow list. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35202  -  The number of allow list entries has reached the limit.<br/>-35205  -  The adopted gateway does not support IDS/IPS configurations.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -35,18 +35,18 @@ type IDSIPSAPI interface {
 	CreateAllowList(ctx context.Context, omadacId string, siteId string) IDSIPSAPICreateAllowListRequest
 
 	// CreateAllowListExecute executes the request
-	//  @return OperationResponse
-	CreateAllowListExecute(r IDSIPSAPICreateAllowListRequest) (*OperationResponse, *http.Response, error)
+	//  @return OperationResponseResponseIdVO
+	CreateAllowListExecute(r IDSIPSAPICreateAllowListRequest) (*OperationResponseResponseIdVO, *http.Response, error)
 
 	/*
 	DeleteAllowList Delete allow list
 
-	Delete allow List by entry id.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+	Delete allow List by entry id.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param entryId Allow entry ID
+	@param entryId Entry ID
 	@return IDSIPSAPIDeleteAllowListRequest
 	*/
 	DeleteAllowList(ctx context.Context, omadacId string, siteId string, entryId string) IDSIPSAPIDeleteAllowListRequest
@@ -58,12 +58,12 @@ type IDSIPSAPI interface {
 	/*
 	DeleteBlockList Delete block list
 
-	Delete block list by entry id.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+	Delete block list by entry id.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param entryId Block entry ID
+	@param entryId Entry ID
 	@return IDSIPSAPIDeleteBlockListRequest
 	*/
 	DeleteBlockList(ctx context.Context, omadacId string, siteId string, entryId string) IDSIPSAPIDeleteBlockListRequest
@@ -75,7 +75,7 @@ type IDSIPSAPI interface {
 	/*
 	DeleteSignature Delete signature
 
-	Delete signature<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+	Delete signature<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -92,7 +92,7 @@ type IDSIPSAPI interface {
 	/*
 	EditAllowList Edit allow list
 
-	Modify an allow list entry.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35205  -  The adopted gateway does not support IDS/IPS configurations.
+	Modify an allow list entry.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35205  -  The adopted gateway does not support IDS/IPS configurations.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -106,9 +106,9 @@ type IDSIPSAPI interface {
 	EditAllowListExecute(r IDSIPSAPIEditAllowListRequest) (*OperationResponse, *http.Response, error)
 
 	/*
-	GetGridAllowList Get grid ips allow list
+	GetGridAllowList Get grid IPS allow list
 
-	Obtain grid allow list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
+	Obtain grid allow list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -118,13 +118,13 @@ type IDSIPSAPI interface {
 	GetGridAllowList(ctx context.Context, omadacId string, siteId string) IDSIPSAPIGetGridAllowListRequest
 
 	// GetGridAllowListExecute executes the request
-	//  @return OperationResponse
-	GetGridAllowListExecute(r IDSIPSAPIGetGridAllowListRequest) (*OperationResponse, *http.Response, error)
+	//  @return OperationResponseGridVOIpsAllowListEntry
+	GetGridAllowListExecute(r IDSIPSAPIGetGridAllowListRequest) (*OperationResponseGridVOIpsAllowListEntry, *http.Response, error)
 
 	/*
 	GetGridBlockList Get grid IPS block list
 
-	Obtain the grid IPS block list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
+	Obtain the grid IPS block list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -140,7 +140,7 @@ type IDSIPSAPI interface {
 	/*
 	GetGridSignature Get signature list
 
-	Get signature list<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
+	Get signature list<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -156,7 +156,7 @@ type IDSIPSAPI interface {
 	/*
 	GetIpsConfig Get site IDS/IPS config
 
-	Get site IDS/IPS config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
+	Get site IDS/IPS config<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -172,7 +172,7 @@ type IDSIPSAPI interface {
 	/*
 	ModifyIpsConfig Modify site IDS/IPS config
 
-	Modify site IDS/IPS config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35205  -  The adopted gateway does not support IDS/IPS configurations.
+	Modify site IDS/IPS config<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35205  -  The adopted gateway does not support IDS/IPS configurations.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -188,7 +188,7 @@ type IDSIPSAPI interface {
 	/*
 	ModifySignature Modify signature
 
-	Modify signature<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+	Modify signature<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -219,14 +219,14 @@ func (r IDSIPSAPICreateAllowListRequest) NewIPSAllowListEntry(newIPSAllowListEnt
 	return r
 }
 
-func (r IDSIPSAPICreateAllowListRequest) Execute() (*OperationResponse, *http.Response, error) {
+func (r IDSIPSAPICreateAllowListRequest) Execute() (*OperationResponseResponseIdVO, *http.Response, error) {
 	return r.ApiService.CreateAllowListExecute(r)
 }
 
 /*
 CreateAllowList Create new allow list
 
-Create new allow list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35202  -  The number of allow list entries has reached the limit.<br/>-35205  -  The adopted gateway does not support IDS/IPS configurations.
+Create new allow list. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35202  -  The number of allow list entries has reached the limit.<br/>-35205  -  The adopted gateway does not support IDS/IPS configurations.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -243,13 +243,13 @@ func (a *IDSIPSAPIService) CreateAllowList(ctx context.Context, omadacId string,
 }
 
 // Execute executes the request
-//  @return OperationResponse
-func (a *IDSIPSAPIService) CreateAllowListExecute(r IDSIPSAPICreateAllowListRequest) (*OperationResponse, *http.Response, error) {
+//  @return OperationResponseResponseIdVO
+func (a *IDSIPSAPIService) CreateAllowListExecute(r IDSIPSAPICreateAllowListRequest) (*OperationResponseResponseIdVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponse
+		localVarReturnValue  *OperationResponseResponseIdVO
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IDSIPSAPIService.CreateAllowList")
@@ -353,12 +353,12 @@ func (r IDSIPSAPIDeleteAllowListRequest) Execute() (*OperationResponse, *http.Re
 /*
 DeleteAllowList Delete allow list
 
-Delete allow List by entry id.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+Delete allow List by entry id.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param entryId Allow entry ID
+ @param entryId Entry ID
  @return IDSIPSAPIDeleteAllowListRequest
 */
 func (a *IDSIPSAPIService) DeleteAllowList(ctx context.Context, omadacId string, siteId string, entryId string) IDSIPSAPIDeleteAllowListRequest {
@@ -478,12 +478,12 @@ func (r IDSIPSAPIDeleteBlockListRequest) Execute() (*OperationResponse, *http.Re
 /*
 DeleteBlockList Delete block list
 
-Delete block list by entry id.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+Delete block list by entry id.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param entryId Block entry ID
+ @param entryId Entry ID
  @return IDSIPSAPIDeleteBlockListRequest
 */
 func (a *IDSIPSAPIService) DeleteBlockList(ctx context.Context, omadacId string, siteId string, entryId string) IDSIPSAPIDeleteBlockListRequest {
@@ -603,7 +603,7 @@ func (r IDSIPSAPIDeleteSignatureRequest) Execute() (*OperationResponse, *http.Re
 /*
 DeleteSignature Delete signature
 
-Delete signature<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+Delete signature<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -733,7 +733,7 @@ func (r IDSIPSAPIEditAllowListRequest) Execute() (*OperationResponse, *http.Resp
 /*
 EditAllowList Edit allow list
 
-Modify an allow list entry.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35205  -  The adopted gateway does not support IDS/IPS configurations.
+Modify an allow list entry.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35205  -  The adopted gateway does not support IDS/IPS configurations.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -855,13 +855,13 @@ type IDSIPSAPIGetGridAllowListRequest struct {
 	searchKey *string
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r IDSIPSAPIGetGridAllowListRequest) Page(page int32) IDSIPSAPIGetGridAllowListRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r IDSIPSAPIGetGridAllowListRequest) PageSize(pageSize int32) IDSIPSAPIGetGridAllowListRequest {
 	r.pageSize = &pageSize
 	return r
@@ -873,14 +873,14 @@ func (r IDSIPSAPIGetGridAllowListRequest) SearchKey(searchKey string) IDSIPSAPIG
 	return r
 }
 
-func (r IDSIPSAPIGetGridAllowListRequest) Execute() (*OperationResponse, *http.Response, error) {
+func (r IDSIPSAPIGetGridAllowListRequest) Execute() (*OperationResponseGridVOIpsAllowListEntry, *http.Response, error) {
 	return r.ApiService.GetGridAllowListExecute(r)
 }
 
 /*
-GetGridAllowList Get grid ips allow list
+GetGridAllowList Get grid IPS allow list
 
-Obtain grid allow list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
+Obtain grid allow list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -897,13 +897,13 @@ func (a *IDSIPSAPIService) GetGridAllowList(ctx context.Context, omadacId string
 }
 
 // Execute executes the request
-//  @return OperationResponse
-func (a *IDSIPSAPIService) GetGridAllowListExecute(r IDSIPSAPIGetGridAllowListRequest) (*OperationResponse, *http.Response, error) {
+//  @return OperationResponseGridVOIpsAllowListEntry
+func (a *IDSIPSAPIService) GetGridAllowListExecute(r IDSIPSAPIGetGridAllowListRequest) (*OperationResponseGridVOIpsAllowListEntry, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponse
+		localVarReturnValue  *OperationResponseGridVOIpsAllowListEntry
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IDSIPSAPIService.GetGridAllowList")
@@ -918,15 +918,21 @@ func (a *IDSIPSAPIService) GetGridAllowListExecute(r IDSIPSAPIGetGridAllowListRe
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.searchKey != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "searchKey", r.searchKey, "form", "")
 	}
@@ -1008,13 +1014,13 @@ type IDSIPSAPIGetGridBlockListRequest struct {
 	searchKey *string
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r IDSIPSAPIGetGridBlockListRequest) Page(page int32) IDSIPSAPIGetGridBlockListRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r IDSIPSAPIGetGridBlockListRequest) PageSize(pageSize int32) IDSIPSAPIGetGridBlockListRequest {
 	r.pageSize = &pageSize
 	return r
@@ -1033,7 +1039,7 @@ func (r IDSIPSAPIGetGridBlockListRequest) Execute() (*OperationResponseGridVOIps
 /*
 GetGridBlockList Get grid IPS block list
 
-Obtain the grid IPS block list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
+Obtain the grid IPS block list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1071,15 +1077,21 @@ func (a *IDSIPSAPIService) GetGridBlockListExecute(r IDSIPSAPIGetGridBlockListRe
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.searchKey != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "searchKey", r.searchKey, "form", "")
 	}
@@ -1160,13 +1172,13 @@ type IDSIPSAPIGetGridSignatureRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r IDSIPSAPIGetGridSignatureRequest) Page(page int32) IDSIPSAPIGetGridSignatureRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r IDSIPSAPIGetGridSignatureRequest) PageSize(pageSize int32) IDSIPSAPIGetGridSignatureRequest {
 	r.pageSize = &pageSize
 	return r
@@ -1179,7 +1191,7 @@ func (r IDSIPSAPIGetGridSignatureRequest) Execute() (*OperationResponseGridVOIps
 /*
 GetGridSignature Get signature list
 
-Get signature list<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
+Get signature list<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1217,15 +1229,21 @@ func (a *IDSIPSAPIService) GetGridSignatureExecute(r IDSIPSAPIGetGridSignatureRe
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -1308,7 +1326,7 @@ func (r IDSIPSAPIGetIpsConfigRequest) Execute() (*OperationResponseIpsInfo, *htt
 /*
 GetIpsConfig Get site IDS/IPS config
 
-Get site IDS/IPS config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
+Get site IDS/IPS config<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1435,7 +1453,7 @@ func (r IDSIPSAPIModifyIpsConfigRequest) Execute() (*OperationResponse, *http.Re
 /*
 ModifyIpsConfig Modify site IDS/IPS config
 
-Modify site IDS/IPS config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35205  -  The adopted gateway does not support IDS/IPS configurations.
+Modify site IDS/IPS config<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35205  -  The adopted gateway does not support IDS/IPS configurations.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1568,7 +1586,7 @@ func (r IDSIPSAPIModifySignatureRequest) Execute() (*OperationResponse, *http.Re
 /*
 ModifySignature Modify signature
 
-Modify signature<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+Modify signature<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID

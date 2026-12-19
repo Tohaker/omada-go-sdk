@@ -21,10 +21,11 @@ Name | Type | Description | Notes
 **Status5g** | Pointer to **int32** | Status of 5GHz band should be a value as follows: 0: the scan result is displayed; 1: no scan result; 2: Scanning | [optional] 
 **Status5g2** | Pointer to **int32** | Status of 5GHz-2 band should be a value as follows: 0: the scan result is displayed; 1: no scan result; 2: Scanning | [optional] 
 **Status6g** | Pointer to **int32** | Status of 6GHz band should be a value as follows: 0: the scan result is displayed; 1: no scan result; 2: Scanning | [optional] 
-**Time** | Pointer to **int64** | The scan time(13 bits), Unit: ms | [optional] 
-**Time2g** | Pointer to **int64** | The scan time(13 bits) of 5GHz-2 band, Unit: ms | [optional] 
-**Time5g** | Pointer to **int64** | The scan time(13 bits) of 5GHz band, Unit: ms | [optional] 
-**Time6g** | Pointer to **int64** | The scan time(13 bits) of 6GHz band, Unit: ms | [optional] 
+**Time** | Pointer to **int64** | The scan timestamp(13 bits), unit: millisecond. | [optional] 
+**Time2g** | Pointer to **int64** | The scan timestamp(13 bits) of 2.4GHz band, unit: millisecond. | [optional] 
+**Time5g** | Pointer to **int64** | The scan timestamp(13 bits) of 5GHz band, unit: millisecond. | [optional] 
+**Time5g2** | Pointer to **int64** | The scan timestamp(13 bits) of 5GHz-2 band, unit: millisecond. | [optional] 
+**Time6g** | Pointer to **int64** | The scan timestamp(13 bits) of 6GHz band, unit: millisecond. | [optional] 
 
 ## Methods
 
@@ -544,6 +545,31 @@ SetTime5g sets Time5g field to given value.
 `func (o *ApRFScanResult) HasTime5g() bool`
 
 HasTime5g returns a boolean if a field has been set.
+
+### GetTime5g2
+
+`func (o *ApRFScanResult) GetTime5g2() int64`
+
+GetTime5g2 returns the Time5g2 field if non-nil, zero value otherwise.
+
+### GetTime5g2Ok
+
+`func (o *ApRFScanResult) GetTime5g2Ok() (*int64, bool)`
+
+GetTime5g2Ok returns a tuple with the Time5g2 field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTime5g2
+
+`func (o *ApRFScanResult) SetTime5g2(v int64)`
+
+SetTime5g2 sets Time5g2 field to given value.
+
+### HasTime5g2
+
+`func (o *ApRFScanResult) HasTime5g2() bool`
+
+HasTime5g2 returns a boolean if a field has been set.
 
 ### GetTime6g
 

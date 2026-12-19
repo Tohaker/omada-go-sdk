@@ -23,6 +23,8 @@ var _ MappedNullable = &ExportLogOpenApiVO{}
 type ExportLogOpenApiVO struct {
 	// Parameter [format] indicates the type of the exported file. 0: CSV, 1: xlsx.
 	Format int32 `json:"format"`
+	// Specifies which columns are included in the exported file. 0: All columns, 2: Default columns.
+	Mode *int32 `json:"mode,omitempty"`
 	// Parameter [siteIds] indicates site IDs that need to export log results.
 	SiteIds []string `json:"siteIds"`
 }
@@ -36,6 +38,8 @@ type _ExportLogOpenApiVO ExportLogOpenApiVO
 func NewExportLogOpenApiVO(format int32, siteIds []string) *ExportLogOpenApiVO {
 	this := ExportLogOpenApiVO{}
 	this.Format = format
+	var mode int32 = 0
+	this.Mode = &mode
 	this.SiteIds = siteIds
 	return &this
 }
@@ -45,6 +49,8 @@ func NewExportLogOpenApiVO(format int32, siteIds []string) *ExportLogOpenApiVO {
 // but it doesn't guarantee that properties required by API are set
 func NewExportLogOpenApiVOWithDefaults() *ExportLogOpenApiVO {
 	this := ExportLogOpenApiVO{}
+	var mode int32 = 0
+	this.Mode = &mode
 	return &this
 }
 
@@ -70,6 +76,38 @@ func (o *ExportLogOpenApiVO) GetFormatOk() (*int32, bool) {
 // SetFormat sets field value
 func (o *ExportLogOpenApiVO) SetFormat(v int32) {
 	o.Format = v
+}
+
+// GetMode returns the Mode field value if set, zero value otherwise.
+func (o *ExportLogOpenApiVO) GetMode() int32 {
+	if o == nil || IsNil(o.Mode) {
+		var ret int32
+		return ret
+	}
+	return *o.Mode
+}
+
+// GetModeOk returns a tuple with the Mode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ExportLogOpenApiVO) GetModeOk() (*int32, bool) {
+	if o == nil || IsNil(o.Mode) {
+		return nil, false
+	}
+	return o.Mode, true
+}
+
+// HasMode returns a boolean if a field has been set.
+func (o *ExportLogOpenApiVO) HasMode() bool {
+	if o != nil && !IsNil(o.Mode) {
+		return true
+	}
+
+	return false
+}
+
+// SetMode gets a reference to the given int32 and assigns it to the Mode field.
+func (o *ExportLogOpenApiVO) SetMode(v int32) {
+	o.Mode = &v
 }
 
 // GetSiteIds returns the SiteIds field value
@@ -107,6 +145,9 @@ func (o ExportLogOpenApiVO) MarshalJSON() ([]byte, error) {
 func (o ExportLogOpenApiVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["format"] = o.Format
+	if !IsNil(o.Mode) {
+		toSerialize["mode"] = o.Mode
+	}
 	toSerialize["siteIds"] = o.SiteIds
 	return toSerialize, nil
 }

@@ -17,19 +17,19 @@ import (
 // checks if the OnBoardingTimeSubHealthDetailVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OnBoardingTimeSubHealthDetailVO{}
 
-// OnBoardingTimeSubHealthDetailVO Onboarding time health info and score
+// OnBoardingTimeSubHealthDetailVO struct for OnBoardingTimeSubHealthDetailVO
 type OnBoardingTimeSubHealthDetailVO struct {
 	// Client association cost time list.
 	AssocTime []TimeValueItemVO `json:"assocTime,omitempty"`
 	// Client authorization cost time list.
 	AuthTime []TimeValueItemVO `json:"authTime,omitempty"`
-	// Average association time.
+	// Average association time. unit: millisecond
 	AverageAssocTime *int32 `json:"averageAssocTime,omitempty"`
-	// Average authorization time.
+	// Average authorization time. unit: millisecond
 	AverageAuthTime *int32 `json:"averageAuthTime,omitempty"`
-	// Average DHCP time.
+	// Average DHCP time. unit: millisecond
 	AverageDhcpTime *int32 `json:"averageDhcpTime,omitempty"`
-	// Average DNS time.
+	// Average DNS time. unit: millisecond
 	AverageDnsTime *int32 `json:"averageDnsTime,omitempty"`
 	// Client DHCP cost time list.
 	DhcpTime []TimeValueItemVO `json:"dhcpTime,omitempty"`

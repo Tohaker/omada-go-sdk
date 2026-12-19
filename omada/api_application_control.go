@@ -25,398 +25,469 @@ type ApplicationControlAPI interface {
 	/*
 	AddAssignRestriction Create new restriction assigned to lan network
 
-	Create new restriction assigned to lan network.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35108  -  Dpi restrictions reach entry limits.<br/>-35111  -  Restriction has applied to this lan network.
+	Create new restriction assigned to lan network.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35108  -  Dpi restrictions reach entry limits.<br/>-35111  -  Restriction has applied to this lan network.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return ApplicationControlAPIAddAssignRestrictionRequest
+
+	Deprecated
 	*/
 	AddAssignRestriction(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIAddAssignRestrictionRequest
 
 	// AddAssignRestrictionExecute executes the request
 	//  @return OperationResponseRestrictionResultEntity
+	// Deprecated
 	AddAssignRestrictionExecute(r ApplicationControlAPIAddAssignRestrictionRequest) (*OperationResponseRestrictionResultEntity, *http.Response, error)
 
 	/*
-	AddAssignRestrictionTemplate Create new restriction assigned to lan network
+	AddAssignRestrictionV2 Create new restriction assigned to LAN network
 
-	Create new restriction assigned to lan network.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35108  -  Dpi restrictions reach entry limits.<br/>-35111  -  Restriction has applied to this lan network.
+	Create new restriction assigned to LAN network. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35108  -  Dpi restrictions reach entry limits.<br/>-35111  -  Restriction has applied to this lan network.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
-	@param siteTemplateId Site Template ID
-	@return ApplicationControlAPIAddAssignRestrictionTemplateRequest
+	@param siteId Site ID
+	@return ApplicationControlAPIAddAssignRestrictionV2Request
 	*/
-	AddAssignRestrictionTemplate(ctx context.Context, omadacId string, siteTemplateId string) ApplicationControlAPIAddAssignRestrictionTemplateRequest
+	AddAssignRestrictionV2(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIAddAssignRestrictionV2Request
 
-	// AddAssignRestrictionTemplateExecute executes the request
+	// AddAssignRestrictionV2Execute executes the request
 	//  @return OperationResponseRestrictionResultEntity
-	AddAssignRestrictionTemplateExecute(r ApplicationControlAPIAddAssignRestrictionTemplateRequest) (*OperationResponseRestrictionResultEntity, *http.Response, error)
+	AddAssignRestrictionV2Execute(r ApplicationControlAPIAddAssignRestrictionV2Request) (*OperationResponseRestrictionResultEntity, *http.Response, error)
 
 	/*
 	AddFilter Create new filter
 
-	Create new filter.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35103  -  Rules should not be empty.<br/>-35104  -  Filter name already exist.<br/>-35109  -  Dpi filters reach entry limits.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
+	Create new filter. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35103  -  Rules should not be empty.<br/>-35104  -  Filter name already exist.<br/>-35109  -  Dpi filters reach entry limits.<br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return ApplicationControlAPIAddFilterRequest
+
+	Deprecated
 	*/
 	AddFilter(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIAddFilterRequest
 
 	// AddFilterExecute executes the request
 	//  @return OperationResponseFilterEntity
+	// Deprecated
 	AddFilterExecute(r ApplicationControlAPIAddFilterRequest) (*OperationResponseFilterEntity, *http.Response, error)
 
 	/*
-	AddFilterTemplate Create new filter
+	AddFilterV2 Create new filter
 
-	Create new filter.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35103  -  Rules should not be empty.<br/>-35104  -  Filter name already exist.<br/>-35109  -  Dpi filters reach entry limits.
+	Create new filter. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35103  -  Rules should not be empty.<br/>-35104  -  Filter name already exist.<br/>-35109  -  Dpi filters reach entry limits.<br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
-	@param siteTemplateId Site Template ID
-	@return ApplicationControlAPIAddFilterTemplateRequest
+	@param siteId Site ID
+	@return ApplicationControlAPIAddFilterV2Request
 	*/
-	AddFilterTemplate(ctx context.Context, omadacId string, siteTemplateId string) ApplicationControlAPIAddFilterTemplateRequest
+	AddFilterV2(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIAddFilterV2Request
 
-	// AddFilterTemplateExecute executes the request
+	// AddFilterV2Execute executes the request
 	//  @return OperationResponseFilterEntity
-	AddFilterTemplateExecute(r ApplicationControlAPIAddFilterTemplateRequest) (*OperationResponseFilterEntity, *http.Response, error)
+	AddFilterV2Execute(r ApplicationControlAPIAddFilterV2Request) (*OperationResponseFilterEntity, *http.Response, error)
 
 	/*
 	AddRule Create new rule
 
-	Create new rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35102  -  Applications should not be empty.<br/>-35105  -  Rule name already exist.<br/>-35110  -  Dpi rules reach entry limits.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
+	Create new rule.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35102  -  Applications should not be empty.<br/>-35105  -  Rule name already exist.<br/>-35110  -  Dpi rules reach entry limits.<br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return ApplicationControlAPIAddRuleRequest
+
+	Deprecated
 	*/
 	AddRule(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIAddRuleRequest
 
 	// AddRuleExecute executes the request
 	//  @return OperationResponseRuleResultEntity
+	// Deprecated
 	AddRuleExecute(r ApplicationControlAPIAddRuleRequest) (*OperationResponseRuleResultEntity, *http.Response, error)
 
 	/*
-	AddRuleTemplate Create new rule
+	AddRuleV2 Create new rule
 
-	Create new rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35102  -  Applications should not be empty.<br/>-35105  -  Rule name already exist.<br/>-35110  -  Dpi rules reach entry limits.
+	Create new rule. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35102  -  Applications should not be empty.<br/>-35105  -  Rule name already exist.<br/>-35110  -  Dpi rules reach entry limits.<br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
-	@param siteTemplateId Site Template ID
-	@return ApplicationControlAPIAddRuleTemplateRequest
+	@param siteId Site ID
+	@return ApplicationControlAPIAddRuleV2Request
 	*/
-	AddRuleTemplate(ctx context.Context, omadacId string, siteTemplateId string) ApplicationControlAPIAddRuleTemplateRequest
+	AddRuleV2(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIAddRuleV2Request
 
-	// AddRuleTemplateExecute executes the request
+	// AddRuleV2Execute executes the request
 	//  @return OperationResponseRuleResultEntity
-	AddRuleTemplateExecute(r ApplicationControlAPIAddRuleTemplateRequest) (*OperationResponseRuleResultEntity, *http.Response, error)
+	AddRuleV2Execute(r ApplicationControlAPIAddRuleV2Request) (*OperationResponseRuleResultEntity, *http.Response, error)
 
 	/*
 	ClearDpiData Clear DPI data
 
-	Clear all DPI data.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Statics Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+	Clear all DPI data.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Statics Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return ApplicationControlAPIClearDpiDataRequest
+
+	Deprecated
 	*/
 	ClearDpiData(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIClearDpiDataRequest
 
 	// ClearDpiDataExecute executes the request
 	//  @return OperationResponseListFamilyEntity
+	// Deprecated
 	ClearDpiDataExecute(r ApplicationControlAPIClearDpiDataRequest) (*OperationResponseListFamilyEntity, *http.Response, error)
+
+	/*
+	ClearDpiDataByPost Clear DPI data
+
+	Clear all DPI data.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Statics Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return ApplicationControlAPIClearDpiDataByPostRequest
+	*/
+	ClearDpiDataByPost(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIClearDpiDataByPostRequest
+
+	// ClearDpiDataByPostExecute executes the request
+	//  @return OperationResponseWithoutResult
+	ClearDpiDataByPostExecute(r ApplicationControlAPIClearDpiDataByPostRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	DeleteAssignRestrictions Delete an existing restriction
 
-	Delete an existing restriction.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
+	Delete an existing restriction.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param restrictionId Restriction ID
 	@return ApplicationControlAPIDeleteAssignRestrictionsRequest
+
+	Deprecated
 	*/
 	DeleteAssignRestrictions(ctx context.Context, omadacId string, siteId string, restrictionId string) ApplicationControlAPIDeleteAssignRestrictionsRequest
 
 	// DeleteAssignRestrictionsExecute executes the request
 	//  @return OperationResponse
+	// Deprecated
 	DeleteAssignRestrictionsExecute(r ApplicationControlAPIDeleteAssignRestrictionsRequest) (*OperationResponse, *http.Response, error)
 
 	/*
-	DeleteAssignRestrictionsTemplate Delete an existing restriction
+	DeleteAssignRestrictionsV2 Delete an existing restriction
 
-	Delete an existing restriction.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
+	Delete an existing restriction.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
-	@param siteTemplateId Site Template ID
+	@param siteId Site ID
 	@param restrictionId Restriction ID
-	@return ApplicationControlAPIDeleteAssignRestrictionsTemplateRequest
+	@return ApplicationControlAPIDeleteAssignRestrictionsV2Request
 	*/
-	DeleteAssignRestrictionsTemplate(ctx context.Context, omadacId string, siteTemplateId string, restrictionId string) ApplicationControlAPIDeleteAssignRestrictionsTemplateRequest
+	DeleteAssignRestrictionsV2(ctx context.Context, omadacId string, siteId string, restrictionId string) ApplicationControlAPIDeleteAssignRestrictionsV2Request
 
-	// DeleteAssignRestrictionsTemplateExecute executes the request
-	//  @return OperationResponse
-	DeleteAssignRestrictionsTemplateExecute(r ApplicationControlAPIDeleteAssignRestrictionsTemplateRequest) (*OperationResponse, *http.Response, error)
+	// DeleteAssignRestrictionsV2Execute executes the request
+	//  @return OperationResponseWithoutResult
+	DeleteAssignRestrictionsV2Execute(r ApplicationControlAPIDeleteAssignRestrictionsV2Request) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	DeleteFilters Delete an existing filter
 
-	Delete an existing filter.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35101  -  Failed to delete filter. Please check whether filter is used by restriction.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
+	Delete an existing filter.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35101  -  Failed to delete filter. Please check whether filter is used by restriction.<br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param filterId Filter ID
 	@return ApplicationControlAPIDeleteFiltersRequest
+
+	Deprecated
 	*/
 	DeleteFilters(ctx context.Context, omadacId string, siteId string, filterId string) ApplicationControlAPIDeleteFiltersRequest
 
 	// DeleteFiltersExecute executes the request
 	//  @return OperationResponse
+	// Deprecated
 	DeleteFiltersExecute(r ApplicationControlAPIDeleteFiltersRequest) (*OperationResponse, *http.Response, error)
 
 	/*
-	DeleteFiltersTemplate Delete an existing filter
+	DeleteFiltersV2 Delete an existing filter
 
-	Delete an existing filter.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35101  -  Failed to delete filter. Please check whether filter is used by restriction.
+	Delete an existing filter.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35101  -  Failed to delete filter. Please check whether filter is used by restriction.<br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
-	@param siteTemplateId Site Template ID
+	@param siteId Site ID
 	@param filterId Filter ID
-	@return ApplicationControlAPIDeleteFiltersTemplateRequest
+	@return ApplicationControlAPIDeleteFiltersV2Request
 	*/
-	DeleteFiltersTemplate(ctx context.Context, omadacId string, siteTemplateId string, filterId string) ApplicationControlAPIDeleteFiltersTemplateRequest
+	DeleteFiltersV2(ctx context.Context, omadacId string, siteId string, filterId string) ApplicationControlAPIDeleteFiltersV2Request
 
-	// DeleteFiltersTemplateExecute executes the request
-	//  @return OperationResponse
-	DeleteFiltersTemplateExecute(r ApplicationControlAPIDeleteFiltersTemplateRequest) (*OperationResponse, *http.Response, error)
+	// DeleteFiltersV2Execute executes the request
+	//  @return OperationResponseWithoutResult
+	DeleteFiltersV2Execute(r ApplicationControlAPIDeleteFiltersV2Request) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	DeleteRules Delete an existing rule
 
-	Delete an existing rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35100  -  Failed to delete rule. Please check whether rule is used by filter.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
+	Delete an existing rule.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35100  -  Failed to delete rule. Please check whether rule is used by filter.<br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param ruleId Rule ID
 	@return ApplicationControlAPIDeleteRulesRequest
+
+	Deprecated
 	*/
 	DeleteRules(ctx context.Context, omadacId string, siteId string, ruleId string) ApplicationControlAPIDeleteRulesRequest
 
 	// DeleteRulesExecute executes the request
 	//  @return OperationResponse
+	// Deprecated
 	DeleteRulesExecute(r ApplicationControlAPIDeleteRulesRequest) (*OperationResponse, *http.Response, error)
 
 	/*
-	DeleteRulesTemplate Delete an existing rule
+	DeleteRulesV2 Delete an existing rule
 
-	Delete an existing rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35100  -  Failed to delete rule. Please check whether rule is used by filter.
+	Delete an existing rule.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35100  -  Failed to delete rule. Please check whether rule is used by filter.<br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
-	@param siteTemplateId Site Template ID
+	@param siteId Site ID
 	@param ruleId Rule ID
-	@return ApplicationControlAPIDeleteRulesTemplateRequest
+	@return ApplicationControlAPIDeleteRulesV2Request
 	*/
-	DeleteRulesTemplate(ctx context.Context, omadacId string, siteTemplateId string, ruleId string) ApplicationControlAPIDeleteRulesTemplateRequest
+	DeleteRulesV2(ctx context.Context, omadacId string, siteId string, ruleId string) ApplicationControlAPIDeleteRulesV2Request
 
-	// DeleteRulesTemplateExecute executes the request
-	//  @return OperationResponse
-	DeleteRulesTemplateExecute(r ApplicationControlAPIDeleteRulesTemplateRequest) (*OperationResponse, *http.Response, error)
+	// DeleteRulesV2Execute executes the request
+	//  @return OperationResponseWithoutResult
+	DeleteRulesV2Execute(r ApplicationControlAPIDeleteRulesV2Request) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	EditApplicationControlStatus Modify application control general settings
 
-	Modify application control general settings.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
+	Modify application control general settings.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return ApplicationControlAPIEditApplicationControlStatusRequest
+
+	Deprecated
 	*/
 	EditApplicationControlStatus(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIEditApplicationControlStatusRequest
 
 	// EditApplicationControlStatusExecute executes the request
 	//  @return OperationResponse
+	// Deprecated
 	EditApplicationControlStatusExecute(r ApplicationControlAPIEditApplicationControlStatusRequest) (*OperationResponse, *http.Response, error)
 
 	/*
-	EditApplicationControlStatusTemplate Modify application control general settings
+	EditApplicationControlStatusV2 Modify application control general settings
 
-	Modify application control general settings.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
+	Modify application control general settings.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
-	@param siteTemplateId Site Template ID
-	@return ApplicationControlAPIEditApplicationControlStatusTemplateRequest
+	@param siteId Site ID
+	@return ApplicationControlAPIEditApplicationControlStatusV2Request
 	*/
-	EditApplicationControlStatusTemplate(ctx context.Context, omadacId string, siteTemplateId string) ApplicationControlAPIEditApplicationControlStatusTemplateRequest
+	EditApplicationControlStatusV2(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIEditApplicationControlStatusV2Request
 
-	// EditApplicationControlStatusTemplateExecute executes the request
-	//  @return OperationResponse
-	EditApplicationControlStatusTemplateExecute(r ApplicationControlAPIEditApplicationControlStatusTemplateRequest) (*OperationResponse, *http.Response, error)
+	// EditApplicationControlStatusV2Execute executes the request
+	//  @return OperationResponseWithoutResult
+	EditApplicationControlStatusV2Execute(r ApplicationControlAPIEditApplicationControlStatusV2Request) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	EditAssignRestrictions Modify an existing restriction
 
-	Modify an existing restriction.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
+	Modify an existing restriction.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param restrictionId Restriction ID
 	@return ApplicationControlAPIEditAssignRestrictionsRequest
+
+	Deprecated
 	*/
 	EditAssignRestrictions(ctx context.Context, omadacId string, siteId string, restrictionId string) ApplicationControlAPIEditAssignRestrictionsRequest
 
 	// EditAssignRestrictionsExecute executes the request
 	//  @return OperationResponse
+	// Deprecated
 	EditAssignRestrictionsExecute(r ApplicationControlAPIEditAssignRestrictionsRequest) (*OperationResponse, *http.Response, error)
 
 	/*
-	EditAssignRestrictionsTemplate Modify an existing restriction
+	EditAssignRestrictionsV2 Modify an existing restriction
 
-	Modify an existing restriction.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
+	Modify an existing restriction.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
-	@param siteTemplateId Site Template ID
+	@param siteId Site ID
 	@param restrictionId Restriction ID
-	@return ApplicationControlAPIEditAssignRestrictionsTemplateRequest
+	@return ApplicationControlAPIEditAssignRestrictionsV2Request
 	*/
-	EditAssignRestrictionsTemplate(ctx context.Context, omadacId string, siteTemplateId string, restrictionId string) ApplicationControlAPIEditAssignRestrictionsTemplateRequest
+	EditAssignRestrictionsV2(ctx context.Context, omadacId string, siteId string, restrictionId string) ApplicationControlAPIEditAssignRestrictionsV2Request
 
-	// EditAssignRestrictionsTemplateExecute executes the request
-	//  @return OperationResponse
-	EditAssignRestrictionsTemplateExecute(r ApplicationControlAPIEditAssignRestrictionsTemplateRequest) (*OperationResponse, *http.Response, error)
+	// EditAssignRestrictionsV2Execute executes the request
+	//  @return OperationResponseWithoutResult
+	EditAssignRestrictionsV2Execute(r ApplicationControlAPIEditAssignRestrictionsV2Request) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	EditFilters Modify an existing filter
 
-	Modify an existing filter.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35103  -  Rules should not be empty.<br/>-35104  -  Filter name already exist.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
+	Modify an existing filter.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35103  -  Rules should not be empty.<br/>-35104  -  Filter name already exist.<br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param filterId Filter ID
 	@return ApplicationControlAPIEditFiltersRequest
+
+	Deprecated
 	*/
 	EditFilters(ctx context.Context, omadacId string, siteId string, filterId string) ApplicationControlAPIEditFiltersRequest
 
 	// EditFiltersExecute executes the request
 	//  @return OperationResponse
+	// Deprecated
 	EditFiltersExecute(r ApplicationControlAPIEditFiltersRequest) (*OperationResponse, *http.Response, error)
 
 	/*
-	EditFiltersTemplate Modify an existing filter
+	EditFiltersV2 Modify an existing filter
 
-	Modify an existing filter.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35103  -  Rules should not be empty.<br/>-35104  -  Filter name already exist.
+	Modify an existing filter.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35103  -  Rules should not be empty.<br/>-35104  -  Filter name already exist.<br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
-	@param siteTemplateId Site Template ID
+	@param siteId Site ID
 	@param filterId Filter ID
-	@return ApplicationControlAPIEditFiltersTemplateRequest
+	@return ApplicationControlAPIEditFiltersV2Request
 	*/
-	EditFiltersTemplate(ctx context.Context, omadacId string, siteTemplateId string, filterId string) ApplicationControlAPIEditFiltersTemplateRequest
+	EditFiltersV2(ctx context.Context, omadacId string, siteId string, filterId string) ApplicationControlAPIEditFiltersV2Request
 
-	// EditFiltersTemplateExecute executes the request
-	//  @return OperationResponse
-	EditFiltersTemplateExecute(r ApplicationControlAPIEditFiltersTemplateRequest) (*OperationResponse, *http.Response, error)
+	// EditFiltersV2Execute executes the request
+	//  @return OperationResponseWithoutResult
+	EditFiltersV2Execute(r ApplicationControlAPIEditFiltersV2Request) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	EditRule Modify an existing rule
 
-	Modify an existing rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35102  -  Applications should not be empty.<br/>-35105  -  Rule name already exist.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
+	Modify an existing rule.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35102  -  Applications should not be empty.<br/>-35105  -  Rule name already exist.<br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param ruleId Rule ID
 	@return ApplicationControlAPIEditRuleRequest
+
+	Deprecated
 	*/
 	EditRule(ctx context.Context, omadacId string, siteId string, ruleId string) ApplicationControlAPIEditRuleRequest
 
 	// EditRuleExecute executes the request
 	//  @return OperationResponse
+	// Deprecated
 	EditRuleExecute(r ApplicationControlAPIEditRuleRequest) (*OperationResponse, *http.Response, error)
 
 	/*
-	EditRulesTemplate Modify an existing rule
+	EditRulesV2 Modify an existing rule
 
-	Modify an existing rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35102  -  Applications should not be empty.<br/>-35105  -  Rule name already exist.
+	Modify an existing rule.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35102  -  Applications should not be empty.<br/>-35105  -  Rule name already exist.<br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
-	@param siteTemplateId Site Template ID
+	@param siteId Site ID
 	@param ruleId Rule ID
-	@return ApplicationControlAPIEditRulesTemplateRequest
+	@return ApplicationControlAPIEditRulesV2Request
 	*/
-	EditRulesTemplate(ctx context.Context, omadacId string, siteTemplateId string, ruleId string) ApplicationControlAPIEditRulesTemplateRequest
+	EditRulesV2(ctx context.Context, omadacId string, siteId string, ruleId string) ApplicationControlAPIEditRulesV2Request
 
-	// EditRulesTemplateExecute executes the request
-	//  @return OperationResponse
-	EditRulesTemplateExecute(r ApplicationControlAPIEditRulesTemplateRequest) (*OperationResponse, *http.Response, error)
+	// EditRulesV2Execute executes the request
+	//  @return OperationResponseWithoutResult
+	EditRulesV2Execute(r ApplicationControlAPIEditRulesV2Request) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	GetAllowApp Get allow app
 
-	Get allow app.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+	Get allow app.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return ApplicationControlAPIGetAllowAppRequest
+
+	Deprecated
 	*/
 	GetAllowApp(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIGetAllowAppRequest
 
 	// GetAllowAppExecute executes the request
 	//  @return OperationResponseApplicationGridVOApplicationStatTraffic
+	// Deprecated
 	GetAllowAppExecute(r ApplicationControlAPIGetAllowAppRequest) (*OperationResponseApplicationGridVOApplicationStatTraffic, *http.Response, error)
+
+	/*
+	GetAllowAppV2 Get allow app
+
+	Get allow app.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return ApplicationControlAPIGetAllowAppV2Request
+	*/
+	GetAllowAppV2(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIGetAllowAppV2Request
+
+	// GetAllowAppV2Execute executes the request
+	//  @return OperationResponseApplicationGridVOApplicationStatTraffic
+	GetAllowAppV2Execute(r ApplicationControlAPIGetAllowAppV2Request) (*OperationResponseApplicationGridVOApplicationStatTraffic, *http.Response, error)
 
 	/*
 	GetApplicationControlStatus Get application control general settings
 
-	Get application control general settings with the given omadacId, siteId.<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
+	Get application control general settings with the given omadacId, siteId.<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return ApplicationControlAPIGetApplicationControlStatusRequest
+
+	Deprecated
 	*/
 	GetApplicationControlStatus(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIGetApplicationControlStatusRequest
 
 	// GetApplicationControlStatusExecute executes the request
 	//  @return OperationResponseDpiSettings
+	// Deprecated
 	GetApplicationControlStatusExecute(r ApplicationControlAPIGetApplicationControlStatusRequest) (*OperationResponseDpiSettings, *http.Response, error)
 
 	/*
-	GetApplicationControlStatusTemplate Get application control general settings
+	GetApplicationControlStatusV2 Get application control general settings
 
-	Get application control general settings with the given omadacId, siteId.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
+	Get application control general settings with the given omadacId, siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only<br/>Site Insights-reports Page View Only<br/>Site Clients Page View Only<br/>Site Statics Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
-	@param siteTemplateId Site Template ID
-	@return ApplicationControlAPIGetApplicationControlStatusTemplateRequest
+	@param siteId Site ID
+	@return ApplicationControlAPIGetApplicationControlStatusV2Request
 	*/
-	GetApplicationControlStatusTemplate(ctx context.Context, omadacId string, siteTemplateId string) ApplicationControlAPIGetApplicationControlStatusTemplateRequest
+	GetApplicationControlStatusV2(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIGetApplicationControlStatusV2Request
 
-	// GetApplicationControlStatusTemplateExecute executes the request
+	// GetApplicationControlStatusV2Execute executes the request
 	//  @return OperationResponseDpiSettings
-	GetApplicationControlStatusTemplateExecute(r ApplicationControlAPIGetApplicationControlStatusTemplateRequest) (*OperationResponseDpiSettings, *http.Response, error)
+	GetApplicationControlStatusV2Execute(r ApplicationControlAPIGetApplicationControlStatusV2Request) (*OperationResponseDpiSettings, *http.Response, error)
 
 	/*
 	GetApplicationControlTraffics Get top 10 application traffics
@@ -427,336 +498,599 @@ type ApplicationControlAPI interface {
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return ApplicationControlAPIGetApplicationControlTrafficsRequest
+
+	Deprecated
 	*/
 	GetApplicationControlTraffics(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIGetApplicationControlTrafficsRequest
 
 	// GetApplicationControlTrafficsExecute executes the request
 	//  @return OperationResponseListTrafficOpenApiVO
+	// Deprecated
 	GetApplicationControlTrafficsExecute(r ApplicationControlAPIGetApplicationControlTrafficsRequest) (*OperationResponseListTrafficOpenApiVO, *http.Response, error)
+
+	/*
+	GetApplicationControlTrafficsV2 Get top 10 application traffics
+
+	Get top 10 application traffics<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return ApplicationControlAPIGetApplicationControlTrafficsV2Request
+	*/
+	GetApplicationControlTrafficsV2(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIGetApplicationControlTrafficsV2Request
+
+	// GetApplicationControlTrafficsV2Execute executes the request
+	//  @return OperationResponseListTrafficOpenApiVO
+	GetApplicationControlTrafficsV2Execute(r ApplicationControlAPIGetApplicationControlTrafficsV2Request) (*OperationResponseListTrafficOpenApiVO, *http.Response, error)
+
+	/*
+	GetApplicationTraffic Get specific application
+
+	Get specific application.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return ApplicationControlAPIGetApplicationTrafficRequest
+
+	Deprecated
+	*/
+	GetApplicationTraffic(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIGetApplicationTrafficRequest
+
+	// GetApplicationTrafficExecute executes the request
+	//  @return OperationResponseApplicationTrafficWithClientCount
+	// Deprecated
+	GetApplicationTrafficExecute(r ApplicationControlAPIGetApplicationTrafficRequest) (*OperationResponseApplicationTrafficWithClientCount, *http.Response, error)
+
+	/*
+	GetApplicationTrafficV2 Get specific application
+
+	Get specific application.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return ApplicationControlAPIGetApplicationTrafficV2Request
+	*/
+	GetApplicationTrafficV2(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIGetApplicationTrafficV2Request
+
+	// GetApplicationTrafficV2Execute executes the request
+	//  @return OperationResponseApplicationTrafficWithClientCount
+	GetApplicationTrafficV2Execute(r ApplicationControlAPIGetApplicationTrafficV2Request) (*OperationResponseApplicationTrafficWithClientCount, *http.Response, error)
 
 	/*
 	GetApplications Get application list
 
-	Get application list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35107  -  Dpi protocols are updating.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
+	Get application list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35107  -  Dpi protocols are updating.<br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return ApplicationControlAPIGetApplicationsRequest
+
+	Deprecated
 	*/
 	GetApplications(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIGetApplicationsRequest
 
 	// GetApplicationsExecute executes the request
 	//  @return OperationResponseGridVOApplicationEntity
+	// Deprecated
 	GetApplicationsExecute(r ApplicationControlAPIGetApplicationsRequest) (*OperationResponseGridVOApplicationEntity, *http.Response, error)
 
 	/*
-	GetApplicationsTemplate Get application list
+	GetApplicationsV2 Get application list
 
-	Get application list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
+	Get application list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35107  -  Dpi protocols are updating.<br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
-	@param siteTemplateId Site Template ID
-	@return ApplicationControlAPIGetApplicationsTemplateRequest
+	@param siteId Site ID
+	@return ApplicationControlAPIGetApplicationsV2Request
 	*/
-	GetApplicationsTemplate(ctx context.Context, omadacId string, siteTemplateId string) ApplicationControlAPIGetApplicationsTemplateRequest
+	GetApplicationsV2(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIGetApplicationsV2Request
 
-	// GetApplicationsTemplateExecute executes the request
+	// GetApplicationsV2Execute executes the request
 	//  @return OperationResponseGridVOApplicationEntity
-	GetApplicationsTemplateExecute(r ApplicationControlAPIGetApplicationsTemplateRequest) (*OperationResponseGridVOApplicationEntity, *http.Response, error)
+	GetApplicationsV2Execute(r ApplicationControlAPIGetApplicationsV2Request) (*OperationResponseGridVOApplicationEntity, *http.Response, error)
 
 	/*
 	GetAssignRestrictions Get application control assigned restriction list
 
-	Get application control assigned restriction list with the given omadacId, siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
+	Get application control assigned restriction list with the given omadacId, siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return ApplicationControlAPIGetAssignRestrictionsRequest
+
+	Deprecated
 	*/
 	GetAssignRestrictions(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIGetAssignRestrictionsRequest
 
 	// GetAssignRestrictionsExecute executes the request
 	//  @return OperationResponseGridVORestrictionResultEntity
+	// Deprecated
 	GetAssignRestrictionsExecute(r ApplicationControlAPIGetAssignRestrictionsRequest) (*OperationResponseGridVORestrictionResultEntity, *http.Response, error)
 
 	/*
-	GetAssignRestrictionsTemplate Get application control assigned restriction list
+	GetAssignRestrictionsV2 Get application control assigned restriction list
 
-	Get application control assigned restriction list with the given omadacId, siteId.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
+	Get application control assigned restriction list with the given omadacId, siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
-	@param siteTemplateId Site Template ID
-	@return ApplicationControlAPIGetAssignRestrictionsTemplateRequest
+	@param siteId Site ID
+	@return ApplicationControlAPIGetAssignRestrictionsV2Request
 	*/
-	GetAssignRestrictionsTemplate(ctx context.Context, omadacId string, siteTemplateId string) ApplicationControlAPIGetAssignRestrictionsTemplateRequest
+	GetAssignRestrictionsV2(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIGetAssignRestrictionsV2Request
 
-	// GetAssignRestrictionsTemplateExecute executes the request
+	// GetAssignRestrictionsV2Execute executes the request
 	//  @return OperationResponseGridVORestrictionResultEntity
-	GetAssignRestrictionsTemplateExecute(r ApplicationControlAPIGetAssignRestrictionsTemplateRequest) (*OperationResponseGridVORestrictionResultEntity, *http.Response, error)
+	GetAssignRestrictionsV2Execute(r ApplicationControlAPIGetAssignRestrictionsV2Request) (*OperationResponseGridVORestrictionResultEntity, *http.Response, error)
 
 	/*
 	GetBlockApp Get block app
 
-	Get block app.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+	Get block app.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return ApplicationControlAPIGetBlockAppRequest
+
+	Deprecated
 	*/
 	GetBlockApp(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIGetBlockAppRequest
 
 	// GetBlockAppExecute executes the request
 	//  @return OperationResponseApplicationGridVOApplicationStatTraffic
+	// Deprecated
 	GetBlockAppExecute(r ApplicationControlAPIGetBlockAppRequest) (*OperationResponseApplicationGridVOApplicationStatTraffic, *http.Response, error)
 
 	/*
-	GetCategoryAppInfo Get app traffic in specific category
+	GetBlockAppV2 Get block app
 
-	Get app traffic in specific category.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+	Get block app.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param familyId Family Id
+	@return ApplicationControlAPIGetBlockAppV2Request
+	*/
+	GetBlockAppV2(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIGetBlockAppV2Request
+
+	// GetBlockAppV2Execute executes the request
+	//  @return OperationResponseApplicationGridVOApplicationStatTraffic
+	GetBlockAppV2Execute(r ApplicationControlAPIGetBlockAppV2Request) (*OperationResponseApplicationGridVOApplicationStatTraffic, *http.Response, error)
+
+	/*
+	GetCategoryAppInfo Get app traffic in specific category
+
+	Get app traffic in specific category.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param familyId familyId
 	@return ApplicationControlAPIGetCategoryAppInfoRequest
+
+	Deprecated
 	*/
 	GetCategoryAppInfo(ctx context.Context, omadacId string, siteId string, familyId string) ApplicationControlAPIGetCategoryAppInfoRequest
 
 	// GetCategoryAppInfoExecute executes the request
 	//  @return OperationResponseListApplicationStatTraffic
+	// Deprecated
 	GetCategoryAppInfoExecute(r ApplicationControlAPIGetCategoryAppInfoRequest) (*OperationResponseListApplicationStatTraffic, *http.Response, error)
+
+	/*
+	GetCategoryAppInfoV2 Get app traffic in specific category
+
+	Get app traffic in specific category.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param familyId Family ID
+	@return ApplicationControlAPIGetCategoryAppInfoV2Request
+	*/
+	GetCategoryAppInfoV2(ctx context.Context, omadacId string, siteId string, familyId string) ApplicationControlAPIGetCategoryAppInfoV2Request
+
+	// GetCategoryAppInfoV2Execute executes the request
+	//  @return OperationResponseGridVOApplicationStatTraffic
+	GetCategoryAppInfoV2Execute(r ApplicationControlAPIGetCategoryAppInfoV2Request) (*OperationResponseGridVOApplicationStatTraffic, *http.Response, error)
 
 	/*
 	GetCategoryInfo Get category info
 
-	Get category info.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+	Get category info.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return ApplicationControlAPIGetCategoryInfoRequest
+
+	Deprecated
 	*/
 	GetCategoryInfo(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIGetCategoryInfoRequest
 
 	// GetCategoryInfoExecute executes the request
 	//  @return OperationResponseApplicationGridVOCategoryTraffic
+	// Deprecated
 	GetCategoryInfoExecute(r ApplicationControlAPIGetCategoryInfoRequest) (*OperationResponseApplicationGridVOCategoryTraffic, *http.Response, error)
 
 	/*
-	GetCategoryUserInfo Get client traffic in specific category
+	GetCategoryInfoV2 Get category info
 
-	Get client traffic in specific category.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+	Get category info.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param familyId Family Id
+	@return ApplicationControlAPIGetCategoryInfoV2Request
+	*/
+	GetCategoryInfoV2(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIGetCategoryInfoV2Request
+
+	// GetCategoryInfoV2Execute executes the request
+	//  @return OperationResponseApplicationGridVOCategoryTraffic
+	GetCategoryInfoV2Execute(r ApplicationControlAPIGetCategoryInfoV2Request) (*OperationResponseApplicationGridVOCategoryTraffic, *http.Response, error)
+
+	/*
+	GetCategoryUserInfo Get client traffic in specific category
+
+	Get client traffic in specific category.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param familyId Family ID
 	@return ApplicationControlAPIGetCategoryUserInfoRequest
+
+	Deprecated
 	*/
 	GetCategoryUserInfo(ctx context.Context, omadacId string, siteId string, familyId string) ApplicationControlAPIGetCategoryUserInfoRequest
 
 	// GetCategoryUserInfoExecute executes the request
 	//  @return OperationResponseListClientTrafficWithApplicationDetail
+	// Deprecated
 	GetCategoryUserInfoExecute(r ApplicationControlAPIGetCategoryUserInfoRequest) (*OperationResponseListClientTrafficWithApplicationDetail, *http.Response, error)
+
+	/*
+	GetCategoryUserInfoV2 Get client traffic in specific category
+
+	Get client traffic in specific category.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param familyId Family ID
+	@return ApplicationControlAPIGetCategoryUserInfoV2Request
+	*/
+	GetCategoryUserInfoV2(ctx context.Context, omadacId string, siteId string, familyId string) ApplicationControlAPIGetCategoryUserInfoV2Request
+
+	// GetCategoryUserInfoV2Execute executes the request
+	//  @return OperationResponseGridVOClientTrafficWithApplicationDetail
+	GetCategoryUserInfoV2Execute(r ApplicationControlAPIGetCategoryUserInfoV2Request) (*OperationResponseGridVOClientTrafficWithApplicationDetail, *http.Response, error)
 
 	/*
 	GetClientTraffic Get clients traffic
 
-	Get clients traffic.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+	Get clients traffic.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return ApplicationControlAPIGetClientTrafficRequest
+
+	Deprecated
 	*/
 	GetClientTraffic(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIGetClientTrafficRequest
 
 	// GetClientTrafficExecute executes the request
 	//  @return OperationResponseClientTrafficGridVOClientTrafficWithApplicationDetail
+	// Deprecated
 	GetClientTrafficExecute(r ApplicationControlAPIGetClientTrafficRequest) (*OperationResponseClientTrafficGridVOClientTrafficWithApplicationDetail, *http.Response, error)
+
+	/*
+	GetClientTrafficByGetV2 Get clients traffic
+
+	Get clients traffic.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return ApplicationControlAPIGetClientTrafficByGetV2Request
+	*/
+	GetClientTrafficByGetV2(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIGetClientTrafficByGetV2Request
+
+	// GetClientTrafficByGetV2Execute executes the request
+	//  @return OperationResponseClientTrafficGridVOClientTrafficWithApplicationDetail
+	GetClientTrafficByGetV2Execute(r ApplicationControlAPIGetClientTrafficByGetV2Request) (*OperationResponseClientTrafficGridVOClientTrafficWithApplicationDetail, *http.Response, error)
+
+	/*
+	GetClientTrafficByPostV2 Query clients traffic
+
+	Query clients traffic.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return ApplicationControlAPIGetClientTrafficByPostV2Request
+	*/
+	GetClientTrafficByPostV2(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIGetClientTrafficByPostV2Request
+
+	// GetClientTrafficByPostV2Execute executes the request
+	//  @return OperationResponseClientTrafficGridVOClientTrafficWithApplicationDetail
+	GetClientTrafficByPostV2Execute(r ApplicationControlAPIGetClientTrafficByPostV2Request) (*OperationResponseClientTrafficGridVOClientTrafficWithApplicationDetail, *http.Response, error)
 
 	/*
 	GetClientTrafficList Get clients traffic list
 
-	Get clients traffic list.<br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/>Site Network Report Manager View Only
+	Get clients traffic list.<br/><br/>The interface requires one of the permissions: <br/>Site Statics Page View Only<br/>Site Insights-reports Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return ApplicationControlAPIGetClientTrafficListRequest
+
+	Deprecated
 	*/
 	GetClientTrafficList(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIGetClientTrafficListRequest
 
 	// GetClientTrafficListExecute executes the request
 	//  @return OperationResponseClientTrafficGridVOClientUpDownTrafficDetailOpenApiVO
+	// Deprecated
 	GetClientTrafficListExecute(r ApplicationControlAPIGetClientTrafficListRequest) (*OperationResponseClientTrafficGridVOClientUpDownTrafficDetailOpenApiVO, *http.Response, error)
+
+	/*
+	GetClientTrafficListV2 Query clients traffic list
+
+	Query clients traffic list.<br/><br/>The interface requires one of the permissions: <br/>Site Statics Page View Only<br/>Site Insights-reports Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return ApplicationControlAPIGetClientTrafficListV2Request
+	*/
+	GetClientTrafficListV2(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIGetClientTrafficListV2Request
+
+	// GetClientTrafficListV2Execute executes the request
+	//  @return OperationResponseClientTrafficGridVOClientUpDownTrafficDetailOpenApiVO
+	GetClientTrafficListV2Execute(r ApplicationControlAPIGetClientTrafficListV2Request) (*OperationResponseClientTrafficGridVOClientUpDownTrafficDetailOpenApiVO, *http.Response, error)
 
 	/*
 	GetClientTrafficV2 Get clients traffic V2
 
-	Get clients traffic V2.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+	Get clients traffic V2.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return ApplicationControlAPIGetClientTrafficV2Request
+
+	Deprecated
 	*/
 	GetClientTrafficV2(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIGetClientTrafficV2Request
 
 	// GetClientTrafficV2Execute executes the request
 	//  @return OperationResponseClientTrafficGridVOClientTrafficWithApplicationDetail
+	// Deprecated
 	GetClientTrafficV2Execute(r ApplicationControlAPIGetClientTrafficV2Request) (*OperationResponseClientTrafficGridVOClientTrafficWithApplicationDetail, *http.Response, error)
 
 	/*
 	GetFamilies Get family list
 
-	Get family list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only<br/>Site Statics Manager View Only<br/>Site Clients Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35107  -  Dpi protocols are updating.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
+	Get family list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only<br/>Site Statics Page View Only<br/>Site Clients Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35107  -  Dpi protocols are updating.<br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return ApplicationControlAPIGetFamiliesRequest
+
+	Deprecated
 	*/
 	GetFamilies(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIGetFamiliesRequest
 
 	// GetFamiliesExecute executes the request
 	//  @return OperationResponseListFamilyEntity
+	// Deprecated
 	GetFamiliesExecute(r ApplicationControlAPIGetFamiliesRequest) (*OperationResponseListFamilyEntity, *http.Response, error)
 
 	/*
-	GetFamiliesTemplate Get family list
+	GetFamiliesV2 Get family list
 
-	Get family list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
+	Get family list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only<br/>Site Statics Page View Only<br/>Site Clients Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35107  -  Dpi protocols are updating.<br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
-	@param siteTemplateId Site Template ID
-	@return ApplicationControlAPIGetFamiliesTemplateRequest
+	@param siteId Site ID
+	@return ApplicationControlAPIGetFamiliesV2Request
 	*/
-	GetFamiliesTemplate(ctx context.Context, omadacId string, siteTemplateId string) ApplicationControlAPIGetFamiliesTemplateRequest
+	GetFamiliesV2(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIGetFamiliesV2Request
 
-	// GetFamiliesTemplateExecute executes the request
+	// GetFamiliesV2Execute executes the request
 	//  @return OperationResponseListFamilyEntity
-	GetFamiliesTemplateExecute(r ApplicationControlAPIGetFamiliesTemplateRequest) (*OperationResponseListFamilyEntity, *http.Response, error)
+	GetFamiliesV2Execute(r ApplicationControlAPIGetFamiliesV2Request) (*OperationResponseListFamilyEntity, *http.Response, error)
 
 	/*
 	GetFilters Get filter list
 
-	Get filter list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
+	Get filter list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return ApplicationControlAPIGetFiltersRequest
+
+	Deprecated
 	*/
 	GetFilters(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIGetFiltersRequest
 
 	// GetFiltersExecute executes the request
 	//  @return OperationResponseGridVOFilterEntity
+	// Deprecated
 	GetFiltersExecute(r ApplicationControlAPIGetFiltersRequest) (*OperationResponseGridVOFilterEntity, *http.Response, error)
 
 	/*
-	GetFiltersTemplate Get filter list
+	GetFiltersV2 Get filter list
 
-	Get filter list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
+	Get filter list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
-	@param siteTemplateId Site Template ID
-	@return ApplicationControlAPIGetFiltersTemplateRequest
+	@param siteId Site ID
+	@return ApplicationControlAPIGetFiltersV2Request
 	*/
-	GetFiltersTemplate(ctx context.Context, omadacId string, siteTemplateId string) ApplicationControlAPIGetFiltersTemplateRequest
+	GetFiltersV2(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIGetFiltersV2Request
 
-	// GetFiltersTemplateExecute executes the request
+	// GetFiltersV2Execute executes the request
 	//  @return OperationResponseGridVOFilterEntity
-	GetFiltersTemplateExecute(r ApplicationControlAPIGetFiltersTemplateRequest) (*OperationResponseGridVOFilterEntity, *http.Response, error)
+	GetFiltersV2Execute(r ApplicationControlAPIGetFiltersV2Request) (*OperationResponseGridVOFilterEntity, *http.Response, error)
 
 	/*
 	GetMostActiveApplications Get most active applications
 
-	Get most active applications.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+	Get most active applications.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return ApplicationControlAPIGetMostActiveApplicationsRequest
+
+	Deprecated
 	*/
 	GetMostActiveApplications(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIGetMostActiveApplicationsRequest
 
 	// GetMostActiveApplicationsExecute executes the request
 	//  @return OperationResponseListApplicationTrafficWithClientCount
+	// Deprecated
 	GetMostActiveApplicationsExecute(r ApplicationControlAPIGetMostActiveApplicationsRequest) (*OperationResponseListApplicationTrafficWithClientCount, *http.Response, error)
+
+	/*
+	GetMostActiveApplicationsV2 Get most active applications
+
+	Get most active applications.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return ApplicationControlAPIGetMostActiveApplicationsV2Request
+	*/
+	GetMostActiveApplicationsV2(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIGetMostActiveApplicationsV2Request
+
+	// GetMostActiveApplicationsV2Execute executes the request
+	//  @return OperationResponseListApplicationTrafficWithClientCount
+	GetMostActiveApplicationsV2Execute(r ApplicationControlAPIGetMostActiveApplicationsV2Request) (*OperationResponseListApplicationTrafficWithClientCount, *http.Response, error)
 
 	/*
 	GetRules Get rule list
 
-	Get rule list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
+	Get rule list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return ApplicationControlAPIGetRulesRequest
+
+	Deprecated
 	*/
 	GetRules(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIGetRulesRequest
 
 	// GetRulesExecute executes the request
 	//  @return OperationResponseGridVORuleResultEntity
+	// Deprecated
 	GetRulesExecute(r ApplicationControlAPIGetRulesRequest) (*OperationResponseGridVORuleResultEntity, *http.Response, error)
 
 	/*
-	GetRulesTemplate Get rule list
+	GetRulesV2 Get rule list
 
-	Get rule list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param omadacId Omada ID
-	@param siteTemplateId Site Template ID
-	@return ApplicationControlAPIGetRulesTemplateRequest
-	*/
-	GetRulesTemplate(ctx context.Context, omadacId string, siteTemplateId string) ApplicationControlAPIGetRulesTemplateRequest
-
-	// GetRulesTemplateExecute executes the request
-	//  @return OperationResponseGridVORuleResultEntity
-	GetRulesTemplateExecute(r ApplicationControlAPIGetRulesTemplateRequest) (*OperationResponseGridVORuleResultEntity, *http.Response, error)
-
-	/*
-	GetSpecificAppInfo Get client traffic in specific app
-
-	Get client traffic in specific app.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+	Get rule list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param applicationId Application Id
+	@return ApplicationControlAPIGetRulesV2Request
+	*/
+	GetRulesV2(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIGetRulesV2Request
+
+	// GetRulesV2Execute executes the request
+	//  @return OperationResponseGridVORuleResultEntity
+	GetRulesV2Execute(r ApplicationControlAPIGetRulesV2Request) (*OperationResponseGridVORuleResultEntity, *http.Response, error)
+
+	/*
+	GetSpecificAppInfo Get client traffic in specific app
+
+	Get client traffic in specific app.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param applicationId Application ID
 	@return ApplicationControlAPIGetSpecificAppInfoRequest
+
+	Deprecated
 	*/
 	GetSpecificAppInfo(ctx context.Context, omadacId string, siteId string, applicationId string) ApplicationControlAPIGetSpecificAppInfoRequest
 
 	// GetSpecificAppInfoExecute executes the request
 	//  @return OperationResponseListClientTrafficWithApplicationDetail
+	// Deprecated
 	GetSpecificAppInfoExecute(r ApplicationControlAPIGetSpecificAppInfoRequest) (*OperationResponseListClientTrafficWithApplicationDetail, *http.Response, error)
+
+	/*
+	GetSpecificAppInfoV2 Get client traffic in specific app
+
+	Get client traffic in specific app.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param applicationId Application ID
+	@return ApplicationControlAPIGetSpecificAppInfoV2Request
+	*/
+	GetSpecificAppInfoV2(ctx context.Context, omadacId string, siteId string, applicationId string) ApplicationControlAPIGetSpecificAppInfoV2Request
+
+	// GetSpecificAppInfoV2Execute executes the request
+	//  @return OperationResponseGridVOClientTrafficWithApplicationDetail
+	GetSpecificAppInfoV2Execute(r ApplicationControlAPIGetSpecificAppInfoV2Request) (*OperationResponseGridVOClientTrafficWithApplicationDetail, *http.Response, error)
 
 	/*
 	GetSpecificClientInfo Get app traffic in specific client
 
-	Get app traffic in specific client.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+	Get app traffic in specific client.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param clientMac Client Mac
 	@return ApplicationControlAPIGetSpecificClientInfoRequest
+
+	Deprecated
 	*/
 	GetSpecificClientInfo(ctx context.Context, omadacId string, siteId string, clientMac string) ApplicationControlAPIGetSpecificClientInfoRequest
 
 	// GetSpecificClientInfoExecute executes the request
 	//  @return OperationResponseListApplicationStatTraffic
+	// Deprecated
 	GetSpecificClientInfoExecute(r ApplicationControlAPIGetSpecificClientInfoRequest) (*OperationResponseListApplicationStatTraffic, *http.Response, error)
+
+	/*
+	GetSpecificClientInfoV2 Get app traffic in specific client
+
+	Get app traffic in specific client.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param clientMac Client MAC address, like AA-BB-CC-DD-EE-FF
+	@return ApplicationControlAPIGetSpecificClientInfoV2Request
+	*/
+	GetSpecificClientInfoV2(ctx context.Context, omadacId string, siteId string, clientMac string) ApplicationControlAPIGetSpecificClientInfoV2Request
+
+	// GetSpecificClientInfoV2Execute executes the request
+	//  @return OperationResponseGridVOApplicationStatTraffic
+	GetSpecificClientInfoV2Execute(r ApplicationControlAPIGetSpecificClientInfoV2Request) (*OperationResponseGridVOApplicationStatTraffic, *http.Response, error)
 }
 
 // ApplicationControlAPIService ApplicationControlAPI service
@@ -782,12 +1116,14 @@ func (r ApplicationControlAPIAddAssignRestrictionRequest) Execute() (*OperationR
 /*
 AddAssignRestriction Create new restriction assigned to lan network
 
-Create new restriction assigned to lan network.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35108  -  Dpi restrictions reach entry limits.<br/>-35111  -  Restriction has applied to this lan network.
+Create new restriction assigned to lan network.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35108  -  Dpi restrictions reach entry limits.<br/>-35111  -  Restriction has applied to this lan network.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return ApplicationControlAPIAddAssignRestrictionRequest
+
+Deprecated
 */
 func (a *ApplicationControlAPIService) AddAssignRestriction(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIAddAssignRestrictionRequest {
 	return ApplicationControlAPIAddAssignRestrictionRequest{
@@ -800,6 +1136,7 @@ func (a *ApplicationControlAPIService) AddAssignRestriction(ctx context.Context,
 
 // Execute executes the request
 //  @return OperationResponseRestrictionResultEntity
+// Deprecated
 func (a *ApplicationControlAPIService) AddAssignRestrictionExecute(r ApplicationControlAPIAddAssignRestrictionRequest) (*OperationResponseRestrictionResultEntity, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -894,45 +1231,45 @@ func (a *ApplicationControlAPIService) AddAssignRestrictionExecute(r Application
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApplicationControlAPIAddAssignRestrictionTemplateRequest struct {
+type ApplicationControlAPIAddAssignRestrictionV2Request struct {
 	ctx context.Context
 	ApiService ApplicationControlAPI
 	omadacId string
-	siteTemplateId string
+	siteId string
 	restrictionEntity *RestrictionEntity
 }
 
-func (r ApplicationControlAPIAddAssignRestrictionTemplateRequest) RestrictionEntity(restrictionEntity RestrictionEntity) ApplicationControlAPIAddAssignRestrictionTemplateRequest {
+func (r ApplicationControlAPIAddAssignRestrictionV2Request) RestrictionEntity(restrictionEntity RestrictionEntity) ApplicationControlAPIAddAssignRestrictionV2Request {
 	r.restrictionEntity = &restrictionEntity
 	return r
 }
 
-func (r ApplicationControlAPIAddAssignRestrictionTemplateRequest) Execute() (*OperationResponseRestrictionResultEntity, *http.Response, error) {
-	return r.ApiService.AddAssignRestrictionTemplateExecute(r)
+func (r ApplicationControlAPIAddAssignRestrictionV2Request) Execute() (*OperationResponseRestrictionResultEntity, *http.Response, error) {
+	return r.ApiService.AddAssignRestrictionV2Execute(r)
 }
 
 /*
-AddAssignRestrictionTemplate Create new restriction assigned to lan network
+AddAssignRestrictionV2 Create new restriction assigned to LAN network
 
-Create new restriction assigned to lan network.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35108  -  Dpi restrictions reach entry limits.<br/>-35111  -  Restriction has applied to this lan network.
+Create new restriction assigned to LAN network. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35108  -  Dpi restrictions reach entry limits.<br/>-35111  -  Restriction has applied to this lan network.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
- @param siteTemplateId Site Template ID
- @return ApplicationControlAPIAddAssignRestrictionTemplateRequest
+ @param siteId Site ID
+ @return ApplicationControlAPIAddAssignRestrictionV2Request
 */
-func (a *ApplicationControlAPIService) AddAssignRestrictionTemplate(ctx context.Context, omadacId string, siteTemplateId string) ApplicationControlAPIAddAssignRestrictionTemplateRequest {
-	return ApplicationControlAPIAddAssignRestrictionTemplateRequest{
+func (a *ApplicationControlAPIService) AddAssignRestrictionV2(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIAddAssignRestrictionV2Request {
+	return ApplicationControlAPIAddAssignRestrictionV2Request{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
-		siteTemplateId: siteTemplateId,
+		siteId: siteId,
 	}
 }
 
 // Execute executes the request
 //  @return OperationResponseRestrictionResultEntity
-func (a *ApplicationControlAPIService) AddAssignRestrictionTemplateExecute(r ApplicationControlAPIAddAssignRestrictionTemplateRequest) (*OperationResponseRestrictionResultEntity, *http.Response, error) {
+func (a *ApplicationControlAPIService) AddAssignRestrictionV2Execute(r ApplicationControlAPIAddAssignRestrictionV2Request) (*OperationResponseRestrictionResultEntity, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
@@ -940,14 +1277,14 @@ func (a *ApplicationControlAPIService) AddAssignRestrictionTemplateExecute(r App
 		localVarReturnValue  *OperationResponseRestrictionResultEntity
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApplicationControlAPIService.AddAssignRestrictionTemplate")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApplicationControlAPIService.AddAssignRestrictionV2")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/applicationControl/restrictions"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/application-control/restrictions"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteTemplateId"+"}", url.PathEscape(parameterValueToString(r.siteTemplateId, "siteTemplateId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -1046,12 +1383,14 @@ func (r ApplicationControlAPIAddFilterRequest) Execute() (*OperationResponseFilt
 /*
 AddFilter Create new filter
 
-Create new filter.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35103  -  Rules should not be empty.<br/>-35104  -  Filter name already exist.<br/>-35109  -  Dpi filters reach entry limits.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
+Create new filter. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35103  -  Rules should not be empty.<br/>-35104  -  Filter name already exist.<br/>-35109  -  Dpi filters reach entry limits.<br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return ApplicationControlAPIAddFilterRequest
+
+Deprecated
 */
 func (a *ApplicationControlAPIService) AddFilter(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIAddFilterRequest {
 	return ApplicationControlAPIAddFilterRequest{
@@ -1064,6 +1403,7 @@ func (a *ApplicationControlAPIService) AddFilter(ctx context.Context, omadacId s
 
 // Execute executes the request
 //  @return OperationResponseFilterEntity
+// Deprecated
 func (a *ApplicationControlAPIService) AddFilterExecute(r ApplicationControlAPIAddFilterRequest) (*OperationResponseFilterEntity, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -1158,45 +1498,45 @@ func (a *ApplicationControlAPIService) AddFilterExecute(r ApplicationControlAPIA
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApplicationControlAPIAddFilterTemplateRequest struct {
+type ApplicationControlAPIAddFilterV2Request struct {
 	ctx context.Context
 	ApiService ApplicationControlAPI
 	omadacId string
-	siteTemplateId string
+	siteId string
 	addFilterEntity *AddFilterEntity
 }
 
-func (r ApplicationControlAPIAddFilterTemplateRequest) AddFilterEntity(addFilterEntity AddFilterEntity) ApplicationControlAPIAddFilterTemplateRequest {
+func (r ApplicationControlAPIAddFilterV2Request) AddFilterEntity(addFilterEntity AddFilterEntity) ApplicationControlAPIAddFilterV2Request {
 	r.addFilterEntity = &addFilterEntity
 	return r
 }
 
-func (r ApplicationControlAPIAddFilterTemplateRequest) Execute() (*OperationResponseFilterEntity, *http.Response, error) {
-	return r.ApiService.AddFilterTemplateExecute(r)
+func (r ApplicationControlAPIAddFilterV2Request) Execute() (*OperationResponseFilterEntity, *http.Response, error) {
+	return r.ApiService.AddFilterV2Execute(r)
 }
 
 /*
-AddFilterTemplate Create new filter
+AddFilterV2 Create new filter
 
-Create new filter.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35103  -  Rules should not be empty.<br/>-35104  -  Filter name already exist.<br/>-35109  -  Dpi filters reach entry limits.
+Create new filter. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35103  -  Rules should not be empty.<br/>-35104  -  Filter name already exist.<br/>-35109  -  Dpi filters reach entry limits.<br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
- @param siteTemplateId Site Template ID
- @return ApplicationControlAPIAddFilterTemplateRequest
+ @param siteId Site ID
+ @return ApplicationControlAPIAddFilterV2Request
 */
-func (a *ApplicationControlAPIService) AddFilterTemplate(ctx context.Context, omadacId string, siteTemplateId string) ApplicationControlAPIAddFilterTemplateRequest {
-	return ApplicationControlAPIAddFilterTemplateRequest{
+func (a *ApplicationControlAPIService) AddFilterV2(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIAddFilterV2Request {
+	return ApplicationControlAPIAddFilterV2Request{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
-		siteTemplateId: siteTemplateId,
+		siteId: siteId,
 	}
 }
 
 // Execute executes the request
 //  @return OperationResponseFilterEntity
-func (a *ApplicationControlAPIService) AddFilterTemplateExecute(r ApplicationControlAPIAddFilterTemplateRequest) (*OperationResponseFilterEntity, *http.Response, error) {
+func (a *ApplicationControlAPIService) AddFilterV2Execute(r ApplicationControlAPIAddFilterV2Request) (*OperationResponseFilterEntity, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
@@ -1204,14 +1544,14 @@ func (a *ApplicationControlAPIService) AddFilterTemplateExecute(r ApplicationCon
 		localVarReturnValue  *OperationResponseFilterEntity
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApplicationControlAPIService.AddFilterTemplate")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApplicationControlAPIService.AddFilterV2")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/applicationControl/filters"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/application-control/filters"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteTemplateId"+"}", url.PathEscape(parameterValueToString(r.siteTemplateId, "siteTemplateId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -1310,12 +1650,14 @@ func (r ApplicationControlAPIAddRuleRequest) Execute() (*OperationResponseRuleRe
 /*
 AddRule Create new rule
 
-Create new rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35102  -  Applications should not be empty.<br/>-35105  -  Rule name already exist.<br/>-35110  -  Dpi rules reach entry limits.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
+Create new rule.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35102  -  Applications should not be empty.<br/>-35105  -  Rule name already exist.<br/>-35110  -  Dpi rules reach entry limits.<br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return ApplicationControlAPIAddRuleRequest
+
+Deprecated
 */
 func (a *ApplicationControlAPIService) AddRule(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIAddRuleRequest {
 	return ApplicationControlAPIAddRuleRequest{
@@ -1328,6 +1670,7 @@ func (a *ApplicationControlAPIService) AddRule(ctx context.Context, omadacId str
 
 // Execute executes the request
 //  @return OperationResponseRuleResultEntity
+// Deprecated
 func (a *ApplicationControlAPIService) AddRuleExecute(r ApplicationControlAPIAddRuleRequest) (*OperationResponseRuleResultEntity, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -1422,45 +1765,45 @@ func (a *ApplicationControlAPIService) AddRuleExecute(r ApplicationControlAPIAdd
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApplicationControlAPIAddRuleTemplateRequest struct {
+type ApplicationControlAPIAddRuleV2Request struct {
 	ctx context.Context
 	ApiService ApplicationControlAPI
 	omadacId string
-	siteTemplateId string
-	addRuleEntity *AddRuleEntity
+	siteId string
+	addRuleV2Entity *AddRuleV2Entity
 }
 
-func (r ApplicationControlAPIAddRuleTemplateRequest) AddRuleEntity(addRuleEntity AddRuleEntity) ApplicationControlAPIAddRuleTemplateRequest {
-	r.addRuleEntity = &addRuleEntity
+func (r ApplicationControlAPIAddRuleV2Request) AddRuleV2Entity(addRuleV2Entity AddRuleV2Entity) ApplicationControlAPIAddRuleV2Request {
+	r.addRuleV2Entity = &addRuleV2Entity
 	return r
 }
 
-func (r ApplicationControlAPIAddRuleTemplateRequest) Execute() (*OperationResponseRuleResultEntity, *http.Response, error) {
-	return r.ApiService.AddRuleTemplateExecute(r)
+func (r ApplicationControlAPIAddRuleV2Request) Execute() (*OperationResponseRuleResultEntity, *http.Response, error) {
+	return r.ApiService.AddRuleV2Execute(r)
 }
 
 /*
-AddRuleTemplate Create new rule
+AddRuleV2 Create new rule
 
-Create new rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35102  -  Applications should not be empty.<br/>-35105  -  Rule name already exist.<br/>-35110  -  Dpi rules reach entry limits.
+Create new rule. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35102  -  Applications should not be empty.<br/>-35105  -  Rule name already exist.<br/>-35110  -  Dpi rules reach entry limits.<br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
- @param siteTemplateId Site Template ID
- @return ApplicationControlAPIAddRuleTemplateRequest
+ @param siteId Site ID
+ @return ApplicationControlAPIAddRuleV2Request
 */
-func (a *ApplicationControlAPIService) AddRuleTemplate(ctx context.Context, omadacId string, siteTemplateId string) ApplicationControlAPIAddRuleTemplateRequest {
-	return ApplicationControlAPIAddRuleTemplateRequest{
+func (a *ApplicationControlAPIService) AddRuleV2(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIAddRuleV2Request {
+	return ApplicationControlAPIAddRuleV2Request{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
-		siteTemplateId: siteTemplateId,
+		siteId: siteId,
 	}
 }
 
 // Execute executes the request
 //  @return OperationResponseRuleResultEntity
-func (a *ApplicationControlAPIService) AddRuleTemplateExecute(r ApplicationControlAPIAddRuleTemplateRequest) (*OperationResponseRuleResultEntity, *http.Response, error) {
+func (a *ApplicationControlAPIService) AddRuleV2Execute(r ApplicationControlAPIAddRuleV2Request) (*OperationResponseRuleResultEntity, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
@@ -1468,20 +1811,20 @@ func (a *ApplicationControlAPIService) AddRuleTemplateExecute(r ApplicationContr
 		localVarReturnValue  *OperationResponseRuleResultEntity
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApplicationControlAPIService.AddRuleTemplate")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApplicationControlAPIService.AddRuleV2")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/applicationControl/rules"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/application-control/rules"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteTemplateId"+"}", url.PathEscape(parameterValueToString(r.siteTemplateId, "siteTemplateId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.addRuleEntity == nil {
-		return localVarReturnValue, nil, reportError("addRuleEntity is required and must be specified")
+	if r.addRuleV2Entity == nil {
+		return localVarReturnValue, nil, reportError("addRuleV2Entity is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -1502,7 +1845,7 @@ func (a *ApplicationControlAPIService) AddRuleTemplateExecute(r ApplicationContr
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.addRuleEntity
+	localVarPostBody = r.addRuleV2Entity
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -1574,12 +1917,14 @@ func (r ApplicationControlAPIClearDpiDataRequest) Execute() (*OperationResponseL
 /*
 ClearDpiData Clear DPI data
 
-Clear all DPI data.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Statics Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+Clear all DPI data.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Statics Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return ApplicationControlAPIClearDpiDataRequest
+
+Deprecated
 */
 func (a *ApplicationControlAPIService) ClearDpiData(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIClearDpiDataRequest {
 	return ApplicationControlAPIClearDpiDataRequest{
@@ -1592,6 +1937,7 @@ func (a *ApplicationControlAPIService) ClearDpiData(ctx context.Context, omadacI
 
 // Execute executes the request
 //  @return OperationResponseListFamilyEntity
+// Deprecated
 func (a *ApplicationControlAPIService) ClearDpiDataExecute(r ApplicationControlAPIClearDpiDataRequest) (*OperationResponseListFamilyEntity, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
@@ -1601,6 +1947,138 @@ func (a *ApplicationControlAPIService) ClearDpiDataExecute(r ApplicationControlA
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApplicationControlAPIService.ClearDpiData")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/stat/dpi"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.clearDpiDataRequest == nil {
+		return localVarReturnValue, nil, reportError("clearDpiDataRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.clearDpiDataRequest
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApplicationControlAPIClearDpiDataByPostRequest struct {
+	ctx context.Context
+	ApiService ApplicationControlAPI
+	omadacId string
+	siteId string
+	clearDpiDataRequest *ClearDpiDataRequest
+}
+
+func (r ApplicationControlAPIClearDpiDataByPostRequest) ClearDpiDataRequest(clearDpiDataRequest ClearDpiDataRequest) ApplicationControlAPIClearDpiDataByPostRequest {
+	r.clearDpiDataRequest = &clearDpiDataRequest
+	return r
+}
+
+func (r ApplicationControlAPIClearDpiDataByPostRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.ClearDpiDataByPostExecute(r)
+}
+
+/*
+ClearDpiDataByPost Clear DPI data
+
+Clear all DPI data.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Statics Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return ApplicationControlAPIClearDpiDataByPostRequest
+*/
+func (a *ApplicationControlAPIService) ClearDpiDataByPost(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIClearDpiDataByPostRequest {
+	return ApplicationControlAPIClearDpiDataByPostRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *ApplicationControlAPIService) ClearDpiDataByPostExecute(r ApplicationControlAPIClearDpiDataByPostRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApplicationControlAPIService.ClearDpiDataByPost")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -1701,13 +2179,15 @@ func (r ApplicationControlAPIDeleteAssignRestrictionsRequest) Execute() (*Operat
 /*
 DeleteAssignRestrictions Delete an existing restriction
 
-Delete an existing restriction.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
+Delete an existing restriction.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param restrictionId Restriction ID
  @return ApplicationControlAPIDeleteAssignRestrictionsRequest
+
+Deprecated
 */
 func (a *ApplicationControlAPIService) DeleteAssignRestrictions(ctx context.Context, omadacId string, siteId string, restrictionId string) ApplicationControlAPIDeleteAssignRestrictionsRequest {
 	return ApplicationControlAPIDeleteAssignRestrictionsRequest{
@@ -1721,6 +2201,7 @@ func (a *ApplicationControlAPIService) DeleteAssignRestrictions(ctx context.Cont
 
 // Execute executes the request
 //  @return OperationResponse
+// Deprecated
 func (a *ApplicationControlAPIService) DeleteAssignRestrictionsExecute(r ApplicationControlAPIDeleteAssignRestrictionsRequest) (*OperationResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
@@ -1811,57 +2292,57 @@ func (a *ApplicationControlAPIService) DeleteAssignRestrictionsExecute(r Applica
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApplicationControlAPIDeleteAssignRestrictionsTemplateRequest struct {
+type ApplicationControlAPIDeleteAssignRestrictionsV2Request struct {
 	ctx context.Context
 	ApiService ApplicationControlAPI
 	omadacId string
-	siteTemplateId string
+	siteId string
 	restrictionId string
 }
 
-func (r ApplicationControlAPIDeleteAssignRestrictionsTemplateRequest) Execute() (*OperationResponse, *http.Response, error) {
-	return r.ApiService.DeleteAssignRestrictionsTemplateExecute(r)
+func (r ApplicationControlAPIDeleteAssignRestrictionsV2Request) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.DeleteAssignRestrictionsV2Execute(r)
 }
 
 /*
-DeleteAssignRestrictionsTemplate Delete an existing restriction
+DeleteAssignRestrictionsV2 Delete an existing restriction
 
-Delete an existing restriction.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
+Delete an existing restriction.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
- @param siteTemplateId Site Template ID
+ @param siteId Site ID
  @param restrictionId Restriction ID
- @return ApplicationControlAPIDeleteAssignRestrictionsTemplateRequest
+ @return ApplicationControlAPIDeleteAssignRestrictionsV2Request
 */
-func (a *ApplicationControlAPIService) DeleteAssignRestrictionsTemplate(ctx context.Context, omadacId string, siteTemplateId string, restrictionId string) ApplicationControlAPIDeleteAssignRestrictionsTemplateRequest {
-	return ApplicationControlAPIDeleteAssignRestrictionsTemplateRequest{
+func (a *ApplicationControlAPIService) DeleteAssignRestrictionsV2(ctx context.Context, omadacId string, siteId string, restrictionId string) ApplicationControlAPIDeleteAssignRestrictionsV2Request {
+	return ApplicationControlAPIDeleteAssignRestrictionsV2Request{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
-		siteTemplateId: siteTemplateId,
+		siteId: siteId,
 		restrictionId: restrictionId,
 	}
 }
 
 // Execute executes the request
-//  @return OperationResponse
-func (a *ApplicationControlAPIService) DeleteAssignRestrictionsTemplateExecute(r ApplicationControlAPIDeleteAssignRestrictionsTemplateRequest) (*OperationResponse, *http.Response, error) {
+//  @return OperationResponseWithoutResult
+func (a *ApplicationControlAPIService) DeleteAssignRestrictionsV2Execute(r ApplicationControlAPIDeleteAssignRestrictionsV2Request) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponse
+		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApplicationControlAPIService.DeleteAssignRestrictionsTemplate")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApplicationControlAPIService.DeleteAssignRestrictionsV2")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/applicationControl/restrictions/{restrictionId}"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/application-control/restrictions/{restrictionId}"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteTemplateId"+"}", url.PathEscape(parameterValueToString(r.siteTemplateId, "siteTemplateId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"restrictionId"+"}", url.PathEscape(parameterValueToString(r.restrictionId, "restrictionId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1951,13 +2432,15 @@ func (r ApplicationControlAPIDeleteFiltersRequest) Execute() (*OperationResponse
 /*
 DeleteFilters Delete an existing filter
 
-Delete an existing filter.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35101  -  Failed to delete filter. Please check whether filter is used by restriction.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
+Delete an existing filter.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35101  -  Failed to delete filter. Please check whether filter is used by restriction.<br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param filterId Filter ID
  @return ApplicationControlAPIDeleteFiltersRequest
+
+Deprecated
 */
 func (a *ApplicationControlAPIService) DeleteFilters(ctx context.Context, omadacId string, siteId string, filterId string) ApplicationControlAPIDeleteFiltersRequest {
 	return ApplicationControlAPIDeleteFiltersRequest{
@@ -1971,6 +2454,7 @@ func (a *ApplicationControlAPIService) DeleteFilters(ctx context.Context, omadac
 
 // Execute executes the request
 //  @return OperationResponse
+// Deprecated
 func (a *ApplicationControlAPIService) DeleteFiltersExecute(r ApplicationControlAPIDeleteFiltersRequest) (*OperationResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
@@ -2061,57 +2545,57 @@ func (a *ApplicationControlAPIService) DeleteFiltersExecute(r ApplicationControl
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApplicationControlAPIDeleteFiltersTemplateRequest struct {
+type ApplicationControlAPIDeleteFiltersV2Request struct {
 	ctx context.Context
 	ApiService ApplicationControlAPI
 	omadacId string
-	siteTemplateId string
+	siteId string
 	filterId string
 }
 
-func (r ApplicationControlAPIDeleteFiltersTemplateRequest) Execute() (*OperationResponse, *http.Response, error) {
-	return r.ApiService.DeleteFiltersTemplateExecute(r)
+func (r ApplicationControlAPIDeleteFiltersV2Request) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.DeleteFiltersV2Execute(r)
 }
 
 /*
-DeleteFiltersTemplate Delete an existing filter
+DeleteFiltersV2 Delete an existing filter
 
-Delete an existing filter.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35101  -  Failed to delete filter. Please check whether filter is used by restriction.
+Delete an existing filter.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35101  -  Failed to delete filter. Please check whether filter is used by restriction.<br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
- @param siteTemplateId Site Template ID
+ @param siteId Site ID
  @param filterId Filter ID
- @return ApplicationControlAPIDeleteFiltersTemplateRequest
+ @return ApplicationControlAPIDeleteFiltersV2Request
 */
-func (a *ApplicationControlAPIService) DeleteFiltersTemplate(ctx context.Context, omadacId string, siteTemplateId string, filterId string) ApplicationControlAPIDeleteFiltersTemplateRequest {
-	return ApplicationControlAPIDeleteFiltersTemplateRequest{
+func (a *ApplicationControlAPIService) DeleteFiltersV2(ctx context.Context, omadacId string, siteId string, filterId string) ApplicationControlAPIDeleteFiltersV2Request {
+	return ApplicationControlAPIDeleteFiltersV2Request{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
-		siteTemplateId: siteTemplateId,
+		siteId: siteId,
 		filterId: filterId,
 	}
 }
 
 // Execute executes the request
-//  @return OperationResponse
-func (a *ApplicationControlAPIService) DeleteFiltersTemplateExecute(r ApplicationControlAPIDeleteFiltersTemplateRequest) (*OperationResponse, *http.Response, error) {
+//  @return OperationResponseWithoutResult
+func (a *ApplicationControlAPIService) DeleteFiltersV2Execute(r ApplicationControlAPIDeleteFiltersV2Request) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponse
+		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApplicationControlAPIService.DeleteFiltersTemplate")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApplicationControlAPIService.DeleteFiltersV2")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/applicationControl/filters/{filterId}"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/application-control/filters/{filterId}"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteTemplateId"+"}", url.PathEscape(parameterValueToString(r.siteTemplateId, "siteTemplateId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"filterId"+"}", url.PathEscape(parameterValueToString(r.filterId, "filterId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -2201,13 +2685,15 @@ func (r ApplicationControlAPIDeleteRulesRequest) Execute() (*OperationResponse, 
 /*
 DeleteRules Delete an existing rule
 
-Delete an existing rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35100  -  Failed to delete rule. Please check whether rule is used by filter.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
+Delete an existing rule.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35100  -  Failed to delete rule. Please check whether rule is used by filter.<br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param ruleId Rule ID
  @return ApplicationControlAPIDeleteRulesRequest
+
+Deprecated
 */
 func (a *ApplicationControlAPIService) DeleteRules(ctx context.Context, omadacId string, siteId string, ruleId string) ApplicationControlAPIDeleteRulesRequest {
 	return ApplicationControlAPIDeleteRulesRequest{
@@ -2221,6 +2707,7 @@ func (a *ApplicationControlAPIService) DeleteRules(ctx context.Context, omadacId
 
 // Execute executes the request
 //  @return OperationResponse
+// Deprecated
 func (a *ApplicationControlAPIService) DeleteRulesExecute(r ApplicationControlAPIDeleteRulesRequest) (*OperationResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
@@ -2311,57 +2798,57 @@ func (a *ApplicationControlAPIService) DeleteRulesExecute(r ApplicationControlAP
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApplicationControlAPIDeleteRulesTemplateRequest struct {
+type ApplicationControlAPIDeleteRulesV2Request struct {
 	ctx context.Context
 	ApiService ApplicationControlAPI
 	omadacId string
-	siteTemplateId string
+	siteId string
 	ruleId string
 }
 
-func (r ApplicationControlAPIDeleteRulesTemplateRequest) Execute() (*OperationResponse, *http.Response, error) {
-	return r.ApiService.DeleteRulesTemplateExecute(r)
+func (r ApplicationControlAPIDeleteRulesV2Request) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.DeleteRulesV2Execute(r)
 }
 
 /*
-DeleteRulesTemplate Delete an existing rule
+DeleteRulesV2 Delete an existing rule
 
-Delete an existing rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35100  -  Failed to delete rule. Please check whether rule is used by filter.
+Delete an existing rule.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35100  -  Failed to delete rule. Please check whether rule is used by filter.<br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
- @param siteTemplateId Site Template ID
+ @param siteId Site ID
  @param ruleId Rule ID
- @return ApplicationControlAPIDeleteRulesTemplateRequest
+ @return ApplicationControlAPIDeleteRulesV2Request
 */
-func (a *ApplicationControlAPIService) DeleteRulesTemplate(ctx context.Context, omadacId string, siteTemplateId string, ruleId string) ApplicationControlAPIDeleteRulesTemplateRequest {
-	return ApplicationControlAPIDeleteRulesTemplateRequest{
+func (a *ApplicationControlAPIService) DeleteRulesV2(ctx context.Context, omadacId string, siteId string, ruleId string) ApplicationControlAPIDeleteRulesV2Request {
+	return ApplicationControlAPIDeleteRulesV2Request{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
-		siteTemplateId: siteTemplateId,
+		siteId: siteId,
 		ruleId: ruleId,
 	}
 }
 
 // Execute executes the request
-//  @return OperationResponse
-func (a *ApplicationControlAPIService) DeleteRulesTemplateExecute(r ApplicationControlAPIDeleteRulesTemplateRequest) (*OperationResponse, *http.Response, error) {
+//  @return OperationResponseWithoutResult
+func (a *ApplicationControlAPIService) DeleteRulesV2Execute(r ApplicationControlAPIDeleteRulesV2Request) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponse
+		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApplicationControlAPIService.DeleteRulesTemplate")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApplicationControlAPIService.DeleteRulesV2")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/applicationControl/rules/{ruleId}"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/application-control/rules/{ruleId}"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteTemplateId"+"}", url.PathEscape(parameterValueToString(r.siteTemplateId, "siteTemplateId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"ruleId"+"}", url.PathEscape(parameterValueToString(r.ruleId, "ruleId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -2456,12 +2943,14 @@ func (r ApplicationControlAPIEditApplicationControlStatusRequest) Execute() (*Op
 /*
 EditApplicationControlStatus Modify application control general settings
 
-Modify application control general settings.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
+Modify application control general settings.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return ApplicationControlAPIEditApplicationControlStatusRequest
+
+Deprecated
 */
 func (a *ApplicationControlAPIService) EditApplicationControlStatus(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIEditApplicationControlStatusRequest {
 	return ApplicationControlAPIEditApplicationControlStatusRequest{
@@ -2474,6 +2963,7 @@ func (a *ApplicationControlAPIService) EditApplicationControlStatus(ctx context.
 
 // Execute executes the request
 //  @return OperationResponse
+// Deprecated
 func (a *ApplicationControlAPIService) EditApplicationControlStatusExecute(r ApplicationControlAPIEditApplicationControlStatusRequest) (*OperationResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
@@ -2568,60 +3058,60 @@ func (a *ApplicationControlAPIService) EditApplicationControlStatusExecute(r App
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApplicationControlAPIEditApplicationControlStatusTemplateRequest struct {
+type ApplicationControlAPIEditApplicationControlStatusV2Request struct {
 	ctx context.Context
 	ApiService ApplicationControlAPI
 	omadacId string
-	siteTemplateId string
+	siteId string
 	dpiSettings *DpiSettings
 }
 
-func (r ApplicationControlAPIEditApplicationControlStatusTemplateRequest) DpiSettings(dpiSettings DpiSettings) ApplicationControlAPIEditApplicationControlStatusTemplateRequest {
+func (r ApplicationControlAPIEditApplicationControlStatusV2Request) DpiSettings(dpiSettings DpiSettings) ApplicationControlAPIEditApplicationControlStatusV2Request {
 	r.dpiSettings = &dpiSettings
 	return r
 }
 
-func (r ApplicationControlAPIEditApplicationControlStatusTemplateRequest) Execute() (*OperationResponse, *http.Response, error) {
-	return r.ApiService.EditApplicationControlStatusTemplateExecute(r)
+func (r ApplicationControlAPIEditApplicationControlStatusV2Request) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.EditApplicationControlStatusV2Execute(r)
 }
 
 /*
-EditApplicationControlStatusTemplate Modify application control general settings
+EditApplicationControlStatusV2 Modify application control general settings
 
-Modify application control general settings.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
+Modify application control general settings.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
- @param siteTemplateId Site Template ID
- @return ApplicationControlAPIEditApplicationControlStatusTemplateRequest
+ @param siteId Site ID
+ @return ApplicationControlAPIEditApplicationControlStatusV2Request
 */
-func (a *ApplicationControlAPIService) EditApplicationControlStatusTemplate(ctx context.Context, omadacId string, siteTemplateId string) ApplicationControlAPIEditApplicationControlStatusTemplateRequest {
-	return ApplicationControlAPIEditApplicationControlStatusTemplateRequest{
+func (a *ApplicationControlAPIService) EditApplicationControlStatusV2(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIEditApplicationControlStatusV2Request {
+	return ApplicationControlAPIEditApplicationControlStatusV2Request{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
-		siteTemplateId: siteTemplateId,
+		siteId: siteId,
 	}
 }
 
 // Execute executes the request
-//  @return OperationResponse
-func (a *ApplicationControlAPIService) EditApplicationControlStatusTemplateExecute(r ApplicationControlAPIEditApplicationControlStatusTemplateRequest) (*OperationResponse, *http.Response, error) {
+//  @return OperationResponseWithoutResult
+func (a *ApplicationControlAPIService) EditApplicationControlStatusV2Execute(r ApplicationControlAPIEditApplicationControlStatusV2Request) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponse
+		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApplicationControlAPIService.EditApplicationControlStatusTemplate")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApplicationControlAPIService.EditApplicationControlStatusV2")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/applicationControl/status"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/application-control/status"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteTemplateId"+"}", url.PathEscape(parameterValueToString(r.siteTemplateId, "siteTemplateId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -2721,13 +3211,15 @@ func (r ApplicationControlAPIEditAssignRestrictionsRequest) Execute() (*Operatio
 /*
 EditAssignRestrictions Modify an existing restriction
 
-Modify an existing restriction.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
+Modify an existing restriction.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param restrictionId Restriction ID
  @return ApplicationControlAPIEditAssignRestrictionsRequest
+
+Deprecated
 */
 func (a *ApplicationControlAPIService) EditAssignRestrictions(ctx context.Context, omadacId string, siteId string, restrictionId string) ApplicationControlAPIEditAssignRestrictionsRequest {
 	return ApplicationControlAPIEditAssignRestrictionsRequest{
@@ -2741,6 +3233,7 @@ func (a *ApplicationControlAPIService) EditAssignRestrictions(ctx context.Contex
 
 // Execute executes the request
 //  @return OperationResponse
+// Deprecated
 func (a *ApplicationControlAPIService) EditAssignRestrictionsExecute(r ApplicationControlAPIEditAssignRestrictionsRequest) (*OperationResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
@@ -2836,63 +3329,63 @@ func (a *ApplicationControlAPIService) EditAssignRestrictionsExecute(r Applicati
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApplicationControlAPIEditAssignRestrictionsTemplateRequest struct {
+type ApplicationControlAPIEditAssignRestrictionsV2Request struct {
 	ctx context.Context
 	ApiService ApplicationControlAPI
 	omadacId string
-	siteTemplateId string
+	siteId string
 	restrictionId string
 	restrictionEntity *RestrictionEntity
 }
 
-func (r ApplicationControlAPIEditAssignRestrictionsTemplateRequest) RestrictionEntity(restrictionEntity RestrictionEntity) ApplicationControlAPIEditAssignRestrictionsTemplateRequest {
+func (r ApplicationControlAPIEditAssignRestrictionsV2Request) RestrictionEntity(restrictionEntity RestrictionEntity) ApplicationControlAPIEditAssignRestrictionsV2Request {
 	r.restrictionEntity = &restrictionEntity
 	return r
 }
 
-func (r ApplicationControlAPIEditAssignRestrictionsTemplateRequest) Execute() (*OperationResponse, *http.Response, error) {
-	return r.ApiService.EditAssignRestrictionsTemplateExecute(r)
+func (r ApplicationControlAPIEditAssignRestrictionsV2Request) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.EditAssignRestrictionsV2Execute(r)
 }
 
 /*
-EditAssignRestrictionsTemplate Modify an existing restriction
+EditAssignRestrictionsV2 Modify an existing restriction
 
-Modify an existing restriction.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify
+Modify an existing restriction.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
- @param siteTemplateId Site Template ID
+ @param siteId Site ID
  @param restrictionId Restriction ID
- @return ApplicationControlAPIEditAssignRestrictionsTemplateRequest
+ @return ApplicationControlAPIEditAssignRestrictionsV2Request
 */
-func (a *ApplicationControlAPIService) EditAssignRestrictionsTemplate(ctx context.Context, omadacId string, siteTemplateId string, restrictionId string) ApplicationControlAPIEditAssignRestrictionsTemplateRequest {
-	return ApplicationControlAPIEditAssignRestrictionsTemplateRequest{
+func (a *ApplicationControlAPIService) EditAssignRestrictionsV2(ctx context.Context, omadacId string, siteId string, restrictionId string) ApplicationControlAPIEditAssignRestrictionsV2Request {
+	return ApplicationControlAPIEditAssignRestrictionsV2Request{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
-		siteTemplateId: siteTemplateId,
+		siteId: siteId,
 		restrictionId: restrictionId,
 	}
 }
 
 // Execute executes the request
-//  @return OperationResponse
-func (a *ApplicationControlAPIService) EditAssignRestrictionsTemplateExecute(r ApplicationControlAPIEditAssignRestrictionsTemplateRequest) (*OperationResponse, *http.Response, error) {
+//  @return OperationResponseWithoutResult
+func (a *ApplicationControlAPIService) EditAssignRestrictionsV2Execute(r ApplicationControlAPIEditAssignRestrictionsV2Request) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponse
+		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApplicationControlAPIService.EditAssignRestrictionsTemplate")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApplicationControlAPIService.EditAssignRestrictionsV2")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/applicationControl/restrictions/{restrictionId}"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/application-control/restrictions/{restrictionId}"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteTemplateId"+"}", url.PathEscape(parameterValueToString(r.siteTemplateId, "siteTemplateId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"restrictionId"+"}", url.PathEscape(parameterValueToString(r.restrictionId, "restrictionId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -2993,13 +3486,15 @@ func (r ApplicationControlAPIEditFiltersRequest) Execute() (*OperationResponse, 
 /*
 EditFilters Modify an existing filter
 
-Modify an existing filter.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35103  -  Rules should not be empty.<br/>-35104  -  Filter name already exist.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
+Modify an existing filter.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35103  -  Rules should not be empty.<br/>-35104  -  Filter name already exist.<br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param filterId Filter ID
  @return ApplicationControlAPIEditFiltersRequest
+
+Deprecated
 */
 func (a *ApplicationControlAPIService) EditFilters(ctx context.Context, omadacId string, siteId string, filterId string) ApplicationControlAPIEditFiltersRequest {
 	return ApplicationControlAPIEditFiltersRequest{
@@ -3013,6 +3508,7 @@ func (a *ApplicationControlAPIService) EditFilters(ctx context.Context, omadacId
 
 // Execute executes the request
 //  @return OperationResponse
+// Deprecated
 func (a *ApplicationControlAPIService) EditFiltersExecute(r ApplicationControlAPIEditFiltersRequest) (*OperationResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
@@ -3108,63 +3604,63 @@ func (a *ApplicationControlAPIService) EditFiltersExecute(r ApplicationControlAP
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApplicationControlAPIEditFiltersTemplateRequest struct {
+type ApplicationControlAPIEditFiltersV2Request struct {
 	ctx context.Context
 	ApiService ApplicationControlAPI
 	omadacId string
-	siteTemplateId string
+	siteId string
 	filterId string
 	editFilterEntity *EditFilterEntity
 }
 
-func (r ApplicationControlAPIEditFiltersTemplateRequest) EditFilterEntity(editFilterEntity EditFilterEntity) ApplicationControlAPIEditFiltersTemplateRequest {
+func (r ApplicationControlAPIEditFiltersV2Request) EditFilterEntity(editFilterEntity EditFilterEntity) ApplicationControlAPIEditFiltersV2Request {
 	r.editFilterEntity = &editFilterEntity
 	return r
 }
 
-func (r ApplicationControlAPIEditFiltersTemplateRequest) Execute() (*OperationResponse, *http.Response, error) {
-	return r.ApiService.EditFiltersTemplateExecute(r)
+func (r ApplicationControlAPIEditFiltersV2Request) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.EditFiltersV2Execute(r)
 }
 
 /*
-EditFiltersTemplate Modify an existing filter
+EditFiltersV2 Modify an existing filter
 
-Modify an existing filter.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35103  -  Rules should not be empty.<br/>-35104  -  Filter name already exist.
+Modify an existing filter.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35103  -  Rules should not be empty.<br/>-35104  -  Filter name already exist.<br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
- @param siteTemplateId Site Template ID
+ @param siteId Site ID
  @param filterId Filter ID
- @return ApplicationControlAPIEditFiltersTemplateRequest
+ @return ApplicationControlAPIEditFiltersV2Request
 */
-func (a *ApplicationControlAPIService) EditFiltersTemplate(ctx context.Context, omadacId string, siteTemplateId string, filterId string) ApplicationControlAPIEditFiltersTemplateRequest {
-	return ApplicationControlAPIEditFiltersTemplateRequest{
+func (a *ApplicationControlAPIService) EditFiltersV2(ctx context.Context, omadacId string, siteId string, filterId string) ApplicationControlAPIEditFiltersV2Request {
+	return ApplicationControlAPIEditFiltersV2Request{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
-		siteTemplateId: siteTemplateId,
+		siteId: siteId,
 		filterId: filterId,
 	}
 }
 
 // Execute executes the request
-//  @return OperationResponse
-func (a *ApplicationControlAPIService) EditFiltersTemplateExecute(r ApplicationControlAPIEditFiltersTemplateRequest) (*OperationResponse, *http.Response, error) {
+//  @return OperationResponseWithoutResult
+func (a *ApplicationControlAPIService) EditFiltersV2Execute(r ApplicationControlAPIEditFiltersV2Request) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponse
+		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApplicationControlAPIService.EditFiltersTemplate")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApplicationControlAPIService.EditFiltersV2")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/applicationControl/filters/{filterId}"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/application-control/filters/{filterId}"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteTemplateId"+"}", url.PathEscape(parameterValueToString(r.siteTemplateId, "siteTemplateId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"filterId"+"}", url.PathEscape(parameterValueToString(r.filterId, "filterId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -3265,13 +3761,15 @@ func (r ApplicationControlAPIEditRuleRequest) Execute() (*OperationResponse, *ht
 /*
 EditRule Modify an existing rule
 
-Modify an existing rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35102  -  Applications should not be empty.<br/>-35105  -  Rule name already exist.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
+Modify an existing rule.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35102  -  Applications should not be empty.<br/>-35105  -  Rule name already exist.<br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param ruleId Rule ID
  @return ApplicationControlAPIEditRuleRequest
+
+Deprecated
 */
 func (a *ApplicationControlAPIService) EditRule(ctx context.Context, omadacId string, siteId string, ruleId string) ApplicationControlAPIEditRuleRequest {
 	return ApplicationControlAPIEditRuleRequest{
@@ -3285,6 +3783,7 @@ func (a *ApplicationControlAPIService) EditRule(ctx context.Context, omadacId st
 
 // Execute executes the request
 //  @return OperationResponse
+// Deprecated
 func (a *ApplicationControlAPIService) EditRuleExecute(r ApplicationControlAPIEditRuleRequest) (*OperationResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
@@ -3380,63 +3879,63 @@ func (a *ApplicationControlAPIService) EditRuleExecute(r ApplicationControlAPIEd
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApplicationControlAPIEditRulesTemplateRequest struct {
+type ApplicationControlAPIEditRulesV2Request struct {
 	ctx context.Context
 	ApiService ApplicationControlAPI
 	omadacId string
-	siteTemplateId string
+	siteId string
 	ruleId string
 	editRuleEntity *EditRuleEntity
 }
 
-func (r ApplicationControlAPIEditRulesTemplateRequest) EditRuleEntity(editRuleEntity EditRuleEntity) ApplicationControlAPIEditRulesTemplateRequest {
+func (r ApplicationControlAPIEditRulesV2Request) EditRuleEntity(editRuleEntity EditRuleEntity) ApplicationControlAPIEditRulesV2Request {
 	r.editRuleEntity = &editRuleEntity
 	return r
 }
 
-func (r ApplicationControlAPIEditRulesTemplateRequest) Execute() (*OperationResponse, *http.Response, error) {
-	return r.ApiService.EditRulesTemplateExecute(r)
+func (r ApplicationControlAPIEditRulesV2Request) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.EditRulesV2Execute(r)
 }
 
 /*
-EditRulesTemplate Modify an existing rule
+EditRulesV2 Modify an existing rule
 
-Modify an existing rule.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35102  -  Applications should not be empty.<br/>-35105  -  Rule name already exist.
+Modify an existing rule.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35102  -  Applications should not be empty.<br/>-35105  -  Rule name already exist.<br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
- @param siteTemplateId Site Template ID
+ @param siteId Site ID
  @param ruleId Rule ID
- @return ApplicationControlAPIEditRulesTemplateRequest
+ @return ApplicationControlAPIEditRulesV2Request
 */
-func (a *ApplicationControlAPIService) EditRulesTemplate(ctx context.Context, omadacId string, siteTemplateId string, ruleId string) ApplicationControlAPIEditRulesTemplateRequest {
-	return ApplicationControlAPIEditRulesTemplateRequest{
+func (a *ApplicationControlAPIService) EditRulesV2(ctx context.Context, omadacId string, siteId string, ruleId string) ApplicationControlAPIEditRulesV2Request {
+	return ApplicationControlAPIEditRulesV2Request{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
-		siteTemplateId: siteTemplateId,
+		siteId: siteId,
 		ruleId: ruleId,
 	}
 }
 
 // Execute executes the request
-//  @return OperationResponse
-func (a *ApplicationControlAPIService) EditRulesTemplateExecute(r ApplicationControlAPIEditRulesTemplateRequest) (*OperationResponse, *http.Response, error) {
+//  @return OperationResponseWithoutResult
+func (a *ApplicationControlAPIService) EditRulesV2Execute(r ApplicationControlAPIEditRulesV2Request) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponse
+		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApplicationControlAPIService.EditRulesTemplate")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApplicationControlAPIService.EditRulesV2")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/applicationControl/rules/{ruleId}"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/application-control/rules/{ruleId}"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteTemplateId"+"}", url.PathEscape(parameterValueToString(r.siteTemplateId, "siteTemplateId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"ruleId"+"}", url.PathEscape(parameterValueToString(r.ruleId, "ruleId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -3539,13 +4038,13 @@ func (r ApplicationControlAPIGetAllowAppRequest) End(end int64) ApplicationContr
 	return r
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r ApplicationControlAPIGetAllowAppRequest) Page(page int32) ApplicationControlAPIGetAllowAppRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r ApplicationControlAPIGetAllowAppRequest) PageSize(pageSize int32) ApplicationControlAPIGetAllowAppRequest {
 	r.pageSize = &pageSize
 	return r
@@ -3558,12 +4057,14 @@ func (r ApplicationControlAPIGetAllowAppRequest) Execute() (*OperationResponseAp
 /*
 GetAllowApp Get allow app
 
-Get allow app.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+Get allow app.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return ApplicationControlAPIGetAllowAppRequest
+
+Deprecated
 */
 func (a *ApplicationControlAPIService) GetAllowApp(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIGetAllowAppRequest {
 	return ApplicationControlAPIGetAllowAppRequest{
@@ -3576,6 +4077,7 @@ func (a *ApplicationControlAPIService) GetAllowApp(ctx context.Context, omadacId
 
 // Execute executes the request
 //  @return OperationResponseApplicationGridVOApplicationStatTraffic
+// Deprecated
 func (a *ApplicationControlAPIService) GetAllowAppExecute(r ApplicationControlAPIGetAllowAppRequest) (*OperationResponseApplicationGridVOApplicationStatTraffic, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -3681,6 +4183,177 @@ func (a *ApplicationControlAPIService) GetAllowAppExecute(r ApplicationControlAP
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ApplicationControlAPIGetAllowAppV2Request struct {
+	ctx context.Context
+	ApiService ApplicationControlAPI
+	omadacId string
+	siteId string
+	start *int64
+	end *int64
+	page *int32
+	pageSize *int32
+}
+
+// Start timestamp, in seconds, such as 1682000000
+func (r ApplicationControlAPIGetAllowAppV2Request) Start(start int64) ApplicationControlAPIGetAllowAppV2Request {
+	r.start = &start
+	return r
+}
+
+// End timestamp, in seconds, such as 1682000000
+func (r ApplicationControlAPIGetAllowAppV2Request) End(end int64) ApplicationControlAPIGetAllowAppV2Request {
+	r.end = &end
+	return r
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r ApplicationControlAPIGetAllowAppV2Request) Page(page int32) ApplicationControlAPIGetAllowAppV2Request {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
+func (r ApplicationControlAPIGetAllowAppV2Request) PageSize(pageSize int32) ApplicationControlAPIGetAllowAppV2Request {
+	r.pageSize = &pageSize
+	return r
+}
+
+func (r ApplicationControlAPIGetAllowAppV2Request) Execute() (*OperationResponseApplicationGridVOApplicationStatTraffic, *http.Response, error) {
+	return r.ApiService.GetAllowAppV2Execute(r)
+}
+
+/*
+GetAllowAppV2 Get allow app
+
+Get allow app.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return ApplicationControlAPIGetAllowAppV2Request
+*/
+func (a *ApplicationControlAPIService) GetAllowAppV2(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIGetAllowAppV2Request {
+	return ApplicationControlAPIGetAllowAppV2Request{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseApplicationGridVOApplicationStatTraffic
+func (a *ApplicationControlAPIService) GetAllowAppV2Execute(r ApplicationControlAPIGetAllowAppV2Request) (*OperationResponseApplicationGridVOApplicationStatTraffic, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseApplicationGridVOApplicationStatTraffic
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApplicationControlAPIService.GetAllowAppV2")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/dashboard/allow-app"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.start == nil {
+		return localVarReturnValue, nil, reportError("start is required and must be specified")
+	}
+	if r.end == nil {
+		return localVarReturnValue, nil, reportError("end is required and must be specified")
+	}
+
+	parameterAddToHeaderOrQuery(localVarQueryParams, "start", r.start, "form", "")
+	parameterAddToHeaderOrQuery(localVarQueryParams, "end", r.end, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApplicationControlAPIGetApplicationControlStatusRequest struct {
 	ctx context.Context
 	ApiService ApplicationControlAPI
@@ -3695,12 +4368,14 @@ func (r ApplicationControlAPIGetApplicationControlStatusRequest) Execute() (*Ope
 /*
 GetApplicationControlStatus Get application control general settings
 
-Get application control general settings with the given omadacId, siteId.<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
+Get application control general settings with the given omadacId, siteId.<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return ApplicationControlAPIGetApplicationControlStatusRequest
+
+Deprecated
 */
 func (a *ApplicationControlAPIService) GetApplicationControlStatus(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIGetApplicationControlStatusRequest {
 	return ApplicationControlAPIGetApplicationControlStatusRequest{
@@ -3713,6 +4388,7 @@ func (a *ApplicationControlAPIService) GetApplicationControlStatus(ctx context.C
 
 // Execute executes the request
 //  @return OperationResponseDpiSettings
+// Deprecated
 func (a *ApplicationControlAPIService) GetApplicationControlStatusExecute(r ApplicationControlAPIGetApplicationControlStatusRequest) (*OperationResponseDpiSettings, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -3802,39 +4478,39 @@ func (a *ApplicationControlAPIService) GetApplicationControlStatusExecute(r Appl
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApplicationControlAPIGetApplicationControlStatusTemplateRequest struct {
+type ApplicationControlAPIGetApplicationControlStatusV2Request struct {
 	ctx context.Context
 	ApiService ApplicationControlAPI
 	omadacId string
-	siteTemplateId string
+	siteId string
 }
 
-func (r ApplicationControlAPIGetApplicationControlStatusTemplateRequest) Execute() (*OperationResponseDpiSettings, *http.Response, error) {
-	return r.ApiService.GetApplicationControlStatusTemplateExecute(r)
+func (r ApplicationControlAPIGetApplicationControlStatusV2Request) Execute() (*OperationResponseDpiSettings, *http.Response, error) {
+	return r.ApiService.GetApplicationControlStatusV2Execute(r)
 }
 
 /*
-GetApplicationControlStatusTemplate Get application control general settings
+GetApplicationControlStatusV2 Get application control general settings
 
-Get application control general settings with the given omadacId, siteId.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
+Get application control general settings with the given omadacId, siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only<br/>Site Insights-reports Page View Only<br/>Site Clients Page View Only<br/>Site Statics Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
- @param siteTemplateId Site Template ID
- @return ApplicationControlAPIGetApplicationControlStatusTemplateRequest
+ @param siteId Site ID
+ @return ApplicationControlAPIGetApplicationControlStatusV2Request
 */
-func (a *ApplicationControlAPIService) GetApplicationControlStatusTemplate(ctx context.Context, omadacId string, siteTemplateId string) ApplicationControlAPIGetApplicationControlStatusTemplateRequest {
-	return ApplicationControlAPIGetApplicationControlStatusTemplateRequest{
+func (a *ApplicationControlAPIService) GetApplicationControlStatusV2(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIGetApplicationControlStatusV2Request {
+	return ApplicationControlAPIGetApplicationControlStatusV2Request{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
-		siteTemplateId: siteTemplateId,
+		siteId: siteId,
 	}
 }
 
 // Execute executes the request
 //  @return OperationResponseDpiSettings
-func (a *ApplicationControlAPIService) GetApplicationControlStatusTemplateExecute(r ApplicationControlAPIGetApplicationControlStatusTemplateRequest) (*OperationResponseDpiSettings, *http.Response, error) {
+func (a *ApplicationControlAPIService) GetApplicationControlStatusV2Execute(r ApplicationControlAPIGetApplicationControlStatusV2Request) (*OperationResponseDpiSettings, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -3842,14 +4518,14 @@ func (a *ApplicationControlAPIService) GetApplicationControlStatusTemplateExecut
 		localVarReturnValue  *OperationResponseDpiSettings
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApplicationControlAPIService.GetApplicationControlStatusTemplate")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApplicationControlAPIService.GetApplicationControlStatusV2")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/applicationControl/status"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/application-control/status"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteTemplateId"+"}", url.PathEscape(parameterValueToString(r.siteTemplateId, "siteTemplateId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -3957,6 +4633,8 @@ Get top 10 application traffics
  @param omadacId Omada ID
  @param siteId Site ID
  @return ApplicationControlAPIGetApplicationControlTrafficsRequest
+
+Deprecated
 */
 func (a *ApplicationControlAPIService) GetApplicationControlTraffics(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIGetApplicationControlTrafficsRequest {
 	return ApplicationControlAPIGetApplicationControlTrafficsRequest{
@@ -3969,6 +4647,7 @@ func (a *ApplicationControlAPIService) GetApplicationControlTraffics(ctx context
 
 // Execute executes the request
 //  @return OperationResponseListTrafficOpenApiVO
+// Deprecated
 func (a *ApplicationControlAPIService) GetApplicationControlTrafficsExecute(r ApplicationControlAPIGetApplicationControlTrafficsRequest) (*OperationResponseListTrafficOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -4066,6 +4745,460 @@ func (a *ApplicationControlAPIService) GetApplicationControlTrafficsExecute(r Ap
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ApplicationControlAPIGetApplicationControlTrafficsV2Request struct {
+	ctx context.Context
+	ApiService ApplicationControlAPI
+	omadacId string
+	siteId string
+	dateStart *int64
+	dateEnd *int64
+}
+
+// Date Start
+func (r ApplicationControlAPIGetApplicationControlTrafficsV2Request) DateStart(dateStart int64) ApplicationControlAPIGetApplicationControlTrafficsV2Request {
+	r.dateStart = &dateStart
+	return r
+}
+
+// Date End
+func (r ApplicationControlAPIGetApplicationControlTrafficsV2Request) DateEnd(dateEnd int64) ApplicationControlAPIGetApplicationControlTrafficsV2Request {
+	r.dateEnd = &dateEnd
+	return r
+}
+
+func (r ApplicationControlAPIGetApplicationControlTrafficsV2Request) Execute() (*OperationResponseListTrafficOpenApiVO, *http.Response, error) {
+	return r.ApiService.GetApplicationControlTrafficsV2Execute(r)
+}
+
+/*
+GetApplicationControlTrafficsV2 Get top 10 application traffics
+
+Get top 10 application traffics<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return ApplicationControlAPIGetApplicationControlTrafficsV2Request
+*/
+func (a *ApplicationControlAPIService) GetApplicationControlTrafficsV2(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIGetApplicationControlTrafficsV2Request {
+	return ApplicationControlAPIGetApplicationControlTrafficsV2Request{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseListTrafficOpenApiVO
+func (a *ApplicationControlAPIService) GetApplicationControlTrafficsV2Execute(r ApplicationControlAPIGetApplicationControlTrafficsV2Request) (*OperationResponseListTrafficOpenApiVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseListTrafficOpenApiVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApplicationControlAPIService.GetApplicationControlTrafficsV2")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/application-control/traffics"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.dateStart == nil {
+		return localVarReturnValue, nil, reportError("dateStart is required and must be specified")
+	}
+	if r.dateEnd == nil {
+		return localVarReturnValue, nil, reportError("dateEnd is required and must be specified")
+	}
+
+	parameterAddToHeaderOrQuery(localVarQueryParams, "dateStart", r.dateStart, "form", "")
+	parameterAddToHeaderOrQuery(localVarQueryParams, "dateEnd", r.dateEnd, "form", "")
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApplicationControlAPIGetApplicationTrafficRequest struct {
+	ctx context.Context
+	ApiService ApplicationControlAPI
+	omadacId string
+	siteId string
+	start *int64
+	end *int64
+	applicationId *int32
+}
+
+// Start timestamp, in seconds, such as 1682000000
+func (r ApplicationControlAPIGetApplicationTrafficRequest) Start(start int64) ApplicationControlAPIGetApplicationTrafficRequest {
+	r.start = &start
+	return r
+}
+
+// End timestamp, in seconds, such as 1682000000
+func (r ApplicationControlAPIGetApplicationTrafficRequest) End(end int64) ApplicationControlAPIGetApplicationTrafficRequest {
+	r.end = &end
+	return r
+}
+
+// Application ID
+func (r ApplicationControlAPIGetApplicationTrafficRequest) ApplicationId(applicationId int32) ApplicationControlAPIGetApplicationTrafficRequest {
+	r.applicationId = &applicationId
+	return r
+}
+
+func (r ApplicationControlAPIGetApplicationTrafficRequest) Execute() (*OperationResponseApplicationTrafficWithClientCount, *http.Response, error) {
+	return r.ApiService.GetApplicationTrafficExecute(r)
+}
+
+/*
+GetApplicationTraffic Get specific application
+
+Get specific application.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return ApplicationControlAPIGetApplicationTrafficRequest
+
+Deprecated
+*/
+func (a *ApplicationControlAPIService) GetApplicationTraffic(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIGetApplicationTrafficRequest {
+	return ApplicationControlAPIGetApplicationTrafficRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseApplicationTrafficWithClientCount
+// Deprecated
+func (a *ApplicationControlAPIService) GetApplicationTrafficExecute(r ApplicationControlAPIGetApplicationTrafficRequest) (*OperationResponseApplicationTrafficWithClientCount, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseApplicationTrafficWithClientCount
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApplicationControlAPIService.GetApplicationTraffic")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/dashboard/appTraffic"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.start == nil {
+		return localVarReturnValue, nil, reportError("start is required and must be specified")
+	}
+	if r.end == nil {
+		return localVarReturnValue, nil, reportError("end is required and must be specified")
+	}
+	if r.applicationId == nil {
+		return localVarReturnValue, nil, reportError("applicationId is required and must be specified")
+	}
+
+	parameterAddToHeaderOrQuery(localVarQueryParams, "start", r.start, "form", "")
+	parameterAddToHeaderOrQuery(localVarQueryParams, "end", r.end, "form", "")
+	parameterAddToHeaderOrQuery(localVarQueryParams, "applicationId", r.applicationId, "form", "")
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApplicationControlAPIGetApplicationTrafficV2Request struct {
+	ctx context.Context
+	ApiService ApplicationControlAPI
+	omadacId string
+	siteId string
+	start *int64
+	end *int64
+	applicationId *int32
+}
+
+// Start timestamp, in seconds, such as 1682000000
+func (r ApplicationControlAPIGetApplicationTrafficV2Request) Start(start int64) ApplicationControlAPIGetApplicationTrafficV2Request {
+	r.start = &start
+	return r
+}
+
+// End timestamp, in seconds, such as 1682000000
+func (r ApplicationControlAPIGetApplicationTrafficV2Request) End(end int64) ApplicationControlAPIGetApplicationTrafficV2Request {
+	r.end = &end
+	return r
+}
+
+// Application ID
+func (r ApplicationControlAPIGetApplicationTrafficV2Request) ApplicationId(applicationId int32) ApplicationControlAPIGetApplicationTrafficV2Request {
+	r.applicationId = &applicationId
+	return r
+}
+
+func (r ApplicationControlAPIGetApplicationTrafficV2Request) Execute() (*OperationResponseApplicationTrafficWithClientCount, *http.Response, error) {
+	return r.ApiService.GetApplicationTrafficV2Execute(r)
+}
+
+/*
+GetApplicationTrafficV2 Get specific application
+
+Get specific application.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return ApplicationControlAPIGetApplicationTrafficV2Request
+*/
+func (a *ApplicationControlAPIService) GetApplicationTrafficV2(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIGetApplicationTrafficV2Request {
+	return ApplicationControlAPIGetApplicationTrafficV2Request{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseApplicationTrafficWithClientCount
+func (a *ApplicationControlAPIService) GetApplicationTrafficV2Execute(r ApplicationControlAPIGetApplicationTrafficV2Request) (*OperationResponseApplicationTrafficWithClientCount, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseApplicationTrafficWithClientCount
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApplicationControlAPIService.GetApplicationTrafficV2")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/dashboard/app-traffic"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.start == nil {
+		return localVarReturnValue, nil, reportError("start is required and must be specified")
+	}
+	if r.end == nil {
+		return localVarReturnValue, nil, reportError("end is required and must be specified")
+	}
+	if r.applicationId == nil {
+		return localVarReturnValue, nil, reportError("applicationId is required and must be specified")
+	}
+
+	parameterAddToHeaderOrQuery(localVarQueryParams, "start", r.start, "form", "")
+	parameterAddToHeaderOrQuery(localVarQueryParams, "end", r.end, "form", "")
+	parameterAddToHeaderOrQuery(localVarQueryParams, "applicationId", r.applicationId, "form", "")
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApplicationControlAPIGetApplicationsRequest struct {
 	ctx context.Context
 	ApiService ApplicationControlAPI
@@ -4077,13 +5210,13 @@ type ApplicationControlAPIGetApplicationsRequest struct {
 	filtersFamilyId *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r ApplicationControlAPIGetApplicationsRequest) Page(page int32) ApplicationControlAPIGetApplicationsRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r ApplicationControlAPIGetApplicationsRequest) PageSize(pageSize int32) ApplicationControlAPIGetApplicationsRequest {
 	r.pageSize = &pageSize
 	return r
@@ -4095,7 +5228,7 @@ func (r ApplicationControlAPIGetApplicationsRequest) SearchKey(searchKey string)
 	return r
 }
 
-// Filter query parameters, support field 0
+// Filter query parameters, support field familyId
 func (r ApplicationControlAPIGetApplicationsRequest) FiltersFamilyId(filtersFamilyId int32) ApplicationControlAPIGetApplicationsRequest {
 	r.filtersFamilyId = &filtersFamilyId
 	return r
@@ -4108,12 +5241,14 @@ func (r ApplicationControlAPIGetApplicationsRequest) Execute() (*OperationRespon
 /*
 GetApplications Get application list
 
-Get application list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35107  -  Dpi protocols are updating.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
+Get application list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35107  -  Dpi protocols are updating.<br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return ApplicationControlAPIGetApplicationsRequest
+
+Deprecated
 */
 func (a *ApplicationControlAPIService) GetApplications(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIGetApplicationsRequest {
 	return ApplicationControlAPIGetApplicationsRequest{
@@ -4126,6 +5261,7 @@ func (a *ApplicationControlAPIService) GetApplications(ctx context.Context, omad
 
 // Execute executes the request
 //  @return OperationResponseGridVOApplicationEntity
+// Deprecated
 func (a *ApplicationControlAPIService) GetApplicationsExecute(r ApplicationControlAPIGetApplicationsRequest) (*OperationResponseGridVOApplicationEntity, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -4229,67 +5365,67 @@ func (a *ApplicationControlAPIService) GetApplicationsExecute(r ApplicationContr
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApplicationControlAPIGetApplicationsTemplateRequest struct {
+type ApplicationControlAPIGetApplicationsV2Request struct {
 	ctx context.Context
 	ApiService ApplicationControlAPI
 	omadacId string
-	siteTemplateId string
+	siteId string
 	page *int32
 	pageSize *int32
 	searchKey *string
 	filtersFamilyId *int32
 }
 
-// Start page number. Start from 1.
-func (r ApplicationControlAPIGetApplicationsTemplateRequest) Page(page int32) ApplicationControlAPIGetApplicationsTemplateRequest {
+// Start page number. Start from 1. Defaults to 1.
+func (r ApplicationControlAPIGetApplicationsV2Request) Page(page int32) ApplicationControlAPIGetApplicationsV2Request {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
-func (r ApplicationControlAPIGetApplicationsTemplateRequest) PageSize(pageSize int32) ApplicationControlAPIGetApplicationsTemplateRequest {
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
+func (r ApplicationControlAPIGetApplicationsV2Request) PageSize(pageSize int32) ApplicationControlAPIGetApplicationsV2Request {
 	r.pageSize = &pageSize
 	return r
 }
 
 // Fuzzy query parameters, support field application name
-func (r ApplicationControlAPIGetApplicationsTemplateRequest) SearchKey(searchKey string) ApplicationControlAPIGetApplicationsTemplateRequest {
+func (r ApplicationControlAPIGetApplicationsV2Request) SearchKey(searchKey string) ApplicationControlAPIGetApplicationsV2Request {
 	r.searchKey = &searchKey
 	return r
 }
 
-// Filter query parameters, support field 0
-func (r ApplicationControlAPIGetApplicationsTemplateRequest) FiltersFamilyId(filtersFamilyId int32) ApplicationControlAPIGetApplicationsTemplateRequest {
+// Filter query parameters, support field familyId
+func (r ApplicationControlAPIGetApplicationsV2Request) FiltersFamilyId(filtersFamilyId int32) ApplicationControlAPIGetApplicationsV2Request {
 	r.filtersFamilyId = &filtersFamilyId
 	return r
 }
 
-func (r ApplicationControlAPIGetApplicationsTemplateRequest) Execute() (*OperationResponseGridVOApplicationEntity, *http.Response, error) {
-	return r.ApiService.GetApplicationsTemplateExecute(r)
+func (r ApplicationControlAPIGetApplicationsV2Request) Execute() (*OperationResponseGridVOApplicationEntity, *http.Response, error) {
+	return r.ApiService.GetApplicationsV2Execute(r)
 }
 
 /*
-GetApplicationsTemplate Get application list
+GetApplicationsV2 Get application list
 
-Get application list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
+Get application list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35107  -  Dpi protocols are updating.<br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
- @param siteTemplateId Site Template ID
- @return ApplicationControlAPIGetApplicationsTemplateRequest
+ @param siteId Site ID
+ @return ApplicationControlAPIGetApplicationsV2Request
 */
-func (a *ApplicationControlAPIService) GetApplicationsTemplate(ctx context.Context, omadacId string, siteTemplateId string) ApplicationControlAPIGetApplicationsTemplateRequest {
-	return ApplicationControlAPIGetApplicationsTemplateRequest{
+func (a *ApplicationControlAPIService) GetApplicationsV2(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIGetApplicationsV2Request {
+	return ApplicationControlAPIGetApplicationsV2Request{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
-		siteTemplateId: siteTemplateId,
+		siteId: siteId,
 	}
 }
 
 // Execute executes the request
 //  @return OperationResponseGridVOApplicationEntity
-func (a *ApplicationControlAPIService) GetApplicationsTemplateExecute(r ApplicationControlAPIGetApplicationsTemplateRequest) (*OperationResponseGridVOApplicationEntity, *http.Response, error) {
+func (a *ApplicationControlAPIService) GetApplicationsV2Execute(r ApplicationControlAPIGetApplicationsV2Request) (*OperationResponseGridVOApplicationEntity, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -4297,27 +5433,33 @@ func (a *ApplicationControlAPIService) GetApplicationsTemplateExecute(r Applicat
 		localVarReturnValue  *OperationResponseGridVOApplicationEntity
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApplicationControlAPIService.GetApplicationsTemplate")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApplicationControlAPIService.GetApplicationsV2")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/applicationControl/applications"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/application-control/applications"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteTemplateId"+"}", url.PathEscape(parameterValueToString(r.siteTemplateId, "siteTemplateId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.searchKey != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "searchKey", r.searchKey, "form", "")
 	}
@@ -4401,13 +5543,13 @@ type ApplicationControlAPIGetAssignRestrictionsRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r ApplicationControlAPIGetAssignRestrictionsRequest) Page(page int32) ApplicationControlAPIGetAssignRestrictionsRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r ApplicationControlAPIGetAssignRestrictionsRequest) PageSize(pageSize int32) ApplicationControlAPIGetAssignRestrictionsRequest {
 	r.pageSize = &pageSize
 	return r
@@ -4420,12 +5562,14 @@ func (r ApplicationControlAPIGetAssignRestrictionsRequest) Execute() (*Operation
 /*
 GetAssignRestrictions Get application control assigned restriction list
 
-Get application control assigned restriction list with the given omadacId, siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
+Get application control assigned restriction list with the given omadacId, siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return ApplicationControlAPIGetAssignRestrictionsRequest
+
+Deprecated
 */
 func (a *ApplicationControlAPIService) GetAssignRestrictions(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIGetAssignRestrictionsRequest {
 	return ApplicationControlAPIGetAssignRestrictionsRequest{
@@ -4438,6 +5582,7 @@ func (a *ApplicationControlAPIService) GetAssignRestrictions(ctx context.Context
 
 // Execute executes the request
 //  @return OperationResponseGridVORestrictionResultEntity
+// Deprecated
 func (a *ApplicationControlAPIService) GetAssignRestrictionsExecute(r ApplicationControlAPIGetAssignRestrictionsRequest) (*OperationResponseGridVORestrictionResultEntity, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -4535,53 +5680,53 @@ func (a *ApplicationControlAPIService) GetAssignRestrictionsExecute(r Applicatio
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApplicationControlAPIGetAssignRestrictionsTemplateRequest struct {
+type ApplicationControlAPIGetAssignRestrictionsV2Request struct {
 	ctx context.Context
 	ApiService ApplicationControlAPI
 	omadacId string
-	siteTemplateId string
+	siteId string
 	page *int32
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
-func (r ApplicationControlAPIGetAssignRestrictionsTemplateRequest) Page(page int32) ApplicationControlAPIGetAssignRestrictionsTemplateRequest {
+// Start page number. Start from 1. Defaults to 1.
+func (r ApplicationControlAPIGetAssignRestrictionsV2Request) Page(page int32) ApplicationControlAPIGetAssignRestrictionsV2Request {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
-func (r ApplicationControlAPIGetAssignRestrictionsTemplateRequest) PageSize(pageSize int32) ApplicationControlAPIGetAssignRestrictionsTemplateRequest {
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
+func (r ApplicationControlAPIGetAssignRestrictionsV2Request) PageSize(pageSize int32) ApplicationControlAPIGetAssignRestrictionsV2Request {
 	r.pageSize = &pageSize
 	return r
 }
 
-func (r ApplicationControlAPIGetAssignRestrictionsTemplateRequest) Execute() (*OperationResponseGridVORestrictionResultEntity, *http.Response, error) {
-	return r.ApiService.GetAssignRestrictionsTemplateExecute(r)
+func (r ApplicationControlAPIGetAssignRestrictionsV2Request) Execute() (*OperationResponseGridVORestrictionResultEntity, *http.Response, error) {
+	return r.ApiService.GetAssignRestrictionsV2Execute(r)
 }
 
 /*
-GetAssignRestrictionsTemplate Get application control assigned restriction list
+GetAssignRestrictionsV2 Get application control assigned restriction list
 
-Get application control assigned restriction list with the given omadacId, siteId.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
+Get application control assigned restriction list with the given omadacId, siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
- @param siteTemplateId Site Template ID
- @return ApplicationControlAPIGetAssignRestrictionsTemplateRequest
+ @param siteId Site ID
+ @return ApplicationControlAPIGetAssignRestrictionsV2Request
 */
-func (a *ApplicationControlAPIService) GetAssignRestrictionsTemplate(ctx context.Context, omadacId string, siteTemplateId string) ApplicationControlAPIGetAssignRestrictionsTemplateRequest {
-	return ApplicationControlAPIGetAssignRestrictionsTemplateRequest{
+func (a *ApplicationControlAPIService) GetAssignRestrictionsV2(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIGetAssignRestrictionsV2Request {
+	return ApplicationControlAPIGetAssignRestrictionsV2Request{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
-		siteTemplateId: siteTemplateId,
+		siteId: siteId,
 	}
 }
 
 // Execute executes the request
 //  @return OperationResponseGridVORestrictionResultEntity
-func (a *ApplicationControlAPIService) GetAssignRestrictionsTemplateExecute(r ApplicationControlAPIGetAssignRestrictionsTemplateRequest) (*OperationResponseGridVORestrictionResultEntity, *http.Response, error) {
+func (a *ApplicationControlAPIService) GetAssignRestrictionsV2Execute(r ApplicationControlAPIGetAssignRestrictionsV2Request) (*OperationResponseGridVORestrictionResultEntity, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -4589,27 +5734,33 @@ func (a *ApplicationControlAPIService) GetAssignRestrictionsTemplateExecute(r Ap
 		localVarReturnValue  *OperationResponseGridVORestrictionResultEntity
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApplicationControlAPIService.GetAssignRestrictionsTemplate")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApplicationControlAPIService.GetAssignRestrictionsV2")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/applicationControl/restrictions"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/application-control/restrictions"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteTemplateId"+"}", url.PathEscape(parameterValueToString(r.siteTemplateId, "siteTemplateId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -4701,13 +5852,13 @@ func (r ApplicationControlAPIGetBlockAppRequest) End(end int64) ApplicationContr
 	return r
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r ApplicationControlAPIGetBlockAppRequest) Page(page int32) ApplicationControlAPIGetBlockAppRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r ApplicationControlAPIGetBlockAppRequest) PageSize(pageSize int32) ApplicationControlAPIGetBlockAppRequest {
 	r.pageSize = &pageSize
 	return r
@@ -4720,12 +5871,14 @@ func (r ApplicationControlAPIGetBlockAppRequest) Execute() (*OperationResponseAp
 /*
 GetBlockApp Get block app
 
-Get block app.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+Get block app.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return ApplicationControlAPIGetBlockAppRequest
+
+Deprecated
 */
 func (a *ApplicationControlAPIService) GetBlockApp(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIGetBlockAppRequest {
 	return ApplicationControlAPIGetBlockAppRequest{
@@ -4738,6 +5891,7 @@ func (a *ApplicationControlAPIService) GetBlockApp(ctx context.Context, omadacId
 
 // Execute executes the request
 //  @return OperationResponseApplicationGridVOApplicationStatTraffic
+// Deprecated
 func (a *ApplicationControlAPIService) GetBlockAppExecute(r ApplicationControlAPIGetBlockAppRequest) (*OperationResponseApplicationGridVOApplicationStatTraffic, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -4843,14 +5997,185 @@ func (a *ApplicationControlAPIService) GetBlockAppExecute(r ApplicationControlAP
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ApplicationControlAPIGetBlockAppV2Request struct {
+	ctx context.Context
+	ApiService ApplicationControlAPI
+	omadacId string
+	siteId string
+	start *int64
+	end *int64
+	page *int32
+	pageSize *int32
+}
+
+// Start timestamp, in seconds, such as 1682000000
+func (r ApplicationControlAPIGetBlockAppV2Request) Start(start int64) ApplicationControlAPIGetBlockAppV2Request {
+	r.start = &start
+	return r
+}
+
+// End timestamp, in seconds, such as 1682000000
+func (r ApplicationControlAPIGetBlockAppV2Request) End(end int64) ApplicationControlAPIGetBlockAppV2Request {
+	r.end = &end
+	return r
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r ApplicationControlAPIGetBlockAppV2Request) Page(page int32) ApplicationControlAPIGetBlockAppV2Request {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
+func (r ApplicationControlAPIGetBlockAppV2Request) PageSize(pageSize int32) ApplicationControlAPIGetBlockAppV2Request {
+	r.pageSize = &pageSize
+	return r
+}
+
+func (r ApplicationControlAPIGetBlockAppV2Request) Execute() (*OperationResponseApplicationGridVOApplicationStatTraffic, *http.Response, error) {
+	return r.ApiService.GetBlockAppV2Execute(r)
+}
+
+/*
+GetBlockAppV2 Get block app
+
+Get block app.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return ApplicationControlAPIGetBlockAppV2Request
+*/
+func (a *ApplicationControlAPIService) GetBlockAppV2(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIGetBlockAppV2Request {
+	return ApplicationControlAPIGetBlockAppV2Request{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseApplicationGridVOApplicationStatTraffic
+func (a *ApplicationControlAPIService) GetBlockAppV2Execute(r ApplicationControlAPIGetBlockAppV2Request) (*OperationResponseApplicationGridVOApplicationStatTraffic, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseApplicationGridVOApplicationStatTraffic
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApplicationControlAPIService.GetBlockAppV2")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/dashboard/block-app"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.start == nil {
+		return localVarReturnValue, nil, reportError("start is required and must be specified")
+	}
+	if r.end == nil {
+		return localVarReturnValue, nil, reportError("end is required and must be specified")
+	}
+
+	parameterAddToHeaderOrQuery(localVarQueryParams, "start", r.start, "form", "")
+	parameterAddToHeaderOrQuery(localVarQueryParams, "end", r.end, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApplicationControlAPIGetCategoryAppInfoRequest struct {
 	ctx context.Context
 	ApiService ApplicationControlAPI
 	omadacId string
 	siteId string
-	familyId string
 	start *int64
 	end *int64
+	familyId string
 }
 
 // Start timestamp, in seconds, such as 1682000000
@@ -4872,13 +6197,15 @@ func (r ApplicationControlAPIGetCategoryAppInfoRequest) Execute() (*OperationRes
 /*
 GetCategoryAppInfo Get app traffic in specific category
 
-Get app traffic in specific category.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+Get app traffic in specific category.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param familyId Family Id
+ @param familyId familyId
  @return ApplicationControlAPIGetCategoryAppInfoRequest
+
+Deprecated
 */
 func (a *ApplicationControlAPIService) GetCategoryAppInfo(ctx context.Context, omadacId string, siteId string, familyId string) ApplicationControlAPIGetCategoryAppInfoRequest {
 	return ApplicationControlAPIGetCategoryAppInfoRequest{
@@ -4892,6 +6219,7 @@ func (a *ApplicationControlAPIService) GetCategoryAppInfo(ctx context.Context, o
 
 // Execute executes the request
 //  @return OperationResponseListApplicationStatTraffic
+// Deprecated
 func (a *ApplicationControlAPIService) GetCategoryAppInfoExecute(r ApplicationControlAPIGetCategoryAppInfoRequest) (*OperationResponseListApplicationStatTraffic, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -4990,6 +6318,181 @@ func (a *ApplicationControlAPIService) GetCategoryAppInfoExecute(r ApplicationCo
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ApplicationControlAPIGetCategoryAppInfoV2Request struct {
+	ctx context.Context
+	ApiService ApplicationControlAPI
+	omadacId string
+	siteId string
+	familyId string
+	start *int64
+	end *int64
+	page *int32
+	pageSize *int32
+}
+
+// Start timestamp, in seconds, such as 1682000000
+func (r ApplicationControlAPIGetCategoryAppInfoV2Request) Start(start int64) ApplicationControlAPIGetCategoryAppInfoV2Request {
+	r.start = &start
+	return r
+}
+
+// End timestamp, in seconds, such as 1682000000
+func (r ApplicationControlAPIGetCategoryAppInfoV2Request) End(end int64) ApplicationControlAPIGetCategoryAppInfoV2Request {
+	r.end = &end
+	return r
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r ApplicationControlAPIGetCategoryAppInfoV2Request) Page(page int32) ApplicationControlAPIGetCategoryAppInfoV2Request {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
+func (r ApplicationControlAPIGetCategoryAppInfoV2Request) PageSize(pageSize int32) ApplicationControlAPIGetCategoryAppInfoV2Request {
+	r.pageSize = &pageSize
+	return r
+}
+
+func (r ApplicationControlAPIGetCategoryAppInfoV2Request) Execute() (*OperationResponseGridVOApplicationStatTraffic, *http.Response, error) {
+	return r.ApiService.GetCategoryAppInfoV2Execute(r)
+}
+
+/*
+GetCategoryAppInfoV2 Get app traffic in specific category
+
+Get app traffic in specific category.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param familyId Family ID
+ @return ApplicationControlAPIGetCategoryAppInfoV2Request
+*/
+func (a *ApplicationControlAPIService) GetCategoryAppInfoV2(ctx context.Context, omadacId string, siteId string, familyId string) ApplicationControlAPIGetCategoryAppInfoV2Request {
+	return ApplicationControlAPIGetCategoryAppInfoV2Request{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		familyId: familyId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseGridVOApplicationStatTraffic
+func (a *ApplicationControlAPIService) GetCategoryAppInfoV2Execute(r ApplicationControlAPIGetCategoryAppInfoV2Request) (*OperationResponseGridVOApplicationStatTraffic, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseGridVOApplicationStatTraffic
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApplicationControlAPIService.GetCategoryAppInfoV2")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/dashboard/category-app-info/{familyId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"familyId"+"}", url.PathEscape(parameterValueToString(r.familyId, "familyId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.start == nil {
+		return localVarReturnValue, nil, reportError("start is required and must be specified")
+	}
+	if r.end == nil {
+		return localVarReturnValue, nil, reportError("end is required and must be specified")
+	}
+
+	parameterAddToHeaderOrQuery(localVarQueryParams, "start", r.start, "form", "")
+	parameterAddToHeaderOrQuery(localVarQueryParams, "end", r.end, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApplicationControlAPIGetCategoryInfoRequest struct {
 	ctx context.Context
 	ApiService ApplicationControlAPI
@@ -5013,13 +6516,13 @@ func (r ApplicationControlAPIGetCategoryInfoRequest) End(end int64) ApplicationC
 	return r
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r ApplicationControlAPIGetCategoryInfoRequest) Page(page int32) ApplicationControlAPIGetCategoryInfoRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r ApplicationControlAPIGetCategoryInfoRequest) PageSize(pageSize int32) ApplicationControlAPIGetCategoryInfoRequest {
 	r.pageSize = &pageSize
 	return r
@@ -5032,12 +6535,14 @@ func (r ApplicationControlAPIGetCategoryInfoRequest) Execute() (*OperationRespon
 /*
 GetCategoryInfo Get category info
 
-Get category info.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+Get category info.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return ApplicationControlAPIGetCategoryInfoRequest
+
+Deprecated
 */
 func (a *ApplicationControlAPIService) GetCategoryInfo(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIGetCategoryInfoRequest {
 	return ApplicationControlAPIGetCategoryInfoRequest{
@@ -5050,6 +6555,7 @@ func (a *ApplicationControlAPIService) GetCategoryInfo(ctx context.Context, omad
 
 // Execute executes the request
 //  @return OperationResponseApplicationGridVOCategoryTraffic
+// Deprecated
 func (a *ApplicationControlAPIService) GetCategoryInfoExecute(r ApplicationControlAPIGetCategoryInfoRequest) (*OperationResponseApplicationGridVOCategoryTraffic, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -5155,6 +6661,177 @@ func (a *ApplicationControlAPIService) GetCategoryInfoExecute(r ApplicationContr
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ApplicationControlAPIGetCategoryInfoV2Request struct {
+	ctx context.Context
+	ApiService ApplicationControlAPI
+	omadacId string
+	siteId string
+	start *int64
+	end *int64
+	page *int32
+	pageSize *int32
+}
+
+// Start timestamp, in seconds, such as 1682000000
+func (r ApplicationControlAPIGetCategoryInfoV2Request) Start(start int64) ApplicationControlAPIGetCategoryInfoV2Request {
+	r.start = &start
+	return r
+}
+
+// End timestamp, in seconds, such as 1682000000
+func (r ApplicationControlAPIGetCategoryInfoV2Request) End(end int64) ApplicationControlAPIGetCategoryInfoV2Request {
+	r.end = &end
+	return r
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r ApplicationControlAPIGetCategoryInfoV2Request) Page(page int32) ApplicationControlAPIGetCategoryInfoV2Request {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
+func (r ApplicationControlAPIGetCategoryInfoV2Request) PageSize(pageSize int32) ApplicationControlAPIGetCategoryInfoV2Request {
+	r.pageSize = &pageSize
+	return r
+}
+
+func (r ApplicationControlAPIGetCategoryInfoV2Request) Execute() (*OperationResponseApplicationGridVOCategoryTraffic, *http.Response, error) {
+	return r.ApiService.GetCategoryInfoV2Execute(r)
+}
+
+/*
+GetCategoryInfoV2 Get category info
+
+Get category info.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return ApplicationControlAPIGetCategoryInfoV2Request
+*/
+func (a *ApplicationControlAPIService) GetCategoryInfoV2(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIGetCategoryInfoV2Request {
+	return ApplicationControlAPIGetCategoryInfoV2Request{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseApplicationGridVOCategoryTraffic
+func (a *ApplicationControlAPIService) GetCategoryInfoV2Execute(r ApplicationControlAPIGetCategoryInfoV2Request) (*OperationResponseApplicationGridVOCategoryTraffic, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseApplicationGridVOCategoryTraffic
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApplicationControlAPIService.GetCategoryInfoV2")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/dashboard/category-info"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.start == nil {
+		return localVarReturnValue, nil, reportError("start is required and must be specified")
+	}
+	if r.end == nil {
+		return localVarReturnValue, nil, reportError("end is required and must be specified")
+	}
+
+	parameterAddToHeaderOrQuery(localVarQueryParams, "start", r.start, "form", "")
+	parameterAddToHeaderOrQuery(localVarQueryParams, "end", r.end, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApplicationControlAPIGetCategoryUserInfoRequest struct {
 	ctx context.Context
 	ApiService ApplicationControlAPI
@@ -5184,13 +6861,15 @@ func (r ApplicationControlAPIGetCategoryUserInfoRequest) Execute() (*OperationRe
 /*
 GetCategoryUserInfo Get client traffic in specific category
 
-Get client traffic in specific category.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+Get client traffic in specific category.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param familyId Family Id
+ @param familyId Family ID
  @return ApplicationControlAPIGetCategoryUserInfoRequest
+
+Deprecated
 */
 func (a *ApplicationControlAPIService) GetCategoryUserInfo(ctx context.Context, omadacId string, siteId string, familyId string) ApplicationControlAPIGetCategoryUserInfoRequest {
 	return ApplicationControlAPIGetCategoryUserInfoRequest{
@@ -5204,6 +6883,7 @@ func (a *ApplicationControlAPIService) GetCategoryUserInfo(ctx context.Context, 
 
 // Execute executes the request
 //  @return OperationResponseListClientTrafficWithApplicationDetail
+// Deprecated
 func (a *ApplicationControlAPIService) GetCategoryUserInfoExecute(r ApplicationControlAPIGetCategoryUserInfoRequest) (*OperationResponseListClientTrafficWithApplicationDetail, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -5302,6 +6982,181 @@ func (a *ApplicationControlAPIService) GetCategoryUserInfoExecute(r ApplicationC
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ApplicationControlAPIGetCategoryUserInfoV2Request struct {
+	ctx context.Context
+	ApiService ApplicationControlAPI
+	omadacId string
+	siteId string
+	familyId string
+	start *int64
+	end *int64
+	page *int32
+	pageSize *int32
+}
+
+// Start timestamp, in seconds, such as 1682000000
+func (r ApplicationControlAPIGetCategoryUserInfoV2Request) Start(start int64) ApplicationControlAPIGetCategoryUserInfoV2Request {
+	r.start = &start
+	return r
+}
+
+// End timestamp, in seconds, such as 1682000000
+func (r ApplicationControlAPIGetCategoryUserInfoV2Request) End(end int64) ApplicationControlAPIGetCategoryUserInfoV2Request {
+	r.end = &end
+	return r
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r ApplicationControlAPIGetCategoryUserInfoV2Request) Page(page int32) ApplicationControlAPIGetCategoryUserInfoV2Request {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
+func (r ApplicationControlAPIGetCategoryUserInfoV2Request) PageSize(pageSize int32) ApplicationControlAPIGetCategoryUserInfoV2Request {
+	r.pageSize = &pageSize
+	return r
+}
+
+func (r ApplicationControlAPIGetCategoryUserInfoV2Request) Execute() (*OperationResponseGridVOClientTrafficWithApplicationDetail, *http.Response, error) {
+	return r.ApiService.GetCategoryUserInfoV2Execute(r)
+}
+
+/*
+GetCategoryUserInfoV2 Get client traffic in specific category
+
+Get client traffic in specific category.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param familyId Family ID
+ @return ApplicationControlAPIGetCategoryUserInfoV2Request
+*/
+func (a *ApplicationControlAPIService) GetCategoryUserInfoV2(ctx context.Context, omadacId string, siteId string, familyId string) ApplicationControlAPIGetCategoryUserInfoV2Request {
+	return ApplicationControlAPIGetCategoryUserInfoV2Request{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		familyId: familyId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseGridVOClientTrafficWithApplicationDetail
+func (a *ApplicationControlAPIService) GetCategoryUserInfoV2Execute(r ApplicationControlAPIGetCategoryUserInfoV2Request) (*OperationResponseGridVOClientTrafficWithApplicationDetail, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseGridVOClientTrafficWithApplicationDetail
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApplicationControlAPIService.GetCategoryUserInfoV2")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/dashboard/category-user-info/{familyId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"familyId"+"}", url.PathEscape(parameterValueToString(r.familyId, "familyId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.start == nil {
+		return localVarReturnValue, nil, reportError("start is required and must be specified")
+	}
+	if r.end == nil {
+		return localVarReturnValue, nil, reportError("end is required and must be specified")
+	}
+
+	parameterAddToHeaderOrQuery(localVarQueryParams, "start", r.start, "form", "")
+	parameterAddToHeaderOrQuery(localVarQueryParams, "end", r.end, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApplicationControlAPIGetClientTrafficRequest struct {
 	ctx context.Context
 	ApiService ApplicationControlAPI
@@ -5325,13 +7180,13 @@ func (r ApplicationControlAPIGetClientTrafficRequest) End(end int64) Application
 	return r
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r ApplicationControlAPIGetClientTrafficRequest) Page(page int32) ApplicationControlAPIGetClientTrafficRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r ApplicationControlAPIGetClientTrafficRequest) PageSize(pageSize int32) ApplicationControlAPIGetClientTrafficRequest {
 	r.pageSize = &pageSize
 	return r
@@ -5344,12 +7199,14 @@ func (r ApplicationControlAPIGetClientTrafficRequest) Execute() (*OperationRespo
 /*
 GetClientTraffic Get clients traffic
 
-Get clients traffic.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+Get clients traffic.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return ApplicationControlAPIGetClientTrafficRequest
+
+Deprecated
 */
 func (a *ApplicationControlAPIService) GetClientTraffic(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIGetClientTrafficRequest {
 	return ApplicationControlAPIGetClientTrafficRequest{
@@ -5362,6 +7219,7 @@ func (a *ApplicationControlAPIService) GetClientTraffic(ctx context.Context, oma
 
 // Execute executes the request
 //  @return OperationResponseClientTrafficGridVOClientTrafficWithApplicationDetail
+// Deprecated
 func (a *ApplicationControlAPIService) GetClientTrafficExecute(r ApplicationControlAPIGetClientTrafficRequest) (*OperationResponseClientTrafficGridVOClientTrafficWithApplicationDetail, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -5467,6 +7325,309 @@ func (a *ApplicationControlAPIService) GetClientTrafficExecute(r ApplicationCont
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ApplicationControlAPIGetClientTrafficByGetV2Request struct {
+	ctx context.Context
+	ApiService ApplicationControlAPI
+	omadacId string
+	siteId string
+	start *int64
+	end *int64
+	page *int32
+	pageSize *int32
+}
+
+// Start timestamp, in seconds, such as 1682000000
+func (r ApplicationControlAPIGetClientTrafficByGetV2Request) Start(start int64) ApplicationControlAPIGetClientTrafficByGetV2Request {
+	r.start = &start
+	return r
+}
+
+// End timestamp, in seconds, such as 1682000000
+func (r ApplicationControlAPIGetClientTrafficByGetV2Request) End(end int64) ApplicationControlAPIGetClientTrafficByGetV2Request {
+	r.end = &end
+	return r
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r ApplicationControlAPIGetClientTrafficByGetV2Request) Page(page int32) ApplicationControlAPIGetClientTrafficByGetV2Request {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
+func (r ApplicationControlAPIGetClientTrafficByGetV2Request) PageSize(pageSize int32) ApplicationControlAPIGetClientTrafficByGetV2Request {
+	r.pageSize = &pageSize
+	return r
+}
+
+func (r ApplicationControlAPIGetClientTrafficByGetV2Request) Execute() (*OperationResponseClientTrafficGridVOClientTrafficWithApplicationDetail, *http.Response, error) {
+	return r.ApiService.GetClientTrafficByGetV2Execute(r)
+}
+
+/*
+GetClientTrafficByGetV2 Get clients traffic
+
+Get clients traffic.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return ApplicationControlAPIGetClientTrafficByGetV2Request
+*/
+func (a *ApplicationControlAPIService) GetClientTrafficByGetV2(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIGetClientTrafficByGetV2Request {
+	return ApplicationControlAPIGetClientTrafficByGetV2Request{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseClientTrafficGridVOClientTrafficWithApplicationDetail
+func (a *ApplicationControlAPIService) GetClientTrafficByGetV2Execute(r ApplicationControlAPIGetClientTrafficByGetV2Request) (*OperationResponseClientTrafficGridVOClientTrafficWithApplicationDetail, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseClientTrafficGridVOClientTrafficWithApplicationDetail
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApplicationControlAPIService.GetClientTrafficByGetV2")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/dashboard/client-traffic"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.start == nil {
+		return localVarReturnValue, nil, reportError("start is required and must be specified")
+	}
+	if r.end == nil {
+		return localVarReturnValue, nil, reportError("end is required and must be specified")
+	}
+
+	parameterAddToHeaderOrQuery(localVarQueryParams, "start", r.start, "form", "")
+	parameterAddToHeaderOrQuery(localVarQueryParams, "end", r.end, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApplicationControlAPIGetClientTrafficByPostV2Request struct {
+	ctx context.Context
+	ApiService ApplicationControlAPI
+	omadacId string
+	siteId string
+	clientTrafficV2QueryRequest *ClientTrafficV2QueryRequest
+}
+
+func (r ApplicationControlAPIGetClientTrafficByPostV2Request) ClientTrafficV2QueryRequest(clientTrafficV2QueryRequest ClientTrafficV2QueryRequest) ApplicationControlAPIGetClientTrafficByPostV2Request {
+	r.clientTrafficV2QueryRequest = &clientTrafficV2QueryRequest
+	return r
+}
+
+func (r ApplicationControlAPIGetClientTrafficByPostV2Request) Execute() (*OperationResponseClientTrafficGridVOClientTrafficWithApplicationDetail, *http.Response, error) {
+	return r.ApiService.GetClientTrafficByPostV2Execute(r)
+}
+
+/*
+GetClientTrafficByPostV2 Query clients traffic
+
+Query clients traffic.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return ApplicationControlAPIGetClientTrafficByPostV2Request
+*/
+func (a *ApplicationControlAPIService) GetClientTrafficByPostV2(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIGetClientTrafficByPostV2Request {
+	return ApplicationControlAPIGetClientTrafficByPostV2Request{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseClientTrafficGridVOClientTrafficWithApplicationDetail
+func (a *ApplicationControlAPIService) GetClientTrafficByPostV2Execute(r ApplicationControlAPIGetClientTrafficByPostV2Request) (*OperationResponseClientTrafficGridVOClientTrafficWithApplicationDetail, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseClientTrafficGridVOClientTrafficWithApplicationDetail
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApplicationControlAPIService.GetClientTrafficByPostV2")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/dashboard/client-traffic"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.clientTrafficV2QueryRequest == nil {
+		return localVarReturnValue, nil, reportError("clientTrafficV2QueryRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.clientTrafficV2QueryRequest
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApplicationControlAPIGetClientTrafficListRequest struct {
 	ctx context.Context
 	ApiService ApplicationControlAPI
@@ -5487,12 +7648,14 @@ func (r ApplicationControlAPIGetClientTrafficListRequest) Execute() (*OperationR
 /*
 GetClientTrafficList Get clients traffic list
 
-Get clients traffic list.<br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/>Site Network Report Manager View Only
+Get clients traffic list.<br/><br/>The interface requires one of the permissions: <br/>Site Statics Page View Only<br/>Site Insights-reports Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return ApplicationControlAPIGetClientTrafficListRequest
+
+Deprecated
 */
 func (a *ApplicationControlAPIService) GetClientTrafficList(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIGetClientTrafficListRequest {
 	return ApplicationControlAPIGetClientTrafficListRequest{
@@ -5505,6 +7668,7 @@ func (a *ApplicationControlAPIService) GetClientTrafficList(ctx context.Context,
 
 // Execute executes the request
 //  @return OperationResponseClientTrafficGridVOClientUpDownTrafficDetailOpenApiVO
+// Deprecated
 func (a *ApplicationControlAPIService) GetClientTrafficListExecute(r ApplicationControlAPIGetClientTrafficListRequest) (*OperationResponseClientTrafficGridVOClientUpDownTrafficDetailOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -5599,6 +7763,138 @@ func (a *ApplicationControlAPIService) GetClientTrafficListExecute(r Application
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ApplicationControlAPIGetClientTrafficListV2Request struct {
+	ctx context.Context
+	ApiService ApplicationControlAPI
+	omadacId string
+	siteId string
+	clientTrafficV2QueryRequest *ClientTrafficV2QueryRequest
+}
+
+func (r ApplicationControlAPIGetClientTrafficListV2Request) ClientTrafficV2QueryRequest(clientTrafficV2QueryRequest ClientTrafficV2QueryRequest) ApplicationControlAPIGetClientTrafficListV2Request {
+	r.clientTrafficV2QueryRequest = &clientTrafficV2QueryRequest
+	return r
+}
+
+func (r ApplicationControlAPIGetClientTrafficListV2Request) Execute() (*OperationResponseClientTrafficGridVOClientUpDownTrafficDetailOpenApiVO, *http.Response, error) {
+	return r.ApiService.GetClientTrafficListV2Execute(r)
+}
+
+/*
+GetClientTrafficListV2 Query clients traffic list
+
+Query clients traffic list.<br/><br/>The interface requires one of the permissions: <br/>Site Statics Page View Only<br/>Site Insights-reports Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return ApplicationControlAPIGetClientTrafficListV2Request
+*/
+func (a *ApplicationControlAPIService) GetClientTrafficListV2(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIGetClientTrafficListV2Request {
+	return ApplicationControlAPIGetClientTrafficListV2Request{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseClientTrafficGridVOClientUpDownTrafficDetailOpenApiVO
+func (a *ApplicationControlAPIService) GetClientTrafficListV2Execute(r ApplicationControlAPIGetClientTrafficListV2Request) (*OperationResponseClientTrafficGridVOClientUpDownTrafficDetailOpenApiVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseClientTrafficGridVOClientUpDownTrafficDetailOpenApiVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApplicationControlAPIService.GetClientTrafficListV2")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/stat/dpi/clients/traffic-list"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.clientTrafficV2QueryRequest == nil {
+		return localVarReturnValue, nil, reportError("clientTrafficV2QueryRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.clientTrafficV2QueryRequest
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApplicationControlAPIGetClientTrafficV2Request struct {
 	ctx context.Context
 	ApiService ApplicationControlAPI
@@ -5619,12 +7915,14 @@ func (r ApplicationControlAPIGetClientTrafficV2Request) Execute() (*OperationRes
 /*
 GetClientTrafficV2 Get clients traffic V2
 
-Get clients traffic V2.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+Get clients traffic V2.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return ApplicationControlAPIGetClientTrafficV2Request
+
+Deprecated
 */
 func (a *ApplicationControlAPIService) GetClientTrafficV2(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIGetClientTrafficV2Request {
 	return ApplicationControlAPIGetClientTrafficV2Request{
@@ -5637,6 +7935,7 @@ func (a *ApplicationControlAPIService) GetClientTrafficV2(ctx context.Context, o
 
 // Execute executes the request
 //  @return OperationResponseClientTrafficGridVOClientTrafficWithApplicationDetail
+// Deprecated
 func (a *ApplicationControlAPIService) GetClientTrafficV2Execute(r ApplicationControlAPIGetClientTrafficV2Request) (*OperationResponseClientTrafficGridVOClientTrafficWithApplicationDetail, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -5745,12 +8044,14 @@ func (r ApplicationControlAPIGetFamiliesRequest) Execute() (*OperationResponseLi
 /*
 GetFamilies Get family list
 
-Get family list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only<br/>Site Statics Manager View Only<br/>Site Clients Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35107  -  Dpi protocols are updating.<br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
+Get family list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only<br/>Site Statics Page View Only<br/>Site Clients Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35107  -  Dpi protocols are updating.<br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return ApplicationControlAPIGetFamiliesRequest
+
+Deprecated
 */
 func (a *ApplicationControlAPIService) GetFamilies(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIGetFamiliesRequest {
 	return ApplicationControlAPIGetFamiliesRequest{
@@ -5763,6 +8064,7 @@ func (a *ApplicationControlAPIService) GetFamilies(ctx context.Context, omadacId
 
 // Execute executes the request
 //  @return OperationResponseListFamilyEntity
+// Deprecated
 func (a *ApplicationControlAPIService) GetFamiliesExecute(r ApplicationControlAPIGetFamiliesRequest) (*OperationResponseListFamilyEntity, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -5852,39 +8154,39 @@ func (a *ApplicationControlAPIService) GetFamiliesExecute(r ApplicationControlAP
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApplicationControlAPIGetFamiliesTemplateRequest struct {
+type ApplicationControlAPIGetFamiliesV2Request struct {
 	ctx context.Context
 	ApiService ApplicationControlAPI
 	omadacId string
-	siteTemplateId string
+	siteId string
 }
 
-func (r ApplicationControlAPIGetFamiliesTemplateRequest) Execute() (*OperationResponseListFamilyEntity, *http.Response, error) {
-	return r.ApiService.GetFamiliesTemplateExecute(r)
+func (r ApplicationControlAPIGetFamiliesV2Request) Execute() (*OperationResponseListFamilyEntity, *http.Response, error) {
+	return r.ApiService.GetFamiliesV2Execute(r)
 }
 
 /*
-GetFamiliesTemplate Get family list
+GetFamiliesV2 Get family list
 
-Get family list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
+Get family list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only<br/>Site Statics Page View Only<br/>Site Clients Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35107  -  Dpi protocols are updating.<br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
- @param siteTemplateId Site Template ID
- @return ApplicationControlAPIGetFamiliesTemplateRequest
+ @param siteId Site ID
+ @return ApplicationControlAPIGetFamiliesV2Request
 */
-func (a *ApplicationControlAPIService) GetFamiliesTemplate(ctx context.Context, omadacId string, siteTemplateId string) ApplicationControlAPIGetFamiliesTemplateRequest {
-	return ApplicationControlAPIGetFamiliesTemplateRequest{
+func (a *ApplicationControlAPIService) GetFamiliesV2(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIGetFamiliesV2Request {
+	return ApplicationControlAPIGetFamiliesV2Request{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
-		siteTemplateId: siteTemplateId,
+		siteId: siteId,
 	}
 }
 
 // Execute executes the request
 //  @return OperationResponseListFamilyEntity
-func (a *ApplicationControlAPIService) GetFamiliesTemplateExecute(r ApplicationControlAPIGetFamiliesTemplateRequest) (*OperationResponseListFamilyEntity, *http.Response, error) {
+func (a *ApplicationControlAPIService) GetFamiliesV2Execute(r ApplicationControlAPIGetFamiliesV2Request) (*OperationResponseListFamilyEntity, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -5892,14 +8194,14 @@ func (a *ApplicationControlAPIService) GetFamiliesTemplateExecute(r ApplicationC
 		localVarReturnValue  *OperationResponseListFamilyEntity
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApplicationControlAPIService.GetFamiliesTemplate")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApplicationControlAPIService.GetFamiliesV2")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/applicationControl/families"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/application-control/families"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteTemplateId"+"}", url.PathEscape(parameterValueToString(r.siteTemplateId, "siteTemplateId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -5983,13 +8285,13 @@ type ApplicationControlAPIGetFiltersRequest struct {
 	searchKey *string
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r ApplicationControlAPIGetFiltersRequest) Page(page int32) ApplicationControlAPIGetFiltersRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r ApplicationControlAPIGetFiltersRequest) PageSize(pageSize int32) ApplicationControlAPIGetFiltersRequest {
 	r.pageSize = &pageSize
 	return r
@@ -6008,12 +8310,14 @@ func (r ApplicationControlAPIGetFiltersRequest) Execute() (*OperationResponseGri
 /*
 GetFilters Get filter list
 
-Get filter list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
+Get filter list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return ApplicationControlAPIGetFiltersRequest
+
+Deprecated
 */
 func (a *ApplicationControlAPIService) GetFilters(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIGetFiltersRequest {
 	return ApplicationControlAPIGetFiltersRequest{
@@ -6026,6 +8330,7 @@ func (a *ApplicationControlAPIService) GetFilters(ctx context.Context, omadacId 
 
 // Execute executes the request
 //  @return OperationResponseGridVOFilterEntity
+// Deprecated
 func (a *ApplicationControlAPIService) GetFiltersExecute(r ApplicationControlAPIGetFiltersRequest) (*OperationResponseGridVOFilterEntity, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -6126,60 +8431,60 @@ func (a *ApplicationControlAPIService) GetFiltersExecute(r ApplicationControlAPI
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApplicationControlAPIGetFiltersTemplateRequest struct {
+type ApplicationControlAPIGetFiltersV2Request struct {
 	ctx context.Context
 	ApiService ApplicationControlAPI
 	omadacId string
-	siteTemplateId string
+	siteId string
 	page *int32
 	pageSize *int32
 	searchKey *string
 }
 
-// Start page number. Start from 1.
-func (r ApplicationControlAPIGetFiltersTemplateRequest) Page(page int32) ApplicationControlAPIGetFiltersTemplateRequest {
+// Start page number. Start from 1. Defaults to 1.
+func (r ApplicationControlAPIGetFiltersV2Request) Page(page int32) ApplicationControlAPIGetFiltersV2Request {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
-func (r ApplicationControlAPIGetFiltersTemplateRequest) PageSize(pageSize int32) ApplicationControlAPIGetFiltersTemplateRequest {
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
+func (r ApplicationControlAPIGetFiltersV2Request) PageSize(pageSize int32) ApplicationControlAPIGetFiltersV2Request {
 	r.pageSize = &pageSize
 	return r
 }
 
 // Fuzzy query parameters, support field filter name
-func (r ApplicationControlAPIGetFiltersTemplateRequest) SearchKey(searchKey string) ApplicationControlAPIGetFiltersTemplateRequest {
+func (r ApplicationControlAPIGetFiltersV2Request) SearchKey(searchKey string) ApplicationControlAPIGetFiltersV2Request {
 	r.searchKey = &searchKey
 	return r
 }
 
-func (r ApplicationControlAPIGetFiltersTemplateRequest) Execute() (*OperationResponseGridVOFilterEntity, *http.Response, error) {
-	return r.ApiService.GetFiltersTemplateExecute(r)
+func (r ApplicationControlAPIGetFiltersV2Request) Execute() (*OperationResponseGridVOFilterEntity, *http.Response, error) {
+	return r.ApiService.GetFiltersV2Execute(r)
 }
 
 /*
-GetFiltersTemplate Get filter list
+GetFiltersV2 Get filter list
 
-Get filter list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
+Get filter list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
- @param siteTemplateId Site Template ID
- @return ApplicationControlAPIGetFiltersTemplateRequest
+ @param siteId Site ID
+ @return ApplicationControlAPIGetFiltersV2Request
 */
-func (a *ApplicationControlAPIService) GetFiltersTemplate(ctx context.Context, omadacId string, siteTemplateId string) ApplicationControlAPIGetFiltersTemplateRequest {
-	return ApplicationControlAPIGetFiltersTemplateRequest{
+func (a *ApplicationControlAPIService) GetFiltersV2(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIGetFiltersV2Request {
+	return ApplicationControlAPIGetFiltersV2Request{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
-		siteTemplateId: siteTemplateId,
+		siteId: siteId,
 	}
 }
 
 // Execute executes the request
 //  @return OperationResponseGridVOFilterEntity
-func (a *ApplicationControlAPIService) GetFiltersTemplateExecute(r ApplicationControlAPIGetFiltersTemplateRequest) (*OperationResponseGridVOFilterEntity, *http.Response, error) {
+func (a *ApplicationControlAPIService) GetFiltersV2Execute(r ApplicationControlAPIGetFiltersV2Request) (*OperationResponseGridVOFilterEntity, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -6187,27 +8492,33 @@ func (a *ApplicationControlAPIService) GetFiltersTemplateExecute(r ApplicationCo
 		localVarReturnValue  *OperationResponseGridVOFilterEntity
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApplicationControlAPIService.GetFiltersTemplate")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApplicationControlAPIService.GetFiltersV2")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/applicationControl/filters"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/application-control/filters"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteTemplateId"+"}", url.PathEscape(parameterValueToString(r.siteTemplateId, "siteTemplateId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.searchKey != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "searchKey", r.searchKey, "form", "")
 	}
@@ -6286,6 +8597,7 @@ type ApplicationControlAPIGetMostActiveApplicationsRequest struct {
 	siteId string
 	start *int64
 	end *int64
+	topNum *int32
 }
 
 // Start timestamp, in seconds, such as 1682000000
@@ -6300,6 +8612,12 @@ func (r ApplicationControlAPIGetMostActiveApplicationsRequest) End(end int64) Ap
 	return r
 }
 
+// Top number, such as 10. Defaults to 5.
+func (r ApplicationControlAPIGetMostActiveApplicationsRequest) TopNum(topNum int32) ApplicationControlAPIGetMostActiveApplicationsRequest {
+	r.topNum = &topNum
+	return r
+}
+
 func (r ApplicationControlAPIGetMostActiveApplicationsRequest) Execute() (*OperationResponseListApplicationTrafficWithClientCount, *http.Response, error) {
 	return r.ApiService.GetMostActiveApplicationsExecute(r)
 }
@@ -6307,12 +8625,14 @@ func (r ApplicationControlAPIGetMostActiveApplicationsRequest) Execute() (*Opera
 /*
 GetMostActiveApplications Get most active applications
 
-Get most active applications.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+Get most active applications.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return ApplicationControlAPIGetMostActiveApplicationsRequest
+
+Deprecated
 */
 func (a *ApplicationControlAPIService) GetMostActiveApplications(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIGetMostActiveApplicationsRequest {
 	return ApplicationControlAPIGetMostActiveApplicationsRequest{
@@ -6325,6 +8645,7 @@ func (a *ApplicationControlAPIService) GetMostActiveApplications(ctx context.Con
 
 // Execute executes the request
 //  @return OperationResponseListApplicationTrafficWithClientCount
+// Deprecated
 func (a *ApplicationControlAPIService) GetMostActiveApplicationsExecute(r ApplicationControlAPIGetMostActiveApplicationsRequest) (*OperationResponseListApplicationTrafficWithClientCount, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -6354,6 +8675,170 @@ func (a *ApplicationControlAPIService) GetMostActiveApplicationsExecute(r Applic
 
 	parameterAddToHeaderOrQuery(localVarQueryParams, "start", r.start, "form", "")
 	parameterAddToHeaderOrQuery(localVarQueryParams, "end", r.end, "form", "")
+	if r.topNum != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "topNum", r.topNum, "form", "")
+	} else {
+		var defaultValue int32 = 5
+		parameterAddToHeaderOrQuery(localVarQueryParams, "topNum", defaultValue, "form", "")
+		r.topNum = &defaultValue
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApplicationControlAPIGetMostActiveApplicationsV2Request struct {
+	ctx context.Context
+	ApiService ApplicationControlAPI
+	omadacId string
+	siteId string
+	start *int64
+	end *int64
+	topNum *int32
+}
+
+// Start timestamp, in seconds, such as 1682000000
+func (r ApplicationControlAPIGetMostActiveApplicationsV2Request) Start(start int64) ApplicationControlAPIGetMostActiveApplicationsV2Request {
+	r.start = &start
+	return r
+}
+
+// End timestamp, in seconds, such as 1682000000
+func (r ApplicationControlAPIGetMostActiveApplicationsV2Request) End(end int64) ApplicationControlAPIGetMostActiveApplicationsV2Request {
+	r.end = &end
+	return r
+}
+
+// Top number, such as 10. Defaults to 5.
+func (r ApplicationControlAPIGetMostActiveApplicationsV2Request) TopNum(topNum int32) ApplicationControlAPIGetMostActiveApplicationsV2Request {
+	r.topNum = &topNum
+	return r
+}
+
+func (r ApplicationControlAPIGetMostActiveApplicationsV2Request) Execute() (*OperationResponseListApplicationTrafficWithClientCount, *http.Response, error) {
+	return r.ApiService.GetMostActiveApplicationsV2Execute(r)
+}
+
+/*
+GetMostActiveApplicationsV2 Get most active applications
+
+Get most active applications.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return ApplicationControlAPIGetMostActiveApplicationsV2Request
+*/
+func (a *ApplicationControlAPIService) GetMostActiveApplicationsV2(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIGetMostActiveApplicationsV2Request {
+	return ApplicationControlAPIGetMostActiveApplicationsV2Request{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseListApplicationTrafficWithClientCount
+func (a *ApplicationControlAPIService) GetMostActiveApplicationsV2Execute(r ApplicationControlAPIGetMostActiveApplicationsV2Request) (*OperationResponseListApplicationTrafficWithClientCount, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseListApplicationTrafficWithClientCount
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApplicationControlAPIService.GetMostActiveApplicationsV2")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/dashboard/most-active-app-traffic"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.start == nil {
+		return localVarReturnValue, nil, reportError("start is required and must be specified")
+	}
+	if r.end == nil {
+		return localVarReturnValue, nil, reportError("end is required and must be specified")
+	}
+
+	parameterAddToHeaderOrQuery(localVarQueryParams, "start", r.start, "form", "")
+	parameterAddToHeaderOrQuery(localVarQueryParams, "end", r.end, "form", "")
+	if r.topNum != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "topNum", r.topNum, "form", "")
+	} else {
+		var defaultValue int32 = 5
+		parameterAddToHeaderOrQuery(localVarQueryParams, "topNum", defaultValue, "form", "")
+		r.topNum = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -6432,13 +8917,13 @@ type ApplicationControlAPIGetRulesRequest struct {
 	searchKey *string
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r ApplicationControlAPIGetRulesRequest) Page(page int32) ApplicationControlAPIGetRulesRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r ApplicationControlAPIGetRulesRequest) PageSize(pageSize int32) ApplicationControlAPIGetRulesRequest {
 	r.pageSize = &pageSize
 	return r
@@ -6457,12 +8942,14 @@ func (r ApplicationControlAPIGetRulesRequest) Execute() (*OperationResponseGridV
 /*
 GetRules Get rule list
 
-Get rule list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed<br/>-35113  -  Gateway is not support dpi
+Get rule list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return ApplicationControlAPIGetRulesRequest
+
+Deprecated
 */
 func (a *ApplicationControlAPIService) GetRules(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIGetRulesRequest {
 	return ApplicationControlAPIGetRulesRequest{
@@ -6475,6 +8962,7 @@ func (a *ApplicationControlAPIService) GetRules(ctx context.Context, omadacId st
 
 // Execute executes the request
 //  @return OperationResponseGridVORuleResultEntity
+// Deprecated
 func (a *ApplicationControlAPIService) GetRulesExecute(r ApplicationControlAPIGetRulesRequest) (*OperationResponseGridVORuleResultEntity, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -6575,60 +9063,60 @@ func (a *ApplicationControlAPIService) GetRulesExecute(r ApplicationControlAPIGe
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApplicationControlAPIGetRulesTemplateRequest struct {
+type ApplicationControlAPIGetRulesV2Request struct {
 	ctx context.Context
 	ApiService ApplicationControlAPI
 	omadacId string
-	siteTemplateId string
+	siteId string
 	page *int32
 	pageSize *int32
 	searchKey *string
 }
 
-// Start page number. Start from 1.
-func (r ApplicationControlAPIGetRulesTemplateRequest) Page(page int32) ApplicationControlAPIGetRulesTemplateRequest {
+// Start page number. Start from 1. Defaults to 1.
+func (r ApplicationControlAPIGetRulesV2Request) Page(page int32) ApplicationControlAPIGetRulesV2Request {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
-func (r ApplicationControlAPIGetRulesTemplateRequest) PageSize(pageSize int32) ApplicationControlAPIGetRulesTemplateRequest {
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
+func (r ApplicationControlAPIGetRulesV2Request) PageSize(pageSize int32) ApplicationControlAPIGetRulesV2Request {
 	r.pageSize = &pageSize
 	return r
 }
 
 // Fuzzy query parameters, support field rule name
-func (r ApplicationControlAPIGetRulesTemplateRequest) SearchKey(searchKey string) ApplicationControlAPIGetRulesTemplateRequest {
+func (r ApplicationControlAPIGetRulesV2Request) SearchKey(searchKey string) ApplicationControlAPIGetRulesV2Request {
 	r.searchKey = &searchKey
 	return r
 }
 
-func (r ApplicationControlAPIGetRulesTemplateRequest) Execute() (*OperationResponseGridVORuleResultEntity, *http.Response, error) {
-	return r.ApiService.GetRulesTemplateExecute(r)
+func (r ApplicationControlAPIGetRulesV2Request) Execute() (*OperationResponseGridVORuleResultEntity, *http.Response, error) {
+	return r.ApiService.GetRulesV2Execute(r)
 }
 
 /*
-GetRulesTemplate Get rule list
+GetRulesV2 Get rule list
 
-Get rule list.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only
+Get rule list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
- @param siteTemplateId Site Template ID
- @return ApplicationControlAPIGetRulesTemplateRequest
+ @param siteId Site ID
+ @return ApplicationControlAPIGetRulesV2Request
 */
-func (a *ApplicationControlAPIService) GetRulesTemplate(ctx context.Context, omadacId string, siteTemplateId string) ApplicationControlAPIGetRulesTemplateRequest {
-	return ApplicationControlAPIGetRulesTemplateRequest{
+func (a *ApplicationControlAPIService) GetRulesV2(ctx context.Context, omadacId string, siteId string) ApplicationControlAPIGetRulesV2Request {
+	return ApplicationControlAPIGetRulesV2Request{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
-		siteTemplateId: siteTemplateId,
+		siteId: siteId,
 	}
 }
 
 // Execute executes the request
 //  @return OperationResponseGridVORuleResultEntity
-func (a *ApplicationControlAPIService) GetRulesTemplateExecute(r ApplicationControlAPIGetRulesTemplateRequest) (*OperationResponseGridVORuleResultEntity, *http.Response, error) {
+func (a *ApplicationControlAPIService) GetRulesV2Execute(r ApplicationControlAPIGetRulesV2Request) (*OperationResponseGridVORuleResultEntity, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -6636,27 +9124,33 @@ func (a *ApplicationControlAPIService) GetRulesTemplateExecute(r ApplicationCont
 		localVarReturnValue  *OperationResponseGridVORuleResultEntity
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApplicationControlAPIService.GetRulesTemplate")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApplicationControlAPIService.GetRulesV2")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/applicationControl/rules"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/application-control/rules"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteTemplateId"+"}", url.PathEscape(parameterValueToString(r.siteTemplateId, "siteTemplateId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.searchKey != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "searchKey", r.searchKey, "form", "")
 	}
@@ -6757,13 +9251,15 @@ func (r ApplicationControlAPIGetSpecificAppInfoRequest) Execute() (*OperationRes
 /*
 GetSpecificAppInfo Get client traffic in specific app
 
-Get client traffic in specific app.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+Get client traffic in specific app.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param applicationId Application Id
+ @param applicationId Application ID
  @return ApplicationControlAPIGetSpecificAppInfoRequest
+
+Deprecated
 */
 func (a *ApplicationControlAPIService) GetSpecificAppInfo(ctx context.Context, omadacId string, siteId string, applicationId string) ApplicationControlAPIGetSpecificAppInfoRequest {
 	return ApplicationControlAPIGetSpecificAppInfoRequest{
@@ -6777,6 +9273,7 @@ func (a *ApplicationControlAPIService) GetSpecificAppInfo(ctx context.Context, o
 
 // Execute executes the request
 //  @return OperationResponseListClientTrafficWithApplicationDetail
+// Deprecated
 func (a *ApplicationControlAPIService) GetSpecificAppInfoExecute(r ApplicationControlAPIGetSpecificAppInfoRequest) (*OperationResponseListClientTrafficWithApplicationDetail, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -6875,6 +9372,181 @@ func (a *ApplicationControlAPIService) GetSpecificAppInfoExecute(r ApplicationCo
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ApplicationControlAPIGetSpecificAppInfoV2Request struct {
+	ctx context.Context
+	ApiService ApplicationControlAPI
+	omadacId string
+	siteId string
+	applicationId string
+	start *int64
+	end *int64
+	page *int32
+	pageSize *int32
+}
+
+// Start timestamp, in seconds, such as 1682000000
+func (r ApplicationControlAPIGetSpecificAppInfoV2Request) Start(start int64) ApplicationControlAPIGetSpecificAppInfoV2Request {
+	r.start = &start
+	return r
+}
+
+// End timestamp, in seconds, such as 1682000000
+func (r ApplicationControlAPIGetSpecificAppInfoV2Request) End(end int64) ApplicationControlAPIGetSpecificAppInfoV2Request {
+	r.end = &end
+	return r
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r ApplicationControlAPIGetSpecificAppInfoV2Request) Page(page int32) ApplicationControlAPIGetSpecificAppInfoV2Request {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
+func (r ApplicationControlAPIGetSpecificAppInfoV2Request) PageSize(pageSize int32) ApplicationControlAPIGetSpecificAppInfoV2Request {
+	r.pageSize = &pageSize
+	return r
+}
+
+func (r ApplicationControlAPIGetSpecificAppInfoV2Request) Execute() (*OperationResponseGridVOClientTrafficWithApplicationDetail, *http.Response, error) {
+	return r.ApiService.GetSpecificAppInfoV2Execute(r)
+}
+
+/*
+GetSpecificAppInfoV2 Get client traffic in specific app
+
+Get client traffic in specific app.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param applicationId Application ID
+ @return ApplicationControlAPIGetSpecificAppInfoV2Request
+*/
+func (a *ApplicationControlAPIService) GetSpecificAppInfoV2(ctx context.Context, omadacId string, siteId string, applicationId string) ApplicationControlAPIGetSpecificAppInfoV2Request {
+	return ApplicationControlAPIGetSpecificAppInfoV2Request{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		applicationId: applicationId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseGridVOClientTrafficWithApplicationDetail
+func (a *ApplicationControlAPIService) GetSpecificAppInfoV2Execute(r ApplicationControlAPIGetSpecificAppInfoV2Request) (*OperationResponseGridVOClientTrafficWithApplicationDetail, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseGridVOClientTrafficWithApplicationDetail
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApplicationControlAPIService.GetSpecificAppInfoV2")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/dashboard/specific-app-info/{applicationId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"applicationId"+"}", url.PathEscape(parameterValueToString(r.applicationId, "applicationId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.start == nil {
+		return localVarReturnValue, nil, reportError("start is required and must be specified")
+	}
+	if r.end == nil {
+		return localVarReturnValue, nil, reportError("end is required and must be specified")
+	}
+
+	parameterAddToHeaderOrQuery(localVarQueryParams, "start", r.start, "form", "")
+	parameterAddToHeaderOrQuery(localVarQueryParams, "end", r.end, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApplicationControlAPIGetSpecificClientInfoRequest struct {
 	ctx context.Context
 	ApiService ApplicationControlAPI
@@ -6904,13 +9576,15 @@ func (r ApplicationControlAPIGetSpecificClientInfoRequest) Execute() (*Operation
 /*
 GetSpecificClientInfo Get app traffic in specific client
 
-Get app traffic in specific client.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+Get app traffic in specific client.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param clientMac Client Mac
  @return ApplicationControlAPIGetSpecificClientInfoRequest
+
+Deprecated
 */
 func (a *ApplicationControlAPIService) GetSpecificClientInfo(ctx context.Context, omadacId string, siteId string, clientMac string) ApplicationControlAPIGetSpecificClientInfoRequest {
 	return ApplicationControlAPIGetSpecificClientInfoRequest{
@@ -6924,6 +9598,7 @@ func (a *ApplicationControlAPIService) GetSpecificClientInfo(ctx context.Context
 
 // Execute executes the request
 //  @return OperationResponseListApplicationStatTraffic
+// Deprecated
 func (a *ApplicationControlAPIService) GetSpecificClientInfoExecute(r ApplicationControlAPIGetSpecificClientInfoRequest) (*OperationResponseListApplicationStatTraffic, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -6954,6 +9629,181 @@ func (a *ApplicationControlAPIService) GetSpecificClientInfoExecute(r Applicatio
 
 	parameterAddToHeaderOrQuery(localVarQueryParams, "start", r.start, "form", "")
 	parameterAddToHeaderOrQuery(localVarQueryParams, "end", r.end, "form", "")
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApplicationControlAPIGetSpecificClientInfoV2Request struct {
+	ctx context.Context
+	ApiService ApplicationControlAPI
+	omadacId string
+	siteId string
+	clientMac string
+	start *int64
+	end *int64
+	page *int32
+	pageSize *int32
+}
+
+// Start timestamp, in seconds, such as 1682000000
+func (r ApplicationControlAPIGetSpecificClientInfoV2Request) Start(start int64) ApplicationControlAPIGetSpecificClientInfoV2Request {
+	r.start = &start
+	return r
+}
+
+// End timestamp, in seconds, such as 1682000000
+func (r ApplicationControlAPIGetSpecificClientInfoV2Request) End(end int64) ApplicationControlAPIGetSpecificClientInfoV2Request {
+	r.end = &end
+	return r
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r ApplicationControlAPIGetSpecificClientInfoV2Request) Page(page int32) ApplicationControlAPIGetSpecificClientInfoV2Request {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
+func (r ApplicationControlAPIGetSpecificClientInfoV2Request) PageSize(pageSize int32) ApplicationControlAPIGetSpecificClientInfoV2Request {
+	r.pageSize = &pageSize
+	return r
+}
+
+func (r ApplicationControlAPIGetSpecificClientInfoV2Request) Execute() (*OperationResponseGridVOApplicationStatTraffic, *http.Response, error) {
+	return r.ApiService.GetSpecificClientInfoV2Execute(r)
+}
+
+/*
+GetSpecificClientInfoV2 Get app traffic in specific client
+
+Get app traffic in specific client.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param clientMac Client MAC address, like AA-BB-CC-DD-EE-FF
+ @return ApplicationControlAPIGetSpecificClientInfoV2Request
+*/
+func (a *ApplicationControlAPIService) GetSpecificClientInfoV2(ctx context.Context, omadacId string, siteId string, clientMac string) ApplicationControlAPIGetSpecificClientInfoV2Request {
+	return ApplicationControlAPIGetSpecificClientInfoV2Request{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		clientMac: clientMac,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseGridVOApplicationStatTraffic
+func (a *ApplicationControlAPIService) GetSpecificClientInfoV2Execute(r ApplicationControlAPIGetSpecificClientInfoV2Request) (*OperationResponseGridVOApplicationStatTraffic, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseGridVOApplicationStatTraffic
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApplicationControlAPIService.GetSpecificClientInfoV2")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/dashboard/specific-client-info/{clientMac}"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"clientMac"+"}", url.PathEscape(parameterValueToString(r.clientMac, "clientMac")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.start == nil {
+		return localVarReturnValue, nil, reportError("start is required and must be specified")
+	}
+	if r.end == nil {
+		return localVarReturnValue, nil, reportError("end is required and must be specified")
+	}
+
+	parameterAddToHeaderOrQuery(localVarQueryParams, "start", r.start, "form", "")
+	parameterAddToHeaderOrQuery(localVarQueryParams, "end", r.end, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 

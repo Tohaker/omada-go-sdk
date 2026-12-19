@@ -23,9 +23,11 @@ var _ MappedNullable = &CreateVLANs{}
 type CreateVLANs struct {
 	// Effective device type should be a value as follows: 0: Gateway and Switch; 1: Switch
 	Application *int32 `json:"application,omitempty"`
+	// Legal DHCP Server
 	DhcpGuard *DhcpServersSetting `json:"dhcpGuard,omitempty"`
 	// The switch of DHCP L2 relay
 	DhcpL2RelayEnable *bool `json:"dhcpL2RelayEnable,omitempty"`
+	// Legal DHCPv6 Server
 	Dhcpv6Guard *Dhcpv6ServersSetting `json:"dhcpv6Guard,omitempty"`
 	// Enable IGMP snooping
 	IgmpSnoopEnable bool `json:"igmpSnoopEnable"`

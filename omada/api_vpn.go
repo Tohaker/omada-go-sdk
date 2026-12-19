@@ -26,126 +26,184 @@ type VPNAPI interface {
 	/*
 	BatchDeleteVpn Batch delete VPN
 
-	Batch delete VPN.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+	Batch delete VPN, including VPN Server, VPN Client, site-to-site VPN.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return VPNAPIBatchDeleteVpnRequest
+
+	Deprecated
 	*/
 	BatchDeleteVpn(ctx context.Context, omadacId string, siteId string) VPNAPIBatchDeleteVpnRequest
 
 	// BatchDeleteVpnExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	BatchDeleteVpnExecute(r VPNAPIBatchDeleteVpnRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	BatchDeleteVpnUser Batch delete VPN user
 
-	Batch delete VPN user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+	Batch delete VPN user.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return VPNAPIBatchDeleteVpnUserRequest
+
+	Deprecated
 	*/
 	BatchDeleteVpnUser(ctx context.Context, omadacId string, siteId string) VPNAPIBatchDeleteVpnUserRequest
 
 	// BatchDeleteVpnUserExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	BatchDeleteVpnUserExecute(r VPNAPIBatchDeleteVpnUserRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	BatchDeleteVpnUserV2 Batch delete VPN user V2
+
+	Batch delete VPN user V2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return VPNAPIBatchDeleteVpnUserV2Request
+	*/
+	BatchDeleteVpnUserV2(ctx context.Context, omadacId string, siteId string) VPNAPIBatchDeleteVpnUserV2Request
+
+	// BatchDeleteVpnUserV2Execute executes the request
+	//  @return OperationResponseWithoutResult
+	BatchDeleteVpnUserV2Execute(r VPNAPIBatchDeleteVpnUserV2Request) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	BatchDeleteVpnV2 Batch delete VPN V2
+
+	Batch delete VPN V2, including VPN Server, VPN Client, site-to-site VPN.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return VPNAPIBatchDeleteVpnV2Request
+	*/
+	BatchDeleteVpnV2(ctx context.Context, omadacId string, siteId string) VPNAPIBatchDeleteVpnV2Request
+
+	// BatchDeleteVpnV2Execute executes the request
+	//  @return OperationResponseWithoutResult
+	BatchDeleteVpnV2Execute(r VPNAPIBatchDeleteVpnV2Request) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	CheckUsedInVpns Check used function for multiple VPN items
 
-	Check used function for multiple VPN items.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Check used function for multiple VPN items.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return VPNAPICheckUsedInVpnsRequest
+
+	Deprecated
 	*/
 	CheckUsedInVpns(ctx context.Context, omadacId string, siteId string) VPNAPICheckUsedInVpnsRequest
 
 	// CheckUsedInVpnsExecute executes the request
 	//  @return OperationResponseVpnListUsedFunctionOpenApiVO
+	// Deprecated
 	CheckUsedInVpnsExecute(r VPNAPICheckUsedInVpnsRequest) (*OperationResponseVpnListUsedFunctionOpenApiVO, *http.Response, error)
 
 	/*
 	CheckUsedVpn Check used function for single VPN item
 
-	Check used function for single VPN item.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Check used function for single VPN item.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param vpnId VPN ID
 	@return VPNAPICheckUsedVpnRequest
+
+	Deprecated
 	*/
 	CheckUsedVpn(ctx context.Context, omadacId string, siteId string, vpnId string) VPNAPICheckUsedVpnRequest
 
 	// CheckUsedVpnExecute executes the request
 	//  @return OperationResponseFunctionOpenApiVO
+	// Deprecated
 	CheckUsedVpnExecute(r VPNAPICheckUsedVpnRequest) (*OperationResponseFunctionOpenApiVO, *http.Response, error)
 
 	/*
 	CheckValueAvailable Check whether vpn value is available
 
-	Check whether vpn value is available.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Check whether vpn value is available.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return VPNAPICheckValueAvailableRequest
+
+	Deprecated
 	*/
 	CheckValueAvailable(ctx context.Context, omadacId string, siteId string) VPNAPICheckValueAvailableRequest
 
 	// CheckValueAvailableExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	CheckValueAvailableExecute(r VPNAPICheckValueAvailableRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	CreateClientToSiteVpnClient Create client-to-site VPN client
+	CheckVpnUsed Check used function for single VPN item
 
-	Create client-to-site VPN client. This interface has been deprecated. Please use the following interfaces instead: Create client-to-site VPN client V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
+	Check used function for single VPN item.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@return VPNAPICreateClientToSiteVpnClientRequest
-
-	Deprecated
+	@param vpnId VPN ID
+	@return VPNAPICheckVpnUsedRequest
 	*/
-	CreateClientToSiteVpnClient(ctx context.Context, omadacId string, siteId string) VPNAPICreateClientToSiteVpnClientRequest
+	CheckVpnUsed(ctx context.Context, omadacId string, siteId string, vpnId string) VPNAPICheckVpnUsedRequest
 
-	// CreateClientToSiteVpnClientExecute executes the request
-	//  @return OperationResponseWithoutResult
-	// Deprecated
-	CreateClientToSiteVpnClientExecute(r VPNAPICreateClientToSiteVpnClientRequest) (*OperationResponseWithoutResult, *http.Response, error)
+	// CheckVpnUsedExecute executes the request
+	//  @return OperationResponseFunctionOpenApiVO
+	CheckVpnUsedExecute(r VPNAPICheckVpnUsedRequest) (*OperationResponseFunctionOpenApiVO, *http.Response, error)
 
 	/*
-	CreateClientToSiteVpnServer Create client-to-site VPN server
+	CheckVpnValueAvailable Check whether VPN value is available
 
-	Create client-to-site VPN server. This interface has been deprecated. Please use the following interfaces instead: Create client-to-site VPN server V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
+	Check whether VPN value is available.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@return VPNAPICreateClientToSiteVpnServerRequest
-
-	Deprecated
+	@return VPNAPICheckVpnValueAvailableRequest
 	*/
-	CreateClientToSiteVpnServer(ctx context.Context, omadacId string, siteId string) VPNAPICreateClientToSiteVpnServerRequest
+	CheckVpnValueAvailable(ctx context.Context, omadacId string, siteId string) VPNAPICheckVpnValueAvailableRequest
 
-	// CreateClientToSiteVpnServerExecute executes the request
+	// CheckVpnValueAvailableExecute executes the request
 	//  @return OperationResponseWithoutResult
-	// Deprecated
-	CreateClientToSiteVpnServerExecute(r VPNAPICreateClientToSiteVpnServerRequest) (*OperationResponseWithoutResult, *http.Response, error)
+	CheckVpnValueAvailableExecute(r VPNAPICheckVpnValueAvailableRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	CheckVpnsUsed Check used function for multiple VPN items
+
+	Check used function for multiple VPN items.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return VPNAPICheckVpnsUsedRequest
+	*/
+	CheckVpnsUsed(ctx context.Context, omadacId string, siteId string) VPNAPICheckVpnsUsedRequest
+
+	// CheckVpnsUsedExecute executes the request
+	//  @return OperationResponseVpnListUsedFunctionOpenApiVO
+	CheckVpnsUsedExecute(r VPNAPICheckVpnsUsedRequest) (*OperationResponseVpnListUsedFunctionOpenApiVO, *http.Response, error)
 
 	/*
 	CreateIpsecFailover Create IPsec failover
 
-	Create IPsec failover. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by manual or Modify site-to-site VPN by manual. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35718  -  The device does not support configuring the VPN IPsec failover.
+	Create IPsec failover. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by manual or Modify site-to-site VPN by manual. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35718  -  The device does not support configuring the VPN IPsec failover.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -164,109 +222,147 @@ type VPNAPI interface {
 	/*
 	CreateS2SAutoVpn Create site-to-site VPN by auto
 
-	Create site-to-site VPN by auto.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
+	Create site-to-site VPN by auto.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return VPNAPICreateS2SAutoVpnRequest
+
+	Deprecated
 	*/
 	CreateS2SAutoVpn(ctx context.Context, omadacId string, siteId string) VPNAPICreateS2SAutoVpnRequest
 
 	// CreateS2SAutoVpnExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	CreateS2SAutoVpnExecute(r VPNAPICreateS2SAutoVpnRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	CreateS2SAutoVpnByVersionHeader Create site-to-site VPN by auto V2
+
+	Create site-to-site VPN by auto. The request must carry the api-version header set to v2. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return VPNAPICreateS2SAutoVpnByVersionHeaderRequest
+	*/
+	CreateS2SAutoVpnByVersionHeader(ctx context.Context, omadacId string, siteId string) VPNAPICreateS2SAutoVpnByVersionHeaderRequest
+
+	// CreateS2SAutoVpnByVersionHeaderExecute executes the request
+	//  @return OperationResponseWithoutResult
+	CreateS2SAutoVpnByVersionHeaderExecute(r VPNAPICreateS2SAutoVpnByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	CreateS2SManualVpn Create site-to-site VPN by manual
 
-	Create site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
+	Create site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return VPNAPICreateS2SManualVpnRequest
+
+	Deprecated
 	*/
 	CreateS2SManualVpn(ctx context.Context, omadacId string, siteId string) VPNAPICreateS2SManualVpnRequest
 
 	// CreateS2SManualVpnExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	CreateS2SManualVpnExecute(r VPNAPICreateS2SManualVpnRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	CreateSiteToSiteVpn Create site-to-site VPN
+	CreateS2SManualVpnByVersionHeader Create site-to-site VPN by manual V2
 
-	Create site-to-site VPN. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by auto or Create site-to-site VPN by manual. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
+	Create site-to-site VPN by manual. The request must carry the api-version header set to v2. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@return VPNAPICreateSiteToSiteVpnRequest
-
-	Deprecated
+	@return VPNAPICreateS2SManualVpnByVersionHeaderRequest
 	*/
-	CreateSiteToSiteVpn(ctx context.Context, omadacId string, siteId string) VPNAPICreateSiteToSiteVpnRequest
+	CreateS2SManualVpnByVersionHeader(ctx context.Context, omadacId string, siteId string) VPNAPICreateS2SManualVpnByVersionHeaderRequest
 
-	// CreateSiteToSiteVpnExecute executes the request
+	// CreateS2SManualVpnByVersionHeaderExecute executes the request
 	//  @return OperationResponseWithoutResult
-	// Deprecated
-	CreateSiteToSiteVpnExecute(r VPNAPICreateSiteToSiteVpnRequest) (*OperationResponseWithoutResult, *http.Response, error)
+	CreateS2SManualVpnByVersionHeaderExecute(r VPNAPICreateS2SManualVpnByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	CreateVpnClient Create client-to-site VPN client V2
 
-	Create client-to-site VPN client.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
+	Create client-to-site VPN client.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return VPNAPICreateVpnClientRequest
+
+	Deprecated
 	*/
 	CreateVpnClient(ctx context.Context, omadacId string, siteId string) VPNAPICreateVpnClientRequest
 
 	// CreateVpnClientExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	CreateVpnClientExecute(r VPNAPICreateVpnClientRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	CreateVpnClientByVersionHeader Create client-to-site VPN client V2
+
+	Create client-to-site VPN client. The request must carry the api-version header set to v2. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return VPNAPICreateVpnClientByVersionHeaderRequest
+	*/
+	CreateVpnClientByVersionHeader(ctx context.Context, omadacId string, siteId string) VPNAPICreateVpnClientByVersionHeaderRequest
+
+	// CreateVpnClientByVersionHeaderExecute executes the request
+	//  @return OperationResponseWithoutResult
+	CreateVpnClientByVersionHeaderExecute(r VPNAPICreateVpnClientByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	CreateVpnServer Create client-to-site VPN server V2
 
-	Create client-to-site VPN server V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
+	Create client-to-site VPN server V2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return VPNAPICreateVpnServerRequest
+
+	Deprecated
 	*/
 	CreateVpnServer(ctx context.Context, omadacId string, siteId string) VPNAPICreateVpnServerRequest
 
 	// CreateVpnServerExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	CreateVpnServerExecute(r VPNAPICreateVpnServerRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	CreateVpnUser Create VPN user
+	CreateVpnServerByVersionHeader Create client-to-site VPN server V2
 
-	Create VPN user. This interface has been deprecated. Please use the following interface instead: Create VPN user V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Create client-to-site VPN server. The request must carry the api-version header set to v2. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@return VPNAPICreateVpnUserRequest
-
-	Deprecated
+	@return VPNAPICreateVpnServerByVersionHeaderRequest
 	*/
-	CreateVpnUser(ctx context.Context, omadacId string, siteId string) VPNAPICreateVpnUserRequest
+	CreateVpnServerByVersionHeader(ctx context.Context, omadacId string, siteId string) VPNAPICreateVpnServerByVersionHeaderRequest
 
-	// CreateVpnUserExecute executes the request
+	// CreateVpnServerByVersionHeaderExecute executes the request
 	//  @return OperationResponseWithoutResult
-	// Deprecated
-	CreateVpnUserExecute(r VPNAPICreateVpnUserRequest) (*OperationResponseWithoutResult, *http.Response, error)
+	CreateVpnServerByVersionHeaderExecute(r VPNAPICreateVpnServerByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	CreateVpnUserV2 Create VPN user V2
 
-	Create VPN user. This interface has been deprecated. Please use the following interfaces instead: Create VPN user V3. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34601  -  Invalid IP address.<br/>-34602  -  This VPN policy does not exist.<br/>-34609  -  This VPN user already exists. Please add a VPN user with a different username.<br/>-34654  -  Missing parameters.<br/>-35702  -  VPN user configuration requires VPN server configuration.<br/>-35716  -  The device does not support configuring local IP addresses for VPN users.<br/>-35717  -  This device does not support configuring OpenVPN users.<br/>-35719  -  The device does not support configuring VPN users.
+	Create VPN user.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34601  -  Invalid IP address.<br/>-34602  -  This VPN policy does not exist.<br/>-34609  -  This VPN user already exists. Please add a VPN user with a different username.<br/>-34654  -  Missing parameters.<br/>-35702  -  VPN user configuration requires VPN server configuration.<br/>-35716  -  The device does not support configuring local IP address for VPN user.<br/>-35717  -  This device does not support configuring OpenVPN users.<br/>-35719  -  The device does not support configuring VPN users.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -283,25 +379,47 @@ type VPNAPI interface {
 	CreateVpnUserV2Execute(r VPNAPICreateVpnUserV2Request) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
+	CreateVpnUserV2ByVersionHeader Create VPN user V2
+
+	Create VPN user. The request must carry the api-version header set to v2. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34601  -  Invalid IP address.<br/>-34602  -  This VPN policy does not exist.<br/>-34609  -  This VPN user already exists. Please add a VPN user with a different username.<br/>-34654  -  Missing parameters.<br/>-35702  -  VPN user configuration requires VPN server configuration.<br/>-35716  -  The device does not support configuring local IP address for VPN user.<br/>-35717  -  This device does not support configuring OpenVPN users.<br/>-35719  -  The device does not support configuring VPN users.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return VPNAPICreateVpnUserV2ByVersionHeaderRequest
+
+	Deprecated
+	*/
+	CreateVpnUserV2ByVersionHeader(ctx context.Context, omadacId string, siteId string) VPNAPICreateVpnUserV2ByVersionHeaderRequest
+
+	// CreateVpnUserV2ByVersionHeaderExecute executes the request
+	//  @return OperationResponseWithoutResult
+	// Deprecated
+	CreateVpnUserV2ByVersionHeaderExecute(r VPNAPICreateVpnUserV2ByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
 	CreateVpnUserV3 Create VPN user V3
 
-	Create VPN user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34601  -  Invalid IP address.<br/>-34602  -  This VPN policy does not exist.<br/>-34609  -  This VPN user already exists. Please add a VPN user with a different username.<br/>-34654  -  Missing parameters.<br/>-35702  -  VPN user configuration requires VPN server configuration.<br/>-35716  -  The device does not support configuring local IP addresses for VPN users.<br/>-35717  -  This device does not support configuring OpenVPN users.<br/>-35719  -  The device does not support configuring VPN users.
+	Create VPN user.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34601  -  Invalid IP address.<br/>-34602  -  This VPN policy does not exist.<br/>-34609  -  This VPN user already exists. Please add a VPN user with a different username.<br/>-34654  -  Missing parameters.<br/>-35702  -  VPN user configuration requires VPN server configuration.<br/>-35716  -  The device does not support configuring local IP address for VPN user.<br/>-35717  -  This device does not support configuring OpenVPN users.<br/>-35719  -  The device does not support configuring VPN users.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return VPNAPICreateVpnUserV3Request
+
+	Deprecated
 	*/
 	CreateVpnUserV3(ctx context.Context, omadacId string, siteId string) VPNAPICreateVpnUserV3Request
 
 	// CreateVpnUserV3Execute executes the request
 	//  @return OperationResponseVpnUserBriefVO
+	// Deprecated
 	CreateVpnUserV3Execute(r VPNAPICreateVpnUserV3Request) (*OperationResponseVpnUserBriefVO, *http.Response, error)
 
 	/*
 	DeleteClientToSiteVpnClient Delete client-to-site VPN client
 
-	Delete client-to-site VPN client. This interface has been deprecated. Please use the following interfaces instead: Delete VPN V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34682  -  This VPN entry has been used by Static Route, and thus it cannot be deleted.<br/>-34683  -  This VPN entry has been used by Policy Routing, and thus it cannot be deleted.<br/>-34684  -  This VPN entry has been used by Static Route and Policy Routing, and thus it cannot be deleted.<br/>-35706  -  This VPN entry has been used by Gateway ACL, and thus it cannot be deleted.
+	Delete client-to-site VPN client.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34682  -  This VPN entry has been used by Static Route, and thus it cannot be deleted.<br/>-34683  -  This VPN entry has been used by Policy Routing, and thus it cannot be deleted.<br/>-34684  -  This VPN entry has been used by Static Route and Policy Routing, and thus it cannot be deleted.<br/>-35706  -  This VPN entry has been used by Gateway ACL, and thus it cannot be deleted.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -321,7 +439,7 @@ type VPNAPI interface {
 	/*
 	DeleteClientToSiteVpnServer Delete client-to-site VPN server
 
-	Delete client-to-site VPN server. This interface has been deprecated. Please use the following interfaces instead: Delete VPN V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+	Delete client-to-site VPN server.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -341,7 +459,7 @@ type VPNAPI interface {
 	/*
 	DeleteIpsecFailover Delete IPsec failover
 
-	Delete IPsec failover. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+	Delete IPsec failover. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -361,7 +479,7 @@ type VPNAPI interface {
 	/*
 	DeleteSiteToSiteVpn Delete site-to-site VPN
 
-	Delete site-to-site VPN. This interface has been deprecated. Please use the following interfaces instead: Delete VPN V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+	Delete site-to-site VPN.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -379,29 +497,9 @@ type VPNAPI interface {
 	DeleteSiteToSiteVpnExecute(r VPNAPIDeleteSiteToSiteVpnRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	DeleteVpn Delete VPN
-
-	Delete VPN. This interface has been deprecated. Please use the following interfaces instead: Delete VPN V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param omadacId Omada ID
-	@param siteId Site ID
-	@param vpnId VPN ID
-	@return VPNAPIDeleteVpnRequest
-
-	Deprecated
-	*/
-	DeleteVpn(ctx context.Context, omadacId string, siteId string, vpnId string) VPNAPIDeleteVpnRequest
-
-	// DeleteVpnExecute executes the request
-	//  @return OperationResponseWithoutResult
-	// Deprecated
-	DeleteVpnExecute(r VPNAPIDeleteVpnRequest) (*OperationResponseWithoutResult, *http.Response, error)
-
-	/*
 	DeleteVpnUser Delete VPN user
 
-	Delete VPN user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Delete VPN user.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -418,24 +516,44 @@ type VPNAPI interface {
 	/*
 	DeleteVpnV2 Delete VPN V2
 
-	Delete VPN V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+	Delete VPN V2, including VPN Server, VPN Client, site-to-site VPN .<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param vpnId VPN ID
 	@return VPNAPIDeleteVpnV2Request
+
+	Deprecated
 	*/
 	DeleteVpnV2(ctx context.Context, omadacId string, siteId string, vpnId string) VPNAPIDeleteVpnV2Request
 
 	// DeleteVpnV2Execute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	DeleteVpnV2Execute(r VPNAPIDeleteVpnV2Request) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	DeleteVpnV2ByVersionHeader Delete VPN V2
+
+	Delete VPN, including VPN Server, VPN Client, site-to-site VPN. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param vpnId VPN ID
+	@return VPNAPIDeleteVpnV2ByVersionHeaderRequest
+	*/
+	DeleteVpnV2ByVersionHeader(ctx context.Context, omadacId string, siteId string, vpnId string) VPNAPIDeleteVpnV2ByVersionHeaderRequest
+
+	// DeleteVpnV2ByVersionHeaderExecute executes the request
+	//  @return OperationResponseWithoutResult
+	DeleteVpnV2ByVersionHeaderExecute(r VPNAPIDeleteVpnV2ByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	DisconnectSslVpnTunnel Disconnect SSL VPN tunnel
 
-	Disconnect SSL VPN tunnel by VPN ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+	Disconnect SSL VPN tunnel by VPN ID.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -452,24 +570,44 @@ type VPNAPI interface {
 	/*
 	DownloadVpnCertificate Download Open VPN or SSL VPN certificate
 
-	Download Open VPN or SSL VPN certificate. Filename is a UTF-8 string encoded by URL Encoder.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34606  -  No gateway in this site.<br/>-34607  -  Failed to get the VPN certificate.<br/>-34624  -  Failed to get any response from the gateway.<br/>-34685  -  It takes about 5 minutes to generate the file, please export it later.
+	Download Open VPN or SSL VPN certificate. Filename is a UTF-8 string encoded by URL Encoder.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34606  -  No gateway in this site.<br/>-34607  -  Failed to get the VPN certificate.<br/>-34624  -  Failed to get any response from the gateway.<br/>-34685  -  It takes about 5 minutes to generate the file, please export it later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param vpnId VPN ID
 	@return VPNAPIDownloadVpnCertificateRequest
+
+	Deprecated
 	*/
 	DownloadVpnCertificate(ctx context.Context, omadacId string, siteId string, vpnId string) VPNAPIDownloadVpnCertificateRequest
 
 	// DownloadVpnCertificateExecute executes the request
 	//  @return OperationResponse
+	// Deprecated
 	DownloadVpnCertificateExecute(r VPNAPIDownloadVpnCertificateRequest) (*OperationResponse, *http.Response, error)
+
+	/*
+	DownloadVpnCertificateV2 Download open VPN or SSL VPN certificate
+
+	Download Open VPN or SSL VPN certificate. Filename is a UTF-8 string encoded by URL Encoder. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34606  -  No gateway in this site.<br/>-34607  -  Failed to get the VPN certificate.<br/>-34624  -  Failed to get any response from the gateway.<br/>-34685  -  It takes about 5 minutes to generate the file, please export it later.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param vpnId VPN ID
+	@return VPNAPIDownloadVpnCertificateV2Request
+	*/
+	DownloadVpnCertificateV2(ctx context.Context, omadacId string, siteId string, vpnId string) VPNAPIDownloadVpnCertificateV2Request
+
+	// DownloadVpnCertificateV2Execute executes the request
+	//  @return OperationResponse
+	DownloadVpnCertificateV2Execute(r VPNAPIDownloadVpnCertificateV2Request) (*OperationResponse, *http.Response, error)
 
 	/*
 	GetAllVpnList Get All VPN list
 
-	Get All VPN list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Server summary list and Get client-to-site VPN server detail info;Get VPN Client summary list and Get client-to-site VPN client detail info;Get VPN Site to Site summary list and Get site-to-site VPN detail info. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get All VPN list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Server summary list and Get client-to-site VPN server detail info;Get VPN Client summary list and Get client-to-site VPN client detail info;Get VPN Site to Site summary list and Get site-to-site VPN detail info. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -488,82 +626,44 @@ type VPNAPI interface {
 	/*
 	GetBriefVpnUserByServerIdList Get brief VPN user list by VPN server ID without page
 
-	Get brief VPN user list by VPN server ID without page.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get brief VPN user list by VPN server ID without page.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param serverId VPN server ID
 	@return VPNAPIGetBriefVpnUserByServerIdListRequest
+
+	Deprecated
 	*/
 	GetBriefVpnUserByServerIdList(ctx context.Context, omadacId string, siteId string, serverId string) VPNAPIGetBriefVpnUserByServerIdListRequest
 
 	// GetBriefVpnUserByServerIdListExecute executes the request
 	//  @return OperationResponseListVpnUserBriefVO
+	// Deprecated
 	GetBriefVpnUserByServerIdListExecute(r VPNAPIGetBriefVpnUserByServerIdListRequest) (*OperationResponseListVpnUserBriefVO, *http.Response, error)
 
 	/*
-	GetClientToSiteVpnClientList Get client-to-site VPN client list
+	GetBriefVpnUsersByServerId Get brief VPN user list by VPN server ID without page
 
-	Get client-to-site VPN client list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Client summary list and Get client-to-site VPN client detail info. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param omadacId Omada ID
-	@param siteId Site ID
-	@return VPNAPIGetClientToSiteVpnClientListRequest
-
-	Deprecated
-	*/
-	GetClientToSiteVpnClientList(ctx context.Context, omadacId string, siteId string) VPNAPIGetClientToSiteVpnClientListRequest
-
-	// GetClientToSiteVpnClientListExecute executes the request
-	//  @return OperationResponseVpnOpenApiGridVOClientToSiteVpnClient
-	// Deprecated
-	GetClientToSiteVpnClientListExecute(r VPNAPIGetClientToSiteVpnClientListRequest) (*OperationResponseVpnOpenApiGridVOClientToSiteVpnClient, *http.Response, error)
-
-	/*
-	GetClientToSiteVpnServerInfo Get client-to-site VPN server info
-
-	Get client-to-site VPN server info. This interface has been deprecated. Please use the following interfaces instead: Get VPN Server summary list and Get client-to-site VPN server detail info. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get brief VPN user list by VPN server ID without page.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param vpnId VPN ID
-	@return VPNAPIGetClientToSiteVpnServerInfoRequest
-
-	Deprecated
+	@param serverId VPN server ID
+	@return VPNAPIGetBriefVpnUsersByServerIdRequest
 	*/
-	GetClientToSiteVpnServerInfo(ctx context.Context, omadacId string, siteId string, vpnId string) VPNAPIGetClientToSiteVpnServerInfoRequest
+	GetBriefVpnUsersByServerId(ctx context.Context, omadacId string, siteId string, serverId string) VPNAPIGetBriefVpnUsersByServerIdRequest
 
-	// GetClientToSiteVpnServerInfoExecute executes the request
-	//  @return OperationResponseClientToSiteVpnServer
-	// Deprecated
-	GetClientToSiteVpnServerInfoExecute(r VPNAPIGetClientToSiteVpnServerInfoRequest) (*OperationResponseClientToSiteVpnServer, *http.Response, error)
-
-	/*
-	GetClientToSiteVpnServerList Get client-to-site VPN server list
-
-	Get client-to-site VPN server list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Server summary list and Get client-to-site VPN server detail info. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param omadacId Omada ID
-	@param siteId Site ID
-	@return VPNAPIGetClientToSiteVpnServerListRequest
-
-	Deprecated
-	*/
-	GetClientToSiteVpnServerList(ctx context.Context, omadacId string, siteId string) VPNAPIGetClientToSiteVpnServerListRequest
-
-	// GetClientToSiteVpnServerListExecute executes the request
-	//  @return OperationResponseVpnOpenApiGridVOClientToSiteVpnServer
-	// Deprecated
-	GetClientToSiteVpnServerListExecute(r VPNAPIGetClientToSiteVpnServerListRequest) (*OperationResponseVpnOpenApiGridVOClientToSiteVpnServer, *http.Response, error)
+	// GetBriefVpnUsersByServerIdExecute executes the request
+	//  @return OperationResponseListVpnUserBriefVO
+	GetBriefVpnUsersByServerIdExecute(r VPNAPIGetBriefVpnUsersByServerIdRequest) (*OperationResponseListVpnUserBriefVO, *http.Response, error)
 
 	/*
 	GetClientToSiteVpnServerUserList Get user list for client-to-site VPN server
 
-	Get user list for client-to-site VPN server.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get user list for client-to-site VPN server.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -578,9 +678,25 @@ type VPNAPI interface {
 	GetClientToSiteVpnServerUserListExecute(r VPNAPIGetClientToSiteVpnServerUserListRequest) (*OperationResponseListVpnUserResponse, *http.Response, error)
 
 	/*
+	GetDefaultVpnValue Query default value for VPN
+
+	Get default value for VPN.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return VPNAPIGetDefaultVpnValueRequest
+	*/
+	GetDefaultVpnValue(ctx context.Context, omadacId string, siteId string) VPNAPIGetDefaultVpnValueRequest
+
+	// GetDefaultVpnValueExecute executes the request
+	//  @return OperationResponseVpnDefaultValueRespVO
+	GetDefaultVpnValueExecute(r VPNAPIGetDefaultVpnValueRequest) (*OperationResponseVpnDefaultValueRespVO, *http.Response, error)
+
+	/*
 	GetGridIpsecFailover Get IPsec failover list
 
-	Get IPsec failover list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Site to Site summary list and Get site-to-site VPN detail info. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get IPsec failover list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Site to Site summary list and Get site-to-site VPN detail info. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -599,129 +715,147 @@ type VPNAPI interface {
 	/*
 	GetGridVpnClientV2 Get VPN Client summary list
 
-	Get VPN Client summary list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get VPN Client summary list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return VPNAPIGetGridVpnClientV2Request
+
+	Deprecated
 	*/
 	GetGridVpnClientV2(ctx context.Context, omadacId string, siteId string) VPNAPIGetGridVpnClientV2Request
 
 	// GetGridVpnClientV2Execute executes the request
 	//  @return OperationResponseVpnSummaryOpenApiGridVOVpnSummaryVO
+	// Deprecated
 	GetGridVpnClientV2Execute(r VPNAPIGetGridVpnClientV2Request) (*OperationResponseVpnSummaryOpenApiGridVOVpnSummaryVO, *http.Response, error)
+
+	/*
+	GetGridVpnClientV2ByVersionHeader Get VPN client summary list V2
+
+	Get VPN Client summary list. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return VPNAPIGetGridVpnClientV2ByVersionHeaderRequest
+	*/
+	GetGridVpnClientV2ByVersionHeader(ctx context.Context, omadacId string, siteId string) VPNAPIGetGridVpnClientV2ByVersionHeaderRequest
+
+	// GetGridVpnClientV2ByVersionHeaderExecute executes the request
+	//  @return OperationResponseVpnSummaryOpenApiGridVOVpnSummaryVO
+	GetGridVpnClientV2ByVersionHeaderExecute(r VPNAPIGetGridVpnClientV2ByVersionHeaderRequest) (*OperationResponseVpnSummaryOpenApiGridVOVpnSummaryVO, *http.Response, error)
 
 	/*
 	GetGridVpnS2SV2 Get VPN Site to Site summary list
 
-	Get VPN Site to Site summary list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get VPN Site to Site summary list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return VPNAPIGetGridVpnS2SV2Request
+
+	Deprecated
 	*/
 	GetGridVpnS2SV2(ctx context.Context, omadacId string, siteId string) VPNAPIGetGridVpnS2SV2Request
 
 	// GetGridVpnS2SV2Execute executes the request
 	//  @return OperationResponseVpnSummaryOpenApiGridVOVpnSummaryVO
+	// Deprecated
 	GetGridVpnS2SV2Execute(r VPNAPIGetGridVpnS2SV2Request) (*OperationResponseVpnSummaryOpenApiGridVOVpnSummaryVO, *http.Response, error)
+
+	/*
+	GetGridVpnS2SV2ByVersionHeader Get VPN site to site summary list V2
+
+	Get VPN Site to Site summary list. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return VPNAPIGetGridVpnS2SV2ByVersionHeaderRequest
+	*/
+	GetGridVpnS2SV2ByVersionHeader(ctx context.Context, omadacId string, siteId string) VPNAPIGetGridVpnS2SV2ByVersionHeaderRequest
+
+	// GetGridVpnS2SV2ByVersionHeaderExecute executes the request
+	//  @return OperationResponseVpnSummaryOpenApiGridVOVpnSummaryVO
+	GetGridVpnS2SV2ByVersionHeaderExecute(r VPNAPIGetGridVpnS2SV2ByVersionHeaderRequest) (*OperationResponseVpnSummaryOpenApiGridVOVpnSummaryVO, *http.Response, error)
 
 	/*
 	GetGridVpnServerV2 Get VPN Server summary list
 
-	Get VPN Server summary list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get VPN Server summary list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return VPNAPIGetGridVpnServerV2Request
+
+	Deprecated
 	*/
 	GetGridVpnServerV2(ctx context.Context, omadacId string, siteId string) VPNAPIGetGridVpnServerV2Request
 
 	// GetGridVpnServerV2Execute executes the request
 	//  @return OperationResponseVpnSummaryOpenApiGridVOVpnSummaryVO
+	// Deprecated
 	GetGridVpnServerV2Execute(r VPNAPIGetGridVpnServerV2Request) (*OperationResponseVpnSummaryOpenApiGridVOVpnSummaryVO, *http.Response, error)
 
 	/*
-	GetGridVpnUser Get VPN user list
+	GetGridVpnServerV2ByVersionHeader Get VPN server summary list V2
 
-	Get VPN user list. This interface has been deprecated. Please use the following interfaces instead: Get VPN user list V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get VPN Server summary list. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@return VPNAPIGetGridVpnUserRequest
-
-	Deprecated
+	@return VPNAPIGetGridVpnServerV2ByVersionHeaderRequest
 	*/
-	GetGridVpnUser(ctx context.Context, omadacId string, siteId string) VPNAPIGetGridVpnUserRequest
+	GetGridVpnServerV2ByVersionHeader(ctx context.Context, omadacId string, siteId string) VPNAPIGetGridVpnServerV2ByVersionHeaderRequest
 
-	// GetGridVpnUserExecute executes the request
-	//  @return OperationResponseVpnUserOpenApiGridVOVpnUserResponse
-	// Deprecated
-	GetGridVpnUserExecute(r VPNAPIGetGridVpnUserRequest) (*OperationResponseVpnUserOpenApiGridVOVpnUserResponse, *http.Response, error)
+	// GetGridVpnServerV2ByVersionHeaderExecute executes the request
+	//  @return OperationResponseVpnSummaryOpenApiGridVOVpnSummaryVO
+	GetGridVpnServerV2ByVersionHeaderExecute(r VPNAPIGetGridVpnServerV2ByVersionHeaderRequest) (*OperationResponseVpnSummaryOpenApiGridVOVpnSummaryVO, *http.Response, error)
 
 	/*
 	GetGridVpnUserV2 Get VPN user list V2
 
-	Get VPN user list V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get VPN user list V2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return VPNAPIGetGridVpnUserV2Request
+
+	Deprecated
 	*/
 	GetGridVpnUserV2(ctx context.Context, omadacId string, siteId string) VPNAPIGetGridVpnUserV2Request
 
 	// GetGridVpnUserV2Execute executes the request
 	//  @return OperationResponseVpnUserOpenApiGridVOVpnUserInfoVO
+	// Deprecated
 	GetGridVpnUserV2Execute(r VPNAPIGetGridVpnUserV2Request) (*OperationResponseVpnUserOpenApiGridVOVpnUserInfoVO, *http.Response, error)
 
 	/*
-	GetSiteToSiteVpnInfo Get site-to-site VPN info
+	GetGridVpnUserV2ByVersionHeader Get VPN user list V2
 
-	Get site-to-site VPN info. This interface has been deprecated. Please use the following interfaces instead: Get VPN Site to Site summary list and Get site-to-site VPN detail info. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param omadacId Omada ID
-	@param siteId Site ID
-	@param vpnId VPN ID
-	@return VPNAPIGetSiteToSiteVpnInfoRequest
-
-	Deprecated
-	*/
-	GetSiteToSiteVpnInfo(ctx context.Context, omadacId string, siteId string, vpnId string) VPNAPIGetSiteToSiteVpnInfoRequest
-
-	// GetSiteToSiteVpnInfoExecute executes the request
-	//  @return OperationResponseSiteToSiteVpn
-	// Deprecated
-	GetSiteToSiteVpnInfoExecute(r VPNAPIGetSiteToSiteVpnInfoRequest) (*OperationResponseSiteToSiteVpn, *http.Response, error)
-
-	/*
-	GetSiteToSiteVpnList Get site-to-site VPN list
-
-	Get site-to-site VPN list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Site to Site summary list and Get site-to-site VPN detail info. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get VPN user list. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@return VPNAPIGetSiteToSiteVpnListRequest
-
-	Deprecated
+	@return VPNAPIGetGridVpnUserV2ByVersionHeaderRequest
 	*/
-	GetSiteToSiteVpnList(ctx context.Context, omadacId string, siteId string) VPNAPIGetSiteToSiteVpnListRequest
+	GetGridVpnUserV2ByVersionHeader(ctx context.Context, omadacId string, siteId string) VPNAPIGetGridVpnUserV2ByVersionHeaderRequest
 
-	// GetSiteToSiteVpnListExecute executes the request
-	//  @return OperationResponseListSiteToSiteVpn
-	// Deprecated
-	GetSiteToSiteVpnListExecute(r VPNAPIGetSiteToSiteVpnListRequest) (*OperationResponseListSiteToSiteVpn, *http.Response, error)
+	// GetGridVpnUserV2ByVersionHeaderExecute executes the request
+	//  @return OperationResponseVpnUserOpenApiGridVOVpnUserInfoVO
+	GetGridVpnUserV2ByVersionHeaderExecute(r VPNAPIGetGridVpnUserV2ByVersionHeaderRequest) (*OperationResponseVpnUserOpenApiGridVOVpnUserInfoVO, *http.Response, error)
 
 	/*
-	GetSslVpnUserGroupBriefList Get SSL VPN user Group list V2
+	GetSslVpnUserGroupBriefList Get SSL VPN user group list V2
 
-	Get SSL VPN user Group brief information list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get SSL VPN user Group brief information list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -731,13 +865,13 @@ type VPNAPI interface {
 	GetSslVpnUserGroupBriefList(ctx context.Context, omadacId string, siteId string) VPNAPIGetSslVpnUserGroupBriefListRequest
 
 	// GetSslVpnUserGroupBriefListExecute executes the request
-	//  @return OperationResponseSslVpnUserGroupGridVOSslVpnUserGroupBriefVO
-	GetSslVpnUserGroupBriefListExecute(r VPNAPIGetSslVpnUserGroupBriefListRequest) (*OperationResponseSslVpnUserGroupGridVOSslVpnUserGroupBriefVO, *http.Response, error)
+	//  @return OperationResponseSslVpnUserGroupBriefWithoutGridVOSslVpnUserGroupBriefVO
+	GetSslVpnUserGroupBriefListExecute(r VPNAPIGetSslVpnUserGroupBriefListRequest) (*OperationResponseSslVpnUserGroupBriefWithoutGridVOSslVpnUserGroupBriefVO, *http.Response, error)
 
 	/*
 	GetVpnAvailableIpPool Get available IP pools for VPN
 
-	Get available IP pools for VPN.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get available IP pools for VPN.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -753,60 +887,63 @@ type VPNAPI interface {
 	/*
 	GetVpnClientDetailInfo Get client-to-site VPN client detail info
 
-	Get client-to-site VPN client detail information by VPN ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get client-to-site VPN client detail information by VPN ID.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param vpnId VPN ID
 	@return VPNAPIGetVpnClientDetailInfoRequest
+
+	Deprecated
 	*/
 	GetVpnClientDetailInfo(ctx context.Context, omadacId string, siteId string, vpnId string) VPNAPIGetVpnClientDetailInfoRequest
 
 	// GetVpnClientDetailInfoExecute executes the request
 	//  @return OperationResponseVpnClientDetailVO
+	// Deprecated
 	GetVpnClientDetailInfoExecute(r VPNAPIGetVpnClientDetailInfoRequest) (*OperationResponseVpnClientDetailVO, *http.Response, error)
 
 	/*
-	GetVpnClientToSiteClientInfo Get client-to-site VPN client info
+	GetVpnClientDetailInfoByVersionHeader Get client-to-site VPN client detail info V2
 
-	Get client-to-site VPN client info. This interface has been deprecated. Please use the following interfaces instead: Get VPN Client summary list and Get client-to-site VPN client detail info. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get client-to-site VPN client detail information by VPN ID. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param vpnId VPN ID
-	@return VPNAPIGetVpnClientToSiteClientInfoRequest
-
-	Deprecated
+	@return VPNAPIGetVpnClientDetailInfoByVersionHeaderRequest
 	*/
-	GetVpnClientToSiteClientInfo(ctx context.Context, omadacId string, siteId string, vpnId string) VPNAPIGetVpnClientToSiteClientInfoRequest
+	GetVpnClientDetailInfoByVersionHeader(ctx context.Context, omadacId string, siteId string, vpnId string) VPNAPIGetVpnClientDetailInfoByVersionHeaderRequest
 
-	// GetVpnClientToSiteClientInfoExecute executes the request
-	//  @return OperationResponseClientToSiteVpnClient
-	// Deprecated
-	GetVpnClientToSiteClientInfoExecute(r VPNAPIGetVpnClientToSiteClientInfoRequest) (*OperationResponseClientToSiteVpnClient, *http.Response, error)
+	// GetVpnClientDetailInfoByVersionHeaderExecute executes the request
+	//  @return OperationResponseVpnClientDetailVO
+	GetVpnClientDetailInfoByVersionHeaderExecute(r VPNAPIGetVpnClientDetailInfoByVersionHeaderRequest) (*OperationResponseVpnClientDetailVO, *http.Response, error)
 
 	/*
 	GetVpnDefaultValue Get default value for VPN
 
-	Get default value for VPN.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get default value for VPN.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return VPNAPIGetVpnDefaultValueRequest
+
+	Deprecated
 	*/
 	GetVpnDefaultValue(ctx context.Context, omadacId string, siteId string) VPNAPIGetVpnDefaultValueRequest
 
 	// GetVpnDefaultValueExecute executes the request
 	//  @return OperationResponseVpnDefaultValueRespVO
+	// Deprecated
 	GetVpnDefaultValueExecute(r VPNAPIGetVpnDefaultValueRequest) (*OperationResponseVpnDefaultValueRespVO, *http.Response, error)
 
 	/*
-	GetVpnPreSharedKey Generate a random pre-shared key for IPSec
+	GetVpnPreSharedKey Generate a random pre-shared key for IPSEC
 
-	Generate a random pre-shared key for IPSec.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Generate a random pre-shared key for IPSec.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -822,58 +959,118 @@ type VPNAPI interface {
 	/*
 	GetVpnS2SDetailInfo Get site-to-site VPN detail info
 
-	Get site-to-site VPN detail information by VPN ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get site-to-site VPN detail information by VPN ID.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param vpnId VPN ID
 	@return VPNAPIGetVpnS2SDetailInfoRequest
+
+	Deprecated
 	*/
 	GetVpnS2SDetailInfo(ctx context.Context, omadacId string, siteId string, vpnId string) VPNAPIGetVpnS2SDetailInfoRequest
 
 	// GetVpnS2SDetailInfoExecute executes the request
 	//  @return OperationResponseVpnSiteToSiteDetailOpenApiVO
+	// Deprecated
 	GetVpnS2SDetailInfoExecute(r VPNAPIGetVpnS2SDetailInfoRequest) (*OperationResponseVpnSiteToSiteDetailOpenApiVO, *http.Response, error)
+
+	/*
+	GetVpnS2SDetailInfoByVersionHeader Get site-to-site VPN detail info V2
+
+	Get site-to-site VPN detail information by VPN ID. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param vpnId VPN ID
+	@return VPNAPIGetVpnS2SDetailInfoByVersionHeaderRequest
+	*/
+	GetVpnS2SDetailInfoByVersionHeader(ctx context.Context, omadacId string, siteId string, vpnId string) VPNAPIGetVpnS2SDetailInfoByVersionHeaderRequest
+
+	// GetVpnS2SDetailInfoByVersionHeaderExecute executes the request
+	//  @return OperationResponseVpnSiteToSiteDetailOpenApiVO
+	GetVpnS2SDetailInfoByVersionHeaderExecute(r VPNAPIGetVpnS2SDetailInfoByVersionHeaderRequest) (*OperationResponseVpnSiteToSiteDetailOpenApiVO, *http.Response, error)
 
 	/*
 	GetVpnServerDetailInfo Get client-to-site VPN server detail info
 
-	Get client-to-site VPN server detail information by VPN ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get client-to-site VPN server detail information by VPN ID.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param vpnId VPN ID
 	@return VPNAPIGetVpnServerDetailInfoRequest
+
+	Deprecated
 	*/
 	GetVpnServerDetailInfo(ctx context.Context, omadacId string, siteId string, vpnId string) VPNAPIGetVpnServerDetailInfoRequest
 
 	// GetVpnServerDetailInfoExecute executes the request
 	//  @return OperationResponseVpnServerDetailVO
+	// Deprecated
 	GetVpnServerDetailInfoExecute(r VPNAPIGetVpnServerDetailInfoRequest) (*OperationResponseVpnServerDetailVO, *http.Response, error)
+
+	/*
+	GetVpnServerDetailInfoByVersionHeader Get client-to-site VPN server detail info V2
+
+	Get client-to-site VPN server detail information by VPN ID. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param vpnId VPN ID
+	@return VPNAPIGetVpnServerDetailInfoByVersionHeaderRequest
+	*/
+	GetVpnServerDetailInfoByVersionHeader(ctx context.Context, omadacId string, siteId string, vpnId string) VPNAPIGetVpnServerDetailInfoByVersionHeaderRequest
+
+	// GetVpnServerDetailInfoByVersionHeaderExecute executes the request
+	//  @return OperationResponseVpnServerDetailVO
+	GetVpnServerDetailInfoByVersionHeaderExecute(r VPNAPIGetVpnServerDetailInfoByVersionHeaderRequest) (*OperationResponseVpnServerDetailVO, *http.Response, error)
 
 	/*
 	GetVpnServerUserListV3 Get user list by VPN server ID
 
-	Get user list by VPN server ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get user list by VPN server ID.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param vpnId VPN ID
 	@return VPNAPIGetVpnServerUserListV3Request
+
+	Deprecated
 	*/
 	GetVpnServerUserListV3(ctx context.Context, omadacId string, siteId string, vpnId string) VPNAPIGetVpnServerUserListV3Request
 
 	// GetVpnServerUserListV3Execute executes the request
 	//  @return OperationResponseVpnUserServerGridVOVpnUserInfoVO
+	// Deprecated
 	GetVpnServerUserListV3Execute(r VPNAPIGetVpnServerUserListV3Request) (*OperationResponseVpnUserServerGridVOVpnUserInfoVO, *http.Response, error)
+
+	/*
+	GetVpnServerUserListV3ByVersionHeader Get user list by VPN server ID V3
+
+	Get user list by VPN server ID. The request must carry the api-version header set to v3.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param vpnId VPN ID
+	@return VPNAPIGetVpnServerUserListV3ByVersionHeaderRequest
+	*/
+	GetVpnServerUserListV3ByVersionHeader(ctx context.Context, omadacId string, siteId string, vpnId string) VPNAPIGetVpnServerUserListV3ByVersionHeaderRequest
+
+	// GetVpnServerUserListV3ByVersionHeaderExecute executes the request
+	//  @return OperationResponseVpnUserServerGridVOVpnUserInfoVO
+	GetVpnServerUserListV3ByVersionHeaderExecute(r VPNAPIGetVpnServerUserListV3ByVersionHeaderRequest) (*OperationResponseVpnUserServerGridVOVpnUserInfoVO, *http.Response, error)
 
 	/*
 	GetVpnUserList Get VPN user list without page
 
-	Get VPN user list without page.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get VPN user list without page.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -884,45 +1081,83 @@ type VPNAPI interface {
 	GetVpnUserList(ctx context.Context, omadacId string, siteId string, protocol string) VPNAPIGetVpnUserListRequest
 
 	// GetVpnUserListExecute executes the request
-	//  @return OperationResponseVpnUserOpenApiGridVOVpnUserResponse
-	GetVpnUserListExecute(r VPNAPIGetVpnUserListRequest) (*OperationResponseVpnUserOpenApiGridVOVpnUserResponse, *http.Response, error)
+	//  @return OperationResponseVpnUserResponseOpenApiVpnUserResponse
+	GetVpnUserListExecute(r VPNAPIGetVpnUserListRequest) (*OperationResponseVpnUserResponseOpenApiVpnUserResponse, *http.Response, error)
 
 	/*
 	GetVpnUserServerList Get VPN server list for user
 
-	Get VPN server list for user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get VPN server list for user.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return VPNAPIGetVpnUserServerListRequest
+
+	Deprecated
 	*/
 	GetVpnUserServerList(ctx context.Context, omadacId string, siteId string) VPNAPIGetVpnUserServerListRequest
 
 	// GetVpnUserServerListExecute executes the request
 	//  @return OperationResponseListVpnUserServerBriefVO
+	// Deprecated
 	GetVpnUserServerListExecute(r VPNAPIGetVpnUserServerListRequest) (*OperationResponseListVpnUserServerBriefVO, *http.Response, error)
+
+	/*
+	GetVpnUserServers Get VPN server list for user
+
+	Get VPN server list for user.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return VPNAPIGetVpnUserServersRequest
+	*/
+	GetVpnUserServers(ctx context.Context, omadacId string, siteId string) VPNAPIGetVpnUserServersRequest
+
+	// GetVpnUserServersExecute executes the request
+	//  @return OperationResponseListVpnUserServerBriefVO
+	GetVpnUserServersExecute(r VPNAPIGetVpnUserServersRequest) (*OperationResponseListVpnUserServerBriefVO, *http.Response, error)
 
 	/*
 	ListRemoteSite List Remote Site
 
-	List Remote Site.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	List Remote Site. The result is a map where the key is the fixed string data, and the map value is the list of remote sites.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return VPNAPIListRemoteSiteRequest
+
+	Deprecated
 	*/
 	ListRemoteSite(ctx context.Context, omadacId string, siteId string) VPNAPIListRemoteSiteRequest
 
 	// ListRemoteSiteExecute executes the request
-	//  @return OperationResponseMapStringObject
-	ListRemoteSiteExecute(r VPNAPIListRemoteSiteRequest) (*OperationResponseMapStringObject, *http.Response, error)
+	//  @return OperationResponseRemoteSitesMap
+	// Deprecated
+	ListRemoteSiteExecute(r VPNAPIListRemoteSiteRequest) (*OperationResponseRemoteSitesMap, *http.Response, error)
+
+	/*
+	ListRemoteSites List remote site
+
+	List Remote Site. The result is a map where the key is the fixed string data, and the map value is the list of remote sites.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return VPNAPIListRemoteSitesRequest
+	*/
+	ListRemoteSites(ctx context.Context, omadacId string, siteId string) VPNAPIListRemoteSitesRequest
+
+	// ListRemoteSitesExecute executes the request
+	//  @return OperationResponseRemoteSitesMap
+	ListRemoteSitesExecute(r VPNAPIListRemoteSitesRequest) (*OperationResponseRemoteSitesMap, *http.Response, error)
 
 	/*
 	LockSslVpnTunnel Lock SSL VPN tunnel
 
-	Lock SSL VPN tunnel by VPN ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+	Lock SSL VPN tunnel by VPN ID.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -939,7 +1174,7 @@ type VPNAPI interface {
 	/*
 	ModifyClientStatus Modify VPN status
 
-	Modify VPN status.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
+	Modify VPN status.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -954,49 +1189,9 @@ type VPNAPI interface {
 	ModifyClientStatusExecute(r VPNAPIModifyClientStatusRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	ModifyClientToSiteVpnClient Modify client-to-site VPN client
-
-	Modify client-to-site VPN client. This interface has been deprecated. Please use the following interfaces instead: Modify client-to-site VPN client V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34679  -  This VPN entry has been used by Static Route, and thus the VPN type cannot be changed.<br/>-34680  -  This VPN entry has been used by Policy Routing, and thus the VPN type cannot be changed.<br/>-34681  -  This VPN entry has been used by Static Route and Policy Routing, and thus the VPN type cannot be changed.<br/>-35705  -  This VPN entry has been used by Gateway ACL, and thus the VPN type cannot be changed.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param omadacId Omada ID
-	@param siteId Site ID
-	@param vpnId VPN ID
-	@return VPNAPIModifyClientToSiteVpnClientRequest
-
-	Deprecated
-	*/
-	ModifyClientToSiteVpnClient(ctx context.Context, omadacId string, siteId string, vpnId string) VPNAPIModifyClientToSiteVpnClientRequest
-
-	// ModifyClientToSiteVpnClientExecute executes the request
-	//  @return OperationResponseWithoutResult
-	// Deprecated
-	ModifyClientToSiteVpnClientExecute(r VPNAPIModifyClientToSiteVpnClientRequest) (*OperationResponseWithoutResult, *http.Response, error)
-
-	/*
-	ModifyClientToSiteVpnServer Modify client-to-site VPN server
-
-	Modify client-to-site VPN server. This interface has been deprecated. Please use the following interfaces instead: Modify client-to-site VPN server V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param omadacId Omada ID
-	@param siteId Site ID
-	@param vpnId VPN ID
-	@return VPNAPIModifyClientToSiteVpnServerRequest
-
-	Deprecated
-	*/
-	ModifyClientToSiteVpnServer(ctx context.Context, omadacId string, siteId string, vpnId string) VPNAPIModifyClientToSiteVpnServerRequest
-
-	// ModifyClientToSiteVpnServerExecute executes the request
-	//  @return OperationResponseWithoutResult
-	// Deprecated
-	ModifyClientToSiteVpnServerExecute(r VPNAPIModifyClientToSiteVpnServerRequest) (*OperationResponseWithoutResult, *http.Response, error)
-
-	/*
 	ModifyIpsecFailover Modify IPsec failover
 
-	Modify IPsec failover. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35718  -  The device does not support configuring the VPN IPsec failover.
+	Modify IPsec failover. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35718  -  The device does not support configuring the VPN IPsec failover.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1016,115 +1211,155 @@ type VPNAPI interface {
 	/*
 	ModifyS2SAutoVpn Modify site-to-site VPN by auto
 
-	Modify site-to-site VPN by auto.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
+	Modify site-to-site VPN by auto.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param vpnId VPN ID
 	@return VPNAPIModifyS2SAutoVpnRequest
+
+	Deprecated
 	*/
 	ModifyS2SAutoVpn(ctx context.Context, omadacId string, siteId string, vpnId string) VPNAPIModifyS2SAutoVpnRequest
 
 	// ModifyS2SAutoVpnExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	ModifyS2SAutoVpnExecute(r VPNAPIModifyS2SAutoVpnRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	ModifyS2SAutoVpnByVersionHeader Modify site-to-site VPN by auto V2
+
+	Modify site-to-site VPN by auto. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param vpnId VPN ID
+	@return VPNAPIModifyS2SAutoVpnByVersionHeaderRequest
+	*/
+	ModifyS2SAutoVpnByVersionHeader(ctx context.Context, omadacId string, siteId string, vpnId string) VPNAPIModifyS2SAutoVpnByVersionHeaderRequest
+
+	// ModifyS2SAutoVpnByVersionHeaderExecute executes the request
+	//  @return OperationResponseWithoutResult
+	ModifyS2SAutoVpnByVersionHeaderExecute(r VPNAPIModifyS2SAutoVpnByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	ModifyS2SManualVpn Modify site-to-site VPN by manual
 
-	Modify site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
+	Modify site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param vpnId VPN ID
 	@return VPNAPIModifyS2SManualVpnRequest
+
+	Deprecated
 	*/
 	ModifyS2SManualVpn(ctx context.Context, omadacId string, siteId string, vpnId string) VPNAPIModifyS2SManualVpnRequest
 
 	// ModifyS2SManualVpnExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	ModifyS2SManualVpnExecute(r VPNAPIModifyS2SManualVpnRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	ModifySiteToSiteVpn Modify site-to-site VPN
+	ModifyS2SManualVpnByVersionHeader Modify site-to-site VPN by manual V2
 
-	Modify site-to-site VPN. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by auto or Modify site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
+	Modify site-to-site VPN by manual. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param vpnId VPN ID
-	@return VPNAPIModifySiteToSiteVpnRequest
-
-	Deprecated
+	@return VPNAPIModifyS2SManualVpnByVersionHeaderRequest
 	*/
-	ModifySiteToSiteVpn(ctx context.Context, omadacId string, siteId string, vpnId string) VPNAPIModifySiteToSiteVpnRequest
+	ModifyS2SManualVpnByVersionHeader(ctx context.Context, omadacId string, siteId string, vpnId string) VPNAPIModifyS2SManualVpnByVersionHeaderRequest
 
-	// ModifySiteToSiteVpnExecute executes the request
+	// ModifyS2SManualVpnByVersionHeaderExecute executes the request
 	//  @return OperationResponseWithoutResult
-	// Deprecated
-	ModifySiteToSiteVpnExecute(r VPNAPIModifySiteToSiteVpnRequest) (*OperationResponseWithoutResult, *http.Response, error)
+	ModifyS2SManualVpnByVersionHeaderExecute(r VPNAPIModifyS2SManualVpnByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	ModifyVpnClient Modify client-to-site VPN client V2
 
-	Modify client-to-site VPN client.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34679  -  This VPN entry has been used by Static Route, and thus the VPN type cannot be changed.<br/>-34680  -  This VPN entry has been used by Policy Routing, and thus the VPN type cannot be changed.<br/>-34681  -  This VPN entry has been used by Static Route and Policy Routing, and thus the VPN type cannot be changed.<br/>-35705  -  This VPN entry has been used by Gateway ACL, and thus the VPN type cannot be changed.
+	Modify client-to-site VPN client.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34679  -  This VPN entry has been used by Static Route, and thus the VPN type cannot be changed.<br/>-34680  -  This VPN entry has been used by Policy Routing, and thus the VPN type cannot be changed.<br/>-34681  -  This VPN entry has been used by Static Route and Policy Routing, and thus the VPN type cannot be changed.<br/>-35705  -  This VPN entry has been used by Gateway ACL, and thus the VPN type cannot be changed.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param vpnId VPN ID
 	@return VPNAPIModifyVpnClientRequest
+
+	Deprecated
 	*/
 	ModifyVpnClient(ctx context.Context, omadacId string, siteId string, vpnId string) VPNAPIModifyVpnClientRequest
 
 	// ModifyVpnClientExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	ModifyVpnClientExecute(r VPNAPIModifyVpnClientRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	ModifyVpnClientByVersionHeader Modify client-to-site VPN client V2
+
+	Modify client-to-site VPN client. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34679  -  This VPN entry has been used by Static Route, and thus the VPN type cannot be changed.<br/>-34680  -  This VPN entry has been used by Policy Routing, and thus the VPN type cannot be changed.<br/>-34681  -  This VPN entry has been used by Static Route and Policy Routing, and thus the VPN type cannot be changed.<br/>-35705  -  This VPN entry has been used by Gateway ACL, and thus the VPN type cannot be changed.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param vpnId VPN ID
+	@return VPNAPIModifyVpnClientByVersionHeaderRequest
+	*/
+	ModifyVpnClientByVersionHeader(ctx context.Context, omadacId string, siteId string, vpnId string) VPNAPIModifyVpnClientByVersionHeaderRequest
+
+	// ModifyVpnClientByVersionHeaderExecute executes the request
+	//  @return OperationResponseWithoutResult
+	ModifyVpnClientByVersionHeaderExecute(r VPNAPIModifyVpnClientByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	ModifyVpnServer Modify client-to-site VPN server V2
 
-	Modify client-to-site VPN server V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
+	Modify client-to-site VPN server V2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param vpnId VPN ID
 	@return VPNAPIModifyVpnServerRequest
+
+	Deprecated
 	*/
 	ModifyVpnServer(ctx context.Context, omadacId string, siteId string, vpnId string) VPNAPIModifyVpnServerRequest
 
 	// ModifyVpnServerExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	ModifyVpnServerExecute(r VPNAPIModifyVpnServerRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	ModifyVpnUser Modify VPN user
+	ModifyVpnServerByVersionHeader Modify client-to-site VPN server V2
 
-	Modify VPN user. This interface has been deprecated. Please use the following interface instead: Modify VPN user V3. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Modify client-to-site VPN server. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param userId VPN user ID
-	@return VPNAPIModifyVpnUserRequest
-
-	Deprecated
+	@param vpnId VPN ID
+	@return VPNAPIModifyVpnServerByVersionHeaderRequest
 	*/
-	ModifyVpnUser(ctx context.Context, omadacId string, siteId string, userId string) VPNAPIModifyVpnUserRequest
+	ModifyVpnServerByVersionHeader(ctx context.Context, omadacId string, siteId string, vpnId string) VPNAPIModifyVpnServerByVersionHeaderRequest
 
-	// ModifyVpnUserExecute executes the request
+	// ModifyVpnServerByVersionHeaderExecute executes the request
 	//  @return OperationResponseWithoutResult
-	// Deprecated
-	ModifyVpnUserExecute(r VPNAPIModifyVpnUserRequest) (*OperationResponseWithoutResult, *http.Response, error)
+	ModifyVpnServerByVersionHeaderExecute(r VPNAPIModifyVpnServerByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	ModifyVpnUserV2 Modify VPN user V2
 
-	Modify VPN user. This interface has been deprecated. Please use the following interfaces instead: Modify VPN user V3. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34601  -  Invalid IP address.<br/>-34602  -  This VPN policy does not exist.<br/>-34609  -  This VPN user already exists. Please add a VPN user with a different username.<br/>-34654  -  Missing parameters.<br/>-35702  -  VPN user configuration requires VPN server configuration.<br/>-35716  -  The device does not support configuring local IP addresses for VPN users.<br/>-35717  -  This device does not support configuring OpenVPN users.<br/>-35719  -  The device does not support configuring VPN users.
+	Modify VPN user.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34601  -  Invalid IP address.<br/>-34602  -  This VPN policy does not exist.<br/>-34609  -  This VPN user already exists. Please add a VPN user with a different username.<br/>-34654  -  Missing parameters.<br/>-35702  -  VPN user configuration requires VPN server configuration.<br/>-35716  -  The device does not support configuring local IP address for VPN user.<br/>-35717  -  This device does not support configuring OpenVPN users.<br/>-35719  -  The device does not support configuring VPN users.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1142,26 +1377,49 @@ type VPNAPI interface {
 	ModifyVpnUserV2Execute(r VPNAPIModifyVpnUserV2Request) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
+	ModifyVpnUserV2ByVersionHeader Modify VPN user V2
+
+	Modify VPN user. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34601  -  Invalid IP address.<br/>-34602  -  This VPN policy does not exist.<br/>-34609  -  This VPN user already exists. Please add a VPN user with a different username.<br/>-34654  -  Missing parameters.<br/>-35702  -  VPN user configuration requires VPN server configuration.<br/>-35716  -  The device does not support configuring local IP address for VPN user.<br/>-35717  -  This device does not support configuring OpenVPN users.<br/>-35719  -  The device does not support configuring VPN users.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param userId VPN user ID
+	@return VPNAPIModifyVpnUserV2ByVersionHeaderRequest
+
+	Deprecated
+	*/
+	ModifyVpnUserV2ByVersionHeader(ctx context.Context, omadacId string, siteId string, userId string) VPNAPIModifyVpnUserV2ByVersionHeaderRequest
+
+	// ModifyVpnUserV2ByVersionHeaderExecute executes the request
+	//  @return OperationResponseWithoutResult
+	// Deprecated
+	ModifyVpnUserV2ByVersionHeaderExecute(r VPNAPIModifyVpnUserV2ByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
 	ModifyVpnUserV3 Modify VPN user V3
 
-	Modify VPN user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34601  -  Invalid IP address.<br/>-34602  -  This VPN policy does not exist.<br/>-34609  -  This VPN user already exists. Please add a VPN user with a different username.<br/>-34654  -  Missing parameters.<br/>-35702  -  VPN user configuration requires VPN server configuration.<br/>-35716  -  The device does not support configuring local IP addresses for VPN users.<br/>-35717  -  This device does not support configuring OpenVPN users.<br/>-35719  -  The device does not support configuring VPN users.
+	Modify VPN user.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34601  -  Invalid IP address.<br/>-34602  -  This VPN policy does not exist.<br/>-34609  -  This VPN user already exists. Please add a VPN user with a different username.<br/>-34654  -  Missing parameters.<br/>-35702  -  VPN user configuration requires VPN server configuration.<br/>-35716  -  The device does not support configuring local IP address for VPN user.<br/>-35717  -  This device does not support configuring OpenVPN users.<br/>-35719  -  The device does not support configuring VPN users.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param userId VPN user ID
 	@return VPNAPIModifyVpnUserV3Request
+
+	Deprecated
 	*/
 	ModifyVpnUserV3(ctx context.Context, omadacId string, siteId string, userId string) VPNAPIModifyVpnUserV3Request
 
 	// ModifyVpnUserV3Execute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	ModifyVpnUserV3Execute(r VPNAPIModifyVpnUserV3Request) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	UploadVpnCertificateFile Upload VPN certificate file
 
-	Upload VPN certificate file. This interface has been deprecated. Please use the following interfaces instead: Upload VPN certificate file V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+	Upload VPN certificate file.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1178,19 +1436,38 @@ type VPNAPI interface {
 	UploadVpnCertificateFileExecute(r VPNAPIUploadVpnCertificateFileRequest) (*OperationResponseVpnCertificateVO, *http.Response, error)
 
 	/*
+	UploadVpnCertificateFileKebabV2ByVersionHeader Upload VPN certificate file V2
+
+	Upload VPN certificate file. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return VPNAPIUploadVpnCertificateFileKebabV2ByVersionHeaderRequest
+	*/
+	UploadVpnCertificateFileKebabV2ByVersionHeader(ctx context.Context, omadacId string, siteId string) VPNAPIUploadVpnCertificateFileKebabV2ByVersionHeaderRequest
+
+	// UploadVpnCertificateFileKebabV2ByVersionHeaderExecute executes the request
+	//  @return OperationResponseVpnCertificateVO
+	UploadVpnCertificateFileKebabV2ByVersionHeaderExecute(r VPNAPIUploadVpnCertificateFileKebabV2ByVersionHeaderRequest) (*OperationResponseVpnCertificateVO, *http.Response, error)
+
+	/*
 	UploadVpnCertificateFileV2 Upload VPN certificate file V2
 
-	Upload VPN certificate file.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+	Upload VPN certificate file.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return VPNAPIUploadVpnCertificateFileV2Request
+
+	Deprecated
 	*/
 	UploadVpnCertificateFileV2(ctx context.Context, omadacId string, siteId string) VPNAPIUploadVpnCertificateFileV2Request
 
 	// UploadVpnCertificateFileV2Execute executes the request
 	//  @return OperationResponseVpnCertificateVO
+	// Deprecated
 	UploadVpnCertificateFileV2Execute(r VPNAPIUploadVpnCertificateFileV2Request) (*OperationResponseVpnCertificateVO, *http.Response, error)
 }
 
@@ -1217,12 +1494,14 @@ func (r VPNAPIBatchDeleteVpnRequest) Execute() (*OperationResponseWithoutResult,
 /*
 BatchDeleteVpn Batch delete VPN
 
-Batch delete VPN.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+Batch delete VPN, including VPN Server, VPN Client, site-to-site VPN.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return VPNAPIBatchDeleteVpnRequest
+
+Deprecated
 */
 func (a *VPNAPIService) BatchDeleteVpn(ctx context.Context, omadacId string, siteId string) VPNAPIBatchDeleteVpnRequest {
 	return VPNAPIBatchDeleteVpnRequest{
@@ -1235,6 +1514,7 @@ func (a *VPNAPIService) BatchDeleteVpn(ctx context.Context, omadacId string, sit
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *VPNAPIService) BatchDeleteVpnExecute(r VPNAPIBatchDeleteVpnRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
@@ -1349,12 +1629,14 @@ func (r VPNAPIBatchDeleteVpnUserRequest) Execute() (*OperationResponseWithoutRes
 /*
 BatchDeleteVpnUser Batch delete VPN user
 
-Batch delete VPN user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+Batch delete VPN user.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return VPNAPIBatchDeleteVpnUserRequest
+
+Deprecated
 */
 func (a *VPNAPIService) BatchDeleteVpnUser(ctx context.Context, omadacId string, siteId string) VPNAPIBatchDeleteVpnUserRequest {
 	return VPNAPIBatchDeleteVpnUserRequest{
@@ -1367,6 +1649,7 @@ func (a *VPNAPIService) BatchDeleteVpnUser(ctx context.Context, omadacId string,
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *VPNAPIService) BatchDeleteVpnUserExecute(r VPNAPIBatchDeleteVpnUserRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
@@ -1461,6 +1744,270 @@ func (a *VPNAPIService) BatchDeleteVpnUserExecute(r VPNAPIBatchDeleteVpnUserRequ
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type VPNAPIBatchDeleteVpnUserV2Request struct {
+	ctx context.Context
+	ApiService VPNAPI
+	omadacId string
+	siteId string
+	batchSelectVpnUserVO *BatchSelectVpnUserVO
+}
+
+func (r VPNAPIBatchDeleteVpnUserV2Request) BatchSelectVpnUserVO(batchSelectVpnUserVO BatchSelectVpnUserVO) VPNAPIBatchDeleteVpnUserV2Request {
+	r.batchSelectVpnUserVO = &batchSelectVpnUserVO
+	return r
+}
+
+func (r VPNAPIBatchDeleteVpnUserV2Request) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.BatchDeleteVpnUserV2Execute(r)
+}
+
+/*
+BatchDeleteVpnUserV2 Batch delete VPN user V2
+
+Batch delete VPN user V2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return VPNAPIBatchDeleteVpnUserV2Request
+*/
+func (a *VPNAPIService) BatchDeleteVpnUserV2(ctx context.Context, omadacId string, siteId string) VPNAPIBatchDeleteVpnUserV2Request {
+	return VPNAPIBatchDeleteVpnUserV2Request{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *VPNAPIService) BatchDeleteVpnUserV2Execute(r VPNAPIBatchDeleteVpnUserV2Request) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VPNAPIService.BatchDeleteVpnUserV2")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/users/batch-delete"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.batchSelectVpnUserVO == nil {
+		return localVarReturnValue, nil, reportError("batchSelectVpnUserVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.batchSelectVpnUserVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type VPNAPIBatchDeleteVpnV2Request struct {
+	ctx context.Context
+	ApiService VPNAPI
+	omadacId string
+	siteId string
+	batchSelectVpnVO *BatchSelectVpnVO
+}
+
+func (r VPNAPIBatchDeleteVpnV2Request) BatchSelectVpnVO(batchSelectVpnVO BatchSelectVpnVO) VPNAPIBatchDeleteVpnV2Request {
+	r.batchSelectVpnVO = &batchSelectVpnVO
+	return r
+}
+
+func (r VPNAPIBatchDeleteVpnV2Request) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.BatchDeleteVpnV2Execute(r)
+}
+
+/*
+BatchDeleteVpnV2 Batch delete VPN V2
+
+Batch delete VPN V2, including VPN Server, VPN Client, site-to-site VPN.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return VPNAPIBatchDeleteVpnV2Request
+*/
+func (a *VPNAPIService) BatchDeleteVpnV2(ctx context.Context, omadacId string, siteId string) VPNAPIBatchDeleteVpnV2Request {
+	return VPNAPIBatchDeleteVpnV2Request{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *VPNAPIService) BatchDeleteVpnV2Execute(r VPNAPIBatchDeleteVpnV2Request) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VPNAPIService.BatchDeleteVpnV2")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/batch-delete"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.batchSelectVpnVO == nil {
+		return localVarReturnValue, nil, reportError("batchSelectVpnVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.batchSelectVpnVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type VPNAPICheckUsedInVpnsRequest struct {
 	ctx context.Context
 	ApiService VPNAPI
@@ -1481,12 +2028,14 @@ func (r VPNAPICheckUsedInVpnsRequest) Execute() (*OperationResponseVpnListUsedFu
 /*
 CheckUsedInVpns Check used function for multiple VPN items
 
-Check used function for multiple VPN items.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Check used function for multiple VPN items.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return VPNAPICheckUsedInVpnsRequest
+
+Deprecated
 */
 func (a *VPNAPIService) CheckUsedInVpns(ctx context.Context, omadacId string, siteId string) VPNAPICheckUsedInVpnsRequest {
 	return VPNAPICheckUsedInVpnsRequest{
@@ -1499,6 +2048,7 @@ func (a *VPNAPIService) CheckUsedInVpns(ctx context.Context, omadacId string, si
 
 // Execute executes the request
 //  @return OperationResponseVpnListUsedFunctionOpenApiVO
+// Deprecated
 func (a *VPNAPIService) CheckUsedInVpnsExecute(r VPNAPICheckUsedInVpnsRequest) (*OperationResponseVpnListUsedFunctionOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -1608,13 +2158,15 @@ func (r VPNAPICheckUsedVpnRequest) Execute() (*OperationResponseFunctionOpenApiV
 /*
 CheckUsedVpn Check used function for single VPN item
 
-Check used function for single VPN item.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Check used function for single VPN item.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param vpnId VPN ID
  @return VPNAPICheckUsedVpnRequest
+
+Deprecated
 */
 func (a *VPNAPIService) CheckUsedVpn(ctx context.Context, omadacId string, siteId string, vpnId string) VPNAPICheckUsedVpnRequest {
 	return VPNAPICheckUsedVpnRequest{
@@ -1628,6 +2180,7 @@ func (a *VPNAPIService) CheckUsedVpn(ctx context.Context, omadacId string, siteI
 
 // Execute executes the request
 //  @return OperationResponseFunctionOpenApiVO
+// Deprecated
 func (a *VPNAPIService) CheckUsedVpnExecute(r VPNAPICheckUsedVpnRequest) (*OperationResponseFunctionOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -1738,12 +2291,14 @@ func (r VPNAPICheckValueAvailableRequest) Execute() (*OperationResponseWithoutRe
 /*
 CheckValueAvailable Check whether vpn value is available
 
-Check whether vpn value is available.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Check whether vpn value is available.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return VPNAPICheckValueAvailableRequest
+
+Deprecated
 */
 func (a *VPNAPIService) CheckValueAvailable(ctx context.Context, omadacId string, siteId string) VPNAPICheckValueAvailableRequest {
 	return VPNAPICheckValueAvailableRequest{
@@ -1756,6 +2311,7 @@ func (a *VPNAPIService) CheckValueAvailable(ctx context.Context, omadacId string
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *VPNAPIService) CheckValueAvailableExecute(r VPNAPICheckValueAvailableRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -1850,73 +2406,65 @@ func (a *VPNAPIService) CheckValueAvailableExecute(r VPNAPICheckValueAvailableRe
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type VPNAPICreateClientToSiteVpnClientRequest struct {
+type VPNAPICheckVpnUsedRequest struct {
 	ctx context.Context
 	ApiService VPNAPI
 	omadacId string
 	siteId string
-	clientToSiteVpnClient *ClientToSiteVpnClient
+	vpnId string
 }
 
-func (r VPNAPICreateClientToSiteVpnClientRequest) ClientToSiteVpnClient(clientToSiteVpnClient ClientToSiteVpnClient) VPNAPICreateClientToSiteVpnClientRequest {
-	r.clientToSiteVpnClient = &clientToSiteVpnClient
-	return r
-}
-
-func (r VPNAPICreateClientToSiteVpnClientRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.CreateClientToSiteVpnClientExecute(r)
+func (r VPNAPICheckVpnUsedRequest) Execute() (*OperationResponseFunctionOpenApiVO, *http.Response, error) {
+	return r.ApiService.CheckVpnUsedExecute(r)
 }
 
 /*
-CreateClientToSiteVpnClient Create client-to-site VPN client
+CheckVpnUsed Check used function for single VPN item
 
-Create client-to-site VPN client. This interface has been deprecated. Please use the following interfaces instead: Create client-to-site VPN client V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
+Check used function for single VPN item.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @return VPNAPICreateClientToSiteVpnClientRequest
-
-Deprecated
+ @param vpnId VPN ID
+ @return VPNAPICheckVpnUsedRequest
 */
-func (a *VPNAPIService) CreateClientToSiteVpnClient(ctx context.Context, omadacId string, siteId string) VPNAPICreateClientToSiteVpnClientRequest {
-	return VPNAPICreateClientToSiteVpnClientRequest{
+func (a *VPNAPIService) CheckVpnUsed(ctx context.Context, omadacId string, siteId string, vpnId string) VPNAPICheckVpnUsedRequest {
+	return VPNAPICheckVpnUsedRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
 		siteId: siteId,
+		vpnId: vpnId,
 	}
 }
 
 // Execute executes the request
-//  @return OperationResponseWithoutResult
-// Deprecated
-func (a *VPNAPIService) CreateClientToSiteVpnClientExecute(r VPNAPICreateClientToSiteVpnClientRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+//  @return OperationResponseFunctionOpenApiVO
+func (a *VPNAPIService) CheckVpnUsedExecute(r VPNAPICheckVpnUsedRequest) (*OperationResponseFunctionOpenApiVO, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
+		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponseWithoutResult
+		localVarReturnValue  *OperationResponseFunctionOpenApiVO
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VPNAPIService.CreateClientToSiteVpnClient")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VPNAPIService.CheckVpnUsed")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/client-to-site-vpn-clients"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/{vpnId}/check-used"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"vpnId"+"}", url.PathEscape(parameterValueToString(r.vpnId, "vpnId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.clientToSiteVpnClient == nil {
-		return localVarReturnValue, nil, reportError("clientToSiteVpnClient is required and must be specified")
-	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
+	localVarHTTPContentTypes := []string{}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1932,8 +2480,6 @@ func (a *VPNAPIService) CreateClientToSiteVpnClientExecute(r VPNAPICreateClientT
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
-	// body params
-	localVarPostBody = r.clientToSiteVpnClient
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -1985,37 +2531,35 @@ func (a *VPNAPIService) CreateClientToSiteVpnClientExecute(r VPNAPICreateClientT
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type VPNAPICreateClientToSiteVpnServerRequest struct {
+type VPNAPICheckVpnValueAvailableRequest struct {
 	ctx context.Context
 	ApiService VPNAPI
 	omadacId string
 	siteId string
-	clientToSiteVpnServer *ClientToSiteVpnServer
+	vpnValueAvailableVO *VpnValueAvailableVO
 }
 
-func (r VPNAPICreateClientToSiteVpnServerRequest) ClientToSiteVpnServer(clientToSiteVpnServer ClientToSiteVpnServer) VPNAPICreateClientToSiteVpnServerRequest {
-	r.clientToSiteVpnServer = &clientToSiteVpnServer
+func (r VPNAPICheckVpnValueAvailableRequest) VpnValueAvailableVO(vpnValueAvailableVO VpnValueAvailableVO) VPNAPICheckVpnValueAvailableRequest {
+	r.vpnValueAvailableVO = &vpnValueAvailableVO
 	return r
 }
 
-func (r VPNAPICreateClientToSiteVpnServerRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.CreateClientToSiteVpnServerExecute(r)
+func (r VPNAPICheckVpnValueAvailableRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.CheckVpnValueAvailableExecute(r)
 }
 
 /*
-CreateClientToSiteVpnServer Create client-to-site VPN server
+CheckVpnValueAvailable Check whether VPN value is available
 
-Create client-to-site VPN server. This interface has been deprecated. Please use the following interfaces instead: Create client-to-site VPN server V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
+Check whether VPN value is available.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @return VPNAPICreateClientToSiteVpnServerRequest
-
-Deprecated
+ @return VPNAPICheckVpnValueAvailableRequest
 */
-func (a *VPNAPIService) CreateClientToSiteVpnServer(ctx context.Context, omadacId string, siteId string) VPNAPICreateClientToSiteVpnServerRequest {
-	return VPNAPICreateClientToSiteVpnServerRequest{
+func (a *VPNAPIService) CheckVpnValueAvailable(ctx context.Context, omadacId string, siteId string) VPNAPICheckVpnValueAvailableRequest {
+	return VPNAPICheckVpnValueAvailableRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -2025,8 +2569,7 @@ func (a *VPNAPIService) CreateClientToSiteVpnServer(ctx context.Context, omadacI
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
-// Deprecated
-func (a *VPNAPIService) CreateClientToSiteVpnServerExecute(r VPNAPICreateClientToSiteVpnServerRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+func (a *VPNAPIService) CheckVpnValueAvailableExecute(r VPNAPICheckVpnValueAvailableRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
@@ -2034,20 +2577,20 @@ func (a *VPNAPIService) CreateClientToSiteVpnServerExecute(r VPNAPICreateClientT
 		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VPNAPIService.CreateClientToSiteVpnServer")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VPNAPIService.CheckVpnValueAvailable")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/client-to-site-vpn-servers"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/check-value"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.clientToSiteVpnServer == nil {
-		return localVarReturnValue, nil, reportError("clientToSiteVpnServer is required and must be specified")
+	if r.vpnValueAvailableVO == nil {
+		return localVarReturnValue, nil, reportError("vpnValueAvailableVO is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -2068,7 +2611,139 @@ func (a *VPNAPIService) CreateClientToSiteVpnServerExecute(r VPNAPICreateClientT
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.clientToSiteVpnServer
+	localVarPostBody = r.vpnValueAvailableVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type VPNAPICheckVpnsUsedRequest struct {
+	ctx context.Context
+	ApiService VPNAPI
+	omadacId string
+	siteId string
+	batchSelectVpnVO *BatchSelectVpnVO
+}
+
+func (r VPNAPICheckVpnsUsedRequest) BatchSelectVpnVO(batchSelectVpnVO BatchSelectVpnVO) VPNAPICheckVpnsUsedRequest {
+	r.batchSelectVpnVO = &batchSelectVpnVO
+	return r
+}
+
+func (r VPNAPICheckVpnsUsedRequest) Execute() (*OperationResponseVpnListUsedFunctionOpenApiVO, *http.Response, error) {
+	return r.ApiService.CheckVpnsUsedExecute(r)
+}
+
+/*
+CheckVpnsUsed Check used function for multiple VPN items
+
+Check used function for multiple VPN items.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return VPNAPICheckVpnsUsedRequest
+*/
+func (a *VPNAPIService) CheckVpnsUsed(ctx context.Context, omadacId string, siteId string) VPNAPICheckVpnsUsedRequest {
+	return VPNAPICheckVpnsUsedRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseVpnListUsedFunctionOpenApiVO
+func (a *VPNAPIService) CheckVpnsUsedExecute(r VPNAPICheckVpnsUsedRequest) (*OperationResponseVpnListUsedFunctionOpenApiVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseVpnListUsedFunctionOpenApiVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VPNAPIService.CheckVpnsUsed")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/check-used"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.batchSelectVpnVO == nil {
+		return localVarReturnValue, nil, reportError("batchSelectVpnVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.batchSelectVpnVO
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -2140,7 +2815,7 @@ func (r VPNAPICreateIpsecFailoverRequest) Execute() (*OperationResponseWithoutRe
 /*
 CreateIpsecFailover Create IPsec failover
 
-Create IPsec failover. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by manual or Modify site-to-site VPN by manual. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35718  -  The device does not support configuring the VPN IPsec failover.
+Create IPsec failover. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by manual or Modify site-to-site VPN by manual. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35718  -  The device does not support configuring the VPN IPsec failover.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2275,12 +2950,14 @@ func (r VPNAPICreateS2SAutoVpnRequest) Execute() (*OperationResponseWithoutResul
 /*
 CreateS2SAutoVpn Create site-to-site VPN by auto
 
-Create site-to-site VPN by auto.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
+Create site-to-site VPN by auto.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return VPNAPICreateS2SAutoVpnRequest
+
+Deprecated
 */
 func (a *VPNAPIService) CreateS2SAutoVpn(ctx context.Context, omadacId string, siteId string) VPNAPICreateS2SAutoVpnRequest {
 	return VPNAPICreateS2SAutoVpnRequest{
@@ -2293,6 +2970,7 @@ func (a *VPNAPIService) CreateS2SAutoVpn(ctx context.Context, omadacId string, s
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *VPNAPIService) CreateS2SAutoVpnExecute(r VPNAPICreateS2SAutoVpnRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -2387,6 +3065,149 @@ func (a *VPNAPIService) CreateS2SAutoVpnExecute(r VPNAPICreateS2SAutoVpnRequest)
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type VPNAPICreateS2SAutoVpnByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService VPNAPI
+	omadacId string
+	siteId string
+	apiVersion *string
+	vpnSiteToSiteAutoConfigOpenApiVO *VpnSiteToSiteAutoConfigOpenApiVO
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r VPNAPICreateS2SAutoVpnByVersionHeaderRequest) ApiVersion(apiVersion string) VPNAPICreateS2SAutoVpnByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r VPNAPICreateS2SAutoVpnByVersionHeaderRequest) VpnSiteToSiteAutoConfigOpenApiVO(vpnSiteToSiteAutoConfigOpenApiVO VpnSiteToSiteAutoConfigOpenApiVO) VPNAPICreateS2SAutoVpnByVersionHeaderRequest {
+	r.vpnSiteToSiteAutoConfigOpenApiVO = &vpnSiteToSiteAutoConfigOpenApiVO
+	return r
+}
+
+func (r VPNAPICreateS2SAutoVpnByVersionHeaderRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.CreateS2SAutoVpnByVersionHeaderExecute(r)
+}
+
+/*
+CreateS2SAutoVpnByVersionHeader Create site-to-site VPN by auto V2
+
+Create site-to-site VPN by auto. The request must carry the api-version header set to v2. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return VPNAPICreateS2SAutoVpnByVersionHeaderRequest
+*/
+func (a *VPNAPIService) CreateS2SAutoVpnByVersionHeader(ctx context.Context, omadacId string, siteId string) VPNAPICreateS2SAutoVpnByVersionHeaderRequest {
+	return VPNAPICreateS2SAutoVpnByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *VPNAPIService) CreateS2SAutoVpnByVersionHeaderExecute(r VPNAPICreateS2SAutoVpnByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VPNAPIService.CreateS2SAutoVpnByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/site-to-site-vpns/auto"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+	if r.vpnSiteToSiteAutoConfigOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("vpnSiteToSiteAutoConfigOpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	// body params
+	localVarPostBody = r.vpnSiteToSiteAutoConfigOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type VPNAPICreateS2SManualVpnRequest struct {
 	ctx context.Context
 	ApiService VPNAPI
@@ -2407,12 +3228,14 @@ func (r VPNAPICreateS2SManualVpnRequest) Execute() (*OperationResponseWithoutRes
 /*
 CreateS2SManualVpn Create site-to-site VPN by manual
 
-Create site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
+Create site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return VPNAPICreateS2SManualVpnRequest
+
+Deprecated
 */
 func (a *VPNAPIService) CreateS2SManualVpn(ctx context.Context, omadacId string, siteId string) VPNAPICreateS2SManualVpnRequest {
 	return VPNAPICreateS2SManualVpnRequest{
@@ -2425,6 +3248,7 @@ func (a *VPNAPIService) CreateS2SManualVpn(ctx context.Context, omadacId string,
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *VPNAPIService) CreateS2SManualVpnExecute(r VPNAPICreateS2SManualVpnRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -2519,37 +3343,42 @@ func (a *VPNAPIService) CreateS2SManualVpnExecute(r VPNAPICreateS2SManualVpnRequ
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type VPNAPICreateSiteToSiteVpnRequest struct {
+type VPNAPICreateS2SManualVpnByVersionHeaderRequest struct {
 	ctx context.Context
 	ApiService VPNAPI
 	omadacId string
 	siteId string
-	siteToSiteVpn *SiteToSiteVpn
+	apiVersion *string
+	vpnSiteToSiteManualConfigOpenApiVO *VpnSiteToSiteManualConfigOpenApiVO
 }
 
-func (r VPNAPICreateSiteToSiteVpnRequest) SiteToSiteVpn(siteToSiteVpn SiteToSiteVpn) VPNAPICreateSiteToSiteVpnRequest {
-	r.siteToSiteVpn = &siteToSiteVpn
+// API version. Must be set to v2 for this endpoint.
+func (r VPNAPICreateS2SManualVpnByVersionHeaderRequest) ApiVersion(apiVersion string) VPNAPICreateS2SManualVpnByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
 	return r
 }
 
-func (r VPNAPICreateSiteToSiteVpnRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.CreateSiteToSiteVpnExecute(r)
+func (r VPNAPICreateS2SManualVpnByVersionHeaderRequest) VpnSiteToSiteManualConfigOpenApiVO(vpnSiteToSiteManualConfigOpenApiVO VpnSiteToSiteManualConfigOpenApiVO) VPNAPICreateS2SManualVpnByVersionHeaderRequest {
+	r.vpnSiteToSiteManualConfigOpenApiVO = &vpnSiteToSiteManualConfigOpenApiVO
+	return r
+}
+
+func (r VPNAPICreateS2SManualVpnByVersionHeaderRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.CreateS2SManualVpnByVersionHeaderExecute(r)
 }
 
 /*
-CreateSiteToSiteVpn Create site-to-site VPN
+CreateS2SManualVpnByVersionHeader Create site-to-site VPN by manual V2
 
-Create site-to-site VPN. This interface has been deprecated. Please use the following interfaces instead: Create site-to-site VPN by auto or Create site-to-site VPN by manual. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
+Create site-to-site VPN by manual. The request must carry the api-version header set to v2. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @return VPNAPICreateSiteToSiteVpnRequest
-
-Deprecated
+ @return VPNAPICreateS2SManualVpnByVersionHeaderRequest
 */
-func (a *VPNAPIService) CreateSiteToSiteVpn(ctx context.Context, omadacId string, siteId string) VPNAPICreateSiteToSiteVpnRequest {
-	return VPNAPICreateSiteToSiteVpnRequest{
+func (a *VPNAPIService) CreateS2SManualVpnByVersionHeader(ctx context.Context, omadacId string, siteId string) VPNAPICreateS2SManualVpnByVersionHeaderRequest {
+	return VPNAPICreateS2SManualVpnByVersionHeaderRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -2559,8 +3388,7 @@ func (a *VPNAPIService) CreateSiteToSiteVpn(ctx context.Context, omadacId string
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
-// Deprecated
-func (a *VPNAPIService) CreateSiteToSiteVpnExecute(r VPNAPICreateSiteToSiteVpnRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+func (a *VPNAPIService) CreateS2SManualVpnByVersionHeaderExecute(r VPNAPICreateS2SManualVpnByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
@@ -2568,7 +3396,7 @@ func (a *VPNAPIService) CreateSiteToSiteVpnExecute(r VPNAPICreateSiteToSiteVpnRe
 		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VPNAPIService.CreateSiteToSiteVpn")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VPNAPIService.CreateS2SManualVpnByVersionHeader")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -2580,8 +3408,11 @@ func (a *VPNAPIService) CreateSiteToSiteVpnExecute(r VPNAPICreateSiteToSiteVpnRe
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.siteToSiteVpn == nil {
-		return localVarReturnValue, nil, reportError("siteToSiteVpn is required and must be specified")
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+	if r.vpnSiteToSiteManualConfigOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("vpnSiteToSiteManualConfigOpenApiVO is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -2601,8 +3432,9 @@ func (a *VPNAPIService) CreateSiteToSiteVpnExecute(r VPNAPICreateSiteToSiteVpnRe
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
 	// body params
-	localVarPostBody = r.siteToSiteVpn
+	localVarPostBody = r.vpnSiteToSiteManualConfigOpenApiVO
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -2674,12 +3506,14 @@ func (r VPNAPICreateVpnClientRequest) Execute() (*OperationResponseWithoutResult
 /*
 CreateVpnClient Create client-to-site VPN client V2
 
-Create client-to-site VPN client.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
+Create client-to-site VPN client.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return VPNAPICreateVpnClientRequest
+
+Deprecated
 */
 func (a *VPNAPIService) CreateVpnClient(ctx context.Context, omadacId string, siteId string) VPNAPICreateVpnClientRequest {
 	return VPNAPICreateVpnClientRequest{
@@ -2692,6 +3526,7 @@ func (a *VPNAPIService) CreateVpnClient(ctx context.Context, omadacId string, si
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *VPNAPIService) CreateVpnClientExecute(r VPNAPICreateVpnClientRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -2786,6 +3621,149 @@ func (a *VPNAPIService) CreateVpnClientExecute(r VPNAPICreateVpnClientRequest) (
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type VPNAPICreateVpnClientByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService VPNAPI
+	omadacId string
+	siteId string
+	apiVersion *string
+	vpnClientConfigOpenApiVO *VpnClientConfigOpenApiVO
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r VPNAPICreateVpnClientByVersionHeaderRequest) ApiVersion(apiVersion string) VPNAPICreateVpnClientByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r VPNAPICreateVpnClientByVersionHeaderRequest) VpnClientConfigOpenApiVO(vpnClientConfigOpenApiVO VpnClientConfigOpenApiVO) VPNAPICreateVpnClientByVersionHeaderRequest {
+	r.vpnClientConfigOpenApiVO = &vpnClientConfigOpenApiVO
+	return r
+}
+
+func (r VPNAPICreateVpnClientByVersionHeaderRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.CreateVpnClientByVersionHeaderExecute(r)
+}
+
+/*
+CreateVpnClientByVersionHeader Create client-to-site VPN client V2
+
+Create client-to-site VPN client. The request must carry the api-version header set to v2. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return VPNAPICreateVpnClientByVersionHeaderRequest
+*/
+func (a *VPNAPIService) CreateVpnClientByVersionHeader(ctx context.Context, omadacId string, siteId string) VPNAPICreateVpnClientByVersionHeaderRequest {
+	return VPNAPICreateVpnClientByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *VPNAPIService) CreateVpnClientByVersionHeaderExecute(r VPNAPICreateVpnClientByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VPNAPIService.CreateVpnClientByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/client-to-site-vpn-clients"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+	if r.vpnClientConfigOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("vpnClientConfigOpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	// body params
+	localVarPostBody = r.vpnClientConfigOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type VPNAPICreateVpnServerRequest struct {
 	ctx context.Context
 	ApiService VPNAPI
@@ -2806,12 +3784,14 @@ func (r VPNAPICreateVpnServerRequest) Execute() (*OperationResponseWithoutResult
 /*
 CreateVpnServer Create client-to-site VPN server V2
 
-Create client-to-site VPN server V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
+Create client-to-site VPN server V2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return VPNAPICreateVpnServerRequest
+
+Deprecated
 */
 func (a *VPNAPIService) CreateVpnServer(ctx context.Context, omadacId string, siteId string) VPNAPICreateVpnServerRequest {
 	return VPNAPICreateVpnServerRequest{
@@ -2824,6 +3804,7 @@ func (a *VPNAPIService) CreateVpnServer(ctx context.Context, omadacId string, si
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *VPNAPIService) CreateVpnServerExecute(r VPNAPICreateVpnServerRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -2918,37 +3899,42 @@ func (a *VPNAPIService) CreateVpnServerExecute(r VPNAPICreateVpnServerRequest) (
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type VPNAPICreateVpnUserRequest struct {
+type VPNAPICreateVpnServerByVersionHeaderRequest struct {
 	ctx context.Context
 	ApiService VPNAPI
 	omadacId string
 	siteId string
-	vpnUser *VpnUser
+	apiVersion *string
+	vpnServerConfigOpenApiVO *VpnServerConfigOpenApiVO
 }
 
-func (r VPNAPICreateVpnUserRequest) VpnUser(vpnUser VpnUser) VPNAPICreateVpnUserRequest {
-	r.vpnUser = &vpnUser
+// API version. Must be set to v2 for this endpoint.
+func (r VPNAPICreateVpnServerByVersionHeaderRequest) ApiVersion(apiVersion string) VPNAPICreateVpnServerByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
 	return r
 }
 
-func (r VPNAPICreateVpnUserRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.CreateVpnUserExecute(r)
+func (r VPNAPICreateVpnServerByVersionHeaderRequest) VpnServerConfigOpenApiVO(vpnServerConfigOpenApiVO VpnServerConfigOpenApiVO) VPNAPICreateVpnServerByVersionHeaderRequest {
+	r.vpnServerConfigOpenApiVO = &vpnServerConfigOpenApiVO
+	return r
+}
+
+func (r VPNAPICreateVpnServerByVersionHeaderRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.CreateVpnServerByVersionHeaderExecute(r)
 }
 
 /*
-CreateVpnUser Create VPN user
+CreateVpnServerByVersionHeader Create client-to-site VPN server V2
 
-Create VPN user. This interface has been deprecated. Please use the following interface instead: Create VPN user V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Create client-to-site VPN server. The request must carry the api-version header set to v2. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @return VPNAPICreateVpnUserRequest
-
-Deprecated
+ @return VPNAPICreateVpnServerByVersionHeaderRequest
 */
-func (a *VPNAPIService) CreateVpnUser(ctx context.Context, omadacId string, siteId string) VPNAPICreateVpnUserRequest {
-	return VPNAPICreateVpnUserRequest{
+func (a *VPNAPIService) CreateVpnServerByVersionHeader(ctx context.Context, omadacId string, siteId string) VPNAPICreateVpnServerByVersionHeaderRequest {
+	return VPNAPICreateVpnServerByVersionHeaderRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -2958,8 +3944,7 @@ func (a *VPNAPIService) CreateVpnUser(ctx context.Context, omadacId string, site
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
-// Deprecated
-func (a *VPNAPIService) CreateVpnUserExecute(r VPNAPICreateVpnUserRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+func (a *VPNAPIService) CreateVpnServerByVersionHeaderExecute(r VPNAPICreateVpnServerByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
@@ -2967,20 +3952,23 @@ func (a *VPNAPIService) CreateVpnUserExecute(r VPNAPICreateVpnUserRequest) (*Ope
 		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VPNAPIService.CreateVpnUser")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VPNAPIService.CreateVpnServerByVersionHeader")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/users"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/client-to-site-vpn-servers"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.vpnUser == nil {
-		return localVarReturnValue, nil, reportError("vpnUser is required and must be specified")
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+	if r.vpnServerConfigOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("vpnServerConfigOpenApiVO is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -3000,8 +3988,9 @@ func (a *VPNAPIService) CreateVpnUserExecute(r VPNAPICreateVpnUserRequest) (*Ope
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
 	// body params
-	localVarPostBody = r.vpnUser
+	localVarPostBody = r.vpnServerConfigOpenApiVO
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -3073,7 +4062,7 @@ func (r VPNAPICreateVpnUserV2Request) Execute() (*OperationResponseWithoutResult
 /*
 CreateVpnUserV2 Create VPN user V2
 
-Create VPN user. This interface has been deprecated. Please use the following interfaces instead: Create VPN user V3. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34601  -  Invalid IP address.<br/>-34602  -  This VPN policy does not exist.<br/>-34609  -  This VPN user already exists. Please add a VPN user with a different username.<br/>-34654  -  Missing parameters.<br/>-35702  -  VPN user configuration requires VPN server configuration.<br/>-35716  -  The device does not support configuring local IP addresses for VPN users.<br/>-35717  -  This device does not support configuring OpenVPN users.<br/>-35719  -  The device does not support configuring VPN users.
+Create VPN user.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34601  -  Invalid IP address.<br/>-34602  -  This VPN policy does not exist.<br/>-34609  -  This VPN user already exists. Please add a VPN user with a different username.<br/>-34654  -  Missing parameters.<br/>-35702  -  VPN user configuration requires VPN server configuration.<br/>-35716  -  The device does not support configuring local IP address for VPN user.<br/>-35717  -  This device does not support configuring OpenVPN users.<br/>-35719  -  The device does not support configuring VPN users.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3188,6 +4177,152 @@ func (a *VPNAPIService) CreateVpnUserV2Execute(r VPNAPICreateVpnUserV2Request) (
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type VPNAPICreateVpnUserV2ByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService VPNAPI
+	omadacId string
+	siteId string
+	apiVersion *string
+	vpnUserRequest *VpnUserRequest
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r VPNAPICreateVpnUserV2ByVersionHeaderRequest) ApiVersion(apiVersion string) VPNAPICreateVpnUserV2ByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r VPNAPICreateVpnUserV2ByVersionHeaderRequest) VpnUserRequest(vpnUserRequest VpnUserRequest) VPNAPICreateVpnUserV2ByVersionHeaderRequest {
+	r.vpnUserRequest = &vpnUserRequest
+	return r
+}
+
+func (r VPNAPICreateVpnUserV2ByVersionHeaderRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.CreateVpnUserV2ByVersionHeaderExecute(r)
+}
+
+/*
+CreateVpnUserV2ByVersionHeader Create VPN user V2
+
+Create VPN user. The request must carry the api-version header set to v2. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34601  -  Invalid IP address.<br/>-34602  -  This VPN policy does not exist.<br/>-34609  -  This VPN user already exists. Please add a VPN user with a different username.<br/>-34654  -  Missing parameters.<br/>-35702  -  VPN user configuration requires VPN server configuration.<br/>-35716  -  The device does not support configuring local IP address for VPN user.<br/>-35717  -  This device does not support configuring OpenVPN users.<br/>-35719  -  The device does not support configuring VPN users.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return VPNAPICreateVpnUserV2ByVersionHeaderRequest
+
+Deprecated
+*/
+func (a *VPNAPIService) CreateVpnUserV2ByVersionHeader(ctx context.Context, omadacId string, siteId string) VPNAPICreateVpnUserV2ByVersionHeaderRequest {
+	return VPNAPICreateVpnUserV2ByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+// Deprecated
+func (a *VPNAPIService) CreateVpnUserV2ByVersionHeaderExecute(r VPNAPICreateVpnUserV2ByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VPNAPIService.CreateVpnUserV2ByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/users"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+	if r.vpnUserRequest == nil {
+		return localVarReturnValue, nil, reportError("vpnUserRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	// body params
+	localVarPostBody = r.vpnUserRequest
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type VPNAPICreateVpnUserV3Request struct {
 	ctx context.Context
 	ApiService VPNAPI
@@ -3208,12 +4343,14 @@ func (r VPNAPICreateVpnUserV3Request) Execute() (*OperationResponseVpnUserBriefV
 /*
 CreateVpnUserV3 Create VPN user V3
 
-Create VPN user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34601  -  Invalid IP address.<br/>-34602  -  This VPN policy does not exist.<br/>-34609  -  This VPN user already exists. Please add a VPN user with a different username.<br/>-34654  -  Missing parameters.<br/>-35702  -  VPN user configuration requires VPN server configuration.<br/>-35716  -  The device does not support configuring local IP addresses for VPN users.<br/>-35717  -  This device does not support configuring OpenVPN users.<br/>-35719  -  The device does not support configuring VPN users.
+Create VPN user.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34601  -  Invalid IP address.<br/>-34602  -  This VPN policy does not exist.<br/>-34609  -  This VPN user already exists. Please add a VPN user with a different username.<br/>-34654  -  Missing parameters.<br/>-35702  -  VPN user configuration requires VPN server configuration.<br/>-35716  -  The device does not support configuring local IP address for VPN user.<br/>-35717  -  This device does not support configuring OpenVPN users.<br/>-35719  -  The device does not support configuring VPN users.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return VPNAPICreateVpnUserV3Request
+
+Deprecated
 */
 func (a *VPNAPIService) CreateVpnUserV3(ctx context.Context, omadacId string, siteId string) VPNAPICreateVpnUserV3Request {
 	return VPNAPICreateVpnUserV3Request{
@@ -3226,6 +4363,7 @@ func (a *VPNAPIService) CreateVpnUserV3(ctx context.Context, omadacId string, si
 
 // Execute executes the request
 //  @return OperationResponseVpnUserBriefVO
+// Deprecated
 func (a *VPNAPIService) CreateVpnUserV3Execute(r VPNAPICreateVpnUserV3Request) (*OperationResponseVpnUserBriefVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -3335,7 +4473,7 @@ func (r VPNAPIDeleteClientToSiteVpnClientRequest) Execute() (*OperationResponseW
 /*
 DeleteClientToSiteVpnClient Delete client-to-site VPN client
 
-Delete client-to-site VPN client. This interface has been deprecated. Please use the following interfaces instead: Delete VPN V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34682  -  This VPN entry has been used by Static Route, and thus it cannot be deleted.<br/>-34683  -  This VPN entry has been used by Policy Routing, and thus it cannot be deleted.<br/>-34684  -  This VPN entry has been used by Static Route and Policy Routing, and thus it cannot be deleted.<br/>-35706  -  This VPN entry has been used by Gateway ACL, and thus it cannot be deleted.
+Delete client-to-site VPN client.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34682  -  This VPN entry has been used by Static Route, and thus it cannot be deleted.<br/>-34683  -  This VPN entry has been used by Policy Routing, and thus it cannot be deleted.<br/>-34684  -  This VPN entry has been used by Static Route and Policy Routing, and thus it cannot be deleted.<br/>-35706  -  This VPN entry has been used by Gateway ACL, and thus it cannot be deleted.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3463,7 +4601,7 @@ func (r VPNAPIDeleteClientToSiteVpnServerRequest) Execute() (*OperationResponseW
 /*
 DeleteClientToSiteVpnServer Delete client-to-site VPN server
 
-Delete client-to-site VPN server. This interface has been deprecated. Please use the following interfaces instead: Delete VPN V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+Delete client-to-site VPN server.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3591,7 +4729,7 @@ func (r VPNAPIDeleteIpsecFailoverRequest) Execute() (*OperationResponseWithoutRe
 /*
 DeleteIpsecFailover Delete IPsec failover
 
-Delete IPsec failover. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+Delete IPsec failover. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3719,7 +4857,7 @@ func (r VPNAPIDeleteSiteToSiteVpnRequest) Execute() (*OperationResponseWithoutRe
 /*
 DeleteSiteToSiteVpn Delete site-to-site VPN
 
-Delete site-to-site VPN. This interface has been deprecated. Please use the following interfaces instead: Delete VPN V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+Delete site-to-site VPN.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3832,134 +4970,6 @@ func (a *VPNAPIService) DeleteSiteToSiteVpnExecute(r VPNAPIDeleteSiteToSiteVpnRe
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type VPNAPIDeleteVpnRequest struct {
-	ctx context.Context
-	ApiService VPNAPI
-	omadacId string
-	siteId string
-	vpnId string
-}
-
-func (r VPNAPIDeleteVpnRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.DeleteVpnExecute(r)
-}
-
-/*
-DeleteVpn Delete VPN
-
-Delete VPN. This interface has been deprecated. Please use the following interfaces instead: Delete VPN V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param omadacId Omada ID
- @param siteId Site ID
- @param vpnId VPN ID
- @return VPNAPIDeleteVpnRequest
-
-Deprecated
-*/
-func (a *VPNAPIService) DeleteVpn(ctx context.Context, omadacId string, siteId string, vpnId string) VPNAPIDeleteVpnRequest {
-	return VPNAPIDeleteVpnRequest{
-		ApiService: a,
-		ctx: ctx,
-		omadacId: omadacId,
-		siteId: siteId,
-		vpnId: vpnId,
-	}
-}
-
-// Execute executes the request
-//  @return OperationResponseWithoutResult
-// Deprecated
-func (a *VPNAPIService) DeleteVpnExecute(r VPNAPIDeleteVpnRequest) (*OperationResponseWithoutResult, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodDelete
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OperationResponseWithoutResult
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VPNAPIService.DeleteVpn")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/{vpnId}"
-	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"vpnId"+"}", url.PathEscape(parameterValueToString(r.vpnId, "vpnId")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
 type VPNAPIDeleteVpnUserRequest struct {
 	ctx context.Context
 	ApiService VPNAPI
@@ -3975,7 +4985,7 @@ func (r VPNAPIDeleteVpnUserRequest) Execute() (*OperationResponseWithoutResult, 
 /*
 DeleteVpnUser Delete VPN user
 
-Delete VPN user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Delete VPN user.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4100,13 +5110,15 @@ func (r VPNAPIDeleteVpnV2Request) Execute() (*OperationResponseWithoutResult, *h
 /*
 DeleteVpnV2 Delete VPN V2
 
-Delete VPN V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+Delete VPN V2, including VPN Server, VPN Client, site-to-site VPN .<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param vpnId VPN ID
  @return VPNAPIDeleteVpnV2Request
+
+Deprecated
 */
 func (a *VPNAPIService) DeleteVpnV2(ctx context.Context, omadacId string, siteId string, vpnId string) VPNAPIDeleteVpnV2Request {
 	return VPNAPIDeleteVpnV2Request{
@@ -4120,6 +5132,7 @@ func (a *VPNAPIService) DeleteVpnV2(ctx context.Context, omadacId string, siteId
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *VPNAPIService) DeleteVpnV2Execute(r VPNAPIDeleteVpnV2Request) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
@@ -4210,6 +5223,142 @@ func (a *VPNAPIService) DeleteVpnV2Execute(r VPNAPIDeleteVpnV2Request) (*Operati
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type VPNAPIDeleteVpnV2ByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService VPNAPI
+	omadacId string
+	siteId string
+	vpnId string
+	apiVersion *string
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r VPNAPIDeleteVpnV2ByVersionHeaderRequest) ApiVersion(apiVersion string) VPNAPIDeleteVpnV2ByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r VPNAPIDeleteVpnV2ByVersionHeaderRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.DeleteVpnV2ByVersionHeaderExecute(r)
+}
+
+/*
+DeleteVpnV2ByVersionHeader Delete VPN V2
+
+Delete VPN, including VPN Server, VPN Client, site-to-site VPN. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param vpnId VPN ID
+ @return VPNAPIDeleteVpnV2ByVersionHeaderRequest
+*/
+func (a *VPNAPIService) DeleteVpnV2ByVersionHeader(ctx context.Context, omadacId string, siteId string, vpnId string) VPNAPIDeleteVpnV2ByVersionHeaderRequest {
+	return VPNAPIDeleteVpnV2ByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		vpnId: vpnId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *VPNAPIService) DeleteVpnV2ByVersionHeaderExecute(r VPNAPIDeleteVpnV2ByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodDelete
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VPNAPIService.DeleteVpnV2ByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/{vpnId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"vpnId"+"}", url.PathEscape(parameterValueToString(r.vpnId, "vpnId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type VPNAPIDisconnectSslVpnTunnelRequest struct {
 	ctx context.Context
 	ApiService VPNAPI
@@ -4225,7 +5374,7 @@ func (r VPNAPIDisconnectSslVpnTunnelRequest) Execute() (*OperationResponseWithou
 /*
 DisconnectSslVpnTunnel Disconnect SSL VPN tunnel
 
-Disconnect SSL VPN tunnel by VPN ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+Disconnect SSL VPN tunnel by VPN ID.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4350,13 +5499,15 @@ func (r VPNAPIDownloadVpnCertificateRequest) Execute() (*OperationResponse, *htt
 /*
 DownloadVpnCertificate Download Open VPN or SSL VPN certificate
 
-Download Open VPN or SSL VPN certificate. Filename is a UTF-8 string encoded by URL Encoder.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34606  -  No gateway in this site.<br/>-34607  -  Failed to get the VPN certificate.<br/>-34624  -  Failed to get any response from the gateway.<br/>-34685  -  It takes about 5 minutes to generate the file, please export it later.
+Download Open VPN or SSL VPN certificate. Filename is a UTF-8 string encoded by URL Encoder.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34606  -  No gateway in this site.<br/>-34607  -  Failed to get the VPN certificate.<br/>-34624  -  Failed to get any response from the gateway.<br/>-34685  -  It takes about 5 minutes to generate the file, please export it later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param vpnId VPN ID
  @return VPNAPIDownloadVpnCertificateRequest
+
+Deprecated
 */
 func (a *VPNAPIService) DownloadVpnCertificate(ctx context.Context, omadacId string, siteId string, vpnId string) VPNAPIDownloadVpnCertificateRequest {
 	return VPNAPIDownloadVpnCertificateRequest{
@@ -4370,6 +5521,7 @@ func (a *VPNAPIService) DownloadVpnCertificate(ctx context.Context, omadacId str
 
 // Execute executes the request
 //  @return OperationResponse
+// Deprecated
 func (a *VPNAPIService) DownloadVpnCertificateExecute(r VPNAPIDownloadVpnCertificateRequest) (*OperationResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -4460,6 +5612,131 @@ func (a *VPNAPIService) DownloadVpnCertificateExecute(r VPNAPIDownloadVpnCertifi
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type VPNAPIDownloadVpnCertificateV2Request struct {
+	ctx context.Context
+	ApiService VPNAPI
+	omadacId string
+	siteId string
+	vpnId string
+}
+
+func (r VPNAPIDownloadVpnCertificateV2Request) Execute() (*OperationResponse, *http.Response, error) {
+	return r.ApiService.DownloadVpnCertificateV2Execute(r)
+}
+
+/*
+DownloadVpnCertificateV2 Download open VPN or SSL VPN certificate
+
+Download Open VPN or SSL VPN certificate. Filename is a UTF-8 string encoded by URL Encoder. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34606  -  No gateway in this site.<br/>-34607  -  Failed to get the VPN certificate.<br/>-34624  -  Failed to get any response from the gateway.<br/>-34685  -  It takes about 5 minutes to generate the file, please export it later.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param vpnId VPN ID
+ @return VPNAPIDownloadVpnCertificateV2Request
+*/
+func (a *VPNAPIService) DownloadVpnCertificateV2(ctx context.Context, omadacId string, siteId string, vpnId string) VPNAPIDownloadVpnCertificateV2Request {
+	return VPNAPIDownloadVpnCertificateV2Request{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		vpnId: vpnId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponse
+func (a *VPNAPIService) DownloadVpnCertificateV2Execute(r VPNAPIDownloadVpnCertificateV2Request) (*OperationResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VPNAPIService.DownloadVpnCertificateV2")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/files/sites/{siteId}/vpn/{vpnId}/certificates"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"vpnId"+"}", url.PathEscape(parameterValueToString(r.vpnId, "vpnId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type VPNAPIGetAllVpnListRequest struct {
 	ctx context.Context
 	ApiService VPNAPI
@@ -4474,7 +5751,7 @@ func (r VPNAPIGetAllVpnListRequest) Execute() (*OperationResponseVpnOpenApiGridV
 /*
 GetAllVpnList Get All VPN list
 
-Get All VPN list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Server summary list and Get client-to-site VPN server detail info;Get VPN Client summary list and Get client-to-site VPN client detail info;Get VPN Site to Site summary list and Get site-to-site VPN detail info. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get All VPN list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Server summary list and Get client-to-site VPN server detail info;Get VPN Client summary list and Get client-to-site VPN client detail info;Get VPN Site to Site summary list and Get site-to-site VPN detail info. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4599,13 +5876,15 @@ func (r VPNAPIGetBriefVpnUserByServerIdListRequest) Execute() (*OperationRespons
 /*
 GetBriefVpnUserByServerIdList Get brief VPN user list by VPN server ID without page
 
-Get brief VPN user list by VPN server ID without page.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get brief VPN user list by VPN server ID without page.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param serverId VPN server ID
  @return VPNAPIGetBriefVpnUserByServerIdListRequest
+
+Deprecated
 */
 func (a *VPNAPIService) GetBriefVpnUserByServerIdList(ctx context.Context, omadacId string, siteId string, serverId string) VPNAPIGetBriefVpnUserByServerIdListRequest {
 	return VPNAPIGetBriefVpnUserByServerIdListRequest{
@@ -4619,6 +5898,7 @@ func (a *VPNAPIService) GetBriefVpnUserByServerIdList(ctx context.Context, omada
 
 // Execute executes the request
 //  @return OperationResponseListVpnUserBriefVO
+// Deprecated
 func (a *VPNAPIService) GetBriefVpnUserByServerIdListExecute(r VPNAPIGetBriefVpnUserByServerIdListRequest) (*OperationResponseListVpnUserBriefVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -4709,309 +5989,58 @@ func (a *VPNAPIService) GetBriefVpnUserByServerIdListExecute(r VPNAPIGetBriefVpn
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type VPNAPIGetClientToSiteVpnClientListRequest struct {
+type VPNAPIGetBriefVpnUsersByServerIdRequest struct {
 	ctx context.Context
 	ApiService VPNAPI
 	omadacId string
 	siteId string
+	serverId string
 }
 
-func (r VPNAPIGetClientToSiteVpnClientListRequest) Execute() (*OperationResponseVpnOpenApiGridVOClientToSiteVpnClient, *http.Response, error) {
-	return r.ApiService.GetClientToSiteVpnClientListExecute(r)
+func (r VPNAPIGetBriefVpnUsersByServerIdRequest) Execute() (*OperationResponseListVpnUserBriefVO, *http.Response, error) {
+	return r.ApiService.GetBriefVpnUsersByServerIdExecute(r)
 }
 
 /*
-GetClientToSiteVpnClientList Get client-to-site VPN client list
+GetBriefVpnUsersByServerId Get brief VPN user list by VPN server ID without page
 
-Get client-to-site VPN client list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Client summary list and Get client-to-site VPN client detail info. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get brief VPN user list by VPN server ID without page.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @return VPNAPIGetClientToSiteVpnClientListRequest
-
-Deprecated
+ @param serverId VPN server ID
+ @return VPNAPIGetBriefVpnUsersByServerIdRequest
 */
-func (a *VPNAPIService) GetClientToSiteVpnClientList(ctx context.Context, omadacId string, siteId string) VPNAPIGetClientToSiteVpnClientListRequest {
-	return VPNAPIGetClientToSiteVpnClientListRequest{
+func (a *VPNAPIService) GetBriefVpnUsersByServerId(ctx context.Context, omadacId string, siteId string, serverId string) VPNAPIGetBriefVpnUsersByServerIdRequest {
+	return VPNAPIGetBriefVpnUsersByServerIdRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
 		siteId: siteId,
+		serverId: serverId,
 	}
 }
 
 // Execute executes the request
-//  @return OperationResponseVpnOpenApiGridVOClientToSiteVpnClient
-// Deprecated
-func (a *VPNAPIService) GetClientToSiteVpnClientListExecute(r VPNAPIGetClientToSiteVpnClientListRequest) (*OperationResponseVpnOpenApiGridVOClientToSiteVpnClient, *http.Response, error) {
+//  @return OperationResponseListVpnUserBriefVO
+func (a *VPNAPIService) GetBriefVpnUsersByServerIdExecute(r VPNAPIGetBriefVpnUsersByServerIdRequest) (*OperationResponseListVpnUserBriefVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponseVpnOpenApiGridVOClientToSiteVpnClient
+		localVarReturnValue  *OperationResponseListVpnUserBriefVO
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VPNAPIService.GetClientToSiteVpnClientList")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VPNAPIService.GetBriefVpnUsersByServerId")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/client-to-site-vpn-clients"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/userlist/servers/{serverId}"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type VPNAPIGetClientToSiteVpnServerInfoRequest struct {
-	ctx context.Context
-	ApiService VPNAPI
-	omadacId string
-	siteId string
-	vpnId string
-}
-
-func (r VPNAPIGetClientToSiteVpnServerInfoRequest) Execute() (*OperationResponseClientToSiteVpnServer, *http.Response, error) {
-	return r.ApiService.GetClientToSiteVpnServerInfoExecute(r)
-}
-
-/*
-GetClientToSiteVpnServerInfo Get client-to-site VPN server info
-
-Get client-to-site VPN server info. This interface has been deprecated. Please use the following interfaces instead: Get VPN Server summary list and Get client-to-site VPN server detail info. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param omadacId Omada ID
- @param siteId Site ID
- @param vpnId VPN ID
- @return VPNAPIGetClientToSiteVpnServerInfoRequest
-
-Deprecated
-*/
-func (a *VPNAPIService) GetClientToSiteVpnServerInfo(ctx context.Context, omadacId string, siteId string, vpnId string) VPNAPIGetClientToSiteVpnServerInfoRequest {
-	return VPNAPIGetClientToSiteVpnServerInfoRequest{
-		ApiService: a,
-		ctx: ctx,
-		omadacId: omadacId,
-		siteId: siteId,
-		vpnId: vpnId,
-	}
-}
-
-// Execute executes the request
-//  @return OperationResponseClientToSiteVpnServer
-// Deprecated
-func (a *VPNAPIService) GetClientToSiteVpnServerInfoExecute(r VPNAPIGetClientToSiteVpnServerInfoRequest) (*OperationResponseClientToSiteVpnServer, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OperationResponseClientToSiteVpnServer
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VPNAPIService.GetClientToSiteVpnServerInfo")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/client-to-site-vpn-servers/{vpnId}"
-	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"vpnId"+"}", url.PathEscape(parameterValueToString(r.vpnId, "vpnId")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type VPNAPIGetClientToSiteVpnServerListRequest struct {
-	ctx context.Context
-	ApiService VPNAPI
-	omadacId string
-	siteId string
-}
-
-func (r VPNAPIGetClientToSiteVpnServerListRequest) Execute() (*OperationResponseVpnOpenApiGridVOClientToSiteVpnServer, *http.Response, error) {
-	return r.ApiService.GetClientToSiteVpnServerListExecute(r)
-}
-
-/*
-GetClientToSiteVpnServerList Get client-to-site VPN server list
-
-Get client-to-site VPN server list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Server summary list and Get client-to-site VPN server detail info. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param omadacId Omada ID
- @param siteId Site ID
- @return VPNAPIGetClientToSiteVpnServerListRequest
-
-Deprecated
-*/
-func (a *VPNAPIService) GetClientToSiteVpnServerList(ctx context.Context, omadacId string, siteId string) VPNAPIGetClientToSiteVpnServerListRequest {
-	return VPNAPIGetClientToSiteVpnServerListRequest{
-		ApiService: a,
-		ctx: ctx,
-		omadacId: omadacId,
-		siteId: siteId,
-	}
-}
-
-// Execute executes the request
-//  @return OperationResponseVpnOpenApiGridVOClientToSiteVpnServer
-// Deprecated
-func (a *VPNAPIService) GetClientToSiteVpnServerListExecute(r VPNAPIGetClientToSiteVpnServerListRequest) (*OperationResponseVpnOpenApiGridVOClientToSiteVpnServer, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OperationResponseVpnOpenApiGridVOClientToSiteVpnServer
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VPNAPIService.GetClientToSiteVpnServerList")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/client-to-site-vpn-servers"
-	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"serverId"+"}", url.PathEscape(parameterValueToString(r.serverId, "serverId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -5100,7 +6129,7 @@ func (r VPNAPIGetClientToSiteVpnServerUserListRequest) Execute() (*OperationResp
 /*
 GetClientToSiteVpnServerUserList Get user list for client-to-site VPN server
 
-Get user list for client-to-site VPN server.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get user list for client-to-site VPN server.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -5210,6 +6239,138 @@ func (a *VPNAPIService) GetClientToSiteVpnServerUserListExecute(r VPNAPIGetClien
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type VPNAPIGetDefaultVpnValueRequest struct {
+	ctx context.Context
+	ApiService VPNAPI
+	omadacId string
+	siteId string
+	vpnDefaultValueReqVO *VpnDefaultValueReqVO
+}
+
+func (r VPNAPIGetDefaultVpnValueRequest) VpnDefaultValueReqVO(vpnDefaultValueReqVO VpnDefaultValueReqVO) VPNAPIGetDefaultVpnValueRequest {
+	r.vpnDefaultValueReqVO = &vpnDefaultValueReqVO
+	return r
+}
+
+func (r VPNAPIGetDefaultVpnValueRequest) Execute() (*OperationResponseVpnDefaultValueRespVO, *http.Response, error) {
+	return r.ApiService.GetDefaultVpnValueExecute(r)
+}
+
+/*
+GetDefaultVpnValue Query default value for VPN
+
+Get default value for VPN.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return VPNAPIGetDefaultVpnValueRequest
+*/
+func (a *VPNAPIService) GetDefaultVpnValue(ctx context.Context, omadacId string, siteId string) VPNAPIGetDefaultVpnValueRequest {
+	return VPNAPIGetDefaultVpnValueRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseVpnDefaultValueRespVO
+func (a *VPNAPIService) GetDefaultVpnValueExecute(r VPNAPIGetDefaultVpnValueRequest) (*OperationResponseVpnDefaultValueRespVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseVpnDefaultValueRespVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VPNAPIService.GetDefaultVpnValue")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/default-value"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.vpnDefaultValueReqVO == nil {
+		return localVarReturnValue, nil, reportError("vpnDefaultValueReqVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.vpnDefaultValueReqVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type VPNAPIGetGridIpsecFailoverRequest struct {
 	ctx context.Context
 	ApiService VPNAPI
@@ -5219,13 +6380,13 @@ type VPNAPIGetGridIpsecFailoverRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r VPNAPIGetGridIpsecFailoverRequest) Page(page int32) VPNAPIGetGridIpsecFailoverRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r VPNAPIGetGridIpsecFailoverRequest) PageSize(pageSize int32) VPNAPIGetGridIpsecFailoverRequest {
 	r.pageSize = &pageSize
 	return r
@@ -5238,7 +6399,7 @@ func (r VPNAPIGetGridIpsecFailoverRequest) Execute() (*OperationResponseGridVOIP
 /*
 GetGridIpsecFailover Get IPsec failover list
 
-Get IPsec failover list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Site to Site summary list and Get site-to-site VPN detail info. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get IPsec failover list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Site to Site summary list and Get site-to-site VPN detail info. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -5361,23 +6522,11 @@ type VPNAPIGetGridVpnClientV2Request struct {
 	ApiService VPNAPI
 	omadacId string
 	siteId string
-	page *int32
-	pageSize *int32
 	searchKey *string
 	filtersVpnType *string
 	sortsWans *string
-}
-
-// Start page number. Start from 1.
-func (r VPNAPIGetGridVpnClientV2Request) Page(page int32) VPNAPIGetGridVpnClientV2Request {
-	r.page = &page
-	return r
-}
-
-// Number of entries per page. It should be within the range of 1–1000.
-func (r VPNAPIGetGridVpnClientV2Request) PageSize(pageSize int32) VPNAPIGetGridVpnClientV2Request {
-	r.pageSize = &pageSize
-	return r
+	page *int32
+	pageSize *int32
 }
 
 // Fuzzy query parameters, support field name.
@@ -5398,6 +6547,18 @@ func (r VPNAPIGetGridVpnClientV2Request) SortsWans(sortsWans string) VPNAPIGetGr
 	return r
 }
 
+// Start page number. Start from 1. Defaults to 1.
+func (r VPNAPIGetGridVpnClientV2Request) Page(page int32) VPNAPIGetGridVpnClientV2Request {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
+func (r VPNAPIGetGridVpnClientV2Request) PageSize(pageSize int32) VPNAPIGetGridVpnClientV2Request {
+	r.pageSize = &pageSize
+	return r
+}
+
 func (r VPNAPIGetGridVpnClientV2Request) Execute() (*OperationResponseVpnSummaryOpenApiGridVOVpnSummaryVO, *http.Response, error) {
 	return r.ApiService.GetGridVpnClientV2Execute(r)
 }
@@ -5405,12 +6566,14 @@ func (r VPNAPIGetGridVpnClientV2Request) Execute() (*OperationResponseVpnSummary
 /*
 GetGridVpnClientV2 Get VPN Client summary list
 
-Get VPN Client summary list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get VPN Client summary list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return VPNAPIGetGridVpnClientV2Request
+
+Deprecated
 */
 func (a *VPNAPIService) GetGridVpnClientV2(ctx context.Context, omadacId string, siteId string) VPNAPIGetGridVpnClientV2Request {
 	return VPNAPIGetGridVpnClientV2Request{
@@ -5423,6 +6586,7 @@ func (a *VPNAPIService) GetGridVpnClientV2(ctx context.Context, omadacId string,
 
 // Execute executes the request
 //  @return OperationResponseVpnSummaryOpenApiGridVOVpnSummaryVO
+// Deprecated
 func (a *VPNAPIService) GetGridVpnClientV2Execute(r VPNAPIGetGridVpnClientV2Request) (*OperationResponseVpnSummaryOpenApiGridVOVpnSummaryVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -5443,12 +6607,6 @@ func (a *VPNAPIService) GetGridVpnClientV2Execute(r VPNAPIGetGridVpnClientV2Requ
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
 	if r.searchKey != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "searchKey", r.searchKey, "form", "")
@@ -5459,8 +6617,20 @@ func (a *VPNAPIService) GetGridVpnClientV2Execute(r VPNAPIGetGridVpnClientV2Requ
 	if r.sortsWans != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.wans", r.sortsWans, "form", "")
 	}
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -5478,6 +6648,196 @@ func (a *VPNAPIService) GetGridVpnClientV2Execute(r VPNAPIGetGridVpnClientV2Requ
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type VPNAPIGetGridVpnClientV2ByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService VPNAPI
+	omadacId string
+	siteId string
+	apiVersion *string
+	searchKey *string
+	filtersVpnType *string
+	sortsWans *string
+	page *int32
+	pageSize *int32
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r VPNAPIGetGridVpnClientV2ByVersionHeaderRequest) ApiVersion(apiVersion string) VPNAPIGetGridVpnClientV2ByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+// Fuzzy query parameters, support field name.
+func (r VPNAPIGetGridVpnClientV2ByVersionHeaderRequest) SearchKey(searchKey string) VPNAPIGetGridVpnClientV2ByVersionHeaderRequest {
+	r.searchKey = &searchKey
+	return r
+}
+
+// Filter query parameters, support field vpnType. 0: L2TP; 1: PPTP; 3: OpenVPN; 4: WireGuard.
+func (r VPNAPIGetGridVpnClientV2ByVersionHeaderRequest) FiltersVpnType(filtersVpnType string) VPNAPIGetGridVpnClientV2ByVersionHeaderRequest {
+	r.filtersVpnType = &filtersVpnType
+	return r
+}
+
+// Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect
+func (r VPNAPIGetGridVpnClientV2ByVersionHeaderRequest) SortsWans(sortsWans string) VPNAPIGetGridVpnClientV2ByVersionHeaderRequest {
+	r.sortsWans = &sortsWans
+	return r
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r VPNAPIGetGridVpnClientV2ByVersionHeaderRequest) Page(page int32) VPNAPIGetGridVpnClientV2ByVersionHeaderRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
+func (r VPNAPIGetGridVpnClientV2ByVersionHeaderRequest) PageSize(pageSize int32) VPNAPIGetGridVpnClientV2ByVersionHeaderRequest {
+	r.pageSize = &pageSize
+	return r
+}
+
+func (r VPNAPIGetGridVpnClientV2ByVersionHeaderRequest) Execute() (*OperationResponseVpnSummaryOpenApiGridVOVpnSummaryVO, *http.Response, error) {
+	return r.ApiService.GetGridVpnClientV2ByVersionHeaderExecute(r)
+}
+
+/*
+GetGridVpnClientV2ByVersionHeader Get VPN client summary list V2
+
+Get VPN Client summary list. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return VPNAPIGetGridVpnClientV2ByVersionHeaderRequest
+*/
+func (a *VPNAPIService) GetGridVpnClientV2ByVersionHeader(ctx context.Context, omadacId string, siteId string) VPNAPIGetGridVpnClientV2ByVersionHeaderRequest {
+	return VPNAPIGetGridVpnClientV2ByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseVpnSummaryOpenApiGridVOVpnSummaryVO
+func (a *VPNAPIService) GetGridVpnClientV2ByVersionHeaderExecute(r VPNAPIGetGridVpnClientV2ByVersionHeaderRequest) (*OperationResponseVpnSummaryOpenApiGridVOVpnSummaryVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseVpnSummaryOpenApiGridVOVpnSummaryVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VPNAPIService.GetGridVpnClientV2ByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/client-to-site-vpn-clients"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+
+	if r.searchKey != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "searchKey", r.searchKey, "form", "")
+	}
+	if r.filtersVpnType != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "filters.vpnType", r.filtersVpnType, "form", "")
+	}
+	if r.sortsWans != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.wans", r.sortsWans, "form", "")
+	}
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -5534,23 +6894,11 @@ type VPNAPIGetGridVpnS2SV2Request struct {
 	ApiService VPNAPI
 	omadacId string
 	siteId string
-	page *int32
-	pageSize *int32
 	searchKey *string
 	filtersVpnType *string
 	sortsWans *string
-}
-
-// Start page number. Start from 1.
-func (r VPNAPIGetGridVpnS2SV2Request) Page(page int32) VPNAPIGetGridVpnS2SV2Request {
-	r.page = &page
-	return r
-}
-
-// Number of entries per page. It should be within the range of 1–1000.
-func (r VPNAPIGetGridVpnS2SV2Request) PageSize(pageSize int32) VPNAPIGetGridVpnS2SV2Request {
-	r.pageSize = &pageSize
-	return r
+	page *int32
+	pageSize *int32
 }
 
 // Fuzzy query parameters, support field name.
@@ -5571,6 +6919,18 @@ func (r VPNAPIGetGridVpnS2SV2Request) SortsWans(sortsWans string) VPNAPIGetGridV
 	return r
 }
 
+// Start page number. Start from 1. Defaults to 1.
+func (r VPNAPIGetGridVpnS2SV2Request) Page(page int32) VPNAPIGetGridVpnS2SV2Request {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
+func (r VPNAPIGetGridVpnS2SV2Request) PageSize(pageSize int32) VPNAPIGetGridVpnS2SV2Request {
+	r.pageSize = &pageSize
+	return r
+}
+
 func (r VPNAPIGetGridVpnS2SV2Request) Execute() (*OperationResponseVpnSummaryOpenApiGridVOVpnSummaryVO, *http.Response, error) {
 	return r.ApiService.GetGridVpnS2SV2Execute(r)
 }
@@ -5578,12 +6938,14 @@ func (r VPNAPIGetGridVpnS2SV2Request) Execute() (*OperationResponseVpnSummaryOpe
 /*
 GetGridVpnS2SV2 Get VPN Site to Site summary list
 
-Get VPN Site to Site summary list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get VPN Site to Site summary list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return VPNAPIGetGridVpnS2SV2Request
+
+Deprecated
 */
 func (a *VPNAPIService) GetGridVpnS2SV2(ctx context.Context, omadacId string, siteId string) VPNAPIGetGridVpnS2SV2Request {
 	return VPNAPIGetGridVpnS2SV2Request{
@@ -5596,6 +6958,7 @@ func (a *VPNAPIService) GetGridVpnS2SV2(ctx context.Context, omadacId string, si
 
 // Execute executes the request
 //  @return OperationResponseVpnSummaryOpenApiGridVOVpnSummaryVO
+// Deprecated
 func (a *VPNAPIService) GetGridVpnS2SV2Execute(r VPNAPIGetGridVpnS2SV2Request) (*OperationResponseVpnSummaryOpenApiGridVOVpnSummaryVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -5616,12 +6979,6 @@ func (a *VPNAPIService) GetGridVpnS2SV2Execute(r VPNAPIGetGridVpnS2SV2Request) (
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
 	if r.searchKey != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "searchKey", r.searchKey, "form", "")
@@ -5632,8 +6989,20 @@ func (a *VPNAPIService) GetGridVpnS2SV2Execute(r VPNAPIGetGridVpnS2SV2Request) (
 	if r.sortsWans != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.wans", r.sortsWans, "form", "")
 	}
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -5651,6 +7020,196 @@ func (a *VPNAPIService) GetGridVpnS2SV2Execute(r VPNAPIGetGridVpnS2SV2Request) (
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type VPNAPIGetGridVpnS2SV2ByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService VPNAPI
+	omadacId string
+	siteId string
+	apiVersion *string
+	searchKey *string
+	filtersVpnType *string
+	sortsWans *string
+	page *int32
+	pageSize *int32
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r VPNAPIGetGridVpnS2SV2ByVersionHeaderRequest) ApiVersion(apiVersion string) VPNAPIGetGridVpnS2SV2ByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+// Fuzzy query parameters, support field name.
+func (r VPNAPIGetGridVpnS2SV2ByVersionHeaderRequest) SearchKey(searchKey string) VPNAPIGetGridVpnS2SV2ByVersionHeaderRequest {
+	r.searchKey = &searchKey
+	return r
+}
+
+// Filter query parameters, support field vpnType. 2: IPSec; 4: WireGuard; 5: SSL VPN.
+func (r VPNAPIGetGridVpnS2SV2ByVersionHeaderRequest) FiltersVpnType(filtersVpnType string) VPNAPIGetGridVpnS2SV2ByVersionHeaderRequest {
+	r.filtersVpnType = &filtersVpnType
+	return r
+}
+
+// Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect
+func (r VPNAPIGetGridVpnS2SV2ByVersionHeaderRequest) SortsWans(sortsWans string) VPNAPIGetGridVpnS2SV2ByVersionHeaderRequest {
+	r.sortsWans = &sortsWans
+	return r
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r VPNAPIGetGridVpnS2SV2ByVersionHeaderRequest) Page(page int32) VPNAPIGetGridVpnS2SV2ByVersionHeaderRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
+func (r VPNAPIGetGridVpnS2SV2ByVersionHeaderRequest) PageSize(pageSize int32) VPNAPIGetGridVpnS2SV2ByVersionHeaderRequest {
+	r.pageSize = &pageSize
+	return r
+}
+
+func (r VPNAPIGetGridVpnS2SV2ByVersionHeaderRequest) Execute() (*OperationResponseVpnSummaryOpenApiGridVOVpnSummaryVO, *http.Response, error) {
+	return r.ApiService.GetGridVpnS2SV2ByVersionHeaderExecute(r)
+}
+
+/*
+GetGridVpnS2SV2ByVersionHeader Get VPN site to site summary list V2
+
+Get VPN Site to Site summary list. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return VPNAPIGetGridVpnS2SV2ByVersionHeaderRequest
+*/
+func (a *VPNAPIService) GetGridVpnS2SV2ByVersionHeader(ctx context.Context, omadacId string, siteId string) VPNAPIGetGridVpnS2SV2ByVersionHeaderRequest {
+	return VPNAPIGetGridVpnS2SV2ByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseVpnSummaryOpenApiGridVOVpnSummaryVO
+func (a *VPNAPIService) GetGridVpnS2SV2ByVersionHeaderExecute(r VPNAPIGetGridVpnS2SV2ByVersionHeaderRequest) (*OperationResponseVpnSummaryOpenApiGridVOVpnSummaryVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseVpnSummaryOpenApiGridVOVpnSummaryVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VPNAPIService.GetGridVpnS2SV2ByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/site-to-site-vpns"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+
+	if r.searchKey != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "searchKey", r.searchKey, "form", "")
+	}
+	if r.filtersVpnType != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "filters.vpnType", r.filtersVpnType, "form", "")
+	}
+	if r.sortsWans != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.wans", r.sortsWans, "form", "")
+	}
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -5707,23 +7266,11 @@ type VPNAPIGetGridVpnServerV2Request struct {
 	ApiService VPNAPI
 	omadacId string
 	siteId string
-	page *int32
-	pageSize *int32
 	searchKey *string
 	filtersVpnType *string
 	sortsWans *string
-}
-
-// Start page number. Start from 1.
-func (r VPNAPIGetGridVpnServerV2Request) Page(page int32) VPNAPIGetGridVpnServerV2Request {
-	r.page = &page
-	return r
-}
-
-// Number of entries per page. It should be within the range of 1–1000.
-func (r VPNAPIGetGridVpnServerV2Request) PageSize(pageSize int32) VPNAPIGetGridVpnServerV2Request {
-	r.pageSize = &pageSize
-	return r
+	page *int32
+	pageSize *int32
 }
 
 // Fuzzy query parameters, support field name.
@@ -5744,6 +7291,18 @@ func (r VPNAPIGetGridVpnServerV2Request) SortsWans(sortsWans string) VPNAPIGetGr
 	return r
 }
 
+// Start page number. Start from 1. Defaults to 1.
+func (r VPNAPIGetGridVpnServerV2Request) Page(page int32) VPNAPIGetGridVpnServerV2Request {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
+func (r VPNAPIGetGridVpnServerV2Request) PageSize(pageSize int32) VPNAPIGetGridVpnServerV2Request {
+	r.pageSize = &pageSize
+	return r
+}
+
 func (r VPNAPIGetGridVpnServerV2Request) Execute() (*OperationResponseVpnSummaryOpenApiGridVOVpnSummaryVO, *http.Response, error) {
 	return r.ApiService.GetGridVpnServerV2Execute(r)
 }
@@ -5751,12 +7310,14 @@ func (r VPNAPIGetGridVpnServerV2Request) Execute() (*OperationResponseVpnSummary
 /*
 GetGridVpnServerV2 Get VPN Server summary list
 
-Get VPN Server summary list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get VPN Server summary list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return VPNAPIGetGridVpnServerV2Request
+
+Deprecated
 */
 func (a *VPNAPIService) GetGridVpnServerV2(ctx context.Context, omadacId string, siteId string) VPNAPIGetGridVpnServerV2Request {
 	return VPNAPIGetGridVpnServerV2Request{
@@ -5769,6 +7330,7 @@ func (a *VPNAPIService) GetGridVpnServerV2(ctx context.Context, omadacId string,
 
 // Execute executes the request
 //  @return OperationResponseVpnSummaryOpenApiGridVOVpnSummaryVO
+// Deprecated
 func (a *VPNAPIService) GetGridVpnServerV2Execute(r VPNAPIGetGridVpnServerV2Request) (*OperationResponseVpnSummaryOpenApiGridVOVpnSummaryVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -5789,12 +7351,6 @@ func (a *VPNAPIService) GetGridVpnServerV2Execute(r VPNAPIGetGridVpnServerV2Requ
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
 	if r.searchKey != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "searchKey", r.searchKey, "form", "")
@@ -5805,8 +7361,20 @@ func (a *VPNAPIService) GetGridVpnServerV2Execute(r VPNAPIGetGridVpnServerV2Requ
 	if r.sortsWans != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.wans", r.sortsWans, "form", "")
 	}
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -5875,52 +7443,71 @@ func (a *VPNAPIService) GetGridVpnServerV2Execute(r VPNAPIGetGridVpnServerV2Requ
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type VPNAPIGetGridVpnUserRequest struct {
+type VPNAPIGetGridVpnServerV2ByVersionHeaderRequest struct {
 	ctx context.Context
 	ApiService VPNAPI
 	omadacId string
 	siteId string
+	apiVersion *string
+	searchKey *string
+	filtersVpnType *string
+	sortsWans *string
 	page *int32
 	pageSize *int32
-	searchKey *string
 }
 
-// Start page number. Start from 1.
-func (r VPNAPIGetGridVpnUserRequest) Page(page int32) VPNAPIGetGridVpnUserRequest {
-	r.page = &page
+// API version. Must be set to v2 for this endpoint.
+func (r VPNAPIGetGridVpnServerV2ByVersionHeaderRequest) ApiVersion(apiVersion string) VPNAPIGetGridVpnServerV2ByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
-func (r VPNAPIGetGridVpnUserRequest) PageSize(pageSize int32) VPNAPIGetGridVpnUserRequest {
-	r.pageSize = &pageSize
-	return r
-}
-
-// searchKey
-func (r VPNAPIGetGridVpnUserRequest) SearchKey(searchKey string) VPNAPIGetGridVpnUserRequest {
+// Fuzzy query parameters, support field name.
+func (r VPNAPIGetGridVpnServerV2ByVersionHeaderRequest) SearchKey(searchKey string) VPNAPIGetGridVpnServerV2ByVersionHeaderRequest {
 	r.searchKey = &searchKey
 	return r
 }
 
-func (r VPNAPIGetGridVpnUserRequest) Execute() (*OperationResponseVpnUserOpenApiGridVOVpnUserResponse, *http.Response, error) {
-	return r.ApiService.GetGridVpnUserExecute(r)
+// Filter query parameters, support field vpnType. 0: L2TP; 1: PPTP; 2: IPSec; 3: OpenVPN; 4: WireGuard; 5: SSL VPN.
+func (r VPNAPIGetGridVpnServerV2ByVersionHeaderRequest) FiltersVpnType(filtersVpnType string) VPNAPIGetGridVpnServerV2ByVersionHeaderRequest {
+	r.filtersVpnType = &filtersVpnType
+	return r
+}
+
+// Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect
+func (r VPNAPIGetGridVpnServerV2ByVersionHeaderRequest) SortsWans(sortsWans string) VPNAPIGetGridVpnServerV2ByVersionHeaderRequest {
+	r.sortsWans = &sortsWans
+	return r
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r VPNAPIGetGridVpnServerV2ByVersionHeaderRequest) Page(page int32) VPNAPIGetGridVpnServerV2ByVersionHeaderRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
+func (r VPNAPIGetGridVpnServerV2ByVersionHeaderRequest) PageSize(pageSize int32) VPNAPIGetGridVpnServerV2ByVersionHeaderRequest {
+	r.pageSize = &pageSize
+	return r
+}
+
+func (r VPNAPIGetGridVpnServerV2ByVersionHeaderRequest) Execute() (*OperationResponseVpnSummaryOpenApiGridVOVpnSummaryVO, *http.Response, error) {
+	return r.ApiService.GetGridVpnServerV2ByVersionHeaderExecute(r)
 }
 
 /*
-GetGridVpnUser Get VPN user list
+GetGridVpnServerV2ByVersionHeader Get VPN server summary list V2
 
-Get VPN user list. This interface has been deprecated. Please use the following interfaces instead: Get VPN user list V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get VPN Server summary list. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @return VPNAPIGetGridVpnUserRequest
-
-Deprecated
+ @return VPNAPIGetGridVpnServerV2ByVersionHeaderRequest
 */
-func (a *VPNAPIService) GetGridVpnUser(ctx context.Context, omadacId string, siteId string) VPNAPIGetGridVpnUserRequest {
-	return VPNAPIGetGridVpnUserRequest{
+func (a *VPNAPIService) GetGridVpnServerV2ByVersionHeader(ctx context.Context, omadacId string, siteId string) VPNAPIGetGridVpnServerV2ByVersionHeaderRequest {
+	return VPNAPIGetGridVpnServerV2ByVersionHeaderRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -5929,39 +7516,53 @@ func (a *VPNAPIService) GetGridVpnUser(ctx context.Context, omadacId string, sit
 }
 
 // Execute executes the request
-//  @return OperationResponseVpnUserOpenApiGridVOVpnUserResponse
-// Deprecated
-func (a *VPNAPIService) GetGridVpnUserExecute(r VPNAPIGetGridVpnUserRequest) (*OperationResponseVpnUserOpenApiGridVOVpnUserResponse, *http.Response, error) {
+//  @return OperationResponseVpnSummaryOpenApiGridVOVpnSummaryVO
+func (a *VPNAPIService) GetGridVpnServerV2ByVersionHeaderExecute(r VPNAPIGetGridVpnServerV2ByVersionHeaderRequest) (*OperationResponseVpnSummaryOpenApiGridVOVpnSummaryVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponseVpnUserOpenApiGridVOVpnUserResponse
+		localVarReturnValue  *OperationResponseVpnSummaryOpenApiGridVOVpnSummaryVO
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VPNAPIService.GetGridVpnUser")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VPNAPIService.GetGridVpnServerV2ByVersionHeader")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/users"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/client-to-site-vpn-servers"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
 	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
 	if r.searchKey != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "searchKey", r.searchKey, "form", "")
+	}
+	if r.filtersVpnType != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "filters.vpnType", r.filtersVpnType, "form", "")
+	}
+	if r.sortsWans != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.wans", r.sortsWans, "form", "")
+	}
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -5980,6 +7581,7 @@ func (a *VPNAPIService) GetGridVpnUserExecute(r VPNAPIGetGridVpnUserRequest) (*O
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -6045,13 +7647,13 @@ type VPNAPIGetGridVpnUserV2Request struct {
 	sortsValidity *string
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r VPNAPIGetGridVpnUserV2Request) Page(page int32) VPNAPIGetGridVpnUserV2Request {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r VPNAPIGetGridVpnUserV2Request) PageSize(pageSize int32) VPNAPIGetGridVpnUserV2Request {
 	r.pageSize = &pageSize
 	return r
@@ -6094,12 +7696,14 @@ func (r VPNAPIGetGridVpnUserV2Request) Execute() (*OperationResponseVpnUserOpenA
 /*
 GetGridVpnUserV2 Get VPN user list V2
 
-Get VPN user list V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get VPN user list V2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return VPNAPIGetGridVpnUserV2Request
+
+Deprecated
 */
 func (a *VPNAPIService) GetGridVpnUserV2(ctx context.Context, omadacId string, siteId string) VPNAPIGetGridVpnUserV2Request {
 	return VPNAPIGetGridVpnUserV2Request{
@@ -6112,6 +7716,7 @@ func (a *VPNAPIService) GetGridVpnUserV2(ctx context.Context, omadacId string, s
 
 // Execute executes the request
 //  @return OperationResponseVpnUserOpenApiGridVOVpnUserInfoVO
+// Deprecated
 func (a *VPNAPIService) GetGridVpnUserV2Execute(r VPNAPIGetGridVpnUserV2Request) (*OperationResponseVpnUserOpenApiGridVOVpnUserInfoVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -6132,15 +7737,21 @@ func (a *VPNAPIService) GetGridVpnUserV2Execute(r VPNAPIGetGridVpnUserV2Request)
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.searchKey != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "searchKey", r.searchKey, "form", "")
 	}
@@ -6224,66 +7835,147 @@ func (a *VPNAPIService) GetGridVpnUserV2Execute(r VPNAPIGetGridVpnUserV2Request)
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type VPNAPIGetSiteToSiteVpnInfoRequest struct {
+type VPNAPIGetGridVpnUserV2ByVersionHeaderRequest struct {
 	ctx context.Context
 	ApiService VPNAPI
 	omadacId string
 	siteId string
-	vpnId string
+	apiVersion *string
+	page *int32
+	pageSize *int32
+	searchKey *string
+	filtersProtocol *string
+	filtersClientMode *string
+	sortsMaxConnections *string
+	sortsValidity *string
 }
 
-func (r VPNAPIGetSiteToSiteVpnInfoRequest) Execute() (*OperationResponseSiteToSiteVpn, *http.Response, error) {
-	return r.ApiService.GetSiteToSiteVpnInfoExecute(r)
+// API version. Must be set to v2 for this endpoint.
+func (r VPNAPIGetGridVpnUserV2ByVersionHeaderRequest) ApiVersion(apiVersion string) VPNAPIGetGridVpnUserV2ByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r VPNAPIGetGridVpnUserV2ByVersionHeaderRequest) Page(page int32) VPNAPIGetGridVpnUserV2ByVersionHeaderRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
+func (r VPNAPIGetGridVpnUserV2ByVersionHeaderRequest) PageSize(pageSize int32) VPNAPIGetGridVpnUserV2ByVersionHeaderRequest {
+	r.pageSize = &pageSize
+	return r
+}
+
+// Fuzzy query parameters, support field username.
+func (r VPNAPIGetGridVpnUserV2ByVersionHeaderRequest) SearchKey(searchKey string) VPNAPIGetGridVpnUserV2ByVersionHeaderRequest {
+	r.searchKey = &searchKey
+	return r
+}
+
+// Filter query parameters, support field protocol. 0: L2TP or PPTP; 1: OpenVPN; 2: SSL VPN.
+func (r VPNAPIGetGridVpnUserV2ByVersionHeaderRequest) FiltersProtocol(filtersProtocol string) VPNAPIGetGridVpnUserV2ByVersionHeaderRequest {
+	r.filtersProtocol = &filtersProtocol
+	return r
+}
+
+// Filter query parameters, support field clientMode. 0: Network Extension Mode; 1: Client.
+func (r VPNAPIGetGridVpnUserV2ByVersionHeaderRequest) FiltersClientMode(filtersClientMode string) VPNAPIGetGridVpnUserV2ByVersionHeaderRequest {
+	r.filtersClientMode = &filtersClientMode
+	return r
+}
+
+// Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect
+func (r VPNAPIGetGridVpnUserV2ByVersionHeaderRequest) SortsMaxConnections(sortsMaxConnections string) VPNAPIGetGridVpnUserV2ByVersionHeaderRequest {
+	r.sortsMaxConnections = &sortsMaxConnections
+	return r
+}
+
+// Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect
+func (r VPNAPIGetGridVpnUserV2ByVersionHeaderRequest) SortsValidity(sortsValidity string) VPNAPIGetGridVpnUserV2ByVersionHeaderRequest {
+	r.sortsValidity = &sortsValidity
+	return r
+}
+
+func (r VPNAPIGetGridVpnUserV2ByVersionHeaderRequest) Execute() (*OperationResponseVpnUserOpenApiGridVOVpnUserInfoVO, *http.Response, error) {
+	return r.ApiService.GetGridVpnUserV2ByVersionHeaderExecute(r)
 }
 
 /*
-GetSiteToSiteVpnInfo Get site-to-site VPN info
+GetGridVpnUserV2ByVersionHeader Get VPN user list V2
 
-Get site-to-site VPN info. This interface has been deprecated. Please use the following interfaces instead: Get VPN Site to Site summary list and Get site-to-site VPN detail info. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get VPN user list. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param vpnId VPN ID
- @return VPNAPIGetSiteToSiteVpnInfoRequest
-
-Deprecated
+ @return VPNAPIGetGridVpnUserV2ByVersionHeaderRequest
 */
-func (a *VPNAPIService) GetSiteToSiteVpnInfo(ctx context.Context, omadacId string, siteId string, vpnId string) VPNAPIGetSiteToSiteVpnInfoRequest {
-	return VPNAPIGetSiteToSiteVpnInfoRequest{
+func (a *VPNAPIService) GetGridVpnUserV2ByVersionHeader(ctx context.Context, omadacId string, siteId string) VPNAPIGetGridVpnUserV2ByVersionHeaderRequest {
+	return VPNAPIGetGridVpnUserV2ByVersionHeaderRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
 		siteId: siteId,
-		vpnId: vpnId,
 	}
 }
 
 // Execute executes the request
-//  @return OperationResponseSiteToSiteVpn
-// Deprecated
-func (a *VPNAPIService) GetSiteToSiteVpnInfoExecute(r VPNAPIGetSiteToSiteVpnInfoRequest) (*OperationResponseSiteToSiteVpn, *http.Response, error) {
+//  @return OperationResponseVpnUserOpenApiGridVOVpnUserInfoVO
+func (a *VPNAPIService) GetGridVpnUserV2ByVersionHeaderExecute(r VPNAPIGetGridVpnUserV2ByVersionHeaderRequest) (*OperationResponseVpnUserOpenApiGridVOVpnUserInfoVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponseSiteToSiteVpn
+		localVarReturnValue  *OperationResponseVpnUserOpenApiGridVOVpnUserInfoVO
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VPNAPIService.GetSiteToSiteVpnInfo")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VPNAPIService.GetGridVpnUserV2ByVersionHeader")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/site-to-site-vpns/{vpnId}"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/users"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"vpnId"+"}", url.PathEscape(parameterValueToString(r.vpnId, "vpnId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
 
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	if r.searchKey != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "searchKey", r.searchKey, "form", "")
+	}
+	if r.filtersProtocol != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "filters.protocol", r.filtersProtocol, "form", "")
+	}
+	if r.filtersClientMode != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "filters.clientMode", r.filtersClientMode, "form", "")
+	}
+	if r.sortsMaxConnections != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.maxConnections", r.sortsMaxConnections, "form", "")
+	}
+	if r.sortsValidity != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.validity", r.sortsValidity, "form", "")
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -6301,130 +7993,7 @@ func (a *VPNAPIService) GetSiteToSiteVpnInfoExecute(r VPNAPIGetSiteToSiteVpnInfo
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type VPNAPIGetSiteToSiteVpnListRequest struct {
-	ctx context.Context
-	ApiService VPNAPI
-	omadacId string
-	siteId string
-}
-
-func (r VPNAPIGetSiteToSiteVpnListRequest) Execute() (*OperationResponseListSiteToSiteVpn, *http.Response, error) {
-	return r.ApiService.GetSiteToSiteVpnListExecute(r)
-}
-
-/*
-GetSiteToSiteVpnList Get site-to-site VPN list
-
-Get site-to-site VPN list. This interface has been deprecated. Please use the following interfaces instead: Get VPN Site to Site summary list and Get site-to-site VPN detail info. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param omadacId Omada ID
- @param siteId Site ID
- @return VPNAPIGetSiteToSiteVpnListRequest
-
-Deprecated
-*/
-func (a *VPNAPIService) GetSiteToSiteVpnList(ctx context.Context, omadacId string, siteId string) VPNAPIGetSiteToSiteVpnListRequest {
-	return VPNAPIGetSiteToSiteVpnListRequest{
-		ApiService: a,
-		ctx: ctx,
-		omadacId: omadacId,
-		siteId: siteId,
-	}
-}
-
-// Execute executes the request
-//  @return OperationResponseListSiteToSiteVpn
-// Deprecated
-func (a *VPNAPIService) GetSiteToSiteVpnListExecute(r VPNAPIGetSiteToSiteVpnListRequest) (*OperationResponseListSiteToSiteVpn, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OperationResponseListSiteToSiteVpn
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VPNAPIService.GetSiteToSiteVpnList")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/site-to-site-vpns"
-	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -6483,14 +8052,14 @@ type VPNAPIGetSslVpnUserGroupBriefListRequest struct {
 	siteId string
 }
 
-func (r VPNAPIGetSslVpnUserGroupBriefListRequest) Execute() (*OperationResponseSslVpnUserGroupGridVOSslVpnUserGroupBriefVO, *http.Response, error) {
+func (r VPNAPIGetSslVpnUserGroupBriefListRequest) Execute() (*OperationResponseSslVpnUserGroupBriefWithoutGridVOSslVpnUserGroupBriefVO, *http.Response, error) {
 	return r.ApiService.GetSslVpnUserGroupBriefListExecute(r)
 }
 
 /*
-GetSslVpnUserGroupBriefList Get SSL VPN user Group list V2
+GetSslVpnUserGroupBriefList Get SSL VPN user group list V2
 
-Get SSL VPN user Group brief information list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get SSL VPN user Group brief information list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -6507,13 +8076,13 @@ func (a *VPNAPIService) GetSslVpnUserGroupBriefList(ctx context.Context, omadacI
 }
 
 // Execute executes the request
-//  @return OperationResponseSslVpnUserGroupGridVOSslVpnUserGroupBriefVO
-func (a *VPNAPIService) GetSslVpnUserGroupBriefListExecute(r VPNAPIGetSslVpnUserGroupBriefListRequest) (*OperationResponseSslVpnUserGroupGridVOSslVpnUserGroupBriefVO, *http.Response, error) {
+//  @return OperationResponseSslVpnUserGroupBriefWithoutGridVOSslVpnUserGroupBriefVO
+func (a *VPNAPIService) GetSslVpnUserGroupBriefListExecute(r VPNAPIGetSslVpnUserGroupBriefListRequest) (*OperationResponseSslVpnUserGroupBriefWithoutGridVOSslVpnUserGroupBriefVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponseSslVpnUserGroupGridVOSslVpnUserGroupBriefVO
+		localVarReturnValue  *OperationResponseSslVpnUserGroupBriefWithoutGridVOSslVpnUserGroupBriefVO
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VPNAPIService.GetSslVpnUserGroupBriefList")
@@ -6611,7 +8180,7 @@ func (r VPNAPIGetVpnAvailableIpPoolRequest) Execute() (*OperationResponseVpnAvai
 /*
 GetVpnAvailableIpPool Get available IP pools for VPN
 
-Get available IP pools for VPN.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get available IP pools for VPN.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -6733,13 +8302,15 @@ func (r VPNAPIGetVpnClientDetailInfoRequest) Execute() (*OperationResponseVpnCli
 /*
 GetVpnClientDetailInfo Get client-to-site VPN client detail info
 
-Get client-to-site VPN client detail information by VPN ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get client-to-site VPN client detail information by VPN ID.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param vpnId VPN ID
  @return VPNAPIGetVpnClientDetailInfoRequest
+
+Deprecated
 */
 func (a *VPNAPIService) GetVpnClientDetailInfo(ctx context.Context, omadacId string, siteId string, vpnId string) VPNAPIGetVpnClientDetailInfoRequest {
 	return VPNAPIGetVpnClientDetailInfoRequest{
@@ -6753,6 +8324,7 @@ func (a *VPNAPIService) GetVpnClientDetailInfo(ctx context.Context, omadacId str
 
 // Execute executes the request
 //  @return OperationResponseVpnClientDetailVO
+// Deprecated
 func (a *VPNAPIService) GetVpnClientDetailInfoExecute(r VPNAPIGetVpnClientDetailInfoRequest) (*OperationResponseVpnClientDetailVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -6843,33 +8415,38 @@ func (a *VPNAPIService) GetVpnClientDetailInfoExecute(r VPNAPIGetVpnClientDetail
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type VPNAPIGetVpnClientToSiteClientInfoRequest struct {
+type VPNAPIGetVpnClientDetailInfoByVersionHeaderRequest struct {
 	ctx context.Context
 	ApiService VPNAPI
 	omadacId string
 	siteId string
 	vpnId string
+	apiVersion *string
 }
 
-func (r VPNAPIGetVpnClientToSiteClientInfoRequest) Execute() (*OperationResponseClientToSiteVpnClient, *http.Response, error) {
-	return r.ApiService.GetVpnClientToSiteClientInfoExecute(r)
+// API version. Must be set to v2 for this endpoint.
+func (r VPNAPIGetVpnClientDetailInfoByVersionHeaderRequest) ApiVersion(apiVersion string) VPNAPIGetVpnClientDetailInfoByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r VPNAPIGetVpnClientDetailInfoByVersionHeaderRequest) Execute() (*OperationResponseVpnClientDetailVO, *http.Response, error) {
+	return r.ApiService.GetVpnClientDetailInfoByVersionHeaderExecute(r)
 }
 
 /*
-GetVpnClientToSiteClientInfo Get client-to-site VPN client info
+GetVpnClientDetailInfoByVersionHeader Get client-to-site VPN client detail info V2
 
-Get client-to-site VPN client info. This interface has been deprecated. Please use the following interfaces instead: Get VPN Client summary list and Get client-to-site VPN client detail info. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get client-to-site VPN client detail information by VPN ID. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param vpnId VPN ID
- @return VPNAPIGetVpnClientToSiteClientInfoRequest
-
-Deprecated
+ @return VPNAPIGetVpnClientDetailInfoByVersionHeaderRequest
 */
-func (a *VPNAPIService) GetVpnClientToSiteClientInfo(ctx context.Context, omadacId string, siteId string, vpnId string) VPNAPIGetVpnClientToSiteClientInfoRequest {
-	return VPNAPIGetVpnClientToSiteClientInfoRequest{
+func (a *VPNAPIService) GetVpnClientDetailInfoByVersionHeader(ctx context.Context, omadacId string, siteId string, vpnId string) VPNAPIGetVpnClientDetailInfoByVersionHeaderRequest {
+	return VPNAPIGetVpnClientDetailInfoByVersionHeaderRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -6879,17 +8456,16 @@ func (a *VPNAPIService) GetVpnClientToSiteClientInfo(ctx context.Context, omadac
 }
 
 // Execute executes the request
-//  @return OperationResponseClientToSiteVpnClient
-// Deprecated
-func (a *VPNAPIService) GetVpnClientToSiteClientInfoExecute(r VPNAPIGetVpnClientToSiteClientInfoRequest) (*OperationResponseClientToSiteVpnClient, *http.Response, error) {
+//  @return OperationResponseVpnClientDetailVO
+func (a *VPNAPIService) GetVpnClientDetailInfoByVersionHeaderExecute(r VPNAPIGetVpnClientDetailInfoByVersionHeaderRequest) (*OperationResponseVpnClientDetailVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponseClientToSiteVpnClient
+		localVarReturnValue  *OperationResponseVpnClientDetailVO
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VPNAPIService.GetVpnClientToSiteClientInfo")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VPNAPIService.GetVpnClientDetailInfoByVersionHeader")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -6902,6 +8478,9 @@ func (a *VPNAPIService) GetVpnClientToSiteClientInfoExecute(r VPNAPIGetVpnClient
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
 
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -6920,6 +8499,7 @@ func (a *VPNAPIService) GetVpnClientToSiteClientInfoExecute(r VPNAPIGetVpnClient
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -6991,12 +8571,14 @@ func (r VPNAPIGetVpnDefaultValueRequest) Execute() (*OperationResponseVpnDefault
 /*
 GetVpnDefaultValue Get default value for VPN
 
-Get default value for VPN.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get default value for VPN.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return VPNAPIGetVpnDefaultValueRequest
+
+Deprecated
 */
 func (a *VPNAPIService) GetVpnDefaultValue(ctx context.Context, omadacId string, siteId string) VPNAPIGetVpnDefaultValueRequest {
 	return VPNAPIGetVpnDefaultValueRequest{
@@ -7009,6 +8591,7 @@ func (a *VPNAPIService) GetVpnDefaultValue(ctx context.Context, omadacId string,
 
 // Execute executes the request
 //  @return OperationResponseVpnDefaultValueRespVO
+// Deprecated
 func (a *VPNAPIService) GetVpnDefaultValueExecute(r VPNAPIGetVpnDefaultValueRequest) (*OperationResponseVpnDefaultValueRespVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -7115,9 +8698,9 @@ func (r VPNAPIGetVpnPreSharedKeyRequest) Execute() (*OperationResponseVpnPreShar
 }
 
 /*
-GetVpnPreSharedKey Generate a random pre-shared key for IPSec
+GetVpnPreSharedKey Generate a random pre-shared key for IPSEC
 
-Generate a random pre-shared key for IPSec.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Generate a random pre-shared key for IPSec.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -7239,13 +8822,15 @@ func (r VPNAPIGetVpnS2SDetailInfoRequest) Execute() (*OperationResponseVpnSiteTo
 /*
 GetVpnS2SDetailInfo Get site-to-site VPN detail info
 
-Get site-to-site VPN detail information by VPN ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get site-to-site VPN detail information by VPN ID.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param vpnId VPN ID
  @return VPNAPIGetVpnS2SDetailInfoRequest
+
+Deprecated
 */
 func (a *VPNAPIService) GetVpnS2SDetailInfo(ctx context.Context, omadacId string, siteId string, vpnId string) VPNAPIGetVpnS2SDetailInfoRequest {
 	return VPNAPIGetVpnS2SDetailInfoRequest{
@@ -7259,6 +8844,7 @@ func (a *VPNAPIService) GetVpnS2SDetailInfo(ctx context.Context, omadacId string
 
 // Execute executes the request
 //  @return OperationResponseVpnSiteToSiteDetailOpenApiVO
+// Deprecated
 func (a *VPNAPIService) GetVpnS2SDetailInfoExecute(r VPNAPIGetVpnS2SDetailInfoRequest) (*OperationResponseVpnSiteToSiteDetailOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -7349,6 +8935,142 @@ func (a *VPNAPIService) GetVpnS2SDetailInfoExecute(r VPNAPIGetVpnS2SDetailInfoRe
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type VPNAPIGetVpnS2SDetailInfoByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService VPNAPI
+	omadacId string
+	siteId string
+	vpnId string
+	apiVersion *string
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r VPNAPIGetVpnS2SDetailInfoByVersionHeaderRequest) ApiVersion(apiVersion string) VPNAPIGetVpnS2SDetailInfoByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r VPNAPIGetVpnS2SDetailInfoByVersionHeaderRequest) Execute() (*OperationResponseVpnSiteToSiteDetailOpenApiVO, *http.Response, error) {
+	return r.ApiService.GetVpnS2SDetailInfoByVersionHeaderExecute(r)
+}
+
+/*
+GetVpnS2SDetailInfoByVersionHeader Get site-to-site VPN detail info V2
+
+Get site-to-site VPN detail information by VPN ID. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param vpnId VPN ID
+ @return VPNAPIGetVpnS2SDetailInfoByVersionHeaderRequest
+*/
+func (a *VPNAPIService) GetVpnS2SDetailInfoByVersionHeader(ctx context.Context, omadacId string, siteId string, vpnId string) VPNAPIGetVpnS2SDetailInfoByVersionHeaderRequest {
+	return VPNAPIGetVpnS2SDetailInfoByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		vpnId: vpnId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseVpnSiteToSiteDetailOpenApiVO
+func (a *VPNAPIService) GetVpnS2SDetailInfoByVersionHeaderExecute(r VPNAPIGetVpnS2SDetailInfoByVersionHeaderRequest) (*OperationResponseVpnSiteToSiteDetailOpenApiVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseVpnSiteToSiteDetailOpenApiVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VPNAPIService.GetVpnS2SDetailInfoByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/site-to-site-vpns/{vpnId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"vpnId"+"}", url.PathEscape(parameterValueToString(r.vpnId, "vpnId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type VPNAPIGetVpnServerDetailInfoRequest struct {
 	ctx context.Context
 	ApiService VPNAPI
@@ -7364,13 +9086,15 @@ func (r VPNAPIGetVpnServerDetailInfoRequest) Execute() (*OperationResponseVpnSer
 /*
 GetVpnServerDetailInfo Get client-to-site VPN server detail info
 
-Get client-to-site VPN server detail information by VPN ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get client-to-site VPN server detail information by VPN ID.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param vpnId VPN ID
  @return VPNAPIGetVpnServerDetailInfoRequest
+
+Deprecated
 */
 func (a *VPNAPIService) GetVpnServerDetailInfo(ctx context.Context, omadacId string, siteId string, vpnId string) VPNAPIGetVpnServerDetailInfoRequest {
 	return VPNAPIGetVpnServerDetailInfoRequest{
@@ -7384,6 +9108,7 @@ func (a *VPNAPIService) GetVpnServerDetailInfo(ctx context.Context, omadacId str
 
 // Execute executes the request
 //  @return OperationResponseVpnServerDetailVO
+// Deprecated
 func (a *VPNAPIService) GetVpnServerDetailInfoExecute(r VPNAPIGetVpnServerDetailInfoRequest) (*OperationResponseVpnServerDetailVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -7474,28 +9199,152 @@ func (a *VPNAPIService) GetVpnServerDetailInfoExecute(r VPNAPIGetVpnServerDetail
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type VPNAPIGetVpnServerDetailInfoByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService VPNAPI
+	omadacId string
+	siteId string
+	vpnId string
+	apiVersion *string
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r VPNAPIGetVpnServerDetailInfoByVersionHeaderRequest) ApiVersion(apiVersion string) VPNAPIGetVpnServerDetailInfoByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r VPNAPIGetVpnServerDetailInfoByVersionHeaderRequest) Execute() (*OperationResponseVpnServerDetailVO, *http.Response, error) {
+	return r.ApiService.GetVpnServerDetailInfoByVersionHeaderExecute(r)
+}
+
+/*
+GetVpnServerDetailInfoByVersionHeader Get client-to-site VPN server detail info V2
+
+Get client-to-site VPN server detail information by VPN ID. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param vpnId VPN ID
+ @return VPNAPIGetVpnServerDetailInfoByVersionHeaderRequest
+*/
+func (a *VPNAPIService) GetVpnServerDetailInfoByVersionHeader(ctx context.Context, omadacId string, siteId string, vpnId string) VPNAPIGetVpnServerDetailInfoByVersionHeaderRequest {
+	return VPNAPIGetVpnServerDetailInfoByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		vpnId: vpnId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseVpnServerDetailVO
+func (a *VPNAPIService) GetVpnServerDetailInfoByVersionHeaderExecute(r VPNAPIGetVpnServerDetailInfoByVersionHeaderRequest) (*OperationResponseVpnServerDetailVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseVpnServerDetailVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VPNAPIService.GetVpnServerDetailInfoByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/client-to-site-vpn-servers/{vpnId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"vpnId"+"}", url.PathEscape(parameterValueToString(r.vpnId, "vpnId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type VPNAPIGetVpnServerUserListV3Request struct {
 	ctx context.Context
 	ApiService VPNAPI
 	omadacId string
 	siteId string
 	vpnId string
-	page *int32
-	pageSize *int32
 	filtersClientMode *string
 	sortsMaxConnections *string
-}
-
-// Start page number. Start from 1.
-func (r VPNAPIGetVpnServerUserListV3Request) Page(page int32) VPNAPIGetVpnServerUserListV3Request {
-	r.page = &page
-	return r
-}
-
-// Number of entries per page. It should be within the range of 1–1000.
-func (r VPNAPIGetVpnServerUserListV3Request) PageSize(pageSize int32) VPNAPIGetVpnServerUserListV3Request {
-	r.pageSize = &pageSize
-	return r
+	page *int32
+	pageSize *int32
 }
 
 // Filter query parameters, support field clientMode. 0: Network Extension Mode; 1: Client.
@@ -7510,6 +9359,18 @@ func (r VPNAPIGetVpnServerUserListV3Request) SortsMaxConnections(sortsMaxConnect
 	return r
 }
 
+// Start page number. Start from 1. Defaults to 1.
+func (r VPNAPIGetVpnServerUserListV3Request) Page(page int32) VPNAPIGetVpnServerUserListV3Request {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
+func (r VPNAPIGetVpnServerUserListV3Request) PageSize(pageSize int32) VPNAPIGetVpnServerUserListV3Request {
+	r.pageSize = &pageSize
+	return r
+}
+
 func (r VPNAPIGetVpnServerUserListV3Request) Execute() (*OperationResponseVpnUserServerGridVOVpnUserInfoVO, *http.Response, error) {
 	return r.ApiService.GetVpnServerUserListV3Execute(r)
 }
@@ -7517,13 +9378,15 @@ func (r VPNAPIGetVpnServerUserListV3Request) Execute() (*OperationResponseVpnUse
 /*
 GetVpnServerUserListV3 Get user list by VPN server ID
 
-Get user list by VPN server ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get user list by VPN server ID.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param vpnId VPN ID
  @return VPNAPIGetVpnServerUserListV3Request
+
+Deprecated
 */
 func (a *VPNAPIService) GetVpnServerUserListV3(ctx context.Context, omadacId string, siteId string, vpnId string) VPNAPIGetVpnServerUserListV3Request {
 	return VPNAPIGetVpnServerUserListV3Request{
@@ -7537,6 +9400,7 @@ func (a *VPNAPIService) GetVpnServerUserListV3(ctx context.Context, omadacId str
 
 // Execute executes the request
 //  @return OperationResponseVpnUserServerGridVOVpnUserInfoVO
+// Deprecated
 func (a *VPNAPIService) GetVpnServerUserListV3Execute(r VPNAPIGetVpnServerUserListV3Request) (*OperationResponseVpnUserServerGridVOVpnUserInfoVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -7558,12 +9422,6 @@ func (a *VPNAPIService) GetVpnServerUserListV3Execute(r VPNAPIGetVpnServerUserLi
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
 	if r.filtersClientMode != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "filters.clientMode", r.filtersClientMode, "form", "")
@@ -7571,8 +9429,20 @@ func (a *VPNAPIService) GetVpnServerUserListV3Execute(r VPNAPIGetVpnServerUserLi
 	if r.sortsMaxConnections != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.maxConnections", r.sortsMaxConnections, "form", "")
 	}
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -7641,6 +9511,190 @@ func (a *VPNAPIService) GetVpnServerUserListV3Execute(r VPNAPIGetVpnServerUserLi
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type VPNAPIGetVpnServerUserListV3ByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService VPNAPI
+	omadacId string
+	siteId string
+	vpnId string
+	apiVersion *string
+	filtersClientMode *string
+	sortsMaxConnections *string
+	page *int32
+	pageSize *int32
+}
+
+// API version. Must be set to v3 for this endpoint.
+func (r VPNAPIGetVpnServerUserListV3ByVersionHeaderRequest) ApiVersion(apiVersion string) VPNAPIGetVpnServerUserListV3ByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+// Filter query parameters, support field clientMode. 0: Network Extension Mode; 1: Client.
+func (r VPNAPIGetVpnServerUserListV3ByVersionHeaderRequest) FiltersClientMode(filtersClientMode string) VPNAPIGetVpnServerUserListV3ByVersionHeaderRequest {
+	r.filtersClientMode = &filtersClientMode
+	return r
+}
+
+// Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect
+func (r VPNAPIGetVpnServerUserListV3ByVersionHeaderRequest) SortsMaxConnections(sortsMaxConnections string) VPNAPIGetVpnServerUserListV3ByVersionHeaderRequest {
+	r.sortsMaxConnections = &sortsMaxConnections
+	return r
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r VPNAPIGetVpnServerUserListV3ByVersionHeaderRequest) Page(page int32) VPNAPIGetVpnServerUserListV3ByVersionHeaderRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
+func (r VPNAPIGetVpnServerUserListV3ByVersionHeaderRequest) PageSize(pageSize int32) VPNAPIGetVpnServerUserListV3ByVersionHeaderRequest {
+	r.pageSize = &pageSize
+	return r
+}
+
+func (r VPNAPIGetVpnServerUserListV3ByVersionHeaderRequest) Execute() (*OperationResponseVpnUserServerGridVOVpnUserInfoVO, *http.Response, error) {
+	return r.ApiService.GetVpnServerUserListV3ByVersionHeaderExecute(r)
+}
+
+/*
+GetVpnServerUserListV3ByVersionHeader Get user list by VPN server ID V3
+
+Get user list by VPN server ID. The request must carry the api-version header set to v3.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param vpnId VPN ID
+ @return VPNAPIGetVpnServerUserListV3ByVersionHeaderRequest
+*/
+func (a *VPNAPIService) GetVpnServerUserListV3ByVersionHeader(ctx context.Context, omadacId string, siteId string, vpnId string) VPNAPIGetVpnServerUserListV3ByVersionHeaderRequest {
+	return VPNAPIGetVpnServerUserListV3ByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		vpnId: vpnId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseVpnUserServerGridVOVpnUserInfoVO
+func (a *VPNAPIService) GetVpnServerUserListV3ByVersionHeaderExecute(r VPNAPIGetVpnServerUserListV3ByVersionHeaderRequest) (*OperationResponseVpnUserServerGridVOVpnUserInfoVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseVpnUserServerGridVOVpnUserInfoVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VPNAPIService.GetVpnServerUserListV3ByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/{vpnId}/users"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"vpnId"+"}", url.PathEscape(parameterValueToString(r.vpnId, "vpnId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+
+	if r.filtersClientMode != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "filters.clientMode", r.filtersClientMode, "form", "")
+	}
+	if r.sortsMaxConnections != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.maxConnections", r.sortsMaxConnections, "form", "")
+	}
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type VPNAPIGetVpnUserListRequest struct {
 	ctx context.Context
 	ApiService VPNAPI
@@ -7649,14 +9703,14 @@ type VPNAPIGetVpnUserListRequest struct {
 	protocol string
 }
 
-func (r VPNAPIGetVpnUserListRequest) Execute() (*OperationResponseVpnUserOpenApiGridVOVpnUserResponse, *http.Response, error) {
+func (r VPNAPIGetVpnUserListRequest) Execute() (*OperationResponseVpnUserResponseOpenApiVpnUserResponse, *http.Response, error) {
 	return r.ApiService.GetVpnUserListExecute(r)
 }
 
 /*
 GetVpnUserList Get VPN user list without page
 
-Get VPN user list without page.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get VPN user list without page.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -7675,13 +9729,13 @@ func (a *VPNAPIService) GetVpnUserList(ctx context.Context, omadacId string, sit
 }
 
 // Execute executes the request
-//  @return OperationResponseVpnUserOpenApiGridVOVpnUserResponse
-func (a *VPNAPIService) GetVpnUserListExecute(r VPNAPIGetVpnUserListRequest) (*OperationResponseVpnUserOpenApiGridVOVpnUserResponse, *http.Response, error) {
+//  @return OperationResponseVpnUserResponseOpenApiVpnUserResponse
+func (a *VPNAPIService) GetVpnUserListExecute(r VPNAPIGetVpnUserListRequest) (*OperationResponseVpnUserResponseOpenApiVpnUserResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponseVpnUserOpenApiGridVOVpnUserResponse
+		localVarReturnValue  *OperationResponseVpnUserResponseOpenApiVpnUserResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VPNAPIService.GetVpnUserList")
@@ -7780,12 +9834,14 @@ func (r VPNAPIGetVpnUserServerListRequest) Execute() (*OperationResponseListVpnU
 /*
 GetVpnUserServerList Get VPN server list for user
 
-Get VPN server list for user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get VPN server list for user.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return VPNAPIGetVpnUserServerListRequest
+
+Deprecated
 */
 func (a *VPNAPIService) GetVpnUserServerList(ctx context.Context, omadacId string, siteId string) VPNAPIGetVpnUserServerListRequest {
 	return VPNAPIGetVpnUserServerListRequest{
@@ -7798,6 +9854,7 @@ func (a *VPNAPIService) GetVpnUserServerList(ctx context.Context, omadacId strin
 
 // Execute executes the request
 //  @return OperationResponseListVpnUserServerBriefVO
+// Deprecated
 func (a *VPNAPIService) GetVpnUserServerListExecute(r VPNAPIGetVpnUserServerListRequest) (*OperationResponseListVpnUserServerBriefVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -7887,6 +9944,127 @@ func (a *VPNAPIService) GetVpnUserServerListExecute(r VPNAPIGetVpnUserServerList
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type VPNAPIGetVpnUserServersRequest struct {
+	ctx context.Context
+	ApiService VPNAPI
+	omadacId string
+	siteId string
+}
+
+func (r VPNAPIGetVpnUserServersRequest) Execute() (*OperationResponseListVpnUserServerBriefVO, *http.Response, error) {
+	return r.ApiService.GetVpnUserServersExecute(r)
+}
+
+/*
+GetVpnUserServers Get VPN server list for user
+
+Get VPN server list for user.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return VPNAPIGetVpnUserServersRequest
+*/
+func (a *VPNAPIService) GetVpnUserServers(ctx context.Context, omadacId string, siteId string) VPNAPIGetVpnUserServersRequest {
+	return VPNAPIGetVpnUserServersRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseListVpnUserServerBriefVO
+func (a *VPNAPIService) GetVpnUserServersExecute(r VPNAPIGetVpnUserServersRequest) (*OperationResponseListVpnUserServerBriefVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseListVpnUserServerBriefVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VPNAPIService.GetVpnUserServers")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/user-servers"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type VPNAPIListRemoteSiteRequest struct {
 	ctx context.Context
 	ApiService VPNAPI
@@ -7894,19 +10072,21 @@ type VPNAPIListRemoteSiteRequest struct {
 	siteId string
 }
 
-func (r VPNAPIListRemoteSiteRequest) Execute() (*OperationResponseMapStringObject, *http.Response, error) {
+func (r VPNAPIListRemoteSiteRequest) Execute() (*OperationResponseRemoteSitesMap, *http.Response, error) {
 	return r.ApiService.ListRemoteSiteExecute(r)
 }
 
 /*
 ListRemoteSite List Remote Site
 
-List Remote Site.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+List Remote Site. The result is a map where the key is the fixed string data, and the map value is the list of remote sites.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return VPNAPIListRemoteSiteRequest
+
+Deprecated
 */
 func (a *VPNAPIService) ListRemoteSite(ctx context.Context, omadacId string, siteId string) VPNAPIListRemoteSiteRequest {
 	return VPNAPIListRemoteSiteRequest{
@@ -7918,13 +10098,14 @@ func (a *VPNAPIService) ListRemoteSite(ctx context.Context, omadacId string, sit
 }
 
 // Execute executes the request
-//  @return OperationResponseMapStringObject
-func (a *VPNAPIService) ListRemoteSiteExecute(r VPNAPIListRemoteSiteRequest) (*OperationResponseMapStringObject, *http.Response, error) {
+//  @return OperationResponseRemoteSitesMap
+// Deprecated
+func (a *VPNAPIService) ListRemoteSiteExecute(r VPNAPIListRemoteSiteRequest) (*OperationResponseRemoteSitesMap, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponseMapStringObject
+		localVarReturnValue  *OperationResponseRemoteSitesMap
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VPNAPIService.ListRemoteSite")
@@ -7933,6 +10114,127 @@ func (a *VPNAPIService) ListRemoteSiteExecute(r VPNAPIListRemoteSiteRequest) (*O
 	}
 
 	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/remoteSites"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type VPNAPIListRemoteSitesRequest struct {
+	ctx context.Context
+	ApiService VPNAPI
+	omadacId string
+	siteId string
+}
+
+func (r VPNAPIListRemoteSitesRequest) Execute() (*OperationResponseRemoteSitesMap, *http.Response, error) {
+	return r.ApiService.ListRemoteSitesExecute(r)
+}
+
+/*
+ListRemoteSites List remote site
+
+List Remote Site. The result is a map where the key is the fixed string data, and the map value is the list of remote sites.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return VPNAPIListRemoteSitesRequest
+*/
+func (a *VPNAPIService) ListRemoteSites(ctx context.Context, omadacId string, siteId string) VPNAPIListRemoteSitesRequest {
+	return VPNAPIListRemoteSitesRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseRemoteSitesMap
+func (a *VPNAPIService) ListRemoteSitesExecute(r VPNAPIListRemoteSitesRequest) (*OperationResponseRemoteSitesMap, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseRemoteSitesMap
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VPNAPIService.ListRemoteSites")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/remote-sites"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 
@@ -8023,7 +10325,7 @@ func (r VPNAPILockSslVpnTunnelRequest) Execute() (*OperationResponseWithoutResul
 /*
 LockSslVpnTunnel Lock SSL VPN tunnel
 
-Lock SSL VPN tunnel by VPN ID.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+Lock SSL VPN tunnel by VPN ID.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -8154,7 +10456,7 @@ func (r VPNAPIModifyClientStatusRequest) Execute() (*OperationResponseWithoutRes
 /*
 ModifyClientStatus Modify VPN status
 
-Modify VPN status.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
+Modify VPN status.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -8269,284 +10571,6 @@ func (a *VPNAPIService) ModifyClientStatusExecute(r VPNAPIModifyClientStatusRequ
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type VPNAPIModifyClientToSiteVpnClientRequest struct {
-	ctx context.Context
-	ApiService VPNAPI
-	omadacId string
-	siteId string
-	vpnId string
-	clientToSiteVpnClient *ClientToSiteVpnClient
-}
-
-func (r VPNAPIModifyClientToSiteVpnClientRequest) ClientToSiteVpnClient(clientToSiteVpnClient ClientToSiteVpnClient) VPNAPIModifyClientToSiteVpnClientRequest {
-	r.clientToSiteVpnClient = &clientToSiteVpnClient
-	return r
-}
-
-func (r VPNAPIModifyClientToSiteVpnClientRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.ModifyClientToSiteVpnClientExecute(r)
-}
-
-/*
-ModifyClientToSiteVpnClient Modify client-to-site VPN client
-
-Modify client-to-site VPN client. This interface has been deprecated. Please use the following interfaces instead: Modify client-to-site VPN client V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34679  -  This VPN entry has been used by Static Route, and thus the VPN type cannot be changed.<br/>-34680  -  This VPN entry has been used by Policy Routing, and thus the VPN type cannot be changed.<br/>-34681  -  This VPN entry has been used by Static Route and Policy Routing, and thus the VPN type cannot be changed.<br/>-35705  -  This VPN entry has been used by Gateway ACL, and thus the VPN type cannot be changed.
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param omadacId Omada ID
- @param siteId Site ID
- @param vpnId VPN ID
- @return VPNAPIModifyClientToSiteVpnClientRequest
-
-Deprecated
-*/
-func (a *VPNAPIService) ModifyClientToSiteVpnClient(ctx context.Context, omadacId string, siteId string, vpnId string) VPNAPIModifyClientToSiteVpnClientRequest {
-	return VPNAPIModifyClientToSiteVpnClientRequest{
-		ApiService: a,
-		ctx: ctx,
-		omadacId: omadacId,
-		siteId: siteId,
-		vpnId: vpnId,
-	}
-}
-
-// Execute executes the request
-//  @return OperationResponseWithoutResult
-// Deprecated
-func (a *VPNAPIService) ModifyClientToSiteVpnClientExecute(r VPNAPIModifyClientToSiteVpnClientRequest) (*OperationResponseWithoutResult, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodPatch
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OperationResponseWithoutResult
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VPNAPIService.ModifyClientToSiteVpnClient")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/client-to-site-vpn-clients/{vpnId}"
-	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"vpnId"+"}", url.PathEscape(parameterValueToString(r.vpnId, "vpnId")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.clientToSiteVpnClient == nil {
-		return localVarReturnValue, nil, reportError("clientToSiteVpnClient is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.clientToSiteVpnClient
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type VPNAPIModifyClientToSiteVpnServerRequest struct {
-	ctx context.Context
-	ApiService VPNAPI
-	omadacId string
-	siteId string
-	vpnId string
-	clientToSiteVpnServer *ClientToSiteVpnServer
-}
-
-func (r VPNAPIModifyClientToSiteVpnServerRequest) ClientToSiteVpnServer(clientToSiteVpnServer ClientToSiteVpnServer) VPNAPIModifyClientToSiteVpnServerRequest {
-	r.clientToSiteVpnServer = &clientToSiteVpnServer
-	return r
-}
-
-func (r VPNAPIModifyClientToSiteVpnServerRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.ModifyClientToSiteVpnServerExecute(r)
-}
-
-/*
-ModifyClientToSiteVpnServer Modify client-to-site VPN server
-
-Modify client-to-site VPN server. This interface has been deprecated. Please use the following interfaces instead: Modify client-to-site VPN server V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param omadacId Omada ID
- @param siteId Site ID
- @param vpnId VPN ID
- @return VPNAPIModifyClientToSiteVpnServerRequest
-
-Deprecated
-*/
-func (a *VPNAPIService) ModifyClientToSiteVpnServer(ctx context.Context, omadacId string, siteId string, vpnId string) VPNAPIModifyClientToSiteVpnServerRequest {
-	return VPNAPIModifyClientToSiteVpnServerRequest{
-		ApiService: a,
-		ctx: ctx,
-		omadacId: omadacId,
-		siteId: siteId,
-		vpnId: vpnId,
-	}
-}
-
-// Execute executes the request
-//  @return OperationResponseWithoutResult
-// Deprecated
-func (a *VPNAPIService) ModifyClientToSiteVpnServerExecute(r VPNAPIModifyClientToSiteVpnServerRequest) (*OperationResponseWithoutResult, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodPatch
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OperationResponseWithoutResult
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VPNAPIService.ModifyClientToSiteVpnServer")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/client-to-site-vpn-servers/{vpnId}"
-	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"vpnId"+"}", url.PathEscape(parameterValueToString(r.vpnId, "vpnId")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.clientToSiteVpnServer == nil {
-		return localVarReturnValue, nil, reportError("clientToSiteVpnServer is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.clientToSiteVpnServer
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
 type VPNAPIModifyIpsecFailoverRequest struct {
 	ctx context.Context
 	ApiService VPNAPI
@@ -8568,7 +10592,7 @@ func (r VPNAPIModifyIpsecFailoverRequest) Execute() (*OperationResponseWithoutRe
 /*
 ModifyIpsecFailover Modify IPsec failover
 
-Modify IPsec failover. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35718  -  The device does not support configuring the VPN IPsec failover.
+Modify IPsec failover. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by manual. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35718  -  The device does not support configuring the VPN IPsec failover.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -8707,13 +10731,15 @@ func (r VPNAPIModifyS2SAutoVpnRequest) Execute() (*OperationResponseWithoutResul
 /*
 ModifyS2SAutoVpn Modify site-to-site VPN by auto
 
-Modify site-to-site VPN by auto.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
+Modify site-to-site VPN by auto.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param vpnId VPN ID
  @return VPNAPIModifyS2SAutoVpnRequest
+
+Deprecated
 */
 func (a *VPNAPIService) ModifyS2SAutoVpn(ctx context.Context, omadacId string, siteId string, vpnId string) VPNAPIModifyS2SAutoVpnRequest {
 	return VPNAPIModifyS2SAutoVpnRequest{
@@ -8727,6 +10753,7 @@ func (a *VPNAPIService) ModifyS2SAutoVpn(ctx context.Context, omadacId string, s
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *VPNAPIService) ModifyS2SAutoVpnExecute(r VPNAPIModifyS2SAutoVpnRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPatch
@@ -8822,6 +10849,153 @@ func (a *VPNAPIService) ModifyS2SAutoVpnExecute(r VPNAPIModifyS2SAutoVpnRequest)
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type VPNAPIModifyS2SAutoVpnByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService VPNAPI
+	omadacId string
+	siteId string
+	vpnId string
+	apiVersion *string
+	vpnSiteToSiteAutoConfigOpenApiVO *VpnSiteToSiteAutoConfigOpenApiVO
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r VPNAPIModifyS2SAutoVpnByVersionHeaderRequest) ApiVersion(apiVersion string) VPNAPIModifyS2SAutoVpnByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r VPNAPIModifyS2SAutoVpnByVersionHeaderRequest) VpnSiteToSiteAutoConfigOpenApiVO(vpnSiteToSiteAutoConfigOpenApiVO VpnSiteToSiteAutoConfigOpenApiVO) VPNAPIModifyS2SAutoVpnByVersionHeaderRequest {
+	r.vpnSiteToSiteAutoConfigOpenApiVO = &vpnSiteToSiteAutoConfigOpenApiVO
+	return r
+}
+
+func (r VPNAPIModifyS2SAutoVpnByVersionHeaderRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.ModifyS2SAutoVpnByVersionHeaderExecute(r)
+}
+
+/*
+ModifyS2SAutoVpnByVersionHeader Modify site-to-site VPN by auto V2
+
+Modify site-to-site VPN by auto. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param vpnId VPN ID
+ @return VPNAPIModifyS2SAutoVpnByVersionHeaderRequest
+*/
+func (a *VPNAPIService) ModifyS2SAutoVpnByVersionHeader(ctx context.Context, omadacId string, siteId string, vpnId string) VPNAPIModifyS2SAutoVpnByVersionHeaderRequest {
+	return VPNAPIModifyS2SAutoVpnByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		vpnId: vpnId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *VPNAPIService) ModifyS2SAutoVpnByVersionHeaderExecute(r VPNAPIModifyS2SAutoVpnByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPatch
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VPNAPIService.ModifyS2SAutoVpnByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/site-to-site-vpns/auto/{vpnId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"vpnId"+"}", url.PathEscape(parameterValueToString(r.vpnId, "vpnId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+	if r.vpnSiteToSiteAutoConfigOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("vpnSiteToSiteAutoConfigOpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	// body params
+	localVarPostBody = r.vpnSiteToSiteAutoConfigOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type VPNAPIModifyS2SManualVpnRequest struct {
 	ctx context.Context
 	ApiService VPNAPI
@@ -8843,13 +11017,15 @@ func (r VPNAPIModifyS2SManualVpnRequest) Execute() (*OperationResponseWithoutRes
 /*
 ModifyS2SManualVpn Modify site-to-site VPN by manual
 
-Modify site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
+Modify site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param vpnId VPN ID
  @return VPNAPIModifyS2SManualVpnRequest
+
+Deprecated
 */
 func (a *VPNAPIService) ModifyS2SManualVpn(ctx context.Context, omadacId string, siteId string, vpnId string) VPNAPIModifyS2SManualVpnRequest {
 	return VPNAPIModifyS2SManualVpnRequest{
@@ -8863,6 +11039,7 @@ func (a *VPNAPIService) ModifyS2SManualVpn(ctx context.Context, omadacId string,
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *VPNAPIService) ModifyS2SManualVpnExecute(r VPNAPIModifyS2SManualVpnRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPatch
@@ -8958,39 +11135,44 @@ func (a *VPNAPIService) ModifyS2SManualVpnExecute(r VPNAPIModifyS2SManualVpnRequ
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type VPNAPIModifySiteToSiteVpnRequest struct {
+type VPNAPIModifyS2SManualVpnByVersionHeaderRequest struct {
 	ctx context.Context
 	ApiService VPNAPI
 	omadacId string
 	siteId string
 	vpnId string
-	siteToSiteVpn *SiteToSiteVpn
+	apiVersion *string
+	vpnSiteToSiteManualConfigOpenApiVO *VpnSiteToSiteManualConfigOpenApiVO
 }
 
-func (r VPNAPIModifySiteToSiteVpnRequest) SiteToSiteVpn(siteToSiteVpn SiteToSiteVpn) VPNAPIModifySiteToSiteVpnRequest {
-	r.siteToSiteVpn = &siteToSiteVpn
+// API version. Must be set to v2 for this endpoint.
+func (r VPNAPIModifyS2SManualVpnByVersionHeaderRequest) ApiVersion(apiVersion string) VPNAPIModifyS2SManualVpnByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
 	return r
 }
 
-func (r VPNAPIModifySiteToSiteVpnRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.ModifySiteToSiteVpnExecute(r)
+func (r VPNAPIModifyS2SManualVpnByVersionHeaderRequest) VpnSiteToSiteManualConfigOpenApiVO(vpnSiteToSiteManualConfigOpenApiVO VpnSiteToSiteManualConfigOpenApiVO) VPNAPIModifyS2SManualVpnByVersionHeaderRequest {
+	r.vpnSiteToSiteManualConfigOpenApiVO = &vpnSiteToSiteManualConfigOpenApiVO
+	return r
+}
+
+func (r VPNAPIModifyS2SManualVpnByVersionHeaderRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.ModifyS2SManualVpnByVersionHeaderExecute(r)
 }
 
 /*
-ModifySiteToSiteVpn Modify site-to-site VPN
+ModifyS2SManualVpnByVersionHeader Modify site-to-site VPN by manual V2
 
-Modify site-to-site VPN. This interface has been deprecated. Please use the following interfaces instead: Modify site-to-site VPN by auto or Modify site-to-site VPN by manual.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
+Modify site-to-site VPN by manual. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param vpnId VPN ID
- @return VPNAPIModifySiteToSiteVpnRequest
-
-Deprecated
+ @return VPNAPIModifyS2SManualVpnByVersionHeaderRequest
 */
-func (a *VPNAPIService) ModifySiteToSiteVpn(ctx context.Context, omadacId string, siteId string, vpnId string) VPNAPIModifySiteToSiteVpnRequest {
-	return VPNAPIModifySiteToSiteVpnRequest{
+func (a *VPNAPIService) ModifyS2SManualVpnByVersionHeader(ctx context.Context, omadacId string, siteId string, vpnId string) VPNAPIModifyS2SManualVpnByVersionHeaderRequest {
+	return VPNAPIModifyS2SManualVpnByVersionHeaderRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -9001,8 +11183,7 @@ func (a *VPNAPIService) ModifySiteToSiteVpn(ctx context.Context, omadacId string
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
-// Deprecated
-func (a *VPNAPIService) ModifySiteToSiteVpnExecute(r VPNAPIModifySiteToSiteVpnRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+func (a *VPNAPIService) ModifyS2SManualVpnByVersionHeaderExecute(r VPNAPIModifyS2SManualVpnByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPatch
 		localVarPostBody     interface{}
@@ -9010,7 +11191,7 @@ func (a *VPNAPIService) ModifySiteToSiteVpnExecute(r VPNAPIModifySiteToSiteVpnRe
 		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VPNAPIService.ModifySiteToSiteVpn")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VPNAPIService.ModifyS2SManualVpnByVersionHeader")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -9023,8 +11204,11 @@ func (a *VPNAPIService) ModifySiteToSiteVpnExecute(r VPNAPIModifySiteToSiteVpnRe
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.siteToSiteVpn == nil {
-		return localVarReturnValue, nil, reportError("siteToSiteVpn is required and must be specified")
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+	if r.vpnSiteToSiteManualConfigOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("vpnSiteToSiteManualConfigOpenApiVO is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -9044,8 +11228,9 @@ func (a *VPNAPIService) ModifySiteToSiteVpnExecute(r VPNAPIModifySiteToSiteVpnRe
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
 	// body params
-	localVarPostBody = r.siteToSiteVpn
+	localVarPostBody = r.vpnSiteToSiteManualConfigOpenApiVO
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -9118,13 +11303,15 @@ func (r VPNAPIModifyVpnClientRequest) Execute() (*OperationResponseWithoutResult
 /*
 ModifyVpnClient Modify client-to-site VPN client V2
 
-Modify client-to-site VPN client.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34679  -  This VPN entry has been used by Static Route, and thus the VPN type cannot be changed.<br/>-34680  -  This VPN entry has been used by Policy Routing, and thus the VPN type cannot be changed.<br/>-34681  -  This VPN entry has been used by Static Route and Policy Routing, and thus the VPN type cannot be changed.<br/>-35705  -  This VPN entry has been used by Gateway ACL, and thus the VPN type cannot be changed.
+Modify client-to-site VPN client.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34679  -  This VPN entry has been used by Static Route, and thus the VPN type cannot be changed.<br/>-34680  -  This VPN entry has been used by Policy Routing, and thus the VPN type cannot be changed.<br/>-34681  -  This VPN entry has been used by Static Route and Policy Routing, and thus the VPN type cannot be changed.<br/>-35705  -  This VPN entry has been used by Gateway ACL, and thus the VPN type cannot be changed.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param vpnId VPN ID
  @return VPNAPIModifyVpnClientRequest
+
+Deprecated
 */
 func (a *VPNAPIService) ModifyVpnClient(ctx context.Context, omadacId string, siteId string, vpnId string) VPNAPIModifyVpnClientRequest {
 	return VPNAPIModifyVpnClientRequest{
@@ -9138,6 +11325,7 @@ func (a *VPNAPIService) ModifyVpnClient(ctx context.Context, omadacId string, si
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *VPNAPIService) ModifyVpnClientExecute(r VPNAPIModifyVpnClientRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPatch
@@ -9233,6 +11421,153 @@ func (a *VPNAPIService) ModifyVpnClientExecute(r VPNAPIModifyVpnClientRequest) (
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type VPNAPIModifyVpnClientByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService VPNAPI
+	omadacId string
+	siteId string
+	vpnId string
+	apiVersion *string
+	vpnClientConfigOpenApiVO *VpnClientConfigOpenApiVO
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r VPNAPIModifyVpnClientByVersionHeaderRequest) ApiVersion(apiVersion string) VPNAPIModifyVpnClientByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r VPNAPIModifyVpnClientByVersionHeaderRequest) VpnClientConfigOpenApiVO(vpnClientConfigOpenApiVO VpnClientConfigOpenApiVO) VPNAPIModifyVpnClientByVersionHeaderRequest {
+	r.vpnClientConfigOpenApiVO = &vpnClientConfigOpenApiVO
+	return r
+}
+
+func (r VPNAPIModifyVpnClientByVersionHeaderRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.ModifyVpnClientByVersionHeaderExecute(r)
+}
+
+/*
+ModifyVpnClientByVersionHeader Modify client-to-site VPN client V2
+
+Modify client-to-site VPN client. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34679  -  This VPN entry has been used by Static Route, and thus the VPN type cannot be changed.<br/>-34680  -  This VPN entry has been used by Policy Routing, and thus the VPN type cannot be changed.<br/>-34681  -  This VPN entry has been used by Static Route and Policy Routing, and thus the VPN type cannot be changed.<br/>-35705  -  This VPN entry has been used by Gateway ACL, and thus the VPN type cannot be changed.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param vpnId VPN ID
+ @return VPNAPIModifyVpnClientByVersionHeaderRequest
+*/
+func (a *VPNAPIService) ModifyVpnClientByVersionHeader(ctx context.Context, omadacId string, siteId string, vpnId string) VPNAPIModifyVpnClientByVersionHeaderRequest {
+	return VPNAPIModifyVpnClientByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		vpnId: vpnId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *VPNAPIService) ModifyVpnClientByVersionHeaderExecute(r VPNAPIModifyVpnClientByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPatch
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VPNAPIService.ModifyVpnClientByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/client-to-site-vpn-clients/{vpnId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"vpnId"+"}", url.PathEscape(parameterValueToString(r.vpnId, "vpnId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+	if r.vpnClientConfigOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("vpnClientConfigOpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	// body params
+	localVarPostBody = r.vpnClientConfigOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type VPNAPIModifyVpnServerRequest struct {
 	ctx context.Context
 	ApiService VPNAPI
@@ -9254,13 +11589,15 @@ func (r VPNAPIModifyVpnServerRequest) Execute() (*OperationResponseWithoutResult
 /*
 ModifyVpnServer Modify client-to-site VPN server V2
 
-Modify client-to-site VPN server V2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
+Modify client-to-site VPN server V2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param vpnId VPN ID
  @return VPNAPIModifyVpnServerRequest
+
+Deprecated
 */
 func (a *VPNAPIService) ModifyVpnServer(ctx context.Context, omadacId string, siteId string, vpnId string) VPNAPIModifyVpnServerRequest {
 	return VPNAPIModifyVpnServerRequest{
@@ -9274,6 +11611,7 @@ func (a *VPNAPIService) ModifyVpnServer(ctx context.Context, omadacId string, si
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *VPNAPIService) ModifyVpnServerExecute(r VPNAPIModifyVpnServerRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPatch
@@ -9369,51 +11707,55 @@ func (a *VPNAPIService) ModifyVpnServerExecute(r VPNAPIModifyVpnServerRequest) (
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type VPNAPIModifyVpnUserRequest struct {
+type VPNAPIModifyVpnServerByVersionHeaderRequest struct {
 	ctx context.Context
 	ApiService VPNAPI
 	omadacId string
 	siteId string
-	userId string
-	vpnUser *VpnUser
+	vpnId string
+	apiVersion *string
+	vpnServerConfigOpenApiVO *VpnServerConfigOpenApiVO
 }
 
-func (r VPNAPIModifyVpnUserRequest) VpnUser(vpnUser VpnUser) VPNAPIModifyVpnUserRequest {
-	r.vpnUser = &vpnUser
+// API version. Must be set to v2 for this endpoint.
+func (r VPNAPIModifyVpnServerByVersionHeaderRequest) ApiVersion(apiVersion string) VPNAPIModifyVpnServerByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
 	return r
 }
 
-func (r VPNAPIModifyVpnUserRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.ModifyVpnUserExecute(r)
+func (r VPNAPIModifyVpnServerByVersionHeaderRequest) VpnServerConfigOpenApiVO(vpnServerConfigOpenApiVO VpnServerConfigOpenApiVO) VPNAPIModifyVpnServerByVersionHeaderRequest {
+	r.vpnServerConfigOpenApiVO = &vpnServerConfigOpenApiVO
+	return r
+}
+
+func (r VPNAPIModifyVpnServerByVersionHeaderRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.ModifyVpnServerByVersionHeaderExecute(r)
 }
 
 /*
-ModifyVpnUser Modify VPN user
+ModifyVpnServerByVersionHeader Modify client-to-site VPN server V2
 
-Modify VPN user. This interface has been deprecated. Please use the following interface instead: Modify VPN user V3. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Modify client-to-site VPN server. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param userId VPN user ID
- @return VPNAPIModifyVpnUserRequest
-
-Deprecated
+ @param vpnId VPN ID
+ @return VPNAPIModifyVpnServerByVersionHeaderRequest
 */
-func (a *VPNAPIService) ModifyVpnUser(ctx context.Context, omadacId string, siteId string, userId string) VPNAPIModifyVpnUserRequest {
-	return VPNAPIModifyVpnUserRequest{
+func (a *VPNAPIService) ModifyVpnServerByVersionHeader(ctx context.Context, omadacId string, siteId string, vpnId string) VPNAPIModifyVpnServerByVersionHeaderRequest {
+	return VPNAPIModifyVpnServerByVersionHeaderRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
 		siteId: siteId,
-		userId: userId,
+		vpnId: vpnId,
 	}
 }
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
-// Deprecated
-func (a *VPNAPIService) ModifyVpnUserExecute(r VPNAPIModifyVpnUserRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+func (a *VPNAPIService) ModifyVpnServerByVersionHeaderExecute(r VPNAPIModifyVpnServerByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPatch
 		localVarPostBody     interface{}
@@ -9421,21 +11763,24 @@ func (a *VPNAPIService) ModifyVpnUserExecute(r VPNAPIModifyVpnUserRequest) (*Ope
 		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VPNAPIService.ModifyVpnUser")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VPNAPIService.ModifyVpnServerByVersionHeader")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/users/{userId}"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/client-to-site-vpn-servers/{vpnId}"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"userId"+"}", url.PathEscape(parameterValueToString(r.userId, "userId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"vpnId"+"}", url.PathEscape(parameterValueToString(r.vpnId, "vpnId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.vpnUser == nil {
-		return localVarReturnValue, nil, reportError("vpnUser is required and must be specified")
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+	if r.vpnServerConfigOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("vpnServerConfigOpenApiVO is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -9455,8 +11800,9 @@ func (a *VPNAPIService) ModifyVpnUserExecute(r VPNAPIModifyVpnUserRequest) (*Ope
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
 	// body params
-	localVarPostBody = r.vpnUser
+	localVarPostBody = r.vpnServerConfigOpenApiVO
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -9529,7 +11875,7 @@ func (r VPNAPIModifyVpnUserV2Request) Execute() (*OperationResponseWithoutResult
 /*
 ModifyVpnUserV2 Modify VPN user V2
 
-Modify VPN user. This interface has been deprecated. Please use the following interfaces instead: Modify VPN user V3. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34601  -  Invalid IP address.<br/>-34602  -  This VPN policy does not exist.<br/>-34609  -  This VPN user already exists. Please add a VPN user with a different username.<br/>-34654  -  Missing parameters.<br/>-35702  -  VPN user configuration requires VPN server configuration.<br/>-35716  -  The device does not support configuring local IP addresses for VPN users.<br/>-35717  -  This device does not support configuring OpenVPN users.<br/>-35719  -  The device does not support configuring VPN users.
+Modify VPN user.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34601  -  Invalid IP address.<br/>-34602  -  This VPN policy does not exist.<br/>-34609  -  This VPN user already exists. Please add a VPN user with a different username.<br/>-34654  -  Missing parameters.<br/>-35702  -  VPN user configuration requires VPN server configuration.<br/>-35716  -  The device does not support configuring local IP address for VPN user.<br/>-35717  -  This device does not support configuring OpenVPN users.<br/>-35719  -  The device does not support configuring VPN users.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -9647,6 +11993,156 @@ func (a *VPNAPIService) ModifyVpnUserV2Execute(r VPNAPIModifyVpnUserV2Request) (
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type VPNAPIModifyVpnUserV2ByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService VPNAPI
+	omadacId string
+	siteId string
+	userId string
+	apiVersion *string
+	vpnUserRequest *VpnUserRequest
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r VPNAPIModifyVpnUserV2ByVersionHeaderRequest) ApiVersion(apiVersion string) VPNAPIModifyVpnUserV2ByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r VPNAPIModifyVpnUserV2ByVersionHeaderRequest) VpnUserRequest(vpnUserRequest VpnUserRequest) VPNAPIModifyVpnUserV2ByVersionHeaderRequest {
+	r.vpnUserRequest = &vpnUserRequest
+	return r
+}
+
+func (r VPNAPIModifyVpnUserV2ByVersionHeaderRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.ModifyVpnUserV2ByVersionHeaderExecute(r)
+}
+
+/*
+ModifyVpnUserV2ByVersionHeader Modify VPN user V2
+
+Modify VPN user. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34601  -  Invalid IP address.<br/>-34602  -  This VPN policy does not exist.<br/>-34609  -  This VPN user already exists. Please add a VPN user with a different username.<br/>-34654  -  Missing parameters.<br/>-35702  -  VPN user configuration requires VPN server configuration.<br/>-35716  -  The device does not support configuring local IP address for VPN user.<br/>-35717  -  This device does not support configuring OpenVPN users.<br/>-35719  -  The device does not support configuring VPN users.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param userId VPN user ID
+ @return VPNAPIModifyVpnUserV2ByVersionHeaderRequest
+
+Deprecated
+*/
+func (a *VPNAPIService) ModifyVpnUserV2ByVersionHeader(ctx context.Context, omadacId string, siteId string, userId string) VPNAPIModifyVpnUserV2ByVersionHeaderRequest {
+	return VPNAPIModifyVpnUserV2ByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		userId: userId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+// Deprecated
+func (a *VPNAPIService) ModifyVpnUserV2ByVersionHeaderExecute(r VPNAPIModifyVpnUserV2ByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPatch
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VPNAPIService.ModifyVpnUserV2ByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/vpn/users/{userId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"userId"+"}", url.PathEscape(parameterValueToString(r.userId, "userId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+	if r.vpnUserRequest == nil {
+		return localVarReturnValue, nil, reportError("vpnUserRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	// body params
+	localVarPostBody = r.vpnUserRequest
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type VPNAPIModifyVpnUserV3Request struct {
 	ctx context.Context
 	ApiService VPNAPI
@@ -9668,13 +12164,15 @@ func (r VPNAPIModifyVpnUserV3Request) Execute() (*OperationResponseWithoutResult
 /*
 ModifyVpnUserV3 Modify VPN user V3
 
-Modify VPN user.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34601  -  Invalid IP address.<br/>-34602  -  This VPN policy does not exist.<br/>-34609  -  This VPN user already exists. Please add a VPN user with a different username.<br/>-34654  -  Missing parameters.<br/>-35702  -  VPN user configuration requires VPN server configuration.<br/>-35716  -  The device does not support configuring local IP addresses for VPN users.<br/>-35717  -  This device does not support configuring OpenVPN users.<br/>-35719  -  The device does not support configuring VPN users.
+Modify VPN user.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34601  -  Invalid IP address.<br/>-34602  -  This VPN policy does not exist.<br/>-34609  -  This VPN user already exists. Please add a VPN user with a different username.<br/>-34654  -  Missing parameters.<br/>-35702  -  VPN user configuration requires VPN server configuration.<br/>-35716  -  The device does not support configuring local IP address for VPN user.<br/>-35717  -  This device does not support configuring OpenVPN users.<br/>-35719  -  The device does not support configuring VPN users.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param userId VPN user ID
  @return VPNAPIModifyVpnUserV3Request
+
+Deprecated
 */
 func (a *VPNAPIService) ModifyVpnUserV3(ctx context.Context, omadacId string, siteId string, userId string) VPNAPIModifyVpnUserV3Request {
 	return VPNAPIModifyVpnUserV3Request{
@@ -9688,6 +12186,7 @@ func (a *VPNAPIService) ModifyVpnUserV3(ctx context.Context, omadacId string, si
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *VPNAPIService) ModifyVpnUserV3Execute(r VPNAPIModifyVpnUserV3Request) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPatch
@@ -9804,7 +12303,7 @@ func (r VPNAPIUploadVpnCertificateFileRequest) Execute() (*OperationResponseVpnC
 /*
 UploadVpnCertificateFile Upload VPN certificate file
 
-Upload VPN certificate file. This interface has been deprecated. Please use the following interfaces instead: Upload VPN certificate file V2. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+Upload VPN certificate file.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -9932,6 +12431,163 @@ func (a *VPNAPIService) UploadVpnCertificateFileExecute(r VPNAPIUploadVpnCertifi
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type VPNAPIUploadVpnCertificateFileKebabV2ByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService VPNAPI
+	omadacId string
+	siteId string
+	apiVersion *string
+	file *os.File
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r VPNAPIUploadVpnCertificateFileKebabV2ByVersionHeaderRequest) ApiVersion(apiVersion string) VPNAPIUploadVpnCertificateFileKebabV2ByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+// Client VPN certificate file (exported from the VPN server). OpenVPN Client only supports .ovpn files; WireGuard Client only supports .conf files.
+func (r VPNAPIUploadVpnCertificateFileKebabV2ByVersionHeaderRequest) File(file *os.File) VPNAPIUploadVpnCertificateFileKebabV2ByVersionHeaderRequest {
+	r.file = file
+	return r
+}
+
+func (r VPNAPIUploadVpnCertificateFileKebabV2ByVersionHeaderRequest) Execute() (*OperationResponseVpnCertificateVO, *http.Response, error) {
+	return r.ApiService.UploadVpnCertificateFileKebabV2ByVersionHeaderExecute(r)
+}
+
+/*
+UploadVpnCertificateFileKebabV2ByVersionHeader Upload VPN certificate file V2
+
+Upload VPN certificate file. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return VPNAPIUploadVpnCertificateFileKebabV2ByVersionHeaderRequest
+*/
+func (a *VPNAPIService) UploadVpnCertificateFileKebabV2ByVersionHeader(ctx context.Context, omadacId string, siteId string) VPNAPIUploadVpnCertificateFileKebabV2ByVersionHeaderRequest {
+	return VPNAPIUploadVpnCertificateFileKebabV2ByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseVpnCertificateVO
+func (a *VPNAPIService) UploadVpnCertificateFileKebabV2ByVersionHeaderExecute(r VPNAPIUploadVpnCertificateFileKebabV2ByVersionHeaderRequest) (*OperationResponseVpnCertificateVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseVpnCertificateVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VPNAPIService.UploadVpnCertificateFileKebabV2ByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/files/sites/{siteId}/vpn/certificates"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+	if r.file == nil {
+		return localVarReturnValue, nil, reportError("file is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"multipart/form-data"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	var fileLocalVarFormFileName string
+	var fileLocalVarFileName     string
+	var fileLocalVarFileBytes    []byte
+
+	fileLocalVarFormFileName = "file"
+	fileLocalVarFile := r.file
+
+	if fileLocalVarFile != nil {
+		fbs, _ := io.ReadAll(fileLocalVarFile)
+
+		fileLocalVarFileBytes = fbs
+		fileLocalVarFileName = fileLocalVarFile.Name()
+		fileLocalVarFile.Close()
+		formFiles = append(formFiles, formFile{fileBytes: fileLocalVarFileBytes, fileName: fileLocalVarFileName, formFileName: fileLocalVarFormFileName})
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type VPNAPIUploadVpnCertificateFileV2Request struct {
 	ctx context.Context
 	ApiService VPNAPI
@@ -9953,12 +12609,14 @@ func (r VPNAPIUploadVpnCertificateFileV2Request) Execute() (*OperationResponseVp
 /*
 UploadVpnCertificateFileV2 Upload VPN certificate file V2
 
-Upload VPN certificate file.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+Upload VPN certificate file.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return VPNAPIUploadVpnCertificateFileV2Request
+
+Deprecated
 */
 func (a *VPNAPIService) UploadVpnCertificateFileV2(ctx context.Context, omadacId string, siteId string) VPNAPIUploadVpnCertificateFileV2Request {
 	return VPNAPIUploadVpnCertificateFileV2Request{
@@ -9971,6 +12629,7 @@ func (a *VPNAPIService) UploadVpnCertificateFileV2(ctx context.Context, omadacId
 
 // Execute executes the request
 //  @return OperationResponseVpnCertificateVO
+// Deprecated
 func (a *VPNAPIService) UploadVpnCertificateFileV2Execute(r VPNAPIUploadVpnCertificateFileV2Request) (*OperationResponseVpnCertificateVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost

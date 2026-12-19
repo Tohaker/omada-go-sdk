@@ -17,13 +17,13 @@ import (
 // checks if the OsgSnmpOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OsgSnmpOpenApiVO{}
 
-// OsgSnmpOpenApiVO Snmp setting
+// OsgSnmpOpenApiVO struct for OsgSnmpOpenApiVO
 type OsgSnmpOpenApiVO struct {
 	// Contact, contact should contain 0 to 128 ASCII characters, spaces are not allowed.
 	Contact *string `json:"contact,omitempty"`
 	// Location, location should contain 0 to 128 ASCII characters, spaces are allowed, and leading and trailing spaces are not allowed.
 	Location *string `json:"location,omitempty"`
-	// SNMP config type, 0: use site setting, 1:custom.
+	// SNMP configuration type should be a value as follows: 0: Use the site setting; 1: Use a custom configuration.
 	Type *int32 `json:"type,omitempty"`
 }
 

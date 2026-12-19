@@ -4,37 +4,41 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Active** | Pointer to **bool** | Indicates whether the device is activated. | [optional] 
-**Compatible** | Pointer to **int32** | The compatible type of device. | [optional] 
-**CpuUtil** | Pointer to **int32** | Device cpuUtil | [optional] 
-**DetailStatus** | Pointer to **int32** | Status of device,status should be a value as follows: 0:Disconnected;1:Disconnected(Migrating);10:Provisioning;11:Configuring;12:Upgrading;13:Rebooting;14:Connected;15:Connected(Wireless);16:Connected(Migrating);17:Connected(Wireless,Migrating);20:Pending;21:Pending(Wireless);22:Adopting;23:Adopting(Wireless);24:Adopt Failed;25:Adopt Failed(Wireless);26:Managed By Others;27:Managed By Others(Wireless);30:Heartbeat Missed;31:Heartbeat Missed(Wireless);32:Heartbeat Missed(Migrating);33:Heartbeat Missed(Wireless,Migrating);40:Isolated;41:Isolated(Migrating);50:Slice Configuring | [optional] 
+**Active** | Pointer to **bool** | Indicates whether the device is activated (only for CBC). true: The device is activated; false: The device is not activated. | [optional] 
+**ApInfo** | Pointer to [**ApInfo**](ApInfo.md) | AP-specific information, exists when the device type is AP. | [optional] 
+**Compatible** | Pointer to **int32** | Device firmware and controller compatibility type.Compatible should be a value as follows: 0:COMPATIBLE;1:HIGH_MAJOR_VER;2:LOW_MAJOR_VER;3:HIGH_MINOR_VER;4:LOW_MINOR_VER;7:HIGH_COMPONENT_VER;10:DEVICE_NOT_COMPATIBLE;11:HIGH_ADOPT_COMMPONENT;12:DEVICE_CATEGORY_NOT_COMPATIBLE;14:DEVICE_NOT_COMPATIBLE_IN_CLUSTER | [optional] 
+**CpuUtil** | Pointer to **int32** | Real-time CPU utilization percentage; for example, 1 means 1%. | [optional] 
+**DetailStatus** | Pointer to **int32** | Status of device,status should be a value as follows: 0:Disconnected;1:Disconnected(Migrating);10:Provisioning;11:Configuring;12:Upgrading;13:Rebooting;14:Connected;15:Connected(Wireless);16:Connected(Migrating);17:Connected(Wireless,Migrating);20:Pending;21:Pending(Wireless);22:Adopting;23:Adopting(Wireless);24:Adopt Failed;25:Adopt Failed(Wireless);26:Managed By Others;27:Managed By Others(Wireless);30:Heartbeat Missed;31:Heartbeat Missed(Wireless);32:Heartbeat Missed(Migrating);33:Heartbeat Missed(Wireless,Migrating);40:Isolated;41:Isolated(Migrating);50:Slice Configuring;100:Repeated;101:Not Initialized;102:Unsupport Firmware | [optional] 
 **DeviceSeriesType** | Pointer to **int32** | Device series type. 0 means basic, 1 means pro. | [optional] 
 **Duplex** | Pointer to **int32** | Device uplink port duplex mode, duplex should be a value as follows: 0: Auto; 1: Half; 2: Full. | [optional] 
+**Factory** | Pointer to **bool** | Whether the device is a factory device. | [optional] 
 **FirmwareVersion** | Pointer to **string** | The device firmware version. | [optional] 
-**InWhiteList** | Pointer to **bool** | Whether the device is in white list. | [optional] 
+**InWhiteList** | Pointer to **bool** | Whether the device is in white list. true: The device is in the whitelist; false: The device is not in the whitelist. | [optional] 
 **Ip** | Pointer to **string** | Device IP | [optional] 
-**Ipv6** | Pointer to **[]string** | Device IPv6 list | [optional] 
-**LastSeen** | Pointer to **int64** | Device lastSeen | [optional] 
+**Ipv6List** | Pointer to **[]string** | Device IPv6 list | [optional] 
+**LastSeen** | Pointer to **int64** | Last time the device was seen, as a Unix timestamp in milliseconds. | [optional] 
 **LicenseStatus** | Pointer to **int32** | Device license status (Only for cloud base) should be a value as follows: 0: unActive; 1: Unbind; 2: Expired; 3: active | [optional] 
 **LinkSpeed** | Pointer to **int32** | Device uplink port linkSpeed, linkSpeed should be a value as follows: 0: Auto; 1: 10M; 2: 100M; 3: 1000M; 4: 2500M; 5: 10G; 6: 5G; 7: 25G, 8: 100G. | [optional] 
 **Mac** | Pointer to **string** | Device MAC | [optional] 
-**MemUtil** | Pointer to **int32** | Device memUtil | [optional] 
+**MemUtil** | Pointer to **int32** | Real-time memory utilization percentage; for example, 50 means 50%. | [optional] 
 **Model** | Pointer to **string** | Device model name with version | [optional] 
 **ModelName** | Pointer to **string** | Device model name | [optional] 
 **ModelVersion** | Pointer to **string** | Model version of device,for example:3.0 | [optional] 
 **Name** | Pointer to **string** | Device name | [optional] 
+**OswInfo** | Pointer to [**OswInfoOpenApiVO**](OswInfoOpenApiVO.md) | OSW-specific information, exists when the device type is OSW. | [optional] 
 **PublicIp** | Pointer to **string** | Device public IP | [optional] 
 **Sn** | Pointer to **string** | Device serial number | [optional] 
-**Status** | Pointer to **int32** | Device status should be a value as follows: 0: Disconnected; 1: Connected; 2: Pending; 3: Heartbeat Missed; 4: Isolated | [optional] 
+**Status** | Pointer to **int32** | Category of device status,statusCategory should be a value as follows: 0:Disconnected;1:Connected;2:Pending;3:Heartbeat Missed;4:Isolated | [optional] 
 **Subtype** | Pointer to **string** | Switch subtype should be a value as follows: smart: Non-Agile Series Switch; es: Agile Series Switch. | [optional] 
-**SupportAfc** | Pointer to **bool** | Whether the device supports AFC. | [optional] 
-**SwitchConsistent** | Pointer to **bool** | Whether the device can be adopted by the site. | [optional] 
+**SupportAfc** | Pointer to **bool** | Whether the device supports AFC. true: supportAfc is supported; false: supportAfc is not supported. | [optional] 
+**SwitchConsistent** | Pointer to **bool** | Whether the device can be adopted by the site. true: The device can be adopted by the site; false: The device cannot be adopted by the site. | [optional] 
 **TagName** | Pointer to **string** | Device tag name | [optional] 
-**Type** | Pointer to **string** | Device type | [optional] 
+**Type** | Pointer to **string** | Device type:ap、gateway、switch、olt | [optional] 
 **UplinkDeviceMac** | Pointer to **string** | Uplink device mac | [optional] 
 **UplinkDeviceName** | Pointer to **string** | Uplink device name | [optional] 
 **UplinkDevicePort** | Pointer to **string** | Uplink device port | [optional] 
-**Uptime** | Pointer to **string** | Device uptime | [optional] 
+**Uptime** | Pointer to **string** | Device running duration in a human-readable format, for example: 0 days 00:44:09. | [optional] 
+**Version** | Pointer to **string** | Software version, such as \&quot;2.5.0,\&quot; extracted from DeviceDO.firmwareVersion - \&quot;2.5.0 Build 20190118 Rel. 64821.\&quot; | [optional] 
 
 ## Methods
 
@@ -79,6 +83,31 @@ SetActive sets Active field to given value.
 `func (o *DeviceInfo) HasActive() bool`
 
 HasActive returns a boolean if a field has been set.
+
+### GetApInfo
+
+`func (o *DeviceInfo) GetApInfo() ApInfo`
+
+GetApInfo returns the ApInfo field if non-nil, zero value otherwise.
+
+### GetApInfoOk
+
+`func (o *DeviceInfo) GetApInfoOk() (*ApInfo, bool)`
+
+GetApInfoOk returns a tuple with the ApInfo field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetApInfo
+
+`func (o *DeviceInfo) SetApInfo(v ApInfo)`
+
+SetApInfo sets ApInfo field to given value.
+
+### HasApInfo
+
+`func (o *DeviceInfo) HasApInfo() bool`
+
+HasApInfo returns a boolean if a field has been set.
 
 ### GetCompatible
 
@@ -205,6 +234,31 @@ SetDuplex sets Duplex field to given value.
 
 HasDuplex returns a boolean if a field has been set.
 
+### GetFactory
+
+`func (o *DeviceInfo) GetFactory() bool`
+
+GetFactory returns the Factory field if non-nil, zero value otherwise.
+
+### GetFactoryOk
+
+`func (o *DeviceInfo) GetFactoryOk() (*bool, bool)`
+
+GetFactoryOk returns a tuple with the Factory field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFactory
+
+`func (o *DeviceInfo) SetFactory(v bool)`
+
+SetFactory sets Factory field to given value.
+
+### HasFactory
+
+`func (o *DeviceInfo) HasFactory() bool`
+
+HasFactory returns a boolean if a field has been set.
+
 ### GetFirmwareVersion
 
 `func (o *DeviceInfo) GetFirmwareVersion() string`
@@ -280,30 +334,30 @@ SetIp sets Ip field to given value.
 
 HasIp returns a boolean if a field has been set.
 
-### GetIpv6
+### GetIpv6List
 
-`func (o *DeviceInfo) GetIpv6() []string`
+`func (o *DeviceInfo) GetIpv6List() []string`
 
-GetIpv6 returns the Ipv6 field if non-nil, zero value otherwise.
+GetIpv6List returns the Ipv6List field if non-nil, zero value otherwise.
 
-### GetIpv6Ok
+### GetIpv6ListOk
 
-`func (o *DeviceInfo) GetIpv6Ok() (*[]string, bool)`
+`func (o *DeviceInfo) GetIpv6ListOk() (*[]string, bool)`
 
-GetIpv6Ok returns a tuple with the Ipv6 field if it's non-nil, zero value otherwise
+GetIpv6ListOk returns a tuple with the Ipv6List field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetIpv6
+### SetIpv6List
 
-`func (o *DeviceInfo) SetIpv6(v []string)`
+`func (o *DeviceInfo) SetIpv6List(v []string)`
 
-SetIpv6 sets Ipv6 field to given value.
+SetIpv6List sets Ipv6List field to given value.
 
-### HasIpv6
+### HasIpv6List
 
-`func (o *DeviceInfo) HasIpv6() bool`
+`func (o *DeviceInfo) HasIpv6List() bool`
 
-HasIpv6 returns a boolean if a field has been set.
+HasIpv6List returns a boolean if a field has been set.
 
 ### GetLastSeen
 
@@ -529,6 +583,31 @@ SetName sets Name field to given value.
 `func (o *DeviceInfo) HasName() bool`
 
 HasName returns a boolean if a field has been set.
+
+### GetOswInfo
+
+`func (o *DeviceInfo) GetOswInfo() OswInfoOpenApiVO`
+
+GetOswInfo returns the OswInfo field if non-nil, zero value otherwise.
+
+### GetOswInfoOk
+
+`func (o *DeviceInfo) GetOswInfoOk() (*OswInfoOpenApiVO, bool)`
+
+GetOswInfoOk returns a tuple with the OswInfo field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOswInfo
+
+`func (o *DeviceInfo) SetOswInfo(v OswInfoOpenApiVO)`
+
+SetOswInfo sets OswInfo field to given value.
+
+### HasOswInfo
+
+`func (o *DeviceInfo) HasOswInfo() bool`
+
+HasOswInfo returns a boolean if a field has been set.
 
 ### GetPublicIp
 
@@ -829,6 +908,31 @@ SetUptime sets Uptime field to given value.
 `func (o *DeviceInfo) HasUptime() bool`
 
 HasUptime returns a boolean if a field has been set.
+
+### GetVersion
+
+`func (o *DeviceInfo) GetVersion() string`
+
+GetVersion returns the Version field if non-nil, zero value otherwise.
+
+### GetVersionOk
+
+`func (o *DeviceInfo) GetVersionOk() (*string, bool)`
+
+GetVersionOk returns a tuple with the Version field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetVersion
+
+`func (o *DeviceInfo) SetVersion(v string)`
+
+SetVersion sets Version field to given value.
+
+### HasVersion
+
+`func (o *DeviceInfo) HasVersion() bool`
+
+HasVersion returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

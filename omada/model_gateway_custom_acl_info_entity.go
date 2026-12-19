@@ -39,7 +39,7 @@ type GatewayCustomACLInfoEntity struct {
 	LogStatus bool `json:"logStatus"`
 	// Custom ACL policy should be a value as follows: 0: Drop; 1:Allow
 	Policy int32 `json:"policy"`
-	// Custom ACL protocol. For the values of protocol, refer to section 5.5 of the Open API Access Guide.
+	// Custom ACL protocol. For the values of protocol, refer to section 7.5 of the OpenAPI Access Guide.
 	Protocol int32 `json:"protocol"`
 	// Custom ACL source list.
 	SourceList []string `json:"sourceList"`

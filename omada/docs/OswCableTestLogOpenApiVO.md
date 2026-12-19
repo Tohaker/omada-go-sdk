@@ -7,8 +7,8 @@ Name | Type | Description | Notes
 **CancelPortList** | Pointer to [**[]OswBriefPortInfoOpenApiVO**](OswBriefPortInfoOpenApiVO.md) | Ports that were not detected due to cancel. Used for type 2 | [optional] 
 **CompletePortList** | Pointer to [**[]OswBriefPortInfoOpenApiVO**](OswBriefPortInfoOpenApiVO.md) | Ports that have been tested completely. Used for type 1,2,3 | [optional] 
 **TestPortList** | Pointer to [**[]OswBriefPortInfoOpenApiVO**](OswBriefPortInfoOpenApiVO.md) | All test port. Used for type 0 | [optional] 
-**TimeStamp** | Pointer to **int64** | Timestamp of the log | [optional] 
 **TimeoutPortList** | Pointer to [**[]OswBriefPortInfoOpenApiVO**](OswBriefPortInfoOpenApiVO.md) | Timeout ports. Used for type 3 | [optional] 
+**Timestamp** | Pointer to **int64** | Timestamp of the log | [optional] 
 **Type** | Pointer to **int32** | Log type. It should be a value as follows: 0:start test. 1: test done. 2:test interrupts 3:time out | [optional] 
 
 ## Methods
@@ -105,31 +105,6 @@ SetTestPortList sets TestPortList field to given value.
 
 HasTestPortList returns a boolean if a field has been set.
 
-### GetTimeStamp
-
-`func (o *OswCableTestLogOpenApiVO) GetTimeStamp() int64`
-
-GetTimeStamp returns the TimeStamp field if non-nil, zero value otherwise.
-
-### GetTimeStampOk
-
-`func (o *OswCableTestLogOpenApiVO) GetTimeStampOk() (*int64, bool)`
-
-GetTimeStampOk returns a tuple with the TimeStamp field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetTimeStamp
-
-`func (o *OswCableTestLogOpenApiVO) SetTimeStamp(v int64)`
-
-SetTimeStamp sets TimeStamp field to given value.
-
-### HasTimeStamp
-
-`func (o *OswCableTestLogOpenApiVO) HasTimeStamp() bool`
-
-HasTimeStamp returns a boolean if a field has been set.
-
 ### GetTimeoutPortList
 
 `func (o *OswCableTestLogOpenApiVO) GetTimeoutPortList() []OswBriefPortInfoOpenApiVO`
@@ -154,6 +129,31 @@ SetTimeoutPortList sets TimeoutPortList field to given value.
 `func (o *OswCableTestLogOpenApiVO) HasTimeoutPortList() bool`
 
 HasTimeoutPortList returns a boolean if a field has been set.
+
+### GetTimestamp
+
+`func (o *OswCableTestLogOpenApiVO) GetTimestamp() int64`
+
+GetTimestamp returns the Timestamp field if non-nil, zero value otherwise.
+
+### GetTimestampOk
+
+`func (o *OswCableTestLogOpenApiVO) GetTimestampOk() (*int64, bool)`
+
+GetTimestampOk returns a tuple with the Timestamp field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTimestamp
+
+`func (o *OswCableTestLogOpenApiVO) SetTimestamp(v int64)`
+
+SetTimestamp sets Timestamp field to given value.
+
+### HasTimestamp
+
+`func (o *OswCableTestLogOpenApiVO) HasTimestamp() bool`
+
+HasTimestamp returns a boolean if a field has been set.
 
 ### GetType
 

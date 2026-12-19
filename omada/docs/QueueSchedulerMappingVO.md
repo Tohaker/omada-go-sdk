@@ -4,17 +4,17 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**BuildIn** | Pointer to **bool** |  | [optional] 
-**Id** | Pointer to **string** |  | [optional] 
-**Mapping** | Pointer to [**[]QueueScheduleConfigVO**](QueueScheduleConfigVO.md) |  | [optional] 
-**Name** | Pointer to **string** |  | [optional] 
-**Types** | Pointer to **int32** |  | [optional] 
+**BuildIn** | Pointer to **bool** | Indicates whether this is a built-in template. This field is maintained by the system. | [optional] [readonly] 
+**Id** | **string** | Unique identifier of the queue scheduler mapping. | 
+**Mapping** | [**[]QueueScheduleConfigVO**](QueueScheduleConfigVO.md) | Queue-to-scheduler mapping configuration list. | 
+**Name** | **string** | Name of the queue scheduler mapping. | 
+**Types** | **int32** | Scheduling mode of the queue scheduler mapping. 1: Strict Priority (SP), 2: Weighted Round Robin (WRR), 3: Strict Priority + Weighted Round Robin (SP+WRR). | 
 
 ## Methods
 
 ### NewQueueSchedulerMappingVO
 
-`func NewQueueSchedulerMappingVO() *QueueSchedulerMappingVO`
+`func NewQueueSchedulerMappingVO(id string, mapping []QueueScheduleConfigVO, name string, types int32, ) *QueueSchedulerMappingVO`
 
 NewQueueSchedulerMappingVO instantiates a new QueueSchedulerMappingVO object
 This constructor will assign default values to properties that have it defined,
@@ -73,11 +73,6 @@ and a boolean to check if the value has been set.
 
 SetId sets Id field to given value.
 
-### HasId
-
-`func (o *QueueSchedulerMappingVO) HasId() bool`
-
-HasId returns a boolean if a field has been set.
 
 ### GetMapping
 
@@ -98,11 +93,6 @@ and a boolean to check if the value has been set.
 
 SetMapping sets Mapping field to given value.
 
-### HasMapping
-
-`func (o *QueueSchedulerMappingVO) HasMapping() bool`
-
-HasMapping returns a boolean if a field has been set.
 
 ### GetName
 
@@ -123,11 +113,6 @@ and a boolean to check if the value has been set.
 
 SetName sets Name field to given value.
 
-### HasName
-
-`func (o *QueueSchedulerMappingVO) HasName() bool`
-
-HasName returns a boolean if a field has been set.
 
 ### GetTypes
 
@@ -148,11 +133,6 @@ and a boolean to check if the value has been set.
 
 SetTypes sets Types field to given value.
 
-### HasTypes
-
-`func (o *QueueSchedulerMappingVO) HasTypes() bool`
-
-HasTypes returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

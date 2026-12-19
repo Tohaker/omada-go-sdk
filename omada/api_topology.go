@@ -25,333 +25,667 @@ type TopologyAPI interface {
 	/*
 	GetAvailableNetworks Get available network
 
-	Get available wired and wireless network with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Get available wired and wireless network with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Map Page View Only<br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return TopologyAPIGetAvailableNetworksRequest
+
+	Deprecated
 	*/
 	GetAvailableNetworks(ctx context.Context, omadacId string, siteId string) TopologyAPIGetAvailableNetworksRequest
 
 	// GetAvailableNetworksExecute executes the request
-	//  @return OperationResponseTopologyAvailableNetworkAndSSID
-	GetAvailableNetworksExecute(r TopologyAPIGetAvailableNetworksRequest) (*OperationResponseTopologyAvailableNetworkAndSSID, *http.Response, error)
+	//  @return OperationResponseTopologyAvailableNetworkAndSsid
+	// Deprecated
+	GetAvailableNetworksExecute(r TopologyAPIGetAvailableNetworksRequest) (*OperationResponseTopologyAvailableNetworkAndSsid, *http.Response, error)
+
+	/*
+	GetAvailableNetworksByVersionHeader Get available network V2
+
+	<br/><br/>The interface requires one of the permissions: <br/>Site Map Page View Only<br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return TopologyAPIGetAvailableNetworksByVersionHeaderRequest
+	*/
+	GetAvailableNetworksByVersionHeader(ctx context.Context, omadacId string, siteId string) TopologyAPIGetAvailableNetworksByVersionHeaderRequest
+
+	// GetAvailableNetworksByVersionHeaderExecute executes the request
+	//  @return OperationResponseTopologyAvailableNetworkAndSsid
+	GetAvailableNetworksByVersionHeaderExecute(r TopologyAPIGetAvailableNetworksByVersionHeaderRequest) (*OperationResponseTopologyAvailableNetworkAndSsid, *http.Response, error)
 
 	/*
 	GetAvailableVlans Get available vlans
 
-	Get available wired network with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Get available wired network with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Map Page View Only<br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return TopologyAPIGetAvailableVlansRequest
+
+	Deprecated
 	*/
 	GetAvailableVlans(ctx context.Context, omadacId string, siteId string) TopologyAPIGetAvailableVlansRequest
 
 	// GetAvailableVlansExecute executes the request
-	//  @return OperationResponseTopologyAvailableNetworkAndSSID
-	GetAvailableVlansExecute(r TopologyAPIGetAvailableVlansRequest) (*OperationResponseTopologyAvailableNetworkAndSSID, *http.Response, error)
+	//  @return OperationResponseTopologyAvailableNetworkAndSsid
+	// Deprecated
+	GetAvailableVlansExecute(r TopologyAPIGetAvailableVlansRequest) (*OperationResponseTopologyAvailableNetworkAndSsid, *http.Response, error)
+
+	/*
+	GetAvailableVlansByVersionHeader Get available VLANs V2
+
+	<br/><br/>The interface requires one of the permissions: <br/>Site Map Page View Only<br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return TopologyAPIGetAvailableVlansByVersionHeaderRequest
+	*/
+	GetAvailableVlansByVersionHeader(ctx context.Context, omadacId string, siteId string) TopologyAPIGetAvailableVlansByVersionHeaderRequest
+
+	// GetAvailableVlansByVersionHeaderExecute executes the request
+	//  @return OperationResponseTopologyAvailableNetworkAndSsid
+	GetAvailableVlansByVersionHeaderExecute(r TopologyAPIGetAvailableVlansByVersionHeaderRequest) (*OperationResponseTopologyAvailableNetworkAndSsid, *http.Response, error)
 
 	/*
 	GetDeviceLinkTopology Get Device Link Topology
 
-	Get link topology of the device with the given omadacId, siteId and deviceMac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Get link topology of the device with the given omadacId, siteId and deviceMac.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
 	@return TopologyAPIGetDeviceLinkTopologyRequest
+
+	Deprecated
 	*/
 	GetDeviceLinkTopology(ctx context.Context, omadacId string, siteId string, deviceMac string) TopologyAPIGetDeviceLinkTopologyRequest
 
 	// GetDeviceLinkTopologyExecute executes the request
 	//  @return OperationResponseListTopologyV3OpenApiNodeVO
+	// Deprecated
 	GetDeviceLinkTopologyExecute(r TopologyAPIGetDeviceLinkTopologyRequest) (*OperationResponseListTopologyV3OpenApiNodeVO, *http.Response, error)
+
+	/*
+	GetDeviceLinkTopologyByVersionHeader Get device link topology V2
+
+	<br/><br/>The interface requires one of the permissions: <br/>Site Map Page View Only<br/>Site Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+	@return TopologyAPIGetDeviceLinkTopologyByVersionHeaderRequest
+	*/
+	GetDeviceLinkTopologyByVersionHeader(ctx context.Context, omadacId string, siteId string, deviceMac string) TopologyAPIGetDeviceLinkTopologyByVersionHeaderRequest
+
+	// GetDeviceLinkTopologyByVersionHeaderExecute executes the request
+	//  @return OperationResponseListTopologyV3OpenApiNodeVO
+	GetDeviceLinkTopologyByVersionHeaderExecute(r TopologyAPIGetDeviceLinkTopologyByVersionHeaderRequest) (*OperationResponseListTopologyV3OpenApiNodeVO, *http.Response, error)
 
 	/*
 	GetDevicesOfSsid Search Devices of Ssid in Topology
 
-	Search for devices of ssid in topology with given omadacId and siteId by ssidId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Dashboard Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Search for devices of ssid in topology with given omadacId and siteId by ssidId.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Dashboard Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param ssidId SSID ID
 	@return TopologyAPIGetDevicesOfSsidRequest
+
+	Deprecated
 	*/
 	GetDevicesOfSsid(ctx context.Context, omadacId string, siteId string, ssidId string) TopologyAPIGetDevicesOfSsidRequest
 
 	// GetDevicesOfSsidExecute executes the request
 	//  @return OperationResponseListString
+	// Deprecated
 	GetDevicesOfSsidExecute(r TopologyAPIGetDevicesOfSsidRequest) (*OperationResponseListString, *http.Response, error)
 
 	/*
-	GetDevicesOfVlan Search Devices of Vlan in Topology
+	GetDevicesOfSsidByVersionHeader Search devices of SSID in topology V2
 
-	Search for devices of vlan in topology with given omadacId and siteId by networkId and vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Dashboard Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param networkId networkId
-	@param vlan vlan
+	@param ssidId SSID ID
+	@return TopologyAPIGetDevicesOfSsidByVersionHeaderRequest
+	*/
+	GetDevicesOfSsidByVersionHeader(ctx context.Context, omadacId string, siteId string, ssidId string) TopologyAPIGetDevicesOfSsidByVersionHeaderRequest
+
+	// GetDevicesOfSsidByVersionHeaderExecute executes the request
+	//  @return OperationResponseListString
+	GetDevicesOfSsidByVersionHeaderExecute(r TopologyAPIGetDevicesOfSsidByVersionHeaderRequest) (*OperationResponseListString, *http.Response, error)
+
+	/*
+	GetDevicesOfVlan Search Devices of Vlan in Topology
+
+	Search for devices of vlan in topology with given omadacId and siteId by networkId and vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only<br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param networkId Network ID
+	@param vlan VLAN ID
 	@return TopologyAPIGetDevicesOfVlanRequest
+
+	Deprecated
 	*/
 	GetDevicesOfVlan(ctx context.Context, omadacId string, siteId string, networkId string, vlan string) TopologyAPIGetDevicesOfVlanRequest
 
 	// GetDevicesOfVlanExecute executes the request
 	//  @return OperationResponseListString
+	// Deprecated
 	GetDevicesOfVlanExecute(r TopologyAPIGetDevicesOfVlanRequest) (*OperationResponseListString, *http.Response, error)
+
+	/*
+	GetDevicesOfVlanByVersionHeader Search devices of VLAN in topology V2
+
+	<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Dashboard Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param networkId Network ID
+	@param vlan VLAN ID
+	@return TopologyAPIGetDevicesOfVlanByVersionHeaderRequest
+	*/
+	GetDevicesOfVlanByVersionHeader(ctx context.Context, omadacId string, siteId string, networkId string, vlan string) TopologyAPIGetDevicesOfVlanByVersionHeaderRequest
+
+	// GetDevicesOfVlanByVersionHeaderExecute executes the request
+	//  @return OperationResponseListString
+	GetDevicesOfVlanByVersionHeaderExecute(r TopologyAPIGetDevicesOfVlanByVersionHeaderRequest) (*OperationResponseListString, *http.Response, error)
 
 	/*
 	GetFilterDevicesOfSsid Filter Devices of Ssid in Topology
 
-	Filter devices of ssid in topology with given omadacId and siteId by ssidId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Dashboard Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Filter devices of ssid in topology with given omadacId and siteId by ssidId.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Dashboard Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param ssidId SSID ID
 	@return TopologyAPIGetFilterDevicesOfSsidRequest
+
+	Deprecated
 	*/
 	GetFilterDevicesOfSsid(ctx context.Context, omadacId string, siteId string, ssidId string) TopologyAPIGetFilterDevicesOfSsidRequest
 
 	// GetFilterDevicesOfSsidExecute executes the request
 	//  @return OperationResponseTopologyFilterDevicesVO
+	// Deprecated
 	GetFilterDevicesOfSsidExecute(r TopologyAPIGetFilterDevicesOfSsidRequest) (*OperationResponseTopologyFilterDevicesVO, *http.Response, error)
 
 	/*
 	GetFilterDevicesOfVlan Filter Devices of Vlan in Topology
 
-	Filter devices of vlan in topology with given omadacId and siteId by networkId and vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Filter devices of vlan in topology with given omadacId and siteId by networkId and vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only<br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param networkId networkId
-	@param vlan vlan
+	@param networkId Network ID
+	@param vlan VLAN ID
 	@return TopologyAPIGetFilterDevicesOfVlanRequest
+
+	Deprecated
 	*/
 	GetFilterDevicesOfVlan(ctx context.Context, omadacId string, siteId string, networkId string, vlan string) TopologyAPIGetFilterDevicesOfVlanRequest
 
 	// GetFilterDevicesOfVlanExecute executes the request
 	//  @return OperationResponseTopologyFilterDevicesVO
+	// Deprecated
 	GetFilterDevicesOfVlanExecute(r TopologyAPIGetFilterDevicesOfVlanRequest) (*OperationResponseTopologyFilterDevicesVO, *http.Response, error)
 
 	/*
 	GetGridAvailableSsids Get available ssids
 
-	Get available wireless network with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Get available wireless network with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Map Page View Only<br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return TopologyAPIGetGridAvailableSsidsRequest
+
+	Deprecated
 	*/
 	GetGridAvailableSsids(ctx context.Context, omadacId string, siteId string) TopologyAPIGetGridAvailableSsidsRequest
 
 	// GetGridAvailableSsidsExecute executes the request
-	//  @return OperationResponseTopologyAvailableNetworkAndSSID
-	GetGridAvailableSsidsExecute(r TopologyAPIGetGridAvailableSsidsRequest) (*OperationResponseTopologyAvailableNetworkAndSSID, *http.Response, error)
+	//  @return OperationResponseGridVOTopologySSID
+	// Deprecated
+	GetGridAvailableSsidsExecute(r TopologyAPIGetGridAvailableSsidsRequest) (*OperationResponseGridVOTopologySSID, *http.Response, error)
+
+	/*
+	GetGridAvailableSsidsByVersionHeader Get available SSIDs V2
+
+	<br/><br/>The interface requires one of the permissions: <br/>Site Map Page View Only<br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return TopologyAPIGetGridAvailableSsidsByVersionHeaderRequest
+	*/
+	GetGridAvailableSsidsByVersionHeader(ctx context.Context, omadacId string, siteId string) TopologyAPIGetGridAvailableSsidsByVersionHeaderRequest
+
+	// GetGridAvailableSsidsByVersionHeaderExecute executes the request
+	//  @return OperationResponseGridVOTopologySSID
+	GetGridAvailableSsidsByVersionHeaderExecute(r TopologyAPIGetGridAvailableSsidsByVersionHeaderRequest) (*OperationResponseGridVOTopologySSID, *http.Response, error)
 
 	/*
 	GetGridDeviceClient Search Device or Client in Topology
 
-	Search for devices or clients in topology with given omadacId and siteId by mac and name.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Search for devices or clients in topology with given omadacId and siteId by mac and name.<br/><br/>The interface requires one of the permissions: <br/>Site Map Page View Only<br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return TopologyAPIGetGridDeviceClientRequest
+
+	Deprecated
 	*/
 	GetGridDeviceClient(ctx context.Context, omadacId string, siteId string) TopologyAPIGetGridDeviceClientRequest
 
 	// GetGridDeviceClientExecute executes the request
 	//  @return OperationResponseGridVOTopologyDeviceClient
+	// Deprecated
 	GetGridDeviceClientExecute(r TopologyAPIGetGridDeviceClientRequest) (*OperationResponseGridVOTopologyDeviceClient, *http.Response, error)
+
+	/*
+	GetGridDeviceClientByVersionHeader Search device or client in topology V2
+
+	<br/><br/>The interface requires one of the permissions: <br/>Site Map Page View Only<br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return TopologyAPIGetGridDeviceClientByVersionHeaderRequest
+	*/
+	GetGridDeviceClientByVersionHeader(ctx context.Context, omadacId string, siteId string) TopologyAPIGetGridDeviceClientByVersionHeaderRequest
+
+	// GetGridDeviceClientByVersionHeaderExecute executes the request
+	//  @return OperationResponseGridVOTopologyDeviceClient
+	GetGridDeviceClientByVersionHeaderExecute(r TopologyAPIGetGridDeviceClientByVersionHeaderRequest) (*OperationResponseGridVOTopologyDeviceClient, *http.Response, error)
 
 	/*
 	GetIsolatedAndPreConfigDevices Get isolated and preconfigured devices
 
-	Get devices whose status is isolated or pre config with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Dashboard Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Get devices whose status is isolated or pre config with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Map Page View Only<br/>Site Dashboard Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return TopologyAPIGetIsolatedAndPreConfigDevicesRequest
+
+	Deprecated
 	*/
 	GetIsolatedAndPreConfigDevices(ctx context.Context, omadacId string, siteId string) TopologyAPIGetIsolatedAndPreConfigDevicesRequest
 
 	// GetIsolatedAndPreConfigDevicesExecute executes the request
 	//  @return OperationResponseTopologyIsolatedAndPreConfigDevice
+	// Deprecated
 	GetIsolatedAndPreConfigDevicesExecute(r TopologyAPIGetIsolatedAndPreConfigDevicesRequest) (*OperationResponseTopologyIsolatedAndPreConfigDevice, *http.Response, error)
 
 	/*
-	GetMspDeviceLinkTopology Get Msp Device Link Topology
+	GetIsolatedAndPreConfigDevicesByVersionHeader Get isolated and preconfigured devices V2
 
-	Get msp link topology of the device with the given mspId, siteId and deviceMac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	<br/><br/>The interface requires one of the permissions: <br/>Site Map Page View Only<br/>Site Dashboard Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param mspId MSP ID
-	@param customerId Customer ID
+	@param omadacId Omada ID
 	@param siteId Site ID
-	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
-	@return TopologyAPIGetMspDeviceLinkTopologyRequest
+	@return TopologyAPIGetIsolatedAndPreConfigDevicesByVersionHeaderRequest
 	*/
-	GetMspDeviceLinkTopology(ctx context.Context, mspId string, customerId string, siteId string, deviceMac string) TopologyAPIGetMspDeviceLinkTopologyRequest
+	GetIsolatedAndPreConfigDevicesByVersionHeader(ctx context.Context, omadacId string, siteId string) TopologyAPIGetIsolatedAndPreConfigDevicesByVersionHeaderRequest
 
-	// GetMspDeviceLinkTopologyExecute executes the request
-	//  @return OperationResponseListTopologyV3OpenApiNodeVO
-	GetMspDeviceLinkTopologyExecute(r TopologyAPIGetMspDeviceLinkTopologyRequest) (*OperationResponseListTopologyV3OpenApiNodeVO, *http.Response, error)
+	// GetIsolatedAndPreConfigDevicesByVersionHeaderExecute executes the request
+	//  @return OperationResponseTopologyIsolatedAndPreConfigDevice
+	GetIsolatedAndPreConfigDevicesByVersionHeaderExecute(r TopologyAPIGetIsolatedAndPreConfigDevicesByVersionHeaderRequest) (*OperationResponseTopologyIsolatedAndPreConfigDevice, *http.Response, error)
+
+	/*
+	GetMultiSiteTopology Get multiple site topology
+
+	Get topology of multiple site with the given omadacId and siteIds.<br/><br/>The interface requires one of the permissions: <br/>Site Map Page View Only<br/>Site Home Page View Only<br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@return TopologyAPIGetMultiSiteTopologyRequest
+
+	Deprecated
+	*/
+	GetMultiSiteTopology(ctx context.Context, omadacId string) TopologyAPIGetMultiSiteTopologyRequest
+
+	// GetMultiSiteTopologyExecute executes the request
+	//  @return OperationResponseListOperationResponseTopologyOpenApiVO
+	// Deprecated
+	GetMultiSiteTopologyExecute(r TopologyAPIGetMultiSiteTopologyRequest) (*OperationResponseListOperationResponseTopologyOpenApiVO, *http.Response, error)
+
+	/*
+	GetMultiSiteTopologyByVersionHeader Query multiple site topology V2
+
+	<br/><br/>The interface requires one of the permissions: <br/>Site Map Page View Only<br/>Site Home Page View Only<br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@return TopologyAPIGetMultiSiteTopologyByVersionHeaderRequest
+	*/
+	GetMultiSiteTopologyByVersionHeader(ctx context.Context, omadacId string) TopologyAPIGetMultiSiteTopologyByVersionHeaderRequest
+
+	// GetMultiSiteTopologyByVersionHeaderExecute executes the request
+	//  @return OperationResponseListOperationResponseTopologyOpenApiVO
+	GetMultiSiteTopologyByVersionHeaderExecute(r TopologyAPIGetMultiSiteTopologyByVersionHeaderRequest) (*OperationResponseListOperationResponseTopologyOpenApiVO, *http.Response, error)
 
 	/*
 	GetTopology Get site topology
 
-	Get topology of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Home View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Get topology of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Map Page View Only<br/>Site Home Page View Only<br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return TopologyAPIGetTopologyRequest
+
+	Deprecated
 	*/
 	GetTopology(ctx context.Context, omadacId string, siteId string) TopologyAPIGetTopologyRequest
 
 	// GetTopologyExecute executes the request
 	//  @return OperationResponseTopologyOpenApiVO
+	// Deprecated
 	GetTopologyExecute(r TopologyAPIGetTopologyRequest) (*OperationResponseTopologyOpenApiVO, *http.Response, error)
+
+	/*
+	GetTopologyByVersionHeader Get site topology V2
+
+	Get topology of the site with the given omadacId and siteId. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Map Page View Only<br/>Site Home Page View Only<br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return TopologyAPIGetTopologyByVersionHeaderRequest
+	*/
+	GetTopologyByVersionHeader(ctx context.Context, omadacId string, siteId string) TopologyAPIGetTopologyByVersionHeaderRequest
+
+	// GetTopologyByVersionHeaderExecute executes the request
+	//  @return OperationResponseTopologyOpenApiVO
+	GetTopologyByVersionHeaderExecute(r TopologyAPIGetTopologyByVersionHeaderRequest) (*OperationResponseTopologyOpenApiVO, *http.Response, error)
 
 	/*
 	GetTopologyClients Get the clients
 
-	Get the clients in topology of the device with the given omadacId , siteId and device Mac.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Home View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Get the clients in topology of the device with the given omadacId , siteId and device Mac.<br/><br/>The interface requires one of the permissions: <br/>Site Map Page View Only<br/>Site Home Page View Only<br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param mac Device MAC address, like AA-BB-CC-DD-EE-FF
 	@return TopologyAPIGetTopologyClientsRequest
+
+	Deprecated
 	*/
 	GetTopologyClients(ctx context.Context, omadacId string, siteId string, mac string) TopologyAPIGetTopologyClientsRequest
 
 	// GetTopologyClientsExecute executes the request
 	//  @return OperationResponseListTopologyClient
+	// Deprecated
 	GetTopologyClientsExecute(r TopologyAPIGetTopologyClientsRequest) (*OperationResponseListTopologyClient, *http.Response, error)
 
 	/*
 	GetTopologyClientsByDevice Get the clients by device
 
-	Get the clients in topology of the device with the given omadacId , siteId and device Mac.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Get the clients in topology of the device with the given omadacId , siteId and device Mac.<br/><br/>The interface requires one of the permissions: <br/>Site Map Page View Only<br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param mac Device MAC address, like AA-BB-CC-DD-EE-FF
 	@return TopologyAPIGetTopologyClientsByDeviceRequest
+
+	Deprecated
 	*/
 	GetTopologyClientsByDevice(ctx context.Context, omadacId string, siteId string, mac string) TopologyAPIGetTopologyClientsByDeviceRequest
 
 	// GetTopologyClientsByDeviceExecute executes the request
 	//  @return OperationResponseListTopologyClientNode
+	// Deprecated
 	GetTopologyClientsByDeviceExecute(r TopologyAPIGetTopologyClientsByDeviceRequest) (*OperationResponseListTopologyClientNode, *http.Response, error)
+
+	/*
+	GetTopologyClientsByDeviceByVersionHeader Get the clients by device V2
+
+	<br/><br/>The interface requires one of the permissions: <br/>Site Map Page View Only<br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param mac Device MAC address, like AA-BB-CC-DD-EE-FF
+	@return TopologyAPIGetTopologyClientsByDeviceByVersionHeaderRequest
+	*/
+	GetTopologyClientsByDeviceByVersionHeader(ctx context.Context, omadacId string, siteId string, mac string) TopologyAPIGetTopologyClientsByDeviceByVersionHeaderRequest
+
+	// GetTopologyClientsByDeviceByVersionHeaderExecute executes the request
+	//  @return OperationResponseListTopologyClientNode
+	GetTopologyClientsByDeviceByVersionHeaderExecute(r TopologyAPIGetTopologyClientsByDeviceByVersionHeaderRequest) (*OperationResponseListTopologyClientNode, *http.Response, error)
 
 	/*
 	GetTopologyClientsByDevices Get the clients by devices.
 
-	Get the clients in topology of the devices with the given omadacId , siteId and device macs.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Get the clients in topology of the devices with the given omadacId , siteId and device macs.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Dashboard Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return TopologyAPIGetTopologyClientsByDevicesRequest
+
+	Deprecated
 	*/
 	GetTopologyClientsByDevices(ctx context.Context, omadacId string, siteId string) TopologyAPIGetTopologyClientsByDevicesRequest
 
 	// GetTopologyClientsByDevicesExecute executes the request
 	//  @return OperationResponseListTopologyDeviceClients
+	// Deprecated
 	GetTopologyClientsByDevicesExecute(r TopologyAPIGetTopologyClientsByDevicesRequest) (*OperationResponseListTopologyDeviceClients, *http.Response, error)
+
+	/*
+	GetTopologyClientsByDevicesByVersionHeader Query the clients by devices V2
+
+	<br/><br/>The interface requires one of the permissions: <br/>Site Map Page View Only<br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return TopologyAPIGetTopologyClientsByDevicesByVersionHeaderRequest
+	*/
+	GetTopologyClientsByDevicesByVersionHeader(ctx context.Context, omadacId string, siteId string) TopologyAPIGetTopologyClientsByDevicesByVersionHeaderRequest
+
+	// GetTopologyClientsByDevicesByVersionHeaderExecute executes the request
+	//  @return OperationResponseListTopologyDeviceClients
+	GetTopologyClientsByDevicesByVersionHeaderExecute(r TopologyAPIGetTopologyClientsByDevicesByVersionHeaderRequest) (*OperationResponseListTopologyDeviceClients, *http.Response, error)
+
+	/*
+	GetTopologyClientsByVersionHeader Get the clients V2
+
+	<br/><br/>The interface requires one of the permissions: <br/>Site Map Page View Only<br/>Site Home Page View Only<br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param mac Device MAC address, like AA-BB-CC-DD-EE-FF
+	@return TopologyAPIGetTopologyClientsByVersionHeaderRequest
+	*/
+	GetTopologyClientsByVersionHeader(ctx context.Context, omadacId string, siteId string, mac string) TopologyAPIGetTopologyClientsByVersionHeaderRequest
+
+	// GetTopologyClientsByVersionHeaderExecute executes the request
+	//  @return OperationResponseListTopologyClient
+	GetTopologyClientsByVersionHeaderExecute(r TopologyAPIGetTopologyClientsByVersionHeaderRequest) (*OperationResponseListTopologyClient, *http.Response, error)
 
 	/*
 	GetTopologyDiscoveryStatus Get topology discovery status
 
-	Get the status of whether the topology is calculating or not with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Home View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Get the status of whether the topology is calculating or not with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Map Page View Only<br/>Site Home Page View Only<br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return TopologyAPIGetTopologyDiscoveryStatusRequest
+
+	Deprecated
 	*/
 	GetTopologyDiscoveryStatus(ctx context.Context, omadacId string, siteId string) TopologyAPIGetTopologyDiscoveryStatusRequest
 
 	// GetTopologyDiscoveryStatusExecute executes the request
 	//  @return OperationResponse
+	// Deprecated
 	GetTopologyDiscoveryStatusExecute(r TopologyAPIGetTopologyDiscoveryStatusRequest) (*OperationResponse, *http.Response, error)
+
+	/*
+	GetTopologyDiscoveryStatusByVersionHeader Get topology discovery status V2
+
+	The result is a map where the key is the fixed string status, and the map value is the topology calculation status code.<br/><br/>The interface requires one of the permissions: <br/>Site Map Page View Only<br/>Site Home Page View Only<br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return TopologyAPIGetTopologyDiscoveryStatusByVersionHeaderRequest
+	*/
+	GetTopologyDiscoveryStatusByVersionHeader(ctx context.Context, omadacId string, siteId string) TopologyAPIGetTopologyDiscoveryStatusByVersionHeaderRequest
+
+	// GetTopologyDiscoveryStatusByVersionHeaderExecute executes the request
+	//  @return OperationResponseTopologyDiscoveryStatus
+	GetTopologyDiscoveryStatusByVersionHeaderExecute(r TopologyAPIGetTopologyDiscoveryStatusByVersionHeaderRequest) (*OperationResponseTopologyDiscoveryStatus, *http.Response, error)
 
 	/*
 	GetTopologyNodes Get topology nodes
 
-	Get the nodes in topology that can be set as topNode with the given omadacId and siteId. Only three types could be set when there is no gateway：switch、olt and other. Otherwise, this method will return empty list<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Home View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Get the nodes in topology that can be set as topNode with the given omadacId and siteId. Only three types could be set when there is no gateway：switch、OLT and other. Otherwise, this method will return empty list<br/><br/>The interface requires one of the permissions: <br/>Site Map Page View Only<br/>Site Home Page View Only<br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return TopologyAPIGetTopologyNodesRequest
+
+	Deprecated
 	*/
 	GetTopologyNodes(ctx context.Context, omadacId string, siteId string) TopologyAPIGetTopologyNodesRequest
 
 	// GetTopologyNodesExecute executes the request
 	//  @return OperationResponseListTopologyRoot
+	// Deprecated
 	GetTopologyNodesExecute(r TopologyAPIGetTopologyNodesRequest) (*OperationResponseListTopologyRoot, *http.Response, error)
+
+	/*
+	GetTopologyNodesByVersionHeader Get topology nodes V2
+
+	<br/><br/>The interface requires one of the permissions: <br/>Site Map Page View Only<br/>Site Home Page View Only<br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return TopologyAPIGetTopologyNodesByVersionHeaderRequest
+	*/
+	GetTopologyNodesByVersionHeader(ctx context.Context, omadacId string, siteId string) TopologyAPIGetTopologyNodesByVersionHeaderRequest
+
+	// GetTopologyNodesByVersionHeaderExecute executes the request
+	//  @return OperationResponseListTopologyRoot
+	GetTopologyNodesByVersionHeaderExecute(r TopologyAPIGetTopologyNodesByVersionHeaderRequest) (*OperationResponseListTopologyRoot, *http.Response, error)
 
 	/*
 	GetV3Topology Get site topology, version 3
 
-	Get topology of the site with the given omadacId, siteId and deviceStatus.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Home View Only<br/>Site Dashboard Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Get topology of the site with the given omadacId, siteId and deviceStatus.<br/><br/>The interface requires one of the permissions: <br/>Site Map Page View Only<br/>Site Home Page View Only<br/>Site Dashboard Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return TopologyAPIGetV3TopologyRequest
+
+	Deprecated
 	*/
 	GetV3Topology(ctx context.Context, omadacId string, siteId string) TopologyAPIGetV3TopologyRequest
 
 	// GetV3TopologyExecute executes the request
 	//  @return OperationResponseTopologyV3OpenApiVO
+	// Deprecated
 	GetV3TopologyExecute(r TopologyAPIGetV3TopologyRequest) (*OperationResponseTopologyV3OpenApiVO, *http.Response, error)
 
 	/*
 	RefreshTopology Refresh site topology
 
-	Refresh topology of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Home View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Refresh topology of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Map Page View Only<br/>Site Home Page View Only<br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return TopologyAPIRefreshTopologyRequest
+
+	Deprecated
 	*/
 	RefreshTopology(ctx context.Context, omadacId string, siteId string) TopologyAPIRefreshTopologyRequest
 
 	// RefreshTopologyExecute executes the request
 	//  @return OperationResponse
+	// Deprecated
 	RefreshTopologyExecute(r TopologyAPIRefreshTopologyRequest) (*OperationResponse, *http.Response, error)
+
+	/*
+	RefreshTopologyByVersionHeader Refresh site topology V2
+
+	<br/><br/>The interface requires one of the permissions: <br/>Site Map Page View Only<br/>Site Home Page View Only<br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return TopologyAPIRefreshTopologyByVersionHeaderRequest
+	*/
+	RefreshTopologyByVersionHeader(ctx context.Context, omadacId string, siteId string) TopologyAPIRefreshTopologyByVersionHeaderRequest
+
+	// RefreshTopologyByVersionHeaderExecute executes the request
+	//  @return OperationResponse
+	RefreshTopologyByVersionHeaderExecute(r TopologyAPIRefreshTopologyByVersionHeaderRequest) (*OperationResponse, *http.Response, error)
 
 	/*
 	SetTopologyNode Set site topology top node
 
-	Set topology top node of the site with the given omadacId, siteId and rootNode. Only three types could be set when there is no gateway：switch、olt and other. Otherwise, this method is invalid<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager Modify<br/>Site Home Modify<br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Set topology top node of the site with the given omadacId, siteId and rootNode. Only three types could be set when there is no gateway：switch、OLT and other. Otherwise, this method is invalid<br/><br/>The interface requires one of the permissions: <br/>Site Map Page Modify<br/>Site Home Page Modify<br/>Site Dashboard Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return TopologyAPISetTopologyNodeRequest
+
+	Deprecated
 	*/
 	SetTopologyNode(ctx context.Context, omadacId string, siteId string) TopologyAPISetTopologyNodeRequest
 
 	// SetTopologyNodeExecute executes the request
 	//  @return OperationResponse
+	// Deprecated
 	SetTopologyNodeExecute(r TopologyAPISetTopologyNodeRequest) (*OperationResponse, *http.Response, error)
+
+	/*
+	SetTopologyNodeByVersionHeader Set site topology top node V2
+
+	<br/><br/>The interface requires one of the permissions: <br/>Site Map Page Modify<br/>Site Home Page Modify<br/>Site Dashboard Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return TopologyAPISetTopologyNodeByVersionHeaderRequest
+	*/
+	SetTopologyNodeByVersionHeader(ctx context.Context, omadacId string, siteId string) TopologyAPISetTopologyNodeByVersionHeaderRequest
+
+	// SetTopologyNodeByVersionHeaderExecute executes the request
+	//  @return OperationResponse
+	SetTopologyNodeByVersionHeaderExecute(r TopologyAPISetTopologyNodeByVersionHeaderRequest) (*OperationResponse, *http.Response, error)
 }
 
 // TopologyAPIService TopologyAPI service
@@ -364,19 +698,21 @@ type TopologyAPIGetAvailableNetworksRequest struct {
 	siteId string
 }
 
-func (r TopologyAPIGetAvailableNetworksRequest) Execute() (*OperationResponseTopologyAvailableNetworkAndSSID, *http.Response, error) {
+func (r TopologyAPIGetAvailableNetworksRequest) Execute() (*OperationResponseTopologyAvailableNetworkAndSsid, *http.Response, error) {
 	return r.ApiService.GetAvailableNetworksExecute(r)
 }
 
 /*
 GetAvailableNetworks Get available network
 
-Get available wired and wireless network with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Get available wired and wireless network with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Map Page View Only<br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return TopologyAPIGetAvailableNetworksRequest
+
+Deprecated
 */
 func (a *TopologyAPIService) GetAvailableNetworks(ctx context.Context, omadacId string, siteId string) TopologyAPIGetAvailableNetworksRequest {
 	return TopologyAPIGetAvailableNetworksRequest{
@@ -388,13 +724,14 @@ func (a *TopologyAPIService) GetAvailableNetworks(ctx context.Context, omadacId 
 }
 
 // Execute executes the request
-//  @return OperationResponseTopologyAvailableNetworkAndSSID
-func (a *TopologyAPIService) GetAvailableNetworksExecute(r TopologyAPIGetAvailableNetworksRequest) (*OperationResponseTopologyAvailableNetworkAndSSID, *http.Response, error) {
+//  @return OperationResponseTopologyAvailableNetworkAndSsid
+// Deprecated
+func (a *TopologyAPIService) GetAvailableNetworksExecute(r TopologyAPIGetAvailableNetworksRequest) (*OperationResponseTopologyAvailableNetworkAndSsid, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponseTopologyAvailableNetworkAndSSID
+		localVarReturnValue  *OperationResponseTopologyAvailableNetworkAndSsid
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TopologyAPIService.GetAvailableNetworks")
@@ -478,6 +815,138 @@ func (a *TopologyAPIService) GetAvailableNetworksExecute(r TopologyAPIGetAvailab
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type TopologyAPIGetAvailableNetworksByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService TopologyAPI
+	omadacId string
+	siteId string
+	apiVersion *string
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r TopologyAPIGetAvailableNetworksByVersionHeaderRequest) ApiVersion(apiVersion string) TopologyAPIGetAvailableNetworksByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r TopologyAPIGetAvailableNetworksByVersionHeaderRequest) Execute() (*OperationResponseTopologyAvailableNetworkAndSsid, *http.Response, error) {
+	return r.ApiService.GetAvailableNetworksByVersionHeaderExecute(r)
+}
+
+/*
+GetAvailableNetworksByVersionHeader Get available network V2
+
+<br/><br/>The interface requires one of the permissions: <br/>Site Map Page View Only<br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return TopologyAPIGetAvailableNetworksByVersionHeaderRequest
+*/
+func (a *TopologyAPIService) GetAvailableNetworksByVersionHeader(ctx context.Context, omadacId string, siteId string) TopologyAPIGetAvailableNetworksByVersionHeaderRequest {
+	return TopologyAPIGetAvailableNetworksByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseTopologyAvailableNetworkAndSsid
+func (a *TopologyAPIService) GetAvailableNetworksByVersionHeaderExecute(r TopologyAPIGetAvailableNetworksByVersionHeaderRequest) (*OperationResponseTopologyAvailableNetworkAndSsid, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseTopologyAvailableNetworkAndSsid
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TopologyAPIService.GetAvailableNetworksByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/topology/available-network"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type TopologyAPIGetAvailableVlansRequest struct {
 	ctx context.Context
 	ApiService TopologyAPI
@@ -485,19 +954,21 @@ type TopologyAPIGetAvailableVlansRequest struct {
 	siteId string
 }
 
-func (r TopologyAPIGetAvailableVlansRequest) Execute() (*OperationResponseTopologyAvailableNetworkAndSSID, *http.Response, error) {
+func (r TopologyAPIGetAvailableVlansRequest) Execute() (*OperationResponseTopologyAvailableNetworkAndSsid, *http.Response, error) {
 	return r.ApiService.GetAvailableVlansExecute(r)
 }
 
 /*
 GetAvailableVlans Get available vlans
 
-Get available wired network with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Get available wired network with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Map Page View Only<br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return TopologyAPIGetAvailableVlansRequest
+
+Deprecated
 */
 func (a *TopologyAPIService) GetAvailableVlans(ctx context.Context, omadacId string, siteId string) TopologyAPIGetAvailableVlansRequest {
 	return TopologyAPIGetAvailableVlansRequest{
@@ -509,13 +980,14 @@ func (a *TopologyAPIService) GetAvailableVlans(ctx context.Context, omadacId str
 }
 
 // Execute executes the request
-//  @return OperationResponseTopologyAvailableNetworkAndSSID
-func (a *TopologyAPIService) GetAvailableVlansExecute(r TopologyAPIGetAvailableVlansRequest) (*OperationResponseTopologyAvailableNetworkAndSSID, *http.Response, error) {
+//  @return OperationResponseTopologyAvailableNetworkAndSsid
+// Deprecated
+func (a *TopologyAPIService) GetAvailableVlansExecute(r TopologyAPIGetAvailableVlansRequest) (*OperationResponseTopologyAvailableNetworkAndSsid, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponseTopologyAvailableNetworkAndSSID
+		localVarReturnValue  *OperationResponseTopologyAvailableNetworkAndSsid
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TopologyAPIService.GetAvailableVlans")
@@ -599,6 +1071,138 @@ func (a *TopologyAPIService) GetAvailableVlansExecute(r TopologyAPIGetAvailableV
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type TopologyAPIGetAvailableVlansByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService TopologyAPI
+	omadacId string
+	siteId string
+	apiVersion *string
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r TopologyAPIGetAvailableVlansByVersionHeaderRequest) ApiVersion(apiVersion string) TopologyAPIGetAvailableVlansByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r TopologyAPIGetAvailableVlansByVersionHeaderRequest) Execute() (*OperationResponseTopologyAvailableNetworkAndSsid, *http.Response, error) {
+	return r.ApiService.GetAvailableVlansByVersionHeaderExecute(r)
+}
+
+/*
+GetAvailableVlansByVersionHeader Get available VLANs V2
+
+<br/><br/>The interface requires one of the permissions: <br/>Site Map Page View Only<br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return TopologyAPIGetAvailableVlansByVersionHeaderRequest
+*/
+func (a *TopologyAPIService) GetAvailableVlansByVersionHeader(ctx context.Context, omadacId string, siteId string) TopologyAPIGetAvailableVlansByVersionHeaderRequest {
+	return TopologyAPIGetAvailableVlansByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseTopologyAvailableNetworkAndSsid
+func (a *TopologyAPIService) GetAvailableVlansByVersionHeaderExecute(r TopologyAPIGetAvailableVlansByVersionHeaderRequest) (*OperationResponseTopologyAvailableNetworkAndSsid, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseTopologyAvailableNetworkAndSsid
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TopologyAPIService.GetAvailableVlansByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/topology/available-vlans"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type TopologyAPIGetDeviceLinkTopologyRequest struct {
 	ctx context.Context
 	ApiService TopologyAPI
@@ -614,13 +1218,15 @@ func (r TopologyAPIGetDeviceLinkTopologyRequest) Execute() (*OperationResponseLi
 /*
 GetDeviceLinkTopology Get Device Link Topology
 
-Get link topology of the device with the given omadacId, siteId and deviceMac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Get link topology of the device with the given omadacId, siteId and deviceMac.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
  @return TopologyAPIGetDeviceLinkTopologyRequest
+
+Deprecated
 */
 func (a *TopologyAPIService) GetDeviceLinkTopology(ctx context.Context, omadacId string, siteId string, deviceMac string) TopologyAPIGetDeviceLinkTopologyRequest {
 	return TopologyAPIGetDeviceLinkTopologyRequest{
@@ -634,6 +1240,7 @@ func (a *TopologyAPIService) GetDeviceLinkTopology(ctx context.Context, omadacId
 
 // Execute executes the request
 //  @return OperationResponseListTopologyV3OpenApiNodeVO
+// Deprecated
 func (a *TopologyAPIService) GetDeviceLinkTopologyExecute(r TopologyAPIGetDeviceLinkTopologyRequest) (*OperationResponseListTopologyV3OpenApiNodeVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -724,6 +1331,142 @@ func (a *TopologyAPIService) GetDeviceLinkTopologyExecute(r TopologyAPIGetDevice
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type TopologyAPIGetDeviceLinkTopologyByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService TopologyAPI
+	omadacId string
+	siteId string
+	deviceMac string
+	apiVersion *string
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r TopologyAPIGetDeviceLinkTopologyByVersionHeaderRequest) ApiVersion(apiVersion string) TopologyAPIGetDeviceLinkTopologyByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r TopologyAPIGetDeviceLinkTopologyByVersionHeaderRequest) Execute() (*OperationResponseListTopologyV3OpenApiNodeVO, *http.Response, error) {
+	return r.ApiService.GetDeviceLinkTopologyByVersionHeaderExecute(r)
+}
+
+/*
+GetDeviceLinkTopologyByVersionHeader Get device link topology V2
+
+<br/><br/>The interface requires one of the permissions: <br/>Site Map Page View Only<br/>Site Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @return TopologyAPIGetDeviceLinkTopologyByVersionHeaderRequest
+*/
+func (a *TopologyAPIService) GetDeviceLinkTopologyByVersionHeader(ctx context.Context, omadacId string, siteId string, deviceMac string) TopologyAPIGetDeviceLinkTopologyByVersionHeaderRequest {
+	return TopologyAPIGetDeviceLinkTopologyByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		deviceMac: deviceMac,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseListTopologyV3OpenApiNodeVO
+func (a *TopologyAPIService) GetDeviceLinkTopologyByVersionHeaderExecute(r TopologyAPIGetDeviceLinkTopologyByVersionHeaderRequest) (*OperationResponseListTopologyV3OpenApiNodeVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseListTopologyV3OpenApiNodeVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TopologyAPIService.GetDeviceLinkTopologyByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/devices/{deviceMac}/device-link-topology"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"deviceMac"+"}", url.PathEscape(parameterValueToString(r.deviceMac, "deviceMac")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type TopologyAPIGetDevicesOfSsidRequest struct {
 	ctx context.Context
 	ApiService TopologyAPI
@@ -739,13 +1482,15 @@ func (r TopologyAPIGetDevicesOfSsidRequest) Execute() (*OperationResponseListStr
 /*
 GetDevicesOfSsid Search Devices of Ssid in Topology
 
-Search for devices of ssid in topology with given omadacId and siteId by ssidId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Dashboard Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Search for devices of ssid in topology with given omadacId and siteId by ssidId.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Dashboard Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param ssidId SSID ID
  @return TopologyAPIGetDevicesOfSsidRequest
+
+Deprecated
 */
 func (a *TopologyAPIService) GetDevicesOfSsid(ctx context.Context, omadacId string, siteId string, ssidId string) TopologyAPIGetDevicesOfSsidRequest {
 	return TopologyAPIGetDevicesOfSsidRequest{
@@ -759,6 +1504,7 @@ func (a *TopologyAPIService) GetDevicesOfSsid(ctx context.Context, omadacId stri
 
 // Execute executes the request
 //  @return OperationResponseListString
+// Deprecated
 func (a *TopologyAPIService) GetDevicesOfSsidExecute(r TopologyAPIGetDevicesOfSsidRequest) (*OperationResponseListString, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -849,6 +1595,142 @@ func (a *TopologyAPIService) GetDevicesOfSsidExecute(r TopologyAPIGetDevicesOfSs
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type TopologyAPIGetDevicesOfSsidByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService TopologyAPI
+	omadacId string
+	siteId string
+	ssidId string
+	apiVersion *string
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r TopologyAPIGetDevicesOfSsidByVersionHeaderRequest) ApiVersion(apiVersion string) TopologyAPIGetDevicesOfSsidByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r TopologyAPIGetDevicesOfSsidByVersionHeaderRequest) Execute() (*OperationResponseListString, *http.Response, error) {
+	return r.ApiService.GetDevicesOfSsidByVersionHeaderExecute(r)
+}
+
+/*
+GetDevicesOfSsidByVersionHeader Search devices of SSID in topology V2
+
+<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Dashboard Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param ssidId SSID ID
+ @return TopologyAPIGetDevicesOfSsidByVersionHeaderRequest
+*/
+func (a *TopologyAPIService) GetDevicesOfSsidByVersionHeader(ctx context.Context, omadacId string, siteId string, ssidId string) TopologyAPIGetDevicesOfSsidByVersionHeaderRequest {
+	return TopologyAPIGetDevicesOfSsidByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		ssidId: ssidId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseListString
+func (a *TopologyAPIService) GetDevicesOfSsidByVersionHeaderExecute(r TopologyAPIGetDevicesOfSsidByVersionHeaderRequest) (*OperationResponseListString, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseListString
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TopologyAPIService.GetDevicesOfSsidByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/topology/ssids/{ssidId}/devices"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"ssidId"+"}", url.PathEscape(parameterValueToString(r.ssidId, "ssidId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type TopologyAPIGetDevicesOfVlanRequest struct {
 	ctx context.Context
 	ApiService TopologyAPI
@@ -865,14 +1747,16 @@ func (r TopologyAPIGetDevicesOfVlanRequest) Execute() (*OperationResponseListStr
 /*
 GetDevicesOfVlan Search Devices of Vlan in Topology
 
-Search for devices of vlan in topology with given omadacId and siteId by networkId and vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Search for devices of vlan in topology with given omadacId and siteId by networkId and vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only<br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param networkId networkId
- @param vlan vlan
+ @param networkId Network ID
+ @param vlan VLAN ID
  @return TopologyAPIGetDevicesOfVlanRequest
+
+Deprecated
 */
 func (a *TopologyAPIService) GetDevicesOfVlan(ctx context.Context, omadacId string, siteId string, networkId string, vlan string) TopologyAPIGetDevicesOfVlanRequest {
 	return TopologyAPIGetDevicesOfVlanRequest{
@@ -887,6 +1771,7 @@ func (a *TopologyAPIService) GetDevicesOfVlan(ctx context.Context, omadacId stri
 
 // Execute executes the request
 //  @return OperationResponseListString
+// Deprecated
 func (a *TopologyAPIService) GetDevicesOfVlanExecute(r TopologyAPIGetDevicesOfVlanRequest) (*OperationResponseListString, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -978,6 +1863,146 @@ func (a *TopologyAPIService) GetDevicesOfVlanExecute(r TopologyAPIGetDevicesOfVl
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type TopologyAPIGetDevicesOfVlanByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService TopologyAPI
+	omadacId string
+	siteId string
+	networkId string
+	vlan string
+	apiVersion *string
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r TopologyAPIGetDevicesOfVlanByVersionHeaderRequest) ApiVersion(apiVersion string) TopologyAPIGetDevicesOfVlanByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r TopologyAPIGetDevicesOfVlanByVersionHeaderRequest) Execute() (*OperationResponseListString, *http.Response, error) {
+	return r.ApiService.GetDevicesOfVlanByVersionHeaderExecute(r)
+}
+
+/*
+GetDevicesOfVlanByVersionHeader Search devices of VLAN in topology V2
+
+<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Dashboard Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param networkId Network ID
+ @param vlan VLAN ID
+ @return TopologyAPIGetDevicesOfVlanByVersionHeaderRequest
+*/
+func (a *TopologyAPIService) GetDevicesOfVlanByVersionHeader(ctx context.Context, omadacId string, siteId string, networkId string, vlan string) TopologyAPIGetDevicesOfVlanByVersionHeaderRequest {
+	return TopologyAPIGetDevicesOfVlanByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		networkId: networkId,
+		vlan: vlan,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseListString
+func (a *TopologyAPIService) GetDevicesOfVlanByVersionHeaderExecute(r TopologyAPIGetDevicesOfVlanByVersionHeaderRequest) (*OperationResponseListString, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseListString
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TopologyAPIService.GetDevicesOfVlanByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/topology/{networkId}/vlan/{vlan}/devices"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"networkId"+"}", url.PathEscape(parameterValueToString(r.networkId, "networkId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"vlan"+"}", url.PathEscape(parameterValueToString(r.vlan, "vlan")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type TopologyAPIGetFilterDevicesOfSsidRequest struct {
 	ctx context.Context
 	ApiService TopologyAPI
@@ -993,13 +2018,15 @@ func (r TopologyAPIGetFilterDevicesOfSsidRequest) Execute() (*OperationResponseT
 /*
 GetFilterDevicesOfSsid Filter Devices of Ssid in Topology
 
-Filter devices of ssid in topology with given omadacId and siteId by ssidId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Dashboard Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Filter devices of ssid in topology with given omadacId and siteId by ssidId.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Dashboard Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param ssidId SSID ID
  @return TopologyAPIGetFilterDevicesOfSsidRequest
+
+Deprecated
 */
 func (a *TopologyAPIService) GetFilterDevicesOfSsid(ctx context.Context, omadacId string, siteId string, ssidId string) TopologyAPIGetFilterDevicesOfSsidRequest {
 	return TopologyAPIGetFilterDevicesOfSsidRequest{
@@ -1013,6 +2040,7 @@ func (a *TopologyAPIService) GetFilterDevicesOfSsid(ctx context.Context, omadacI
 
 // Execute executes the request
 //  @return OperationResponseTopologyFilterDevicesVO
+// Deprecated
 func (a *TopologyAPIService) GetFilterDevicesOfSsidExecute(r TopologyAPIGetFilterDevicesOfSsidRequest) (*OperationResponseTopologyFilterDevicesVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -1119,14 +2147,16 @@ func (r TopologyAPIGetFilterDevicesOfVlanRequest) Execute() (*OperationResponseT
 /*
 GetFilterDevicesOfVlan Filter Devices of Vlan in Topology
 
-Filter devices of vlan in topology with given omadacId and siteId by networkId and vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Filter devices of vlan in topology with given omadacId and siteId by networkId and vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only<br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param networkId networkId
- @param vlan vlan
+ @param networkId Network ID
+ @param vlan VLAN ID
  @return TopologyAPIGetFilterDevicesOfVlanRequest
+
+Deprecated
 */
 func (a *TopologyAPIService) GetFilterDevicesOfVlan(ctx context.Context, omadacId string, siteId string, networkId string, vlan string) TopologyAPIGetFilterDevicesOfVlanRequest {
 	return TopologyAPIGetFilterDevicesOfVlanRequest{
@@ -1141,6 +2171,7 @@ func (a *TopologyAPIService) GetFilterDevicesOfVlan(ctx context.Context, omadacI
 
 // Execute executes the request
 //  @return OperationResponseTopologyFilterDevicesVO
+// Deprecated
 func (a *TopologyAPIService) GetFilterDevicesOfVlanExecute(r TopologyAPIGetFilterDevicesOfVlanRequest) (*OperationResponseTopologyFilterDevicesVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -1237,42 +2268,44 @@ type TopologyAPIGetGridAvailableSsidsRequest struct {
 	ApiService TopologyAPI
 	omadacId string
 	siteId string
+	searchKey *string
 	page *int32
 	pageSize *int32
-	searchKey *string
 }
 
-// Start page number. Start from 1.
-func (r TopologyAPIGetGridAvailableSsidsRequest) Page(page int32) TopologyAPIGetGridAvailableSsidsRequest {
-	r.page = &page
-	return r
-}
-
-// Number of entries per page. It should be within the range of 1–1000.
-func (r TopologyAPIGetGridAvailableSsidsRequest) PageSize(pageSize int32) TopologyAPIGetGridAvailableSsidsRequest {
-	r.pageSize = &pageSize
-	return r
-}
-
-// Fuzzy query parameters, support field 
+// Fuzzy query parameters, support field name
 func (r TopologyAPIGetGridAvailableSsidsRequest) SearchKey(searchKey string) TopologyAPIGetGridAvailableSsidsRequest {
 	r.searchKey = &searchKey
 	return r
 }
 
-func (r TopologyAPIGetGridAvailableSsidsRequest) Execute() (*OperationResponseTopologyAvailableNetworkAndSSID, *http.Response, error) {
+// Start page number. Start from 1. Defaults to 1.
+func (r TopologyAPIGetGridAvailableSsidsRequest) Page(page int32) TopologyAPIGetGridAvailableSsidsRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
+func (r TopologyAPIGetGridAvailableSsidsRequest) PageSize(pageSize int32) TopologyAPIGetGridAvailableSsidsRequest {
+	r.pageSize = &pageSize
+	return r
+}
+
+func (r TopologyAPIGetGridAvailableSsidsRequest) Execute() (*OperationResponseGridVOTopologySSID, *http.Response, error) {
 	return r.ApiService.GetGridAvailableSsidsExecute(r)
 }
 
 /*
 GetGridAvailableSsids Get available ssids
 
-Get available wireless network with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Get available wireless network with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Map Page View Only<br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return TopologyAPIGetGridAvailableSsidsRequest
+
+Deprecated
 */
 func (a *TopologyAPIService) GetGridAvailableSsids(ctx context.Context, omadacId string, siteId string) TopologyAPIGetGridAvailableSsidsRequest {
 	return TopologyAPIGetGridAvailableSsidsRequest{
@@ -1284,13 +2317,14 @@ func (a *TopologyAPIService) GetGridAvailableSsids(ctx context.Context, omadacId
 }
 
 // Execute executes the request
-//  @return OperationResponseTopologyAvailableNetworkAndSSID
-func (a *TopologyAPIService) GetGridAvailableSsidsExecute(r TopologyAPIGetGridAvailableSsidsRequest) (*OperationResponseTopologyAvailableNetworkAndSSID, *http.Response, error) {
+//  @return OperationResponseGridVOTopologySSID
+// Deprecated
+func (a *TopologyAPIService) GetGridAvailableSsidsExecute(r TopologyAPIGetGridAvailableSsidsRequest) (*OperationResponseGridVOTopologySSID, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponseTopologyAvailableNetworkAndSSID
+		localVarReturnValue  *OperationResponseGridVOTopologySSID
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TopologyAPIService.GetGridAvailableSsids")
@@ -1305,18 +2339,24 @@ func (a *TopologyAPIService) GetGridAvailableSsidsExecute(r TopologyAPIGetGridAv
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 	if r.searchKey == nil {
 		return localVarReturnValue, nil, reportError("searchKey is required and must be specified")
 	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	parameterAddToHeaderOrQuery(localVarQueryParams, "searchKey", r.searchKey, "form", "")
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -1386,31 +2426,202 @@ func (a *TopologyAPIService) GetGridAvailableSsidsExecute(r TopologyAPIGetGridAv
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type TopologyAPIGetGridAvailableSsidsByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService TopologyAPI
+	omadacId string
+	siteId string
+	searchKey *string
+	apiVersion *string
+	page *int32
+	pageSize *int32
+}
+
+// Fuzzy query parameters, support field name
+func (r TopologyAPIGetGridAvailableSsidsByVersionHeaderRequest) SearchKey(searchKey string) TopologyAPIGetGridAvailableSsidsByVersionHeaderRequest {
+	r.searchKey = &searchKey
+	return r
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r TopologyAPIGetGridAvailableSsidsByVersionHeaderRequest) ApiVersion(apiVersion string) TopologyAPIGetGridAvailableSsidsByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r TopologyAPIGetGridAvailableSsidsByVersionHeaderRequest) Page(page int32) TopologyAPIGetGridAvailableSsidsByVersionHeaderRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
+func (r TopologyAPIGetGridAvailableSsidsByVersionHeaderRequest) PageSize(pageSize int32) TopologyAPIGetGridAvailableSsidsByVersionHeaderRequest {
+	r.pageSize = &pageSize
+	return r
+}
+
+func (r TopologyAPIGetGridAvailableSsidsByVersionHeaderRequest) Execute() (*OperationResponseGridVOTopologySSID, *http.Response, error) {
+	return r.ApiService.GetGridAvailableSsidsByVersionHeaderExecute(r)
+}
+
+/*
+GetGridAvailableSsidsByVersionHeader Get available SSIDs V2
+
+<br/><br/>The interface requires one of the permissions: <br/>Site Map Page View Only<br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return TopologyAPIGetGridAvailableSsidsByVersionHeaderRequest
+*/
+func (a *TopologyAPIService) GetGridAvailableSsidsByVersionHeader(ctx context.Context, omadacId string, siteId string) TopologyAPIGetGridAvailableSsidsByVersionHeaderRequest {
+	return TopologyAPIGetGridAvailableSsidsByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseGridVOTopologySSID
+func (a *TopologyAPIService) GetGridAvailableSsidsByVersionHeaderExecute(r TopologyAPIGetGridAvailableSsidsByVersionHeaderRequest) (*OperationResponseGridVOTopologySSID, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseGridVOTopologySSID
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TopologyAPIService.GetGridAvailableSsidsByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/topology/available-ssids"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.searchKey == nil {
+		return localVarReturnValue, nil, reportError("searchKey is required and must be specified")
+	}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	parameterAddToHeaderOrQuery(localVarQueryParams, "searchKey", r.searchKey, "form", "")
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type TopologyAPIGetGridDeviceClientRequest struct {
 	ctx context.Context
 	ApiService TopologyAPI
 	omadacId string
 	siteId string
+	searchKey *string
 	page *int32
 	pageSize *int32
-	searchKey *string
-}
-
-// Start page number. Start from 1.
-func (r TopologyAPIGetGridDeviceClientRequest) Page(page int32) TopologyAPIGetGridDeviceClientRequest {
-	r.page = &page
-	return r
-}
-
-// Number of entries per page. It should be within the range of 1–1000.
-func (r TopologyAPIGetGridDeviceClientRequest) PageSize(pageSize int32) TopologyAPIGetGridDeviceClientRequest {
-	r.pageSize = &pageSize
-	return r
 }
 
 // Fuzzy query parameters, support field 
 func (r TopologyAPIGetGridDeviceClientRequest) SearchKey(searchKey string) TopologyAPIGetGridDeviceClientRequest {
 	r.searchKey = &searchKey
+	return r
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r TopologyAPIGetGridDeviceClientRequest) Page(page int32) TopologyAPIGetGridDeviceClientRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
+func (r TopologyAPIGetGridDeviceClientRequest) PageSize(pageSize int32) TopologyAPIGetGridDeviceClientRequest {
+	r.pageSize = &pageSize
 	return r
 }
 
@@ -1421,12 +2632,14 @@ func (r TopologyAPIGetGridDeviceClientRequest) Execute() (*OperationResponseGrid
 /*
 GetGridDeviceClient Search Device or Client in Topology
 
-Search for devices or clients in topology with given omadacId and siteId by mac and name.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Search for devices or clients in topology with given omadacId and siteId by mac and name.<br/><br/>The interface requires one of the permissions: <br/>Site Map Page View Only<br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return TopologyAPIGetGridDeviceClientRequest
+
+Deprecated
 */
 func (a *TopologyAPIService) GetGridDeviceClient(ctx context.Context, omadacId string, siteId string) TopologyAPIGetGridDeviceClientRequest {
 	return TopologyAPIGetGridDeviceClientRequest{
@@ -1439,6 +2652,7 @@ func (a *TopologyAPIService) GetGridDeviceClient(ctx context.Context, omadacId s
 
 // Execute executes the request
 //  @return OperationResponseGridVOTopologyDeviceClient
+// Deprecated
 func (a *TopologyAPIService) GetGridDeviceClientExecute(r TopologyAPIGetGridDeviceClientRequest) (*OperationResponseGridVOTopologyDeviceClient, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -1459,18 +2673,24 @@ func (a *TopologyAPIService) GetGridDeviceClientExecute(r TopologyAPIGetGridDevi
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 	if r.searchKey == nil {
 		return localVarReturnValue, nil, reportError("searchKey is required and must be specified")
 	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	parameterAddToHeaderOrQuery(localVarQueryParams, "searchKey", r.searchKey, "form", "")
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -1489,6 +2709,177 @@ func (a *TopologyAPIService) GetGridDeviceClientExecute(r TopologyAPIGetGridDevi
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type TopologyAPIGetGridDeviceClientByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService TopologyAPI
+	omadacId string
+	siteId string
+	searchKey *string
+	apiVersion *string
+	page *int32
+	pageSize *int32
+}
+
+// Fuzzy query parameters, support field 
+func (r TopologyAPIGetGridDeviceClientByVersionHeaderRequest) SearchKey(searchKey string) TopologyAPIGetGridDeviceClientByVersionHeaderRequest {
+	r.searchKey = &searchKey
+	return r
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r TopologyAPIGetGridDeviceClientByVersionHeaderRequest) ApiVersion(apiVersion string) TopologyAPIGetGridDeviceClientByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r TopologyAPIGetGridDeviceClientByVersionHeaderRequest) Page(page int32) TopologyAPIGetGridDeviceClientByVersionHeaderRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
+func (r TopologyAPIGetGridDeviceClientByVersionHeaderRequest) PageSize(pageSize int32) TopologyAPIGetGridDeviceClientByVersionHeaderRequest {
+	r.pageSize = &pageSize
+	return r
+}
+
+func (r TopologyAPIGetGridDeviceClientByVersionHeaderRequest) Execute() (*OperationResponseGridVOTopologyDeviceClient, *http.Response, error) {
+	return r.ApiService.GetGridDeviceClientByVersionHeaderExecute(r)
+}
+
+/*
+GetGridDeviceClientByVersionHeader Search device or client in topology V2
+
+<br/><br/>The interface requires one of the permissions: <br/>Site Map Page View Only<br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return TopologyAPIGetGridDeviceClientByVersionHeaderRequest
+*/
+func (a *TopologyAPIService) GetGridDeviceClientByVersionHeader(ctx context.Context, omadacId string, siteId string) TopologyAPIGetGridDeviceClientByVersionHeaderRequest {
+	return TopologyAPIGetGridDeviceClientByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseGridVOTopologyDeviceClient
+func (a *TopologyAPIService) GetGridDeviceClientByVersionHeaderExecute(r TopologyAPIGetGridDeviceClientByVersionHeaderRequest) (*OperationResponseGridVOTopologyDeviceClient, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseGridVOTopologyDeviceClient
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TopologyAPIService.GetGridDeviceClientByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/topology/search-device-client"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.searchKey == nil {
+		return localVarReturnValue, nil, reportError("searchKey is required and must be specified")
+	}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	parameterAddToHeaderOrQuery(localVarQueryParams, "searchKey", r.searchKey, "form", "")
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -1554,12 +2945,14 @@ func (r TopologyAPIGetIsolatedAndPreConfigDevicesRequest) Execute() (*OperationR
 /*
 GetIsolatedAndPreConfigDevices Get isolated and preconfigured devices
 
-Get devices whose status is isolated or pre config with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Dashboard Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Get devices whose status is isolated or pre config with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Map Page View Only<br/>Site Dashboard Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return TopologyAPIGetIsolatedAndPreConfigDevicesRequest
+
+Deprecated
 */
 func (a *TopologyAPIService) GetIsolatedAndPreConfigDevices(ctx context.Context, omadacId string, siteId string) TopologyAPIGetIsolatedAndPreConfigDevicesRequest {
 	return TopologyAPIGetIsolatedAndPreConfigDevicesRequest{
@@ -1572,6 +2965,7 @@ func (a *TopologyAPIService) GetIsolatedAndPreConfigDevices(ctx context.Context,
 
 // Execute executes the request
 //  @return OperationResponseTopologyIsolatedAndPreConfigDevice
+// Deprecated
 func (a *TopologyAPIService) GetIsolatedAndPreConfigDevicesExecute(r TopologyAPIGetIsolatedAndPreConfigDevicesRequest) (*OperationResponseTopologyIsolatedAndPreConfigDevice, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -1661,66 +3055,68 @@ func (a *TopologyAPIService) GetIsolatedAndPreConfigDevicesExecute(r TopologyAPI
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type TopologyAPIGetMspDeviceLinkTopologyRequest struct {
+type TopologyAPIGetIsolatedAndPreConfigDevicesByVersionHeaderRequest struct {
 	ctx context.Context
 	ApiService TopologyAPI
-	mspId string
-	customerId string
+	omadacId string
 	siteId string
-	deviceMac string
+	apiVersion *string
 }
 
-func (r TopologyAPIGetMspDeviceLinkTopologyRequest) Execute() (*OperationResponseListTopologyV3OpenApiNodeVO, *http.Response, error) {
-	return r.ApiService.GetMspDeviceLinkTopologyExecute(r)
+// API version. Must be set to v2 for this endpoint.
+func (r TopologyAPIGetIsolatedAndPreConfigDevicesByVersionHeaderRequest) ApiVersion(apiVersion string) TopologyAPIGetIsolatedAndPreConfigDevicesByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r TopologyAPIGetIsolatedAndPreConfigDevicesByVersionHeaderRequest) Execute() (*OperationResponseTopologyIsolatedAndPreConfigDevice, *http.Response, error) {
+	return r.ApiService.GetIsolatedAndPreConfigDevicesByVersionHeaderExecute(r)
 }
 
 /*
-GetMspDeviceLinkTopology Get Msp Device Link Topology
+GetIsolatedAndPreConfigDevicesByVersionHeader Get isolated and preconfigured devices V2
 
-Get msp link topology of the device with the given mspId, siteId and deviceMac.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+<br/><br/>The interface requires one of the permissions: <br/>Site Map Page View Only<br/>Site Dashboard Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param mspId MSP ID
- @param customerId Customer ID
+ @param omadacId Omada ID
  @param siteId Site ID
- @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
- @return TopologyAPIGetMspDeviceLinkTopologyRequest
+ @return TopologyAPIGetIsolatedAndPreConfigDevicesByVersionHeaderRequest
 */
-func (a *TopologyAPIService) GetMspDeviceLinkTopology(ctx context.Context, mspId string, customerId string, siteId string, deviceMac string) TopologyAPIGetMspDeviceLinkTopologyRequest {
-	return TopologyAPIGetMspDeviceLinkTopologyRequest{
+func (a *TopologyAPIService) GetIsolatedAndPreConfigDevicesByVersionHeader(ctx context.Context, omadacId string, siteId string) TopologyAPIGetIsolatedAndPreConfigDevicesByVersionHeaderRequest {
+	return TopologyAPIGetIsolatedAndPreConfigDevicesByVersionHeaderRequest{
 		ApiService: a,
 		ctx: ctx,
-		mspId: mspId,
-		customerId: customerId,
+		omadacId: omadacId,
 		siteId: siteId,
-		deviceMac: deviceMac,
 	}
 }
 
 // Execute executes the request
-//  @return OperationResponseListTopologyV3OpenApiNodeVO
-func (a *TopologyAPIService) GetMspDeviceLinkTopologyExecute(r TopologyAPIGetMspDeviceLinkTopologyRequest) (*OperationResponseListTopologyV3OpenApiNodeVO, *http.Response, error) {
+//  @return OperationResponseTopologyIsolatedAndPreConfigDevice
+func (a *TopologyAPIService) GetIsolatedAndPreConfigDevicesByVersionHeaderExecute(r TopologyAPIGetIsolatedAndPreConfigDevicesByVersionHeaderRequest) (*OperationResponseTopologyIsolatedAndPreConfigDevice, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponseListTopologyV3OpenApiNodeVO
+		localVarReturnValue  *OperationResponseTopologyIsolatedAndPreConfigDevice
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TopologyAPIService.GetMspDeviceLinkTopology")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TopologyAPIService.GetIsolatedAndPreConfigDevicesByVersionHeader")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v2/msp/{mspId}/customers/{customerId}/sites/{siteId}/devices/{deviceMac}/device-link-topology"
-	localVarPath = strings.Replace(localVarPath, "{"+"mspId"+"}", url.PathEscape(parameterValueToString(r.mspId, "mspId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"customerId"+"}", url.PathEscape(parameterValueToString(r.customerId, "customerId")), -1)
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/topology/isolated-and-pre-config"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"deviceMac"+"}", url.PathEscape(parameterValueToString(r.deviceMac, "deviceMac")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
 
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -1739,6 +3135,277 @@ func (a *TopologyAPIService) GetMspDeviceLinkTopologyExecute(r TopologyAPIGetMsp
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type TopologyAPIGetMultiSiteTopologyRequest struct {
+	ctx context.Context
+	ApiService TopologyAPI
+	omadacId string
+	topologyMultiSiteQueryOpenApiVO *TopologyMultiSiteQueryOpenApiVO
+}
+
+func (r TopologyAPIGetMultiSiteTopologyRequest) TopologyMultiSiteQueryOpenApiVO(topologyMultiSiteQueryOpenApiVO TopologyMultiSiteQueryOpenApiVO) TopologyAPIGetMultiSiteTopologyRequest {
+	r.topologyMultiSiteQueryOpenApiVO = &topologyMultiSiteQueryOpenApiVO
+	return r
+}
+
+func (r TopologyAPIGetMultiSiteTopologyRequest) Execute() (*OperationResponseListOperationResponseTopologyOpenApiVO, *http.Response, error) {
+	return r.ApiService.GetMultiSiteTopologyExecute(r)
+}
+
+/*
+GetMultiSiteTopology Get multiple site topology
+
+Get topology of multiple site with the given omadacId and siteIds.<br/><br/>The interface requires one of the permissions: <br/>Site Map Page View Only<br/>Site Home Page View Only<br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @return TopologyAPIGetMultiSiteTopologyRequest
+
+Deprecated
+*/
+func (a *TopologyAPIService) GetMultiSiteTopology(ctx context.Context, omadacId string) TopologyAPIGetMultiSiteTopologyRequest {
+	return TopologyAPIGetMultiSiteTopologyRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseListOperationResponseTopologyOpenApiVO
+// Deprecated
+func (a *TopologyAPIService) GetMultiSiteTopologyExecute(r TopologyAPIGetMultiSiteTopologyRequest) (*OperationResponseListOperationResponseTopologyOpenApiVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseListOperationResponseTopologyOpenApiVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TopologyAPIService.GetMultiSiteTopology")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v2/{omadacId}/topology/batch"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.topologyMultiSiteQueryOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("topologyMultiSiteQueryOpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.topologyMultiSiteQueryOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type TopologyAPIGetMultiSiteTopologyByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService TopologyAPI
+	omadacId string
+	apiVersion *string
+	topologyMultiSiteQueryOpenApiVO *TopologyMultiSiteQueryOpenApiVO
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r TopologyAPIGetMultiSiteTopologyByVersionHeaderRequest) ApiVersion(apiVersion string) TopologyAPIGetMultiSiteTopologyByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r TopologyAPIGetMultiSiteTopologyByVersionHeaderRequest) TopologyMultiSiteQueryOpenApiVO(topologyMultiSiteQueryOpenApiVO TopologyMultiSiteQueryOpenApiVO) TopologyAPIGetMultiSiteTopologyByVersionHeaderRequest {
+	r.topologyMultiSiteQueryOpenApiVO = &topologyMultiSiteQueryOpenApiVO
+	return r
+}
+
+func (r TopologyAPIGetMultiSiteTopologyByVersionHeaderRequest) Execute() (*OperationResponseListOperationResponseTopologyOpenApiVO, *http.Response, error) {
+	return r.ApiService.GetMultiSiteTopologyByVersionHeaderExecute(r)
+}
+
+/*
+GetMultiSiteTopologyByVersionHeader Query multiple site topology V2
+
+<br/><br/>The interface requires one of the permissions: <br/>Site Map Page View Only<br/>Site Home Page View Only<br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @return TopologyAPIGetMultiSiteTopologyByVersionHeaderRequest
+*/
+func (a *TopologyAPIService) GetMultiSiteTopologyByVersionHeader(ctx context.Context, omadacId string) TopologyAPIGetMultiSiteTopologyByVersionHeaderRequest {
+	return TopologyAPIGetMultiSiteTopologyByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseListOperationResponseTopologyOpenApiVO
+func (a *TopologyAPIService) GetMultiSiteTopologyByVersionHeaderExecute(r TopologyAPIGetMultiSiteTopologyByVersionHeaderRequest) (*OperationResponseListOperationResponseTopologyOpenApiVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseListOperationResponseTopologyOpenApiVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TopologyAPIService.GetMultiSiteTopologyByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/topology/batch"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+	if r.topologyMultiSiteQueryOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("topologyMultiSiteQueryOpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	// body params
+	localVarPostBody = r.topologyMultiSiteQueryOpenApiVO
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -1804,12 +3471,14 @@ func (r TopologyAPIGetTopologyRequest) Execute() (*OperationResponseTopologyOpen
 /*
 GetTopology Get site topology
 
-Get topology of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Home View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Get topology of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Map Page View Only<br/>Site Home Page View Only<br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return TopologyAPIGetTopologyRequest
+
+Deprecated
 */
 func (a *TopologyAPIService) GetTopology(ctx context.Context, omadacId string, siteId string) TopologyAPIGetTopologyRequest {
 	return TopologyAPIGetTopologyRequest{
@@ -1822,6 +3491,7 @@ func (a *TopologyAPIService) GetTopology(ctx context.Context, omadacId string, s
 
 // Execute executes the request
 //  @return OperationResponseTopologyOpenApiVO
+// Deprecated
 func (a *TopologyAPIService) GetTopologyExecute(r TopologyAPIGetTopologyRequest) (*OperationResponseTopologyOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -1911,6 +3581,138 @@ func (a *TopologyAPIService) GetTopologyExecute(r TopologyAPIGetTopologyRequest)
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type TopologyAPIGetTopologyByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService TopologyAPI
+	omadacId string
+	siteId string
+	apiVersion *string
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r TopologyAPIGetTopologyByVersionHeaderRequest) ApiVersion(apiVersion string) TopologyAPIGetTopologyByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r TopologyAPIGetTopologyByVersionHeaderRequest) Execute() (*OperationResponseTopologyOpenApiVO, *http.Response, error) {
+	return r.ApiService.GetTopologyByVersionHeaderExecute(r)
+}
+
+/*
+GetTopologyByVersionHeader Get site topology V2
+
+Get topology of the site with the given omadacId and siteId. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Map Page View Only<br/>Site Home Page View Only<br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return TopologyAPIGetTopologyByVersionHeaderRequest
+*/
+func (a *TopologyAPIService) GetTopologyByVersionHeader(ctx context.Context, omadacId string, siteId string) TopologyAPIGetTopologyByVersionHeaderRequest {
+	return TopologyAPIGetTopologyByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseTopologyOpenApiVO
+func (a *TopologyAPIService) GetTopologyByVersionHeaderExecute(r TopologyAPIGetTopologyByVersionHeaderRequest) (*OperationResponseTopologyOpenApiVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseTopologyOpenApiVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TopologyAPIService.GetTopologyByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/topology"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type TopologyAPIGetTopologyClientsRequest struct {
 	ctx context.Context
 	ApiService TopologyAPI
@@ -1926,13 +3728,15 @@ func (r TopologyAPIGetTopologyClientsRequest) Execute() (*OperationResponseListT
 /*
 GetTopologyClients Get the clients
 
-Get the clients in topology of the device with the given omadacId , siteId and device Mac.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Home View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Get the clients in topology of the device with the given omadacId , siteId and device Mac.<br/><br/>The interface requires one of the permissions: <br/>Site Map Page View Only<br/>Site Home Page View Only<br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param mac Device MAC address, like AA-BB-CC-DD-EE-FF
  @return TopologyAPIGetTopologyClientsRequest
+
+Deprecated
 */
 func (a *TopologyAPIService) GetTopologyClients(ctx context.Context, omadacId string, siteId string, mac string) TopologyAPIGetTopologyClientsRequest {
 	return TopologyAPIGetTopologyClientsRequest{
@@ -1946,6 +3750,7 @@ func (a *TopologyAPIService) GetTopologyClients(ctx context.Context, omadacId st
 
 // Execute executes the request
 //  @return OperationResponseListTopologyClient
+// Deprecated
 func (a *TopologyAPIService) GetTopologyClientsExecute(r TopologyAPIGetTopologyClientsRequest) (*OperationResponseListTopologyClient, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -2058,13 +3863,15 @@ func (r TopologyAPIGetTopologyClientsByDeviceRequest) Execute() (*OperationRespo
 /*
 GetTopologyClientsByDevice Get the clients by device
 
-Get the clients in topology of the device with the given omadacId , siteId and device Mac.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Get the clients in topology of the device with the given omadacId , siteId and device Mac.<br/><br/>The interface requires one of the permissions: <br/>Site Map Page View Only<br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param mac Device MAC address, like AA-BB-CC-DD-EE-FF
  @return TopologyAPIGetTopologyClientsByDeviceRequest
+
+Deprecated
 */
 func (a *TopologyAPIService) GetTopologyClientsByDevice(ctx context.Context, omadacId string, siteId string, mac string) TopologyAPIGetTopologyClientsByDeviceRequest {
 	return TopologyAPIGetTopologyClientsByDeviceRequest{
@@ -2078,6 +3885,7 @@ func (a *TopologyAPIService) GetTopologyClientsByDevice(ctx context.Context, oma
 
 // Execute executes the request
 //  @return OperationResponseListTopologyClientNode
+// Deprecated
 func (a *TopologyAPIService) GetTopologyClientsByDeviceExecute(r TopologyAPIGetTopologyClientsByDeviceRequest) (*OperationResponseListTopologyClientNode, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -2172,6 +3980,142 @@ func (a *TopologyAPIService) GetTopologyClientsByDeviceExecute(r TopologyAPIGetT
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type TopologyAPIGetTopologyClientsByDeviceByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService TopologyAPI
+	omadacId string
+	siteId string
+	mac string
+	apiVersion *string
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r TopologyAPIGetTopologyClientsByDeviceByVersionHeaderRequest) ApiVersion(apiVersion string) TopologyAPIGetTopologyClientsByDeviceByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r TopologyAPIGetTopologyClientsByDeviceByVersionHeaderRequest) Execute() (*OperationResponseListTopologyClientNode, *http.Response, error) {
+	return r.ApiService.GetTopologyClientsByDeviceByVersionHeaderExecute(r)
+}
+
+/*
+GetTopologyClientsByDeviceByVersionHeader Get the clients by device V2
+
+<br/><br/>The interface requires one of the permissions: <br/>Site Map Page View Only<br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param mac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @return TopologyAPIGetTopologyClientsByDeviceByVersionHeaderRequest
+*/
+func (a *TopologyAPIService) GetTopologyClientsByDeviceByVersionHeader(ctx context.Context, omadacId string, siteId string, mac string) TopologyAPIGetTopologyClientsByDeviceByVersionHeaderRequest {
+	return TopologyAPIGetTopologyClientsByDeviceByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		mac: mac,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseListTopologyClientNode
+func (a *TopologyAPIService) GetTopologyClientsByDeviceByVersionHeaderExecute(r TopologyAPIGetTopologyClientsByDeviceByVersionHeaderRequest) (*OperationResponseListTopologyClientNode, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseListTopologyClientNode
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TopologyAPIService.GetTopologyClientsByDeviceByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/topology/devices/{mac}/all-clients"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"mac"+"}", url.PathEscape(parameterValueToString(r.mac, "mac")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type TopologyAPIGetTopologyClientsByDevicesRequest struct {
 	ctx context.Context
 	ApiService TopologyAPI
@@ -2192,12 +4136,14 @@ func (r TopologyAPIGetTopologyClientsByDevicesRequest) Execute() (*OperationResp
 /*
 GetTopologyClientsByDevices Get the clients by devices.
 
-Get the clients in topology of the devices with the given omadacId , siteId and device macs.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Get the clients in topology of the devices with the given omadacId , siteId and device macs.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Dashboard Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return TopologyAPIGetTopologyClientsByDevicesRequest
+
+Deprecated
 */
 func (a *TopologyAPIService) GetTopologyClientsByDevices(ctx context.Context, omadacId string, siteId string) TopologyAPIGetTopologyClientsByDevicesRequest {
 	return TopologyAPIGetTopologyClientsByDevicesRequest{
@@ -2210,6 +4156,7 @@ func (a *TopologyAPIService) GetTopologyClientsByDevices(ctx context.Context, om
 
 // Execute executes the request
 //  @return OperationResponseListTopologyDeviceClients
+// Deprecated
 func (a *TopologyAPIService) GetTopologyClientsByDevicesExecute(r TopologyAPIGetTopologyClientsByDevicesRequest) (*OperationResponseListTopologyDeviceClients, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -2304,6 +4251,285 @@ func (a *TopologyAPIService) GetTopologyClientsByDevicesExecute(r TopologyAPIGet
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type TopologyAPIGetTopologyClientsByDevicesByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService TopologyAPI
+	omadacId string
+	siteId string
+	apiVersion *string
+	topologyClientsQuery *TopologyClientsQuery
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r TopologyAPIGetTopologyClientsByDevicesByVersionHeaderRequest) ApiVersion(apiVersion string) TopologyAPIGetTopologyClientsByDevicesByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r TopologyAPIGetTopologyClientsByDevicesByVersionHeaderRequest) TopologyClientsQuery(topologyClientsQuery TopologyClientsQuery) TopologyAPIGetTopologyClientsByDevicesByVersionHeaderRequest {
+	r.topologyClientsQuery = &topologyClientsQuery
+	return r
+}
+
+func (r TopologyAPIGetTopologyClientsByDevicesByVersionHeaderRequest) Execute() (*OperationResponseListTopologyDeviceClients, *http.Response, error) {
+	return r.ApiService.GetTopologyClientsByDevicesByVersionHeaderExecute(r)
+}
+
+/*
+GetTopologyClientsByDevicesByVersionHeader Query the clients by devices V2
+
+<br/><br/>The interface requires one of the permissions: <br/>Site Map Page View Only<br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return TopologyAPIGetTopologyClientsByDevicesByVersionHeaderRequest
+*/
+func (a *TopologyAPIService) GetTopologyClientsByDevicesByVersionHeader(ctx context.Context, omadacId string, siteId string) TopologyAPIGetTopologyClientsByDevicesByVersionHeaderRequest {
+	return TopologyAPIGetTopologyClientsByDevicesByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseListTopologyDeviceClients
+func (a *TopologyAPIService) GetTopologyClientsByDevicesByVersionHeaderExecute(r TopologyAPIGetTopologyClientsByDevicesByVersionHeaderRequest) (*OperationResponseListTopologyDeviceClients, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseListTopologyDeviceClients
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TopologyAPIService.GetTopologyClientsByDevicesByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/topology/devices/all-clients"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+	if r.topologyClientsQuery == nil {
+		return localVarReturnValue, nil, reportError("topologyClientsQuery is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	// body params
+	localVarPostBody = r.topologyClientsQuery
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type TopologyAPIGetTopologyClientsByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService TopologyAPI
+	omadacId string
+	siteId string
+	mac string
+	apiVersion *string
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r TopologyAPIGetTopologyClientsByVersionHeaderRequest) ApiVersion(apiVersion string) TopologyAPIGetTopologyClientsByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r TopologyAPIGetTopologyClientsByVersionHeaderRequest) Execute() (*OperationResponseListTopologyClient, *http.Response, error) {
+	return r.ApiService.GetTopologyClientsByVersionHeaderExecute(r)
+}
+
+/*
+GetTopologyClientsByVersionHeader Get the clients V2
+
+<br/><br/>The interface requires one of the permissions: <br/>Site Map Page View Only<br/>Site Home Page View Only<br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param mac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @return TopologyAPIGetTopologyClientsByVersionHeaderRequest
+*/
+func (a *TopologyAPIService) GetTopologyClientsByVersionHeader(ctx context.Context, omadacId string, siteId string, mac string) TopologyAPIGetTopologyClientsByVersionHeaderRequest {
+	return TopologyAPIGetTopologyClientsByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		mac: mac,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseListTopologyClient
+func (a *TopologyAPIService) GetTopologyClientsByVersionHeaderExecute(r TopologyAPIGetTopologyClientsByVersionHeaderRequest) (*OperationResponseListTopologyClient, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseListTopologyClient
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TopologyAPIService.GetTopologyClientsByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/topology/devices/{mac}/clients"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"mac"+"}", url.PathEscape(parameterValueToString(r.mac, "mac")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type TopologyAPIGetTopologyDiscoveryStatusRequest struct {
 	ctx context.Context
 	ApiService TopologyAPI
@@ -2318,12 +4544,14 @@ func (r TopologyAPIGetTopologyDiscoveryStatusRequest) Execute() (*OperationRespo
 /*
 GetTopologyDiscoveryStatus Get topology discovery status
 
-Get the status of whether the topology is calculating or not with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Home View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Get the status of whether the topology is calculating or not with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Map Page View Only<br/>Site Home Page View Only<br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return TopologyAPIGetTopologyDiscoveryStatusRequest
+
+Deprecated
 */
 func (a *TopologyAPIService) GetTopologyDiscoveryStatus(ctx context.Context, omadacId string, siteId string) TopologyAPIGetTopologyDiscoveryStatusRequest {
 	return TopologyAPIGetTopologyDiscoveryStatusRequest{
@@ -2336,6 +4564,7 @@ func (a *TopologyAPIService) GetTopologyDiscoveryStatus(ctx context.Context, oma
 
 // Execute executes the request
 //  @return OperationResponse
+// Deprecated
 func (a *TopologyAPIService) GetTopologyDiscoveryStatusExecute(r TopologyAPIGetTopologyDiscoveryStatusRequest) (*OperationResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -2425,6 +4654,138 @@ func (a *TopologyAPIService) GetTopologyDiscoveryStatusExecute(r TopologyAPIGetT
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type TopologyAPIGetTopologyDiscoveryStatusByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService TopologyAPI
+	omadacId string
+	siteId string
+	apiVersion *string
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r TopologyAPIGetTopologyDiscoveryStatusByVersionHeaderRequest) ApiVersion(apiVersion string) TopologyAPIGetTopologyDiscoveryStatusByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r TopologyAPIGetTopologyDiscoveryStatusByVersionHeaderRequest) Execute() (*OperationResponseTopologyDiscoveryStatus, *http.Response, error) {
+	return r.ApiService.GetTopologyDiscoveryStatusByVersionHeaderExecute(r)
+}
+
+/*
+GetTopologyDiscoveryStatusByVersionHeader Get topology discovery status V2
+
+The result is a map where the key is the fixed string status, and the map value is the topology calculation status code.<br/><br/>The interface requires one of the permissions: <br/>Site Map Page View Only<br/>Site Home Page View Only<br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return TopologyAPIGetTopologyDiscoveryStatusByVersionHeaderRequest
+*/
+func (a *TopologyAPIService) GetTopologyDiscoveryStatusByVersionHeader(ctx context.Context, omadacId string, siteId string) TopologyAPIGetTopologyDiscoveryStatusByVersionHeaderRequest {
+	return TopologyAPIGetTopologyDiscoveryStatusByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseTopologyDiscoveryStatus
+func (a *TopologyAPIService) GetTopologyDiscoveryStatusByVersionHeaderExecute(r TopologyAPIGetTopologyDiscoveryStatusByVersionHeaderRequest) (*OperationResponseTopologyDiscoveryStatus, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseTopologyDiscoveryStatus
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TopologyAPIService.GetTopologyDiscoveryStatusByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/topology/discovery/status"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type TopologyAPIGetTopologyNodesRequest struct {
 	ctx context.Context
 	ApiService TopologyAPI
@@ -2439,12 +4800,14 @@ func (r TopologyAPIGetTopologyNodesRequest) Execute() (*OperationResponseListTop
 /*
 GetTopologyNodes Get topology nodes
 
-Get the nodes in topology that can be set as topNode with the given omadacId and siteId. Only three types could be set when there is no gateway：switch、olt and other. Otherwise, this method will return empty list<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Home View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Get the nodes in topology that can be set as topNode with the given omadacId and siteId. Only three types could be set when there is no gateway：switch、OLT and other. Otherwise, this method will return empty list<br/><br/>The interface requires one of the permissions: <br/>Site Map Page View Only<br/>Site Home Page View Only<br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return TopologyAPIGetTopologyNodesRequest
+
+Deprecated
 */
 func (a *TopologyAPIService) GetTopologyNodes(ctx context.Context, omadacId string, siteId string) TopologyAPIGetTopologyNodesRequest {
 	return TopologyAPIGetTopologyNodesRequest{
@@ -2457,6 +4820,7 @@ func (a *TopologyAPIService) GetTopologyNodes(ctx context.Context, omadacId stri
 
 // Execute executes the request
 //  @return OperationResponseListTopologyRoot
+// Deprecated
 func (a *TopologyAPIService) GetTopologyNodesExecute(r TopologyAPIGetTopologyNodesRequest) (*OperationResponseListTopologyRoot, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -2546,6 +4910,138 @@ func (a *TopologyAPIService) GetTopologyNodesExecute(r TopologyAPIGetTopologyNod
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type TopologyAPIGetTopologyNodesByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService TopologyAPI
+	omadacId string
+	siteId string
+	apiVersion *string
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r TopologyAPIGetTopologyNodesByVersionHeaderRequest) ApiVersion(apiVersion string) TopologyAPIGetTopologyNodesByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r TopologyAPIGetTopologyNodesByVersionHeaderRequest) Execute() (*OperationResponseListTopologyRoot, *http.Response, error) {
+	return r.ApiService.GetTopologyNodesByVersionHeaderExecute(r)
+}
+
+/*
+GetTopologyNodesByVersionHeader Get topology nodes V2
+
+<br/><br/>The interface requires one of the permissions: <br/>Site Map Page View Only<br/>Site Home Page View Only<br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return TopologyAPIGetTopologyNodesByVersionHeaderRequest
+*/
+func (a *TopologyAPIService) GetTopologyNodesByVersionHeader(ctx context.Context, omadacId string, siteId string) TopologyAPIGetTopologyNodesByVersionHeaderRequest {
+	return TopologyAPIGetTopologyNodesByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseListTopologyRoot
+func (a *TopologyAPIService) GetTopologyNodesByVersionHeaderExecute(r TopologyAPIGetTopologyNodesByVersionHeaderRequest) (*OperationResponseListTopologyRoot, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseListTopologyRoot
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TopologyAPIService.GetTopologyNodesByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/topology/nodes"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type TopologyAPIGetV3TopologyRequest struct {
 	ctx context.Context
 	ApiService TopologyAPI
@@ -2567,12 +5063,14 @@ func (r TopologyAPIGetV3TopologyRequest) Execute() (*OperationResponseTopologyV3
 /*
 GetV3Topology Get site topology, version 3
 
-Get topology of the site with the given omadacId, siteId and deviceStatus.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Home View Only<br/>Site Dashboard Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Get topology of the site with the given omadacId, siteId and deviceStatus.<br/><br/>The interface requires one of the permissions: <br/>Site Map Page View Only<br/>Site Home Page View Only<br/>Site Dashboard Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return TopologyAPIGetV3TopologyRequest
+
+Deprecated
 */
 func (a *TopologyAPIService) GetV3Topology(ctx context.Context, omadacId string, siteId string) TopologyAPIGetV3TopologyRequest {
 	return TopologyAPIGetV3TopologyRequest{
@@ -2585,6 +5083,7 @@ func (a *TopologyAPIService) GetV3Topology(ctx context.Context, omadacId string,
 
 // Execute executes the request
 //  @return OperationResponseTopologyV3OpenApiVO
+// Deprecated
 func (a *TopologyAPIService) GetV3TopologyExecute(r TopologyAPIGetV3TopologyRequest) (*OperationResponseTopologyV3OpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -2692,12 +5191,14 @@ func (r TopologyAPIRefreshTopologyRequest) Execute() (*OperationResponse, *http.
 /*
 RefreshTopology Refresh site topology
 
-Refresh topology of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager View Only<br/>Site Home View Only<br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Refresh topology of the site with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Map Page View Only<br/>Site Home Page View Only<br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return TopologyAPIRefreshTopologyRequest
+
+Deprecated
 */
 func (a *TopologyAPIService) RefreshTopology(ctx context.Context, omadacId string, siteId string) TopologyAPIRefreshTopologyRequest {
 	return TopologyAPIRefreshTopologyRequest{
@@ -2710,6 +5211,7 @@ func (a *TopologyAPIService) RefreshTopology(ctx context.Context, omadacId strin
 
 // Execute executes the request
 //  @return OperationResponse
+// Deprecated
 func (a *TopologyAPIService) RefreshTopologyExecute(r TopologyAPIRefreshTopologyRequest) (*OperationResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -2799,6 +5301,138 @@ func (a *TopologyAPIService) RefreshTopologyExecute(r TopologyAPIRefreshTopology
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type TopologyAPIRefreshTopologyByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService TopologyAPI
+	omadacId string
+	siteId string
+	apiVersion *string
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r TopologyAPIRefreshTopologyByVersionHeaderRequest) ApiVersion(apiVersion string) TopologyAPIRefreshTopologyByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r TopologyAPIRefreshTopologyByVersionHeaderRequest) Execute() (*OperationResponse, *http.Response, error) {
+	return r.ApiService.RefreshTopologyByVersionHeaderExecute(r)
+}
+
+/*
+RefreshTopologyByVersionHeader Refresh site topology V2
+
+<br/><br/>The interface requires one of the permissions: <br/>Site Map Page View Only<br/>Site Home Page View Only<br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return TopologyAPIRefreshTopologyByVersionHeaderRequest
+*/
+func (a *TopologyAPIService) RefreshTopologyByVersionHeader(ctx context.Context, omadacId string, siteId string) TopologyAPIRefreshTopologyByVersionHeaderRequest {
+	return TopologyAPIRefreshTopologyByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponse
+func (a *TopologyAPIService) RefreshTopologyByVersionHeaderExecute(r TopologyAPIRefreshTopologyByVersionHeaderRequest) (*OperationResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TopologyAPIService.RefreshTopologyByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/topology"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type TopologyAPISetTopologyNodeRequest struct {
 	ctx context.Context
 	ApiService TopologyAPI
@@ -2819,12 +5453,14 @@ func (r TopologyAPISetTopologyNodeRequest) Execute() (*OperationResponse, *http.
 /*
 SetTopologyNode Set site topology top node
 
-Set topology top node of the site with the given omadacId, siteId and rootNode. Only three types could be set when there is no gateway：switch、olt and other. Otherwise, this method is invalid<br/><br/>The interface requires one of the permissions: <br/>Site Map Manager Modify<br/>Site Home Modify<br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Set topology top node of the site with the given omadacId, siteId and rootNode. Only three types could be set when there is no gateway：switch、OLT and other. Otherwise, this method is invalid<br/><br/>The interface requires one of the permissions: <br/>Site Map Page Modify<br/>Site Home Page Modify<br/>Site Dashboard Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return TopologyAPISetTopologyNodeRequest
+
+Deprecated
 */
 func (a *TopologyAPIService) SetTopologyNode(ctx context.Context, omadacId string, siteId string) TopologyAPISetTopologyNodeRequest {
 	return TopologyAPISetTopologyNodeRequest{
@@ -2837,6 +5473,7 @@ func (a *TopologyAPIService) SetTopologyNode(ctx context.Context, omadacId strin
 
 // Execute executes the request
 //  @return OperationResponse
+// Deprecated
 func (a *TopologyAPIService) SetTopologyNodeExecute(r TopologyAPISetTopologyNodeRequest) (*OperationResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -2878,6 +5515,149 @@ func (a *TopologyAPIService) SetTopologyNodeExecute(r TopologyAPISetTopologyNode
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.topologyRootNode
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type TopologyAPISetTopologyNodeByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService TopologyAPI
+	omadacId string
+	siteId string
+	apiVersion *string
+	topologyRootNode *TopologyRootNode
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r TopologyAPISetTopologyNodeByVersionHeaderRequest) ApiVersion(apiVersion string) TopologyAPISetTopologyNodeByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r TopologyAPISetTopologyNodeByVersionHeaderRequest) TopologyRootNode(topologyRootNode TopologyRootNode) TopologyAPISetTopologyNodeByVersionHeaderRequest {
+	r.topologyRootNode = &topologyRootNode
+	return r
+}
+
+func (r TopologyAPISetTopologyNodeByVersionHeaderRequest) Execute() (*OperationResponse, *http.Response, error) {
+	return r.ApiService.SetTopologyNodeByVersionHeaderExecute(r)
+}
+
+/*
+SetTopologyNodeByVersionHeader Set site topology top node V2
+
+<br/><br/>The interface requires one of the permissions: <br/>Site Map Page Modify<br/>Site Home Page Modify<br/>Site Dashboard Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return TopologyAPISetTopologyNodeByVersionHeaderRequest
+*/
+func (a *TopologyAPIService) SetTopologyNodeByVersionHeader(ctx context.Context, omadacId string, siteId string) TopologyAPISetTopologyNodeByVersionHeaderRequest {
+	return TopologyAPISetTopologyNodeByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponse
+func (a *TopologyAPIService) SetTopologyNodeByVersionHeaderExecute(r TopologyAPISetTopologyNodeByVersionHeaderRequest) (*OperationResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TopologyAPIService.SetTopologyNodeByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/topology/nodes"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+	if r.topologyRootNode == nil {
+		return localVarReturnValue, nil, reportError("topologyRootNode is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
 	// body params
 	localVarPostBody = r.topologyRootNode
 	if r.ctx != nil {

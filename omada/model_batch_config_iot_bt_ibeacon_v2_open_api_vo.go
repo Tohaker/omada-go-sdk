@@ -17,19 +17,19 @@ import (
 // checks if the BatchConfigIotBtIbeaconV2OpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &BatchConfigIotBtIbeaconV2OpenApiVO{}
 
-// BatchConfigIotBtIbeaconV2OpenApiVO Ibeacon config.
+// BatchConfigIotBtIbeaconV2OpenApiVO struct for BatchConfigIotBtIbeaconV2OpenApiVO
 type BatchConfigIotBtIbeaconV2OpenApiVO struct {
-	// Advertising interval in milliseconds.(500 by default)
+	// Advertising interval in milliseconds (500 by default). Unit: millisecond. It should be within the range of 100–10000.
 	AdvInterval *int32 `json:"advInterval,omitempty"`
 	// Whether to enable the Bluetooth Advertising setting.(Disable by default)
 	Enable *bool `json:"enable,omitempty"`
-	// The major value of adverting ibeacon packet, indicating a larger group.
+	// The major value of adverting ibeacon packet, indicating a larger group. It should be 4 hexadecimal digits. Omit this parameter to keep the existing value.
 	Major *string `json:"major,omitempty"`
-	// RSSI Calibration Value. The parameter [measurePower] is used to input the RSSI measured at a 1-meter distance from the device, enabling positioning functionality.(-65 by default)
+	// RSSI Calibration Value. The parameter [measurePower] is used to input the RSSI measured at a 1-meter distance from the device, enabling positioning functionality.(-65 by default). It should be within the range of -97–0.
 	MeasurePower *int32 `json:"measurePower,omitempty"`
-	// The minor value of adverting ibeacon packet, indicating a smaller group.
+	// The minor value of adverting ibeacon packet, indicating a smaller group. It should be 4 hexadecimal digits. Omit this parameter to keep the existing value.
 	Minor *string `json:"minor,omitempty"`
-	// The UUID (Universally Unique Identifier) of the advertising ibeacon packet.
+	// The UUID (Universally Unique Identifier) of the advertising ibeacon packet. It should be 32 hexadecimal digits. Omit this parameter to keep the existing value.
 	Uuid *string `json:"uuid,omitempty"`
 }
 

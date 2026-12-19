@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **Index** | **int32** | Custom ACL index | 
 **LogStatus** | **bool** | Custom ACL log status | 
 **Policy** | **int32** | Custom ACL policy should be a value as follows: 0: Drop; 1:Allow | 
-**Protocol** | **int32** | Custom ACL protocol. For the values of protocol, refer to section 5.5 of the Open API Access Guide. | 
+**Protocol** | **int32** | Custom ACL protocol. For the values of protocol, refer to section 7.5 of the OpenAPI Access Guide. | 
 **SourceList** | **[]string** | Custom ACL source list. | 
 **SourcePort** | Pointer to **string** | Custom ACL source port. when \&quot;protocol\&quot; is \&quot;TCP\&quot; or \&quot;UDP\&quot;, port is valid. | [optional] 
 **Status** | **bool** | Custom ACL status | 

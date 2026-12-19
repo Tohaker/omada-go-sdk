@@ -70,6 +70,38 @@ func Test_omada_OLTONURegisterAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test OLTONURegisterAPIService BatchDeleteAutoAuthenticationRules", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var deviceMac string
+
+		resp, httpRes, err := apiClient.OLTONURegisterAPI.BatchDeleteAutoAuthenticationRules(context.Background(), omadacId, siteId, deviceMac).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test OLTONURegisterAPIService BatchDeleteOnuRegisterAuthentications", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var deviceMac string
+
+		resp, httpRes, err := apiClient.OLTONURegisterAPI.BatchDeleteOnuRegisterAuthentications(context.Background(), omadacId, siteId, deviceMac).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test OLTONURegisterAPIService ClearOnuAutofindConfig", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -79,6 +111,38 @@ func Test_omada_OLTONURegisterAPIService(t *testing.T) {
 		var deviceMac string
 
 		resp, httpRes, err := apiClient.OLTONURegisterAPI.ClearOnuAutofindConfig(context.Background(), omadacId, siteId, deviceMac).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test OLTONURegisterAPIService CreateAuthentications", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var deviceMac string
+
+		resp, httpRes, err := apiClient.OLTONURegisterAPI.CreateAuthentications(context.Background(), omadacId, siteId, deviceMac).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test OLTONURegisterAPIService CreateRules", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var deviceMac string
+
+		resp, httpRes, err := apiClient.OLTONURegisterAPI.CreateRules(context.Background(), omadacId, siteId, deviceMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -262,6 +326,22 @@ func Test_omada_OLTONURegisterAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test OLTONURegisterAPIService GetOnuAutoAuthenticationConfigNew", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var deviceMac string
+
+		resp, httpRes, err := apiClient.OLTONURegisterAPI.GetOnuAutoAuthenticationConfigNew(context.Background(), omadacId, siteId, deviceMac).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test OLTONURegisterAPIService GetOnuAutoAuthenticationRuleConfigList", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -351,6 +431,38 @@ func Test_omada_OLTONURegisterAPIService(t *testing.T) {
 		var deviceMac string
 
 		resp, httpRes, err := apiClient.OLTONURegisterAPI.GetOnuRegisterAutofindConfig(context.Background(), omadacId, siteId, deviceMac).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test OLTONURegisterAPIService GetOnuRegisterAutofindConfigNew", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var deviceMac string
+
+		resp, httpRes, err := apiClient.OLTONURegisterAPI.GetOnuRegisterAutofindConfigNew(context.Background(), omadacId, siteId, deviceMac).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test OLTONURegisterAPIService GetPortConfigs", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var deviceMac string
+
+		resp, httpRes, err := apiClient.OLTONURegisterAPI.GetPortConfigs(context.Background(), omadacId, siteId, deviceMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

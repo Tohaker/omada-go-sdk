@@ -29,7 +29,7 @@ type EapACLConfig struct {
 	DestinationType int32 `json:"destinationType"`
 	// Policy should be a value as follows: 0: drop; 1: allow;
 	Policy int32 `json:"policy"`
-	// For the values of protocols, refer to section 5.5 of the Open API Access Guide.
+	// For the values of protocols, refer to section 7.5 of the OpenAPI Access Guide.
 	Protocols []int32 `json:"protocols"`
 	// Source IDs, which depends on sourceType, for example: if sourceType is network, sourceIds should be LAN network ID. LAN Network can be created using 'Create LAN network' interface, and LAN Network ID can be obtained from 'Get LAN network list' interface.
 	SourceIds []string `json:"sourceIds"`

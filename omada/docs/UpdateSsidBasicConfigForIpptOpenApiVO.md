@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **Broadcast** | **bool** | SSID broadcast config status. True: enable, false: disable. | 
 **Name** | **string** | SSID name. It should contain 1 to 32 UTF-8 characters. | 
 **OweEnable** | Pointer to **bool** | Opportunistic Wireless Encryption, also known as Enhanced Open, is a certification provided by the Wi-Fi Alliance as part of the WPA3 wireless security standard. OWE will enable two wireless VAPs per radio, one for access of OWE-supported stations, and one for access of other stations. An SSID with OWE enabled will be counted as two SSID entries for 2G and 5G. Only for security is None and band contains 2.4G or 5G. | [optional] 
-**PskSetting** | Pointer to [**SsidPskSettingForIpptOpenApiVO**](SsidPskSettingForIpptOpenApiVO.md) |  | [optional] 
+**PskSetting** | Pointer to [**SsidPskSettingForIpptOpenApiVO**](SsidPskSettingForIpptOpenApiVO.md) | WPA-Personal SSID config. This is necessary when the value of security is 3(WPA-Personal). | [optional] 
 **Security** | **int32** | SSID security mode; Security should be a value as follows: 0: None; 2: WPA-Enterprise; 3: WPA-Personal; 4: PPSK without RADIUS; 5: PPSK with RADIUS. | 
 
 ## Methods

@@ -17,7 +17,7 @@ import (
 // checks if the OswStatDownLinkVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswStatDownLinkVO{}
 
-// OswStatDownLinkVO Downlink devices of the port
+// OswStatDownLinkVO struct for OswStatDownLinkVO
 type OswStatDownLinkVO struct {
 	// Type of down-link client
 	ClientType *string `json:"clientType,omitempty"`

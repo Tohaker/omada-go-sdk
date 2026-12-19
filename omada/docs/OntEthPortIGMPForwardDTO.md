@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**IgmpForwardMode** | **string** | IgmpForwardMode should not be null,igmpForwardMode should be a value as follows:UNCONCERN,TRANSLATION,DEFAULT,TRANSPARENT | 
+**IgmpForwardMode** | **string** | IGMP forward mode should be a value as follows: UNCONCERN; TRANSLATION; DEFAULT; TRANSPARENT. | 
 **Priority** | Pointer to **int32** | Priority should be within the range of -1 to 7 | [optional] 
 **Vlan** | Pointer to **int32** | Vlan should be within the range of 1 to 4095 | [optional] 
 

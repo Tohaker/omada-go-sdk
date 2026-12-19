@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AdvInterval** | Pointer to **int32** | Advertising interval. | [optional] 
+**AdvInterval** | Pointer to **int32** | Advertising interval. Unit: second. | [optional] 
 **BoundDeviceNum** | Pointer to **int32** | The quantity of devices bound to this configuration. | [optional] 
 **BuildIn** | Pointer to **int32** | Whether it is a built-in configuration: [0:true; 1:false]. | [optional] 
 **Enable** | Pointer to **bool** | Whether to enable the Bluetooth Advertising setting. | [optional] 

@@ -27,6 +27,7 @@ type ControllerStatus struct {
 	ControllerType *int32 `json:"controllerType,omitempty"`
 	// Controller version
 	ControllerVersion *string `json:"controllerVersion,omitempty"`
+	// Device capacity
 	DeviceCapacity *DeviceCapacity `json:"deviceCapacity,omitempty"`
 	// Firmware Version
 	FirmwareVersion *string `json:"firmwareVersion,omitempty"`
@@ -34,17 +35,23 @@ type ControllerStatus struct {
 	HwcStorage []DiskCondition `json:"hwcStorage,omitempty"`
 	// Inform URL
 	InformUrl *string `json:"informUrl,omitempty"`
+	// Device ip
+	Ip *string `json:"ip,omitempty"`
 	// MAC address, should be a valid MAC address format, e.g. AA-BB-CC-DD-11-22
 	MacAddress *string `json:"macAddress,omitempty"`
 	// Controller Model
 	Model *string `json:"model,omitempty"`
+	// Controller Model Name
+	ModelName *string `json:"modelName,omitempty"`
+	// Controller Model Version
+	ModelVersion *string `json:"modelVersion,omitempty"`
 	// Controller Name
 	Name *string `json:"name,omitempty"`
 	// Device serial number
 	Sn *string `json:"sn,omitempty"`
 	// System time
 	SystemTime *int64 `json:"systemTime,omitempty"`
-	// For the values of timeZone, refer to section 5.1 of the Open API Access Guide.
+	// For the values of timeZone, refer to section 7.1 of the OpenAPI Access Guide.
 	TimeZone *string `json:"timeZone,omitempty"`
 	// Up time (unit: s)
 	UpTime *int64 `json:"upTime,omitempty"`
@@ -323,6 +330,38 @@ func (o *ControllerStatus) SetInformUrl(v string) {
 	o.InformUrl = &v
 }
 
+// GetIp returns the Ip field value if set, zero value otherwise.
+func (o *ControllerStatus) GetIp() string {
+	if o == nil || IsNil(o.Ip) {
+		var ret string
+		return ret
+	}
+	return *o.Ip
+}
+
+// GetIpOk returns a tuple with the Ip field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ControllerStatus) GetIpOk() (*string, bool) {
+	if o == nil || IsNil(o.Ip) {
+		return nil, false
+	}
+	return o.Ip, true
+}
+
+// HasIp returns a boolean if a field has been set.
+func (o *ControllerStatus) HasIp() bool {
+	if o != nil && !IsNil(o.Ip) {
+		return true
+	}
+
+	return false
+}
+
+// SetIp gets a reference to the given string and assigns it to the Ip field.
+func (o *ControllerStatus) SetIp(v string) {
+	o.Ip = &v
+}
+
 // GetMacAddress returns the MacAddress field value if set, zero value otherwise.
 func (o *ControllerStatus) GetMacAddress() string {
 	if o == nil || IsNil(o.MacAddress) {
@@ -385,6 +424,70 @@ func (o *ControllerStatus) HasModel() bool {
 // SetModel gets a reference to the given string and assigns it to the Model field.
 func (o *ControllerStatus) SetModel(v string) {
 	o.Model = &v
+}
+
+// GetModelName returns the ModelName field value if set, zero value otherwise.
+func (o *ControllerStatus) GetModelName() string {
+	if o == nil || IsNil(o.ModelName) {
+		var ret string
+		return ret
+	}
+	return *o.ModelName
+}
+
+// GetModelNameOk returns a tuple with the ModelName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ControllerStatus) GetModelNameOk() (*string, bool) {
+	if o == nil || IsNil(o.ModelName) {
+		return nil, false
+	}
+	return o.ModelName, true
+}
+
+// HasModelName returns a boolean if a field has been set.
+func (o *ControllerStatus) HasModelName() bool {
+	if o != nil && !IsNil(o.ModelName) {
+		return true
+	}
+
+	return false
+}
+
+// SetModelName gets a reference to the given string and assigns it to the ModelName field.
+func (o *ControllerStatus) SetModelName(v string) {
+	o.ModelName = &v
+}
+
+// GetModelVersion returns the ModelVersion field value if set, zero value otherwise.
+func (o *ControllerStatus) GetModelVersion() string {
+	if o == nil || IsNil(o.ModelVersion) {
+		var ret string
+		return ret
+	}
+	return *o.ModelVersion
+}
+
+// GetModelVersionOk returns a tuple with the ModelVersion field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ControllerStatus) GetModelVersionOk() (*string, bool) {
+	if o == nil || IsNil(o.ModelVersion) {
+		return nil, false
+	}
+	return o.ModelVersion, true
+}
+
+// HasModelVersion returns a boolean if a field has been set.
+func (o *ControllerStatus) HasModelVersion() bool {
+	if o != nil && !IsNil(o.ModelVersion) {
+		return true
+	}
+
+	return false
+}
+
+// SetModelVersion gets a reference to the given string and assigns it to the ModelVersion field.
+func (o *ControllerStatus) SetModelVersion(v string) {
+	o.ModelVersion = &v
 }
 
 // GetName returns the Name field value if set, zero value otherwise.
@@ -581,11 +684,20 @@ func (o ControllerStatus) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.InformUrl) {
 		toSerialize["informUrl"] = o.InformUrl
 	}
+	if !IsNil(o.Ip) {
+		toSerialize["ip"] = o.Ip
+	}
 	if !IsNil(o.MacAddress) {
 		toSerialize["macAddress"] = o.MacAddress
 	}
 	if !IsNil(o.Model) {
 		toSerialize["model"] = o.Model
+	}
+	if !IsNil(o.ModelName) {
+		toSerialize["modelName"] = o.ModelName
+	}
+	if !IsNil(o.ModelVersion) {
+		toSerialize["modelVersion"] = o.ModelVersion
 	}
 	if !IsNil(o.Name) {
 		toSerialize["name"] = o.Name

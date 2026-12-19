@@ -17,7 +17,7 @@ import (
 // checks if the TimeValueItemVOLong type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &TimeValueItemVOLong{}
 
-// TimeValueItemVOLong List of common dimension value, such as rssi
+// TimeValueItemVOLong struct for TimeValueItemVOLong
 type TimeValueItemVOLong struct {
 	// Value corresponding to time
 	PastNum *int64 `json:"pastNum,omitempty"`

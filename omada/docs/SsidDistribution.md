@@ -4,12 +4,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**FifthSsid** | Pointer to [**SSIDStat**](SSIDStat.md) |  | [optional] 
-**FirstSsid** | Pointer to [**SSIDStat**](SSIDStat.md) |  | [optional] 
-**FourthSsid** | Pointer to [**SSIDStat**](SSIDStat.md) |  | [optional] 
-**OtherSsid** | Pointer to [**SSIDStat**](SSIDStat.md) |  | [optional] 
-**SecondSsid** | Pointer to [**SSIDStat**](SSIDStat.md) |  | [optional] 
-**ThirdSsid** | Pointer to [**SSIDStat**](SSIDStat.md) |  | [optional] 
+**FifthSsid** | Pointer to [**SSIDStat**](SSIDStat.md) | The SSID with the fifth highest number of connected clients. | [optional] 
+**FirstSsid** | Pointer to [**SSIDStat**](SSIDStat.md) | The SSID with the highest number of connected clients. | [optional] 
+**FourthSsid** | Pointer to [**SSIDStat**](SSIDStat.md) | The SSID with the fourth highest number of connected clients. | [optional] 
+**OtherSsid** | Pointer to [**SSIDStat**](SSIDStat.md) | The total client number of other SSIDs. | [optional] 
+**SecondSsid** | Pointer to [**SSIDStat**](SSIDStat.md) | The SSID with the second highest number of connected clients. | [optional] 
+**ThirdSsid** | Pointer to [**SSIDStat**](SSIDStat.md) | The SSID with the third highest number of connected clients. | [optional] 
 
 ## Methods
 

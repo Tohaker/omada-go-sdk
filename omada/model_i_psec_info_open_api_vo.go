@@ -17,7 +17,7 @@ import (
 // checks if the IPsecInfoOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &IPsecInfoOpenApiVO{}
 
-// IPsecInfoOpenApiVO Candidates of the ipsec fail over.
+// IPsecInfoOpenApiVO struct for IPsecInfoOpenApiVO
 type IPsecInfoOpenApiVO struct {
 	// ID of the IPSec info.
 	Id *string `json:"id,omitempty"`

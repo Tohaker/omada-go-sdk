@@ -19,7 +19,10 @@ var _ MappedNullable = &SiteScoreTimelineListVO{}
 
 // SiteScoreTimelineListVO struct for SiteScoreTimelineListVO
 type SiteScoreTimelineListVO struct {
+	// Site health score timeline
 	Scores []SiteScoreTimelineVO `json:"scores,omitempty"`
+	// Whether packet loss data is supported
+	SupportPacketLoss *bool `json:"supportPacketLoss,omitempty"`
 }
 
 // NewSiteScoreTimelineListVO instantiates a new SiteScoreTimelineListVO object
@@ -71,6 +74,38 @@ func (o *SiteScoreTimelineListVO) SetScores(v []SiteScoreTimelineVO) {
 	o.Scores = v
 }
 
+// GetSupportPacketLoss returns the SupportPacketLoss field value if set, zero value otherwise.
+func (o *SiteScoreTimelineListVO) GetSupportPacketLoss() bool {
+	if o == nil || IsNil(o.SupportPacketLoss) {
+		var ret bool
+		return ret
+	}
+	return *o.SupportPacketLoss
+}
+
+// GetSupportPacketLossOk returns a tuple with the SupportPacketLoss field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SiteScoreTimelineListVO) GetSupportPacketLossOk() (*bool, bool) {
+	if o == nil || IsNil(o.SupportPacketLoss) {
+		return nil, false
+	}
+	return o.SupportPacketLoss, true
+}
+
+// HasSupportPacketLoss returns a boolean if a field has been set.
+func (o *SiteScoreTimelineListVO) HasSupportPacketLoss() bool {
+	if o != nil && !IsNil(o.SupportPacketLoss) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportPacketLoss gets a reference to the given bool and assigns it to the SupportPacketLoss field.
+func (o *SiteScoreTimelineListVO) SetSupportPacketLoss(v bool) {
+	o.SupportPacketLoss = &v
+}
+
 func (o SiteScoreTimelineListVO) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -83,6 +118,9 @@ func (o SiteScoreTimelineListVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.Scores) {
 		toSerialize["scores"] = o.Scores
+	}
+	if !IsNil(o.SupportPacketLoss) {
+		toSerialize["supportPacketLoss"] = o.SupportPacketLoss
 	}
 	return toSerialize, nil
 }

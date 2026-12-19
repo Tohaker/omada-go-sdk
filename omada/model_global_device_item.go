@@ -19,7 +19,7 @@ import (
 // checks if the GlobalDeviceItem type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &GlobalDeviceItem{}
 
-// GlobalDeviceItem Devices to query
+// GlobalDeviceItem struct for GlobalDeviceItem
 type GlobalDeviceItem struct {
 	// Mac of device.
 	Mac string `json:"mac"`

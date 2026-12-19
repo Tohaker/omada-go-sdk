@@ -23,7 +23,7 @@ var _ MappedNullable = &BasicDetailConfigDTO{}
 type BasicDetailConfigDTO struct {
 	// Active status should be a value as follows:ACTIVE: ONU is in an active state, capable of data communication and carrying services. INACTIVE: ONU is in an inactive state, possibly due to unactivated configuration, being offline, configuration failure, or mismatched configuration.
 	ActiveStatus *string `json:"activeStatus,omitempty"`
-	// Admin status should be a value as follows:ACTIVATE,DEACTIVATE
+	// Admin status should be a value as follows:ACTIVATE,DEACTIVATE.
 	AdminStatus *string `json:"adminStatus,omitempty"`
 	// Config status should be a value as follows:SUCCESS: Configuration successfully delivered and recognized by the ONU.FAILED: Configuration not successfully delivered or not recognized by the ONU.
 	ConfigStatus *string `json:"configStatus,omitempty"`
@@ -37,7 +37,7 @@ type BasicDetailConfigDTO struct {
 	MacAddress *string `json:"macAddress,omitempty"`
 	// Match status should be a value as follows:MATCH: ONU hardware capabilities are consistent with the bound service template.MISMATCH: ONU hardware capabilities are inconsistent with the bound service template.
 	MatchStatus *string `json:"matchStatus,omitempty"`
-	// Online status should be a value as follows:ONLINE,OFFLINE,UPGRADING
+	// Online status should be a value as follows:ONLINE,OFFLINE,UPGRADING.
 	OnlineStatus *string `json:"onlineStatus,omitempty"`
 	// Duration of ONU registration and online status, format: hh:mm:ss.
 	OnlineTime *string `json:"onlineTime,omitempty"`

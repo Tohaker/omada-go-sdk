@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Categories** | Pointer to **map[string][]string** | categories of the URL filtering 5.15 | [optional] 
+**Categories** | Pointer to **map[string][]string** | All categories of the content filtering. The map key is the parent category, and the map value is the list of sub-categories. | [optional] 
 **ProtocolVer** | Pointer to **string** | protocolVer of the categories. | [optional] 
 
 ## Methods

@@ -17,17 +17,23 @@ import (
 // checks if the OsgWanPortIpv6ConfigVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OsgWanPortIpv6ConfigVO{}
 
-// OsgWanPortIpv6ConfigVO Wan ipv6 config
+// OsgWanPortIpv6ConfigVO struct for OsgWanPortIpv6ConfigVO
 type OsgWanPortIpv6ConfigVO struct {
+	// The IPv6 address of the WAN port.
 	Addr *string `json:"addr,omitempty"`
 	// IPv6 enable should be a value as follows: 0: disconnected; 1: connected
 	Enable *int32 `json:"enable,omitempty"`
+	// The IPv6 gateway of the WAN port.
 	Gateway *string `json:"gateway,omitempty"`
 	// It should be a value as follows: 0: disconnected; 1: connected
 	InternetState *int32 `json:"internetState,omitempty"`
+	// The MAC address of the WAN port.
 	Mac *string `json:"mac,omitempty"`
+	// The primary DNS server of the WAN port. Only valid when the DNS mode is static.
 	PriDns *string `json:"priDns,omitempty"`
+	// The IPv6 connection type of the WAN port. It should be a value as follows: static; dynamic; pppoe; 6to4Tunnel; bridge
 	Proto *string `json:"proto,omitempty"`
+	// The secondary DNS server of the WAN port. Only valid when the DNS mode is static.
 	SndDns *string `json:"sndDns,omitempty"`
 }
 

@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AffectedPorts** | Pointer to [**OswPortAndLagNetworkVO**](OswPortAndLagNetworkVO.md) |  | [optional] 
+**AffectedPorts** | Pointer to [**OswPortAndLagNetworkVO**](OswPortAndLagNetworkVO.md) | The ports info that are affected by the network. | [optional] 
 **Clients** | Pointer to [**[]OswClientVO**](OswClientVO.md) | Switch downlink clients. | [optional] 
 **SupportLayout** | Pointer to **bool** | Whether the device supports reporting port layout information. | [optional] 
-**SwitchDetail** | Pointer to [**OswDetailVO**](OswDetailVO.md) |  | [optional] 
+**SwitchDetail** | Pointer to [**OswDetailVO**](OswDetailVO.md) | Switch detail | [optional] 
 
 ## Methods
 

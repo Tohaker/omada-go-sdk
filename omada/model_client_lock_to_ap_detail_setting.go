@@ -17,7 +17,7 @@ import (
 // checks if the ClientLockToApDetailSetting type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ClientLockToApDetailSetting{}
 
-// ClientLockToApDetailSetting Client lock to ap setting.
+// ClientLockToApDetailSetting struct for ClientLockToApDetailSetting
 type ClientLockToApDetailSetting struct {
 	// AP name and MAC info list.
 	Aps []ApBriefInfoVO `json:"aps,omitempty"`

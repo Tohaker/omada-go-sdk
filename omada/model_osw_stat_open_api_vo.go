@@ -19,7 +19,7 @@ var _ MappedNullable = &OswStatOpenApiVO{}
 
 // OswStatOpenApiVO struct for OswStatOpenApiVO
 type OswStatOpenApiVO struct {
-	// Port total traffic map
+	// Traffic statistics of each port. The map key is the port ID, and the map value is the port statistics.
 	PortMap *map[string]PortStatVO `json:"portMap,omitempty"`
 	// Detailed traffic information of ports
 	StatList []OswStatDetailOpenApiVO `json:"statList,omitempty"`

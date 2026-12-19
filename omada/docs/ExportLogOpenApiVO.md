@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Format** | **int32** | Parameter [format] indicates the type of the exported file. 0: CSV, 1: xlsx. | 
+**Mode** | Pointer to **int32** | Specifies which columns are included in the exported file. 0: All columns, 2: Default columns. | [optional] [default to 0]
 **SiteIds** | **[]string** | Parameter [siteIds] indicates site IDs that need to export log results. | 
 
 ## Methods
@@ -45,6 +46,31 @@ and a boolean to check if the value has been set.
 
 SetFormat sets Format field to given value.
 
+
+### GetMode
+
+`func (o *ExportLogOpenApiVO) GetMode() int32`
+
+GetMode returns the Mode field if non-nil, zero value otherwise.
+
+### GetModeOk
+
+`func (o *ExportLogOpenApiVO) GetModeOk() (*int32, bool)`
+
+GetModeOk returns a tuple with the Mode field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMode
+
+`func (o *ExportLogOpenApiVO) SetMode(v int32)`
+
+SetMode sets Mode field to given value.
+
+### HasMode
+
+`func (o *ExportLogOpenApiVO) HasMode() bool`
+
+HasMode returns a boolean if a field has been set.
 
 ### GetSiteIds
 

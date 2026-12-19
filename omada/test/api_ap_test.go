@@ -1,7 +1,7 @@
 /*
 Omada Open API
 
-Testing ApAPIService
+Testing APAPIService
 
 */
 
@@ -17,19 +17,19 @@ import (
 	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
 )
 
-func Test_omada_ApAPIService(t *testing.T) {
+func Test_omada_APAPIService(t *testing.T) {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
 
-	t.Run("Test ApAPIService BatchModifyAntSwitchConfig", func(t *testing.T) {
+	t.Run("Test APAPIService BatchModifyAntSwitchConfig", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
 		var siteId string
 
-		resp, httpRes, err := apiClient.ApAPI.BatchModifyAntSwitchConfig(context.Background(), omadacId, siteId).Execute()
+		resp, httpRes, err := apiClient.APAPI.BatchModifyAntSwitchConfig(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -37,14 +37,14 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService BatchModifyApLagConfig", func(t *testing.T) {
+	t.Run("Test APAPIService BatchModifyApLagConfig", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
 		var siteId string
 
-		resp, httpRes, err := apiClient.ApAPI.BatchModifyApLagConfig(context.Background(), omadacId, siteId).Execute()
+		resp, httpRes, err := apiClient.APAPI.BatchModifyApLagConfig(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -52,14 +52,14 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService BatchModifyApVlanConfig", func(t *testing.T) {
+	t.Run("Test APAPIService BatchModifyApVlanConfig", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
 		var siteId string
 
-		resp, httpRes, err := apiClient.ApAPI.BatchModifyApVlanConfig(context.Background(), omadacId, siteId).Execute()
+		resp, httpRes, err := apiClient.APAPI.BatchModifyApVlanConfig(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -67,14 +67,14 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService BatchModifyMultiApPorts", func(t *testing.T) {
+	t.Run("Test APAPIService BatchModifyApVlanConfigByVersionHeader", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
 		var siteId string
 
-		resp, httpRes, err := apiClient.ApAPI.BatchModifyMultiApPorts(context.Background(), omadacId, siteId).Execute()
+		resp, httpRes, err := apiClient.APAPI.BatchModifyApVlanConfigByVersionHeader(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -82,14 +82,14 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService BatchModifyPowerSavingConfig", func(t *testing.T) {
+	t.Run("Test APAPIService BatchModifyMultiApPorts", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
 		var siteId string
 
-		resp, httpRes, err := apiClient.ApAPI.BatchModifyPowerSavingConfig(context.Background(), omadacId, siteId).Execute()
+		resp, httpRes, err := apiClient.APAPI.BatchModifyMultiApPorts(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -97,14 +97,14 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService ChangeP2pRole", func(t *testing.T) {
+	t.Run("Test APAPIService BatchModifyPowerSavingConfig", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
 		var siteId string
 
-		resp, httpRes, err := apiClient.ApAPI.ChangeP2pRole(context.Background(), omadacId, siteId).Execute()
+		resp, httpRes, err := apiClient.APAPI.BatchModifyPowerSavingConfig(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -112,15 +112,14 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService GetAfcConfig", func(t *testing.T) {
+	t.Run("Test APAPIService ChangeP2pRole", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
 		var siteId string
-		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.GetAfcConfig(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.ChangeP2pRole(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -128,15 +127,14 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService GetAfcInfo", func(t *testing.T) {
+	t.Run("Test APAPIService CreateChangeRole", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
 		var siteId string
-		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.GetAfcInfo(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.CreateChangeRole(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -144,22 +142,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService GetAllApBriefInfosBySite", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var omadacId string
-		var siteId string
-
-		resp, httpRes, err := apiClient.ApAPI.GetAllApBriefInfosBySite(context.Background(), omadacId, siteId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test ApAPIService GetAntSwitchConfig", func(t *testing.T) {
+	t.Run("Test APAPIService CreateLocationGps", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -167,7 +150,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.GetAntSwitchConfig(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.CreateLocationGps(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -175,7 +158,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService GetAntennaGainConfig", func(t *testing.T) {
+	t.Run("Test APAPIService CreateStartSpeedTest", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -183,7 +166,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.GetAntennaGainConfig(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.CreateStartSpeedTest(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -191,7 +174,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService GetApBridgeInfo", func(t *testing.T) {
+	t.Run("Test APAPIService GetAfcConfig", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -199,7 +182,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.GetApBridgeInfo(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.GetAfcConfig(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -207,7 +190,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService GetApL3AccessConfig", func(t *testing.T) {
+	t.Run("Test APAPIService GetAfcInfo", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -215,7 +198,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.GetApL3AccessConfig(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.GetAfcInfo(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -223,7 +206,37 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService GetApLagConfig", func(t *testing.T) {
+	t.Run("Test APAPIService GetAllApBriefInfosBySite", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.APAPI.GetAllApBriefInfosBySite(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test APAPIService GetAllApBriefInfosBySiteDeprecatedByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.APAPI.GetAllApBriefInfosBySiteDeprecatedByVersionHeader(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test APAPIService GetAntSwitchConfig", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -231,7 +244,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.GetApLagConfig(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.GetAntSwitchConfig(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -239,22 +252,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService GetApListChannelInfo", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var omadacId string
-		var siteId string
-
-		resp, httpRes, err := apiClient.ApAPI.GetApListChannelInfo(context.Background(), omadacId, siteId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test ApAPIService GetApLldpConfig", func(t *testing.T) {
+	t.Run("Test APAPIService GetAntennaGainConfig", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -262,7 +260,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.GetApLldpConfig(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.GetAntennaGainConfig(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -270,7 +268,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService GetApLoadBalanceConfig", func(t *testing.T) {
+	t.Run("Test APAPIService GetApBridgeInfo", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -278,7 +276,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.GetApLoadBalanceConfig(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.GetApBridgeInfo(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -286,7 +284,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService GetApManagementSsidConfig", func(t *testing.T) {
+	t.Run("Test APAPIService GetApL3AccessConfig", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -294,7 +292,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.GetApManagementSsidConfig(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.GetApL3AccessConfig(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -302,7 +300,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService GetApOfdmaConfig", func(t *testing.T) {
+	t.Run("Test APAPIService GetApLagConfig", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -310,7 +308,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.GetApOfdmaConfig(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.GetApLagConfig(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -318,7 +316,22 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService GetApP2pInfo", func(t *testing.T) {
+	t.Run("Test APAPIService GetApListChannelInfo", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.APAPI.GetApListChannelInfo(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test APAPIService GetApLldpConfig", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -326,7 +339,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.GetApP2pInfo(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.GetApLldpConfig(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -334,7 +347,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService GetApPortList", func(t *testing.T) {
+	t.Run("Test APAPIService GetApLoadBalanceConfig", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -342,7 +355,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.GetApPortList(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.GetApLoadBalanceConfig(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -350,7 +363,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService GetApPortVlans", func(t *testing.T) {
+	t.Run("Test APAPIService GetApManagementSsidConfig", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -358,7 +371,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.GetApPortVlans(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.GetApManagementSsidConfig(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -366,7 +379,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService GetApQoSConfig", func(t *testing.T) {
+	t.Run("Test APAPIService GetApOfdmaConfig", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -374,7 +387,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.GetApQoSConfig(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.GetApOfdmaConfig(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -382,7 +395,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService GetApSnmpConfig", func(t *testing.T) {
+	t.Run("Test APAPIService GetApP2pInfo", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -390,7 +403,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.GetApSnmpConfig(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.GetApP2pInfo(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -398,7 +411,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService GetApTrunkSettingConfig", func(t *testing.T) {
+	t.Run("Test APAPIService GetApPortList", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -406,7 +419,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.GetApTrunkSettingConfig(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.GetApPortList(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -414,7 +427,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService GetApUplinkConfig", func(t *testing.T) {
+	t.Run("Test APAPIService GetApPortVlans", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -422,7 +435,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.GetApUplinkConfig(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.GetApPortVlans(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -430,7 +443,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService GetApVlanConfig", func(t *testing.T) {
+	t.Run("Test APAPIService GetApQoSConfig", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -438,7 +451,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.GetApVlanConfig(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.GetApQoSConfig(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -446,7 +459,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService GetApVlanConfigV2", func(t *testing.T) {
+	t.Run("Test APAPIService GetApSnmpConfig", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -454,7 +467,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.GetApVlanConfigV2(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.GetApSnmpConfig(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -462,7 +475,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService GetAvailableChannelOfAp", func(t *testing.T) {
+	t.Run("Test APAPIService GetApTrunkSettingConfig", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -470,7 +483,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.GetAvailableChannelOfAp(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.GetApTrunkSettingConfig(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -478,7 +491,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService GetChannelLimitConfig", func(t *testing.T) {
+	t.Run("Test APAPIService GetApUplinkConfig", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -486,7 +499,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.GetChannelLimitConfig(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.GetApUplinkConfig(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -494,7 +507,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService GetDownlinkWiredDevices", func(t *testing.T) {
+	t.Run("Test APAPIService GetApVlanConfigV2", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -502,7 +515,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.GetDownlinkWiredDevices(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.GetApVlanConfigV2(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -510,7 +523,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService GetGeneralConfig2", func(t *testing.T) {
+	t.Run("Test APAPIService GetApVlanConfigV2ByVersionHeader", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -518,7 +531,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.GetGeneralConfig2(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.GetApVlanConfigV2ByVersionHeader(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -526,7 +539,22 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService GetGridMeshCandiParentsForAdopt", func(t *testing.T) {
+	t.Run("Test APAPIService GetAps", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.APAPI.GetAps(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test APAPIService GetAvailableChannelOfAp", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -534,7 +562,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.GetGridMeshCandiParentsForAdopt(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.GetAvailableChannelOfAp(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -542,7 +570,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService GetIpSettingConfig", func(t *testing.T) {
+	t.Run("Test APAPIService GetCandiParents", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -550,7 +578,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.GetIpSettingConfig(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.GetCandiParents(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -558,7 +586,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService GetIpv6SettingConfig", func(t *testing.T) {
+	t.Run("Test APAPIService GetChannelLimitConfig", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -566,7 +594,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.GetIpv6SettingConfig(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.GetChannelLimitConfig(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -574,7 +602,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService GetLanDetail", func(t *testing.T) {
+	t.Run("Test APAPIService GetDownlinkWiredDevices", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -582,7 +610,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.GetLanDetail(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.GetDownlinkWiredDevices(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -590,7 +618,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService GetMeshStatistics", func(t *testing.T) {
+	t.Run("Test APAPIService GetGeneralConfig2", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -598,7 +626,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.GetMeshStatistics(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.GetGeneralConfig2(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -606,39 +634,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService GetMeshStatisticsForMsp", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var mspId string
-		var customerId string
-		var siteId string
-		var apMac string
-
-		resp, httpRes, err := apiClient.ApAPI.GetMeshStatisticsForMsp(context.Background(), mspId, customerId, siteId, apMac).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test ApAPIService GetMultiApPortList", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var omadacId string
-		var siteId string
-
-		resp, httpRes, err := apiClient.ApAPI.GetMultiApPortList(context.Background(), omadacId, siteId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test ApAPIService GetOverviewDetail", func(t *testing.T) {
+	t.Run("Test APAPIService GetGridMeshCandiParentsForAdopt", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -646,7 +642,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.GetOverviewDetail(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.GetGridMeshCandiParentsForAdopt(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -654,7 +650,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService GetParingWindowResult", func(t *testing.T) {
+	t.Run("Test APAPIService GetIpSettingConfig", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -662,7 +658,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.GetParingWindowResult(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.GetIpSettingConfig(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -670,7 +666,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService GetPowerSavingConfig", func(t *testing.T) {
+	t.Run("Test APAPIService GetIpv4AndIpv6SettingConfig", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -678,7 +674,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.GetPowerSavingConfig(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.GetIpv4AndIpv6SettingConfig(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -686,7 +682,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService GetRFScanResult", func(t *testing.T) {
+	t.Run("Test APAPIService GetIpv6SettingConfig", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -694,7 +690,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.GetRFScanResult(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.GetIpv6SettingConfig(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -702,7 +698,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService GetRFScanResultV2", func(t *testing.T) {
+	t.Run("Test APAPIService GetLanDetail", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -710,7 +706,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.GetRFScanResultV2(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.GetLanDetail(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -718,7 +714,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService GetRadiosConfig", func(t *testing.T) {
+	t.Run("Test APAPIService GetMeshStatistics", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -726,7 +722,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.GetRadiosConfig(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.GetMeshStatistics(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -734,7 +730,22 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService GetRadiosDetail", func(t *testing.T) {
+	t.Run("Test APAPIService GetMultiApPortList", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.APAPI.GetMultiApPortList(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test APAPIService GetOverviewDetail", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -742,7 +753,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.GetRadiosDetail(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.GetOverviewDetail(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -750,7 +761,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService GetSpeedTestResults", func(t *testing.T) {
+	t.Run("Test APAPIService GetP2pInfo", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -758,7 +769,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.GetSpeedTestResults(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.GetP2pInfo(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -766,7 +777,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService GetUplinkWiredDetail", func(t *testing.T) {
+	t.Run("Test APAPIService GetPairingWindowResult", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -774,7 +785,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.GetUplinkWiredDetail(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.GetPairingWindowResult(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -782,7 +793,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService GetWlansConfigV2", func(t *testing.T) {
+	t.Run("Test APAPIService GetParingWindowResult", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -790,7 +801,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.GetWlansConfigV2(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.GetParingWindowResult(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -798,7 +809,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService ModifyAfcConfig", func(t *testing.T) {
+	t.Run("Test APAPIService GetPowerSavingConfig", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -806,7 +817,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.ModifyAfcConfig(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.GetPowerSavingConfig(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -814,7 +825,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService ModifyAntSwitchConfig", func(t *testing.T) {
+	t.Run("Test APAPIService GetRFScanResultV2", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -822,7 +833,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.ModifyAntSwitchConfig(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.GetRFScanResultV2(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -830,7 +841,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService ModifyAntennaGainConfig", func(t *testing.T) {
+	t.Run("Test APAPIService GetRFScanResultV2ByVersionHeader", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -838,7 +849,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.ModifyAntennaGainConfig(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.GetRFScanResultV2ByVersionHeader(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -846,7 +857,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService ModifyApBridgeInfo", func(t *testing.T) {
+	t.Run("Test APAPIService GetRadiosConfig", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -854,7 +865,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.ModifyApBridgeInfo(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.GetRadiosConfig(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -862,7 +873,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService ModifyApChannelConfig", func(t *testing.T) {
+	t.Run("Test APAPIService GetRadiosDetail", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -870,7 +881,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.ModifyApChannelConfig(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.GetRadiosDetail(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -878,7 +889,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService ModifyApLagConfig", func(t *testing.T) {
+	t.Run("Test APAPIService GetSpeedTestResults", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -886,7 +897,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.ModifyApLagConfig(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.GetSpeedTestResults(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -894,7 +905,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService ModifyApLoadBalanceConfig", func(t *testing.T) {
+	t.Run("Test APAPIService GetSsidOverrideV2ByVersionHeader", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -902,7 +913,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.ModifyApLoadBalanceConfig(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.GetSsidOverrideV2ByVersionHeader(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -910,7 +921,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService ModifyApManagementSsidConfig", func(t *testing.T) {
+	t.Run("Test APAPIService GetUplinkWiredDetail", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -918,7 +929,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.ModifyApManagementSsidConfig(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.GetUplinkWiredDetail(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -926,7 +937,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService ModifyApOfdmaConfig", func(t *testing.T) {
+	t.Run("Test APAPIService GetWlansConfigV2", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -934,7 +945,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.ModifyApOfdmaConfig(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.GetWlansConfigV2(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -942,7 +953,151 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService ModifyApPort", func(t *testing.T) {
+	t.Run("Test APAPIService ModifyAfcConfig", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var apMac string
+
+		resp, httpRes, err := apiClient.APAPI.ModifyAfcConfig(context.Background(), omadacId, siteId, apMac).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test APAPIService ModifyAntSwitchConfig", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var apMac string
+
+		resp, httpRes, err := apiClient.APAPI.ModifyAntSwitchConfig(context.Background(), omadacId, siteId, apMac).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test APAPIService ModifyAntennaGainConfig", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var apMac string
+
+		resp, httpRes, err := apiClient.APAPI.ModifyAntennaGainConfig(context.Background(), omadacId, siteId, apMac).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test APAPIService ModifyApBridgeInfo", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var apMac string
+
+		resp, httpRes, err := apiClient.APAPI.ModifyApBridgeInfo(context.Background(), omadacId, siteId, apMac).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test APAPIService ModifyApChannelConfig", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var apMac string
+
+		resp, httpRes, err := apiClient.APAPI.ModifyApChannelConfig(context.Background(), omadacId, siteId, apMac).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test APAPIService ModifyApLagConfig", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var apMac string
+
+		resp, httpRes, err := apiClient.APAPI.ModifyApLagConfig(context.Background(), omadacId, siteId, apMac).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test APAPIService ModifyApLoadBalanceConfig", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var apMac string
+
+		resp, httpRes, err := apiClient.APAPI.ModifyApLoadBalanceConfig(context.Background(), omadacId, siteId, apMac).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test APAPIService ModifyApManagementSsidConfig", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var apMac string
+
+		resp, httpRes, err := apiClient.APAPI.ModifyApManagementSsidConfig(context.Background(), omadacId, siteId, apMac).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test APAPIService ModifyApOfdmaConfig", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var apMac string
+
+		resp, httpRes, err := apiClient.APAPI.ModifyApOfdmaConfig(context.Background(), omadacId, siteId, apMac).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test APAPIService ModifyApPort", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -951,7 +1106,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var apMac string
 		var port string
 
-		resp, httpRes, err := apiClient.ApAPI.ModifyApPort(context.Background(), omadacId, siteId, apMac, port).Execute()
+		resp, httpRes, err := apiClient.APAPI.ModifyApPort(context.Background(), omadacId, siteId, apMac, port).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -959,7 +1114,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService ModifyApQosConfig", func(t *testing.T) {
+	t.Run("Test APAPIService ModifyApQosConfig", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -967,7 +1122,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.ModifyApQosConfig(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.ModifyApQosConfig(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -975,7 +1130,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService ModifyApServicesConfig", func(t *testing.T) {
+	t.Run("Test APAPIService ModifyApServicesConfig", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -983,7 +1138,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.ModifyApServicesConfig(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.ModifyApServicesConfig(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -991,7 +1146,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService ModifyApTrunkSettingConfig", func(t *testing.T) {
+	t.Run("Test APAPIService ModifyApTrunkSettingConfig", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -999,7 +1154,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.ModifyApTrunkSettingConfig(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.ModifyApTrunkSettingConfig(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -1007,7 +1162,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService ModifyApUpLinkConfig", func(t *testing.T) {
+	t.Run("Test APAPIService ModifyApUpLinkConfig", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -1015,7 +1170,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.ModifyApUpLinkConfig(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.ModifyApUpLinkConfig(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -1023,7 +1178,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService ModifyApVlanConfig", func(t *testing.T) {
+	t.Run("Test APAPIService ModifyApVlanConfig", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -1031,7 +1186,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.ModifyApVlanConfig(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.ModifyApVlanConfig(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -1039,7 +1194,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService ModifyApWlanGroup", func(t *testing.T) {
+	t.Run("Test APAPIService ModifyApVlanConfigByVersionHeader", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -1047,7 +1202,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.ModifyApWlanGroup(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.ModifyApVlanConfigByVersionHeader(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -1055,7 +1210,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService ModifyChannelLimitConfig", func(t *testing.T) {
+	t.Run("Test APAPIService ModifyApWlanGroup", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -1063,7 +1218,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.ModifyChannelLimitConfig(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.ModifyApWlanGroup(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -1071,7 +1226,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService ModifyGeneralConfig2", func(t *testing.T) {
+	t.Run("Test APAPIService ModifyChannelLimitConfig", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -1079,7 +1234,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.ModifyGeneralConfig2(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.ModifyChannelLimitConfig(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -1087,7 +1242,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService ModifyIpSettingConfig", func(t *testing.T) {
+	t.Run("Test APAPIService ModifyGeneralConfig2", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -1095,7 +1250,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.ModifyIpSettingConfig(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.ModifyGeneralConfig2(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -1103,7 +1258,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService ModifyIpv6SettingConfig", func(t *testing.T) {
+	t.Run("Test APAPIService ModifyIpSettingConfig", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -1111,7 +1266,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.ModifyIpv6SettingConfig(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.ModifyIpSettingConfig(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -1119,7 +1274,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService ModifyPowerSavingConfig", func(t *testing.T) {
+	t.Run("Test APAPIService ModifyIpv6SettingConfig", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -1127,7 +1282,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.ModifyPowerSavingConfig(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.ModifyIpv6SettingConfig(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -1135,7 +1290,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService ModifyRadiosConfig", func(t *testing.T) {
+	t.Run("Test APAPIService ModifyPowerSavingConfig", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -1143,7 +1298,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.ModifyRadiosConfig(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.ModifyPowerSavingConfig(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -1151,7 +1306,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService ModifyWlansConfigV2", func(t *testing.T) {
+	t.Run("Test APAPIService ModifyRadiosConfig", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -1159,7 +1314,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.ModifyWlansConfigV2(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.ModifyRadiosConfig(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -1167,23 +1322,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService MspMoveToCustomer3", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var mspId string
-		var customerId string
-		var siteId string
-
-		resp, httpRes, err := apiClient.ApAPI.MspMoveToCustomer3(context.Background(), mspId, customerId, siteId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test ApAPIService StartParingWindow", func(t *testing.T) {
+	t.Run("Test APAPIService ModifySsidOverrideV2ByVersionHeader", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -1191,7 +1330,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.StartParingWindow(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.ModifySsidOverrideV2ByVersionHeader(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -1199,7 +1338,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService StopParingWindow", func(t *testing.T) {
+	t.Run("Test APAPIService ModifyWlansConfigV2", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -1207,7 +1346,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.StopParingWindow(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.ModifyWlansConfigV2(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -1215,15 +1354,14 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService TriggerRadioFrequencyScan", func(t *testing.T) {
+	t.Run("Test APAPIService QueryMultiApPortList", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
 		var siteId string
-		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.TriggerRadioFrequencyScan(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.QueryMultiApPortList(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -1231,7 +1369,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService TriggerRadioFrequencyScanV2", func(t *testing.T) {
+	t.Run("Test APAPIService StartPairingWindow", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -1239,7 +1377,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.TriggerRadioFrequencyScanV2(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.StartPairingWindow(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -1247,7 +1385,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService TriggerSpeedTest", func(t *testing.T) {
+	t.Run("Test APAPIService StartParingWindow", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -1255,7 +1393,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.TriggerSpeedTest(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.StartParingWindow(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -1263,7 +1401,7 @@ func Test_omada_ApAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ApAPIService UpdateApLocationUseGps", func(t *testing.T) {
+	t.Run("Test APAPIService StopPairingWindow", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -1271,7 +1409,87 @@ func Test_omada_ApAPIService(t *testing.T) {
 		var siteId string
 		var apMac string
 
-		resp, httpRes, err := apiClient.ApAPI.UpdateApLocationUseGps(context.Background(), omadacId, siteId, apMac).Execute()
+		resp, httpRes, err := apiClient.APAPI.StopPairingWindow(context.Background(), omadacId, siteId, apMac).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test APAPIService StopParingWindow", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var apMac string
+
+		resp, httpRes, err := apiClient.APAPI.StopParingWindow(context.Background(), omadacId, siteId, apMac).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test APAPIService TriggerRadioFrequencyScanV2", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var apMac string
+
+		resp, httpRes, err := apiClient.APAPI.TriggerRadioFrequencyScanV2(context.Background(), omadacId, siteId, apMac).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test APAPIService TriggerRadioFrequencyScanV2ByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var apMac string
+
+		resp, httpRes, err := apiClient.APAPI.TriggerRadioFrequencyScanV2ByVersionHeader(context.Background(), omadacId, siteId, apMac).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test APAPIService TriggerSpeedTest", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var apMac string
+
+		resp, httpRes, err := apiClient.APAPI.TriggerSpeedTest(context.Background(), omadacId, siteId, apMac).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test APAPIService UpdateApLocationUseGps", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var apMac string
+
+		resp, httpRes, err := apiClient.APAPI.UpdateApLocationUseGps(context.Background(), omadacId, siteId, apMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AffectedPorts** | Pointer to [**OswPortAndLagNetworkVO**](OswPortAndLagNetworkVO.md) |  | [optional] 
+**AffectedPorts** | Pointer to [**OswPortAndLagNetworkVO**](OswPortAndLagNetworkVO.md) | The ports info that are affected by the network. | [optional] 
 **Clients** | Pointer to [**[]OswClientVO**](OswClientVO.md) | Switch downlink clients. | [optional] 
-**StackDetail** | Pointer to [**OswStackDetailVO**](OswStackDetailVO.md) |  | [optional] 
+**StackDetail** | Pointer to [**OswStackDetailVO**](OswStackDetailVO.md) | Stack detail | [optional] 
 **StackLags** | Pointer to [**[]OswStackMemberLagVO**](OswStackMemberLagVO.md) | Stack lags | [optional] 
 **SupportLayout** | Pointer to **bool** | Whether the device supports reporting port layout information. | [optional] 
 

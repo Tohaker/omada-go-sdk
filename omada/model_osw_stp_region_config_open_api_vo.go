@@ -19,9 +19,9 @@ import (
 // checks if the OswStpRegionConfigOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswStpRegionConfigOpenApiVO{}
 
-// OswStpRegionConfigOpenApiVO Region
+// OswStpRegionConfigOpenApiVO struct for OswStpRegionConfigOpenApiVO
 type OswStpRegionConfigOpenApiVO struct {
-	// Name
+	// Region name, should contain 0 to 32 characters. Only letters, digits, spaces and _ - @ : / . are allowed.
 	Name *string `json:"name,omitempty"`
 	// Revision
 	Revision int32 `json:"revision"`

@@ -36,34 +36,6 @@ func Test_omada_HistoryDataRetentionAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test HistoryDataRetentionAPIService GetMspClientDetailInfoSetting", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var mspId string
-
-		resp, httpRes, err := apiClient.HistoryDataRetentionAPI.GetMspClientDetailInfoSetting(context.Background(), mspId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test HistoryDataRetentionAPIService ModifyMspClientDetailInfoSetting", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var mspId string
-
-		resp, httpRes, err := apiClient.HistoryDataRetentionAPI.ModifyMspClientDetailInfoSetting(context.Background(), mspId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
 	t.Run("Test HistoryDataRetentionAPIService ModifyRetention", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test

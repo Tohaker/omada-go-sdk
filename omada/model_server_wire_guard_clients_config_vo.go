@@ -19,7 +19,7 @@ import (
 // checks if the ServerWireGuardClientsConfigVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ServerWireGuardClientsConfigVO{}
 
-// ServerWireGuardClientsConfigVO WireGuard clients.
+// ServerWireGuardClientsConfigVO struct for ServerWireGuardClientsConfigVO
 type ServerWireGuardClientsConfigVO struct {
 	// IP/MASK address list of server WireGuard peer allowed.
 	AllowedAddress []string `json:"allowedAddress,omitempty"`

@@ -25,7 +25,7 @@ type DBAProfileModifyDTO struct {
 	Assure *int32 `json:"assure,omitempty"`
 	// DBA ID should be within the range of 1 to 512 and should not be null
 	DbaId int32 `json:"dbaId"`
-	// The value for fixed bandwidth is required when the Type is set to FIX or FIX_ASSURE_MAX. Fix should be within the range of 128 to 720000, with the unit in kbit/s.
+	// The value for fixed bandwidth is required when the Type is set to FIX or FIX_ASSURE_MAX. Fix should be within the range of 128 to 920256, with the unit in kbit/s.
 	Fix *int32 `json:"fix,omitempty"`
 	// The value for maximum bandwidth is required when the Type is set to MAX, ASSURE_MAX, or FIX_ASSURE_MAX. Max should be within the range of 128 to 1244160, with the unit in kbit/s.
 	Max *int32 `json:"max,omitempty"`

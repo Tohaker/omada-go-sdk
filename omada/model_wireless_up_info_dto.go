@@ -17,39 +17,39 @@ import (
 // checks if the WirelessUpInfoDTO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &WirelessUpInfoDTO{}
 
-// WirelessUpInfoDTO Wireless UpLink Info
+// WirelessUpInfoDTO Wireless uplink information for an AP.
 type WirelessUpInfoDTO struct {
-	// channel in link
+	// Channel in link
 	Channel *int32 `json:"channel,omitempty"`
-	// downRate of this radio Id
+	// Downlink rate of this radio in bps.
 	DownRate *int64 `json:"downRate,omitempty"`
-	// radio Id used in mesh link
+	// Radio ID used for the mesh link.
 	MeshRadioId *int32 `json:"meshRadioId,omitempty"`
-	// partner link info in mlo mesh link
+	// Partner link information for an MLO mesh link.
 	PartnerLinks []PartnerLinkDTO `json:"partnerLinks,omitempty"`
-	// Rssi
+	// Wireless signal strength in dBm.
 	Rssi *int32 `json:"rssi,omitempty"`
-	// Rssi Percent
+	// Wireless signal strength percentage from 0 to 100.
 	RssiPercent *float32 `json:"rssiPercent,omitempty"`
-	// Rx
+	// Wireless receive rate from the parent AP, in Mbps.
 	Rx *int32 `json:"rx,omitempty"`
-	// Rx Dropped Packets
+	// Number of packets dropped on receive.
 	RxDropPkts *int64 `json:"rxDropPkts,omitempty"`
-	// Rx Error Packets
+	// Number of packets with receive errors.
 	RxErrPkts *int64 `json:"rxErrPkts,omitempty"`
-	// Rx Rate
+	// Wireless receive rate from the parent AP.
 	RxRate *string `json:"rxRate,omitempty"`
-	// Wireless P2P Ap Snr
+	// Wireless P2P AP signal-to-noise ratio (SNR).
 	Snr *int32 `json:"snr,omitempty"`
-	// Tx
+	// Wireless transmit rate toward the parent AP, in Mbps.
 	Tx *int32 `json:"tx,omitempty"`
-	// Tx Dropped Packets
+	// Number of packets dropped on transmit.
 	TxDropPkts *int64 `json:"txDropPkts,omitempty"`
-	// Tx Error Packets
+	// Number of packets with transmit errors.
 	TxErrPkts *int64 `json:"txErrPkts,omitempty"`
-	// Tx Rate
+	// Wireless transmit rate toward the parent AP.
 	TxRate *string `json:"txRate,omitempty"`
-	// upRate of this radio Id
+	// Uplink rate of this radio in bps.
 	UpRate *int64 `json:"upRate,omitempty"`
 }
 

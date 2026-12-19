@@ -27,7 +27,9 @@ type BatchUpdateMultiApPortsOpenApiVO struct {
 	BandwidthControlEnable *bool `json:"bandwidthControlEnable,omitempty"`
 	// Whether to enter a tagged vlan customically. Enter the VLAN ID manually if it is true. and select LAN network profile if it is false.
 	Custom *bool `json:"custom,omitempty"`
+	// Optical ap egress Rate Limit.
 	EgressRateLimit *ONUPortRateLimitVO `json:"egressRateLimit,omitempty"`
+	// Optical ap ingress Rate Limit.
 	IngressRateLimit *ONUPortRateLimitVO `json:"ingressRateLimit,omitempty"`
 	// The list of ap ports which are configured in batches.
 	LanPortList []string `json:"lanPortList"`

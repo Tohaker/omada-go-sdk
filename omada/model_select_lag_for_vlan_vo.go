@@ -17,7 +17,7 @@ import (
 // checks if the SelectLagForVlanVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SelectLagForVlanVO{}
 
-// SelectLagForVlanVO Switch Lags, only valid when type is 2.
+// SelectLagForVlanVO struct for SelectLagForVlanVO
 type SelectLagForVlanVO struct {
 	// Whether the port is affected.
 	Enable *bool `json:"Enable,omitempty"`
@@ -61,6 +61,7 @@ type SelectLagForVlanVO struct {
 	StPorts []string `json:"stPorts,omitempty"`
 	// Whether the auto-select port is unselected by user.
 	UnSelectByUser *bool `json:"unSelectByUser,omitempty"`
+	// The upper device of the port
 	UpperDevice *DeviceBriefVO `json:"upperDevice,omitempty"`
 }
 

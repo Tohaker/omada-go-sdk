@@ -21,8 +21,11 @@ var _ MappedNullable = &VlanNetworkAffectingDeviceDetailVO{}
 type VlanNetworkAffectingDeviceDetailVO struct {
 	// It indicates whether the device is easy managed switch.
 	Es *bool `json:"es,omitempty"`
+	// Agile Series Switch detail info, only valid when type is switch and es is true.
 	EsInfo *VlanNetworkAffectingEsDetailVO `json:"esInfo,omitempty"`
+	// Gateway Info, only valid when type is gateway.
 	GatewayInfo *VlanNetworkAffectingOsgDetailVO `json:"gatewayInfo,omitempty"`
+	// Internet Info, only valid when enable WAN Settings Overrides.
 	InternetInfo *VlanNetworkAffectingInternetDetailVO `json:"internetInfo,omitempty"`
 	// Device mac
 	Mac *string `json:"mac,omitempty"`
@@ -34,9 +37,11 @@ type VlanNetworkAffectingDeviceDetailVO struct {
 	Name *string `json:"name,omitempty"`
 	// Only valid when the device is stack.
 	StackId *string `json:"stackId,omitempty"`
+	// Stack info, only valid when type is switch and stackId is not empty.
 	StackInfo *VlanNetworkAffectingStackDetailVO `json:"stackInfo,omitempty"`
 	// Category of device status,statusCategory should be a value as follows: 0:Disconnected;1:Connected;2:Pending;3:Heartbeat Missed;4:Isolated
 	StatusCategory *int32 `json:"statusCategory,omitempty"`
+	// Switch Info, only valid when type is switch and es is false and stackId is empty.
 	SwitchInfo *VlanNetworkAffectingSwitchDetailVO `json:"switchInfo,omitempty"`
 	// Device type:ap、gateway、switch、olt
 	Type *string `json:"type,omitempty"`

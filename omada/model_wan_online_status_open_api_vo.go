@@ -17,10 +17,12 @@ import (
 // checks if the WanOnlineStatusOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &WanOnlineStatusOpenApiVO{}
 
-// WanOnlineStatusOpenApiVO WAN online status list
+// WanOnlineStatusOpenApiVO struct for WanOnlineStatusOpenApiVO
 type WanOnlineStatusOpenApiVO struct {
 	// Port Online Detection
 	OnlineDetection *int32 `json:"onlineDetection,omitempty"`
+	// Port name
+	PortName *string `json:"portName,omitempty"`
 	// The port UUID of WAN
 	PortUuid *string `json:"portUuid,omitempty"`
 }
@@ -74,6 +76,38 @@ func (o *WanOnlineStatusOpenApiVO) SetOnlineDetection(v int32) {
 	o.OnlineDetection = &v
 }
 
+// GetPortName returns the PortName field value if set, zero value otherwise.
+func (o *WanOnlineStatusOpenApiVO) GetPortName() string {
+	if o == nil || IsNil(o.PortName) {
+		var ret string
+		return ret
+	}
+	return *o.PortName
+}
+
+// GetPortNameOk returns a tuple with the PortName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WanOnlineStatusOpenApiVO) GetPortNameOk() (*string, bool) {
+	if o == nil || IsNil(o.PortName) {
+		return nil, false
+	}
+	return o.PortName, true
+}
+
+// HasPortName returns a boolean if a field has been set.
+func (o *WanOnlineStatusOpenApiVO) HasPortName() bool {
+	if o != nil && !IsNil(o.PortName) {
+		return true
+	}
+
+	return false
+}
+
+// SetPortName gets a reference to the given string and assigns it to the PortName field.
+func (o *WanOnlineStatusOpenApiVO) SetPortName(v string) {
+	o.PortName = &v
+}
+
 // GetPortUuid returns the PortUuid field value if set, zero value otherwise.
 func (o *WanOnlineStatusOpenApiVO) GetPortUuid() string {
 	if o == nil || IsNil(o.PortUuid) {
@@ -118,6 +152,9 @@ func (o WanOnlineStatusOpenApiVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.OnlineDetection) {
 		toSerialize["onlineDetection"] = o.OnlineDetection
+	}
+	if !IsNil(o.PortName) {
+		toSerialize["portName"] = o.PortName
 	}
 	if !IsNil(o.PortUuid) {
 		toSerialize["portUuid"] = o.PortUuid

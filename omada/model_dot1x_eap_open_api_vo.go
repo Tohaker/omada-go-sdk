@@ -25,6 +25,7 @@ type Dot1xEapOpenApiVO struct {
 	Eaps []Dot1xEapSettingOpenApiVO `json:"eaps,omitempty"`
 	// EAP 802.1x function enable status
 	Enable bool `json:"enable"`
+	// Guest VLAN configuration used for EAP 802.1x authentication. Supports three modes: 0 = None, 1 = By Network, 2 = By VLAN ID. Parameter [guestVlanSetting] should not be null when [enable] is TRUE.
 	GuestVlanSetting *Dot1xGuestVlanSettingOpenApiVO `json:"guestVlanSetting,omitempty"`
 	// Format of the MAC address. MacFormat should be a value as follows: 0: aabbccddeeff, 1: aa-bb-cc-dd-ee-ff, 2: aa:bb:cc:dd:ee:ff, 3: AABBCCDDEEFF, 4: AA-BB-CC-DD-EE-FF, 5: AA:BB:CC:DD:EE:FF
 	MacFormat *int32 `json:"macFormat,omitempty"`

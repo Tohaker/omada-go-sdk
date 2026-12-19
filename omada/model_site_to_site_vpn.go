@@ -21,6 +21,7 @@ var _ MappedNullable = &SiteToSiteVpn{}
 
 // SiteToSiteVpn struct for SiteToSiteVpn
 type SiteToSiteVpn struct {
+	// Advanced setting list of the VPN, only for Manual IPSec type.
 	AdvancedSetting *VpnAdvancedSettingOpenApiVO `json:"advancedSetting,omitempty"`
 	// Custom networks of the VPN, only for Manual IPSec type.
 	CustomNetwork []IPSubnetsVO `json:"customNetwork,omitempty"`

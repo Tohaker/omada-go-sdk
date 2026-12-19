@@ -17,7 +17,7 @@ import (
 // checks if the SsidPpskSettingOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SsidPpskSettingOpenApiVO{}
 
-// SsidPpskSettingOpenApiVO PPSK without RADIUS/PPSK without RADIUS SSID config. This is necessary when the value of security is 4(PPSK without RADIUS), 5(PPSK with RADIUS).
+// SsidPpskSettingOpenApiVO struct for SsidPpskSettingOpenApiVO
 type SsidPpskSettingOpenApiVO struct {
 	// MAC address format. This is necessary when the value of security is 5(PPSK with RADIUS); It should be a value as follows: 0: aabbccddeeff; 1: aa-bb-cc-dd-ee-ff; 2: aa:bb:cc:dd:ee:ff; 3: AABBCCDDEEFF; 4: AA-BB-CC-DD-EE-FF; 5: AA:BB:CC:DD:EE:FF.
 	MacFormat *int32 `json:"macFormat,omitempty"`
@@ -27,7 +27,7 @@ type SsidPpskSettingOpenApiVO struct {
 	PpskProfileId *string `json:"ppskProfileId,omitempty"`
 	// This field represents RADIUS Profile ID; This is necessary when the value of security is 5(PPSK with RADIUS); RADIUS Profile(RADIUS Profile Template) can be created using Create a new RADIUS profile(Create a new RADIUS profile template) interface, and RADIUS Profile ID(RADIUS Profile Template ID) can be obtained from Get RADIUS profile list(Get RADIUS profile template list) interface.
 	RadiusProfileId *string `json:"radiusProfileId,omitempty"`
-	// Authentication type. This is necessary when the value of security is 5(PPSK with RADIUS); It should be a value as follows: 0: Mac Auth(Generic RADIUS with bound MAC); 1: EKMS(This configuration applies to the Pro Site of the Omada Pro Controller only); 2: Generic RADIUS with unbound MAC(This configuration applies to the Pro Site of the Omada Pro Controller only).
+	// Authentication type. This is necessary when the value of security is 5(PPSK with RADIUS); It should be a value as follows: 0: Mac Auth(Generic RADIUS with bound MAC); 1: EKMS; 2: Generic RADIUS with unbound MAC.
 	Type *int32 `json:"type,omitempty"`
 }
 

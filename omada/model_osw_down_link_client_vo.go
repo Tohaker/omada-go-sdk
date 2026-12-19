@@ -17,7 +17,7 @@ import (
 // checks if the OswDownLinkClientVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswDownLinkClientVO{}
 
-// OswDownLinkClientVO Downlink Client device list
+// OswDownLinkClientVO struct for OswDownLinkClientVO
 type OswDownLinkClientVO struct {
 	// Device Type: iPhone, iPod, Android, PC, printer, TV...
 	DeviceType *string `json:"deviceType,omitempty"`

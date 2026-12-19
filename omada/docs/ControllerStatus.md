@@ -8,16 +8,19 @@ Name | Type | Description | Notes
 **Category** | Pointer to **string** | Category should be a value as follows: localPro; local; advanced; pro. | [optional] 
 **ControllerType** | Pointer to **int32** | Controller type should be a value as follows: 0: Windows; 1: Linux; 10: OC200; 11: OC300; 12: ER7212PC; 13: OC400; 20: CBC. | [optional] 
 **ControllerVersion** | Pointer to **string** | Controller version | [optional] 
-**DeviceCapacity** | Pointer to [**DeviceCapacity**](DeviceCapacity.md) |  | [optional] 
+**DeviceCapacity** | Pointer to [**DeviceCapacity**](DeviceCapacity.md) | Device capacity | [optional] 
 **FirmwareVersion** | Pointer to **string** | Firmware Version | [optional] 
 **HwcStorage** | Pointer to [**[]DiskCondition**](DiskCondition.md) | Hardware Storage | [optional] 
 **InformUrl** | Pointer to **string** | Inform URL | [optional] 
+**Ip** | Pointer to **string** | Device ip | [optional] 
 **MacAddress** | Pointer to **string** | MAC address, should be a valid MAC address format, e.g. AA-BB-CC-DD-11-22 | [optional] 
 **Model** | Pointer to **string** | Controller Model | [optional] 
+**ModelName** | Pointer to **string** | Controller Model Name | [optional] 
+**ModelVersion** | Pointer to **string** | Controller Model Version | [optional] 
 **Name** | Pointer to **string** | Controller Name | [optional] 
 **Sn** | Pointer to **string** | Device serial number | [optional] 
 **SystemTime** | Pointer to **int64** | System time | [optional] 
-**TimeZone** | Pointer to **string** | For the values of timeZone, refer to section 5.1 of the Open API Access Guide. | [optional] 
+**TimeZone** | Pointer to **string** | For the values of timeZone, refer to section 7.1 of the OpenAPI Access Guide. | [optional] 
 **UpTime** | Pointer to **int64** | Up time (unit: s) | [optional] 
 
 ## Methods
@@ -239,6 +242,31 @@ SetInformUrl sets InformUrl field to given value.
 
 HasInformUrl returns a boolean if a field has been set.
 
+### GetIp
+
+`func (o *ControllerStatus) GetIp() string`
+
+GetIp returns the Ip field if non-nil, zero value otherwise.
+
+### GetIpOk
+
+`func (o *ControllerStatus) GetIpOk() (*string, bool)`
+
+GetIpOk returns a tuple with the Ip field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIp
+
+`func (o *ControllerStatus) SetIp(v string)`
+
+SetIp sets Ip field to given value.
+
+### HasIp
+
+`func (o *ControllerStatus) HasIp() bool`
+
+HasIp returns a boolean if a field has been set.
+
 ### GetMacAddress
 
 `func (o *ControllerStatus) GetMacAddress() string`
@@ -288,6 +316,56 @@ SetModel sets Model field to given value.
 `func (o *ControllerStatus) HasModel() bool`
 
 HasModel returns a boolean if a field has been set.
+
+### GetModelName
+
+`func (o *ControllerStatus) GetModelName() string`
+
+GetModelName returns the ModelName field if non-nil, zero value otherwise.
+
+### GetModelNameOk
+
+`func (o *ControllerStatus) GetModelNameOk() (*string, bool)`
+
+GetModelNameOk returns a tuple with the ModelName field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetModelName
+
+`func (o *ControllerStatus) SetModelName(v string)`
+
+SetModelName sets ModelName field to given value.
+
+### HasModelName
+
+`func (o *ControllerStatus) HasModelName() bool`
+
+HasModelName returns a boolean if a field has been set.
+
+### GetModelVersion
+
+`func (o *ControllerStatus) GetModelVersion() string`
+
+GetModelVersion returns the ModelVersion field if non-nil, zero value otherwise.
+
+### GetModelVersionOk
+
+`func (o *ControllerStatus) GetModelVersionOk() (*string, bool)`
+
+GetModelVersionOk returns a tuple with the ModelVersion field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetModelVersion
+
+`func (o *ControllerStatus) SetModelVersion(v string)`
+
+SetModelVersion sets ModelVersion field to given value.
+
+### HasModelVersion
+
+`func (o *ControllerStatus) HasModelVersion() bool`
+
+HasModelVersion returns a boolean if a field has been set.
 
 ### GetName
 

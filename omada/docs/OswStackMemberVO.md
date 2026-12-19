@@ -5,16 +5,17 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Active** | Pointer to **bool** | Indicates whether the device is activated | [optional] 
+**AddedInAdvanced** | Pointer to **bool** | Whether the device is added in advanced. | [optional] 
 **Block** | Pointer to **string** | Block port | [optional] 
 **BlockNum** | Pointer to **int32** | Number of blocks | [optional] 
 **Category** | Pointer to **string** | Category | [optional] 
 **Compatible** | Pointer to **int32** | Compatible Type | [optional] 
-**CompoundModel** | Pointer to **string** |  | [optional] 
+**CompoundModel** | Pointer to **string** | Model complex used in the backend.Ap：model+(country)+modelVersion,  EAP225(EU) v3.0 Ap: specialModel+modelVersion, EAP225-Outdoor-1a20a950b8d950e8 v1.0  Gateway/Switch：model+modelVersion, Osg v3.0 | [optional] 
 **CpuUtil** | Pointer to **int32** | Real-time CPU usage | [optional] 
 **DefaultGroupSpeedCap** | Pointer to **[]int32** | Stack port aggregation group default link speed capability | [optional] 
 **DeviceSeriesType** | Pointer to **int32** | DeviceSeriesType should be a value as follows: 0: advanced; 1: pro | [optional] 
 **DownlinkList** | Pointer to [**[]OswDownlinkVO**](OswDownlinkVO.md) | Downlink Omada device list | [optional] 
-**DueTime** | Pointer to **int64** | Expiration time | [optional] 
+**DueTime** | Pointer to **int64** | Expiration time. Unit: millisecond. | [optional] 
 **DueTimeLeft** | Pointer to **int64** | The number of milliseconds from the current time to the expiration time | [optional] 
 **InWhitelist** | Pointer to **bool** | Indicates whether it is in the whitelist | [optional] 
 **InitialUnbindingLimit** | Pointer to **int32** | The initial number of times to unbind the license | [optional] 
@@ -28,7 +29,7 @@ Name | Type | Description | Notes
 **Mac** | **string** | Device Mac | 
 **MaxStackGroups** | Pointer to **int32** | Maximum number of stacking port aggregation groups supported | [optional] 
 **MaxStackUnitNumber** | Pointer to **int32** | The maximum unit number supported by the device, starting from 1 | [optional] 
-**MemUitl** | Pointer to **int32** | Real-time memory usage | [optional] 
+**MemUtil** | Pointer to **int32** | Real-time memory usage | [optional] 
 **MemberStatus** | Pointer to **int32** | Stack Member Status should be a value as follows: 0: master; 1: slaver; 2: notInitial; 3: licenseOverdue; 4: licenseUnactive | [optional] 
 **Model** | Pointer to **string** | Member Model | [optional] 
 **ModelVersion** | Pointer to **string** | Member Model Version | [optional] 
@@ -42,15 +43,15 @@ Name | Type | Description | Notes
 **Ports** | Pointer to [**[]OswStackMemberPortVO**](OswStackMemberPortVO.md) | Including some port configuration information and port real-time status | [optional] 
 **Priority** | **int32** | Priority of the device in the local stacking system | 
 **ShowModel** | Pointer to **string** | ShowModel | [optional] 
-**StackPortCap** | Pointer to **map[string][]string** |  | [optional] 
+**StackPortCap** | Pointer to **map[string][]string** | Stack port capability. The map key is the device MAC address; the map value is the list of standard stack ports of that device. | [optional] 
 **StackPortConfigCaps** | Pointer to [**[]OswStackPortCapVO**](OswStackPortCapVO.md) | Ports capability that support configuration as stack port | [optional] 
 **StackPorts** | [**[]OswStackPortGroupVO**](OswStackPortGroupVO.md) | Stack port list | 
 **Status** | Pointer to **int32** | Device Status | [optional] 
-**StatusCategory** | Pointer to **int32** |  | [optional] 
+**StatusCategory** | Pointer to **int32** | Category of the actual device status. | [optional] 
 **SupportStackGroupSpeed** | Pointer to **bool** | Indicates whether the member device supports configuring the link speed of the stack port aggregation group | [optional] 
 **Type** | Pointer to **string** | Type | [optional] 
 **Unit** | **int32** | Unit number of the local stacking system of the device | 
-**Uplink** | Pointer to [**OswUplinkVO**](OswUplinkVO.md) |  | [optional] 
+**Uplink** | Pointer to [**OswUplinkVO**](OswUplinkVO.md) | Uplink Omada device | [optional] 
 **Uptime** | Pointer to **string** | Uptime | [optional] 
 **Version** | Pointer to **string** | Software Version | [optional] 
 
@@ -97,6 +98,31 @@ SetActive sets Active field to given value.
 `func (o *OswStackMemberVO) HasActive() bool`
 
 HasActive returns a boolean if a field has been set.
+
+### GetAddedInAdvanced
+
+`func (o *OswStackMemberVO) GetAddedInAdvanced() bool`
+
+GetAddedInAdvanced returns the AddedInAdvanced field if non-nil, zero value otherwise.
+
+### GetAddedInAdvancedOk
+
+`func (o *OswStackMemberVO) GetAddedInAdvancedOk() (*bool, bool)`
+
+GetAddedInAdvancedOk returns a tuple with the AddedInAdvanced field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAddedInAdvanced
+
+`func (o *OswStackMemberVO) SetAddedInAdvanced(v bool)`
+
+SetAddedInAdvanced sets AddedInAdvanced field to given value.
+
+### HasAddedInAdvanced
+
+`func (o *OswStackMemberVO) HasAddedInAdvanced() bool`
+
+HasAddedInAdvanced returns a boolean if a field has been set.
 
 ### GetBlock
 
@@ -668,30 +694,30 @@ SetMaxStackUnitNumber sets MaxStackUnitNumber field to given value.
 
 HasMaxStackUnitNumber returns a boolean if a field has been set.
 
-### GetMemUitl
+### GetMemUtil
 
-`func (o *OswStackMemberVO) GetMemUitl() int32`
+`func (o *OswStackMemberVO) GetMemUtil() int32`
 
-GetMemUitl returns the MemUitl field if non-nil, zero value otherwise.
+GetMemUtil returns the MemUtil field if non-nil, zero value otherwise.
 
-### GetMemUitlOk
+### GetMemUtilOk
 
-`func (o *OswStackMemberVO) GetMemUitlOk() (*int32, bool)`
+`func (o *OswStackMemberVO) GetMemUtilOk() (*int32, bool)`
 
-GetMemUitlOk returns a tuple with the MemUitl field if it's non-nil, zero value otherwise
+GetMemUtilOk returns a tuple with the MemUtil field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetMemUitl
+### SetMemUtil
 
-`func (o *OswStackMemberVO) SetMemUitl(v int32)`
+`func (o *OswStackMemberVO) SetMemUtil(v int32)`
 
-SetMemUitl sets MemUitl field to given value.
+SetMemUtil sets MemUtil field to given value.
 
-### HasMemUitl
+### HasMemUtil
 
-`func (o *OswStackMemberVO) HasMemUitl() bool`
+`func (o *OswStackMemberVO) HasMemUtil() bool`
 
-HasMemUitl returns a boolean if a field has been set.
+HasMemUtil returns a boolean if a field has been set.
 
 ### GetMemberStatus
 

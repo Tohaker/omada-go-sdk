@@ -17,8 +17,9 @@ import (
 // checks if the GatewayIspLoadInfoVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &GatewayIspLoadInfoVO{}
 
-// GatewayIspLoadInfoVO Gateway isp info list.
+// GatewayIspLoadInfoVO struct for GatewayIspLoadInfoVO
 type GatewayIspLoadInfoVO struct {
+	// Isp info.
 	IspInfo *IspInfoVO `json:"ispInfo,omitempty"`
 	// Gateway MAC.
 	Mac *string `json:"mac,omitempty"`

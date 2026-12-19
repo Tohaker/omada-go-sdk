@@ -4,13 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Ids** | Pointer to **[]string** | A set of Bluetooth Advertising entry ids to be deleted. | [optional] 
+**Ids** | **[]string** | A set of Bluetooth Advertising entry ids to be deleted. | 
 
 ## Methods
 
 ### NewBatchDeleteCommonOpenApiVO
 
-`func NewBatchDeleteCommonOpenApiVO() *BatchDeleteCommonOpenApiVO`
+`func NewBatchDeleteCommonOpenApiVO(ids []string, ) *BatchDeleteCommonOpenApiVO`
 
 NewBatchDeleteCommonOpenApiVO instantiates a new BatchDeleteCommonOpenApiVO object
 This constructor will assign default values to properties that have it defined,
@@ -44,11 +44,6 @@ and a boolean to check if the value has been set.
 
 SetIds sets Ids field to given value.
 
-### HasIds
-
-`func (o *BatchDeleteCommonOpenApiVO) HasIds() bool`
-
-HasIds returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

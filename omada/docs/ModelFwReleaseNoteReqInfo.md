@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**OemId** | **string** | ID, you can also get this field throw: \&quot;Get the firmware pool list\&quot; | 
+**OemId** | **string** | ID, you can also get this field throw: \&quot;Get the firmware pool list\&quot;. Required. | 
 
 ## Methods
 

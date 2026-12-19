@@ -20,6 +20,9 @@ var _ MappedNullable = &LanNetworkVlansOpenApiVO{}
 // LanNetworkVlansOpenApiVO struct for LanNetworkVlansOpenApiVO
 type LanNetworkVlansOpenApiVO struct {
 	// Lan network ID.
+	Id *string `json:"id,omitempty"`
+	// Lan network ID. This field will be removed in a future release; use id instead.
+	// Deprecated
 	LanNetworkId *string `json:"lanNetworkId,omitempty"`
 	// Created vlan in site. Valid range is from 2 to 4090 in \"Oui based vlan\".
 	Vlan *int32 `json:"vlan,omitempty"`
@@ -42,7 +45,40 @@ func NewLanNetworkVlansOpenApiVOWithDefaults() *LanNetworkVlansOpenApiVO {
 	return &this
 }
 
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *LanNetworkVlansOpenApiVO) GetId() string {
+	if o == nil || IsNil(o.Id) {
+		var ret string
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *LanNetworkVlansOpenApiVO) GetIdOk() (*string, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *LanNetworkVlansOpenApiVO) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given string and assigns it to the Id field.
+func (o *LanNetworkVlansOpenApiVO) SetId(v string) {
+	o.Id = &v
+}
+
 // GetLanNetworkId returns the LanNetworkId field value if set, zero value otherwise.
+// Deprecated
 func (o *LanNetworkVlansOpenApiVO) GetLanNetworkId() string {
 	if o == nil || IsNil(o.LanNetworkId) {
 		var ret string
@@ -53,6 +89,7 @@ func (o *LanNetworkVlansOpenApiVO) GetLanNetworkId() string {
 
 // GetLanNetworkIdOk returns a tuple with the LanNetworkId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *LanNetworkVlansOpenApiVO) GetLanNetworkIdOk() (*string, bool) {
 	if o == nil || IsNil(o.LanNetworkId) {
 		return nil, false
@@ -70,6 +107,7 @@ func (o *LanNetworkVlansOpenApiVO) HasLanNetworkId() bool {
 }
 
 // SetLanNetworkId gets a reference to the given string and assigns it to the LanNetworkId field.
+// Deprecated
 func (o *LanNetworkVlansOpenApiVO) SetLanNetworkId(v string) {
 	o.LanNetworkId = &v
 }
@@ -116,6 +154,9 @@ func (o LanNetworkVlansOpenApiVO) MarshalJSON() ([]byte, error) {
 
 func (o LanNetworkVlansOpenApiVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
+	}
 	if !IsNil(o.LanNetworkId) {
 		toSerialize["lanNetworkId"] = o.LanNetworkId
 	}

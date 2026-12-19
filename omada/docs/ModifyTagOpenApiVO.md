@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Name** | **string** | Tag name should contain 1 to 128 ASCII characters. | 
-**TagId** | **string** | Tag ID | 
+**Name** | **string** | Tag name should contain 1 to 128 ASCII characters. Required. | 
+**TagId** | **string** | Tag ID. Required. | 
 
 ## Methods
 

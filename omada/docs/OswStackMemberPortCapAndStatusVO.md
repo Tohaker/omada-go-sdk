@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**PortStatus** | Pointer to [**OswPortStatusVO**](OswPortStatusVO.md) |  | [optional] 
+**PortStatus** | Pointer to [**OswPortStatusVO**](OswPortStatusVO.md) | Port Status | [optional] 
 **StackSupport** | Pointer to **bool** | Stack Support | [optional] 
-**StandardPort** | Pointer to [**OswStandPortVO**](OswStandPortVO.md) |  | [optional] 
+**StandardPort** | Pointer to [**OswStandPortVO**](OswStandPortVO.md) | Standard Port | [optional] 
 
 ## Methods
 

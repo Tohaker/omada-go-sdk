@@ -17,7 +17,7 @@ import (
 // checks if the ExcludeChannelVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ExcludeChannelVO{}
 
-// ExcludeChannelVO Excluded 5 GHz channel list.
+// ExcludeChannelVO struct for ExcludeChannelVO
 type ExcludeChannelVO struct {
 	// Channel.
 	Channel *int32 `json:"channel,omitempty"`

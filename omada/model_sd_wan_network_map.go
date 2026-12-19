@@ -17,7 +17,7 @@ import (
 // checks if the SdWanNetworkMap type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SdWanNetworkMap{}
 
-// SdWanNetworkMap A list of the mapped network
+// SdWanNetworkMap struct for SdWanNetworkMap
 type SdWanNetworkMap struct {
 	// The name of the device
 	DeviceName *string `json:"deviceName,omitempty"`

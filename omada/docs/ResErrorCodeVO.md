@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ErrorCode** | Pointer to **int32** |  | [optional] 
-**Msg** | Pointer to **string** |  | [optional] 
+**ErrorCode** | Pointer to **int32** | Error code. | [optional] 
+**Msg** | Pointer to **string** | Error message. | [optional] 
 
 ## Methods
 

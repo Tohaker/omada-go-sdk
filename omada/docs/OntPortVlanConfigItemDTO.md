@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **Id** | **int32** | Vlan ID should not be null | 
 **Spriority** | Pointer to **int32** | SVlan priority should be within the range of -2 to 7 | [optional] 
 **Svlan** | **int32** | SVlan ID should be within the range of 1 to 4095 and should not be null | 
-**VlanMode** | **string** | Vlan mode should not be null,vlanMode should be a value as follows:TRANSLATION,QINQ,TRUNK | 
+**VlanMode** | **string** | VLAN mode should be a value as follows: TRANSLATION; QINQ; TRUNK. | 
 
 ## Methods
 

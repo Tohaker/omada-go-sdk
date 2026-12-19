@@ -19,9 +19,9 @@ var _ MappedNullable = &ApL3AccessConfigOpenApiVO{}
 
 // ApL3AccessConfigOpenApiVO struct for ApL3AccessConfigOpenApiVO
 type ApL3AccessConfigOpenApiVO struct {
-	// Whether to enable the EAP L3 Accessibility setting.
+	// true: The EAP L3 Accessibility setting is enabled; false: The EAP L3 Accessibility setting is disabled.
 	Enable *bool `json:"enable,omitempty"`
-	// Whether the L3Access function is supported.
+	// true: The AP supports the L3 Access function; false: The AP does not support the L3 Access function.
 	SupportL3Access *bool `json:"supportL3Access,omitempty"`
 }
 

@@ -6,8 +6,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **DeviceMacs** | **[]string** | MAC address of the selected devices. E.g. AA-BB-CC-DD-11-22 | 
 **Name** | **string** | Upgrade schedule name should contain 1 to 128 characters. | 
-**NextExecuteTime** | Pointer to **int64** | Execution timeStamp(ms). Required when type is 0. | [optional] 
-**OccurrenceTime** | Pointer to [**BaseScheduleTimeOpenApiVO**](BaseScheduleTimeOpenApiVO.md) |  | [optional] 
+**NextExecuteTime** | Pointer to **int64** | Execution timeStamp(ms). Required when type is 0. Unit: millisecond. | [optional] 
+**OccurrenceTime** | Pointer to [**BaseScheduleTimeOpenApiVO**](BaseScheduleTimeOpenApiVO.md) | Execution occurrence setting. Required when type is 1. timingType should be between 1 and 3; hour should be between 0 and 23; minute should be between 0 and 59. | [optional] 
 **Status** | **bool** | Upgrade schedule status. | 
 **Type** | **int32** | Type should be a value as follows: 0: execute only once; 1: repeat | 
 

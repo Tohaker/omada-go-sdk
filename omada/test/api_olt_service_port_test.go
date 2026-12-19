@@ -38,6 +38,22 @@ func Test_omada_OLTServicePortAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test OLTServicePortAPIService BatchDeleteServicePorts", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var deviceMac string
+
+		resp, httpRes, err := apiClient.OLTServicePortAPI.BatchDeleteServicePorts(context.Background(), omadacId, siteId, deviceMac).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test OLTServicePortAPIService ClearStatisticInfo", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -47,6 +63,22 @@ func Test_omada_OLTServicePortAPIService(t *testing.T) {
 		var deviceMac string
 
 		resp, httpRes, err := apiClient.OLTServicePortAPI.ClearStatisticInfo(context.Background(), omadacId, siteId, deviceMac).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test OLTServicePortAPIService CreateServicePorts", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var deviceMac string
+
+		resp, httpRes, err := apiClient.OLTServicePortAPI.CreateServicePorts(context.Background(), omadacId, siteId, deviceMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

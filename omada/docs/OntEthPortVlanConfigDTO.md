@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ConfigItemList** | Pointer to [**[]OntPortVlanConfigItemDTO**](OntPortVlanConfigItemDTO.md) |  | [optional] 
-**VlanConfigMode** | **string** |  | 
+**ConfigItemList** | Pointer to [**[]OntPortVlanConfigItemDTO**](OntPortVlanConfigItemDTO.md) | Config item list | [optional] 
+**VlanConfigMode** | **string** | VLAN configuration mode should be a value as follows: TRANSPARENT, OTHERS. | 
 
 ## Methods
 

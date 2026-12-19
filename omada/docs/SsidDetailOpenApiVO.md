@@ -7,39 +7,41 @@ Name | Type | Description | Notes
 **ApGroupIds** | Pointer to **[]string** | List of AP Group IDs associated with this SSID | [optional] 
 **AutoWanAccess** | Pointer to **bool** | Whether to enable auto wan access. True: enable, false: disable. | [optional] 
 **Band** | Pointer to **int32** | SSID band. The lowest bit indicates whether 2.4G is included; the second lowest bit indicates whether 5G is included; the third lowest bit indicates whether 6G is included; 1 means included while 0 means not included. For example, 7(111) means that 2G/5G/6G are enabled; 1(001) means that 2G is enabled. (When 5G is included，it means 5G/5G1/5G2 are enabled.) | [optional] 
+**BandSteer** | Pointer to [**BandSteerOpenApiVO**](BandSteerOpenApiVO.md) | SSID Band Steer config. | [optional] 
 **Broadcast** | Pointer to **bool** | SSID broadcast config status. True: enable, false: disable. | [optional] 
-**ChooseDevices** | Pointer to **int32** | description &#x3D; select all devices or not. 0 means select all devices, 1 means not select all devices. | [optional] 
-**ClientRateLimit** | Pointer to [**RateLimitSettingOpenApiVO**](RateLimitSettingOpenApiVO.md) |  | [optional] 
+**ChooseDevices** | Pointer to **int32** | Whether to select all devices. 0 means select all devices; 1 means not select all devices. | [optional] 
+**ClientRateLimit** | Pointer to [**RateLimitSettingOpenApiVO**](RateLimitSettingOpenApiVO.md) | Client Rate Limit config. | [optional] 
 **DeviceType** | Pointer to **int32** | SSID device type, identify which devices this SSID will take effect. The lowest bit indicates whether [EAP] is included, the second low bit indicates whether [Gateway] is included, 1 means included while 0 means not included; For example, 3(11) means that EAP/Gateway is enabled, 1(01) means that EAP is enabled. | [optional] 
-**DhcpOption82** | Pointer to [**SsidDhcpOptionOpenApiVO**](SsidDhcpOptionOpenApiVO.md) |  | [optional] 
+**DhcpOption82** | Pointer to [**SsidDhcpOptionOpenApiVO**](SsidDhcpOptionOpenApiVO.md) | SSID DHCP Option 82 config. | [optional] 
 **Enable11r** | Pointer to **bool** | SSID 802.11r config status. True: enable, false: disable. | [optional] 
 **EnhancedIotConnectivity** | Pointer to **bool** | SSID Enhanced IoT Connectivity config status. True: enable, false: disable. This configuration can be enabled only when the 5GHz and 6GHz bands are disabled, the parameters [versionEnt] and [versionPsk] are not set to 4, and the following configurations are disabled: [hotspotV2Enable], [bandSteer], [arpCastEnable], [loadBalance], [enable11r], [gikRekeyPskEnable], [pmfMode], [mloEnable]. | [optional] 
-**EntSetting** | Pointer to [**SsidEnterpriseSettingOpenApiVO**](SsidEnterpriseSettingOpenApiVO.md) |  | [optional] 
+**EntSetting** | Pointer to [**SsidEnterpriseSettingOpenApiVO**](SsidEnterpriseSettingOpenApiVO.md) | WPA-Enterprise SSID config. This is necessary when the value of security is 2(WPA-Enterprise). | [optional] 
 **GuestNetEnable** | Pointer to **bool** | SSID guest network config status. True: enable, false: disable. | [optional] 
-**HidePwd** | Pointer to **bool** | If this field is true, the SSID password will be hidden. | [optional] 
-**HotspotV2Setting** | Pointer to [**HotspotV2SettingOpenApiVO**](HotspotV2SettingOpenApiVO.md) |  | [optional] 
+**HidePwd** | Pointer to **bool** | SSID password visibility. true: hidden; false: visible. | [optional] 
+**HotspotV2Setting** | Pointer to [**HotspotV2SettingOpenApiVO**](HotspotV2SettingOpenApiVO.md) | Hotspot 2.0 is a WFA (Wi-Fi Alliance) technical specification based on IEEE 802.11u protocol.&lt;br /&gt;It provides a simplified mechanism for wireless clients to discover and connect to suitable networks and switch seamlessly between mobile networks and wireless networks. | [optional] 
 **Id** | Pointer to **string** | SSID ID | [optional] 
-**MacFilter** | Pointer to [**SsidMacFilterOpenApiVO**](SsidMacFilterOpenApiVO.md) |  | [optional] 
+**LoadBalance** | Pointer to [**LoadBalanceOpenApiVO**](LoadBalanceOpenApiVO.md) | SSID Load Balance config. | [optional] 
+**MacFilter** | Pointer to [**SsidMacFilterOpenApiVO**](SsidMacFilterOpenApiVO.md) | SSID MAC Filter config. | [optional] 
 **MloEnable** | Pointer to **bool** | SSID MLO config status. True: enable, false: disable. | [optional] 
-**MultiCast** | Pointer to [**SsidMultiCastOpenApiVO**](SsidMultiCastOpenApiVO.md) |  | [optional] 
+**MultiCast** | Pointer to [**SsidMultiCastOpenApiVO**](SsidMultiCastOpenApiVO.md) | SSID Multicast/Broadcast Management config. | [optional] 
 **Name** | Pointer to **string** | SSID name. It should contain 1 to 32 UTF-8 characters. | [optional] 
-**OweEnable** | Pointer to **bool** | Opportunistic Wireless Encryption, also known as Enhanced Open, is a certification provided by the Wi-Fi Alliance as part of the WPA3 wireless security standard. OWE will enable two wireless VAPs per radio, one for access of OWE-supported stations, and one for access of other stations. An SSID with OWE enabled will be counted as two SSID entries for 2G and 5G. | [optional] 
+**OweEnable** | Pointer to **bool** | Whether Opportunistic Wireless Encryption is enabled. true: enabled; false: disabled. Opportunistic Wireless Encryption, also known as Enhanced Open, is a certification provided by the Wi-Fi Alliance as part of the WPA3 wireless security standard. OWE will enable two wireless VAPs per radio, one for access of OWE-supported stations, and one for access of other stations. An SSID with OWE enabled will be counted as two SSID entries for 2G and 5G. | [optional] 
 **PmfMode** | Pointer to **int32** | SSID PMF mode. It should be a value as follows: 1: Mandatory; 2: Capable; 3: Disable. | [optional] 
-**PpskSetting** | Pointer to [**SsidPpskSettingOpenApiVO**](SsidPpskSettingOpenApiVO.md) |  | [optional] 
+**PpskSetting** | Pointer to [**SsidPpskSettingOpenApiVO**](SsidPpskSettingOpenApiVO.md) | PPSK without RADIUS/PPSK without RADIUS SSID config. This is necessary when the value of security is 4(PPSK without RADIUS), 5(PPSK with RADIUS). | [optional] 
 **ProhibitWifiShare** | Pointer to **bool** | SSID prohibitWifiShare config status. True: enable, false: disable. | [optional] 
-**PskSetting** | Pointer to [**SsidPskSettingOpenApiVO**](SsidPskSettingOpenApiVO.md) |  | [optional] 
-**RateControl** | Pointer to [**SsidRateControlOpenApiVO**](SsidRateControlOpenApiVO.md) |  | [optional] 
+**PskSetting** | Pointer to [**SsidPskSettingOpenApiVO**](SsidPskSettingOpenApiVO.md) | WPA-Personal SSID config. This is necessary when the value of security is 3(WPA-Personal), 4(PPSK without RADIUS), 5(PPSK with RADIUS). | [optional] 
+**RateControl** | Pointer to [**SsidRateControlOpenApiVO**](SsidRateControlOpenApiVO.md) | SSID 802.11 Rate Control config. | [optional] 
 **Security** | Pointer to **int32** | SSID security mode; Security should be a value as follows: 0: None; 2: WPA-Enterprise; 3: WPA-Personal; 4: PPSK without RADIUS; 5: PPSK with RADIUS. | [optional] 
-**SsidDhcpOption** | Pointer to [**BandSteerOpenApiVO**](BandSteerOpenApiVO.md) |  | [optional] 
+**ShowOnScreen** | Pointer to **bool** | SSID show on screen. True: enable, false: disable. Only SSIDs configured with either WPAP or NONE authentication support enabling this setting, and the maximum number of SSIDs allowed to enable this configuration within a single site is 8. | [optional] 
 **SsidEnable** | Pointer to **bool** | SSID enable status. True: enable, false: disable. | [optional] 
 **SsidId** | Pointer to **string** | SSID ID, kept for backward compatibility and equivalent to id. This field will be removed in a future release; use id instead. | [optional] 
-**SsidRateLimit** | Pointer to [**RateLimitSettingOpenApiVO**](RateLimitSettingOpenApiVO.md) |  | [optional] 
+**SsidRateLimit** | Pointer to [**RateLimitSettingOpenApiVO**](RateLimitSettingOpenApiVO.md) | SSID Rate Limit config. | [optional] 
 **VlanEnable** | Pointer to **bool** | SSID VLAN config status. True: enable, false: disable. | [optional] 
 **VlanId** | Pointer to **int32** | SSID VLAN ID. This field is required when Parameter [vlanEnable] is true; It should be within the range of 1–4094. | [optional] 
-**VlanSetting** | Pointer to [**SsidVlanSettingOpenApiVO**](SsidVlanSettingOpenApiVO.md) |  | [optional] 
+**VlanSetting** | Pointer to [**SsidVlanSettingOpenApiVO**](SsidVlanSettingOpenApiVO.md) | SSID VLAN configuration. | [optional] 
 **WifiCallingEnable** | Pointer to **bool** | SSID Wifi Calling config status. True: enable, false: disable. | [optional] 
 **WifiCallingId** | Pointer to **string** | The ID of the Wi-Fi calling profile bound to the SSID. When parameter [wifiCallingEnable] is true, it should not be null. | [optional] 
-**WlanSchedule** | Pointer to [**SsidWlanScheduleOpenApiVO**](SsidWlanScheduleOpenApiVO.md) |  | [optional] 
+**WlanSchedule** | Pointer to [**SsidWlanScheduleOpenApiVO**](SsidWlanScheduleOpenApiVO.md) | SSID WLAN schedule config. | [optional] 
 
 ## Methods
 
@@ -134,6 +136,31 @@ SetBand sets Band field to given value.
 `func (o *SsidDetailOpenApiVO) HasBand() bool`
 
 HasBand returns a boolean if a field has been set.
+
+### GetBandSteer
+
+`func (o *SsidDetailOpenApiVO) GetBandSteer() BandSteerOpenApiVO`
+
+GetBandSteer returns the BandSteer field if non-nil, zero value otherwise.
+
+### GetBandSteerOk
+
+`func (o *SsidDetailOpenApiVO) GetBandSteerOk() (*BandSteerOpenApiVO, bool)`
+
+GetBandSteerOk returns a tuple with the BandSteer field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetBandSteer
+
+`func (o *SsidDetailOpenApiVO) SetBandSteer(v BandSteerOpenApiVO)`
+
+SetBandSteer sets BandSteer field to given value.
+
+### HasBandSteer
+
+`func (o *SsidDetailOpenApiVO) HasBandSteer() bool`
+
+HasBandSteer returns a boolean if a field has been set.
 
 ### GetBroadcast
 
@@ -435,6 +462,31 @@ SetId sets Id field to given value.
 
 HasId returns a boolean if a field has been set.
 
+### GetLoadBalance
+
+`func (o *SsidDetailOpenApiVO) GetLoadBalance() LoadBalanceOpenApiVO`
+
+GetLoadBalance returns the LoadBalance field if non-nil, zero value otherwise.
+
+### GetLoadBalanceOk
+
+`func (o *SsidDetailOpenApiVO) GetLoadBalanceOk() (*LoadBalanceOpenApiVO, bool)`
+
+GetLoadBalanceOk returns a tuple with the LoadBalance field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLoadBalance
+
+`func (o *SsidDetailOpenApiVO) SetLoadBalance(v LoadBalanceOpenApiVO)`
+
+SetLoadBalance sets LoadBalance field to given value.
+
+### HasLoadBalance
+
+`func (o *SsidDetailOpenApiVO) HasLoadBalance() bool`
+
+HasLoadBalance returns a boolean if a field has been set.
+
 ### GetMacFilter
 
 `func (o *SsidDetailOpenApiVO) GetMacFilter() SsidMacFilterOpenApiVO`
@@ -710,30 +762,30 @@ SetSecurity sets Security field to given value.
 
 HasSecurity returns a boolean if a field has been set.
 
-### GetSsidDhcpOption
+### GetShowOnScreen
 
-`func (o *SsidDetailOpenApiVO) GetSsidDhcpOption() BandSteerOpenApiVO`
+`func (o *SsidDetailOpenApiVO) GetShowOnScreen() bool`
 
-GetSsidDhcpOption returns the SsidDhcpOption field if non-nil, zero value otherwise.
+GetShowOnScreen returns the ShowOnScreen field if non-nil, zero value otherwise.
 
-### GetSsidDhcpOptionOk
+### GetShowOnScreenOk
 
-`func (o *SsidDetailOpenApiVO) GetSsidDhcpOptionOk() (*BandSteerOpenApiVO, bool)`
+`func (o *SsidDetailOpenApiVO) GetShowOnScreenOk() (*bool, bool)`
 
-GetSsidDhcpOptionOk returns a tuple with the SsidDhcpOption field if it's non-nil, zero value otherwise
+GetShowOnScreenOk returns a tuple with the ShowOnScreen field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetSsidDhcpOption
+### SetShowOnScreen
 
-`func (o *SsidDetailOpenApiVO) SetSsidDhcpOption(v BandSteerOpenApiVO)`
+`func (o *SsidDetailOpenApiVO) SetShowOnScreen(v bool)`
 
-SetSsidDhcpOption sets SsidDhcpOption field to given value.
+SetShowOnScreen sets ShowOnScreen field to given value.
 
-### HasSsidDhcpOption
+### HasShowOnScreen
 
-`func (o *SsidDetailOpenApiVO) HasSsidDhcpOption() bool`
+`func (o *SsidDetailOpenApiVO) HasShowOnScreen() bool`
 
-HasSsidDhcpOption returns a boolean if a field has been set.
+HasShowOnScreen returns a boolean if a field has been set.
 
 ### GetSsidEnable
 

@@ -19,7 +19,7 @@ var _ MappedNullable = &RollingUpgradeRes{}
 
 // RollingUpgradeRes struct for RollingUpgradeRes
 type RollingUpgradeRes struct {
-	// Whether the task is complete
+	// Whether the task is complete. true: The task is complete; false: The task is not complete.
 	Finished *bool `json:"finished,omitempty"`
 	// Total number of devices that have not been upgraded
 	UnfinishedCount *int32 `json:"unfinishedCount,omitempty"`

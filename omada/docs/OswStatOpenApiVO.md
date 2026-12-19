@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**PortMap** | Pointer to [**map[string]PortStatVO**](PortStatVO.md) | Port total traffic map | [optional] 
+**PortMap** | Pointer to [**map[string]PortStatVO**](PortStatVO.md) | Traffic statistics of each port. The map key is the port ID, and the map value is the port statistics. | [optional] 
 **StatList** | Pointer to [**[]OswStatDetailOpenApiVO**](OswStatDetailOpenApiVO.md) | Detailed traffic information of ports | [optional] 
 **SwitchType** | Pointer to **int32** | Type of Switch should be a value as follows: 0:Non-Agile Series Switch, 1:Agile Series Switch | [optional] 
 

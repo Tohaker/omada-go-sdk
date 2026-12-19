@@ -25,75 +25,155 @@ type OLTServicePortProfileAPI interface {
 	/*
 	AddServicePortProfile Create new service port profile
 
-	Create new service port profile<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	Deprecated add path; use the service-port-profiles collection endpoint.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>MSP Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
 	@return OLTServicePortProfileAPIAddServicePortProfileRequest
+
+	Deprecated
 	*/
 	AddServicePortProfile(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTServicePortProfileAPIAddServicePortProfileRequest
 
 	// AddServicePortProfileExecute executes the request
 	//  @return OperationResponseDeviceResponseBodyServicePortProfileModifyDTO
+	// Deprecated
 	AddServicePortProfileExecute(r OLTServicePortProfileAPIAddServicePortProfileRequest) (*OperationResponseDeviceResponseBodyServicePortProfileModifyDTO, *http.Response, error)
 
 	/*
 	AddServicePortProfileDetail Create new service port profile detail
 
-	Create new service port profile detail<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	Deprecated detail/add path; use the details collection endpoint.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>MSP Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
 	@return OLTServicePortProfileAPIAddServicePortProfileDetailRequest
+
+	Deprecated
 	*/
 	AddServicePortProfileDetail(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTServicePortProfileAPIAddServicePortProfileDetailRequest
 
 	// AddServicePortProfileDetailExecute executes the request
 	//  @return OperationResponseDeviceResponseBodyVoid
+	// Deprecated
 	AddServicePortProfileDetailExecute(r OLTServicePortProfileAPIAddServicePortProfileDetailRequest) (*OperationResponseDeviceResponseBodyVoid, *http.Response, error)
 
 	/*
-	DeleteServicePortProfile Delete an existing service port profile
+	BatchDeleteServicePortProfileDetails Batch delete existing service port profile details
 
-	Delete an existing service port profile<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	Delete an existing service port profile detail<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>MSP Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+	@return OLTServicePortProfileAPIBatchDeleteServicePortProfileDetailsRequest
+	*/
+	BatchDeleteServicePortProfileDetails(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTServicePortProfileAPIBatchDeleteServicePortProfileDetailsRequest
+
+	// BatchDeleteServicePortProfileDetailsExecute executes the request
+	//  @return OperationResponseDeviceResponseBodyVoid
+	BatchDeleteServicePortProfileDetailsExecute(r OLTServicePortProfileAPIBatchDeleteServicePortProfileDetailsRequest) (*OperationResponseDeviceResponseBodyVoid, *http.Response, error)
+
+	/*
+	BatchDeleteServicePortProfiles Batch delete existing service port profiles
+
+	Delete an existing service port profile<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>MSP Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+	@return OLTServicePortProfileAPIBatchDeleteServicePortProfilesRequest
+	*/
+	BatchDeleteServicePortProfiles(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTServicePortProfileAPIBatchDeleteServicePortProfilesRequest
+
+	// BatchDeleteServicePortProfilesExecute executes the request
+	//  @return OperationResponseDeviceResponseBodyVoid
+	BatchDeleteServicePortProfilesExecute(r OLTServicePortProfileAPIBatchDeleteServicePortProfilesRequest) (*OperationResponseDeviceResponseBodyVoid, *http.Response, error)
+
+	/*
+	CreateDetails Create new service port profile detail
+
+	Create new service port profile detail. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>MSP Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+	@return OLTServicePortProfileAPICreateDetailsRequest
+	*/
+	CreateDetails(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTServicePortProfileAPICreateDetailsRequest
+
+	// CreateDetailsExecute executes the request
+	//  @return OperationResponseDeviceResponseBodyVoid
+	CreateDetailsExecute(r OLTServicePortProfileAPICreateDetailsRequest) (*OperationResponseDeviceResponseBodyVoid, *http.Response, error)
+
+	/*
+	CreateServicePortProfile Create new service port profile
+
+	Create new service port profile. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>MSP Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+	@return OLTServicePortProfileAPICreateServicePortProfileRequest
+	*/
+	CreateServicePortProfile(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTServicePortProfileAPICreateServicePortProfileRequest
+
+	// CreateServicePortProfileExecute executes the request
+	//  @return OperationResponseDeviceResponseBodyServicePortProfileModifyDTO
+	CreateServicePortProfileExecute(r OLTServicePortProfileAPICreateServicePortProfileRequest) (*OperationResponseDeviceResponseBodyServicePortProfileModifyDTO, *http.Response, error)
+
+	/*
+	DeleteServicePortProfile Delete an existing service port profile
+
+	Deprecated singular delete path; use the batch-delete endpoint.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>MSP Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId
+	@param siteId
+	@param deviceMac
 	@return OLTServicePortProfileAPIDeleteServicePortProfileRequest
+
+	Deprecated
 	*/
 	DeleteServicePortProfile(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTServicePortProfileAPIDeleteServicePortProfileRequest
 
 	// DeleteServicePortProfileExecute executes the request
 	//  @return OperationResponseDeviceResponseBodyVoid
+	// Deprecated
 	DeleteServicePortProfileExecute(r OLTServicePortProfileAPIDeleteServicePortProfileRequest) (*OperationResponseDeviceResponseBodyVoid, *http.Response, error)
 
 	/*
 	DeleteServicePortProfileDetail Delete an existing service port profile detail
 
-	Delete an existing service port profile detail<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	Deprecated singular delete path; use the details batch-delete endpoint.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>MSP Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param omadacId Omada ID
-	@param siteId Site ID
-	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+	@param omadacId
+	@param siteId
+	@param deviceMac
 	@return OLTServicePortProfileAPIDeleteServicePortProfileDetailRequest
+
+	Deprecated
 	*/
 	DeleteServicePortProfileDetail(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTServicePortProfileAPIDeleteServicePortProfileDetailRequest
 
 	// DeleteServicePortProfileDetailExecute executes the request
 	//  @return OperationResponseDeviceResponseBodyVoid
+	// Deprecated
 	DeleteServicePortProfileDetailExecute(r OLTServicePortProfileAPIDeleteServicePortProfileDetailRequest) (*OperationResponseDeviceResponseBodyVoid, *http.Response, error)
 
 	/*
 	EditServicePortProfile Modify an existing service port profile
 
-	Modify an existing service port profile<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	Modify an existing service port profile<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>MSP Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -110,7 +190,7 @@ type OLTServicePortProfileAPI interface {
 	/*
 	EditServicePortProfileDetail Modify an existing service port profile detail
 
-	Modify an existing service port profile detail<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	Modify an existing service port profile detail<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>MSP Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -127,7 +207,7 @@ type OLTServicePortProfileAPI interface {
 	/*
 	GetServicePortProfileList Get service port profile list
 
-	Get service port profile list<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	Get service port profile list<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>MSP Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -144,7 +224,7 @@ type OLTServicePortProfileAPI interface {
 	/*
 	GetServicePortProfileListDetail Get service port profile list detail
 
-	Get service port profile list detail<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	Get service port profile list detail<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>MSP Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -161,7 +241,7 @@ type OLTServicePortProfileAPI interface {
 	/*
 	GetServicePortProfilePage Get service port profile page
 
-	Get service port profile page<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	Get service port profile page<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>MSP Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -178,7 +258,7 @@ type OLTServicePortProfileAPI interface {
 	/*
 	GetServicePortProfilePageDetail Get service port profile page detail
 
-	Get service port profile page detail<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	Get service port profile page detail<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>MSP Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -217,13 +297,15 @@ func (r OLTServicePortProfileAPIAddServicePortProfileRequest) Execute() (*Operat
 /*
 AddServicePortProfile Create new service port profile
 
-Create new service port profile<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+Deprecated add path; use the service-port-profiles collection endpoint.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>MSP Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
  @return OLTServicePortProfileAPIAddServicePortProfileRequest
+
+Deprecated
 */
 func (a *OLTServicePortProfileAPIService) AddServicePortProfile(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTServicePortProfileAPIAddServicePortProfileRequest {
 	return OLTServicePortProfileAPIAddServicePortProfileRequest{
@@ -237,6 +319,7 @@ func (a *OLTServicePortProfileAPIService) AddServicePortProfile(ctx context.Cont
 
 // Execute executes the request
 //  @return OperationResponseDeviceResponseBodyServicePortProfileModifyDTO
+// Deprecated
 func (a *OLTServicePortProfileAPIService) AddServicePortProfileExecute(r OLTServicePortProfileAPIAddServicePortProfileRequest) (*OperationResponseDeviceResponseBodyServicePortProfileModifyDTO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -353,13 +436,15 @@ func (r OLTServicePortProfileAPIAddServicePortProfileDetailRequest) Execute() (*
 /*
 AddServicePortProfileDetail Create new service port profile detail
 
-Create new service port profile detail<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+Deprecated detail/add path; use the details collection endpoint.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>MSP Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
  @return OLTServicePortProfileAPIAddServicePortProfileDetailRequest
+
+Deprecated
 */
 func (a *OLTServicePortProfileAPIService) AddServicePortProfileDetail(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTServicePortProfileAPIAddServicePortProfileDetailRequest {
 	return OLTServicePortProfileAPIAddServicePortProfileDetailRequest{
@@ -373,6 +458,7 @@ func (a *OLTServicePortProfileAPIService) AddServicePortProfileDetail(ctx contex
 
 // Execute executes the request
 //  @return OperationResponseDeviceResponseBodyVoid
+// Deprecated
 func (a *OLTServicePortProfileAPIService) AddServicePortProfileDetailExecute(r OLTServicePortProfileAPIAddServicePortProfileDetailRequest) (*OperationResponseDeviceResponseBodyVoid, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -468,6 +554,550 @@ func (a *OLTServicePortProfileAPIService) AddServicePortProfileDetailExecute(r O
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type OLTServicePortProfileAPIBatchDeleteServicePortProfileDetailsRequest struct {
+	ctx context.Context
+	ApiService OLTServicePortProfileAPI
+	omadacId string
+	siteId string
+	deviceMac string
+	servicePortProfileDetailDeleteDTO *ServicePortProfileDetailDeleteDTO
+}
+
+func (r OLTServicePortProfileAPIBatchDeleteServicePortProfileDetailsRequest) ServicePortProfileDetailDeleteDTO(servicePortProfileDetailDeleteDTO ServicePortProfileDetailDeleteDTO) OLTServicePortProfileAPIBatchDeleteServicePortProfileDetailsRequest {
+	r.servicePortProfileDetailDeleteDTO = &servicePortProfileDetailDeleteDTO
+	return r
+}
+
+func (r OLTServicePortProfileAPIBatchDeleteServicePortProfileDetailsRequest) Execute() (*OperationResponseDeviceResponseBodyVoid, *http.Response, error) {
+	return r.ApiService.BatchDeleteServicePortProfileDetailsExecute(r)
+}
+
+/*
+BatchDeleteServicePortProfileDetails Batch delete existing service port profile details
+
+Delete an existing service port profile detail<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>MSP Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @return OLTServicePortProfileAPIBatchDeleteServicePortProfileDetailsRequest
+*/
+func (a *OLTServicePortProfileAPIService) BatchDeleteServicePortProfileDetails(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTServicePortProfileAPIBatchDeleteServicePortProfileDetailsRequest {
+	return OLTServicePortProfileAPIBatchDeleteServicePortProfileDetailsRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		deviceMac: deviceMac,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseDeviceResponseBodyVoid
+func (a *OLTServicePortProfileAPIService) BatchDeleteServicePortProfileDetailsExecute(r OLTServicePortProfileAPIBatchDeleteServicePortProfileDetailsRequest) (*OperationResponseDeviceResponseBodyVoid, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseDeviceResponseBodyVoid
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OLTServicePortProfileAPIService.BatchDeleteServicePortProfileDetails")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service-port/profiles/details/batch-delete"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"deviceMac"+"}", url.PathEscape(parameterValueToString(r.deviceMac, "deviceMac")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.servicePortProfileDetailDeleteDTO == nil {
+		return localVarReturnValue, nil, reportError("servicePortProfileDetailDeleteDTO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.servicePortProfileDetailDeleteDTO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type OLTServicePortProfileAPIBatchDeleteServicePortProfilesRequest struct {
+	ctx context.Context
+	ApiService OLTServicePortProfileAPI
+	omadacId string
+	siteId string
+	deviceMac string
+	servicePortProfileDeleteDTO *ServicePortProfileDeleteDTO
+}
+
+func (r OLTServicePortProfileAPIBatchDeleteServicePortProfilesRequest) ServicePortProfileDeleteDTO(servicePortProfileDeleteDTO ServicePortProfileDeleteDTO) OLTServicePortProfileAPIBatchDeleteServicePortProfilesRequest {
+	r.servicePortProfileDeleteDTO = &servicePortProfileDeleteDTO
+	return r
+}
+
+func (r OLTServicePortProfileAPIBatchDeleteServicePortProfilesRequest) Execute() (*OperationResponseDeviceResponseBodyVoid, *http.Response, error) {
+	return r.ApiService.BatchDeleteServicePortProfilesExecute(r)
+}
+
+/*
+BatchDeleteServicePortProfiles Batch delete existing service port profiles
+
+Delete an existing service port profile<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>MSP Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @return OLTServicePortProfileAPIBatchDeleteServicePortProfilesRequest
+*/
+func (a *OLTServicePortProfileAPIService) BatchDeleteServicePortProfiles(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTServicePortProfileAPIBatchDeleteServicePortProfilesRequest {
+	return OLTServicePortProfileAPIBatchDeleteServicePortProfilesRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		deviceMac: deviceMac,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseDeviceResponseBodyVoid
+func (a *OLTServicePortProfileAPIService) BatchDeleteServicePortProfilesExecute(r OLTServicePortProfileAPIBatchDeleteServicePortProfilesRequest) (*OperationResponseDeviceResponseBodyVoid, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseDeviceResponseBodyVoid
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OLTServicePortProfileAPIService.BatchDeleteServicePortProfiles")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service-port/profiles/batch-delete"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"deviceMac"+"}", url.PathEscape(parameterValueToString(r.deviceMac, "deviceMac")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.servicePortProfileDeleteDTO == nil {
+		return localVarReturnValue, nil, reportError("servicePortProfileDeleteDTO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.servicePortProfileDeleteDTO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type OLTServicePortProfileAPICreateDetailsRequest struct {
+	ctx context.Context
+	ApiService OLTServicePortProfileAPI
+	omadacId string
+	siteId string
+	deviceMac string
+	servicePortProfileDetailDTO *ServicePortProfileDetailDTO
+}
+
+func (r OLTServicePortProfileAPICreateDetailsRequest) ServicePortProfileDetailDTO(servicePortProfileDetailDTO ServicePortProfileDetailDTO) OLTServicePortProfileAPICreateDetailsRequest {
+	r.servicePortProfileDetailDTO = &servicePortProfileDetailDTO
+	return r
+}
+
+func (r OLTServicePortProfileAPICreateDetailsRequest) Execute() (*OperationResponseDeviceResponseBodyVoid, *http.Response, error) {
+	return r.ApiService.CreateDetailsExecute(r)
+}
+
+/*
+CreateDetails Create new service port profile detail
+
+Create new service port profile detail. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>MSP Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @return OLTServicePortProfileAPICreateDetailsRequest
+*/
+func (a *OLTServicePortProfileAPIService) CreateDetails(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTServicePortProfileAPICreateDetailsRequest {
+	return OLTServicePortProfileAPICreateDetailsRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		deviceMac: deviceMac,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseDeviceResponseBodyVoid
+func (a *OLTServicePortProfileAPIService) CreateDetailsExecute(r OLTServicePortProfileAPICreateDetailsRequest) (*OperationResponseDeviceResponseBodyVoid, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseDeviceResponseBodyVoid
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OLTServicePortProfileAPIService.CreateDetails")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service-port/profiles/details"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"deviceMac"+"}", url.PathEscape(parameterValueToString(r.deviceMac, "deviceMac")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.servicePortProfileDetailDTO == nil {
+		return localVarReturnValue, nil, reportError("servicePortProfileDetailDTO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.servicePortProfileDetailDTO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type OLTServicePortProfileAPICreateServicePortProfileRequest struct {
+	ctx context.Context
+	ApiService OLTServicePortProfileAPI
+	omadacId string
+	siteId string
+	deviceMac string
+	servicePortProfileModifyDTO *ServicePortProfileModifyDTO
+}
+
+func (r OLTServicePortProfileAPICreateServicePortProfileRequest) ServicePortProfileModifyDTO(servicePortProfileModifyDTO ServicePortProfileModifyDTO) OLTServicePortProfileAPICreateServicePortProfileRequest {
+	r.servicePortProfileModifyDTO = &servicePortProfileModifyDTO
+	return r
+}
+
+func (r OLTServicePortProfileAPICreateServicePortProfileRequest) Execute() (*OperationResponseDeviceResponseBodyServicePortProfileModifyDTO, *http.Response, error) {
+	return r.ApiService.CreateServicePortProfileExecute(r)
+}
+
+/*
+CreateServicePortProfile Create new service port profile
+
+Create new service port profile. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>MSP Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @return OLTServicePortProfileAPICreateServicePortProfileRequest
+*/
+func (a *OLTServicePortProfileAPIService) CreateServicePortProfile(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTServicePortProfileAPICreateServicePortProfileRequest {
+	return OLTServicePortProfileAPICreateServicePortProfileRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		deviceMac: deviceMac,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseDeviceResponseBodyServicePortProfileModifyDTO
+func (a *OLTServicePortProfileAPIService) CreateServicePortProfileExecute(r OLTServicePortProfileAPICreateServicePortProfileRequest) (*OperationResponseDeviceResponseBodyServicePortProfileModifyDTO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseDeviceResponseBodyServicePortProfileModifyDTO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OLTServicePortProfileAPIService.CreateServicePortProfile")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service-port/profiles"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"deviceMac"+"}", url.PathEscape(parameterValueToString(r.deviceMac, "deviceMac")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.servicePortProfileModifyDTO == nil {
+		return localVarReturnValue, nil, reportError("servicePortProfileModifyDTO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.servicePortProfileModifyDTO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type OLTServicePortProfileAPIDeleteServicePortProfileRequest struct {
 	ctx context.Context
 	ApiService OLTServicePortProfileAPI
@@ -489,13 +1119,15 @@ func (r OLTServicePortProfileAPIDeleteServicePortProfileRequest) Execute() (*Ope
 /*
 DeleteServicePortProfile Delete an existing service port profile
 
-Delete an existing service port profile<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+Deprecated singular delete path; use the batch-delete endpoint.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>MSP Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param omadacId Omada ID
- @param siteId Site ID
- @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @param omadacId
+ @param siteId
+ @param deviceMac
  @return OLTServicePortProfileAPIDeleteServicePortProfileRequest
+
+Deprecated
 */
 func (a *OLTServicePortProfileAPIService) DeleteServicePortProfile(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTServicePortProfileAPIDeleteServicePortProfileRequest {
 	return OLTServicePortProfileAPIDeleteServicePortProfileRequest{
@@ -509,6 +1141,7 @@ func (a *OLTServicePortProfileAPIService) DeleteServicePortProfile(ctx context.C
 
 // Execute executes the request
 //  @return OperationResponseDeviceResponseBodyVoid
+// Deprecated
 func (a *OLTServicePortProfileAPIService) DeleteServicePortProfileExecute(r OLTServicePortProfileAPIDeleteServicePortProfileRequest) (*OperationResponseDeviceResponseBodyVoid, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -625,13 +1258,15 @@ func (r OLTServicePortProfileAPIDeleteServicePortProfileDetailRequest) Execute()
 /*
 DeleteServicePortProfileDetail Delete an existing service port profile detail
 
-Delete an existing service port profile detail<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+Deprecated singular delete path; use the details batch-delete endpoint.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>MSP Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param omadacId Omada ID
- @param siteId Site ID
- @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @param omadacId
+ @param siteId
+ @param deviceMac
  @return OLTServicePortProfileAPIDeleteServicePortProfileDetailRequest
+
+Deprecated
 */
 func (a *OLTServicePortProfileAPIService) DeleteServicePortProfileDetail(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTServicePortProfileAPIDeleteServicePortProfileDetailRequest {
 	return OLTServicePortProfileAPIDeleteServicePortProfileDetailRequest{
@@ -645,6 +1280,7 @@ func (a *OLTServicePortProfileAPIService) DeleteServicePortProfileDetail(ctx con
 
 // Execute executes the request
 //  @return OperationResponseDeviceResponseBodyVoid
+// Deprecated
 func (a *OLTServicePortProfileAPIService) DeleteServicePortProfileDetailExecute(r OLTServicePortProfileAPIDeleteServicePortProfileDetailRequest) (*OperationResponseDeviceResponseBodyVoid, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -761,7 +1397,7 @@ func (r OLTServicePortProfileAPIEditServicePortProfileRequest) Execute() (*Opera
 /*
 EditServicePortProfile Modify an existing service port profile
 
-Modify an existing service port profile<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+Modify an existing service port profile<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>MSP Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -897,7 +1533,7 @@ func (r OLTServicePortProfileAPIEditServicePortProfileDetailRequest) Execute() (
 /*
 EditServicePortProfileDetail Modify an existing service port profile detail
 
-Modify an existing service port profile detail<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+Modify an existing service port profile detail<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>MSP Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1027,7 +1663,7 @@ func (r OLTServicePortProfileAPIGetServicePortProfileListRequest) Execute() (*Op
 /*
 GetServicePortProfileList Get service port profile list
 
-Get service port profile list<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+Get service port profile list<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>MSP Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1143,12 +1779,6 @@ type OLTServicePortProfileAPIGetServicePortProfileListDetailRequest struct {
 	omadacId string
 	siteId string
 	deviceMac string
-	queryParam *ServicePortProfileDetailListQueryDTO
-}
-
-func (r OLTServicePortProfileAPIGetServicePortProfileListDetailRequest) QueryParam(queryParam ServicePortProfileDetailListQueryDTO) OLTServicePortProfileAPIGetServicePortProfileListDetailRequest {
-	r.queryParam = &queryParam
-	return r
 }
 
 func (r OLTServicePortProfileAPIGetServicePortProfileListDetailRequest) Execute() (*OperationResponseListServicePortProfileListDetailDTO, *http.Response, error) {
@@ -1158,7 +1788,7 @@ func (r OLTServicePortProfileAPIGetServicePortProfileListDetailRequest) Execute(
 /*
 GetServicePortProfileListDetail Get service port profile list detail
 
-Get service port profile list detail<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+Get service port profile list detail<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>MSP Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1199,11 +1829,7 @@ func (a *OLTServicePortProfileAPIService) GetServicePortProfileListDetailExecute
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.queryParam == nil {
-		return localVarReturnValue, nil, reportError("queryParam is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "queryParam", r.queryParam, "form", "")
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -1278,12 +1904,6 @@ type OLTServicePortProfileAPIGetServicePortProfilePageRequest struct {
 	omadacId string
 	siteId string
 	deviceMac string
-	queryParam *ServicePortProfilePageQueryDTO
-}
-
-func (r OLTServicePortProfileAPIGetServicePortProfilePageRequest) QueryParam(queryParam ServicePortProfilePageQueryDTO) OLTServicePortProfileAPIGetServicePortProfilePageRequest {
-	r.queryParam = &queryParam
-	return r
 }
 
 func (r OLTServicePortProfileAPIGetServicePortProfilePageRequest) Execute() (*OperationResponsePageResponseServicePortProfileDTO, *http.Response, error) {
@@ -1293,7 +1913,7 @@ func (r OLTServicePortProfileAPIGetServicePortProfilePageRequest) Execute() (*Op
 /*
 GetServicePortProfilePage Get service port profile page
 
-Get service port profile page<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+Get service port profile page<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>MSP Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1334,11 +1954,7 @@ func (a *OLTServicePortProfileAPIService) GetServicePortProfilePageExecute(r OLT
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.queryParam == nil {
-		return localVarReturnValue, nil, reportError("queryParam is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "queryParam", r.queryParam, "form", "")
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -1413,12 +2029,6 @@ type OLTServicePortProfileAPIGetServicePortProfilePageDetailRequest struct {
 	omadacId string
 	siteId string
 	deviceMac string
-	queryParam *ServicePortProfileDetailPageQueryDTO
-}
-
-func (r OLTServicePortProfileAPIGetServicePortProfilePageDetailRequest) QueryParam(queryParam ServicePortProfileDetailPageQueryDTO) OLTServicePortProfileAPIGetServicePortProfilePageDetailRequest {
-	r.queryParam = &queryParam
-	return r
 }
 
 func (r OLTServicePortProfileAPIGetServicePortProfilePageDetailRequest) Execute() (*OperationResponsePageResponseServicePortProfileListDetailDTO, *http.Response, error) {
@@ -1428,7 +2038,7 @@ func (r OLTServicePortProfileAPIGetServicePortProfilePageDetailRequest) Execute(
 /*
 GetServicePortProfilePageDetail Get service port profile page detail
 
-Get service port profile page detail<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+Get service port profile page detail<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>MSP Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1469,11 +2079,7 @@ func (a *OLTServicePortProfileAPIService) GetServicePortProfilePageDetailExecute
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.queryParam == nil {
-		return localVarReturnValue, nil, reportError("queryParam is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "queryParam", r.queryParam, "form", "")
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 

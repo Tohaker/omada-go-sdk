@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CurrentVersion** | **[]string** | Selected model version list, software version, such as \&quot;2.5.0 Build 20190118 Rel. 64821\&quot;. | 
-**ModelTypeInfo** | [**ModelTypeInfoOpenApiVO**](ModelTypeInfoOpenApiVO.md) |  | 
-**TargetVersion** | **string** | Target version. | 
+**CurrentVersion** | **[]string** | Selected model version list, software version, such as \&quot;2.5.0 Build 20190118 Rel. 64821\&quot;. Required. | 
+**ModelTypeInfo** | [**ModelTypeInfoOpenApiVO**](ModelTypeInfoOpenApiVO.md) | Model type information. Required. | 
+**TargetVersion** | **string** | Target version. Required. | 
 
 ## Methods
 

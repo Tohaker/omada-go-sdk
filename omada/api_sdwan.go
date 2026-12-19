@@ -23,9 +23,9 @@ import (
 type SDWANAPI interface {
 
 	/*
-	AutoCreateMappingNetwork Auto create mapped network.
+	AutoCreateMappingNetwork Auto create mapped network
 
-	Auto create mapped network.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
+	Auto create mapped network.<br/><br/>The interface requires one of the permissions: <br/>Global SD-WAN Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -40,22 +40,40 @@ type SDWANAPI interface {
 	/*
 	AutoCreateSdWanGroupName Auto create group name.
 
-	Auto create group name.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
+	Auto create group name.<br/><br/>The interface requires one of the permissions: <br/>Global SD-WAN Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@return SDWANAPIAutoCreateSdWanGroupNameRequest
+
+	Deprecated
 	*/
 	AutoCreateSdWanGroupName(ctx context.Context, omadacId string) SDWANAPIAutoCreateSdWanGroupNameRequest
 
 	// AutoCreateSdWanGroupNameExecute executes the request
 	//  @return OperationResponseString
+	// Deprecated
 	AutoCreateSdWanGroupNameExecute(r SDWANAPIAutoCreateSdWanGroupNameRequest) (*OperationResponseString, *http.Response, error)
 
 	/*
-	AutoSelectWanPortRecommendResult Auto recommend WAN port.
+	AutoCreateSdWanGroupNameV2 Auto create SD-WAN group name
 
-	Get the result of recommended WAN port with Auto Select.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
+	Auto create SD-WAN group name.<br/><br/>The interface requires one of the permissions: <br/>Global SD-WAN Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@return SDWANAPIAutoCreateSdWanGroupNameV2Request
+	*/
+	AutoCreateSdWanGroupNameV2(ctx context.Context, omadacId string) SDWANAPIAutoCreateSdWanGroupNameV2Request
+
+	// AutoCreateSdWanGroupNameV2Execute executes the request
+	//  @return OperationResponseString
+	AutoCreateSdWanGroupNameV2Execute(r SDWANAPIAutoCreateSdWanGroupNameV2Request) (*OperationResponseString, *http.Response, error)
+
+	/*
+	AutoSelectWanPortRecommendResult Auto recommend WAN port
+
+	Get the result of recommended WAN port with Auto Select.<br/><br/>The interface requires one of the permissions: <br/>Global SD-WAN Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -68,9 +86,9 @@ type SDWANAPI interface {
 	AutoSelectWanPortRecommendResultExecute(r SDWANAPIAutoSelectWanPortRecommendResultRequest) (*OperationResponseBatchAutoSelectWanPortResult, *http.Response, error)
 
 	/*
-	CheckModifiedMappedNetwork Check modified mapped network.
+	CheckModifiedMappedNetwork Check modified mapped network
 
-	Check modified mapped network.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
+	Check modified mapped network.<br/><br/>The interface requires one of the permissions: <br/>Global SD-WAN Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -85,7 +103,7 @@ type SDWANAPI interface {
 	/*
 	CheckSdWanGroupIpPool Check SD-WAN IP pool conflict.
 
-	Check whether the IP pool conflicts with the IP pool of other SD-WAN groups.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
+	Check whether the IP pool conflicts with the IP pool of other SD-WAN groups.<br/><br/>The interface requires one of the permissions: <br/>Global SD-WAN Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -101,9 +119,24 @@ type SDWANAPI interface {
 	CheckSdWanGroupIpPoolExecute(r SDWANAPICheckSdWanGroupIpPoolRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	CreateSdWanGroup Create SD-WAN Group.
+	CheckSdWanGroupIpPoolV2 Check SD-WAN IP pool conflict
 
-	Create SD-WAN Group.<br/><br/>The interface requires one of the permissions: <br/>SD WAN Modify
+	Check whether the IP pool conflicts with the IP pool of other SD-WAN groups.<br/><br/>The interface requires one of the permissions: <br/>Global SD-WAN Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@return SDWANAPICheckSdWanGroupIpPoolV2Request
+	*/
+	CheckSdWanGroupIpPoolV2(ctx context.Context, omadacId string) SDWANAPICheckSdWanGroupIpPoolV2Request
+
+	// CheckSdWanGroupIpPoolV2Execute executes the request
+	//  @return OperationResponseWithoutResult
+	CheckSdWanGroupIpPoolV2Execute(r SDWANAPICheckSdWanGroupIpPoolV2Request) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	CreateSdWanGroup Create SD-WAN group
+
+	Create SD-WAN Group. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Global SD-WAN Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -116,9 +149,9 @@ type SDWANAPI interface {
 	CreateSdWanGroupExecute(r SDWANAPICreateSdWanGroupRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	DeleteSdWanGroup Delete SD-WAN Group.
+	DeleteSdWanGroup Delete SD-WAN group
 
-	Delete SD-WAN Group.<br/><br/>The interface requires one of the permissions: <br/>SD WAN Modify
+	Delete SD-WAN Group.<br/><br/>The interface requires one of the permissions: <br/>Global SD-WAN Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -134,23 +167,42 @@ type SDWANAPI interface {
 	/*
 	FirstCheckConnection First check SD-WAN group connection.
 
-	First check the connection between devices in the SD-WAN group.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
+	First check the connection between devices in the SD-WAN group.<br/><br/>The interface requires one of the permissions: <br/>Global SD-WAN Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param groupId The ID of a SD-WAN Group
 	@return SDWANAPIFirstCheckConnectionRequest
+
+	Deprecated
 	*/
 	FirstCheckConnection(ctx context.Context, omadacId string, groupId string) SDWANAPIFirstCheckConnectionRequest
 
 	// FirstCheckConnectionExecute executes the request
 	//  @return OperationResponseSdWanGroupTunnelStatus
+	// Deprecated
 	FirstCheckConnectionExecute(r SDWANAPIFirstCheckConnectionRequest) (*OperationResponseSdWanGroupTunnelStatus, *http.Response, error)
 
 	/*
-	GetCurrentSdWanGroup Get SD-WAN Group.
+	FirstCheckConnectionV2 First check SD-WAN group connection
 
-	Get SD-WAN Group.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
+	First check the connection between devices in the SD-WAN group.<br/><br/>The interface requires one of the permissions: <br/>Global SD-WAN Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param groupId The ID of a SD-WAN Group
+	@return SDWANAPIFirstCheckConnectionV2Request
+	*/
+	FirstCheckConnectionV2(ctx context.Context, omadacId string, groupId string) SDWANAPIFirstCheckConnectionV2Request
+
+	// FirstCheckConnectionV2Execute executes the request
+	//  @return OperationResponseSdWanGroupTunnelStatus
+	FirstCheckConnectionV2Execute(r SDWANAPIFirstCheckConnectionV2Request) (*OperationResponseSdWanGroupTunnelStatus, *http.Response, error)
+
+	/*
+	GetCurrentSdWanGroup Get SD-WAN group
+
+	Get SD-WAN Group.<br/><br/>The interface requires one of the permissions: <br/>Global SD-WAN Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -166,7 +218,7 @@ type SDWANAPI interface {
 	/*
 	GetGridSdWanGroup Get SD-WAN Group Grid.
 
-	Get all SD-WAN Group. This interface has been deprecated. Please use the following interfaces instead: getGridSdWanGroupBrief<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
+	Get all SD-WAN Group. This interface has been deprecated. Please use the following interfaces instead: getGridSdWanGroupBrief<br/><br/>The interface requires one of the permissions: <br/>Global SD-WAN Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -182,9 +234,9 @@ type SDWANAPI interface {
 	GetGridSdWanGroupExecute(r SDWANAPIGetGridSdWanGroupRequest) (*OperationResponseGridVOSdWanGroupDetail, *http.Response, error)
 
 	/*
-	GetGridSdWanGroupBrief Get SD-WAN Group Grid brief info.
+	GetGridSdWanGroupBrief Get SD-WAN group grid brief info
 
-	Get all SD-WAN Group brief info.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
+	Get all SD-WAN Group brief info.<br/><br/>The interface requires one of the permissions: <br/>Global SD-WAN Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -197,9 +249,9 @@ type SDWANAPI interface {
 	GetGridSdWanGroupBriefExecute(r SDWANAPIGetGridSdWanGroupBriefRequest) (*OperationResponseGridVOSdWanGroupBrief, *http.Response, error)
 
 	/*
-	GetGridSdWanGroupDevices Get SD-WAN candidate devices.
+	GetGridSdWanGroupDevices Query SD-WAN candidate devices
 
-	Get SD-WAN candidate devices.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
+	Get SD-WAN candidate devices.<br/><br/>The interface requires one of the permissions: <br/>Global SD-WAN Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -212,9 +264,9 @@ type SDWANAPI interface {
 	GetGridSdWanGroupDevicesExecute(r SDWANAPIGetGridSdWanGroupDevicesRequest) (*OperationResponseGridVOSdWanCandidateDevice, *http.Response, error)
 
 	/*
-	GetSdWanGroupDevices Get current SD-WAN devices.
+	GetSdWanGroupDevices Get current SD-WAN devices
 
-	Get current SD-WAN devices that participate in the networking.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
+	Get current SD-WAN devices that participate in the networking.<br/><br/>The interface requires one of the permissions: <br/>Global SD-WAN Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -228,24 +280,42 @@ type SDWANAPI interface {
 	GetSdWanGroupDevicesExecute(r SDWANAPIGetSdWanGroupDevicesRequest) (*OperationResponseSdWanCurrentSelectedDeviceInfo, *http.Response, error)
 
 	/*
+	ModifyLan Modify selected LanNetwork IP
+
+	Modify selected LanNetwork IP.<br/><br/>The interface requires one of the permissions: <br/>Global SD-WAN Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@return SDWANAPIModifyLanRequest
+	*/
+	ModifyLan(ctx context.Context, omadacId string) SDWANAPIModifyLanRequest
+
+	// ModifyLanExecute executes the request
+	//  @return OperationResponseWithoutResult
+	ModifyLanExecute(r SDWANAPIModifyLanRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
 	ModifyLanIpRange Modify selected LanNetwork IP.
 
-	Modify selected LanNetwork IP.<br/><br/>The interface requires one of the permissions: <br/>SD WAN Modify
+	Modify selected LanNetwork IP.<br/><br/>The interface requires one of the permissions: <br/>Global SD-WAN Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@return SDWANAPIModifyLanIpRangeRequest
+
+	Deprecated
 	*/
 	ModifyLanIpRange(ctx context.Context, omadacId string) SDWANAPIModifyLanIpRangeRequest
 
 	// ModifyLanIpRangeExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	ModifyLanIpRangeExecute(r SDWANAPIModifyLanIpRangeRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	ModifySdWanGroup Modify SD-WAN Group.
+	ModifySdWanGroup Modify SD-WAN group
 
-	Modify SD-WAN Group.<br/><br/>The interface requires one of the permissions: <br/>SD WAN Modify
+	Modify SD-WAN Group.<br/><br/>The interface requires one of the permissions: <br/>Global SD-WAN Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -259,9 +329,9 @@ type SDWANAPI interface {
 	ModifySdWanGroupExecute(r SDWANAPIModifySdWanGroupRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	ModifySdWanGroupNetWorkMap Modify SD-WAN Group NAT info.
+	ModifySdWanGroupNetWorkMap Modify SD-WAN group NAT info
 
-	Modify SD-WAN Group NAT info.<br/><br/>The interface requires one of the permissions: <br/>SD WAN Modify
+	Modify SD-WAN Group NAT info.<br/><br/>The interface requires one of the permissions: <br/>Global SD-WAN Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -295,9 +365,9 @@ func (r SDWANAPIAutoCreateMappingNetworkRequest) Execute() (*OperationResponseSd
 }
 
 /*
-AutoCreateMappingNetwork Auto create mapped network.
+AutoCreateMappingNetwork Auto create mapped network
 
-Auto create mapped network.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
+Auto create mapped network.<br/><br/>The interface requires one of the permissions: <br/>Global SD-WAN Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -419,11 +489,13 @@ func (r SDWANAPIAutoCreateSdWanGroupNameRequest) Execute() (*OperationResponseSt
 /*
 AutoCreateSdWanGroupName Auto create group name.
 
-Auto create group name.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
+Auto create group name.<br/><br/>The interface requires one of the permissions: <br/>Global SD-WAN Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @return SDWANAPIAutoCreateSdWanGroupNameRequest
+
+Deprecated
 */
 func (a *SDWANAPIService) AutoCreateSdWanGroupName(ctx context.Context, omadacId string) SDWANAPIAutoCreateSdWanGroupNameRequest {
 	return SDWANAPIAutoCreateSdWanGroupNameRequest{
@@ -435,6 +507,7 @@ func (a *SDWANAPIService) AutoCreateSdWanGroupName(ctx context.Context, omadacId
 
 // Execute executes the request
 //  @return OperationResponseString
+// Deprecated
 func (a *SDWANAPIService) AutoCreateSdWanGroupNameExecute(r SDWANAPIAutoCreateSdWanGroupNameRequest) (*OperationResponseString, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -449,6 +522,123 @@ func (a *SDWANAPIService) AutoCreateSdWanGroupNameExecute(r SDWANAPIAutoCreateSd
 	}
 
 	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sdwan/sdwan-group/auto/groupName"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type SDWANAPIAutoCreateSdWanGroupNameV2Request struct {
+	ctx context.Context
+	ApiService SDWANAPI
+	omadacId string
+}
+
+func (r SDWANAPIAutoCreateSdWanGroupNameV2Request) Execute() (*OperationResponseString, *http.Response, error) {
+	return r.ApiService.AutoCreateSdWanGroupNameV2Execute(r)
+}
+
+/*
+AutoCreateSdWanGroupNameV2 Auto create SD-WAN group name
+
+Auto create SD-WAN group name.<br/><br/>The interface requires one of the permissions: <br/>Global SD-WAN Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @return SDWANAPIAutoCreateSdWanGroupNameV2Request
+*/
+func (a *SDWANAPIService) AutoCreateSdWanGroupNameV2(ctx context.Context, omadacId string) SDWANAPIAutoCreateSdWanGroupNameV2Request {
+	return SDWANAPIAutoCreateSdWanGroupNameV2Request{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseString
+func (a *SDWANAPIService) AutoCreateSdWanGroupNameV2Execute(r SDWANAPIAutoCreateSdWanGroupNameV2Request) (*OperationResponseString, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseString
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SDWANAPIService.AutoCreateSdWanGroupNameV2")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sdwan/sdwan-group/auto/group-name"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -540,9 +730,9 @@ func (r SDWANAPIAutoSelectWanPortRecommendResultRequest) Execute() (*OperationRe
 }
 
 /*
-AutoSelectWanPortRecommendResult Auto recommend WAN port.
+AutoSelectWanPortRecommendResult Auto recommend WAN port
 
-Get the result of recommended WAN port with Auto Select.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
+Get the result of recommended WAN port with Auto Select.<br/><br/>The interface requires one of the permissions: <br/>Global SD-WAN Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -668,9 +858,9 @@ func (r SDWANAPICheckModifiedMappedNetworkRequest) Execute() (*OperationResponse
 }
 
 /*
-CheckModifiedMappedNetwork Check modified mapped network.
+CheckModifiedMappedNetwork Check modified mapped network
 
-Check modified mapped network.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
+Check modified mapped network.<br/><br/>The interface requires one of the permissions: <br/>Global SD-WAN Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -798,7 +988,7 @@ func (r SDWANAPICheckSdWanGroupIpPoolRequest) Execute() (*OperationResponseWitho
 /*
 CheckSdWanGroupIpPool Check SD-WAN IP pool conflict.
 
-Check whether the IP pool conflicts with the IP pool of other SD-WAN groups.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
+Check whether the IP pool conflicts with the IP pool of other SD-WAN groups.<br/><br/>The interface requires one of the permissions: <br/>Global SD-WAN Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -910,6 +1100,134 @@ func (a *SDWANAPIService) CheckSdWanGroupIpPoolExecute(r SDWANAPICheckSdWanGroup
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type SDWANAPICheckSdWanGroupIpPoolV2Request struct {
+	ctx context.Context
+	ApiService SDWANAPI
+	omadacId string
+	sdWanIpPoolRange *SdWanIpPoolRange
+}
+
+func (r SDWANAPICheckSdWanGroupIpPoolV2Request) SdWanIpPoolRange(sdWanIpPoolRange SdWanIpPoolRange) SDWANAPICheckSdWanGroupIpPoolV2Request {
+	r.sdWanIpPoolRange = &sdWanIpPoolRange
+	return r
+}
+
+func (r SDWANAPICheckSdWanGroupIpPoolV2Request) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.CheckSdWanGroupIpPoolV2Execute(r)
+}
+
+/*
+CheckSdWanGroupIpPoolV2 Check SD-WAN IP pool conflict
+
+Check whether the IP pool conflicts with the IP pool of other SD-WAN groups.<br/><br/>The interface requires one of the permissions: <br/>Global SD-WAN Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @return SDWANAPICheckSdWanGroupIpPoolV2Request
+*/
+func (a *SDWANAPIService) CheckSdWanGroupIpPoolV2(ctx context.Context, omadacId string) SDWANAPICheckSdWanGroupIpPoolV2Request {
+	return SDWANAPICheckSdWanGroupIpPoolV2Request{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *SDWANAPIService) CheckSdWanGroupIpPoolV2Execute(r SDWANAPICheckSdWanGroupIpPoolV2Request) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SDWANAPIService.CheckSdWanGroupIpPoolV2")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sdwan/sdwan-group/ip-pool/check"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.sdWanIpPoolRange == nil {
+		return localVarReturnValue, nil, reportError("sdWanIpPoolRange is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.sdWanIpPoolRange
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type SDWANAPICreateSdWanGroupRequest struct {
 	ctx context.Context
 	ApiService SDWANAPI
@@ -927,9 +1245,9 @@ func (r SDWANAPICreateSdWanGroupRequest) Execute() (*OperationResponseWithoutRes
 }
 
 /*
-CreateSdWanGroup Create SD-WAN Group.
+CreateSdWanGroup Create SD-WAN group
 
-Create SD-WAN Group.<br/><br/>The interface requires one of the permissions: <br/>SD WAN Modify
+Create SD-WAN Group. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Global SD-WAN Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1050,9 +1368,9 @@ func (r SDWANAPIDeleteSdWanGroupRequest) Execute() (*OperationResponseWithoutRes
 }
 
 /*
-DeleteSdWanGroup Delete SD-WAN Group.
+DeleteSdWanGroup Delete SD-WAN group
 
-Delete SD-WAN Group.<br/><br/>The interface requires one of the permissions: <br/>SD WAN Modify
+Delete SD-WAN Group.<br/><br/>The interface requires one of the permissions: <br/>Global SD-WAN Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1173,12 +1491,14 @@ func (r SDWANAPIFirstCheckConnectionRequest) Execute() (*OperationResponseSdWanG
 /*
 FirstCheckConnection First check SD-WAN group connection.
 
-First check the connection between devices in the SD-WAN group.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
+First check the connection between devices in the SD-WAN group.<br/><br/>The interface requires one of the permissions: <br/>Global SD-WAN Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param groupId The ID of a SD-WAN Group
  @return SDWANAPIFirstCheckConnectionRequest
+
+Deprecated
 */
 func (a *SDWANAPIService) FirstCheckConnection(ctx context.Context, omadacId string, groupId string) SDWANAPIFirstCheckConnectionRequest {
 	return SDWANAPIFirstCheckConnectionRequest{
@@ -1191,6 +1511,7 @@ func (a *SDWANAPIService) FirstCheckConnection(ctx context.Context, omadacId str
 
 // Execute executes the request
 //  @return OperationResponseSdWanGroupTunnelStatus
+// Deprecated
 func (a *SDWANAPIService) FirstCheckConnectionExecute(r SDWANAPIFirstCheckConnectionRequest) (*OperationResponseSdWanGroupTunnelStatus, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -1280,6 +1601,127 @@ func (a *SDWANAPIService) FirstCheckConnectionExecute(r SDWANAPIFirstCheckConnec
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type SDWANAPIFirstCheckConnectionV2Request struct {
+	ctx context.Context
+	ApiService SDWANAPI
+	omadacId string
+	groupId string
+}
+
+func (r SDWANAPIFirstCheckConnectionV2Request) Execute() (*OperationResponseSdWanGroupTunnelStatus, *http.Response, error) {
+	return r.ApiService.FirstCheckConnectionV2Execute(r)
+}
+
+/*
+FirstCheckConnectionV2 First check SD-WAN group connection
+
+First check the connection between devices in the SD-WAN group.<br/><br/>The interface requires one of the permissions: <br/>Global SD-WAN Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param groupId The ID of a SD-WAN Group
+ @return SDWANAPIFirstCheckConnectionV2Request
+*/
+func (a *SDWANAPIService) FirstCheckConnectionV2(ctx context.Context, omadacId string, groupId string) SDWANAPIFirstCheckConnectionV2Request {
+	return SDWANAPIFirstCheckConnectionV2Request{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		groupId: groupId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseSdWanGroupTunnelStatus
+func (a *SDWANAPIService) FirstCheckConnectionV2Execute(r SDWANAPIFirstCheckConnectionV2Request) (*OperationResponseSdWanGroupTunnelStatus, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseSdWanGroupTunnelStatus
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SDWANAPIService.FirstCheckConnectionV2")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sdwan/sdwan-group/{groupId}/first-check"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"groupId"+"}", url.PathEscape(parameterValueToString(r.groupId, "groupId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type SDWANAPIGetCurrentSdWanGroupRequest struct {
 	ctx context.Context
 	ApiService SDWANAPI
@@ -1292,9 +1734,9 @@ func (r SDWANAPIGetCurrentSdWanGroupRequest) Execute() (*OperationResponseSdWanG
 }
 
 /*
-GetCurrentSdWanGroup Get SD-WAN Group.
+GetCurrentSdWanGroup Get SD-WAN group
 
-Get SD-WAN Group.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
+Get SD-WAN Group.<br/><br/>The interface requires one of the permissions: <br/>Global SD-WAN Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1404,18 +1846,18 @@ func (a *SDWANAPIService) GetCurrentSdWanGroupExecute(r SDWANAPIGetCurrentSdWanG
 type SDWANAPIGetGridSdWanGroupRequest struct {
 	ctx context.Context
 	ApiService SDWANAPI
+	omadacId string
 	page *int32
 	pageSize *int32
-	omadacId string
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r SDWANAPIGetGridSdWanGroupRequest) Page(page int32) SDWANAPIGetGridSdWanGroupRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r SDWANAPIGetGridSdWanGroupRequest) PageSize(pageSize int32) SDWANAPIGetGridSdWanGroupRequest {
 	r.pageSize = &pageSize
 	return r
@@ -1428,7 +1870,7 @@ func (r SDWANAPIGetGridSdWanGroupRequest) Execute() (*OperationResponseGridVOSdW
 /*
 GetGridSdWanGroup Get SD-WAN Group Grid.
 
-Get all SD-WAN Group. This interface has been deprecated. Please use the following interfaces instead: getGridSdWanGroupBrief<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
+Get all SD-WAN Group. This interface has been deprecated. Please use the following interfaces instead: getGridSdWanGroupBrief<br/><br/>The interface requires one of the permissions: <br/>Global SD-WAN Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1466,15 +1908,21 @@ func (a *SDWANAPIService) GetGridSdWanGroupExecute(r SDWANAPIGetGridSdWanGroupRe
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -1546,18 +1994,18 @@ func (a *SDWANAPIService) GetGridSdWanGroupExecute(r SDWANAPIGetGridSdWanGroupRe
 type SDWANAPIGetGridSdWanGroupBriefRequest struct {
 	ctx context.Context
 	ApiService SDWANAPI
+	omadacId string
 	page *int32
 	pageSize *int32
-	omadacId string
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r SDWANAPIGetGridSdWanGroupBriefRequest) Page(page int32) SDWANAPIGetGridSdWanGroupBriefRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r SDWANAPIGetGridSdWanGroupBriefRequest) PageSize(pageSize int32) SDWANAPIGetGridSdWanGroupBriefRequest {
 	r.pageSize = &pageSize
 	return r
@@ -1568,9 +2016,9 @@ func (r SDWANAPIGetGridSdWanGroupBriefRequest) Execute() (*OperationResponseGrid
 }
 
 /*
-GetGridSdWanGroupBrief Get SD-WAN Group Grid brief info.
+GetGridSdWanGroupBrief Get SD-WAN group grid brief info
 
-Get all SD-WAN Group brief info.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
+Get all SD-WAN Group brief info.<br/><br/>The interface requires one of the permissions: <br/>Global SD-WAN Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1605,15 +2053,21 @@ func (a *SDWANAPIService) GetGridSdWanGroupBriefExecute(r SDWANAPIGetGridSdWanGr
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -1699,9 +2153,9 @@ func (r SDWANAPIGetGridSdWanGroupDevicesRequest) Execute() (*OperationResponseGr
 }
 
 /*
-GetGridSdWanGroupDevices Get SD-WAN candidate devices.
+GetGridSdWanGroupDevices Query SD-WAN candidate devices
 
-Get SD-WAN candidate devices.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
+Get SD-WAN candidate devices.<br/><br/>The interface requires one of the permissions: <br/>Global SD-WAN Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1822,9 +2276,9 @@ func (r SDWANAPIGetSdWanGroupDevicesRequest) Execute() (*OperationResponseSdWanC
 }
 
 /*
-GetSdWanGroupDevices Get current SD-WAN devices.
+GetSdWanGroupDevices Get current SD-WAN devices
 
-Get current SD-WAN devices that participate in the networking.<br/><br/>The interface requires one of the permissions: <br/>SD WAN View Only
+Get current SD-WAN devices that participate in the networking.<br/><br/>The interface requires one of the permissions: <br/>Global SD-WAN Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1931,6 +2385,134 @@ func (a *SDWANAPIService) GetSdWanGroupDevicesExecute(r SDWANAPIGetSdWanGroupDev
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type SDWANAPIModifyLanRequest struct {
+	ctx context.Context
+	ApiService SDWANAPI
+	omadacId string
+	modifyLanNetworkBrief *ModifyLanNetworkBrief
+}
+
+func (r SDWANAPIModifyLanRequest) ModifyLanNetworkBrief(modifyLanNetworkBrief ModifyLanNetworkBrief) SDWANAPIModifyLanRequest {
+	r.modifyLanNetworkBrief = &modifyLanNetworkBrief
+	return r
+}
+
+func (r SDWANAPIModifyLanRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.ModifyLanExecute(r)
+}
+
+/*
+ModifyLan Modify selected LanNetwork IP
+
+Modify selected LanNetwork IP.<br/><br/>The interface requires one of the permissions: <br/>Global SD-WAN Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @return SDWANAPIModifyLanRequest
+*/
+func (a *SDWANAPIService) ModifyLan(ctx context.Context, omadacId string) SDWANAPIModifyLanRequest {
+	return SDWANAPIModifyLanRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *SDWANAPIService) ModifyLanExecute(r SDWANAPIModifyLanRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPut
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SDWANAPIService.ModifyLan")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sdwan/sdwan-group/lan"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.modifyLanNetworkBrief == nil {
+		return localVarReturnValue, nil, reportError("modifyLanNetworkBrief is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.modifyLanNetworkBrief
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type SDWANAPIModifyLanIpRangeRequest struct {
 	ctx context.Context
 	ApiService SDWANAPI
@@ -1950,11 +2532,13 @@ func (r SDWANAPIModifyLanIpRangeRequest) Execute() (*OperationResponseWithoutRes
 /*
 ModifyLanIpRange Modify selected LanNetwork IP.
 
-Modify selected LanNetwork IP.<br/><br/>The interface requires one of the permissions: <br/>SD WAN Modify
+Modify selected LanNetwork IP.<br/><br/>The interface requires one of the permissions: <br/>Global SD-WAN Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @return SDWANAPIModifyLanIpRangeRequest
+
+Deprecated
 */
 func (a *SDWANAPIService) ModifyLanIpRange(ctx context.Context, omadacId string) SDWANAPIModifyLanIpRangeRequest {
 	return SDWANAPIModifyLanIpRangeRequest{
@@ -1966,6 +2550,7 @@ func (a *SDWANAPIService) ModifyLanIpRange(ctx context.Context, omadacId string)
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *SDWANAPIService) ModifyLanIpRangeExecute(r SDWANAPIModifyLanIpRangeRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
@@ -2077,9 +2662,9 @@ func (r SDWANAPIModifySdWanGroupRequest) Execute() (*OperationResponseWithoutRes
 }
 
 /*
-ModifySdWanGroup Modify SD-WAN Group.
+ModifySdWanGroup Modify SD-WAN group
 
-Modify SD-WAN Group.<br/><br/>The interface requires one of the permissions: <br/>SD WAN Modify
+Modify SD-WAN Group.<br/><br/>The interface requires one of the permissions: <br/>Global SD-WAN Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2209,9 +2794,9 @@ func (r SDWANAPIModifySdWanGroupNetWorkMapRequest) Execute() (*OperationResponse
 }
 
 /*
-ModifySdWanGroupNetWorkMap Modify SD-WAN Group NAT info.
+ModifySdWanGroupNetWorkMap Modify SD-WAN group NAT info
 
-Modify SD-WAN Group NAT info.<br/><br/>The interface requires one of the permissions: <br/>SD WAN Modify
+Modify SD-WAN Group NAT info.<br/><br/>The interface requires one of the permissions: <br/>Global SD-WAN Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID

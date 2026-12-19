@@ -4,71 +4,73 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AnnexType** | Pointer to **int32** |  | [optional] 
-**Band** | Pointer to **string** |  | [optional] 
-**CardStatus** | Pointer to **int32** |  | [optional] 
-**ChargeMode** | Pointer to **int32** |  | [optional] 
-**DataUsage** | Pointer to **float32** |  | [optional] 
-**DslModulationType** | Pointer to **int32** |  | [optional] 
+**AnnexType** | Pointer to **int32** | DSL annex type. | [optional] 
+**Band** | Pointer to **string** | Network band. | [optional] 
+**CardStatus** | Pointer to **int32** | SIM card status, 0: no SIM, 1: unknown, 2: PIN locked, 3: PIN verified, 4: ready, 5: PUK locked, 6: blocked. | [optional] 
+**ChargeMode** | Pointer to **int32** | Lte and Cellular billing mode, 0: total, 1: monthly. | [optional] 
+**DataRoaming** | Pointer to **bool** | Data roaming status for LTE port: true&#x3D;enabled, false&#x3D;disabled. | [optional] 
+**DataUsage** | Pointer to **float32** | Data usage. | [optional] 
+**DslModulationType** | Pointer to **int32** | DSL modulation type. | [optional] 
 **Duplex** | Pointer to **int32** | Port duplex, 1-”Half”，2-“Full” | [optional] 
 **HealthLevel** | Pointer to **int32** | Wan health level | [optional] 
 **InternetState** | Pointer to **int32** | Wan internet state, 0-disconnected; 1-connected; | [optional] 
-**InternetStatus** | Pointer to **int32** |  | [optional] 
+**InternetStatus** | Pointer to **int32** | Internet connection status. | [optional] 
 **Ip** | Pointer to **string** | Ip | [optional] 
 **Ip2** | Pointer to **string** | Ip2 | [optional] 
-**Isp** | Pointer to **string** |  | [optional] 
-**IspVersion** | Pointer to **string** |  | [optional] 
+**Isp** | Pointer to **string** | Internet service provider. | [optional] 
+**IspVersion** | Pointer to **string** | Internet service provider version. | [optional] 
+**Jitter** | Pointer to **int32** | WAN jitter. | [optional] 
 **Latency** | Pointer to **int32** | Wan latency, when mode is wan and device is connected, Unit: ms | [optional] 
-**LineStatus** | Pointer to **int32** |  | [optional] 
+**LineStatus** | Pointer to **int32** | DSL line status, 0: up, 1: down, 2: initializing, 3: establishing. | [optional] 
 **Loss** | Pointer to **float64** | Wan packet loss rate, Unit : % | [optional] 
 **Mac** | Pointer to **string** | Port mac | [optional] 
-**MaxBandwidth** | Pointer to **int64** |  | [optional] 
-**MaxRxRate** | Pointer to **int64** |  | [optional] 
-**MaxTxRate** | Pointer to **int64** |  | [optional] 
+**MaxBandwidth** | Pointer to **int64** | Maximum bandwidth for the speed-test range. | [optional] 
+**MaxRxRate** | Pointer to **int64** | Maximum upstream rate in Kbps. | [optional] 
+**MaxTxRate** | Pointer to **int64** | Maximum downstream rate in Kbps. | [optional] 
 **MirroredPorts** | Pointer to [**[]MirroredPort**](MirroredPort.md) | Mirrored ports | [optional] 
 **Mode** | Pointer to **int32** | Port mode, 0:WAN,1:LAN; | [optional] 
 **Name** | Pointer to **string** | Port name | [optional] 
-**NetType** | Pointer to **int32** |  | [optional] 
-**OnlineDetection** | Pointer to **int32** |  | [optional] 
-**PhysicalType** | Pointer to **int32** |  | [optional] 
+**NetType** | Pointer to **int32** | Network type, 0: none, 1: GSM, 2: WCDMA, 3: LTE, 7: LTE+, 8: NR, 9: NR. | [optional] 
+**OnlineDetection** | Pointer to **int32** | WAN online detection status, 0: offline, 1: online. | [optional] 
+**PhysicalType** | Pointer to **int32** | SFP port type, 0:normal,1:SFP,2:SFP+; | [optional] 
 **Poe** | Pointer to **bool** | Port poe power supply, 1 for active, 0 or null for not | [optional] 
 **PoePower** | Pointer to **float64** | Port poe power | [optional] 
 **Port** | Pointer to **int32** | Port serial number | [optional] 
 **PortDesc** | Pointer to **string** | Port description | [optional] 
-**PortUuid** | Pointer to **string** |  | [optional] 
+**PortUuid** | Pointer to **string** | Port UUID. | [optional] 
 **Proto** | Pointer to **string** | WAN IPv4 connection type, it supports Static IP, DHCP, PPPoE, L2TP, PPTP, DS-Lite, and MAP-E. | [optional] 
-**RoamingStatus** | Pointer to **int32** |  | [optional] 
-**Rsrp** | Pointer to **int32** |  | [optional] 
-**Rsrq** | Pointer to **int32** |  | [optional] 
+**RoamingStatus** | Pointer to **int32** | Roaming status. | [optional] 
+**Rsrp** | Pointer to **int32** | Reference signal received power. | [optional] 
+**Rsrq** | Pointer to **int32** | Reference signal received quality. | [optional] 
 **Rx** | Pointer to **int64** | Port total rx bytes | [optional] 
-**RxErrorPkts** | Pointer to **int64** |  | [optional] 
-**RxLineAttenuation** | Pointer to **int64** |  | [optional] 
+**RxErrorPkts** | Pointer to **int64** | Upstream error packets. | [optional] 
+**RxLineAttenuation** | Pointer to **int64** | Upstream line attenuation in dB. | [optional] 
 **RxPkt** | Pointer to **int64** | Port total rx packets | [optional] 
 **RxPktRate** | Pointer to **int64** | Port rx Packet rate, Unit: Pkt/s; | [optional] 
 **RxRate** | Pointer to **int64** | Port rx rate, Unit: KB/s; | [optional] 
-**RxSnrMargin** | Pointer to **int64** |  | [optional] 
-**RxTrainingRate** | Pointer to **int64** |  | [optional] 
-**Signal** | Pointer to **int32** |  | [optional] 
-**SimCardUsed** | Pointer to **int32** |  | [optional] 
-**SmsOperator** | Pointer to **string** |  | [optional] 
-**Snr** | Pointer to **int32** |  | [optional] 
+**RxSnrMargin** | Pointer to **int64** | Upstream SNR margin in dB. | [optional] 
+**RxTrainingRate** | Pointer to **int64** | Upstream DSL training rate. | [optional] 
+**Signal** | Pointer to **int32** | Signal strength. | [optional] 
+**SimCardUsed** | Pointer to **int32** | Active SIM card. | [optional] 
+**SmsOperator** | Pointer to **string** | SMS operator. | [optional] 
+**Snr** | Pointer to **int32** | Signal-to-noise ratio. | [optional] 
 **Speed** | Pointer to **int32** | Port speed, 1-“10M”，2-“100M”，3-“1000M” | [optional] 
 **Status** | Pointer to **int32** | Port status, 0-disconnected; 1-connected; | [optional] 
-**SupportSms** | Pointer to **bool** |  | [optional] 
-**TotalData** | Pointer to **float32** |  | [optional] 
-**TrafficStatus** | Pointer to **int32** |  | [optional] 
+**SupportSms** | Pointer to **bool** | Whether SMS is supported. | [optional] 
+**TotalData** | Pointer to **float32** | Total data allowance. | [optional] 
+**TrafficStatus** | Pointer to **int32** | Traffic status. | [optional] 
 **Tx** | Pointer to **int64** | Port total tx bytes | [optional] 
-**TxErrorPkts** | Pointer to **int64** |  | [optional] 
-**TxLineAttenuation** | Pointer to **int64** |  | [optional] 
+**TxErrorPkts** | Pointer to **int64** | Downstream error packets. | [optional] 
+**TxLineAttenuation** | Pointer to **int64** | Downstream line attenuation in dB. | [optional] 
 **TxPkt** | Pointer to **int64** | Port total tx packets | [optional] 
 **TxPktRate** | Pointer to **int64** | Port tx packet rate, Unit: Pkt/s; | [optional] 
 **TxRate** | Pointer to **int64** | Port tx rate, Unit: KB/s; | [optional] 
-**TxSnrMargin** | Pointer to **int64** |  | [optional] 
-**TxTrainingRate** | Pointer to **int64** |  | [optional] 
+**TxSnrMargin** | Pointer to **int64** | Downstream SNR margin in dB. | [optional] 
+**TxTrainingRate** | Pointer to **int64** | Downstream DSL training rate. | [optional] 
 **Type** | Pointer to **int32** | Port type, 0:WAN,1:WAN/LAN,2:LAN; | [optional] 
 **WanIpv6Comptent** | Pointer to **int32** | Gateway wan ipv6 component version | [optional] 
-**WanPortIpv4Config** | Pointer to [**OsgWanPortIpv4ConfigVO**](OsgWanPortIpv4ConfigVO.md) |  | [optional] 
-**WanPortIpv6Config** | Pointer to [**OsgWanPortIpv6ConfigVO**](OsgWanPortIpv6ConfigVO.md) |  | [optional] 
+**WanPortIpv4Config** | Pointer to [**OsgWanPortIpv4ConfigVO**](OsgWanPortIpv4ConfigVO.md) | Wan ipv4 config | [optional] 
+**WanPortIpv6Config** | Pointer to [**OsgWanPortIpv6ConfigVO**](OsgWanPortIpv6ConfigVO.md) | Wan ipv6 config | [optional] 
 
 ## Methods
 
@@ -188,6 +190,31 @@ SetChargeMode sets ChargeMode field to given value.
 `func (o *OsgPortStatVO) HasChargeMode() bool`
 
 HasChargeMode returns a boolean if a field has been set.
+
+### GetDataRoaming
+
+`func (o *OsgPortStatVO) GetDataRoaming() bool`
+
+GetDataRoaming returns the DataRoaming field if non-nil, zero value otherwise.
+
+### GetDataRoamingOk
+
+`func (o *OsgPortStatVO) GetDataRoamingOk() (*bool, bool)`
+
+GetDataRoamingOk returns a tuple with the DataRoaming field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDataRoaming
+
+`func (o *OsgPortStatVO) SetDataRoaming(v bool)`
+
+SetDataRoaming sets DataRoaming field to given value.
+
+### HasDataRoaming
+
+`func (o *OsgPortStatVO) HasDataRoaming() bool`
+
+HasDataRoaming returns a boolean if a field has been set.
 
 ### GetDataUsage
 
@@ -438,6 +465,31 @@ SetIspVersion sets IspVersion field to given value.
 `func (o *OsgPortStatVO) HasIspVersion() bool`
 
 HasIspVersion returns a boolean if a field has been set.
+
+### GetJitter
+
+`func (o *OsgPortStatVO) GetJitter() int32`
+
+GetJitter returns the Jitter field if non-nil, zero value otherwise.
+
+### GetJitterOk
+
+`func (o *OsgPortStatVO) GetJitterOk() (*int32, bool)`
+
+GetJitterOk returns a tuple with the Jitter field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetJitter
+
+`func (o *OsgPortStatVO) SetJitter(v int32)`
+
+SetJitter sets Jitter field to given value.
+
+### HasJitter
+
+`func (o *OsgPortStatVO) HasJitter() bool`
+
+HasJitter returns a boolean if a field has been set.
 
 ### GetLatency
 

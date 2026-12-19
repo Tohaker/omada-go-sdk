@@ -7,7 +7,8 @@ Name | Type | Description | Notes
 **Apn** | Pointer to **string** | APN profile ID, only for apnMode manual | [optional] 
 **ApnMode** | **int32** | Apn mode should be a value as follows: 0: auto; 1: manual. | 
 **BandMode** | Pointer to **int32** | SIM card&#39;s bandMode: 0:auto, 1:manual, only for networkMode 4g Only and 4G Preferred | [optional] 
-**Bands** | Pointer to **[]string** | SIM card&#39;s 5g bands. Only for band mode manual | [optional] 
+**Bands** | Pointer to **[]string** | SIM card&#39;s 4g bands. Only for band mode manual | [optional] 
+**Bands5g** | Pointer to **[]string** | SIM card&#39;s 5g bands. Only for band mode manual | [optional] 
 **DataRoaming** | **bool** | SIM card&#39;s data roaming | 
 **FailoverTimeout** | Pointer to **int32** | SIM card&#39;s failoverTimeout. Set the dial-up timeout (100 to 3552 seconds). If the connection is not successfully established within the specified time, the gateway will use the other SIM card to connect to the internet. | [optional] 
 **Isp** | Pointer to **string** | Only for networkSearch mode manual. | [optional] 
@@ -128,6 +129,31 @@ SetBands sets Bands field to given value.
 `func (o *DialupSettingOpenApiV2VO) HasBands() bool`
 
 HasBands returns a boolean if a field has been set.
+
+### GetBands5g
+
+`func (o *DialupSettingOpenApiV2VO) GetBands5g() []string`
+
+GetBands5g returns the Bands5g field if non-nil, zero value otherwise.
+
+### GetBands5gOk
+
+`func (o *DialupSettingOpenApiV2VO) GetBands5gOk() (*[]string, bool)`
+
+GetBands5gOk returns a tuple with the Bands5g field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetBands5g
+
+`func (o *DialupSettingOpenApiV2VO) SetBands5g(v []string)`
+
+SetBands5g sets Bands5g field to given value.
+
+### HasBands5g
+
+`func (o *DialupSettingOpenApiV2VO) HasBands5g() bool`
+
+HasBands5g returns a boolean if a field has been set.
 
 ### GetDataRoaming
 

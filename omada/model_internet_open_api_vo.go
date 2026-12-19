@@ -37,7 +37,9 @@ type InternetOpenApiVO struct {
 	NetworkNames []string `json:"networkNames,omitempty"`
 	// Omadac ID.
 	OmadacId *string `json:"omadacId,omitempty"`
+	// Gateway port info.
 	OsgPortInfo *OsgPortInfoOpenApiVO `json:"osgPortInfo,omitempty"`
+	// Port online status.
 	PortOnlineStatus *PortOnlineStatusOpenApiVO `json:"portOnlineStatus,omitempty"`
 	// The list of wan port UUID.
 	PortUuids []string `json:"portUuids,omitempty"`
@@ -89,6 +91,7 @@ type InternetOpenApiVO struct {
 	UnmatchedWans []string `json:"unmatchedWans,omitempty"`
 	// A list of USB LTE setting.
 	UsbLteSettings []UsbLteSettingOpenApiVO `json:"usbLteSettings,omitempty"`
+	// Load balancing configuration for multi-WAN interfaces.
 	WanLoadBalance *WanLoadBalanceOpenApiVO `json:"wanLoadBalance,omitempty"`
 	// A list of wan port setting.
 	WanPortSettings []WanPortSettingOpenApiVO `json:"wanPortSettings,omitempty"`

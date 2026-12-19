@@ -21,16 +21,20 @@ var _ MappedNullable = &AutoBackupOpenApiVO{}
 
 // AutoBackupOpenApiVO struct for AutoBackupOpenApiVO
 type AutoBackupOpenApiVO struct {
-	Occurrence *BaseScheduleTimeVO `json:"Occurrence,omitempty"`
 	// Available paths for backup schedule
 	AvailablePaths []string `json:"availablePaths,omitempty"`
 	// Data to backup, values are as follows: knowClient, omadaLog, auditLog.
 	DataSheets []string `json:"dataSheets,omitempty"`
 	// Whether enable backup schedule task
 	Enable bool `json:"enable"`
+	// File name prefix of auto backup files. It should contain 1 to 32 letters or digits ('-' is not allowed). The generated file name will be {fileNamePrefix}-autobackup_xxx. Null or empty string means no prefix.
+	FileNamePrefix *string `json:"fileNamePrefix,omitempty"`
+	// File server configuration.
 	FileServerConfig *FileServerOpenApiVO `json:"fileServerConfig,omitempty"`
 	// Max number of schedule backup files
 	MaxNumberOfFile *int32 `json:"maxNumberOfFile,omitempty"`
+	// Backup schedule time occurrence
+	Occurrence *BaseScheduleTimeVO `json:"occurrence,omitempty"`
 	// Whether retain auth record when backup.
 	RetainAuthRecord *bool `json:"retainAuthRecord,omitempty"`
 	// Whether retain firmware log when backup.
@@ -43,7 +47,7 @@ type AutoBackupOpenApiVO struct {
 	Retention *int32 `json:"retention,omitempty"`
 	// Saving path for backup schedule
 	SavingPath *string `json:"savingPath,omitempty"`
-	// Storage type, values are as follows: 0 for file server, 1 for cloud server(only for Cloud based controller), 2 for local disk, null for default path
+	// Storage type, values are as follows: 0 for file server, 1 for cloud server(only for Cloud based controller), 2 for local disk(only for local controller), 3 for cloud backup(only for local controller), null for default path
 	StorageType *int32 `json:"storageType,omitempty"`
 }
 
@@ -65,38 +69,6 @@ func NewAutoBackupOpenApiVO(enable bool) *AutoBackupOpenApiVO {
 func NewAutoBackupOpenApiVOWithDefaults() *AutoBackupOpenApiVO {
 	this := AutoBackupOpenApiVO{}
 	return &this
-}
-
-// GetOccurrence returns the Occurrence field value if set, zero value otherwise.
-func (o *AutoBackupOpenApiVO) GetOccurrence() BaseScheduleTimeVO {
-	if o == nil || IsNil(o.Occurrence) {
-		var ret BaseScheduleTimeVO
-		return ret
-	}
-	return *o.Occurrence
-}
-
-// GetOccurrenceOk returns a tuple with the Occurrence field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *AutoBackupOpenApiVO) GetOccurrenceOk() (*BaseScheduleTimeVO, bool) {
-	if o == nil || IsNil(o.Occurrence) {
-		return nil, false
-	}
-	return o.Occurrence, true
-}
-
-// HasOccurrence returns a boolean if a field has been set.
-func (o *AutoBackupOpenApiVO) HasOccurrence() bool {
-	if o != nil && !IsNil(o.Occurrence) {
-		return true
-	}
-
-	return false
-}
-
-// SetOccurrence gets a reference to the given BaseScheduleTimeVO and assigns it to the Occurrence field.
-func (o *AutoBackupOpenApiVO) SetOccurrence(v BaseScheduleTimeVO) {
-	o.Occurrence = &v
 }
 
 // GetAvailablePaths returns the AvailablePaths field value if set, zero value otherwise.
@@ -187,6 +159,38 @@ func (o *AutoBackupOpenApiVO) SetEnable(v bool) {
 	o.Enable = v
 }
 
+// GetFileNamePrefix returns the FileNamePrefix field value if set, zero value otherwise.
+func (o *AutoBackupOpenApiVO) GetFileNamePrefix() string {
+	if o == nil || IsNil(o.FileNamePrefix) {
+		var ret string
+		return ret
+	}
+	return *o.FileNamePrefix
+}
+
+// GetFileNamePrefixOk returns a tuple with the FileNamePrefix field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AutoBackupOpenApiVO) GetFileNamePrefixOk() (*string, bool) {
+	if o == nil || IsNil(o.FileNamePrefix) {
+		return nil, false
+	}
+	return o.FileNamePrefix, true
+}
+
+// HasFileNamePrefix returns a boolean if a field has been set.
+func (o *AutoBackupOpenApiVO) HasFileNamePrefix() bool {
+	if o != nil && !IsNil(o.FileNamePrefix) {
+		return true
+	}
+
+	return false
+}
+
+// SetFileNamePrefix gets a reference to the given string and assigns it to the FileNamePrefix field.
+func (o *AutoBackupOpenApiVO) SetFileNamePrefix(v string) {
+	o.FileNamePrefix = &v
+}
+
 // GetFileServerConfig returns the FileServerConfig field value if set, zero value otherwise.
 func (o *AutoBackupOpenApiVO) GetFileServerConfig() FileServerOpenApiVO {
 	if o == nil || IsNil(o.FileServerConfig) {
@@ -249,6 +253,38 @@ func (o *AutoBackupOpenApiVO) HasMaxNumberOfFile() bool {
 // SetMaxNumberOfFile gets a reference to the given int32 and assigns it to the MaxNumberOfFile field.
 func (o *AutoBackupOpenApiVO) SetMaxNumberOfFile(v int32) {
 	o.MaxNumberOfFile = &v
+}
+
+// GetOccurrence returns the Occurrence field value if set, zero value otherwise.
+func (o *AutoBackupOpenApiVO) GetOccurrence() BaseScheduleTimeVO {
+	if o == nil || IsNil(o.Occurrence) {
+		var ret BaseScheduleTimeVO
+		return ret
+	}
+	return *o.Occurrence
+}
+
+// GetOccurrenceOk returns a tuple with the Occurrence field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AutoBackupOpenApiVO) GetOccurrenceOk() (*BaseScheduleTimeVO, bool) {
+	if o == nil || IsNil(o.Occurrence) {
+		return nil, false
+	}
+	return o.Occurrence, true
+}
+
+// HasOccurrence returns a boolean if a field has been set.
+func (o *AutoBackupOpenApiVO) HasOccurrence() bool {
+	if o != nil && !IsNil(o.Occurrence) {
+		return true
+	}
+
+	return false
+}
+
+// SetOccurrence gets a reference to the given BaseScheduleTimeVO and assigns it to the Occurrence field.
+func (o *AutoBackupOpenApiVO) SetOccurrence(v BaseScheduleTimeVO) {
+	o.Occurrence = &v
 }
 
 // GetRetainAuthRecord returns the RetainAuthRecord field value if set, zero value otherwise.
@@ -485,9 +521,6 @@ func (o AutoBackupOpenApiVO) MarshalJSON() ([]byte, error) {
 
 func (o AutoBackupOpenApiVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Occurrence) {
-		toSerialize["Occurrence"] = o.Occurrence
-	}
 	if !IsNil(o.AvailablePaths) {
 		toSerialize["availablePaths"] = o.AvailablePaths
 	}
@@ -495,11 +528,17 @@ func (o AutoBackupOpenApiVO) ToMap() (map[string]interface{}, error) {
 		toSerialize["dataSheets"] = o.DataSheets
 	}
 	toSerialize["enable"] = o.Enable
+	if !IsNil(o.FileNamePrefix) {
+		toSerialize["fileNamePrefix"] = o.FileNamePrefix
+	}
 	if !IsNil(o.FileServerConfig) {
 		toSerialize["fileServerConfig"] = o.FileServerConfig
 	}
 	if !IsNil(o.MaxNumberOfFile) {
 		toSerialize["maxNumberOfFile"] = o.MaxNumberOfFile
+	}
+	if !IsNil(o.Occurrence) {
+		toSerialize["occurrence"] = o.Occurrence
 	}
 	if !IsNil(o.RetainAuthRecord) {
 		toSerialize["retainAuthRecord"] = o.RetainAuthRecord

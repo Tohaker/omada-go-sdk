@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **DurationEnable** | Pointer to **bool** | Whether to print duration of the voucher | [optional] 
 **LimitEnable** | Pointer to **bool** | Whether to print limit info of the voucher. Limit info is limited usage count or limited online user number depending on the setting of the voucher group. | [optional] 
-**LogoPicture** | Pointer to [**VoucherLogoVO**](VoucherLogoVO.md) |  | [optional] 
+**LogoPicture** | Pointer to [**VoucherLogoVO**](VoucherLogoVO.md) | Logo info of the voucher pattern, used when pattern type is 0 | [optional] 
 **LogoSize** | Pointer to **int32** | Logo size of the voucher pattern, used when pattern type is 0 | [optional] 
 **NetworkList** | Pointer to **[]string** | IDs of the networks on the pattern of the voucher | [optional] 
 **PatternCode** | Pointer to **string** | Voucher code of the previewed voucher pattern | [optional] 

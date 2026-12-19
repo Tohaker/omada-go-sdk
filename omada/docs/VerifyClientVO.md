@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**MonitorClient** | Pointer to [**MonitorClient**](MonitorClient.md) |  | [optional] 
+**MonitorClient** | Pointer to [**MonitorClient**](MonitorClient.md) | The client to be verified whether it can be monitored | [optional] 
 
 ## Methods
 

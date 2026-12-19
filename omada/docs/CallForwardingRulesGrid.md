@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **BookList** | Pointer to [**[]BookOpenApiVO**](BookOpenApiVO.md) | Contacts. | [optional] 
 **CurrentPage** | Pointer to **int32** | Current page number. | [optional] 
 **CurrentSize** | Pointer to **int32** | Number of entries per page. | [optional] 
-**Data** | Pointer to [**[]CallForwardingRule**](CallForwardingRule.md) |  | [optional] 
+**Data** | Pointer to [**[]CallForwardingRule**](CallForwardingRule.md) | Items on the current page. | [optional] 
 **DeviceList** | Pointer to [**[]DeviceOpenApiVO**](DeviceOpenApiVO.md) | Telephony devices. | [optional] 
 **NumberList** | Pointer to [**[]NumberOpenApiVO**](NumberOpenApiVO.md) | Telephone numbers. | [optional] 
 **TotalRows** | Pointer to **int64** | Total rows of all items. | [optional] 

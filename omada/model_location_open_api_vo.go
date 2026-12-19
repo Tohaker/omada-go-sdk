@@ -19,12 +19,12 @@ import (
 // checks if the LocationOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &LocationOpenApiVO{}
 
-// LocationOpenApiVO Location and ISP info, including index and name.
+// LocationOpenApiVO struct for LocationOpenApiVO
 type LocationOpenApiVO struct {
 	// Location index
 	Index int32 `json:"index"`
 	// ISP info in the location, including index and name
-	IspInfo []IspOpenApiVO `json:"ispInfo,omitempty"`
+	IspInLocation []IspOpenApiVO `json:"ispInLocation,omitempty"`
 	// Location name
 	Name string `json:"name"`
 }
@@ -74,36 +74,36 @@ func (o *LocationOpenApiVO) SetIndex(v int32) {
 	o.Index = v
 }
 
-// GetIspInfo returns the IspInfo field value if set, zero value otherwise.
-func (o *LocationOpenApiVO) GetIspInfo() []IspOpenApiVO {
-	if o == nil || IsNil(o.IspInfo) {
+// GetIspInLocation returns the IspInLocation field value if set, zero value otherwise.
+func (o *LocationOpenApiVO) GetIspInLocation() []IspOpenApiVO {
+	if o == nil || IsNil(o.IspInLocation) {
 		var ret []IspOpenApiVO
 		return ret
 	}
-	return o.IspInfo
+	return o.IspInLocation
 }
 
-// GetIspInfoOk returns a tuple with the IspInfo field value if set, nil otherwise
+// GetIspInLocationOk returns a tuple with the IspInLocation field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *LocationOpenApiVO) GetIspInfoOk() ([]IspOpenApiVO, bool) {
-	if o == nil || IsNil(o.IspInfo) {
+func (o *LocationOpenApiVO) GetIspInLocationOk() ([]IspOpenApiVO, bool) {
+	if o == nil || IsNil(o.IspInLocation) {
 		return nil, false
 	}
-	return o.IspInfo, true
+	return o.IspInLocation, true
 }
 
-// HasIspInfo returns a boolean if a field has been set.
-func (o *LocationOpenApiVO) HasIspInfo() bool {
-	if o != nil && !IsNil(o.IspInfo) {
+// HasIspInLocation returns a boolean if a field has been set.
+func (o *LocationOpenApiVO) HasIspInLocation() bool {
+	if o != nil && !IsNil(o.IspInLocation) {
 		return true
 	}
 
 	return false
 }
 
-// SetIspInfo gets a reference to the given []IspOpenApiVO and assigns it to the IspInfo field.
-func (o *LocationOpenApiVO) SetIspInfo(v []IspOpenApiVO) {
-	o.IspInfo = v
+// SetIspInLocation gets a reference to the given []IspOpenApiVO and assigns it to the IspInLocation field.
+func (o *LocationOpenApiVO) SetIspInLocation(v []IspOpenApiVO) {
+	o.IspInLocation = v
 }
 
 // GetName returns the Name field value
@@ -141,8 +141,8 @@ func (o LocationOpenApiVO) MarshalJSON() ([]byte, error) {
 func (o LocationOpenApiVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["index"] = o.Index
-	if !IsNil(o.IspInfo) {
-		toSerialize["ispInfo"] = o.IspInfo
+	if !IsNil(o.IspInLocation) {
+		toSerialize["ispInLocation"] = o.IspInLocation
 	}
 	toSerialize["name"] = o.Name
 	return toSerialize, nil

@@ -5,17 +5,19 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Description** | Pointer to **string** |  | [optional] 
-**Duplex** | Pointer to **string** |  | [optional] 
-**DuplexLink** | Pointer to **string** |  | [optional] 
-**FlowControl** | Pointer to **string** |  | [optional] 
+**Duplex** | Pointer to **string** | Port duplex negotiation mode. Duplex should be a value as follows: AUTO: auto negotiation; HALF: half duplex; FULL: full duplex. | [optional] 
+**DuplexLink** | Pointer to **string** | Actual port duplex mode. DuplexLink is a value as follows: AUTO: auto negotiation; HALF: half duplex; FULL: full duplex. | [optional] 
+**FlowControl** | Pointer to **string** | Whether to enable flow control of the port. FlowControl should be a value as follows: DISABLE; ENABLE. | [optional] 
+**Inactive** | Pointer to **bool** |  | [optional] 
 **Lag** | Pointer to **string** |  | [optional] 
-**LinkStatus** | Pointer to **string** |  | [optional] 
-**MediaType** | Pointer to **string** |  | [optional] 
+**LinkStatus** | Pointer to **string** | Port link status. LinkStatus is a value as follows: LINK_DOWN: the port is disconnected; LINK_UP: the port is connected. | [optional] 
+**MediaType** | Pointer to **string** | Port media type. MediaType is a value as follows: FIBER: fiber; COPPER: copper. | [optional] 
 **Port** | **string** |  | 
+**PortGroup** | Pointer to **string** |  | [optional] 
 **Speed** | Pointer to **int32** |  | [optional] 
 **SpeedLink** | Pointer to **int32** |  | [optional] 
 **SpeedMax** | Pointer to **int32** |  | [optional] 
-**Status** | Pointer to **string** |  | [optional] 
+**Status** | Pointer to **string** | Whether to enable the port. Status should be a value as follows: DISABLE; ENABLE. | [optional] 
 **Type** | Pointer to **string** |  | [optional] 
 
 ## Methods
@@ -137,6 +139,31 @@ SetFlowControl sets FlowControl field to given value.
 
 HasFlowControl returns a boolean if a field has been set.
 
+### GetInactive
+
+`func (o *EthUnit1PortDTO) GetInactive() bool`
+
+GetInactive returns the Inactive field if non-nil, zero value otherwise.
+
+### GetInactiveOk
+
+`func (o *EthUnit1PortDTO) GetInactiveOk() (*bool, bool)`
+
+GetInactiveOk returns a tuple with the Inactive field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetInactive
+
+`func (o *EthUnit1PortDTO) SetInactive(v bool)`
+
+SetInactive sets Inactive field to given value.
+
+### HasInactive
+
+`func (o *EthUnit1PortDTO) HasInactive() bool`
+
+HasInactive returns a boolean if a field has been set.
+
 ### GetLag
 
 `func (o *EthUnit1PortDTO) GetLag() string`
@@ -231,6 +258,31 @@ and a boolean to check if the value has been set.
 
 SetPort sets Port field to given value.
 
+
+### GetPortGroup
+
+`func (o *EthUnit1PortDTO) GetPortGroup() string`
+
+GetPortGroup returns the PortGroup field if non-nil, zero value otherwise.
+
+### GetPortGroupOk
+
+`func (o *EthUnit1PortDTO) GetPortGroupOk() (*string, bool)`
+
+GetPortGroupOk returns a tuple with the PortGroup field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPortGroup
+
+`func (o *EthUnit1PortDTO) SetPortGroup(v string)`
+
+SetPortGroup sets PortGroup field to given value.
+
+### HasPortGroup
+
+`func (o *EthUnit1PortDTO) HasPortGroup() bool`
+
+HasPortGroup returns a boolean if a field has been set.
 
 ### GetSpeed
 

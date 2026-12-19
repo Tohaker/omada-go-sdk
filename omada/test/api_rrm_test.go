@@ -52,21 +52,6 @@ func Test_omada_RrmAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test RrmAPIService GetRrmSettingTemplate", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var omadacId string
-		var siteTemplateId string
-
-		resp, httpRes, err := apiClient.RrmAPI.GetRrmSettingTemplate(context.Background(), omadacId, siteTemplateId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
 	t.Run("Test RrmAPIService ModifyRrmSetting", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -75,21 +60,6 @@ func Test_omada_RrmAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.RrmAPI.ModifyRrmSetting(context.Background(), omadacId, siteId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test RrmAPIService ModifyRrmSettingTemplate", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var omadacId string
-		var siteTemplateId string
-
-		resp, httpRes, err := apiClient.RrmAPI.ModifyRrmSettingTemplate(context.Background(), omadacId, siteTemplateId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

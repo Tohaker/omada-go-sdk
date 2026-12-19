@@ -21,7 +21,7 @@ var _ MappedNullable = &HotspotSetting{}
 
 // HotspotSetting Hotspot types setting.
 type HotspotSetting struct {
-	// Hotspot enabled auth types, should be a value as follows: 3: Voucher, 5: Local User, 8: Hotspot RADIUS, 6: Sms, 12: Form Auth.
+	// Hotspot enabled auth types, should be a value as follows: 3: Voucher, 5: Local User, 8: Hotspot RADIUS, 6: Sms, 12: Form Auth, 24: Email Auth.
 	EnabledTypes []int32 `json:"enabledTypes"`
 }
 

@@ -17,7 +17,7 @@ import (
 // checks if the SSIDStat type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SSIDStat{}
 
-// SSIDStat The total client number of other SSIDs.
+// SSIDStat struct for SSIDStat
 type SSIDStat struct {
 	// Client number.
 	ClientsNum *int32 `json:"clientsNum,omitempty"`

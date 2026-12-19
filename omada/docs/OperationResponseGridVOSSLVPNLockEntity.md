@@ -1,4 +1,4 @@
-# OperationResponseGridVOSSLVPNLockEntity
+# OperationResponseGridVOSslVpnLockEntity
 
 ## Properties
 
@@ -6,99 +6,99 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ErrorCode** | Pointer to **int32** |  | [optional] 
 **Msg** | Pointer to **string** |  | [optional] 
-**Result** | Pointer to [**GridVOSSLVPNLockEntity**](GridVOSSLVPNLockEntity.md) |  | [optional] 
+**Result** | Pointer to [**GridVOSslVpnLockEntity**](GridVOSslVpnLockEntity.md) |  | [optional] 
 
 ## Methods
 
-### NewOperationResponseGridVOSSLVPNLockEntity
+### NewOperationResponseGridVOSslVpnLockEntity
 
-`func NewOperationResponseGridVOSSLVPNLockEntity() *OperationResponseGridVOSSLVPNLockEntity`
+`func NewOperationResponseGridVOSslVpnLockEntity() *OperationResponseGridVOSslVpnLockEntity`
 
-NewOperationResponseGridVOSSLVPNLockEntity instantiates a new OperationResponseGridVOSSLVPNLockEntity object
+NewOperationResponseGridVOSslVpnLockEntity instantiates a new OperationResponseGridVOSslVpnLockEntity object
 This constructor will assign default values to properties that have it defined,
 and makes sure properties required by API are set, but the set of arguments
 will change when the set of required properties is changed
 
-### NewOperationResponseGridVOSSLVPNLockEntityWithDefaults
+### NewOperationResponseGridVOSslVpnLockEntityWithDefaults
 
-`func NewOperationResponseGridVOSSLVPNLockEntityWithDefaults() *OperationResponseGridVOSSLVPNLockEntity`
+`func NewOperationResponseGridVOSslVpnLockEntityWithDefaults() *OperationResponseGridVOSslVpnLockEntity`
 
-NewOperationResponseGridVOSSLVPNLockEntityWithDefaults instantiates a new OperationResponseGridVOSSLVPNLockEntity object
+NewOperationResponseGridVOSslVpnLockEntityWithDefaults instantiates a new OperationResponseGridVOSslVpnLockEntity object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
 
 ### GetErrorCode
 
-`func (o *OperationResponseGridVOSSLVPNLockEntity) GetErrorCode() int32`
+`func (o *OperationResponseGridVOSslVpnLockEntity) GetErrorCode() int32`
 
 GetErrorCode returns the ErrorCode field if non-nil, zero value otherwise.
 
 ### GetErrorCodeOk
 
-`func (o *OperationResponseGridVOSSLVPNLockEntity) GetErrorCodeOk() (*int32, bool)`
+`func (o *OperationResponseGridVOSslVpnLockEntity) GetErrorCodeOk() (*int32, bool)`
 
 GetErrorCodeOk returns a tuple with the ErrorCode field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetErrorCode
 
-`func (o *OperationResponseGridVOSSLVPNLockEntity) SetErrorCode(v int32)`
+`func (o *OperationResponseGridVOSslVpnLockEntity) SetErrorCode(v int32)`
 
 SetErrorCode sets ErrorCode field to given value.
 
 ### HasErrorCode
 
-`func (o *OperationResponseGridVOSSLVPNLockEntity) HasErrorCode() bool`
+`func (o *OperationResponseGridVOSslVpnLockEntity) HasErrorCode() bool`
 
 HasErrorCode returns a boolean if a field has been set.
 
 ### GetMsg
 
-`func (o *OperationResponseGridVOSSLVPNLockEntity) GetMsg() string`
+`func (o *OperationResponseGridVOSslVpnLockEntity) GetMsg() string`
 
 GetMsg returns the Msg field if non-nil, zero value otherwise.
 
 ### GetMsgOk
 
-`func (o *OperationResponseGridVOSSLVPNLockEntity) GetMsgOk() (*string, bool)`
+`func (o *OperationResponseGridVOSslVpnLockEntity) GetMsgOk() (*string, bool)`
 
 GetMsgOk returns a tuple with the Msg field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetMsg
 
-`func (o *OperationResponseGridVOSSLVPNLockEntity) SetMsg(v string)`
+`func (o *OperationResponseGridVOSslVpnLockEntity) SetMsg(v string)`
 
 SetMsg sets Msg field to given value.
 
 ### HasMsg
 
-`func (o *OperationResponseGridVOSSLVPNLockEntity) HasMsg() bool`
+`func (o *OperationResponseGridVOSslVpnLockEntity) HasMsg() bool`
 
 HasMsg returns a boolean if a field has been set.
 
 ### GetResult
 
-`func (o *OperationResponseGridVOSSLVPNLockEntity) GetResult() GridVOSSLVPNLockEntity`
+`func (o *OperationResponseGridVOSslVpnLockEntity) GetResult() GridVOSslVpnLockEntity`
 
 GetResult returns the Result field if non-nil, zero value otherwise.
 
 ### GetResultOk
 
-`func (o *OperationResponseGridVOSSLVPNLockEntity) GetResultOk() (*GridVOSSLVPNLockEntity, bool)`
+`func (o *OperationResponseGridVOSslVpnLockEntity) GetResultOk() (*GridVOSslVpnLockEntity, bool)`
 
 GetResultOk returns a tuple with the Result field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetResult
 
-`func (o *OperationResponseGridVOSSLVPNLockEntity) SetResult(v GridVOSSLVPNLockEntity)`
+`func (o *OperationResponseGridVOSslVpnLockEntity) SetResult(v GridVOSslVpnLockEntity)`
 
 SetResult sets Result field to given value.
 
 ### HasResult
 
-`func (o *OperationResponseGridVOSSLVPNLockEntity) HasResult() bool`
+`func (o *OperationResponseGridVOSslVpnLockEntity) HasResult() bool`
 
 HasResult returns a boolean if a field has been set.
 

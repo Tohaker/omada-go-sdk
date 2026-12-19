@@ -17,7 +17,7 @@ import (
 // checks if the ApSpeedTestResultOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ApSpeedTestResultOpenApiVO{}
 
-// ApSpeedTestResultOpenApiVO Speed measurement results of uplink and downlink devices.
+// ApSpeedTestResultOpenApiVO struct for ApSpeedTestResultOpenApiVO
 type ApSpeedTestResultOpenApiVO struct {
 	// Downlink rate
 	DownRate *float64 `json:"downRate,omitempty"`
@@ -29,7 +29,7 @@ type ApSpeedTestResultOpenApiVO struct {
 	Role *int32 `json:"role,omitempty"`
 	// The parameter [status] should be a value as follows:[-2:Device error; -1:System error; 0:No result; 1:Normal results].
 	Status *int32 `json:"status,omitempty"`
-	// Time in milliseconds.
+	// The speed test result timestamp, unit: millisecond.
 	Time *int64 `json:"time,omitempty"`
 	// Uplink rate
 	UpRate *float64 `json:"upRate,omitempty"`

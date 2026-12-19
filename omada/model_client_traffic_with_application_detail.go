@@ -20,13 +20,13 @@ var _ MappedNullable = &ClientTrafficWithApplicationDetail{}
 // ClientTrafficWithApplicationDetail struct for ClientTrafficWithApplicationDetail
 type ClientTrafficWithApplicationDetail struct {
 	// The applications info using by the client.
-	ApplicationList []ApplicationTrafficWithClientCount `json:"applicationList,omitempty"`
+	Applications []ApplicationTrafficWithClientCount `json:"applications,omitempty"`
 	// The name of the client.
 	ClientName *string `json:"clientName,omitempty"`
 	// The download traffic used by the client.
 	Download *int64 `json:"download,omitempty"`
 	// The percentage of download traffic used by the client.
-	DownloadTrafficPercent *float64 `json:"downloadTrafficPercent,omitempty"`
+	DownloadPercent *float64 `json:"downloadPercent,omitempty"`
 	// The mac of the client.
 	Mac *string `json:"mac,omitempty"`
 	// Whether the client is managed by the controller..
@@ -44,7 +44,7 @@ type ClientTrafficWithApplicationDetail struct {
 	// The upload traffic used by the client.
 	Upload *int64 `json:"upload,omitempty"`
 	// The percentage of upload traffic used by the client.
-	UploadTrafficPercent *float64 `json:"uploadTrafficPercent,omitempty"`
+	UploadPercent *float64 `json:"uploadPercent,omitempty"`
 	// VLAN ID. The VLAN ID range is 1–4096 or Untag.
 	VlanId *string `json:"vlanId,omitempty"`
 }
@@ -66,36 +66,36 @@ func NewClientTrafficWithApplicationDetailWithDefaults() *ClientTrafficWithAppli
 	return &this
 }
 
-// GetApplicationList returns the ApplicationList field value if set, zero value otherwise.
-func (o *ClientTrafficWithApplicationDetail) GetApplicationList() []ApplicationTrafficWithClientCount {
-	if o == nil || IsNil(o.ApplicationList) {
+// GetApplications returns the Applications field value if set, zero value otherwise.
+func (o *ClientTrafficWithApplicationDetail) GetApplications() []ApplicationTrafficWithClientCount {
+	if o == nil || IsNil(o.Applications) {
 		var ret []ApplicationTrafficWithClientCount
 		return ret
 	}
-	return o.ApplicationList
+	return o.Applications
 }
 
-// GetApplicationListOk returns a tuple with the ApplicationList field value if set, nil otherwise
+// GetApplicationsOk returns a tuple with the Applications field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ClientTrafficWithApplicationDetail) GetApplicationListOk() ([]ApplicationTrafficWithClientCount, bool) {
-	if o == nil || IsNil(o.ApplicationList) {
+func (o *ClientTrafficWithApplicationDetail) GetApplicationsOk() ([]ApplicationTrafficWithClientCount, bool) {
+	if o == nil || IsNil(o.Applications) {
 		return nil, false
 	}
-	return o.ApplicationList, true
+	return o.Applications, true
 }
 
-// HasApplicationList returns a boolean if a field has been set.
-func (o *ClientTrafficWithApplicationDetail) HasApplicationList() bool {
-	if o != nil && !IsNil(o.ApplicationList) {
+// HasApplications returns a boolean if a field has been set.
+func (o *ClientTrafficWithApplicationDetail) HasApplications() bool {
+	if o != nil && !IsNil(o.Applications) {
 		return true
 	}
 
 	return false
 }
 
-// SetApplicationList gets a reference to the given []ApplicationTrafficWithClientCount and assigns it to the ApplicationList field.
-func (o *ClientTrafficWithApplicationDetail) SetApplicationList(v []ApplicationTrafficWithClientCount) {
-	o.ApplicationList = v
+// SetApplications gets a reference to the given []ApplicationTrafficWithClientCount and assigns it to the Applications field.
+func (o *ClientTrafficWithApplicationDetail) SetApplications(v []ApplicationTrafficWithClientCount) {
+	o.Applications = v
 }
 
 // GetClientName returns the ClientName field value if set, zero value otherwise.
@@ -162,36 +162,36 @@ func (o *ClientTrafficWithApplicationDetail) SetDownload(v int64) {
 	o.Download = &v
 }
 
-// GetDownloadTrafficPercent returns the DownloadTrafficPercent field value if set, zero value otherwise.
-func (o *ClientTrafficWithApplicationDetail) GetDownloadTrafficPercent() float64 {
-	if o == nil || IsNil(o.DownloadTrafficPercent) {
+// GetDownloadPercent returns the DownloadPercent field value if set, zero value otherwise.
+func (o *ClientTrafficWithApplicationDetail) GetDownloadPercent() float64 {
+	if o == nil || IsNil(o.DownloadPercent) {
 		var ret float64
 		return ret
 	}
-	return *o.DownloadTrafficPercent
+	return *o.DownloadPercent
 }
 
-// GetDownloadTrafficPercentOk returns a tuple with the DownloadTrafficPercent field value if set, nil otherwise
+// GetDownloadPercentOk returns a tuple with the DownloadPercent field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ClientTrafficWithApplicationDetail) GetDownloadTrafficPercentOk() (*float64, bool) {
-	if o == nil || IsNil(o.DownloadTrafficPercent) {
+func (o *ClientTrafficWithApplicationDetail) GetDownloadPercentOk() (*float64, bool) {
+	if o == nil || IsNil(o.DownloadPercent) {
 		return nil, false
 	}
-	return o.DownloadTrafficPercent, true
+	return o.DownloadPercent, true
 }
 
-// HasDownloadTrafficPercent returns a boolean if a field has been set.
-func (o *ClientTrafficWithApplicationDetail) HasDownloadTrafficPercent() bool {
-	if o != nil && !IsNil(o.DownloadTrafficPercent) {
+// HasDownloadPercent returns a boolean if a field has been set.
+func (o *ClientTrafficWithApplicationDetail) HasDownloadPercent() bool {
+	if o != nil && !IsNil(o.DownloadPercent) {
 		return true
 	}
 
 	return false
 }
 
-// SetDownloadTrafficPercent gets a reference to the given float64 and assigns it to the DownloadTrafficPercent field.
-func (o *ClientTrafficWithApplicationDetail) SetDownloadTrafficPercent(v float64) {
-	o.DownloadTrafficPercent = &v
+// SetDownloadPercent gets a reference to the given float64 and assigns it to the DownloadPercent field.
+func (o *ClientTrafficWithApplicationDetail) SetDownloadPercent(v float64) {
+	o.DownloadPercent = &v
 }
 
 // GetMac returns the Mac field value if set, zero value otherwise.
@@ -450,36 +450,36 @@ func (o *ClientTrafficWithApplicationDetail) SetUpload(v int64) {
 	o.Upload = &v
 }
 
-// GetUploadTrafficPercent returns the UploadTrafficPercent field value if set, zero value otherwise.
-func (o *ClientTrafficWithApplicationDetail) GetUploadTrafficPercent() float64 {
-	if o == nil || IsNil(o.UploadTrafficPercent) {
+// GetUploadPercent returns the UploadPercent field value if set, zero value otherwise.
+func (o *ClientTrafficWithApplicationDetail) GetUploadPercent() float64 {
+	if o == nil || IsNil(o.UploadPercent) {
 		var ret float64
 		return ret
 	}
-	return *o.UploadTrafficPercent
+	return *o.UploadPercent
 }
 
-// GetUploadTrafficPercentOk returns a tuple with the UploadTrafficPercent field value if set, nil otherwise
+// GetUploadPercentOk returns a tuple with the UploadPercent field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ClientTrafficWithApplicationDetail) GetUploadTrafficPercentOk() (*float64, bool) {
-	if o == nil || IsNil(o.UploadTrafficPercent) {
+func (o *ClientTrafficWithApplicationDetail) GetUploadPercentOk() (*float64, bool) {
+	if o == nil || IsNil(o.UploadPercent) {
 		return nil, false
 	}
-	return o.UploadTrafficPercent, true
+	return o.UploadPercent, true
 }
 
-// HasUploadTrafficPercent returns a boolean if a field has been set.
-func (o *ClientTrafficWithApplicationDetail) HasUploadTrafficPercent() bool {
-	if o != nil && !IsNil(o.UploadTrafficPercent) {
+// HasUploadPercent returns a boolean if a field has been set.
+func (o *ClientTrafficWithApplicationDetail) HasUploadPercent() bool {
+	if o != nil && !IsNil(o.UploadPercent) {
 		return true
 	}
 
 	return false
 }
 
-// SetUploadTrafficPercent gets a reference to the given float64 and assigns it to the UploadTrafficPercent field.
-func (o *ClientTrafficWithApplicationDetail) SetUploadTrafficPercent(v float64) {
-	o.UploadTrafficPercent = &v
+// SetUploadPercent gets a reference to the given float64 and assigns it to the UploadPercent field.
+func (o *ClientTrafficWithApplicationDetail) SetUploadPercent(v float64) {
+	o.UploadPercent = &v
 }
 
 // GetVlanId returns the VlanId field value if set, zero value otherwise.
@@ -524,8 +524,8 @@ func (o ClientTrafficWithApplicationDetail) MarshalJSON() ([]byte, error) {
 
 func (o ClientTrafficWithApplicationDetail) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.ApplicationList) {
-		toSerialize["applicationList"] = o.ApplicationList
+	if !IsNil(o.Applications) {
+		toSerialize["applications"] = o.Applications
 	}
 	if !IsNil(o.ClientName) {
 		toSerialize["clientName"] = o.ClientName
@@ -533,8 +533,8 @@ func (o ClientTrafficWithApplicationDetail) ToMap() (map[string]interface{}, err
 	if !IsNil(o.Download) {
 		toSerialize["download"] = o.Download
 	}
-	if !IsNil(o.DownloadTrafficPercent) {
-		toSerialize["downloadTrafficPercent"] = o.DownloadTrafficPercent
+	if !IsNil(o.DownloadPercent) {
+		toSerialize["downloadPercent"] = o.DownloadPercent
 	}
 	if !IsNil(o.Mac) {
 		toSerialize["mac"] = o.Mac
@@ -560,8 +560,8 @@ func (o ClientTrafficWithApplicationDetail) ToMap() (map[string]interface{}, err
 	if !IsNil(o.Upload) {
 		toSerialize["upload"] = o.Upload
 	}
-	if !IsNil(o.UploadTrafficPercent) {
-		toSerialize["uploadTrafficPercent"] = o.UploadTrafficPercent
+	if !IsNil(o.UploadPercent) {
+		toSerialize["uploadPercent"] = o.UploadPercent
 	}
 	if !IsNil(o.VlanId) {
 		toSerialize["vlanId"] = o.VlanId

@@ -21,12 +21,15 @@ var _ MappedNullable = &GatewayGeneralConfig{}
 
 // GatewayGeneralConfig struct for GatewayGeneralConfig
 type GatewayGeneralConfig struct {
-	// Led setting should be a value as follows: 0:off; 1:on; 2:Use Site Settings
+	// Led setting should be a value as follows: 0:off; 1:on; 2:Use Site Settings.
 	LedSetting int32 `json:"ledSetting"`
+	// Device location
 	Location *DeviceLocationDetailVO `json:"location,omitempty"`
 	// Device name should contain 1 to 128 characters.
 	Name *string `json:"name,omitempty"`
+	// Remember device setting should be a value as follows: 0: Off; 1: On; 2: Follow the site setting.
 	RememberDevice *int32 `json:"rememberDevice,omitempty"`
+	// Snmp setting
 	Snmp *OsgSnmpOpenApiVO `json:"snmp,omitempty"`
 	// Tag IDs
 	TagIds []string `json:"tagIds,omitempty"`

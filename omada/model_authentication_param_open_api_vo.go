@@ -19,12 +19,12 @@ import (
 // checks if the AuthenticationParamOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &AuthenticationParamOpenApiVO{}
 
-// AuthenticationParamOpenApiVO Authentication Param list, configure the EAP authentication parameter identifier and authentication parameters.<br />Note: Up to 4 entries are allowed for the Authentication Param list.
+// AuthenticationParamOpenApiVO struct for AuthenticationParamOpenApiVO
 type AuthenticationParamOpenApiVO struct {
-	// EAP authentication parameter identifier.<br />Parameter id should be a value as follows: [2: None-EAP Inner Authentication Type; 3: Inner Authentication EAP Method Type; 5: Credential Type; 6: Tunneled EAP Method Credential Type]
+	// EAP authentication parameter identifier. Parameter id should be a value as follows: [2: None-EAP Inner Authentication Type; 3: Inner Authentication EAP Method Type; 5: Credential Type; 6: Tunneled EAP Method Credential Type]. Required.
 	Id int32 `json:"id"`
-	// Authentication parameters.<br />When id = 2, parameter value should be a value as follows:[1:PAP;2:CHAP;3:MSCHAP;4:MSCHAPV2].<br />When id = 3, parameter value should be a value as follows:[0:None;1:Identity;2:Notification;5:One-Time Password (OTP);6:Generic Token Card (GTC);13:EAP-TLS;18:GSM Subscriber Identity Modules (EAP-SIM);21:EAP-TTLS;23:EAP-AKA Authentication;25:PEAP;28:CRYPTOCard;29:EAP-MSCHAP-V2]<br />When id = 5, parameter value should be a value as follows:[1:SIM;2:USIM;3:NFC Secure Element;4:Hardware Token;5:Softoken;6:Certificate;7:username/password;8:None;10:Vendor Specific]<br />When id = 6, parameter value should be a value as follows:[1:SIM;2:USIM;3:NFC Secure Element;4:Hardware Token;5:Softoken;6:Certificate;7:username/password;9:Anonymous;10:Vendor Specific].
-	Value int32 `json:"value"`
+	// Authentication parameters. When id = 2, parameter value should be a value as follows:[1:PAP;2:CHAP;3:MSCHAP;4:MSCHAPV2].<br />When id = 3, parameter value should be a value as follows:[0:None;1:Identity;2:Notification;5:One-Time Password (OTP);6:Generic Token Card (GTC);13:EAP-TLS;18:GSM Subscriber Identity Modules (EAP-SIM);21:EAP-TTLS;23:EAP-AKA Authentication;25:PEAP;28:CRYPTOCard;29:EAP-MSCHAP-V2]<br />When id = 5, parameter value should be a value as follows:[1:SIM;2:USIM;3:NFC Secure Element;4:Hardware Token;5:Softoken;6:Certificate;7:username/password;8:None;10:Vendor Specific]<br />When id = 6, parameter value should be a value as follows:[1:SIM;2:USIM;3:NFC Secure Element;4:Hardware Token;5:Softoken;6:Certificate;7:username/password;9:Anonymous;10:Vendor Specific]. Required when parameter id is 2, 3, 5, or 6.
+	Value *int32 `json:"value,omitempty"`
 }
 
 type _AuthenticationParamOpenApiVO AuthenticationParamOpenApiVO
@@ -33,10 +33,9 @@ type _AuthenticationParamOpenApiVO AuthenticationParamOpenApiVO
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAuthenticationParamOpenApiVO(id int32, value int32) *AuthenticationParamOpenApiVO {
+func NewAuthenticationParamOpenApiVO(id int32) *AuthenticationParamOpenApiVO {
 	this := AuthenticationParamOpenApiVO{}
 	this.Id = id
-	this.Value = value
 	return &this
 }
 
@@ -72,28 +71,36 @@ func (o *AuthenticationParamOpenApiVO) SetId(v int32) {
 	o.Id = v
 }
 
-// GetValue returns the Value field value
+// GetValue returns the Value field value if set, zero value otherwise.
 func (o *AuthenticationParamOpenApiVO) GetValue() int32 {
-	if o == nil {
+	if o == nil || IsNil(o.Value) {
 		var ret int32
 		return ret
 	}
-
-	return o.Value
+	return *o.Value
 }
 
-// GetValueOk returns a tuple with the Value field value
+// GetValueOk returns a tuple with the Value field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *AuthenticationParamOpenApiVO) GetValueOk() (*int32, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Value) {
 		return nil, false
 	}
-	return &o.Value, true
+	return o.Value, true
 }
 
-// SetValue sets field value
+// HasValue returns a boolean if a field has been set.
+func (o *AuthenticationParamOpenApiVO) HasValue() bool {
+	if o != nil && !IsNil(o.Value) {
+		return true
+	}
+
+	return false
+}
+
+// SetValue gets a reference to the given int32 and assigns it to the Value field.
 func (o *AuthenticationParamOpenApiVO) SetValue(v int32) {
-	o.Value = v
+	o.Value = &v
 }
 
 func (o AuthenticationParamOpenApiVO) MarshalJSON() ([]byte, error) {
@@ -107,7 +114,9 @@ func (o AuthenticationParamOpenApiVO) MarshalJSON() ([]byte, error) {
 func (o AuthenticationParamOpenApiVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["id"] = o.Id
-	toSerialize["value"] = o.Value
+	if !IsNil(o.Value) {
+		toSerialize["value"] = o.Value
+	}
 	return toSerialize, nil
 }
 
@@ -117,7 +126,6 @@ func (o *AuthenticationParamOpenApiVO) UnmarshalJSON(data []byte) (err error) {
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"id",
-		"value",
 	}
 
 	allProperties := make(map[string]interface{})

@@ -4,7 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**RuleId** | Pointer to **string** | Call Forwarding rule id. | [optional] 
+**Id** | Pointer to **string** | ID of ruleId,unified primary ID | [optional] 
+**RuleId** | Pointer to **string** | Call Forwarding rule id. This field will be removed in a future release; use id instead. | [optional] 
 
 ## Methods
 
@@ -24,6 +25,31 @@ will change when the set of required properties is changed
 NewAddCallForwardingRuleRespWithDefaults instantiates a new AddCallForwardingRuleResp object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetId
+
+`func (o *AddCallForwardingRuleResp) GetId() string`
+
+GetId returns the Id field if non-nil, zero value otherwise.
+
+### GetIdOk
+
+`func (o *AddCallForwardingRuleResp) GetIdOk() (*string, bool)`
+
+GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetId
+
+`func (o *AddCallForwardingRuleResp) SetId(v string)`
+
+SetId sets Id field to given value.
+
+### HasId
+
+`func (o *AddCallForwardingRuleResp) HasId() bool`
+
+HasId returns a boolean if a field has been set.
 
 ### GetRuleId
 

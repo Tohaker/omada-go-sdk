@@ -12,6 +12,8 @@ package omada
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the NewIPSAllowListEntry type satisfies the MappedNullable interface at compile time
@@ -20,7 +22,7 @@ var _ MappedNullable = &NewIPSAllowListEntry{}
 // NewIPSAllowListEntry struct for NewIPSAllowListEntry
 type NewIPSAllowListEntry struct {
 	// The location of the target that can trigger the threat, direction should be a value as follows:0: both 1: source, 2: destination.
-	Direction *int32 `json:"direction,omitempty"`
+	Direction int32 `json:"direction"`
 	// The value of the trafficType is 0, indicating IP address.
 	IpAddress *string `json:"ipAddress,omitempty"`
 	// The value of the trafficType is 1, indicating LAN network ID.
@@ -28,15 +30,19 @@ type NewIPSAllowListEntry struct {
 	// The value of the trafficType is 2, indicating subnet.
 	Subnet *string `json:"subnet,omitempty"`
 	// Exempt the category of objects (targets) that can trigger the threat, trafficType should be a value as follows: 0: IP Address, 1: Network, 2: Subnet.
-	TrafficType *int32 `json:"trafficType,omitempty"`
+	TrafficType int32 `json:"trafficType"`
 }
+
+type _NewIPSAllowListEntry NewIPSAllowListEntry
 
 // NewNewIPSAllowListEntry instantiates a new NewIPSAllowListEntry object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewNewIPSAllowListEntry() *NewIPSAllowListEntry {
+func NewNewIPSAllowListEntry(direction int32, trafficType int32) *NewIPSAllowListEntry {
 	this := NewIPSAllowListEntry{}
+	this.Direction = direction
+	this.TrafficType = trafficType
 	return &this
 }
 
@@ -48,36 +54,28 @@ func NewNewIPSAllowListEntryWithDefaults() *NewIPSAllowListEntry {
 	return &this
 }
 
-// GetDirection returns the Direction field value if set, zero value otherwise.
+// GetDirection returns the Direction field value
 func (o *NewIPSAllowListEntry) GetDirection() int32 {
-	if o == nil || IsNil(o.Direction) {
+	if o == nil {
 		var ret int32
 		return ret
 	}
-	return *o.Direction
+
+	return o.Direction
 }
 
-// GetDirectionOk returns a tuple with the Direction field value if set, nil otherwise
+// GetDirectionOk returns a tuple with the Direction field value
 // and a boolean to check if the value has been set.
 func (o *NewIPSAllowListEntry) GetDirectionOk() (*int32, bool) {
-	if o == nil || IsNil(o.Direction) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Direction, true
+	return &o.Direction, true
 }
 
-// HasDirection returns a boolean if a field has been set.
-func (o *NewIPSAllowListEntry) HasDirection() bool {
-	if o != nil && !IsNil(o.Direction) {
-		return true
-	}
-
-	return false
-}
-
-// SetDirection gets a reference to the given int32 and assigns it to the Direction field.
+// SetDirection sets field value
 func (o *NewIPSAllowListEntry) SetDirection(v int32) {
-	o.Direction = &v
+	o.Direction = v
 }
 
 // GetIpAddress returns the IpAddress field value if set, zero value otherwise.
@@ -176,36 +174,28 @@ func (o *NewIPSAllowListEntry) SetSubnet(v string) {
 	o.Subnet = &v
 }
 
-// GetTrafficType returns the TrafficType field value if set, zero value otherwise.
+// GetTrafficType returns the TrafficType field value
 func (o *NewIPSAllowListEntry) GetTrafficType() int32 {
-	if o == nil || IsNil(o.TrafficType) {
+	if o == nil {
 		var ret int32
 		return ret
 	}
-	return *o.TrafficType
+
+	return o.TrafficType
 }
 
-// GetTrafficTypeOk returns a tuple with the TrafficType field value if set, nil otherwise
+// GetTrafficTypeOk returns a tuple with the TrafficType field value
 // and a boolean to check if the value has been set.
 func (o *NewIPSAllowListEntry) GetTrafficTypeOk() (*int32, bool) {
-	if o == nil || IsNil(o.TrafficType) {
+	if o == nil {
 		return nil, false
 	}
-	return o.TrafficType, true
+	return &o.TrafficType, true
 }
 
-// HasTrafficType returns a boolean if a field has been set.
-func (o *NewIPSAllowListEntry) HasTrafficType() bool {
-	if o != nil && !IsNil(o.TrafficType) {
-		return true
-	}
-
-	return false
-}
-
-// SetTrafficType gets a reference to the given int32 and assigns it to the TrafficType field.
+// SetTrafficType sets field value
 func (o *NewIPSAllowListEntry) SetTrafficType(v int32) {
-	o.TrafficType = &v
+	o.TrafficType = v
 }
 
 func (o NewIPSAllowListEntry) MarshalJSON() ([]byte, error) {
@@ -218,9 +208,7 @@ func (o NewIPSAllowListEntry) MarshalJSON() ([]byte, error) {
 
 func (o NewIPSAllowListEntry) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Direction) {
-		toSerialize["direction"] = o.Direction
-	}
+	toSerialize["direction"] = o.Direction
 	if !IsNil(o.IpAddress) {
 		toSerialize["ipAddress"] = o.IpAddress
 	}
@@ -230,10 +218,46 @@ func (o NewIPSAllowListEntry) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Subnet) {
 		toSerialize["subnet"] = o.Subnet
 	}
-	if !IsNil(o.TrafficType) {
-		toSerialize["trafficType"] = o.TrafficType
-	}
+	toSerialize["trafficType"] = o.TrafficType
 	return toSerialize, nil
+}
+
+func (o *NewIPSAllowListEntry) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"direction",
+		"trafficType",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varNewIPSAllowListEntry := _NewIPSAllowListEntry{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varNewIPSAllowListEntry)
+
+	if err != nil {
+		return err
+	}
+
+	*o = NewIPSAllowListEntry(varNewIPSAllowListEntry)
+
+	return err
 }
 
 type NullableNewIPSAllowListEntry struct {

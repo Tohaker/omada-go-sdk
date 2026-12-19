@@ -4,8 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AffectedPorts** | Pointer to **[]int32** | Affected Internet gateway port list. | [optional] 
-**InternetVO** | Pointer to [**CheckWanLanStatusVO**](CheckWanLanStatusVO.md) |  | [optional] 
+**AffectedGatewayPorts** | Pointer to [**OsgPortNetworkVO**](OsgPortNetworkVO.md) | Affected gateway port list. | [optional] 
+**AffectedPorts** | Pointer to **[]int32** | Affected gateway port list. | [optional] 
+**InternetDetailVO** | Pointer to [**CheckWanLanStatusVO**](CheckWanLanStatusVO.md) | Internet Detail. | [optional] 
+**NativeVlanPorts** | Pointer to **[]int32** | Ports using this VLAN as the Native Network. | [optional] 
 
 ## Methods
 
@@ -25,6 +27,31 @@ will change when the set of required properties is changed
 NewVlanNetworkAffectingInternetDetailVOWithDefaults instantiates a new VlanNetworkAffectingInternetDetailVO object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetAffectedGatewayPorts
+
+`func (o *VlanNetworkAffectingInternetDetailVO) GetAffectedGatewayPorts() OsgPortNetworkVO`
+
+GetAffectedGatewayPorts returns the AffectedGatewayPorts field if non-nil, zero value otherwise.
+
+### GetAffectedGatewayPortsOk
+
+`func (o *VlanNetworkAffectingInternetDetailVO) GetAffectedGatewayPortsOk() (*OsgPortNetworkVO, bool)`
+
+GetAffectedGatewayPortsOk returns a tuple with the AffectedGatewayPorts field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAffectedGatewayPorts
+
+`func (o *VlanNetworkAffectingInternetDetailVO) SetAffectedGatewayPorts(v OsgPortNetworkVO)`
+
+SetAffectedGatewayPorts sets AffectedGatewayPorts field to given value.
+
+### HasAffectedGatewayPorts
+
+`func (o *VlanNetworkAffectingInternetDetailVO) HasAffectedGatewayPorts() bool`
+
+HasAffectedGatewayPorts returns a boolean if a field has been set.
 
 ### GetAffectedPorts
 
@@ -51,30 +78,55 @@ SetAffectedPorts sets AffectedPorts field to given value.
 
 HasAffectedPorts returns a boolean if a field has been set.
 
-### GetInternetVO
+### GetInternetDetailVO
 
-`func (o *VlanNetworkAffectingInternetDetailVO) GetInternetVO() CheckWanLanStatusVO`
+`func (o *VlanNetworkAffectingInternetDetailVO) GetInternetDetailVO() CheckWanLanStatusVO`
 
-GetInternetVO returns the InternetVO field if non-nil, zero value otherwise.
+GetInternetDetailVO returns the InternetDetailVO field if non-nil, zero value otherwise.
 
-### GetInternetVOOk
+### GetInternetDetailVOOk
 
-`func (o *VlanNetworkAffectingInternetDetailVO) GetInternetVOOk() (*CheckWanLanStatusVO, bool)`
+`func (o *VlanNetworkAffectingInternetDetailVO) GetInternetDetailVOOk() (*CheckWanLanStatusVO, bool)`
 
-GetInternetVOOk returns a tuple with the InternetVO field if it's non-nil, zero value otherwise
+GetInternetDetailVOOk returns a tuple with the InternetDetailVO field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetInternetVO
+### SetInternetDetailVO
 
-`func (o *VlanNetworkAffectingInternetDetailVO) SetInternetVO(v CheckWanLanStatusVO)`
+`func (o *VlanNetworkAffectingInternetDetailVO) SetInternetDetailVO(v CheckWanLanStatusVO)`
 
-SetInternetVO sets InternetVO field to given value.
+SetInternetDetailVO sets InternetDetailVO field to given value.
 
-### HasInternetVO
+### HasInternetDetailVO
 
-`func (o *VlanNetworkAffectingInternetDetailVO) HasInternetVO() bool`
+`func (o *VlanNetworkAffectingInternetDetailVO) HasInternetDetailVO() bool`
 
-HasInternetVO returns a boolean if a field has been set.
+HasInternetDetailVO returns a boolean if a field has been set.
+
+### GetNativeVlanPorts
+
+`func (o *VlanNetworkAffectingInternetDetailVO) GetNativeVlanPorts() []int32`
+
+GetNativeVlanPorts returns the NativeVlanPorts field if non-nil, zero value otherwise.
+
+### GetNativeVlanPortsOk
+
+`func (o *VlanNetworkAffectingInternetDetailVO) GetNativeVlanPortsOk() (*[]int32, bool)`
+
+GetNativeVlanPortsOk returns a tuple with the NativeVlanPorts field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetNativeVlanPorts
+
+`func (o *VlanNetworkAffectingInternetDetailVO) SetNativeVlanPorts(v []int32)`
+
+SetNativeVlanPorts sets NativeVlanPorts field to given value.
+
+### HasNativeVlanPorts
+
+`func (o *VlanNetworkAffectingInternetDetailVO) HasNativeVlanPorts() bool`
+
+HasNativeVlanPorts returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ContactId** | Pointer to **string** | contact id | [optional] 
-**ContactName** | Pointer to **string** | contact name | [optional] 
+**Id** | Pointer to **string** | contact id | [optional] 
+**Name** | Pointer to **string** | contact name | [optional] 
 
 ## Methods
 
@@ -26,55 +26,55 @@ NewBookOpenApiVOWithDefaults instantiates a new BookOpenApiVO object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
 
-### GetContactId
+### GetId
 
-`func (o *BookOpenApiVO) GetContactId() string`
+`func (o *BookOpenApiVO) GetId() string`
 
-GetContactId returns the ContactId field if non-nil, zero value otherwise.
+GetId returns the Id field if non-nil, zero value otherwise.
 
-### GetContactIdOk
+### GetIdOk
 
-`func (o *BookOpenApiVO) GetContactIdOk() (*string, bool)`
+`func (o *BookOpenApiVO) GetIdOk() (*string, bool)`
 
-GetContactIdOk returns a tuple with the ContactId field if it's non-nil, zero value otherwise
+GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetContactId
+### SetId
 
-`func (o *BookOpenApiVO) SetContactId(v string)`
+`func (o *BookOpenApiVO) SetId(v string)`
 
-SetContactId sets ContactId field to given value.
+SetId sets Id field to given value.
 
-### HasContactId
+### HasId
 
-`func (o *BookOpenApiVO) HasContactId() bool`
+`func (o *BookOpenApiVO) HasId() bool`
 
-HasContactId returns a boolean if a field has been set.
+HasId returns a boolean if a field has been set.
 
-### GetContactName
+### GetName
 
-`func (o *BookOpenApiVO) GetContactName() string`
+`func (o *BookOpenApiVO) GetName() string`
 
-GetContactName returns the ContactName field if non-nil, zero value otherwise.
+GetName returns the Name field if non-nil, zero value otherwise.
 
-### GetContactNameOk
+### GetNameOk
 
-`func (o *BookOpenApiVO) GetContactNameOk() (*string, bool)`
+`func (o *BookOpenApiVO) GetNameOk() (*string, bool)`
 
-GetContactNameOk returns a tuple with the ContactName field if it's non-nil, zero value otherwise
+GetNameOk returns a tuple with the Name field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetContactName
+### SetName
 
-`func (o *BookOpenApiVO) SetContactName(v string)`
+`func (o *BookOpenApiVO) SetName(v string)`
 
-SetContactName sets ContactName field to given value.
+SetName sets Name field to given value.
 
-### HasContactName
+### HasName
 
-`func (o *BookOpenApiVO) HasContactName() bool`
+`func (o *BookOpenApiVO) HasName() bool`
 
-HasContactName returns a boolean if a field has been set.
+HasName returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

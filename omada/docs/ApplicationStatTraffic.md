@@ -6,14 +6,15 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ActiveUser** | Pointer to **int32** | The number of active users under this app. | [optional] 
 **ApplicationDescription** | Pointer to **string** | The description of the application. | [optional] 
-**ApplicationId** | Pointer to **int32** | The id of the application. | [optional] 
+**ApplicationId** | Pointer to **int32** | The id of the application. This field will be removed in a future release; use id instead. | [optional] 
 **ApplicationName** | Pointer to **string** | The name of the application. | [optional] 
 **Block** | Pointer to **int64** | The number of times this app has been blocked. | [optional] 
 **Clients** | Pointer to [**[]ClientTrafficWithApplications**](ClientTrafficWithApplications.md) | The clients info. | [optional] 
-**ClientsCount** | Pointer to **int32** | The number of clients using the app. | [optional] 
 **Download** | Pointer to **int64** | The download traffic used by the app. | [optional] 
 **FamilyId** | Pointer to **int32** | The id of the family. | [optional] 
 **FamilyName** | Pointer to **string** | The name of the family. | [optional] 
+**Id** | Pointer to **int32** | The id of the application, unified primary ID. | [optional] 
+**TotalClients** | Pointer to **int32** | The number of clients using the app. | [optional] 
 **Traffic** | Pointer to **int64** | The total amount of traffic used by the app. | [optional] 
 **TrafficPercent** | Pointer to **float64** | The percentage of traffic used by the app. | [optional] 
 **Upload** | Pointer to **int64** | The upload traffic used by the app. | [optional] 
@@ -187,31 +188,6 @@ SetClients sets Clients field to given value.
 
 HasClients returns a boolean if a field has been set.
 
-### GetClientsCount
-
-`func (o *ApplicationStatTraffic) GetClientsCount() int32`
-
-GetClientsCount returns the ClientsCount field if non-nil, zero value otherwise.
-
-### GetClientsCountOk
-
-`func (o *ApplicationStatTraffic) GetClientsCountOk() (*int32, bool)`
-
-GetClientsCountOk returns a tuple with the ClientsCount field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetClientsCount
-
-`func (o *ApplicationStatTraffic) SetClientsCount(v int32)`
-
-SetClientsCount sets ClientsCount field to given value.
-
-### HasClientsCount
-
-`func (o *ApplicationStatTraffic) HasClientsCount() bool`
-
-HasClientsCount returns a boolean if a field has been set.
-
 ### GetDownload
 
 `func (o *ApplicationStatTraffic) GetDownload() int64`
@@ -286,6 +262,56 @@ SetFamilyName sets FamilyName field to given value.
 `func (o *ApplicationStatTraffic) HasFamilyName() bool`
 
 HasFamilyName returns a boolean if a field has been set.
+
+### GetId
+
+`func (o *ApplicationStatTraffic) GetId() int32`
+
+GetId returns the Id field if non-nil, zero value otherwise.
+
+### GetIdOk
+
+`func (o *ApplicationStatTraffic) GetIdOk() (*int32, bool)`
+
+GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetId
+
+`func (o *ApplicationStatTraffic) SetId(v int32)`
+
+SetId sets Id field to given value.
+
+### HasId
+
+`func (o *ApplicationStatTraffic) HasId() bool`
+
+HasId returns a boolean if a field has been set.
+
+### GetTotalClients
+
+`func (o *ApplicationStatTraffic) GetTotalClients() int32`
+
+GetTotalClients returns the TotalClients field if non-nil, zero value otherwise.
+
+### GetTotalClientsOk
+
+`func (o *ApplicationStatTraffic) GetTotalClientsOk() (*int32, bool)`
+
+GetTotalClientsOk returns a tuple with the TotalClients field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTotalClients
+
+`func (o *ApplicationStatTraffic) SetTotalClients(v int32)`
+
+SetTotalClients sets TotalClients field to given value.
+
+### HasTotalClients
+
+`func (o *ApplicationStatTraffic) HasTotalClients() bool`
+
+HasTotalClients returns a boolean if a field has been set.
 
 ### GetTraffic
 

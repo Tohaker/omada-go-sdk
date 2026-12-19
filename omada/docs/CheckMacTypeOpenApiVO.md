@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Device** | Pointer to **bool** | Whether the mac is device | [optional] 
+**Device** | Pointer to **bool** | Whether the mac is device. true: The MAC address belongs to a device; false: The MAC address does not belong to a device. | [optional] 
 **DeviceType** | Pointer to **string** | Device type:ap、switch、gateway、olt、IPC、NVR. | [optional] 
 
 ## Methods

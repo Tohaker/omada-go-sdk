@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AuditLogNotifications** | Pointer to [**[]AuditLogNotificationOpenApiVO**](AuditLogNotificationOpenApiVO.md) | Audit Log Notification List | [optional] 
-**WebhookConfig** | Pointer to [**WebhookConfigOpenApiVO**](WebhookConfigOpenApiVO.md) |  | [optional] 
+**WebhookConfig** | Pointer to [**WebhookConfigOpenApiVO**](WebhookConfigOpenApiVO.md) | Audit Log Notification Webhook Config | [optional] 
 
 ## Methods
 

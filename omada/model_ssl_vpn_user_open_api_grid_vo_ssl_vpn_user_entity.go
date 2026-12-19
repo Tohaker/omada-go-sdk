@@ -25,9 +25,11 @@ type SslVpnUserOpenApiGridVOSslVpnUserEntity struct {
 	CurrentPage *int32 `json:"currentPage,omitempty"`
 	// Number of entries per page.
 	CurrentSize *int32 `json:"currentSize,omitempty"`
+	// Items on the current page.
 	Data []SslVpnUserEntity `json:"data,omitempty"`
 	// Expired number of the SSL VPN user
 	Expired *int32 `json:"expired,omitempty"`
+	// Maximum number of concurrent SSL VPN users supported.
 	SslVpnMaxConUserNum *int32 `json:"sslVpnMaxConUserNum,omitempty"`
 	// Total number of the SSL VPN user
 	Total *int32 `json:"total,omitempty"`

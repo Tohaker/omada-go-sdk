@@ -29,6 +29,7 @@ type IPsecFailoverInformation struct {
 	Id *string `json:"id,omitempty"`
 	// Name of the ipsec fail over.
 	Name *string `json:"name,omitempty"`
+	// Primary of the ipsec fail over.
 	Primary *IPsecInfoOpenApiVO `json:"primary,omitempty"`
 }
 

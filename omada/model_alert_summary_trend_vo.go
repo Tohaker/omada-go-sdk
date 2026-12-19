@@ -19,6 +19,7 @@ var _ MappedNullable = &AlertSummaryTrendVO{}
 
 // AlertSummaryTrendVO struct for AlertSummaryTrendVO
 type AlertSummaryTrendVO struct {
+	// Alert summary
 	AlertSummary *AlertSummaryVO `json:"alertSummary,omitempty"`
 	// Alert trend
 	AlertTrend []TrendBaseVO `json:"alertTrend,omitempty"`

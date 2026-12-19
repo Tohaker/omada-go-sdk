@@ -19,7 +19,7 @@ import (
 // checks if the Ipv4PptpOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &Ipv4PptpOpenApiVO{}
 
-// Ipv4PptpOpenApiVO It is required when [protoType] is 4.
+// Ipv4PptpOpenApiVO struct for Ipv4PptpOpenApiVO
 type Ipv4PptpOpenApiVO struct {
 	// It should be a value as follows: 0: Connect Automatically; 1: Connect Manually; 2: Time-based.
 	ConnectionMode int32 `json:"connectionMode"`
@@ -27,6 +27,7 @@ type Ipv4PptpOpenApiVO struct {
 	EndTime *string `json:"endTime,omitempty"`
 	// Get IP address from ISP.
 	IpFromIsp bool `json:"ipFromIsp"`
+	// The IPv4 connection 2 settings for PPTP.
 	Ipv4Connection2 Ipv4Connection2OpenApiVO `json:"ipv4Connection2"`
 	// 0: Disable, 1: Auto, 2: Custom
 	MssClampingType *int32 `json:"mssClampingType,omitempty"`
@@ -34,15 +35,17 @@ type Ipv4PptpOpenApiVO struct {
 	MssClampingValue *int32 `json:"mssClampingValue,omitempty"`
 	// 576-1500, default:1420
 	Mtu int32 `json:"mtu"`
+	// The password for PPTP connection.
 	Password string `json:"password"`
 	// Primary DNS
 	PrimaryDns *string `json:"primaryDns,omitempty"`
-	// It is required when [linkType] is 0. Unit: Second
+	// It is required when [linkType] is 0. Unit: second. Unit: millisecond.
 	RedialInterval *int32 `json:"redialInterval,omitempty"`
 	// Secondary DNS
 	SecondaryDns *string `json:"secondaryDns,omitempty"`
 	// It is required when [linkType] is 2. For example, 12:30.
 	StartTime *string `json:"startTime,omitempty"`
+	// The username for PPTP connection.
 	UserName string `json:"userName"`
 }
 

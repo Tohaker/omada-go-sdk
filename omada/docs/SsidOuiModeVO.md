@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**SsidId** | Pointer to **string** |  | [optional] 
-**SsidName** | Pointer to **string** |  | [optional] 
+**SsidId** | Pointer to **string** | The ID of the SSID. | [optional] 
+**SsidName** | Pointer to **string** | The name of the SSID. | [optional] 
 
 ## Methods
 

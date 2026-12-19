@@ -25,10 +25,13 @@ type LanNetworkOpenApiV2VO struct {
 	AllLan *bool `json:"allLan,omitempty"`
 	// Effective device type should be a value as follows: 0: Gateway and Switch; 1: Switch
 	Application *int32 `json:"application,omitempty"`
+	// Legal DHCP Server
 	DhcpGuard *DhcpServersSetting `json:"dhcpGuard,omitempty"`
 	// The switch of DHCP L2 relay
 	DhcpL2RelayEnable *bool `json:"dhcpL2RelayEnable,omitempty"`
+	// Configure DHCP settings
 	DhcpSettingsVO *DhcpSettingConfig `json:"dhcpSettingsVO,omitempty"`
+	// Legal DHCPv6 Server
 	Dhcpv6Guard *Dhcpv6ServersSetting `json:"dhcpv6Guard,omitempty"`
 	// The domain of this network
 	Domain *string `json:"domain,omitempty"`
@@ -38,6 +41,7 @@ type LanNetworkOpenApiV2VO struct {
 	IgmpSnoopEnable bool `json:"igmpSnoopEnable"`
 	// Gateway LAN port IDs, which are acquired from \"Check WAN/LAN status\"
 	InterfaceIds []string `json:"interfaceIds,omitempty"`
+	// LAN network IPv6 config
 	LanNetworkIpv6Config *LanNetworkIPV6Config `json:"lanNetworkIpv6Config,omitempty"`
 	// Enable MLD snooping
 	MldSnoopEnable *bool `json:"mldSnoopEnable,omitempty"`
@@ -51,11 +55,11 @@ type LanNetworkOpenApiV2VO struct {
 	QueueId *int32 `json:"queueId,omitempty"`
 	// The switch status of DHCP Settings Overrides.
 	SubnetOverrideEnable *bool `json:"subnetOverrideEnable,omitempty"`
-	// Only Valid when vlanType is 0. Vlan should be within the range of 1-4094.
+	// When vlanType is 0. Vlan is required and should be within the range of 1-4094.
 	Vlan *int32 `json:"vlan,omitempty"`
 	// When purpose is interface, VLANType should be a value as follows: 0: Single; 1: Multiple
 	VlanType *int32 `json:"vlanType,omitempty"`
-	// When purpose is \"interface\" and VLANType is 1, batch create VLANs. VLAN format: 200, 1-100.
+	// When purpose is \"interface\" and vlanType is 1, vlans is required for batch create VLANs. VLAN format: 200, 1-100.
 	Vlans *string `json:"vlans,omitempty"`
 }
 

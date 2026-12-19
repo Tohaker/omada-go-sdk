@@ -17,7 +17,7 @@ import (
 // checks if the ClientMultiLinkInfo type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ClientMultiLinkInfo{}
 
-// ClientMultiLinkInfo (MLO) Client multi link info.
+// ClientMultiLinkInfo struct for ClientMultiLinkInfo
 type ClientMultiLinkInfo struct {
 	// (Wireless) Radio ID should be a value as follows: 0: 2.4GHz; 1: 5GHz; 2:5GHz-2; 3: 6GHz
 	RadioId *int32 `json:"radioId,omitempty"`

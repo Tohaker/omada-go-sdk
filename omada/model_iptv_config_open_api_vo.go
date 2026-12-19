@@ -21,8 +21,11 @@ var _ MappedNullable = &IptvConfigOpenApiVO{}
 
 // IptvConfigOpenApiVO struct for IptvConfigOpenApiVO
 type IptvConfigOpenApiVO struct {
+	// Required when parameter[mode] is 1
 	CustomConfig *IptvCustomOpenApiVO `json:"customConfig,omitempty"`
+	// Configurations that appear only when DSL WAN port is selected.
 	DslConfig *IptvDslOpenApiVO `json:"dslConfig,omitempty"`
+	// Whether IPTV is enabled.
 	Enable bool `json:"enable"`
 	// Mode should be a value as follows: 0:Bridge; 1:Custom
 	Mode int32 `json:"mode"`

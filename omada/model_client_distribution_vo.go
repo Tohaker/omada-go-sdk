@@ -19,10 +19,15 @@ var _ MappedNullable = &ClientDistributionVO{}
 
 // ClientDistributionVO struct for ClientDistributionVO
 type ClientDistributionVO struct {
+	// Number of 2.4 GHz clients in the current signal range.
 	Clients2g *int32 `json:"clients2g,omitempty"`
+	// Number of 5 GHz clients in the current signal range. The 5 GHz and second 5 GHz radios are counted together.
 	Clients5g *int32 `json:"clients5g,omitempty"`
+	// Number of 6 GHz clients in the current signal range.
 	Clients6g *int32 `json:"clients6g,omitempty"`
+	// Percentage of clients in the current signal range among all clients.
 	ClientsPercent *int32 `json:"clientsPercent,omitempty"`
+	// Number of clients in the current signal range.
 	TotalClients *int32 `json:"totalClients,omitempty"`
 }
 

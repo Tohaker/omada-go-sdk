@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Site** | Pointer to **string** | Site | [optional] 
 **Name** | Pointer to **string** | VPN name | [optional] 
 **RxData** | Pointer to **int64** | The total rx traffic of the tunnels included in the server/client, in Byte | [optional] 
+**Site** | Pointer to **string** | Site | [optional] 
 **Status** | Pointer to **bool** | Whether VPN is enabled | [optional] 
 **Tunnels** | Pointer to **int32** | The number of tunnels included in the VPN server | [optional] 
 **TxData** | Pointer to **int64** | The total tx traffic of the channels included in the server/client, in Byte | [optional] 
@@ -29,31 +29,6 @@ will change when the set of required properties is changed
 NewDashboardVpnStatsWithDefaults instantiates a new DashboardVpnStats object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
-
-### GetSite
-
-`func (o *DashboardVpnStats) GetSite() string`
-
-GetSite returns the Site field if non-nil, zero value otherwise.
-
-### GetSiteOk
-
-`func (o *DashboardVpnStats) GetSiteOk() (*string, bool)`
-
-GetSiteOk returns a tuple with the Site field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetSite
-
-`func (o *DashboardVpnStats) SetSite(v string)`
-
-SetSite sets Site field to given value.
-
-### HasSite
-
-`func (o *DashboardVpnStats) HasSite() bool`
-
-HasSite returns a boolean if a field has been set.
 
 ### GetName
 
@@ -104,6 +79,31 @@ SetRxData sets RxData field to given value.
 `func (o *DashboardVpnStats) HasRxData() bool`
 
 HasRxData returns a boolean if a field has been set.
+
+### GetSite
+
+`func (o *DashboardVpnStats) GetSite() string`
+
+GetSite returns the Site field if non-nil, zero value otherwise.
+
+### GetSiteOk
+
+`func (o *DashboardVpnStats) GetSiteOk() (*string, bool)`
+
+GetSiteOk returns a tuple with the Site field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSite
+
+`func (o *DashboardVpnStats) SetSite(v string)`
+
+SetSite sets Site field to given value.
+
+### HasSite
+
+`func (o *DashboardVpnStats) HasSite() bool`
+
+HasSite returns a boolean if a field has been set.
 
 ### GetStatus
 

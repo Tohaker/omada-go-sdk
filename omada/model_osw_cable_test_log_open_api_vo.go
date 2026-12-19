@@ -25,10 +25,10 @@ type OswCableTestLogOpenApiVO struct {
 	CompletePortList []OswBriefPortInfoOpenApiVO `json:"completePortList,omitempty"`
 	// All test port. Used for type 0
 	TestPortList []OswBriefPortInfoOpenApiVO `json:"testPortList,omitempty"`
-	// Timestamp of the log
-	TimeStamp *int64 `json:"timeStamp,omitempty"`
 	// Timeout ports. Used for type 3
 	TimeoutPortList []OswBriefPortInfoOpenApiVO `json:"timeoutPortList,omitempty"`
+	// Timestamp of the log
+	Timestamp *int64 `json:"timestamp,omitempty"`
 	// Log type. It should be a value as follows: 0:start test. 1: test done. 2:test interrupts 3:time out
 	Type *int32 `json:"type,omitempty"`
 }
@@ -146,38 +146,6 @@ func (o *OswCableTestLogOpenApiVO) SetTestPortList(v []OswBriefPortInfoOpenApiVO
 	o.TestPortList = v
 }
 
-// GetTimeStamp returns the TimeStamp field value if set, zero value otherwise.
-func (o *OswCableTestLogOpenApiVO) GetTimeStamp() int64 {
-	if o == nil || IsNil(o.TimeStamp) {
-		var ret int64
-		return ret
-	}
-	return *o.TimeStamp
-}
-
-// GetTimeStampOk returns a tuple with the TimeStamp field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *OswCableTestLogOpenApiVO) GetTimeStampOk() (*int64, bool) {
-	if o == nil || IsNil(o.TimeStamp) {
-		return nil, false
-	}
-	return o.TimeStamp, true
-}
-
-// HasTimeStamp returns a boolean if a field has been set.
-func (o *OswCableTestLogOpenApiVO) HasTimeStamp() bool {
-	if o != nil && !IsNil(o.TimeStamp) {
-		return true
-	}
-
-	return false
-}
-
-// SetTimeStamp gets a reference to the given int64 and assigns it to the TimeStamp field.
-func (o *OswCableTestLogOpenApiVO) SetTimeStamp(v int64) {
-	o.TimeStamp = &v
-}
-
 // GetTimeoutPortList returns the TimeoutPortList field value if set, zero value otherwise.
 func (o *OswCableTestLogOpenApiVO) GetTimeoutPortList() []OswBriefPortInfoOpenApiVO {
 	if o == nil || IsNil(o.TimeoutPortList) {
@@ -208,6 +176,38 @@ func (o *OswCableTestLogOpenApiVO) HasTimeoutPortList() bool {
 // SetTimeoutPortList gets a reference to the given []OswBriefPortInfoOpenApiVO and assigns it to the TimeoutPortList field.
 func (o *OswCableTestLogOpenApiVO) SetTimeoutPortList(v []OswBriefPortInfoOpenApiVO) {
 	o.TimeoutPortList = v
+}
+
+// GetTimestamp returns the Timestamp field value if set, zero value otherwise.
+func (o *OswCableTestLogOpenApiVO) GetTimestamp() int64 {
+	if o == nil || IsNil(o.Timestamp) {
+		var ret int64
+		return ret
+	}
+	return *o.Timestamp
+}
+
+// GetTimestampOk returns a tuple with the Timestamp field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswCableTestLogOpenApiVO) GetTimestampOk() (*int64, bool) {
+	if o == nil || IsNil(o.Timestamp) {
+		return nil, false
+	}
+	return o.Timestamp, true
+}
+
+// HasTimestamp returns a boolean if a field has been set.
+func (o *OswCableTestLogOpenApiVO) HasTimestamp() bool {
+	if o != nil && !IsNil(o.Timestamp) {
+		return true
+	}
+
+	return false
+}
+
+// SetTimestamp gets a reference to the given int64 and assigns it to the Timestamp field.
+func (o *OswCableTestLogOpenApiVO) SetTimestamp(v int64) {
+	o.Timestamp = &v
 }
 
 // GetType returns the Type field value if set, zero value otherwise.
@@ -261,11 +261,11 @@ func (o OswCableTestLogOpenApiVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.TestPortList) {
 		toSerialize["testPortList"] = o.TestPortList
 	}
-	if !IsNil(o.TimeStamp) {
-		toSerialize["timeStamp"] = o.TimeStamp
-	}
 	if !IsNil(o.TimeoutPortList) {
 		toSerialize["timeoutPortList"] = o.TimeoutPortList
+	}
+	if !IsNil(o.Timestamp) {
+		toSerialize["timestamp"] = o.Timestamp
 	}
 	if !IsNil(o.Type) {
 		toSerialize["type"] = o.Type

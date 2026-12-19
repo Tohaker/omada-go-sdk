@@ -31,22 +31,25 @@ type ArpDetectVO struct {
 	DeviceName *string `json:"deviceName,omitempty"`
 	// Device type:ap、gateway、switch、olt
 	DeviceType *string `json:"deviceType,omitempty"`
-	// The devices selected to create entries.
-	Devices []DeviceVO `json:"devices,omitempty"`
+	// The devices selected to create entries. This parameter is required when performing the creation operation.
+	Devices []DhcpPortSelectionDevice `json:"devices,omitempty"`
 	// The ports dhcp snooping selected.
 	DhcpSnoopPorts []PortVO `json:"dhcpSnoopPorts,omitempty"`
+	// The enable status of the impb entry.
+	Enable *bool `json:"enable,omitempty"`
 	// The primary id of the arp detection.
 	Id *string `json:"id,omitempty"`
-	// The impbs selected.
+	// The impbs selected. This parameter is required when performing the modification operation.
 	Impbs []ImpbVO `json:"impbs,omitempty"`
-	// The mac of the general device.
+	// The mac of the general device. This parameter is required when performing the modification operation.
 	Mac *string `json:"mac,omitempty"`
 	// The name of the arp detect.
 	Name *string `json:"name,omitempty"`
 	// The id of the omada the arp detect belongs to.
 	OmadacId *string `json:"omadacId,omitempty"`
+	// The osw stack.
 	OswStack *OswStackInfoVO `json:"oswStack,omitempty"`
-	// The ports selected.
+	// The ports selected. This parameter is required when performing the modification operation.
 	Ports []PortVO `json:"ports,omitempty"`
 	// The client showModel
 	ShowModel *string `json:"showModel,omitempty"`
@@ -272,9 +275,9 @@ func (o *ArpDetectVO) SetDeviceType(v string) {
 }
 
 // GetDevices returns the Devices field value if set, zero value otherwise.
-func (o *ArpDetectVO) GetDevices() []DeviceVO {
+func (o *ArpDetectVO) GetDevices() []DhcpPortSelectionDevice {
 	if o == nil || IsNil(o.Devices) {
-		var ret []DeviceVO
+		var ret []DhcpPortSelectionDevice
 		return ret
 	}
 	return o.Devices
@@ -282,7 +285,7 @@ func (o *ArpDetectVO) GetDevices() []DeviceVO {
 
 // GetDevicesOk returns a tuple with the Devices field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ArpDetectVO) GetDevicesOk() ([]DeviceVO, bool) {
+func (o *ArpDetectVO) GetDevicesOk() ([]DhcpPortSelectionDevice, bool) {
 	if o == nil || IsNil(o.Devices) {
 		return nil, false
 	}
@@ -298,8 +301,8 @@ func (o *ArpDetectVO) HasDevices() bool {
 	return false
 }
 
-// SetDevices gets a reference to the given []DeviceVO and assigns it to the Devices field.
-func (o *ArpDetectVO) SetDevices(v []DeviceVO) {
+// SetDevices gets a reference to the given []DhcpPortSelectionDevice and assigns it to the Devices field.
+func (o *ArpDetectVO) SetDevices(v []DhcpPortSelectionDevice) {
 	o.Devices = v
 }
 
@@ -333,6 +336,38 @@ func (o *ArpDetectVO) HasDhcpSnoopPorts() bool {
 // SetDhcpSnoopPorts gets a reference to the given []PortVO and assigns it to the DhcpSnoopPorts field.
 func (o *ArpDetectVO) SetDhcpSnoopPorts(v []PortVO) {
 	o.DhcpSnoopPorts = v
+}
+
+// GetEnable returns the Enable field value if set, zero value otherwise.
+func (o *ArpDetectVO) GetEnable() bool {
+	if o == nil || IsNil(o.Enable) {
+		var ret bool
+		return ret
+	}
+	return *o.Enable
+}
+
+// GetEnableOk returns a tuple with the Enable field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ArpDetectVO) GetEnableOk() (*bool, bool) {
+	if o == nil || IsNil(o.Enable) {
+		return nil, false
+	}
+	return o.Enable, true
+}
+
+// HasEnable returns a boolean if a field has been set.
+func (o *ArpDetectVO) HasEnable() bool {
+	if o != nil && !IsNil(o.Enable) {
+		return true
+	}
+
+	return false
+}
+
+// SetEnable gets a reference to the given bool and assigns it to the Enable field.
+func (o *ArpDetectVO) SetEnable(v bool) {
+	o.Enable = &v
 }
 
 // GetId returns the Id field value if set, zero value otherwise.
@@ -784,6 +819,9 @@ func (o ArpDetectVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.DhcpSnoopPorts) {
 		toSerialize["dhcpSnoopPorts"] = o.DhcpSnoopPorts
+	}
+	if !IsNil(o.Enable) {
+		toSerialize["enable"] = o.Enable
 	}
 	if !IsNil(o.Id) {
 		toSerialize["id"] = o.Id

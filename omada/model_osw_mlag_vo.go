@@ -20,7 +20,7 @@ var _ MappedNullable = &OswMlagVO{}
 // OswMlagVO struct for OswMlagVO
 type OswMlagVO struct {
 	// Number of devices
-	DevicesNum *int32 `json:"devicesNum,omitempty"`
+	DeviceNum *int32 `json:"deviceNum,omitempty"`
 	// M-LAG group ID
 	GroupId *string `json:"groupId,omitempty"`
 	// M-LAG ID
@@ -54,36 +54,36 @@ func NewOswMlagVOWithDefaults() *OswMlagVO {
 	return &this
 }
 
-// GetDevicesNum returns the DevicesNum field value if set, zero value otherwise.
-func (o *OswMlagVO) GetDevicesNum() int32 {
-	if o == nil || IsNil(o.DevicesNum) {
+// GetDeviceNum returns the DeviceNum field value if set, zero value otherwise.
+func (o *OswMlagVO) GetDeviceNum() int32 {
+	if o == nil || IsNil(o.DeviceNum) {
 		var ret int32
 		return ret
 	}
-	return *o.DevicesNum
+	return *o.DeviceNum
 }
 
-// GetDevicesNumOk returns a tuple with the DevicesNum field value if set, nil otherwise
+// GetDeviceNumOk returns a tuple with the DeviceNum field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *OswMlagVO) GetDevicesNumOk() (*int32, bool) {
-	if o == nil || IsNil(o.DevicesNum) {
+func (o *OswMlagVO) GetDeviceNumOk() (*int32, bool) {
+	if o == nil || IsNil(o.DeviceNum) {
 		return nil, false
 	}
-	return o.DevicesNum, true
+	return o.DeviceNum, true
 }
 
-// HasDevicesNum returns a boolean if a field has been set.
-func (o *OswMlagVO) HasDevicesNum() bool {
-	if o != nil && !IsNil(o.DevicesNum) {
+// HasDeviceNum returns a boolean if a field has been set.
+func (o *OswMlagVO) HasDeviceNum() bool {
+	if o != nil && !IsNil(o.DeviceNum) {
 		return true
 	}
 
 	return false
 }
 
-// SetDevicesNum gets a reference to the given int32 and assigns it to the DevicesNum field.
-func (o *OswMlagVO) SetDevicesNum(v int32) {
-	o.DevicesNum = &v
+// SetDeviceNum gets a reference to the given int32 and assigns it to the DeviceNum field.
+func (o *OswMlagVO) SetDeviceNum(v int32) {
+	o.DeviceNum = &v
 }
 
 // GetGroupId returns the GroupId field value if set, zero value otherwise.
@@ -320,8 +320,8 @@ func (o OswMlagVO) MarshalJSON() ([]byte, error) {
 
 func (o OswMlagVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.DevicesNum) {
-		toSerialize["devicesNum"] = o.DevicesNum
+	if !IsNil(o.DeviceNum) {
+		toSerialize["deviceNum"] = o.DeviceNum
 	}
 	if !IsNil(o.GroupId) {
 		toSerialize["groupId"] = o.GroupId

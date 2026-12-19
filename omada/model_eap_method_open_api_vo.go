@@ -19,11 +19,11 @@ import (
 // checks if the EapMethodOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &EapMethodOpenApiVO{}
 
-// EapMethodOpenApiVO EAP Method list.<br />Note: Up to 4 entries are allowed for the EAP Method list.
+// EapMethodOpenApiVO struct for EapMethodOpenApiVO
 type EapMethodOpenApiVO struct {
-	// EAP authentication method supported by the NAI realm.<br />Parameter method should be a value as follows:[0:None;1:Identity;2:Notification;5:One-Time Password (OTP);6:Generic Token Card (GTC);13:EAP-TLS;18:GSM Subscriber Identity Modules (EAP-SIM);21:EAP-TTLS;23:EAP-AKA Authentication;25:PEAP;28:CRYPTOCard;29:EAP-MSCHAP-V2]
+	// EAP authentication method supported by the NAI realm. Parameter method should be a value as follows:[0:None;1:Identity;2:Notification;5:One-Time Password (OTP);6:Generic Token Card (GTC);13:EAP-TLS;18:GSM Subscriber Identity Modules (EAP-SIM);21:EAP-TTLS;23:EAP-AKA Authentication;25:PEAP;28:CRYPTOCard;29:EAP-MSCHAP-V2]. Required.
 	Method int32 `json:"method"`
-	// Authentication Param list, configure the EAP authentication parameter identifier and authentication parameters.<br />Note: Up to 4 entries are allowed for the Authentication Param list.
+	// Authentication Param list, configure the EAP authentication parameter identifier and authentication parameters. Note: Up to 4 entries are allowed for the Authentication Param list. Required.
 	Param []AuthenticationParamOpenApiVO `json:"param"`
 }
 

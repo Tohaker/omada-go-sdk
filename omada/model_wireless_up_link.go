@@ -17,7 +17,7 @@ import (
 // checks if the WirelessUpLink type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &WirelessUpLink{}
 
-// WirelessUpLink Wireless UpLink Info
+// WirelessUpLink struct for WirelessUpLink
 type WirelessUpLink struct {
 	// Rssi
 	Rssi *int32 `json:"rssi,omitempty"`

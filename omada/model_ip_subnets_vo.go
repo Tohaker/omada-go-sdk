@@ -19,13 +19,13 @@ import (
 // checks if the IPSubnetsVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &IPSubnetsVO{}
 
-// IPSubnetsVO User remote subnets of the VPN user.
+// IPSubnetsVO struct for IPSubnetsVO
 type IPSubnetsVO struct {
 	// Description should contain 1 to 512 characters.
 	Description *string `json:"description,omitempty"`
-	// IP address, should be a valid IP format
+	// IP address, should be a valid IP format. Required.
 	Ip string `json:"ip"`
-	// IP mask, mask should be within the range of 1-32
+	// IP mask, mask should be within the range of 1-32. Required.
 	Mask int32 `json:"mask"`
 }
 

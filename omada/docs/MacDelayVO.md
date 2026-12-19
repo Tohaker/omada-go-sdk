@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**DelayTime** | Pointer to **int32** | DelayTime should be within the range of 0–60 | [optional] 
+**DelayTime** | Pointer to **int32** | DelayTime should be within the range of 0–60. Unit: second. | [optional] 
 **Enable** | Pointer to **bool** | Enable | [optional] 
 
 ## Methods

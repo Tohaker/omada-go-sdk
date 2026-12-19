@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **DeviceType** | Pointer to **string** | Device type:ap, gateway, switch, olt | [optional] 
 **ForbiddenRouterPorts** | Pointer to [**[]PortVO**](PortVO.md) | The collection of forbidden router ports related to one device. | [optional] 
 **Mac** | Pointer to **string** | The unique identification of one device. | [optional] 
-**OswStack** | Pointer to [**OswStackInfoVO**](OswStackInfoVO.md) |  | [optional] 
+**OswStack** | Pointer to [**OswStackInfoVO**](OswStackInfoVO.md) | The osw stack. | [optional] 
 **StackId** | Pointer to **string** | The stack id of devices. | [optional] 
 **StackName** | Pointer to **string** | The name of the stacking devices. | [optional] 
 **StaticRouterPorts** | Pointer to [**[]PortVO**](PortVO.md) | The collection of static router ports related to one device. | [optional] 

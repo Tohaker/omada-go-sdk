@@ -17,15 +17,17 @@ import (
 // checks if the SimpleVoucherOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SimpleVoucherOpenApiVO{}
 
-// SimpleVoucherOpenApiVO Voucher pagination data of the voucher group
+// SimpleVoucherOpenApiVO struct for SimpleVoucherOpenApiVO
 type SimpleVoucherOpenApiVO struct {
 	// Voucher code
 	Code *string `json:"code,omitempty"`
 	// Downlink speed limit in Kbps. The value of limit should be within the range of 0–10485760.
 	DownLimit *int64 `json:"downLimit,omitempty"`
+	// The expiration date of the voucher, unit: MS
+	EndTime *int64 `json:"endTime,omitempty"`
 	// Voucher ID
 	Id *string `json:"id,omitempty"`
-	// The expiration date of the voucher, unit: MS
+	// The time when the voucher was first used, 0 represents it hasn't started using yet. unit: millisecond
 	StartTime *int64 `json:"startTime,omitempty"`
 	// Voucher status. It should be a value as follows: 0: unused, 1: in use, 2: expired
 	Status *int32 `json:"status,omitempty"`
@@ -126,6 +128,38 @@ func (o *SimpleVoucherOpenApiVO) HasDownLimit() bool {
 // SetDownLimit gets a reference to the given int64 and assigns it to the DownLimit field.
 func (o *SimpleVoucherOpenApiVO) SetDownLimit(v int64) {
 	o.DownLimit = &v
+}
+
+// GetEndTime returns the EndTime field value if set, zero value otherwise.
+func (o *SimpleVoucherOpenApiVO) GetEndTime() int64 {
+	if o == nil || IsNil(o.EndTime) {
+		var ret int64
+		return ret
+	}
+	return *o.EndTime
+}
+
+// GetEndTimeOk returns a tuple with the EndTime field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SimpleVoucherOpenApiVO) GetEndTimeOk() (*int64, bool) {
+	if o == nil || IsNil(o.EndTime) {
+		return nil, false
+	}
+	return o.EndTime, true
+}
+
+// HasEndTime returns a boolean if a field has been set.
+func (o *SimpleVoucherOpenApiVO) HasEndTime() bool {
+	if o != nil && !IsNil(o.EndTime) {
+		return true
+	}
+
+	return false
+}
+
+// SetEndTime gets a reference to the given int64 and assigns it to the EndTime field.
+func (o *SimpleVoucherOpenApiVO) SetEndTime(v int64) {
+	o.EndTime = &v
 }
 
 // GetId returns the Id field value if set, zero value otherwise.
@@ -495,6 +529,9 @@ func (o SimpleVoucherOpenApiVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.DownLimit) {
 		toSerialize["downLimit"] = o.DownLimit
+	}
+	if !IsNil(o.EndTime) {
+		toSerialize["endTime"] = o.EndTime
 	}
 	if !IsNil(o.Id) {
 		toSerialize["id"] = o.Id

@@ -5,9 +5,9 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ApNum** | Pointer to **int64** | Number of APs in this group | [optional] 
-**Id** | Pointer to **string** | AP Group ID | [optional] 
+**Id** | Pointer to **string** | AP group ID | [optional] 
 **Name** | Pointer to **string** | AP Group Name | [optional] 
-**RemainingBinding** | Pointer to **map[string]int32** | Number of SSID remaining bindings for this group | [optional] 
+**RemainingBinding** | Pointer to **map[string]int32** | Number of remaining SSID bindings for each band in this group. The map key is the band (2.4GHz, 5GHz, 6GHz, or mlo), and the map value is the number of remaining bindings. | [optional] 
 
 ## Methods
 

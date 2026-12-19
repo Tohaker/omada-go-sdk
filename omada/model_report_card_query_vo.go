@@ -25,11 +25,13 @@ type ReportCardQueryVO struct {
 	End *int64 `json:"end,omitempty"`
 	// omadacId
 	OmadacId *string `json:"omadacId,omitempty"`
+	// Report token
 	RequestToken *string `json:"requestToken,omitempty"`
 	// site id
 	SiteId *string `json:"siteId,omitempty"`
 	// start time, unit: seconds
 	Start *int64 `json:"start,omitempty"`
+	// Compatibility report token
 	Token *string `json:"token,omitempty"`
 }
 

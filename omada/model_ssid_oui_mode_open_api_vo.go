@@ -17,7 +17,7 @@ import (
 // checks if the SsidOuiModeOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SsidOuiModeOpenApiVO{}
 
-// SsidOuiModeOpenApiVO Configured ssid list.
+// SsidOuiModeOpenApiVO struct for SsidOuiModeOpenApiVO
 type SsidOuiModeOpenApiVO struct {
 	// Ssid ID.
 	SsidId *string `json:"ssidId,omitempty"`

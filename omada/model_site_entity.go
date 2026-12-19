@@ -21,14 +21,17 @@ var _ MappedNullable = &SiteEntity{}
 type SiteEntity struct {
 	// Address of the site
 	Address *string `json:"address,omitempty"`
+	// Daylight Saving Time config of the site
 	Dst *DstDTO `json:"dst,omitempty"`
+	// Site ID.
+	Id *string `json:"id,omitempty"`
 	// Latitude of the site should be within the range of -90 - 90.
 	Latitude *float64 `json:"latitude,omitempty"`
 	// Longitude of the site should be within the range of -180 - 180.
 	Longitude *float64 `json:"longitude,omitempty"`
 	// Name of the site should contain 1 to 64 characters.
 	Name *string `json:"name,omitempty"`
-	// NTP server status of the site
+	// NTP server status of the site. true: enabled; false: disabled.
 	NtpEnable *bool `json:"ntpEnable,omitempty"`
 	// NTP server address; Up to 5 entries are allowed for the NTP server address list.
 	NtpServers []string `json:"ntpServers,omitempty"`
@@ -36,15 +39,15 @@ type SiteEntity struct {
 	Region *string `json:"region,omitempty"`
 	// For the values of the scenario of the site, refer to result of the interface for Get scenario list.
 	Scenario *string `json:"scenario,omitempty"`
-	// Site ID
+	// Site ID, kept for backward compatibility and equivalent to id. This field will be removed in a future release; use id instead.
 	SiteId *string `json:"siteId,omitempty"`
-	// Whether the site supports adopting Agile Series Switches
+	// Whether the site supports adopting Agile Series Switches. true: supported; false: not supported.
 	SupportES *bool `json:"supportES,omitempty"`
-	// Whether the site supports adopting Non-Agile Series Switches
+	// Whether the site supports adopting Non-Agile Series Switches. true: supported; false: not supported.
 	SupportL2 *bool `json:"supportL2,omitempty"`
 	// Site tag ID
 	TagIds []string `json:"tagIds,omitempty"`
-	// For the values of the timezone of the site, refer to section 5.1 of the Open API Access Guide.
+	// For the values of the timezone of the site, refer to section 7.1 of the OpenAPI Access Guide.
 	TimeZone *string `json:"timeZone,omitempty"`
 	// Type of the site should be 0 or 1, and 0 means basic site, 1 means pro site.
 	Type *int32 `json:"type,omitempty"`
@@ -129,6 +132,38 @@ func (o *SiteEntity) HasDst() bool {
 // SetDst gets a reference to the given DstDTO and assigns it to the Dst field.
 func (o *SiteEntity) SetDst(v DstDTO) {
 	o.Dst = &v
+}
+
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *SiteEntity) GetId() string {
+	if o == nil || IsNil(o.Id) {
+		var ret string
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SiteEntity) GetIdOk() (*string, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *SiteEntity) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given string and assigns it to the Id field.
+func (o *SiteEntity) SetId(v string) {
+	o.Id = &v
 }
 
 // GetLatitude returns the Latitude field value if set, zero value otherwise.
@@ -562,6 +597,9 @@ func (o SiteEntity) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Dst) {
 		toSerialize["dst"] = o.Dst
+	}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
 	}
 	if !IsNil(o.Latitude) {
 		toSerialize["latitude"] = o.Latitude

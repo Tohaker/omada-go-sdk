@@ -4,11 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**BandWidthControlSetting** | Pointer to [**ApConfigResultBaseSettingVO**](ApConfigResultBaseSettingVO.md) |  | [optional] 
-**PoeOutSetting** | Pointer to [**ApConfigResultBaseSettingVO**](ApConfigResultBaseSettingVO.md) |  | [optional] 
-**StatusSetting** | Pointer to [**ApConfigResultBaseSettingVO**](ApConfigResultBaseSettingVO.md) |  | [optional] 
-**VlanSetting** | Pointer to [**ApConfigResultBaseSettingVO**](ApConfigResultBaseSettingVO.md) |  | [optional] 
-**VlanTaggedSetting** | Pointer to [**ApConfigResultBaseSettingVO**](ApConfigResultBaseSettingVO.md) |  | [optional] 
+**BandWidthControlSetting** | Pointer to [**ApConfigResultBaseSettingVO**](ApConfigResultBaseSettingVO.md) | band width control setting config result | [optional] 
+**PoeOutSetting** | Pointer to [**ApConfigResultBaseSettingVO**](ApConfigResultBaseSettingVO.md) | poe out setting config result | [optional] 
+**StatusSetting** | Pointer to [**ApConfigResultBaseSettingVO**](ApConfigResultBaseSettingVO.md) | status setting config result | [optional] 
+**VlanSetting** | Pointer to [**ApConfigResultBaseSettingVO**](ApConfigResultBaseSettingVO.md) | vlan setting config result | [optional] 
+**VlanTaggedSetting** | Pointer to [**ApConfigResultBaseSettingVO**](ApConfigResultBaseSettingVO.md) | vlan tagged setting config result | [optional] 
 
 ## Methods
 

@@ -15,8 +15,8 @@ Name | Type | Description | Notes
 **Resource** | Pointer to **int32** | resource | [optional] 
 **RouterPortEnable** | Pointer to **bool** | Whether open manual router port config. | [optional] 
 **RouterPorts** | Pointer to [**[]RouterPortVO**](RouterPortVO.md) | The specific list of router ports info,including network, devices and the ports on them. | [optional] 
-**SnoopConfig** | Pointer to [**SnoopConfigVO**](SnoopConfigVO.md) |  | [optional] 
-**UnknownMulticastExceptDevice** | Pointer to [**UnknownMulticastConfigVO**](UnknownMulticastConfigVO.md) |  | [optional] 
+**SnoopConfig** | Pointer to [**SnoopConfigVO**](SnoopConfigVO.md) | The snoop config model. | [optional] 
+**UnknownMulticastExceptDevice** | Pointer to [**UnknownMulticastConfigVO**](UnknownMulticastConfigVO.md) | UnknownMulticastConfigVO. | [optional] 
 **UnknownMulticastRule** | Pointer to **int32** | When it selects 0,then send forward, it selects 1,then discard info, it selects 2,then route port first. | [optional] 
 
 ## Methods

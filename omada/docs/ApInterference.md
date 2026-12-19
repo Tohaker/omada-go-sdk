@@ -4,9 +4,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Interferences2g** | Pointer to [**[]ApInterference**](ApInterference.md) | List of 2G interferences. | [optional] 
-**Interferences5g** | Pointer to [**[]ApInterference**](ApInterference.md) | List of 5G interferences. | [optional] 
-**Interferences6g** | Pointer to [**[]ApInterference**](ApInterference.md) | List of 6G interferences. | [optional] 
+**InterUtil** | Pointer to **int32** | AP interference percentage | [optional] 
+**Mac** | Pointer to **string** | AP MAC | [optional] 
+**Model** | Pointer to **string** | Device model | [optional] 
+**ModelVersion** | Pointer to **string** | Device model version | [optional] 
+**Name** | Pointer to **string** | AP name | [optional] 
+**NearestAp** | Pointer to **string** | The AP name of the strongest signal | [optional] 
 
 ## Methods
 
@@ -27,80 +30,155 @@ NewApInterferenceWithDefaults instantiates a new ApInterference object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
 
-### GetInterferences2g
+### GetInterUtil
 
-`func (o *ApInterference) GetInterferences2g() []ApInterference`
+`func (o *ApInterference) GetInterUtil() int32`
 
-GetInterferences2g returns the Interferences2g field if non-nil, zero value otherwise.
+GetInterUtil returns the InterUtil field if non-nil, zero value otherwise.
 
-### GetInterferences2gOk
+### GetInterUtilOk
 
-`func (o *ApInterference) GetInterferences2gOk() (*[]ApInterference, bool)`
+`func (o *ApInterference) GetInterUtilOk() (*int32, bool)`
 
-GetInterferences2gOk returns a tuple with the Interferences2g field if it's non-nil, zero value otherwise
+GetInterUtilOk returns a tuple with the InterUtil field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetInterferences2g
+### SetInterUtil
 
-`func (o *ApInterference) SetInterferences2g(v []ApInterference)`
+`func (o *ApInterference) SetInterUtil(v int32)`
 
-SetInterferences2g sets Interferences2g field to given value.
+SetInterUtil sets InterUtil field to given value.
 
-### HasInterferences2g
+### HasInterUtil
 
-`func (o *ApInterference) HasInterferences2g() bool`
+`func (o *ApInterference) HasInterUtil() bool`
 
-HasInterferences2g returns a boolean if a field has been set.
+HasInterUtil returns a boolean if a field has been set.
 
-### GetInterferences5g
+### GetMac
 
-`func (o *ApInterference) GetInterferences5g() []ApInterference`
+`func (o *ApInterference) GetMac() string`
 
-GetInterferences5g returns the Interferences5g field if non-nil, zero value otherwise.
+GetMac returns the Mac field if non-nil, zero value otherwise.
 
-### GetInterferences5gOk
+### GetMacOk
 
-`func (o *ApInterference) GetInterferences5gOk() (*[]ApInterference, bool)`
+`func (o *ApInterference) GetMacOk() (*string, bool)`
 
-GetInterferences5gOk returns a tuple with the Interferences5g field if it's non-nil, zero value otherwise
+GetMacOk returns a tuple with the Mac field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetInterferences5g
+### SetMac
 
-`func (o *ApInterference) SetInterferences5g(v []ApInterference)`
+`func (o *ApInterference) SetMac(v string)`
 
-SetInterferences5g sets Interferences5g field to given value.
+SetMac sets Mac field to given value.
 
-### HasInterferences5g
+### HasMac
 
-`func (o *ApInterference) HasInterferences5g() bool`
+`func (o *ApInterference) HasMac() bool`
 
-HasInterferences5g returns a boolean if a field has been set.
+HasMac returns a boolean if a field has been set.
 
-### GetInterferences6g
+### GetModel
 
-`func (o *ApInterference) GetInterferences6g() []ApInterference`
+`func (o *ApInterference) GetModel() string`
 
-GetInterferences6g returns the Interferences6g field if non-nil, zero value otherwise.
+GetModel returns the Model field if non-nil, zero value otherwise.
 
-### GetInterferences6gOk
+### GetModelOk
 
-`func (o *ApInterference) GetInterferences6gOk() (*[]ApInterference, bool)`
+`func (o *ApInterference) GetModelOk() (*string, bool)`
 
-GetInterferences6gOk returns a tuple with the Interferences6g field if it's non-nil, zero value otherwise
+GetModelOk returns a tuple with the Model field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetInterferences6g
+### SetModel
 
-`func (o *ApInterference) SetInterferences6g(v []ApInterference)`
+`func (o *ApInterference) SetModel(v string)`
 
-SetInterferences6g sets Interferences6g field to given value.
+SetModel sets Model field to given value.
 
-### HasInterferences6g
+### HasModel
 
-`func (o *ApInterference) HasInterferences6g() bool`
+`func (o *ApInterference) HasModel() bool`
 
-HasInterferences6g returns a boolean if a field has been set.
+HasModel returns a boolean if a field has been set.
+
+### GetModelVersion
+
+`func (o *ApInterference) GetModelVersion() string`
+
+GetModelVersion returns the ModelVersion field if non-nil, zero value otherwise.
+
+### GetModelVersionOk
+
+`func (o *ApInterference) GetModelVersionOk() (*string, bool)`
+
+GetModelVersionOk returns a tuple with the ModelVersion field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetModelVersion
+
+`func (o *ApInterference) SetModelVersion(v string)`
+
+SetModelVersion sets ModelVersion field to given value.
+
+### HasModelVersion
+
+`func (o *ApInterference) HasModelVersion() bool`
+
+HasModelVersion returns a boolean if a field has been set.
+
+### GetName
+
+`func (o *ApInterference) GetName() string`
+
+GetName returns the Name field if non-nil, zero value otherwise.
+
+### GetNameOk
+
+`func (o *ApInterference) GetNameOk() (*string, bool)`
+
+GetNameOk returns a tuple with the Name field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetName
+
+`func (o *ApInterference) SetName(v string)`
+
+SetName sets Name field to given value.
+
+### HasName
+
+`func (o *ApInterference) HasName() bool`
+
+HasName returns a boolean if a field has been set.
+
+### GetNearestAp
+
+`func (o *ApInterference) GetNearestAp() string`
+
+GetNearestAp returns the NearestAp field if non-nil, zero value otherwise.
+
+### GetNearestApOk
+
+`func (o *ApInterference) GetNearestApOk() (*string, bool)`
+
+GetNearestApOk returns a tuple with the NearestAp field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetNearestAp
+
+`func (o *ApInterference) SetNearestAp(v string)`
+
+SetNearestAp sets NearestAp field to given value.
+
+### HasNearestAp
+
+`func (o *ApInterference) HasNearestAp() bool`
+
+HasNearestAp returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

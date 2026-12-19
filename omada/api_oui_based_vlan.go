@@ -23,9 +23,9 @@ import (
 type OUIBasedVLANAPI interface {
 
 	/*
-	CreateApOuiBasedVlan Create Ap oui based vlan
+	CreateApOuiBasedVlan Create AP OUI based VLAN
 
-	Create Ap oui based vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33779  -  This OUI profile does not exist.<br/>-33789  -  PPSK and OUI Based VLAN are mutually exclusive. Please make sure the SSID does not select PPSK.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34225  -  When the rule is enabled, the same SSID should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.
+	Create AP OUI based VLAN. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33779  -  This OUI profile does not exist.<br/>-33789  -  PPSK and OUI Based VLAN are mutually exclusive. Please make sure the SSID does not select PPSK.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34225  -  When the rule is enabled, the same SSID should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -39,9 +39,9 @@ type OUIBasedVLANAPI interface {
 	CreateApOuiBasedVlanExecute(r OUIBasedVLANAPICreateApOuiBasedVlanRequest) (*OperationResponseResIdOpenApiVO, *http.Response, error)
 
 	/*
-	CreateSwitchOuiBasedVlan Create Switch oui based vlan
+	CreateSwitchOuiBasedVlan Create switch OUI based VLAN
 
-	Create Switch oui based vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33779  -  This OUI profile does not exist.<br/>-34219  -  The rule for all device ports has been created in Rules.<br/>-34220  -  The rule for all device ports and the rule for custom device ports should not be enabled simultaneously.<br/>-34223  -  When the rule enabled, the same VLAN should not be bound with the same device port/LAG in different rules. Please check the settings.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34227  -  When the rule is enabled, the same OUI on the same device should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.<br/>-34230  -  When the rule for all device ports is created, devices with old firmware should not be configured in rules for custom device ports.
+	Create Switch OUI based VLAN. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33779  -  This OUI profile does not exist.<br/>-34219  -  The rule for all device ports has been created in Rules.<br/>-34220  -  The rule for all device ports and the rule for custom device ports should not be enabled simultaneously.<br/>-34223  -  When the rule enabled, the same VLAN should not be bound with the same device port/LAG in different rules. Please check the settings.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34227  -  When the rule is enabled, the same OUI on the same device should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.<br/>-34230  -  When the rule for all device ports is created, devices with old firmware should not be configured in rules for custom device ports.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -55,9 +55,9 @@ type OUIBasedVLANAPI interface {
 	CreateSwitchOuiBasedVlanExecute(r OUIBasedVLANAPICreateSwitchOuiBasedVlanRequest) (*OperationResponseResIdOpenApiVO, *http.Response, error)
 
 	/*
-	DeleteApOuiBasedVlan Delete Ap oui based vlan
+	DeleteApOuiBasedVlan Delete AP OUI based VLAN
 
-	Delete Ap oui based vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+	Delete AP OUI based VLAN.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -72,9 +72,9 @@ type OUIBasedVLANAPI interface {
 	DeleteApOuiBasedVlanExecute(r OUIBasedVLANAPIDeleteApOuiBasedVlanRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	DeleteSwitchOuiBasedVlan Delete Switch oui based vlan
+	DeleteSwitchOuiBasedVlan Delete switch OUI based VLAN
 
-	Delete Switch oui based vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+	Delete Switch OUI based VLAN.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -89,9 +89,9 @@ type OUIBasedVLANAPI interface {
 	DeleteSwitchOuiBasedVlanExecute(r OUIBasedVLANAPIDeleteSwitchOuiBasedVlanRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	EnableAutoAddVlan Enable the site and device auto add vlan.
+	EnableAutoAddVlan Enable the site and device auto add VLAN
 
-	Enable the site and device auto add vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+	Enable the site and device auto add VLAN.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -105,9 +105,9 @@ type OUIBasedVLANAPI interface {
 	EnableAutoAddVlanExecute(r OUIBasedVLANAPIEnableAutoAddVlanRequest) (*OperationResponse, *http.Response, error)
 
 	/*
-	GetAllSupportAutoAddVlanSwitchList Get switch list of supporting oui based vlan with ports(lags) info of vlans in oui based rules but not included in port(lag) vlan.
+	GetAllSupportAutoAddVlanSwitchList Get switch list of supporting OUI based VLAN with ports(lags) info of VLANs in OUI based rules but not included in port(LAG) VLAN
 
-	Get switch list of supporting oui based vlan with ports(lags) info of vlans in oui based rules but not included in port(lag) vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get switch list of supporting OUI based VLAN with ports(lags) info of VLANs in OUI based rules but not included in port(lag) VLAN.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -121,9 +121,9 @@ type OUIBasedVLANAPI interface {
 	GetAllSupportAutoAddVlanSwitchListExecute(r OUIBasedVLANAPIGetAllSupportAutoAddVlanSwitchListRequest) (*OperationResponseGridVOOuiBasedVlanDeviceInfoVO, *http.Response, error)
 
 	/*
-	GetGridApOuiBasedVlan Get Ap oui based vlan list
+	GetGridApOuiBasedVlan Get AP OUI based VLAN list
 
-	Get Ap oui based vlan list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get AP OUI based VLAN list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -137,9 +137,9 @@ type OUIBasedVLANAPI interface {
 	GetGridApOuiBasedVlanExecute(r OUIBasedVLANAPIGetGridApOuiBasedVlanRequest) (*OperationResponseGridVOOuiBasedVlanApQueryOpenApiVO, *http.Response, error)
 
 	/*
-	GetGridSwitchOuiBasedVlan Get Switch oui based vlan list
+	GetGridSwitchOuiBasedVlan Get switch OUI based VLAN list
 
-	Get Switch oui based vlan list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get Switch OUI based VLAN list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -153,9 +153,9 @@ type OUIBasedVLANAPI interface {
 	GetGridSwitchOuiBasedVlanExecute(r OUIBasedVLANAPIGetGridSwitchOuiBasedVlanRequest) (*OperationResponseGridVOOuiBasedVlanSwitchQueryOpenApiVO, *http.Response, error)
 
 	/*
-	GetOuiBasedVlanSwitchList Get all oui based vlan switch list.
+	GetOuiBasedVlanSwitchList Get all OUI based VLAN switch list
 
-	Get all oui based vlan switch list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get all OUI based VLAN switch list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -169,9 +169,9 @@ type OUIBasedVLANAPI interface {
 	GetOuiBasedVlanSwitchListExecute(r OUIBasedVLANAPIGetOuiBasedVlanSwitchListRequest) (*OperationResponseOuiBasedVlanGridVOSwitchDataVO, *http.Response, error)
 
 	/*
-	GetSwitchList Get switch list of supporting oui based vlan
+	GetSwitchList Get switch list of supporting OUI based VLAN
 
-	Get switch list of supporting oui based vlan<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get switch list of supporting OUI based VLAN<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -185,9 +185,9 @@ type OUIBasedVLANAPI interface {
 	GetSwitchListExecute(r OUIBasedVLANAPIGetSwitchListRequest) (*OperationResponseGridVOOuiBasedVlanDeviceInfoVO, *http.Response, error)
 
 	/*
-	GetWhetherAllSwitchSupportAutoAddVlan Get whether all switches support oui rule auto add vlan.
+	GetWhetherAllSwitchSupportAutoAddVlan Get whether all switches support OUI rule auto add VLAN
 
-	Get whether all switches support oui rule auto add vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get whether all switches support OUI rule auto add VLAN.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -201,9 +201,9 @@ type OUIBasedVLANAPI interface {
 	GetWhetherAllSwitchSupportAutoAddVlanExecute(r OUIBasedVLANAPIGetWhetherAllSwitchSupportAutoAddVlanRequest) (*OperationResponseOuiBasedVlanDeviceAutoAddVlanVO, *http.Response, error)
 
 	/*
-	GetWhetherExistAllowAllPortOrLagsForRuleCreation Get whether exist at least one port or lag with allow all network tags for oui based vlan creation.
+	GetWhetherExistAllowAllPortOrLagsForRuleCreation Query whether at least one port or LAG allows all network tags for OUI-based VLAN creation
 
-	Get whether exist at least one port or lag with allow all network tags for oui based vlan creation.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Query whether at least one port or LAG allows all network tags for OUI-based VLAN creation.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -217,9 +217,9 @@ type OUIBasedVLANAPI interface {
 	GetWhetherExistAllowAllPortOrLagsForRuleCreationExecute(r OUIBasedVLANAPIGetWhetherExistAllowAllPortOrLagsForRuleCreationRequest) (*OperationResponseOuiBasedVlanOswPortNetworkTagsSettingVO, *http.Response, error)
 
 	/*
-	GetWhetherExistAllowAllPortOrLagsForRuleModification Get whether exist at least one port or lag with allow all network tags for oui based vlan modification.
+	GetWhetherExistAllowAllPortOrLagsForRuleModification Query whether at least one port or LAG allows all network tags for OUI-based VLAN modification
 
-	Get whether exist at least one port or lag with allow all network tags for oui based vlan modification.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Query whether at least one port or LAG allows all network tags for OUI-based VLAN modification.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -234,9 +234,9 @@ type OUIBasedVLANAPI interface {
 	GetWhetherExistAllowAllPortOrLagsForRuleModificationExecute(r OUIBasedVLANAPIGetWhetherExistAllowAllPortOrLagsForRuleModificationRequest) (*OperationResponseOuiBasedVlanOswPortNetworkTagsSettingVO, *http.Response, error)
 
 	/*
-	GetWhetherSiteOpenAutoAddVlan Get whether site open oui rule auto add vlan.
+	GetWhetherSiteOpenAutoAddVlan Get whether site open OUI rule auto add VLAN
 
-	Get whether site open oui rule auto add vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get whether site open OUI rule auto add VLAN.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -250,9 +250,9 @@ type OUIBasedVLANAPI interface {
 	GetWhetherSiteOpenAutoAddVlanExecute(r OUIBasedVLANAPIGetWhetherSiteOpenAutoAddVlanRequest) (*OperationResponseOuiBasedVlanSiteAutoAddVlanVO, *http.Response, error)
 
 	/*
-	ModifyApOuiBasedVlan Modify Ap oui based vlan
+	ModifyApOuiBasedVlan Modify AP OUI based VLAN
 
-	Modify Ap oui based vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33779  -  This OUI profile does not exist.<br/>-33789  -  PPSK and OUI Based VLAN are mutually exclusive. Please make sure the SSID does not select PPSK.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34225  -  When the rule is enabled, the same SSID should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.
+	Modify AP OUI based VLAN.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33779  -  This OUI profile does not exist.<br/>-33789  -  PPSK and OUI Based VLAN are mutually exclusive. Please make sure the SSID does not select PPSK.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34225  -  When the rule is enabled, the same SSID should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -267,9 +267,9 @@ type OUIBasedVLANAPI interface {
 	ModifyApOuiBasedVlanExecute(r OUIBasedVLANAPIModifyApOuiBasedVlanRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	ModifySwitchOuiBasedVlan Modify Switch oui based vlan
+	ModifySwitchOuiBasedVlan Modify switch OUI based VLAN
 
-	Modify Switch oui based vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33779  -  This OUI profile does not exist.<br/>-34219  -  The rule for all device ports has been created in Rules.<br/>-34220  -  The rule for all device ports and the rule for custom device ports should not be enabled simultaneously.<br/>-34223  -  When the rule enabled, the same VLAN should not be bound with the same device port/LAG in different rules. Please check the settings.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34227  -  When the rule is enabled, the same OUI on the same device should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.<br/>-34230  -  When the rule for all device ports is created, devices with old firmware should not be configured in rules for custom device ports.
+	Modify Switch OUI based VLAN.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33779  -  This OUI profile does not exist.<br/>-34219  -  The rule for all device ports has been created in Rules.<br/>-34220  -  The rule for all device ports and the rule for custom device ports should not be enabled simultaneously.<br/>-34223  -  When the rule enabled, the same VLAN should not be bound with the same device port/LAG in different rules. Please check the settings.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34227  -  When the rule is enabled, the same OUI on the same device should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.<br/>-34230  -  When the rule for all device ports is created, devices with old firmware should not be configured in rules for custom device ports.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -305,9 +305,9 @@ func (r OUIBasedVLANAPICreateApOuiBasedVlanRequest) Execute() (*OperationRespons
 }
 
 /*
-CreateApOuiBasedVlan Create Ap oui based vlan
+CreateApOuiBasedVlan Create AP OUI based VLAN
 
-Create Ap oui based vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33779  -  This OUI profile does not exist.<br/>-33789  -  PPSK and OUI Based VLAN are mutually exclusive. Please make sure the SSID does not select PPSK.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34225  -  When the rule is enabled, the same SSID should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.
+Create AP OUI based VLAN. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33779  -  This OUI profile does not exist.<br/>-33789  -  PPSK and OUI Based VLAN are mutually exclusive. Please make sure the SSID does not select PPSK.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34225  -  When the rule is enabled, the same SSID should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -437,9 +437,9 @@ func (r OUIBasedVLANAPICreateSwitchOuiBasedVlanRequest) Execute() (*OperationRes
 }
 
 /*
-CreateSwitchOuiBasedVlan Create Switch oui based vlan
+CreateSwitchOuiBasedVlan Create switch OUI based VLAN
 
-Create Switch oui based vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33779  -  This OUI profile does not exist.<br/>-34219  -  The rule for all device ports has been created in Rules.<br/>-34220  -  The rule for all device ports and the rule for custom device ports should not be enabled simultaneously.<br/>-34223  -  When the rule enabled, the same VLAN should not be bound with the same device port/LAG in different rules. Please check the settings.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34227  -  When the rule is enabled, the same OUI on the same device should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.<br/>-34230  -  When the rule for all device ports is created, devices with old firmware should not be configured in rules for custom device ports.
+Create Switch OUI based VLAN. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33779  -  This OUI profile does not exist.<br/>-34219  -  The rule for all device ports has been created in Rules.<br/>-34220  -  The rule for all device ports and the rule for custom device ports should not be enabled simultaneously.<br/>-34223  -  When the rule enabled, the same VLAN should not be bound with the same device port/LAG in different rules. Please check the settings.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34227  -  When the rule is enabled, the same OUI on the same device should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.<br/>-34230  -  When the rule for all device ports is created, devices with old firmware should not be configured in rules for custom device ports.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -564,9 +564,9 @@ func (r OUIBasedVLANAPIDeleteApOuiBasedVlanRequest) Execute() (*OperationRespons
 }
 
 /*
-DeleteApOuiBasedVlan Delete Ap oui based vlan
+DeleteApOuiBasedVlan Delete AP OUI based VLAN
 
-Delete Ap oui based vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+Delete AP OUI based VLAN.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -689,9 +689,9 @@ func (r OUIBasedVLANAPIDeleteSwitchOuiBasedVlanRequest) Execute() (*OperationRes
 }
 
 /*
-DeleteSwitchOuiBasedVlan Delete Switch oui based vlan
+DeleteSwitchOuiBasedVlan Delete switch OUI based VLAN
 
-Delete Switch oui based vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+Delete Switch OUI based VLAN.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -813,9 +813,9 @@ func (r OUIBasedVLANAPIEnableAutoAddVlanRequest) Execute() (*OperationResponse, 
 }
 
 /*
-EnableAutoAddVlan Enable the site and device auto add vlan.
+EnableAutoAddVlan Enable the site and device auto add VLAN
 
-Enable the site and device auto add vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+Enable the site and device auto add VLAN.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -925,20 +925,20 @@ func (a *OUIBasedVLANAPIService) EnableAutoAddVlanExecute(r OUIBasedVLANAPIEnabl
 type OUIBasedVLANAPIGetAllSupportAutoAddVlanSwitchListRequest struct {
 	ctx context.Context
 	ApiService OUIBasedVLANAPI
-	page *int32
-	pageSize *int32
 	omadacId string
 	siteId string
+	page *int32
+	pageSize *int32
 	name *string
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r OUIBasedVLANAPIGetAllSupportAutoAddVlanSwitchListRequest) Page(page int32) OUIBasedVLANAPIGetAllSupportAutoAddVlanSwitchListRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r OUIBasedVLANAPIGetAllSupportAutoAddVlanSwitchListRequest) PageSize(pageSize int32) OUIBasedVLANAPIGetAllSupportAutoAddVlanSwitchListRequest {
 	r.pageSize = &pageSize
 	return r
@@ -955,9 +955,9 @@ func (r OUIBasedVLANAPIGetAllSupportAutoAddVlanSwitchListRequest) Execute() (*Op
 }
 
 /*
-GetAllSupportAutoAddVlanSwitchList Get switch list of supporting oui based vlan with ports(lags) info of vlans in oui based rules but not included in port(lag) vlan.
+GetAllSupportAutoAddVlanSwitchList Get switch list of supporting OUI based VLAN with ports(lags) info of VLANs in OUI based rules but not included in port(LAG) VLAN
 
-Get switch list of supporting oui based vlan with ports(lags) info of vlans in oui based rules but not included in port(lag) vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get switch list of supporting OUI based VLAN with ports(lags) info of VLANs in OUI based rules but not included in port(lag) VLAN.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -995,15 +995,21 @@ func (a *OUIBasedVLANAPIService) GetAllSupportAutoAddVlanSwitchListExecute(r OUI
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.name != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "name", r.name, "form", "")
 	}
@@ -1084,13 +1090,13 @@ type OUIBasedVLANAPIGetGridApOuiBasedVlanRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r OUIBasedVLANAPIGetGridApOuiBasedVlanRequest) Page(page int32) OUIBasedVLANAPIGetGridApOuiBasedVlanRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r OUIBasedVLANAPIGetGridApOuiBasedVlanRequest) PageSize(pageSize int32) OUIBasedVLANAPIGetGridApOuiBasedVlanRequest {
 	r.pageSize = &pageSize
 	return r
@@ -1101,9 +1107,9 @@ func (r OUIBasedVLANAPIGetGridApOuiBasedVlanRequest) Execute() (*OperationRespon
 }
 
 /*
-GetGridApOuiBasedVlan Get Ap oui based vlan list
+GetGridApOuiBasedVlan Get AP OUI based VLAN list
 
-Get Ap oui based vlan list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get AP OUI based VLAN list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1141,15 +1147,21 @@ func (a *OUIBasedVLANAPIService) GetGridApOuiBasedVlanExecute(r OUIBasedVLANAPIG
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -1227,13 +1239,13 @@ type OUIBasedVLANAPIGetGridSwitchOuiBasedVlanRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r OUIBasedVLANAPIGetGridSwitchOuiBasedVlanRequest) Page(page int32) OUIBasedVLANAPIGetGridSwitchOuiBasedVlanRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r OUIBasedVLANAPIGetGridSwitchOuiBasedVlanRequest) PageSize(pageSize int32) OUIBasedVLANAPIGetGridSwitchOuiBasedVlanRequest {
 	r.pageSize = &pageSize
 	return r
@@ -1244,9 +1256,9 @@ func (r OUIBasedVLANAPIGetGridSwitchOuiBasedVlanRequest) Execute() (*OperationRe
 }
 
 /*
-GetGridSwitchOuiBasedVlan Get Switch oui based vlan list
+GetGridSwitchOuiBasedVlan Get switch OUI based VLAN list
 
-Get Switch oui based vlan list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get Switch OUI based VLAN list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1284,15 +1296,21 @@ func (a *OUIBasedVLANAPIService) GetGridSwitchOuiBasedVlanExecute(r OUIBasedVLAN
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -1364,19 +1382,19 @@ func (a *OUIBasedVLANAPIService) GetGridSwitchOuiBasedVlanExecute(r OUIBasedVLAN
 type OUIBasedVLANAPIGetOuiBasedVlanSwitchListRequest struct {
 	ctx context.Context
 	ApiService OUIBasedVLANAPI
-	page *int32
-	pageSize *int32
 	omadacId string
 	siteId string
+	page *int32
+	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r OUIBasedVLANAPIGetOuiBasedVlanSwitchListRequest) Page(page int32) OUIBasedVLANAPIGetOuiBasedVlanSwitchListRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r OUIBasedVLANAPIGetOuiBasedVlanSwitchListRequest) PageSize(pageSize int32) OUIBasedVLANAPIGetOuiBasedVlanSwitchListRequest {
 	r.pageSize = &pageSize
 	return r
@@ -1387,9 +1405,9 @@ func (r OUIBasedVLANAPIGetOuiBasedVlanSwitchListRequest) Execute() (*OperationRe
 }
 
 /*
-GetOuiBasedVlanSwitchList Get all oui based vlan switch list.
+GetOuiBasedVlanSwitchList Get all OUI based VLAN switch list
 
-Get all oui based vlan switch list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get all OUI based VLAN switch list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1427,15 +1445,21 @@ func (a *OUIBasedVLANAPIService) GetOuiBasedVlanSwitchListExecute(r OUIBasedVLAN
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -1507,20 +1531,20 @@ func (a *OUIBasedVLANAPIService) GetOuiBasedVlanSwitchListExecute(r OUIBasedVLAN
 type OUIBasedVLANAPIGetSwitchListRequest struct {
 	ctx context.Context
 	ApiService OUIBasedVLANAPI
-	page *int32
-	pageSize *int32
 	omadacId string
 	siteId string
+	page *int32
+	pageSize *int32
 	name *string
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r OUIBasedVLANAPIGetSwitchListRequest) Page(page int32) OUIBasedVLANAPIGetSwitchListRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r OUIBasedVLANAPIGetSwitchListRequest) PageSize(pageSize int32) OUIBasedVLANAPIGetSwitchListRequest {
 	r.pageSize = &pageSize
 	return r
@@ -1537,9 +1561,9 @@ func (r OUIBasedVLANAPIGetSwitchListRequest) Execute() (*OperationResponseGridVO
 }
 
 /*
-GetSwitchList Get switch list of supporting oui based vlan
+GetSwitchList Get switch list of supporting OUI based VLAN
 
-Get switch list of supporting oui based vlan<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get switch list of supporting OUI based VLAN<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1577,15 +1601,21 @@ func (a *OUIBasedVLANAPIService) GetSwitchListExecute(r OUIBasedVLANAPIGetSwitch
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.name != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "name", r.name, "form", "")
 	}
@@ -1669,9 +1699,9 @@ func (r OUIBasedVLANAPIGetWhetherAllSwitchSupportAutoAddVlanRequest) Execute() (
 }
 
 /*
-GetWhetherAllSwitchSupportAutoAddVlan Get whether all switches support oui rule auto add vlan.
+GetWhetherAllSwitchSupportAutoAddVlan Get whether all switches support OUI rule auto add VLAN
 
-Get whether all switches support oui rule auto add vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get whether all switches support OUI rule auto add VLAN.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1796,9 +1826,9 @@ func (r OUIBasedVLANAPIGetWhetherExistAllowAllPortOrLagsForRuleCreationRequest) 
 }
 
 /*
-GetWhetherExistAllowAllPortOrLagsForRuleCreation Get whether exist at least one port or lag with allow all network tags for oui based vlan creation.
+GetWhetherExistAllowAllPortOrLagsForRuleCreation Query whether at least one port or LAG allows all network tags for OUI-based VLAN creation
 
-Get whether exist at least one port or lag with allow all network tags for oui based vlan creation.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Query whether at least one port or LAG allows all network tags for OUI-based VLAN creation.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1929,9 +1959,9 @@ func (r OUIBasedVLANAPIGetWhetherExistAllowAllPortOrLagsForRuleModificationReque
 }
 
 /*
-GetWhetherExistAllowAllPortOrLagsForRuleModification Get whether exist at least one port or lag with allow all network tags for oui based vlan modification.
+GetWhetherExistAllowAllPortOrLagsForRuleModification Query whether at least one port or LAG allows all network tags for OUI-based VLAN modification
 
-Get whether exist at least one port or lag with allow all network tags for oui based vlan modification.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Query whether at least one port or LAG allows all network tags for OUI-based VLAN modification.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2058,9 +2088,9 @@ func (r OUIBasedVLANAPIGetWhetherSiteOpenAutoAddVlanRequest) Execute() (*Operati
 }
 
 /*
-GetWhetherSiteOpenAutoAddVlan Get whether site open oui rule auto add vlan.
+GetWhetherSiteOpenAutoAddVlan Get whether site open OUI rule auto add VLAN
 
-Get whether site open oui rule auto add vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get whether site open OUI rule auto add VLAN.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2186,9 +2216,9 @@ func (r OUIBasedVLANAPIModifyApOuiBasedVlanRequest) Execute() (*OperationRespons
 }
 
 /*
-ModifyApOuiBasedVlan Modify Ap oui based vlan
+ModifyApOuiBasedVlan Modify AP OUI based VLAN
 
-Modify Ap oui based vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33779  -  This OUI profile does not exist.<br/>-33789  -  PPSK and OUI Based VLAN are mutually exclusive. Please make sure the SSID does not select PPSK.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34225  -  When the rule is enabled, the same SSID should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.
+Modify AP OUI based VLAN.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33779  -  This OUI profile does not exist.<br/>-33789  -  PPSK and OUI Based VLAN are mutually exclusive. Please make sure the SSID does not select PPSK.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34225  -  When the rule is enabled, the same SSID should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2322,9 +2352,9 @@ func (r OUIBasedVLANAPIModifySwitchOuiBasedVlanRequest) Execute() (*OperationRes
 }
 
 /*
-ModifySwitchOuiBasedVlan Modify Switch oui based vlan
+ModifySwitchOuiBasedVlan Modify switch OUI based VLAN
 
-Modify Switch oui based vlan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33779  -  This OUI profile does not exist.<br/>-34219  -  The rule for all device ports has been created in Rules.<br/>-34220  -  The rule for all device ports and the rule for custom device ports should not be enabled simultaneously.<br/>-34223  -  When the rule enabled, the same VLAN should not be bound with the same device port/LAG in different rules. Please check the settings.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34227  -  When the rule is enabled, the same OUI on the same device should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.<br/>-34230  -  When the rule for all device ports is created, devices with old firmware should not be configured in rules for custom device ports.
+Modify Switch OUI based VLAN.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33779  -  This OUI profile does not exist.<br/>-34219  -  The rule for all device ports has been created in Rules.<br/>-34220  -  The rule for all device ports and the rule for custom device ports should not be enabled simultaneously.<br/>-34223  -  When the rule enabled, the same VLAN should not be bound with the same device port/LAG in different rules. Please check the settings.<br/>-34224  -  When the rule is enabled, the same device should not configure OUI-VLAN combination greater than 16.<br/>-34227  -  When the rule is enabled, the same OUI on the same device should not be configured in multiple rules.<br/>-34229  -  The OUI based VLAN rule name already exists.<br/>-34230  -  When the rule for all device ports is created, devices with old firmware should not be configured in rules for custom device ports.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID

@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 **CurrentChanW5g2** | Pointer to **int32** | The 5g2 channel bandwidth of the AP. It should be a value as follows: 2:20MHz, 3: 40MHz, 5: 80MHz | [optional] 
 **CurrentChanW6g** | Pointer to **int32** | The 6g channel bandwidth of the AP. It should be a value as follows: 2:20MHz, 3: 40MHz, 5: 80MHz | [optional] 
 **Status** | Pointer to **int32** | Status should be a value as follows: 0: the scan result is displayed; 1: no scan result; 2: Scanning | [optional] 
-**Time** | Pointer to **int64** | The scan time(13 bits), Unit: ms | [optional] 
+**Time** | Pointer to **int64** | The scan timestamp, unit: millisecond. | [optional] 
 
 ## Methods
 

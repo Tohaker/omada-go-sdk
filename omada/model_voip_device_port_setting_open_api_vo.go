@@ -17,7 +17,7 @@ import (
 // checks if the VoipDevicePortSettingOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &VoipDevicePortSettingOpenApiVO{}
 
-// VoipDevicePortSettingOpenApiVO VOIP device port setting.
+// VoipDevicePortSettingOpenApiVO struct for VoipDevicePortSettingOpenApiVO
 type VoipDevicePortSettingOpenApiVO struct {
 	// Whether to enable auto.
 	Auto *bool `json:"auto,omitempty"`

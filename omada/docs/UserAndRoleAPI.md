@@ -1,9 +1,10 @@
 # UserAndRoleAPI
 
-All URIs are relative to *https://use1-omada-northbound.tplinkcloud.com*
+All URIs are relative to *http://localhost:8088*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**BatchDeleteUsers**](UserAndRoleAPI.md#batchdeleteusers) | **Post** /openapi/v1/{omadacId}/users/{userID}/batch-delete | Batch delete existing users
 [**CreateNewRole**](UserAndRoleAPI.md#createnewrole) | **Post** /openapi/v1/{omadacId}/roles | Create new role
 [**CreateNewUser**](UserAndRoleAPI.md#createnewuser) | **Post** /openapi/v1/{omadacId}/users | Create new user
 [**DeleteRole**](UserAndRoleAPI.md#deleterole) | **Delete** /openapi/v1/{omadacId}/roles/{roleId} | Delete an existing role
@@ -11,20 +12,93 @@ Method | HTTP request | Description
 [**GetAllCloudUsersExcludeRoot**](UserAndRoleAPI.md#getallcloudusersexcluderoot) | **Get** /openapi/v1/{omadacId}/users/cloud | Get all cloud users exclude owner
 [**GetAllLocalUsersExcludeRoot**](UserAndRoleAPI.md#getalllocalusersexcluderoot) | **Get** /openapi/v1/{omadacId}/users/local | Get all local users exclude owner
 [**GetAllRoles**](UserAndRoleAPI.md#getallroles) | **Get** /openapi/v1/{omadacId}/roles | Get role list
-[**GetAppGridUsers**](UserAndRoleAPI.md#getappgridusers) | **Get** /openapi/v1/{omadacId}/all-users | Get user list for app
 [**GetAvailableRole**](UserAndRoleAPI.md#getavailablerole) | **Get** /openapi/v1/{omadacId}/roles/available | Get available roles for creating new user
-[**GetGlobalMFAStatus**](UserAndRoleAPI.md#getglobalmfastatus) | **Get** /openapi/v1/{omadacId}/mfa/status | Get the status of the system&#39;s Two-Factor Authentication.
+[**GetGlobalMFAStatus**](UserAndRoleAPI.md#getglobalmfastatus) | **Get** /openapi/v1/{omadacId}/mfa/status | Get the status of the system&#39;s Two-Factor authentication
 [**GetGridUsers**](UserAndRoleAPI.md#getgridusers) | **Get** /openapi/v1/{omadacId}/users | Get user list
 [**GetRole**](UserAndRoleAPI.md#getrole) | **Get** /openapi/v1/{omadacId}/roles/{roleId} | Get role info
 [**GetUser**](UserAndRoleAPI.md#getuser) | **Get** /openapi/v1/{omadacId}/users/{userID} | Get user info
-[**ModifyGlobalMFAStatus**](UserAndRoleAPI.md#modifyglobalmfastatus) | **Post** /openapi/v1/{omadacId}/mfa/status | Modify the status of the system&#39;s Two-Factor Authentication.
+[**ModifyGlobalMFAStatus**](UserAndRoleAPI.md#modifyglobalmfastatus) | **Post** /openapi/v1/{omadacId}/mfa/status | Modify the status of the system&#39;s Two-Factor authentication
 [**ModifyRole**](UserAndRoleAPI.md#modifyrole) | **Put** /openapi/v1/{omadacId}/roles/{roleId} | Modify an existing role
 [**ModifyUser**](UserAndRoleAPI.md#modifyuser) | **Put** /openapi/v1/{omadacId}/users/{userID} | Modify an existing user
-[**ModifyUserBatch**](UserAndRoleAPI.md#modifyuserbatch) | **Patch** /openapi/v1/{omadacId}/users/batch-temporary-users | Batch modify users.
+[**ModifyUserBatch**](UserAndRoleAPI.md#modifyuserbatch) | **Patch** /openapi/v1/{omadacId}/users/batch-temporary-users | Batch modify users
 [**Reinvite**](UserAndRoleAPI.md#reinvite) | **Post** /openapi/v1/{omadacId}/account/users/{userID}/re-invite | Re-Invite an existing user
-[**TransferMspRoot**](UserAndRoleAPI.md#transfermsproot) | **Post** /openapi/v1/msp/{mspId}/owner/transfer | Transfer MSP owner permission to an existing user
 [**TransferRoot**](UserAndRoleAPI.md#transferroot) | **Post** /openapi/v1/{omadacId}/owner/transfer | Transfer owner permission to an existing user
 
+
+
+## BatchDeleteUsers
+
+> OperationResponseWithoutResult BatchDeleteUsers(ctx, omadacId, userID).DeleteUserVO(deleteUserVO).Execute()
+
+Batch delete existing users
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	userID := "userID_example" // string | User ID
+	deleteUserVO := *openapiclient.NewDeleteUserVO() // DeleteUserVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.UserAndRoleAPI.BatchDeleteUsers(context.Background(), omadacId, userID).DeleteUserVO(deleteUserVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `UserAndRoleAPI.BatchDeleteUsers``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `BatchDeleteUsers`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `UserAndRoleAPI.BatchDeleteUsers`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**userID** | **string** | User ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiBatchDeleteUsersRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **deleteUserVO** | [**DeleteUserVO**](DeleteUserVO.md) |  | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
 
 
 ## CreateNewRole
@@ -121,7 +195,7 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	createUserVO := *openapiclient.NewCreateUserVO(false, "Name_example", "RoleId_example", int32(123)) // CreateUserVO | 
+	createUserVO := *openapiclient.NewCreateUserVO("Name_example", "RoleId_example", int32(123)) // CreateUserVO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -529,88 +603,6 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetAppGridUsers
-
-> OperationResponseGridVOControllerUserAppVO GetAppGridUsers(ctx, omadacId).Page(page).PageSize(pageSize).SortsName(sortsName).SortsRoleId(sortsRoleId).SortsEmail(sortsEmail).SearchKey(searchKey).Execute()
-
-Get user list for app
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
-)
-
-func main() {
-	omadacId := "omadacId_example" // string | Omada ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
-	sortsName := "sortsName_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
-	sortsRoleId := "sortsRoleId_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
-	sortsEmail := "sortsEmail_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
-	searchKey := "searchKey_example" // string | Fuzzy query parameters, support field userName (optional)
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.UserAndRoleAPI.GetAppGridUsers(context.Background(), omadacId).Page(page).PageSize(pageSize).SortsName(sortsName).SortsRoleId(sortsRoleId).SortsEmail(sortsEmail).SearchKey(searchKey).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `UserAndRoleAPI.GetAppGridUsers``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `GetAppGridUsers`: OperationResponseGridVOControllerUserAppVO
-	fmt.Fprintf(os.Stdout, "Response from `UserAndRoleAPI.GetAppGridUsers`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**omadacId** | **string** | Omada ID | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiGetAppGridUsersRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
- **sortsName** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
- **sortsRoleId** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
- **sortsEmail** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
- **searchKey** | **string** | Fuzzy query parameters, support field userName | 
-
-### Return type
-
-[**OperationResponseGridVOControllerUserAppVO**](OperationResponseGridVOControllerUserAppVO.md)
-
-### Authorization
-
-[AccessToken](../README.md#accesstoken)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: */*
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
 ## GetAvailableRole
 
 > OperationResponseListRoleBriefVO GetAvailableRole(ctx, omadacId).Execute()
@@ -683,9 +675,9 @@ Name | Type | Description  | Notes
 
 ## GetGlobalMFAStatus
 
-> OperationResponse GetGlobalMFAStatus(ctx, omadacId).Execute()
+> OperationResponseMFAConfigOpenApiVO GetGlobalMFAStatus(ctx, omadacId).Execute()
 
-Get the status of the system's Two-Factor Authentication.
+Get the status of the system's Two-Factor authentication
 
 
 
@@ -711,7 +703,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `UserAndRoleAPI.GetGlobalMFAStatus``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetGlobalMFAStatus`: OperationResponse
+	// response from `GetGlobalMFAStatus`: OperationResponseMFAConfigOpenApiVO
 	fmt.Fprintf(os.Stdout, "Response from `UserAndRoleAPI.GetGlobalMFAStatus`: %v\n", resp)
 }
 ```
@@ -735,7 +727,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**OperationResponse**](OperationResponse.md)
+[**OperationResponseMFAConfigOpenApiVO**](OperationResponseMFAConfigOpenApiVO.md)
 
 ### Authorization
 
@@ -773,8 +765,8 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–100. Defaults to 20. (optional) (default to 20)
 	sortsName := "sortsName_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
 	sortsRoleId := "sortsRoleId_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
 	sortsEmail := "sortsEmail_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
@@ -808,8 +800,8 @@ Other parameters are passed through a pointer to a apiGetGridUsersRequest struct
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–100. Defaults to 20. | [default to 20]
  **sortsName** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
  **sortsRoleId** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
  **sortsEmail** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
@@ -981,9 +973,9 @@ Name | Type | Description  | Notes
 
 ## ModifyGlobalMFAStatus
 
-> OperationResponse ModifyGlobalMFAStatus(ctx, omadacId).MFAConfigOpenApiVO(mFAConfigOpenApiVO).Execute()
+> OperationResponseWithoutResult ModifyGlobalMFAStatus(ctx, omadacId).MFAConfigOpenApiVO(mFAConfigOpenApiVO).Execute()
 
-Modify the status of the system's Two-Factor Authentication.
+Modify the status of the system's Two-Factor authentication
 
 
 
@@ -1010,7 +1002,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `UserAndRoleAPI.ModifyGlobalMFAStatus``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `ModifyGlobalMFAStatus`: OperationResponse
+	// response from `ModifyGlobalMFAStatus`: OperationResponseWithoutResult
 	fmt.Fprintf(os.Stdout, "Response from `UserAndRoleAPI.ModifyGlobalMFAStatus`: %v\n", resp)
 }
 ```
@@ -1035,7 +1027,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**OperationResponse**](OperationResponse.md)
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
 
 ### Authorization
 
@@ -1053,7 +1045,7 @@ Name | Type | Description  | Notes
 
 ## ModifyRole
 
-> OperationResponse ModifyRole(ctx, omadacId, roleId).ModifyControllerRoleVO(modifyControllerRoleVO).Execute()
+> OperationResponseWithoutResult ModifyRole(ctx, omadacId, roleId).ModifyControllerRoleVO(modifyControllerRoleVO).Execute()
 
 Modify an existing role
 
@@ -1083,7 +1075,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `UserAndRoleAPI.ModifyRole``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `ModifyRole`: OperationResponse
+	// response from `ModifyRole`: OperationResponseWithoutResult
 	fmt.Fprintf(os.Stdout, "Response from `UserAndRoleAPI.ModifyRole`: %v\n", resp)
 }
 ```
@@ -1110,7 +1102,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**OperationResponse**](OperationResponse.md)
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
 
 ### Authorization
 
@@ -1128,7 +1120,7 @@ Name | Type | Description  | Notes
 
 ## ModifyUser
 
-> OperationResponse ModifyUser(ctx, omadacId, userID).ModifyUserVO(modifyUserVO).Execute()
+> OperationResponseWithoutResult ModifyUser(ctx, omadacId, userID).ModifyUserVO(modifyUserVO).Execute()
 
 Modify an existing user
 
@@ -1149,7 +1141,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	userID := "userID_example" // string | User ID
-	modifyUserVO := *openapiclient.NewModifyUserVO(false, "Name_example", "RoleId_example") // ModifyUserVO | 
+	modifyUserVO := *openapiclient.NewModifyUserVO("Name_example", "RoleId_example") // ModifyUserVO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1158,7 +1150,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `UserAndRoleAPI.ModifyUser``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `ModifyUser`: OperationResponse
+	// response from `ModifyUser`: OperationResponseWithoutResult
 	fmt.Fprintf(os.Stdout, "Response from `UserAndRoleAPI.ModifyUser`: %v\n", resp)
 }
 ```
@@ -1185,7 +1177,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**OperationResponse**](OperationResponse.md)
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
 
 ### Authorization
 
@@ -1205,7 +1197,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseBatchModifyCountVO ModifyUserBatch(ctx, omadacId).BatchModifyUserOpenApiVO(batchModifyUserOpenApiVO).Execute()
 
-Batch modify users.
+Batch modify users
 
 
 
@@ -1275,7 +1267,7 @@ Name | Type | Description  | Notes
 
 ## Reinvite
 
-> OperationResponse Reinvite(ctx, omadacId, userID).Execute()
+> OperationResponseWithoutResult Reinvite(ctx, omadacId, userID).Execute()
 
 Re-Invite an existing user
 
@@ -1304,7 +1296,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `UserAndRoleAPI.Reinvite``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `Reinvite`: OperationResponse
+	// response from `Reinvite`: OperationResponseWithoutResult
 	fmt.Fprintf(os.Stdout, "Response from `UserAndRoleAPI.Reinvite`: %v\n", resp)
 }
 ```
@@ -1330,78 +1322,6 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**OperationResponse**](OperationResponse.md)
-
-### Authorization
-
-[AccessToken](../README.md#accesstoken)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: */*
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## TransferMspRoot
-
-> OperationResponseWithoutResult TransferMspRoot(ctx, mspId).TransferRootOpenApiVO(transferRootOpenApiVO).Execute()
-
-Transfer MSP owner permission to an existing user
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
-)
-
-func main() {
-	mspId := "mspId_example" // string | MSP ID
-	transferRootOpenApiVO := *openapiclient.NewTransferRootOpenApiVO("UserId_example") // TransferRootOpenApiVO | 
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.UserAndRoleAPI.TransferMspRoot(context.Background(), mspId).TransferRootOpenApiVO(transferRootOpenApiVO).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `UserAndRoleAPI.TransferMspRoot``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `TransferMspRoot`: OperationResponseWithoutResult
-	fmt.Fprintf(os.Stdout, "Response from `UserAndRoleAPI.TransferMspRoot`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**mspId** | **string** | MSP ID | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiTransferMspRootRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
- **transferRootOpenApiVO** | [**TransferRootOpenApiVO**](TransferRootOpenApiVO.md) |  | 
-
-### Return type
-
 [**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
 
 ### Authorization
@@ -1410,7 +1330,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: application/json
+- **Content-Type**: Not defined
 - **Accept**: */*
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

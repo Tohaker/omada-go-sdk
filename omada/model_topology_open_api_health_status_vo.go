@@ -17,8 +17,10 @@ import (
 // checks if the TopologyOpenApiHealthStatusVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &TopologyOpenApiHealthStatusVO{}
 
-// TopologyOpenApiHealthStatusVO Topology Health Status
+// TopologyOpenApiHealthStatusVO struct for TopologyOpenApiHealthStatusVO
 type TopologyOpenApiHealthStatusVO struct {
+	// Calculating Devices Count
+	Calculating *int32 `json:"calculating,omitempty"`
 	// Disconnected Devices Count
 	Disconnected *int32 `json:"disconnected,omitempty"`
 	// Devices Count In Fair/Average Health Status
@@ -48,6 +50,38 @@ func NewTopologyOpenApiHealthStatusVO() *TopologyOpenApiHealthStatusVO {
 func NewTopologyOpenApiHealthStatusVOWithDefaults() *TopologyOpenApiHealthStatusVO {
 	this := TopologyOpenApiHealthStatusVO{}
 	return &this
+}
+
+// GetCalculating returns the Calculating field value if set, zero value otherwise.
+func (o *TopologyOpenApiHealthStatusVO) GetCalculating() int32 {
+	if o == nil || IsNil(o.Calculating) {
+		var ret int32
+		return ret
+	}
+	return *o.Calculating
+}
+
+// GetCalculatingOk returns a tuple with the Calculating field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *TopologyOpenApiHealthStatusVO) GetCalculatingOk() (*int32, bool) {
+	if o == nil || IsNil(o.Calculating) {
+		return nil, false
+	}
+	return o.Calculating, true
+}
+
+// HasCalculating returns a boolean if a field has been set.
+func (o *TopologyOpenApiHealthStatusVO) HasCalculating() bool {
+	if o != nil && !IsNil(o.Calculating) {
+		return true
+	}
+
+	return false
+}
+
+// SetCalculating gets a reference to the given int32 and assigns it to the Calculating field.
+func (o *TopologyOpenApiHealthStatusVO) SetCalculating(v int32) {
+	o.Calculating = &v
 }
 
 // GetDisconnected returns the Disconnected field value if set, zero value otherwise.
@@ -252,6 +286,9 @@ func (o TopologyOpenApiHealthStatusVO) MarshalJSON() ([]byte, error) {
 
 func (o TopologyOpenApiHealthStatusVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Calculating) {
+		toSerialize["calculating"] = o.Calculating
+	}
 	if !IsNil(o.Disconnected) {
 		toSerialize["disconnected"] = o.Disconnected
 	}

@@ -25,6 +25,8 @@ type OtoNatInfoOpenApiVO struct {
 	Description *string `json:"description,omitempty"`
 	// Whether to enable the DMZ
 	Dmz bool `json:"dmz"`
+	// Whether a WAN type that use non-static dialing exists.
+	ExistAllDialingTypeWan *bool `json:"existAllDialingTypeWan,omitempty"`
 	// External IP
 	ExternalIp string `json:"externalIp"`
 	// ID
@@ -118,6 +120,38 @@ func (o *OtoNatInfoOpenApiVO) GetDmzOk() (*bool, bool) {
 // SetDmz sets field value
 func (o *OtoNatInfoOpenApiVO) SetDmz(v bool) {
 	o.Dmz = v
+}
+
+// GetExistAllDialingTypeWan returns the ExistAllDialingTypeWan field value if set, zero value otherwise.
+func (o *OtoNatInfoOpenApiVO) GetExistAllDialingTypeWan() bool {
+	if o == nil || IsNil(o.ExistAllDialingTypeWan) {
+		var ret bool
+		return ret
+	}
+	return *o.ExistAllDialingTypeWan
+}
+
+// GetExistAllDialingTypeWanOk returns a tuple with the ExistAllDialingTypeWan field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OtoNatInfoOpenApiVO) GetExistAllDialingTypeWanOk() (*bool, bool) {
+	if o == nil || IsNil(o.ExistAllDialingTypeWan) {
+		return nil, false
+	}
+	return o.ExistAllDialingTypeWan, true
+}
+
+// HasExistAllDialingTypeWan returns a boolean if a field has been set.
+func (o *OtoNatInfoOpenApiVO) HasExistAllDialingTypeWan() bool {
+	if o != nil && !IsNil(o.ExistAllDialingTypeWan) {
+		return true
+	}
+
+	return false
+}
+
+// SetExistAllDialingTypeWan gets a reference to the given bool and assigns it to the ExistAllDialingTypeWan field.
+func (o *OtoNatInfoOpenApiVO) SetExistAllDialingTypeWan(v bool) {
+	o.ExistAllDialingTypeWan = &v
 }
 
 // GetExternalIp returns the ExternalIp field value
@@ -286,6 +320,9 @@ func (o OtoNatInfoOpenApiVO) ToMap() (map[string]interface{}, error) {
 		toSerialize["description"] = o.Description
 	}
 	toSerialize["dmz"] = o.Dmz
+	if !IsNil(o.ExistAllDialingTypeWan) {
+		toSerialize["existAllDialingTypeWan"] = o.ExistAllDialingTypeWan
+	}
 	toSerialize["externalIp"] = o.ExternalIp
 	if !IsNil(o.Id) {
 		toSerialize["id"] = o.Id

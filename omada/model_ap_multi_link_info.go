@@ -17,7 +17,7 @@ import (
 // checks if the APMultiLinkInfo type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &APMultiLinkInfo{}
 
-// APMultiLinkInfo Multi link info (MLO)
+// APMultiLinkInfo struct for APMultiLinkInfo
 type APMultiLinkInfo struct {
 	// (Wireless)  Actual channel.
 	Channel *int32 `json:"channel,omitempty"`
@@ -25,14 +25,26 @@ type APMultiLinkInfo struct {
 	RadioId *int32 `json:"radioId,omitempty"`
 	// Signal strength, unit: dBm.
 	Rssi *int32 `json:"rssi,omitempty"`
+	// Total number of upstream packets.
+	RxPacket *int64 `json:"rxPacket,omitempty"`
 	// Uplink negotiation rate (Kbit/s)
 	RxRate *int64 `json:"rxRate,omitempty"`
+	// Real-time uplink throughput, unit: Byte/s.
+	RxThroughputBps *int64 `json:"rxThroughputBps,omitempty"`
 	// Downstream traffic (Byte).
 	TrafficDown *int64 `json:"trafficDown,omitempty"`
 	// Upstream traffic (Byte).
 	TrafficUp *int64 `json:"trafficUp,omitempty"`
+	// Number of downstream failed (dropped) packets.
+	TxFailPkts *int64 `json:"txFailPkts,omitempty"`
+	// Total number of successfully transmitted downstream packets.
+	TxPacket *int64 `json:"txPacket,omitempty"`
 	// Downlink negotiation rate (Kbit/s)
 	TxRate *int64 `json:"txRate,omitempty"`
+	// Number of downstream retry packets.
+	TxRetryPkts *int64 `json:"txRetryPkts,omitempty"`
+	// Real-time downlink throughput, unit: Byte/s.
+	TxThroughputBps *int64 `json:"txThroughputBps,omitempty"`
 }
 
 // NewAPMultiLinkInfo instantiates a new APMultiLinkInfo object
@@ -148,6 +160,38 @@ func (o *APMultiLinkInfo) SetRssi(v int32) {
 	o.Rssi = &v
 }
 
+// GetRxPacket returns the RxPacket field value if set, zero value otherwise.
+func (o *APMultiLinkInfo) GetRxPacket() int64 {
+	if o == nil || IsNil(o.RxPacket) {
+		var ret int64
+		return ret
+	}
+	return *o.RxPacket
+}
+
+// GetRxPacketOk returns a tuple with the RxPacket field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *APMultiLinkInfo) GetRxPacketOk() (*int64, bool) {
+	if o == nil || IsNil(o.RxPacket) {
+		return nil, false
+	}
+	return o.RxPacket, true
+}
+
+// HasRxPacket returns a boolean if a field has been set.
+func (o *APMultiLinkInfo) HasRxPacket() bool {
+	if o != nil && !IsNil(o.RxPacket) {
+		return true
+	}
+
+	return false
+}
+
+// SetRxPacket gets a reference to the given int64 and assigns it to the RxPacket field.
+func (o *APMultiLinkInfo) SetRxPacket(v int64) {
+	o.RxPacket = &v
+}
+
 // GetRxRate returns the RxRate field value if set, zero value otherwise.
 func (o *APMultiLinkInfo) GetRxRate() int64 {
 	if o == nil || IsNil(o.RxRate) {
@@ -178,6 +222,38 @@ func (o *APMultiLinkInfo) HasRxRate() bool {
 // SetRxRate gets a reference to the given int64 and assigns it to the RxRate field.
 func (o *APMultiLinkInfo) SetRxRate(v int64) {
 	o.RxRate = &v
+}
+
+// GetRxThroughputBps returns the RxThroughputBps field value if set, zero value otherwise.
+func (o *APMultiLinkInfo) GetRxThroughputBps() int64 {
+	if o == nil || IsNil(o.RxThroughputBps) {
+		var ret int64
+		return ret
+	}
+	return *o.RxThroughputBps
+}
+
+// GetRxThroughputBpsOk returns a tuple with the RxThroughputBps field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *APMultiLinkInfo) GetRxThroughputBpsOk() (*int64, bool) {
+	if o == nil || IsNil(o.RxThroughputBps) {
+		return nil, false
+	}
+	return o.RxThroughputBps, true
+}
+
+// HasRxThroughputBps returns a boolean if a field has been set.
+func (o *APMultiLinkInfo) HasRxThroughputBps() bool {
+	if o != nil && !IsNil(o.RxThroughputBps) {
+		return true
+	}
+
+	return false
+}
+
+// SetRxThroughputBps gets a reference to the given int64 and assigns it to the RxThroughputBps field.
+func (o *APMultiLinkInfo) SetRxThroughputBps(v int64) {
+	o.RxThroughputBps = &v
 }
 
 // GetTrafficDown returns the TrafficDown field value if set, zero value otherwise.
@@ -244,6 +320,70 @@ func (o *APMultiLinkInfo) SetTrafficUp(v int64) {
 	o.TrafficUp = &v
 }
 
+// GetTxFailPkts returns the TxFailPkts field value if set, zero value otherwise.
+func (o *APMultiLinkInfo) GetTxFailPkts() int64 {
+	if o == nil || IsNil(o.TxFailPkts) {
+		var ret int64
+		return ret
+	}
+	return *o.TxFailPkts
+}
+
+// GetTxFailPktsOk returns a tuple with the TxFailPkts field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *APMultiLinkInfo) GetTxFailPktsOk() (*int64, bool) {
+	if o == nil || IsNil(o.TxFailPkts) {
+		return nil, false
+	}
+	return o.TxFailPkts, true
+}
+
+// HasTxFailPkts returns a boolean if a field has been set.
+func (o *APMultiLinkInfo) HasTxFailPkts() bool {
+	if o != nil && !IsNil(o.TxFailPkts) {
+		return true
+	}
+
+	return false
+}
+
+// SetTxFailPkts gets a reference to the given int64 and assigns it to the TxFailPkts field.
+func (o *APMultiLinkInfo) SetTxFailPkts(v int64) {
+	o.TxFailPkts = &v
+}
+
+// GetTxPacket returns the TxPacket field value if set, zero value otherwise.
+func (o *APMultiLinkInfo) GetTxPacket() int64 {
+	if o == nil || IsNil(o.TxPacket) {
+		var ret int64
+		return ret
+	}
+	return *o.TxPacket
+}
+
+// GetTxPacketOk returns a tuple with the TxPacket field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *APMultiLinkInfo) GetTxPacketOk() (*int64, bool) {
+	if o == nil || IsNil(o.TxPacket) {
+		return nil, false
+	}
+	return o.TxPacket, true
+}
+
+// HasTxPacket returns a boolean if a field has been set.
+func (o *APMultiLinkInfo) HasTxPacket() bool {
+	if o != nil && !IsNil(o.TxPacket) {
+		return true
+	}
+
+	return false
+}
+
+// SetTxPacket gets a reference to the given int64 and assigns it to the TxPacket field.
+func (o *APMultiLinkInfo) SetTxPacket(v int64) {
+	o.TxPacket = &v
+}
+
 // GetTxRate returns the TxRate field value if set, zero value otherwise.
 func (o *APMultiLinkInfo) GetTxRate() int64 {
 	if o == nil || IsNil(o.TxRate) {
@@ -276,6 +416,70 @@ func (o *APMultiLinkInfo) SetTxRate(v int64) {
 	o.TxRate = &v
 }
 
+// GetTxRetryPkts returns the TxRetryPkts field value if set, zero value otherwise.
+func (o *APMultiLinkInfo) GetTxRetryPkts() int64 {
+	if o == nil || IsNil(o.TxRetryPkts) {
+		var ret int64
+		return ret
+	}
+	return *o.TxRetryPkts
+}
+
+// GetTxRetryPktsOk returns a tuple with the TxRetryPkts field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *APMultiLinkInfo) GetTxRetryPktsOk() (*int64, bool) {
+	if o == nil || IsNil(o.TxRetryPkts) {
+		return nil, false
+	}
+	return o.TxRetryPkts, true
+}
+
+// HasTxRetryPkts returns a boolean if a field has been set.
+func (o *APMultiLinkInfo) HasTxRetryPkts() bool {
+	if o != nil && !IsNil(o.TxRetryPkts) {
+		return true
+	}
+
+	return false
+}
+
+// SetTxRetryPkts gets a reference to the given int64 and assigns it to the TxRetryPkts field.
+func (o *APMultiLinkInfo) SetTxRetryPkts(v int64) {
+	o.TxRetryPkts = &v
+}
+
+// GetTxThroughputBps returns the TxThroughputBps field value if set, zero value otherwise.
+func (o *APMultiLinkInfo) GetTxThroughputBps() int64 {
+	if o == nil || IsNil(o.TxThroughputBps) {
+		var ret int64
+		return ret
+	}
+	return *o.TxThroughputBps
+}
+
+// GetTxThroughputBpsOk returns a tuple with the TxThroughputBps field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *APMultiLinkInfo) GetTxThroughputBpsOk() (*int64, bool) {
+	if o == nil || IsNil(o.TxThroughputBps) {
+		return nil, false
+	}
+	return o.TxThroughputBps, true
+}
+
+// HasTxThroughputBps returns a boolean if a field has been set.
+func (o *APMultiLinkInfo) HasTxThroughputBps() bool {
+	if o != nil && !IsNil(o.TxThroughputBps) {
+		return true
+	}
+
+	return false
+}
+
+// SetTxThroughputBps gets a reference to the given int64 and assigns it to the TxThroughputBps field.
+func (o *APMultiLinkInfo) SetTxThroughputBps(v int64) {
+	o.TxThroughputBps = &v
+}
+
 func (o APMultiLinkInfo) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -295,8 +499,14 @@ func (o APMultiLinkInfo) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Rssi) {
 		toSerialize["rssi"] = o.Rssi
 	}
+	if !IsNil(o.RxPacket) {
+		toSerialize["rxPacket"] = o.RxPacket
+	}
 	if !IsNil(o.RxRate) {
 		toSerialize["rxRate"] = o.RxRate
+	}
+	if !IsNil(o.RxThroughputBps) {
+		toSerialize["rxThroughputBps"] = o.RxThroughputBps
 	}
 	if !IsNil(o.TrafficDown) {
 		toSerialize["trafficDown"] = o.TrafficDown
@@ -304,8 +514,20 @@ func (o APMultiLinkInfo) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.TrafficUp) {
 		toSerialize["trafficUp"] = o.TrafficUp
 	}
+	if !IsNil(o.TxFailPkts) {
+		toSerialize["txFailPkts"] = o.TxFailPkts
+	}
+	if !IsNil(o.TxPacket) {
+		toSerialize["txPacket"] = o.TxPacket
+	}
 	if !IsNil(o.TxRate) {
 		toSerialize["txRate"] = o.TxRate
+	}
+	if !IsNil(o.TxRetryPkts) {
+		toSerialize["txRetryPkts"] = o.TxRetryPkts
+	}
+	if !IsNil(o.TxThroughputBps) {
+		toSerialize["txThroughputBps"] = o.TxThroughputBps
 	}
 	return toSerialize, nil
 }

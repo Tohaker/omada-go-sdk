@@ -4,7 +4,6 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Site** | Pointer to **string** | Site | [optional] 
 **AllAggregatingPorts** | Pointer to **[]int32** | All aggregating ports of the current Switch | [optional] 
 **AllAggregatingStPorts** | Pointer to [**[]OswStandPortVO**](OswStandPortVO.md) | All Aggregating Standard Ports | [optional] 
 **AllMirroredPorts** | Pointer to **[]int32** | All mirrored ports on the Switch | [optional] 
@@ -13,9 +12,9 @@ Name | Type | Description | Notes
 **AllMirroringStPorts** | Pointer to [**[]OswStandPortVO**](OswStandPortVO.md) | All Mirroring Standard Ports | [optional] 
 **AllMlagDadPorts** | Pointer to **[]int32** | All ports configured with M-LAG DAD on the current Switch | [optional] 
 **AllMlagPeerLinkPorts** | Pointer to **[]int32** | All ports configured with M-LAG PeerLink on the current Switch | [optional] 
-**BandCtrl** | Pointer to [**OswBandCtrlVO**](OswBandCtrlVO.md) |  | [optional] 
+**BandCtrl** | Pointer to [**OswBandCtrlVO**](OswBandCtrlVO.md) | Speed Limit | [optional] 
 **BandWidthCtrlType** | Pointer to **int32** | BandWidthCtrlType should be a value as follows: 0: Off; 1: Rate Limit; 2: Storming Control | [optional] 
-**DhcpL2RelaySettings** | Pointer to [**OswPortDhcpL2RelayVO**](OswPortDhcpL2RelayVO.md) |  | [optional] 
+**DhcpL2RelaySettings** | Pointer to [**OswPortDhcpL2RelayVO**](OswPortDhcpL2RelayVO.md) | Dhcp L2 Relay Setting | [optional] 
 **Disable** | Pointer to **bool** | Indicates whether to disable | [optional] 
 **Dot1pPriority** | Pointer to **int32** | Dot1p Priority | [optional] 
 **Duplex** | Pointer to **int32** | Duplex should be a value as follows: 0: Auto; 1: Half; 2: Full | [optional] 
@@ -28,7 +27,7 @@ Name | Type | Description | Notes
 **IgmpFastLeaveEnable** | Pointer to **bool** | Indicates whether igmp fast leave is enabled | [optional] 
 **IgmpSnoopingEnable** | Pointer to **bool** | Indicates whether IGMP Snooping is enabled | [optional] 
 **LagId** | Pointer to **int32** | Lag ID | [optional] 
-**LagStatus** | Pointer to [**OswLagStatusVO**](OswLagStatusVO.md) |  | [optional] 
+**LagStatus** | Pointer to [**OswLagStatusVO**](OswLagStatusVO.md) | Lag Status | [optional] 
 **LagType** | Pointer to **int32** | Lag Type should be a value as follows: 1: STATIC; 2: LACP; 3: LACP ACTIVE; 4: LACP PASSIVE | [optional] 
 **LinkSpeed** | Pointer to **int32** | Link Speed should be a value as follows: 0: auto; 1: 10M; 2: 100M; 3: 1000M; 4: 2.5G; 5: 10G | [optional] 
 **LocateEnable** | Pointer to **bool** | Whether locate function is enabled | [optional] 
@@ -36,8 +35,8 @@ Name | Type | Description | Notes
 **LoopbackDetectVlanBasedEnable** | Pointer to **bool** | Indicates whether loopbackDetect vlan based is enabled | [optional] 
 **MlagEnable** | Pointer to **bool** | Indicates whether M-LAG is enabled | [optional] 
 **MlagName** | Pointer to **string** | M-LAG Name | [optional] 
-**MlagPeerAllPortsConfigInfo** | Pointer to [**OswMlagPeerAllPortsConfigInfoVO**](OswMlagPeerAllPortsConfigInfoVO.md) |  | [optional] 
-**MlagPeerSetting** | Pointer to [**OswMlagPeerSettingVO**](OswMlagPeerSettingVO.md) |  | [optional] 
+**MlagPeerAllPortsConfigInfo** | Pointer to [**OswMlagPeerAllPortsConfigInfoVO**](OswMlagPeerAllPortsConfigInfoVO.md) | M-LAG Peer All Ports Config Info, used to determine whether the port can be selected | [optional] 
+**MlagPeerSetting** | Pointer to [**OswMlagPeerSettingVO**](OswMlagPeerSettingVO.md) | M-LAG Peer Setting | [optional] 
 **MldFastLeaveEnable** | Pointer to **bool** | Indicates whether mld fast leave is enabled | [optional] 
 **Name** | Pointer to **string** | Lag Name | [optional] 
 **NativeBridgeVlan** | Pointer to **int32** | Native Network Bridge Vlan. | [optional] 
@@ -45,7 +44,7 @@ Name | Type | Description | Notes
 **NetworkConflict** | Pointer to **bool** | Indicates whether the VLAN configuration activated on the port is inconsistent with the VLAN configuration in the Profile. | [optional] 
 **NetworkMode** | Pointer to **int32** | Network Mode should be a value as follows: 0: Trunk, 1: Access | [optional] 
 **NetworkTagsSetting** | Pointer to **int32** | Network Tags Setting should be a value as follows: 0: Allow All; 1: Block All; 2: Custom | [optional] 
-**OuiBasedVlanNetworks** | Pointer to [**OswPortOuiBasedVlanVO**](OswPortOuiBasedVlanVO.md) |  | [optional] 
+**OuiBasedVlanNetworks** | Pointer to [**OswPortOuiBasedVlanVO**](OswPortOuiBasedVlanVO.md) | Vlans configured in oui based rules. | [optional] 
 **PortAlertEnable** | Pointer to **bool** | Indicates whether port alert is enabled | [optional] 
 **PortIsolationEnable** | Pointer to **bool** | Indicates whether port isolation is enabled | [optional] 
 **Ports** | Pointer to **[]int32** | Lag Ports | [optional] 
@@ -57,19 +56,20 @@ Name | Type | Description | Notes
 **QosSupport** | Pointer to **bool** | Indicates whether qos support is enabled | [optional] 
 **QueueId** | Pointer to **int32** | ES Qos scheduling queue ID | [optional] 
 **Resource** | Pointer to **int32** | Data Source. Resource should be a value as follows: 0: new created; 1: from template; 2: override | [optional] 
+**Site** | Pointer to **string** | Site | [optional] 
 **SpanningTreeEnable** | Pointer to **bool** | Indicates whether SpanningTree is enabled | [optional] 
-**SpanningTreeSetting** | Pointer to [**SpanningTreeSettingVO**](SpanningTreeSettingVO.md) |  | [optional] 
+**SpanningTreeSetting** | Pointer to [**SpanningTreeSettingVO**](SpanningTreeSettingVO.md) | SpanningTree Setting | [optional] 
 **StPorts** | Pointer to **[]string** | Lag StPorts | [optional] 
 **StandardPorts** | Pointer to [**[]OswStandPortVO**](OswStandPortVO.md) | LAG Standard ports | [optional] 
-**StormCtrl** | Pointer to [**OswStormCtrlVO**](OswStormCtrlVO.md) |  | [optional] 
+**StormCtrl** | Pointer to [**OswStormCtrlVO**](OswStormCtrlVO.md) | Storm Control | [optional] 
 **SwitchId** | Pointer to **string** | Switch ID | [optional] 
 **SwitchMac** | Pointer to **string** | Switch MAC Address | [optional] 
-**TagBridgeVlanMap** | Pointer to **map[string][]int32** | Tag Network Bridge Vlan Map | [optional] 
+**TagBridgeVlanMap** | Pointer to **map[string][]int32** | Tagged VLANs configured on each bridge VLAN. The map key is the bridge VLAN ID, and the map value is the set of tagged VLAN IDs. | [optional] 
 **TagIds** | Pointer to **[]string** | Lag label ID List | [optional] 
 **TagName** | Pointer to **string** | Lag label Name | [optional] 
 **TagNetworkIds** | Pointer to **[]string** | Tag Network IDs | [optional] 
 **TrustMode** | Pointer to **int32** | TrustMode should be a value as follows: 0: Untrusted; 1: Trust 802.1p; 2: Trust DSCP | [optional] 
-**UntagBridgeVlanMap** | Pointer to **map[string][]int32** | Untag Network Bridge Vlan Map | [optional] 
+**UntagBridgeVlanMap** | Pointer to **map[string][]int32** | Untagged VLANs configured on each bridge VLAN. The map key is the bridge VLAN ID, and the map value is the set of untagged VLAN IDs. | [optional] 
 **UntagNetworkIds** | Pointer to **[]string** | Untag Network IDs | [optional] 
 **VoiceBridgeVlan** | Pointer to **int32** | Voice Network Bridge Vlan | [optional] 
 **VoiceDscp** | Pointer to **int32** | Voice DSCP | [optional] 
@@ -95,31 +95,6 @@ will change when the set of required properties is changed
 NewOswStackMemberLagVOWithDefaults instantiates a new OswStackMemberLagVO object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
-
-### GetSite
-
-`func (o *OswStackMemberLagVO) GetSite() string`
-
-GetSite returns the Site field if non-nil, zero value otherwise.
-
-### GetSiteOk
-
-`func (o *OswStackMemberLagVO) GetSiteOk() (*string, bool)`
-
-GetSiteOk returns a tuple with the Site field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetSite
-
-`func (o *OswStackMemberLagVO) SetSite(v string)`
-
-SetSite sets Site field to given value.
-
-### HasSite
-
-`func (o *OswStackMemberLagVO) HasSite() bool`
-
-HasSite returns a boolean if a field has been set.
 
 ### GetAllAggregatingPorts
 
@@ -1420,6 +1395,31 @@ SetResource sets Resource field to given value.
 `func (o *OswStackMemberLagVO) HasResource() bool`
 
 HasResource returns a boolean if a field has been set.
+
+### GetSite
+
+`func (o *OswStackMemberLagVO) GetSite() string`
+
+GetSite returns the Site field if non-nil, zero value otherwise.
+
+### GetSiteOk
+
+`func (o *OswStackMemberLagVO) GetSiteOk() (*string, bool)`
+
+GetSiteOk returns a tuple with the Site field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSite
+
+`func (o *OswStackMemberLagVO) SetSite(v string)`
+
+SetSite sets Site field to given value.
+
+### HasSite
+
+`func (o *OswStackMemberLagVO) HasSite() bool`
+
+HasSite returns a boolean if a field has been set.
 
 ### GetSpanningTreeEnable
 

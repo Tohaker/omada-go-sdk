@@ -19,9 +19,9 @@ var _ MappedNullable = &OnlineUpgradeRes{}
 
 // OnlineUpgradeRes struct for OnlineUpgradeRes
 type OnlineUpgradeRes struct {
-	// Whether the task is complete
+	// Whether the task is complete. true: The task is complete; false: The task is not complete.
 	Finished *bool `json:"finished,omitempty"`
-	// Whether the task is successful
+	// Whether the task is successful. true: The task is successful; false: The task is not successful.
 	Success *bool `json:"success,omitempty"`
 }
 

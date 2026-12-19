@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Command** | Pointer to **string** | To get status information from the router, send a message starting with \&quot;LTE Router Status\&quot;, followed by Password/PIN(e.g. LTE Router Status 1234). The password is required for viewing device-related Information via SMS. | [optional] 
-**Content** | Pointer to [**StatusContent**](StatusContent.md) |  | [optional] 
+**Content** | Pointer to [**StatusContent**](StatusContent.md) | Device and WAN port status information to query via SMS. | [optional] 
 
 ## Methods
 

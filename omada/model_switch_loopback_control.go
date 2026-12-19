@@ -19,23 +19,27 @@ var _ MappedNullable = &SwitchLoopbackControl{}
 
 // SwitchLoopbackControl struct for SwitchLoopbackControl
 type SwitchLoopbackControl struct {
-	// forwardDelay should be between 4 and 30.
+	// STP BPDU Guard Timer. 0:manual recovery,10-50000(seconds): auto recovery
+	BpduGuardTimer *int32 `json:"bpduGuardTimer,omitempty"`
+	// forwardDelay should be between 4 and 30. Required when stp is not 0.
 	ForwardDelay *int32 `json:"forwardDelay,omitempty"`
-	// helloTime should be between 1 and 10.
+	// helloTime should be between 1 and 10. Required when stp is not 0.
 	HelloTime *int32 `json:"helloTime,omitempty"`
 	// LoopbackDetectEnable
 	LoopbackDetectEnable *bool `json:"loopbackDetectEnable,omitempty"`
-	// maxAge should be between 6 and 40.
+	// maxAge should be between 6 and 40. Required when stp is not 0.
 	MaxAge *int32 `json:"maxAge,omitempty"`
-	// maxHops should be between 1 and 40. maxHops is only allowed when the STP type is MSTP.
+	// maxHops should be between 1 and 40. Required when stp is 3.
 	MaxHops *int32 `json:"maxHops,omitempty"`
+	// STP MSTP Config, must not be null when stp is 3.
 	Mstp *OswStpMstpConfigOpenApiVO `json:"mstp,omitempty"`
-	// Parameter [priority] should be an integer from 0 to 61440 and divisible by 4096.
+	// Parameter [priority] should be an integer from 0 to 61440 and divisible by 4096. Required when stp is 1, 2 or 3.
 	Priority *int32 `json:"priority,omitempty"`
+	// STP RPVST Config, must not be null when stp is 4.
 	Rpvst *OswStpRpvstVO `json:"rpvst,omitempty"`
 	// STP should be a value as follows: 0: OFF 1: STP 2: RSTP 3: MSTP 4: RPVST 
 	Stp *int32 `json:"stp,omitempty"`
-	// txHoldCount should be between 1 and 20.
+	// txHoldCount should be between 1 and 20. Required when stp is not 0.
 	TxHoldCount *int32 `json:"txHoldCount,omitempty"`
 }
 
@@ -54,6 +58,38 @@ func NewSwitchLoopbackControl() *SwitchLoopbackControl {
 func NewSwitchLoopbackControlWithDefaults() *SwitchLoopbackControl {
 	this := SwitchLoopbackControl{}
 	return &this
+}
+
+// GetBpduGuardTimer returns the BpduGuardTimer field value if set, zero value otherwise.
+func (o *SwitchLoopbackControl) GetBpduGuardTimer() int32 {
+	if o == nil || IsNil(o.BpduGuardTimer) {
+		var ret int32
+		return ret
+	}
+	return *o.BpduGuardTimer
+}
+
+// GetBpduGuardTimerOk returns a tuple with the BpduGuardTimer field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SwitchLoopbackControl) GetBpduGuardTimerOk() (*int32, bool) {
+	if o == nil || IsNil(o.BpduGuardTimer) {
+		return nil, false
+	}
+	return o.BpduGuardTimer, true
+}
+
+// HasBpduGuardTimer returns a boolean if a field has been set.
+func (o *SwitchLoopbackControl) HasBpduGuardTimer() bool {
+	if o != nil && !IsNil(o.BpduGuardTimer) {
+		return true
+	}
+
+	return false
+}
+
+// SetBpduGuardTimer gets a reference to the given int32 and assigns it to the BpduGuardTimer field.
+func (o *SwitchLoopbackControl) SetBpduGuardTimer(v int32) {
+	o.BpduGuardTimer = &v
 }
 
 // GetForwardDelay returns the ForwardDelay field value if set, zero value otherwise.
@@ -386,6 +422,9 @@ func (o SwitchLoopbackControl) MarshalJSON() ([]byte, error) {
 
 func (o SwitchLoopbackControl) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.BpduGuardTimer) {
+		toSerialize["bpduGuardTimer"] = o.BpduGuardTimer
+	}
 	if !IsNil(o.ForwardDelay) {
 		toSerialize["forwardDelay"] = o.ForwardDelay
 	}

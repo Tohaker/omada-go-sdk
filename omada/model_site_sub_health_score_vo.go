@@ -17,11 +17,15 @@ import (
 // checks if the SiteSubHealthScoreVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SiteSubHealthScoreVO{}
 
-// SiteSubHealthScoreVO Sub dimension health score Detail, such as device health、client health、wan health
+// SiteSubHealthScoreVO struct for SiteSubHealthScoreVO
 type SiteSubHealthScoreVO struct {
+	// Client health score detail
 	ClientHealthScoreDetail *HealthStatisticsScoreVO `json:"clientHealthScoreDetail,omitempty"`
+	// Device health score detail
 	DeviceHealthScoreDetail *SiteDeviceSubHealthScoreVO `json:"deviceHealthScoreDetail,omitempty"`
+	// Incident counts of different severity levels
 	IncidentDetail *AnomalyStateVO `json:"incidentDetail,omitempty"`
+	// WAN health score detail
 	WanScoreDetail *WanHealthListVO `json:"wanScoreDetail,omitempty"`
 }
 

@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ClientsDisplay** | Pointer to **[]string** | The information of client list for export. | [optional] 
-**ClientsDisplayOverride** | Pointer to **map[string][]string** | Override the export columns for given siteIds. | [optional] 
+**ClientsDisplayOverride** | Pointer to **map[string][]string** | Export columns to override for specific sites. The map key is the site ID, and the map value is the list of export column names for that site. | [optional] 
 **Format** | **int32** | Format should be a value as follows: 0: csv; 1: xlsx. | 
 **Mode** | **int32** | Export columns mode. 0：All Columns  1: CurrentDisplayColumns. | 
 **SelectType** | **string** | Select type of the sites of clients to export. include: include selected sites, exclude: all but exclude selected sites, all: include all sites. | 

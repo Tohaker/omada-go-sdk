@@ -1,13 +1,13 @@
 # OLTONTPortAPI
 
-All URIs are relative to *https://use1-omada-northbound.tplinkcloud.com*
+All URIs are relative to *http://localhost:8088*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**EditOntEthPort**](OLTONTPortAPI.md#editontethport) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service/{serviceId}/eth-ports/edit | Modify an existing ont eth port
-[**EditOntPotsPort**](OLTONTPortAPI.md#editontpotsport) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service/{serviceId}/pots-ports/edit | Modify an existing ont pots port
-[**GetOntEthPortList**](OLTONTPortAPI.md#getontethportlist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service/{serviceId}/eth-ports/list | Get ont eth port list
-[**GetOntPotsPortList**](OLTONTPortAPI.md#getontpotsportlist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service/{serviceId}/pots-ports/list | Get ont pots port list
+[**EditOntEthPort**](OLTONTPortAPI.md#editontethport) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service/{serviceId}/eth-ports/edit | Modify an existing ONT ETH port
+[**EditOntPotsPort**](OLTONTPortAPI.md#editontpotsport) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service/{serviceId}/pots-ports/edit | Modify an existing ONT pots port
+[**GetOntEthPortList**](OLTONTPortAPI.md#getontethportlist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service/{serviceId}/eth-ports/list | Get ONT ETH port list
+[**GetOntPotsPortList**](OLTONTPortAPI.md#getontpotsportlist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/service/{serviceId}/pots-ports/list | Get ONT pots port list
 
 
 
@@ -15,7 +15,7 @@ Method | HTTP request | Description
 
 > OperationResponseDeviceResponseBodyVoid EditOntEthPort(ctx, omadacId, siteId, deviceMac, serviceId).OntEthPortModifyDTO(ontEthPortModifyDTO).Execute()
 
-Modify an existing ont eth port
+Modify an existing ONT ETH port
 
 
 
@@ -96,7 +96,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseDeviceResponseBodyVoid EditOntPotsPort(ctx, omadacId, siteId, deviceMac, serviceId).OntPotsPortModifyDTO(ontPotsPortModifyDTO).Execute()
 
-Modify an existing ont pots port
+Modify an existing ONT pots port
 
 
 
@@ -175,9 +175,9 @@ Name | Type | Description  | Notes
 
 ## GetOntEthPortList
 
-> OperationResponseListOntEthPortDTO GetOntEthPortList(ctx, omadacId, siteId, deviceMac, serviceId).QueryParam(queryParam).Execute()
+> OperationResponseListOntEthPortDTO GetOntEthPortList(ctx, omadacId, siteId, deviceMac, serviceId).Execute()
 
-Get ont eth port list
+Get ONT ETH port list
 
 
 
@@ -198,11 +198,10 @@ func main() {
 	siteId := "siteId_example" // string | Site ID
 	deviceMac := "deviceMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
 	serviceId := "serviceId_example" // string | Service Profile ID should be a number between 0-512
-	queryParam := *openapiclient.NewOntEthPortListQueryDTO() // OntEthPortListQueryDTO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.OLTONTPortAPI.GetOntEthPortList(context.Background(), omadacId, siteId, deviceMac, serviceId).QueryParam(queryParam).Execute()
+	resp, r, err := apiClient.OLTONTPortAPI.GetOntEthPortList(context.Background(), omadacId, siteId, deviceMac, serviceId).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `OLTONTPortAPI.GetOntEthPortList``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -234,7 +233,6 @@ Name | Type | Description  | Notes
 
 
 
- **queryParam** | [**OntEthPortListQueryDTO**](OntEthPortListQueryDTO.md) |  | 
 
 ### Return type
 
@@ -256,9 +254,9 @@ Name | Type | Description  | Notes
 
 ## GetOntPotsPortList
 
-> OperationResponseListOntPotsPortDTO GetOntPotsPortList(ctx, omadacId, siteId, deviceMac, serviceId).QueryParam(queryParam).Execute()
+> OperationResponseListOntPotsPortDTO GetOntPotsPortList(ctx, omadacId, siteId, deviceMac, serviceId).Execute()
 
-Get ont pots port list
+Get ONT pots port list
 
 
 
@@ -279,11 +277,10 @@ func main() {
 	siteId := "siteId_example" // string | Site ID
 	deviceMac := "deviceMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
 	serviceId := "serviceId_example" // string | Service Profile ID should be a number between 0-512
-	queryParam := *openapiclient.NewOntPotsPortListQueryDTO() // OntPotsPortListQueryDTO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.OLTONTPortAPI.GetOntPotsPortList(context.Background(), omadacId, siteId, deviceMac, serviceId).QueryParam(queryParam).Execute()
+	resp, r, err := apiClient.OLTONTPortAPI.GetOntPotsPortList(context.Background(), omadacId, siteId, deviceMac, serviceId).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `OLTONTPortAPI.GetOntPotsPortList``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -315,7 +312,6 @@ Name | Type | Description  | Notes
 
 
 
- **queryParam** | [**OntPotsPortListQueryDTO**](OntPotsPortListQueryDTO.md) |  | 
 
 ### Return type
 

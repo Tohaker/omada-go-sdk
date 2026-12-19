@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**IdList** | Pointer to **[]string** |  | [optional] 
+**IdList** | Pointer to **[]string** | List of full channel detection task IDs | [optional] 
 
 ## Methods
 

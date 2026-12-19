@@ -19,6 +19,7 @@ var _ MappedNullable = &RFPlanningConfig{}
 
 // RFPlanningConfig struct for RFPlanningConfig
 type RFPlanningConfig struct {
+	// RF Planning advanced setting.
 	AdvancedSetting *PlanningAdvancedSettingVO `json:"advancedSetting,omitempty"`
 	// Whether to enable band deployment.
 	BandDeployEnable *bool `json:"bandDeployEnable,omitempty"`

@@ -24,7 +24,7 @@ type ModelUpgradeSiteInfo struct {
 	// Start page number. Start from 1.
 	CurrentPage *int32 `json:"currentPage,omitempty"`
 	// Number of entries per page. It should be within the range of 1–100.
-	CurrentPageSize *int32 `json:"currentPageSize,omitempty"`
+	CurrentSize *int32 `json:"currentSize,omitempty"`
 	// Site basic information on one page.
 	Data []SiteBasicInfo `json:"data,omitempty"`
 	// Total rows.
@@ -112,36 +112,36 @@ func (o *ModelUpgradeSiteInfo) SetCurrentPage(v int32) {
 	o.CurrentPage = &v
 }
 
-// GetCurrentPageSize returns the CurrentPageSize field value if set, zero value otherwise.
-func (o *ModelUpgradeSiteInfo) GetCurrentPageSize() int32 {
-	if o == nil || IsNil(o.CurrentPageSize) {
+// GetCurrentSize returns the CurrentSize field value if set, zero value otherwise.
+func (o *ModelUpgradeSiteInfo) GetCurrentSize() int32 {
+	if o == nil || IsNil(o.CurrentSize) {
 		var ret int32
 		return ret
 	}
-	return *o.CurrentPageSize
+	return *o.CurrentSize
 }
 
-// GetCurrentPageSizeOk returns a tuple with the CurrentPageSize field value if set, nil otherwise
+// GetCurrentSizeOk returns a tuple with the CurrentSize field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ModelUpgradeSiteInfo) GetCurrentPageSizeOk() (*int32, bool) {
-	if o == nil || IsNil(o.CurrentPageSize) {
+func (o *ModelUpgradeSiteInfo) GetCurrentSizeOk() (*int32, bool) {
+	if o == nil || IsNil(o.CurrentSize) {
 		return nil, false
 	}
-	return o.CurrentPageSize, true
+	return o.CurrentSize, true
 }
 
-// HasCurrentPageSize returns a boolean if a field has been set.
-func (o *ModelUpgradeSiteInfo) HasCurrentPageSize() bool {
-	if o != nil && !IsNil(o.CurrentPageSize) {
+// HasCurrentSize returns a boolean if a field has been set.
+func (o *ModelUpgradeSiteInfo) HasCurrentSize() bool {
+	if o != nil && !IsNil(o.CurrentSize) {
 		return true
 	}
 
 	return false
 }
 
-// SetCurrentPageSize gets a reference to the given int32 and assigns it to the CurrentPageSize field.
-func (o *ModelUpgradeSiteInfo) SetCurrentPageSize(v int32) {
-	o.CurrentPageSize = &v
+// SetCurrentSize gets a reference to the given int32 and assigns it to the CurrentSize field.
+func (o *ModelUpgradeSiteInfo) SetCurrentSize(v int32) {
+	o.CurrentSize = &v
 }
 
 // GetData returns the Data field value if set, zero value otherwise.
@@ -224,8 +224,8 @@ func (o ModelUpgradeSiteInfo) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.CurrentPage) {
 		toSerialize["currentPage"] = o.CurrentPage
 	}
-	if !IsNil(o.CurrentPageSize) {
-		toSerialize["currentPageSize"] = o.CurrentPageSize
+	if !IsNil(o.CurrentSize) {
+		toSerialize["currentSize"] = o.CurrentSize
 	}
 	if !IsNil(o.Data) {
 		toSerialize["data"] = o.Data

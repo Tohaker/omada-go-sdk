@@ -23,14 +23,76 @@ import (
 type DataExportAPI interface {
 
 	/*
-	ExportSiteRogueApZipFile Export site Rogue AP scan results
+	ExportAlertLogForGlobalByVersionHeader Export selected global alert logs V2
 
-	Export site Rogue AP scan results.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only<br/>Site Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30309  -  Failed to back up the configurations.
+	Export selected global alert logs. The request must carry the api-version header set to v2. This interface is unavailable on [CBC, Windows software controllers] and is available on other controller models. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30309  -  Failed to back up the configurations.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@return DataExportAPIExportAlertLogForGlobalByVersionHeaderRequest
+	*/
+	ExportAlertLogForGlobalByVersionHeader(ctx context.Context, omadacId string) DataExportAPIExportAlertLogForGlobalByVersionHeaderRequest
+
+	// ExportAlertLogForGlobalByVersionHeaderExecute executes the request
+	//  @return OperationResponseWithoutResult
+	ExportAlertLogForGlobalByVersionHeaderExecute(r DataExportAPIExportAlertLogForGlobalByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	ExportAlertLogForSiteByVersionHeader Export selected site alert logs V2
+
+	Export selected site alert logs. The request must carry the api-version header set to v2. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Site Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30309  -  Failed to back up the configurations.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param format The type of the exported file. 0: CSV, 1: xlsx.
+	@return DataExportAPIExportAlertLogForSiteByVersionHeaderRequest
+	*/
+	ExportAlertLogForSiteByVersionHeader(ctx context.Context, omadacId string, siteId string) DataExportAPIExportAlertLogForSiteByVersionHeaderRequest
+
+	// ExportAlertLogForSiteByVersionHeaderExecute executes the request
+	//  @return OperationResponseWithoutResult
+	ExportAlertLogForSiteByVersionHeaderExecute(r DataExportAPIExportAlertLogForSiteByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	ExportEventLogForGlobalByVersionHeader Export selected global event logs V2
+
+	Export selected global event logs. The request must carry the api-version header set to v2. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30309  -  Failed to back up the configurations.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@return DataExportAPIExportEventLogForGlobalByVersionHeaderRequest
+	*/
+	ExportEventLogForGlobalByVersionHeader(ctx context.Context, omadacId string) DataExportAPIExportEventLogForGlobalByVersionHeaderRequest
+
+	// ExportEventLogForGlobalByVersionHeaderExecute executes the request
+	//  @return OperationResponseWithoutResult
+	ExportEventLogForGlobalByVersionHeaderExecute(r DataExportAPIExportEventLogForGlobalByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	ExportEventLogForSiteByVersionHeader Export selected site event logs V2
+
+	Export selected site event logs. The request must carry the api-version header set to v2. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Site Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30309  -  Failed to back up the configurations.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return DataExportAPIExportEventLogForSiteByVersionHeaderRequest
+	*/
+	ExportEventLogForSiteByVersionHeader(ctx context.Context, omadacId string, siteId string) DataExportAPIExportEventLogForSiteByVersionHeaderRequest
+
+	// ExportEventLogForSiteByVersionHeaderExecute executes the request
+	//  @return OperationResponseWithoutResult
+	ExportEventLogForSiteByVersionHeaderExecute(r DataExportAPIExportEventLogForSiteByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	ExportSiteRogueApZipFile Export site Rogue AP scan results
+
+	Export site Rogue AP scan results. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Page View Only<br/>Site Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30309  -  Failed to back up the configurations.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param format File format. 0: CSV, 1: XLSX
 	@return DataExportAPIExportSiteRogueApZipFileRequest
 	*/
 	ExportSiteRogueApZipFile(ctx context.Context, omadacId string, siteId string, format string) DataExportAPIExportSiteRogueApZipFileRequest
@@ -43,26 +105,576 @@ type DataExportAPI interface {
 // DataExportAPIService DataExportAPI service
 type DataExportAPIService service
 
+type DataExportAPIExportAlertLogForGlobalByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService DataExportAPI
+	omadacId string
+	apiVersion *string
+	exportEventLogListVO *ExportEventLogListVO
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r DataExportAPIExportAlertLogForGlobalByVersionHeaderRequest) ApiVersion(apiVersion string) DataExportAPIExportAlertLogForGlobalByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r DataExportAPIExportAlertLogForGlobalByVersionHeaderRequest) ExportEventLogListVO(exportEventLogListVO ExportEventLogListVO) DataExportAPIExportAlertLogForGlobalByVersionHeaderRequest {
+	r.exportEventLogListVO = &exportEventLogListVO
+	return r
+}
+
+func (r DataExportAPIExportAlertLogForGlobalByVersionHeaderRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.ExportAlertLogForGlobalByVersionHeaderExecute(r)
+}
+
+/*
+ExportAlertLogForGlobalByVersionHeader Export selected global alert logs V2
+
+Export selected global alert logs. The request must carry the api-version header set to v2. This interface is unavailable on [CBC, Windows software controllers] and is available on other controller models. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30309  -  Failed to back up the configurations.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @return DataExportAPIExportAlertLogForGlobalByVersionHeaderRequest
+*/
+func (a *DataExportAPIService) ExportAlertLogForGlobalByVersionHeader(ctx context.Context, omadacId string) DataExportAPIExportAlertLogForGlobalByVersionHeaderRequest {
+	return DataExportAPIExportAlertLogForGlobalByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *DataExportAPIService) ExportAlertLogForGlobalByVersionHeaderExecute(r DataExportAPIExportAlertLogForGlobalByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DataExportAPIService.ExportAlertLogForGlobalByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/files/alert/logs/export"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+	if r.exportEventLogListVO == nil {
+		return localVarReturnValue, nil, reportError("exportEventLogListVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	// body params
+	localVarPostBody = r.exportEventLogListVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type DataExportAPIExportAlertLogForSiteByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService DataExportAPI
+	omadacId string
+	siteId string
+	apiVersion *string
+	exportEventLogListVO *ExportEventLogListVO
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r DataExportAPIExportAlertLogForSiteByVersionHeaderRequest) ApiVersion(apiVersion string) DataExportAPIExportAlertLogForSiteByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r DataExportAPIExportAlertLogForSiteByVersionHeaderRequest) ExportEventLogListVO(exportEventLogListVO ExportEventLogListVO) DataExportAPIExportAlertLogForSiteByVersionHeaderRequest {
+	r.exportEventLogListVO = &exportEventLogListVO
+	return r
+}
+
+func (r DataExportAPIExportAlertLogForSiteByVersionHeaderRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.ExportAlertLogForSiteByVersionHeaderExecute(r)
+}
+
+/*
+ExportAlertLogForSiteByVersionHeader Export selected site alert logs V2
+
+Export selected site alert logs. The request must carry the api-version header set to v2. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Site Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30309  -  Failed to back up the configurations.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return DataExportAPIExportAlertLogForSiteByVersionHeaderRequest
+*/
+func (a *DataExportAPIService) ExportAlertLogForSiteByVersionHeader(ctx context.Context, omadacId string, siteId string) DataExportAPIExportAlertLogForSiteByVersionHeaderRequest {
+	return DataExportAPIExportAlertLogForSiteByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *DataExportAPIService) ExportAlertLogForSiteByVersionHeaderExecute(r DataExportAPIExportAlertLogForSiteByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DataExportAPIService.ExportAlertLogForSiteByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/files/sites/{siteId}/alert/logs/export"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+	if r.exportEventLogListVO == nil {
+		return localVarReturnValue, nil, reportError("exportEventLogListVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	// body params
+	localVarPostBody = r.exportEventLogListVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type DataExportAPIExportEventLogForGlobalByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService DataExportAPI
+	omadacId string
+	apiVersion *string
+	exportEventLogListVO *ExportEventLogListVO
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r DataExportAPIExportEventLogForGlobalByVersionHeaderRequest) ApiVersion(apiVersion string) DataExportAPIExportEventLogForGlobalByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r DataExportAPIExportEventLogForGlobalByVersionHeaderRequest) ExportEventLogListVO(exportEventLogListVO ExportEventLogListVO) DataExportAPIExportEventLogForGlobalByVersionHeaderRequest {
+	r.exportEventLogListVO = &exportEventLogListVO
+	return r
+}
+
+func (r DataExportAPIExportEventLogForGlobalByVersionHeaderRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.ExportEventLogForGlobalByVersionHeaderExecute(r)
+}
+
+/*
+ExportEventLogForGlobalByVersionHeader Export selected global event logs V2
+
+Export selected global event logs. The request must carry the api-version header set to v2. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Global Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30309  -  Failed to back up the configurations.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @return DataExportAPIExportEventLogForGlobalByVersionHeaderRequest
+*/
+func (a *DataExportAPIService) ExportEventLogForGlobalByVersionHeader(ctx context.Context, omadacId string) DataExportAPIExportEventLogForGlobalByVersionHeaderRequest {
+	return DataExportAPIExportEventLogForGlobalByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *DataExportAPIService) ExportEventLogForGlobalByVersionHeaderExecute(r DataExportAPIExportEventLogForGlobalByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DataExportAPIService.ExportEventLogForGlobalByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/files/event/logs/export"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+	if r.exportEventLogListVO == nil {
+		return localVarReturnValue, nil, reportError("exportEventLogListVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	// body params
+	localVarPostBody = r.exportEventLogListVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type DataExportAPIExportEventLogForSiteByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService DataExportAPI
+	omadacId string
+	siteId string
+	apiVersion *string
+	exportEventLogListVO *ExportEventLogListVO
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r DataExportAPIExportEventLogForSiteByVersionHeaderRequest) ApiVersion(apiVersion string) DataExportAPIExportEventLogForSiteByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r DataExportAPIExportEventLogForSiteByVersionHeaderRequest) ExportEventLogListVO(exportEventLogListVO ExportEventLogListVO) DataExportAPIExportEventLogForSiteByVersionHeaderRequest {
+	r.exportEventLogListVO = &exportEventLogListVO
+	return r
+}
+
+func (r DataExportAPIExportEventLogForSiteByVersionHeaderRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.ExportEventLogForSiteByVersionHeaderExecute(r)
+}
+
+/*
+ExportEventLogForSiteByVersionHeader Export selected site event logs V2
+
+Export selected site event logs. The request must carry the api-version header set to v2. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Site Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30309  -  Failed to back up the configurations.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return DataExportAPIExportEventLogForSiteByVersionHeaderRequest
+*/
+func (a *DataExportAPIService) ExportEventLogForSiteByVersionHeader(ctx context.Context, omadacId string, siteId string) DataExportAPIExportEventLogForSiteByVersionHeaderRequest {
+	return DataExportAPIExportEventLogForSiteByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *DataExportAPIService) ExportEventLogForSiteByVersionHeaderExecute(r DataExportAPIExportEventLogForSiteByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DataExportAPIService.ExportEventLogForSiteByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/files/sites/{siteId}/event/logs/export"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+	if r.exportEventLogListVO == nil {
+		return localVarReturnValue, nil, reportError("exportEventLogListVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	// body params
+	localVarPostBody = r.exportEventLogListVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type DataExportAPIExportSiteRogueApZipFileRequest struct {
 	ctx context.Context
 	ApiService DataExportAPI
 	omadacId string
 	siteId string
 	format string
-	page *int32
-	pageSize *int32
-}
-
-// Start page number. Start from 1.
-func (r DataExportAPIExportSiteRogueApZipFileRequest) Page(page int32) DataExportAPIExportSiteRogueApZipFileRequest {
-	r.page = &page
-	return r
-}
-
-// Number of entries per page. It should be within the range of 1–1000.
-func (r DataExportAPIExportSiteRogueApZipFileRequest) PageSize(pageSize int32) DataExportAPIExportSiteRogueApZipFileRequest {
-	r.pageSize = &pageSize
-	return r
 }
 
 func (r DataExportAPIExportSiteRogueApZipFileRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
@@ -72,12 +684,12 @@ func (r DataExportAPIExportSiteRogueApZipFileRequest) Execute() (*OperationRespo
 /*
 ExportSiteRogueApZipFile Export site Rogue AP scan results
 
-Export site Rogue AP scan results.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only<br/>Site Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30309  -  Failed to back up the configurations.
+Export site Rogue AP scan results. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Page View Only<br/>Site Export Data Access<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30309  -  Failed to back up the configurations.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param format The type of the exported file. 0: CSV, 1: xlsx.
+ @param format File format. 0: CSV, 1: XLSX
  @return DataExportAPIExportSiteRogueApZipFileRequest
 */
 func (a *DataExportAPIService) ExportSiteRogueApZipFile(ctx context.Context, omadacId string, siteId string, format string) DataExportAPIExportSiteRogueApZipFileRequest {
@@ -113,15 +725,7 @@ func (a *DataExportAPIService) ExportSiteRogueApZipFileExecute(r DataExportAPIEx
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 

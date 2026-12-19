@@ -4,12 +4,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Access** | Pointer to [**Access**](Access.md) |  | [optional] 
+**Access** | Pointer to [**Access**](Access.md) | SMS command access control configuration. | [optional] 
 **AccessEnable** | **bool** | Whether to enable the allow list of the above functions, and only allow users in the list to interact with the device. | 
-**Reboot** | Pointer to [**Reboot**](Reboot.md) |  | [optional] 
+**Reboot** | Pointer to [**Reboot**](Reboot.md) | SMS reboot command configuration. | [optional] 
 **RebootEnable** | **bool** | Whether to enable the control of device restart via SMS. | 
-**Resource** | Pointer to **int32** | The SMS router command setting creation resource, such as: 0: new created, 1: from template, 2: override. | [optional] 
-**Status** | Pointer to [**Status**](Status.md) |  | [optional] 
+**Resource** | Pointer to **int32** | The SMS router command setting creation resource should be a value as follows: 0: new created, 1: from template, 2: override. | [optional] 
+**Status** | Pointer to [**Status**](Status.md) | SMS status query command configuration. | [optional] 
 **StatusEnable** | **bool** | Whether to enable Viewing device-related information and WAN port-related information via SMS. | 
 
 ## Methods

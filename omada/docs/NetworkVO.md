@@ -4,7 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**NetworkId** | Pointer to **string** | The id for the network. | [optional] 
+**Id** | Pointer to **string** | The id for the network. | [optional] 
+**NetworkId** | Pointer to **string** | kept for backward compatibility and equivalent to id. This field will be removed in a future release; use id instead | [optional] 
 **NetworkName** | Pointer to **string** | The name of the network. | [optional] 
 **Vlan** | Pointer to **int32** | The vlan of one network that multicast config used. | [optional] 
 **VlanType** | Pointer to **int32** | 0:Single, 1:Multiple(Bridge Vlan) | [optional] 
@@ -27,6 +28,31 @@ will change when the set of required properties is changed
 NewNetworkVOWithDefaults instantiates a new NetworkVO object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetId
+
+`func (o *NetworkVO) GetId() string`
+
+GetId returns the Id field if non-nil, zero value otherwise.
+
+### GetIdOk
+
+`func (o *NetworkVO) GetIdOk() (*string, bool)`
+
+GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetId
+
+`func (o *NetworkVO) SetId(v string)`
+
+SetId sets Id field to given value.
+
+### HasId
+
+`func (o *NetworkVO) HasId() bool`
+
+HasId returns a boolean if a field has been set.
 
 ### GetNetworkId
 

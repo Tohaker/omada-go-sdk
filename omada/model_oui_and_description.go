@@ -19,12 +19,14 @@ import (
 // checks if the OUIAndDescription type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OUIAndDescription{}
 
-// OUIAndDescription OUI and description
+// OUIAndDescription struct for OUIAndDescription
 type OUIAndDescription struct {
 	// The description of OUI should contain 1 to 128 characters., could be empty
 	Description *string `json:"description,omitempty"`
 	// Organizationally unique identifier, should be upper MAC
 	Oui string `json:"oui"`
+	// The Length of oui
+	OuiType *int32 `json:"ouiType,omitempty"`
 }
 
 type _OUIAndDescription OUIAndDescription
@@ -103,6 +105,38 @@ func (o *OUIAndDescription) SetOui(v string) {
 	o.Oui = v
 }
 
+// GetOuiType returns the OuiType field value if set, zero value otherwise.
+func (o *OUIAndDescription) GetOuiType() int32 {
+	if o == nil || IsNil(o.OuiType) {
+		var ret int32
+		return ret
+	}
+	return *o.OuiType
+}
+
+// GetOuiTypeOk returns a tuple with the OuiType field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OUIAndDescription) GetOuiTypeOk() (*int32, bool) {
+	if o == nil || IsNil(o.OuiType) {
+		return nil, false
+	}
+	return o.OuiType, true
+}
+
+// HasOuiType returns a boolean if a field has been set.
+func (o *OUIAndDescription) HasOuiType() bool {
+	if o != nil && !IsNil(o.OuiType) {
+		return true
+	}
+
+	return false
+}
+
+// SetOuiType gets a reference to the given int32 and assigns it to the OuiType field.
+func (o *OUIAndDescription) SetOuiType(v int32) {
+	o.OuiType = &v
+}
+
 func (o OUIAndDescription) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -117,6 +151,9 @@ func (o OUIAndDescription) ToMap() (map[string]interface{}, error) {
 		toSerialize["description"] = o.Description
 	}
 	toSerialize["oui"] = o.Oui
+	if !IsNil(o.OuiType) {
+		toSerialize["ouiType"] = o.OuiType
+	}
 	return toSerialize, nil
 }
 

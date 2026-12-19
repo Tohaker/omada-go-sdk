@@ -23,6 +23,7 @@ var _ MappedNullable = &HotspotRadiusSetting{}
 type HotspotRadiusSetting struct {
 	// RADIUS auth mode, should be a value as follows: 1: PAP; 2: CHAP
 	AuthMode int32 `json:"authMode"`
+	// RADIUS auth timeout setting.
 	AuthTimeout AuthTimeoutSetting `json:"authTimeout"`
 	// Whether to support disconnect messages.
 	DisconnectReq *bool `json:"disconnectReq,omitempty"`

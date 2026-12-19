@@ -25,8 +25,9 @@ type DhcpReservationFilterVO struct {
 	NetId *string `json:"netId,omitempty"`
 	// Search Key
 	SearchKey *string `json:"searchKey,omitempty"`
+	// Selected Macs
 	SelectMacs BatchSelectMacsVO `json:"selectMacs"`
-	// Sort Direction. The keys that can be sorted are:mac, ip, net_name, description, status, clientName, name, value is asc or desc
+	// Sort rules for the DHCP reservation list. The map key is a sortable field name (mac, ip, net_name, description, status, clientName, or name), and the map value is the sort direction (asc or desc).
 	SortMap *map[string]string `json:"sortMap,omitempty"`
 	// Device types for which IP is reserved
 	Type *string `json:"type,omitempty"`

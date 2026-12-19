@@ -17,7 +17,7 @@ import (
 // checks if the OswQosRuleDeviceVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswQosRuleDeviceVO{}
 
-// OswQosRuleDeviceVO List of switch devices to which QoS rule are bound, only for bindType 1
+// OswQosRuleDeviceVO struct for OswQosRuleDeviceVO
 type OswQosRuleDeviceVO struct {
 	// The selected lag ID list.
 	LagList []int32 `json:"lagList,omitempty"`

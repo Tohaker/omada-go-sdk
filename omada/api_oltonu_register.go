@@ -25,41 +25,47 @@ type OLTONURegisterAPI interface {
 	/*
 	AddAuthenticationConfig Create authentication config
 
-	Create authentication config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	Deprecated add path; use the authentications collection endpoint.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
 	@return OLTONURegisterAPIAddAuthenticationConfigRequest
+
+	Deprecated
 	*/
 	AddAuthenticationConfig(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTONURegisterAPIAddAuthenticationConfigRequest
 
 	// AddAuthenticationConfigExecute executes the request
 	//  @return OperationResponseDeviceResponseBodyVoid
+	// Deprecated
 	AddAuthenticationConfigExecute(r OLTONURegisterAPIAddAuthenticationConfigRequest) (*OperationResponseDeviceResponseBodyVoid, *http.Response, error)
 
 	/*
 	AddOnuAutoAuthenticationRuleConfig Create ONU auto authentication rule
 
-	Create ONU auto authentication rule<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	Deprecated add path; use the rules collection endpoint.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
 	@return OLTONURegisterAPIAddOnuAutoAuthenticationRuleConfigRequest
+
+	Deprecated
 	*/
 	AddOnuAutoAuthenticationRuleConfig(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTONURegisterAPIAddOnuAutoAuthenticationRuleConfigRequest
 
 	// AddOnuAutoAuthenticationRuleConfigExecute executes the request
 	//  @return OperationResponseDeviceResponseBodyVoid
+	// Deprecated
 	AddOnuAutoAuthenticationRuleConfigExecute(r OLTONURegisterAPIAddOnuAutoAuthenticationRuleConfigRequest) (*OperationResponseDeviceResponseBodyVoid, *http.Response, error)
 
 	/*
 	AuthOnu Authenticate ONU
 
-	Authenticate ONU<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	Authenticate ONU<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -74,9 +80,43 @@ type OLTONURegisterAPI interface {
 	AuthOnuExecute(r OLTONURegisterAPIAuthOnuRequest) (*OperationResponseDeviceResponseBodyVoid, *http.Response, error)
 
 	/*
+	BatchDeleteAutoAuthenticationRules Batch delete ONU auto authentication rules
+
+	Batch delete existing ONU auto authentication rules.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+	@return OLTONURegisterAPIBatchDeleteAutoAuthenticationRulesRequest
+	*/
+	BatchDeleteAutoAuthenticationRules(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTONURegisterAPIBatchDeleteAutoAuthenticationRulesRequest
+
+	// BatchDeleteAutoAuthenticationRulesExecute executes the request
+	//  @return OperationResponseDeviceResponseBodyVoid
+	BatchDeleteAutoAuthenticationRulesExecute(r OLTONURegisterAPIBatchDeleteAutoAuthenticationRulesRequest) (*OperationResponseDeviceResponseBodyVoid, *http.Response, error)
+
+	/*
+	BatchDeleteOnuRegisterAuthentications Batch delete existing authentication config
+
+	Batch delete existing authentication config<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+	@return OLTONURegisterAPIBatchDeleteOnuRegisterAuthenticationsRequest
+	*/
+	BatchDeleteOnuRegisterAuthentications(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTONURegisterAPIBatchDeleteOnuRegisterAuthenticationsRequest
+
+	// BatchDeleteOnuRegisterAuthenticationsExecute executes the request
+	//  @return OperationResponseDeviceResponseBodyVoid
+	BatchDeleteOnuRegisterAuthenticationsExecute(r OLTONURegisterAPIBatchDeleteOnuRegisterAuthenticationsRequest) (*OperationResponseDeviceResponseBodyVoid, *http.Response, error)
+
+	/*
 	ClearOnuAutofindConfig Batch delete existing ONU auto find config
 
-	Batch delete existing ONU auto find config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	Batch delete existing ONU auto find config<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -91,43 +131,83 @@ type OLTONURegisterAPI interface {
 	ClearOnuAutofindConfigExecute(r OLTONURegisterAPIClearOnuAutofindConfigRequest) (*OperationResponseDeviceResponseBodyVoid, *http.Response, error)
 
 	/*
+	CreateAuthentications Create authentication config
+
+	Create authentication config. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+	@return OLTONURegisterAPICreateAuthenticationsRequest
+	*/
+	CreateAuthentications(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTONURegisterAPICreateAuthenticationsRequest
+
+	// CreateAuthenticationsExecute executes the request
+	//  @return OperationResponseDeviceResponseBodyVoid
+	CreateAuthenticationsExecute(r OLTONURegisterAPICreateAuthenticationsRequest) (*OperationResponseDeviceResponseBodyVoid, *http.Response, error)
+
+	/*
+	CreateRules Create ONU auto authentication rule
+
+	Create ONU auto authentication rule. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+	@return OLTONURegisterAPICreateRulesRequest
+	*/
+	CreateRules(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTONURegisterAPICreateRulesRequest
+
+	// CreateRulesExecute executes the request
+	//  @return OperationResponseDeviceResponseBodyVoid
+	CreateRulesExecute(r OLTONURegisterAPICreateRulesRequest) (*OperationResponseDeviceResponseBodyVoid, *http.Response, error)
+
+	/*
 	DeleteAuthenticationConfig Batch delete existing authentication config
 
-	Batch delete existing authentication config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	Deprecated delete path; use the batch-delete endpoint.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
 	@return OLTONURegisterAPIDeleteAuthenticationConfigRequest
+
+	Deprecated
 	*/
 	DeleteAuthenticationConfig(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTONURegisterAPIDeleteAuthenticationConfigRequest
 
 	// DeleteAuthenticationConfigExecute executes the request
 	//  @return OperationResponseDeviceResponseBodyVoid
+	// Deprecated
 	DeleteAuthenticationConfigExecute(r OLTONURegisterAPIDeleteAuthenticationConfigRequest) (*OperationResponseDeviceResponseBodyVoid, *http.Response, error)
 
 	/*
 	DeleteOnuAutoAuthenticationRuleConfig Delete an existing ONU auto authentication rule
 
-	Delete an existing ONU auto authentication rule<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	Deprecated delete path; use the batch-delete endpoint.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
 	@return OLTONURegisterAPIDeleteOnuAutoAuthenticationRuleConfigRequest
+
+	Deprecated
 	*/
 	DeleteOnuAutoAuthenticationRuleConfig(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTONURegisterAPIDeleteOnuAutoAuthenticationRuleConfigRequest
 
 	// DeleteOnuAutoAuthenticationRuleConfigExecute executes the request
 	//  @return OperationResponseDeviceResponseBodyVoid
+	// Deprecated
 	DeleteOnuAutoAuthenticationRuleConfigExecute(r OLTONURegisterAPIDeleteOnuAutoAuthenticationRuleConfigRequest) (*OperationResponseDeviceResponseBodyVoid, *http.Response, error)
 
 	/*
 	EditAuthenticationConfig Modify an existing authentication config
 
-	Modify an existing authentication config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	Modify an existing authentication config<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -144,7 +224,7 @@ type OLTONURegisterAPI interface {
 	/*
 	EditOnuAdminStatus Modify an existing ONU admin status
 
-	Modify an existing ONU admin status<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	Modify an existing ONU admin status<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -161,7 +241,7 @@ type OLTONURegisterAPI interface {
 	/*
 	EditOnuAutoAuthenticationConfig Modify an existing ONU auto authentication config
 
-	Modify an existing ONU auto authentication config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	Modify an existing ONU auto authentication config<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -178,7 +258,7 @@ type OLTONURegisterAPI interface {
 	/*
 	EditOnuAutoAuthenticationRuleConfig Modify an existing ONU auto authentication rule
 
-	Modify an existing ONU auto authentication rule<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	Modify an existing ONU auto authentication rule<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -193,9 +273,9 @@ type OLTONURegisterAPI interface {
 	EditOnuAutoAuthenticationRuleConfigExecute(r OLTONURegisterAPIEditOnuAutoAuthenticationRuleConfigRequest) (*OperationResponseDeviceResponseBodyVoid, *http.Response, error)
 
 	/*
-	EditOnuPonAutoAuthenticationConfig Modify an existing ONU pon auto authentication config
+	EditOnuPonAutoAuthenticationConfig Modify an existing ONU PON auto authentication config
 
-	Modify an existing ONU pon auto authentication config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	Modify an existing ONU PON auto authentication config<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -212,7 +292,7 @@ type OLTONURegisterAPI interface {
 	/*
 	EditOnuRegisterAutofindConfig Modify an existing ONU register auto find config
 
-	Modify an existing ONU register auto find config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	Modify an existing ONU register auto find config<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -229,7 +309,7 @@ type OLTONURegisterAPI interface {
 	/*
 	GetAuthenticationConfigList Get authentication config list
 
-	Get authentication config list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45013  -  Pon port does not exist.
+	Get authentication config list<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.<br/>-45013  -  Pon port does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -246,7 +326,7 @@ type OLTONURegisterAPI interface {
 	/*
 	GetAuthenticationConfigPage Get authentication config page
 
-	Get authentication config page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45013  -  Pon port does not exist.
+	Get authentication config page<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.<br/>-45013  -  Pon port does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -263,24 +343,44 @@ type OLTONURegisterAPI interface {
 	/*
 	GetOnuAutoAuthenticationConfig Get ONU auto authentication config
 
-	Get ONU auto authentication config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	Deprecated get-suffix path; use the global configs endpoint.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
 	@return OLTONURegisterAPIGetOnuAutoAuthenticationConfigRequest
+
+	Deprecated
 	*/
 	GetOnuAutoAuthenticationConfig(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTONURegisterAPIGetOnuAutoAuthenticationConfigRequest
 
 	// GetOnuAutoAuthenticationConfigExecute executes the request
 	//  @return OperationResponseAutoAuthenticationConfigDTO
+	// Deprecated
 	GetOnuAutoAuthenticationConfigExecute(r OLTONURegisterAPIGetOnuAutoAuthenticationConfigRequest) (*OperationResponseAutoAuthenticationConfigDTO, *http.Response, error)
+
+	/*
+	GetOnuAutoAuthenticationConfigNew Get ONU auto authentication config
+
+	Get ONU auto authentication config<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+	@return OLTONURegisterAPIGetOnuAutoAuthenticationConfigNewRequest
+	*/
+	GetOnuAutoAuthenticationConfigNew(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTONURegisterAPIGetOnuAutoAuthenticationConfigNewRequest
+
+	// GetOnuAutoAuthenticationConfigNewExecute executes the request
+	//  @return OperationResponseAutoAuthenticationConfigDTO
+	GetOnuAutoAuthenticationConfigNewExecute(r OLTONURegisterAPIGetOnuAutoAuthenticationConfigNewRequest) (*OperationResponseAutoAuthenticationConfigDTO, *http.Response, error)
 
 	/*
 	GetOnuAutoAuthenticationRuleConfigList Get ONU auto authentication rule list
 
-	Get ONU auto authentication rule list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45013  -  Pon port does not exist.
+	Get ONU auto authentication rule list<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.<br/>-45013  -  Pon port does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -297,7 +397,7 @@ type OLTONURegisterAPI interface {
 	/*
 	GetOnuAutoAuthenticationRuleConfigPage Get ONU auto authentication rule page
 
-	Get ONU auto authentication rule page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45013  -  Pon port does not exist.
+	Get ONU auto authentication rule page<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.<br/>-45013  -  Pon port does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -314,7 +414,7 @@ type OLTONURegisterAPI interface {
 	/*
 	GetOnuAutofindConfigList Get ONU auto find config list
 
-	Get ONU auto find config list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	Get ONU auto find config list<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -329,9 +429,9 @@ type OLTONURegisterAPI interface {
 	GetOnuAutofindConfigListExecute(r OLTONURegisterAPIGetOnuAutofindConfigListRequest) (*OperationResponseListOnuAutofindConfigDTO, *http.Response, error)
 
 	/*
-	GetOnuAutofindConfigPage get ONU auto find config page
+	GetOnuAutofindConfigPage Get ONU auto find config page
 
-	get ONU auto find config page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	Get ONU auto find config page<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -348,36 +448,76 @@ type OLTONURegisterAPI interface {
 	/*
 	GetOnuPonAutoAuthenticationConfig Get ONU pon auto authentication config
 
-	Get ONU pon auto authentication config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45013  -  Pon port does not exist.
+	Get ONU pon auto authentication config<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.<br/>-45013  -  Pon port does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
 	@return OLTONURegisterAPIGetOnuPonAutoAuthenticationConfigRequest
+
+	Deprecated
 	*/
 	GetOnuPonAutoAuthenticationConfig(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTONURegisterAPIGetOnuPonAutoAuthenticationConfigRequest
 
 	// GetOnuPonAutoAuthenticationConfigExecute executes the request
 	//  @return OperationResponsePonAutoAuthenticationConfigDTO
+	// Deprecated
 	GetOnuPonAutoAuthenticationConfigExecute(r OLTONURegisterAPIGetOnuPonAutoAuthenticationConfigRequest) (*OperationResponsePonAutoAuthenticationConfigDTO, *http.Response, error)
 
 	/*
 	GetOnuRegisterAutofindConfig Get ONU register auto find config
 
-	Get ONU register auto find config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	Deprecated get-suffix path; use the autofind configs endpoint.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
 	@return OLTONURegisterAPIGetOnuRegisterAutofindConfigRequest
+
+	Deprecated
 	*/
 	GetOnuRegisterAutofindConfig(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTONURegisterAPIGetOnuRegisterAutofindConfigRequest
 
 	// GetOnuRegisterAutofindConfigExecute executes the request
 	//  @return OperationResponseAutofindConfigDTO
+	// Deprecated
 	GetOnuRegisterAutofindConfigExecute(r OLTONURegisterAPIGetOnuRegisterAutofindConfigRequest) (*OperationResponseAutofindConfigDTO, *http.Response, error)
+
+	/*
+	GetOnuRegisterAutofindConfigNew Get ONU register auto find config
+
+	Get ONU register auto find config<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+	@return OLTONURegisterAPIGetOnuRegisterAutofindConfigNewRequest
+	*/
+	GetOnuRegisterAutofindConfigNew(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTONURegisterAPIGetOnuRegisterAutofindConfigNewRequest
+
+	// GetOnuRegisterAutofindConfigNewExecute executes the request
+	//  @return OperationResponseAutofindConfigDTO
+	GetOnuRegisterAutofindConfigNewExecute(r OLTONURegisterAPIGetOnuRegisterAutofindConfigNewRequest) (*OperationResponseAutofindConfigDTO, *http.Response, error)
+
+	/*
+	GetPortConfigs Get ONU PON auto authentication config
+
+	Get ONU PON auto authentication config<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.<br/>-45013  -  Pon port does not exist.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+	@return OLTONURegisterAPIGetPortConfigsRequest
+	*/
+	GetPortConfigs(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTONURegisterAPIGetPortConfigsRequest
+
+	// GetPortConfigsExecute executes the request
+	//  @return OperationResponsePonAutoAuthenticationConfigDTO
+	GetPortConfigsExecute(r OLTONURegisterAPIGetPortConfigsRequest) (*OperationResponsePonAutoAuthenticationConfigDTO, *http.Response, error)
 }
 
 // OLTONURegisterAPIService OLTONURegisterAPI service
@@ -404,13 +544,15 @@ func (r OLTONURegisterAPIAddAuthenticationConfigRequest) Execute() (*OperationRe
 /*
 AddAuthenticationConfig Create authentication config
 
-Create authentication config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+Deprecated add path; use the authentications collection endpoint.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
  @return OLTONURegisterAPIAddAuthenticationConfigRequest
+
+Deprecated
 */
 func (a *OLTONURegisterAPIService) AddAuthenticationConfig(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTONURegisterAPIAddAuthenticationConfigRequest {
 	return OLTONURegisterAPIAddAuthenticationConfigRequest{
@@ -424,6 +566,7 @@ func (a *OLTONURegisterAPIService) AddAuthenticationConfig(ctx context.Context, 
 
 // Execute executes the request
 //  @return OperationResponseDeviceResponseBodyVoid
+// Deprecated
 func (a *OLTONURegisterAPIService) AddAuthenticationConfigExecute(r OLTONURegisterAPIAddAuthenticationConfigRequest) (*OperationResponseDeviceResponseBodyVoid, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -540,13 +683,15 @@ func (r OLTONURegisterAPIAddOnuAutoAuthenticationRuleConfigRequest) Execute() (*
 /*
 AddOnuAutoAuthenticationRuleConfig Create ONU auto authentication rule
 
-Create ONU auto authentication rule<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+Deprecated add path; use the rules collection endpoint.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
  @return OLTONURegisterAPIAddOnuAutoAuthenticationRuleConfigRequest
+
+Deprecated
 */
 func (a *OLTONURegisterAPIService) AddOnuAutoAuthenticationRuleConfig(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTONURegisterAPIAddOnuAutoAuthenticationRuleConfigRequest {
 	return OLTONURegisterAPIAddOnuAutoAuthenticationRuleConfigRequest{
@@ -560,6 +705,7 @@ func (a *OLTONURegisterAPIService) AddOnuAutoAuthenticationRuleConfig(ctx contex
 
 // Execute executes the request
 //  @return OperationResponseDeviceResponseBodyVoid
+// Deprecated
 func (a *OLTONURegisterAPIService) AddOnuAutoAuthenticationRuleConfigExecute(r OLTONURegisterAPIAddOnuAutoAuthenticationRuleConfigRequest) (*OperationResponseDeviceResponseBodyVoid, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -676,7 +822,7 @@ func (r OLTONURegisterAPIAuthOnuRequest) Execute() (*OperationResponseDeviceResp
 /*
 AuthOnu Authenticate ONU
 
-Authenticate ONU<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+Authenticate ONU<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -791,6 +937,278 @@ func (a *OLTONURegisterAPIService) AuthOnuExecute(r OLTONURegisterAPIAuthOnuRequ
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type OLTONURegisterAPIBatchDeleteAutoAuthenticationRulesRequest struct {
+	ctx context.Context
+	ApiService OLTONURegisterAPI
+	omadacId string
+	siteId string
+	deviceMac string
+	ponAutoAuthenticationRuleConfigDeleteDTO *PonAutoAuthenticationRuleConfigDeleteDTO
+}
+
+func (r OLTONURegisterAPIBatchDeleteAutoAuthenticationRulesRequest) PonAutoAuthenticationRuleConfigDeleteDTO(ponAutoAuthenticationRuleConfigDeleteDTO PonAutoAuthenticationRuleConfigDeleteDTO) OLTONURegisterAPIBatchDeleteAutoAuthenticationRulesRequest {
+	r.ponAutoAuthenticationRuleConfigDeleteDTO = &ponAutoAuthenticationRuleConfigDeleteDTO
+	return r
+}
+
+func (r OLTONURegisterAPIBatchDeleteAutoAuthenticationRulesRequest) Execute() (*OperationResponseDeviceResponseBodyVoid, *http.Response, error) {
+	return r.ApiService.BatchDeleteAutoAuthenticationRulesExecute(r)
+}
+
+/*
+BatchDeleteAutoAuthenticationRules Batch delete ONU auto authentication rules
+
+Batch delete existing ONU auto authentication rules.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @return OLTONURegisterAPIBatchDeleteAutoAuthenticationRulesRequest
+*/
+func (a *OLTONURegisterAPIService) BatchDeleteAutoAuthenticationRules(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTONURegisterAPIBatchDeleteAutoAuthenticationRulesRequest {
+	return OLTONURegisterAPIBatchDeleteAutoAuthenticationRulesRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		deviceMac: deviceMac,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseDeviceResponseBodyVoid
+func (a *OLTONURegisterAPIService) BatchDeleteAutoAuthenticationRulesExecute(r OLTONURegisterAPIBatchDeleteAutoAuthenticationRulesRequest) (*OperationResponseDeviceResponseBodyVoid, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseDeviceResponseBodyVoid
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OLTONURegisterAPIService.BatchDeleteAutoAuthenticationRules")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/auto-authentication/rules/batch-delete"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"deviceMac"+"}", url.PathEscape(parameterValueToString(r.deviceMac, "deviceMac")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.ponAutoAuthenticationRuleConfigDeleteDTO == nil {
+		return localVarReturnValue, nil, reportError("ponAutoAuthenticationRuleConfigDeleteDTO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.ponAutoAuthenticationRuleConfigDeleteDTO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type OLTONURegisterAPIBatchDeleteOnuRegisterAuthenticationsRequest struct {
+	ctx context.Context
+	ApiService OLTONURegisterAPI
+	omadacId string
+	siteId string
+	deviceMac string
+	stringKeyListRequest *StringKeyListRequest
+}
+
+func (r OLTONURegisterAPIBatchDeleteOnuRegisterAuthenticationsRequest) StringKeyListRequest(stringKeyListRequest StringKeyListRequest) OLTONURegisterAPIBatchDeleteOnuRegisterAuthenticationsRequest {
+	r.stringKeyListRequest = &stringKeyListRequest
+	return r
+}
+
+func (r OLTONURegisterAPIBatchDeleteOnuRegisterAuthenticationsRequest) Execute() (*OperationResponseDeviceResponseBodyVoid, *http.Response, error) {
+	return r.ApiService.BatchDeleteOnuRegisterAuthenticationsExecute(r)
+}
+
+/*
+BatchDeleteOnuRegisterAuthentications Batch delete existing authentication config
+
+Batch delete existing authentication config<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @return OLTONURegisterAPIBatchDeleteOnuRegisterAuthenticationsRequest
+*/
+func (a *OLTONURegisterAPIService) BatchDeleteOnuRegisterAuthentications(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTONURegisterAPIBatchDeleteOnuRegisterAuthenticationsRequest {
+	return OLTONURegisterAPIBatchDeleteOnuRegisterAuthenticationsRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		deviceMac: deviceMac,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseDeviceResponseBodyVoid
+func (a *OLTONURegisterAPIService) BatchDeleteOnuRegisterAuthenticationsExecute(r OLTONURegisterAPIBatchDeleteOnuRegisterAuthenticationsRequest) (*OperationResponseDeviceResponseBodyVoid, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseDeviceResponseBodyVoid
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OLTONURegisterAPIService.BatchDeleteOnuRegisterAuthentications")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/authentications/batch-delete"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"deviceMac"+"}", url.PathEscape(parameterValueToString(r.deviceMac, "deviceMac")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.stringKeyListRequest == nil {
+		return localVarReturnValue, nil, reportError("stringKeyListRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.stringKeyListRequest
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type OLTONURegisterAPIClearOnuAutofindConfigRequest struct {
 	ctx context.Context
 	ApiService OLTONURegisterAPI
@@ -812,7 +1230,7 @@ func (r OLTONURegisterAPIClearOnuAutofindConfigRequest) Execute() (*OperationRes
 /*
 ClearOnuAutofindConfig Batch delete existing ONU auto find config
 
-Batch delete existing ONU auto find config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+Batch delete existing ONU auto find config<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -927,6 +1345,278 @@ func (a *OLTONURegisterAPIService) ClearOnuAutofindConfigExecute(r OLTONURegiste
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type OLTONURegisterAPICreateAuthenticationsRequest struct {
+	ctx context.Context
+	ApiService OLTONURegisterAPI
+	omadacId string
+	siteId string
+	deviceMac string
+	authenticationConfigAddDTO *AuthenticationConfigAddDTO
+}
+
+func (r OLTONURegisterAPICreateAuthenticationsRequest) AuthenticationConfigAddDTO(authenticationConfigAddDTO AuthenticationConfigAddDTO) OLTONURegisterAPICreateAuthenticationsRequest {
+	r.authenticationConfigAddDTO = &authenticationConfigAddDTO
+	return r
+}
+
+func (r OLTONURegisterAPICreateAuthenticationsRequest) Execute() (*OperationResponseDeviceResponseBodyVoid, *http.Response, error) {
+	return r.ApiService.CreateAuthenticationsExecute(r)
+}
+
+/*
+CreateAuthentications Create authentication config
+
+Create authentication config. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @return OLTONURegisterAPICreateAuthenticationsRequest
+*/
+func (a *OLTONURegisterAPIService) CreateAuthentications(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTONURegisterAPICreateAuthenticationsRequest {
+	return OLTONURegisterAPICreateAuthenticationsRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		deviceMac: deviceMac,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseDeviceResponseBodyVoid
+func (a *OLTONURegisterAPIService) CreateAuthenticationsExecute(r OLTONURegisterAPICreateAuthenticationsRequest) (*OperationResponseDeviceResponseBodyVoid, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseDeviceResponseBodyVoid
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OLTONURegisterAPIService.CreateAuthentications")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/authentications"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"deviceMac"+"}", url.PathEscape(parameterValueToString(r.deviceMac, "deviceMac")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.authenticationConfigAddDTO == nil {
+		return localVarReturnValue, nil, reportError("authenticationConfigAddDTO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.authenticationConfigAddDTO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type OLTONURegisterAPICreateRulesRequest struct {
+	ctx context.Context
+	ApiService OLTONURegisterAPI
+	omadacId string
+	siteId string
+	deviceMac string
+	ponAutoAuthenticationRuleConfigDTO *PonAutoAuthenticationRuleConfigDTO
+}
+
+func (r OLTONURegisterAPICreateRulesRequest) PonAutoAuthenticationRuleConfigDTO(ponAutoAuthenticationRuleConfigDTO PonAutoAuthenticationRuleConfigDTO) OLTONURegisterAPICreateRulesRequest {
+	r.ponAutoAuthenticationRuleConfigDTO = &ponAutoAuthenticationRuleConfigDTO
+	return r
+}
+
+func (r OLTONURegisterAPICreateRulesRequest) Execute() (*OperationResponseDeviceResponseBodyVoid, *http.Response, error) {
+	return r.ApiService.CreateRulesExecute(r)
+}
+
+/*
+CreateRules Create ONU auto authentication rule
+
+Create ONU auto authentication rule. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @return OLTONURegisterAPICreateRulesRequest
+*/
+func (a *OLTONURegisterAPIService) CreateRules(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTONURegisterAPICreateRulesRequest {
+	return OLTONURegisterAPICreateRulesRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		deviceMac: deviceMac,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseDeviceResponseBodyVoid
+func (a *OLTONURegisterAPIService) CreateRulesExecute(r OLTONURegisterAPICreateRulesRequest) (*OperationResponseDeviceResponseBodyVoid, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseDeviceResponseBodyVoid
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OLTONURegisterAPIService.CreateRules")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/auto-authentication/rules"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"deviceMac"+"}", url.PathEscape(parameterValueToString(r.deviceMac, "deviceMac")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.ponAutoAuthenticationRuleConfigDTO == nil {
+		return localVarReturnValue, nil, reportError("ponAutoAuthenticationRuleConfigDTO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.ponAutoAuthenticationRuleConfigDTO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type OLTONURegisterAPIDeleteAuthenticationConfigRequest struct {
 	ctx context.Context
 	ApiService OLTONURegisterAPI
@@ -948,13 +1638,15 @@ func (r OLTONURegisterAPIDeleteAuthenticationConfigRequest) Execute() (*Operatio
 /*
 DeleteAuthenticationConfig Batch delete existing authentication config
 
-Batch delete existing authentication config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+Deprecated delete path; use the batch-delete endpoint.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
  @return OLTONURegisterAPIDeleteAuthenticationConfigRequest
+
+Deprecated
 */
 func (a *OLTONURegisterAPIService) DeleteAuthenticationConfig(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTONURegisterAPIDeleteAuthenticationConfigRequest {
 	return OLTONURegisterAPIDeleteAuthenticationConfigRequest{
@@ -968,6 +1660,7 @@ func (a *OLTONURegisterAPIService) DeleteAuthenticationConfig(ctx context.Contex
 
 // Execute executes the request
 //  @return OperationResponseDeviceResponseBodyVoid
+// Deprecated
 func (a *OLTONURegisterAPIService) DeleteAuthenticationConfigExecute(r OLTONURegisterAPIDeleteAuthenticationConfigRequest) (*OperationResponseDeviceResponseBodyVoid, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -1084,13 +1777,15 @@ func (r OLTONURegisterAPIDeleteOnuAutoAuthenticationRuleConfigRequest) Execute()
 /*
 DeleteOnuAutoAuthenticationRuleConfig Delete an existing ONU auto authentication rule
 
-Delete an existing ONU auto authentication rule<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+Deprecated delete path; use the batch-delete endpoint.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
  @return OLTONURegisterAPIDeleteOnuAutoAuthenticationRuleConfigRequest
+
+Deprecated
 */
 func (a *OLTONURegisterAPIService) DeleteOnuAutoAuthenticationRuleConfig(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTONURegisterAPIDeleteOnuAutoAuthenticationRuleConfigRequest {
 	return OLTONURegisterAPIDeleteOnuAutoAuthenticationRuleConfigRequest{
@@ -1104,6 +1799,7 @@ func (a *OLTONURegisterAPIService) DeleteOnuAutoAuthenticationRuleConfig(ctx con
 
 // Execute executes the request
 //  @return OperationResponseDeviceResponseBodyVoid
+// Deprecated
 func (a *OLTONURegisterAPIService) DeleteOnuAutoAuthenticationRuleConfigExecute(r OLTONURegisterAPIDeleteOnuAutoAuthenticationRuleConfigRequest) (*OperationResponseDeviceResponseBodyVoid, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -1220,7 +1916,7 @@ func (r OLTONURegisterAPIEditAuthenticationConfigRequest) Execute() (*OperationR
 /*
 EditAuthenticationConfig Modify an existing authentication config
 
-Modify an existing authentication config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+Modify an existing authentication config<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1356,7 +2052,7 @@ func (r OLTONURegisterAPIEditOnuAdminStatusRequest) Execute() (*OperationRespons
 /*
 EditOnuAdminStatus Modify an existing ONU admin status
 
-Modify an existing ONU admin status<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+Modify an existing ONU admin status<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1492,7 +2188,7 @@ func (r OLTONURegisterAPIEditOnuAutoAuthenticationConfigRequest) Execute() (*Ope
 /*
 EditOnuAutoAuthenticationConfig Modify an existing ONU auto authentication config
 
-Modify an existing ONU auto authentication config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+Modify an existing ONU auto authentication config<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1628,7 +2324,7 @@ func (r OLTONURegisterAPIEditOnuAutoAuthenticationRuleConfigRequest) Execute() (
 /*
 EditOnuAutoAuthenticationRuleConfig Modify an existing ONU auto authentication rule
 
-Modify an existing ONU auto authentication rule<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+Modify an existing ONU auto authentication rule<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1762,9 +2458,9 @@ func (r OLTONURegisterAPIEditOnuPonAutoAuthenticationConfigRequest) Execute() (*
 }
 
 /*
-EditOnuPonAutoAuthenticationConfig Modify an existing ONU pon auto authentication config
+EditOnuPonAutoAuthenticationConfig Modify an existing ONU PON auto authentication config
 
-Modify an existing ONU pon auto authentication config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+Modify an existing ONU PON auto authentication config<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1900,7 +2596,7 @@ func (r OLTONURegisterAPIEditOnuRegisterAutofindConfigRequest) Execute() (*Opera
 /*
 EditOnuRegisterAutofindConfig Modify an existing ONU register auto find config
 
-Modify an existing ONU register auto find config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+Modify an existing ONU register auto find config<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2021,12 +2717,6 @@ type OLTONURegisterAPIGetAuthenticationConfigListRequest struct {
 	omadacId string
 	siteId string
 	deviceMac string
-	queryParam *OnuRegisterAuthenPageQueryRequestDTO
-}
-
-func (r OLTONURegisterAPIGetAuthenticationConfigListRequest) QueryParam(queryParam OnuRegisterAuthenPageQueryRequestDTO) OLTONURegisterAPIGetAuthenticationConfigListRequest {
-	r.queryParam = &queryParam
-	return r
 }
 
 func (r OLTONURegisterAPIGetAuthenticationConfigListRequest) Execute() (*OperationResponseListAuthenticationConfigDTO, *http.Response, error) {
@@ -2036,7 +2726,7 @@ func (r OLTONURegisterAPIGetAuthenticationConfigListRequest) Execute() (*Operati
 /*
 GetAuthenticationConfigList Get authentication config list
 
-Get authentication config list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45013  -  Pon port does not exist.
+Get authentication config list<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.<br/>-45013  -  Pon port does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2077,11 +2767,7 @@ func (a *OLTONURegisterAPIService) GetAuthenticationConfigListExecute(r OLTONURe
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.queryParam == nil {
-		return localVarReturnValue, nil, reportError("queryParam is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "queryParam", r.queryParam, "form", "")
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -2156,12 +2842,6 @@ type OLTONURegisterAPIGetAuthenticationConfigPageRequest struct {
 	omadacId string
 	siteId string
 	deviceMac string
-	queryParam *OnuRegisterAuthenPageQueryRequestDTO
-}
-
-func (r OLTONURegisterAPIGetAuthenticationConfigPageRequest) QueryParam(queryParam OnuRegisterAuthenPageQueryRequestDTO) OLTONURegisterAPIGetAuthenticationConfigPageRequest {
-	r.queryParam = &queryParam
-	return r
 }
 
 func (r OLTONURegisterAPIGetAuthenticationConfigPageRequest) Execute() (*OperationResponsePageResponseAuthenticationConfigDTO, *http.Response, error) {
@@ -2171,7 +2851,7 @@ func (r OLTONURegisterAPIGetAuthenticationConfigPageRequest) Execute() (*Operati
 /*
 GetAuthenticationConfigPage Get authentication config page
 
-Get authentication config page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45013  -  Pon port does not exist.
+Get authentication config page<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.<br/>-45013  -  Pon port does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2212,11 +2892,7 @@ func (a *OLTONURegisterAPIService) GetAuthenticationConfigPageExecute(r OLTONURe
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.queryParam == nil {
-		return localVarReturnValue, nil, reportError("queryParam is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "queryParam", r.queryParam, "form", "")
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -2300,13 +2976,15 @@ func (r OLTONURegisterAPIGetOnuAutoAuthenticationConfigRequest) Execute() (*Oper
 /*
 GetOnuAutoAuthenticationConfig Get ONU auto authentication config
 
-Get ONU auto authentication config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+Deprecated get-suffix path; use the global configs endpoint.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
  @return OLTONURegisterAPIGetOnuAutoAuthenticationConfigRequest
+
+Deprecated
 */
 func (a *OLTONURegisterAPIService) GetOnuAutoAuthenticationConfig(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTONURegisterAPIGetOnuAutoAuthenticationConfigRequest {
 	return OLTONURegisterAPIGetOnuAutoAuthenticationConfigRequest{
@@ -2320,6 +2998,7 @@ func (a *OLTONURegisterAPIService) GetOnuAutoAuthenticationConfig(ctx context.Co
 
 // Execute executes the request
 //  @return OperationResponseAutoAuthenticationConfigDTO
+// Deprecated
 func (a *OLTONURegisterAPIService) GetOnuAutoAuthenticationConfigExecute(r OLTONURegisterAPIGetOnuAutoAuthenticationConfigRequest) (*OperationResponseAutoAuthenticationConfigDTO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -2410,18 +3089,137 @@ func (a *OLTONURegisterAPIService) GetOnuAutoAuthenticationConfigExecute(r OLTON
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type OLTONURegisterAPIGetOnuAutoAuthenticationConfigNewRequest struct {
+	ctx context.Context
+	ApiService OLTONURegisterAPI
+	omadacId string
+	siteId string
+	deviceMac string
+}
+
+func (r OLTONURegisterAPIGetOnuAutoAuthenticationConfigNewRequest) Execute() (*OperationResponseAutoAuthenticationConfigDTO, *http.Response, error) {
+	return r.ApiService.GetOnuAutoAuthenticationConfigNewExecute(r)
+}
+
+/*
+GetOnuAutoAuthenticationConfigNew Get ONU auto authentication config
+
+Get ONU auto authentication config<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @return OLTONURegisterAPIGetOnuAutoAuthenticationConfigNewRequest
+*/
+func (a *OLTONURegisterAPIService) GetOnuAutoAuthenticationConfigNew(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTONURegisterAPIGetOnuAutoAuthenticationConfigNewRequest {
+	return OLTONURegisterAPIGetOnuAutoAuthenticationConfigNewRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		deviceMac: deviceMac,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseAutoAuthenticationConfigDTO
+func (a *OLTONURegisterAPIService) GetOnuAutoAuthenticationConfigNewExecute(r OLTONURegisterAPIGetOnuAutoAuthenticationConfigNewRequest) (*OperationResponseAutoAuthenticationConfigDTO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseAutoAuthenticationConfigDTO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OLTONURegisterAPIService.GetOnuAutoAuthenticationConfigNew")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/auto-authentication/global/configs"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"deviceMac"+"}", url.PathEscape(parameterValueToString(r.deviceMac, "deviceMac")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type OLTONURegisterAPIGetOnuAutoAuthenticationRuleConfigListRequest struct {
 	ctx context.Context
 	ApiService OLTONURegisterAPI
 	omadacId string
 	siteId string
 	deviceMac string
-	queryParam *OnuRegisterAuthenticationPageQueryRequestDTO
-}
-
-func (r OLTONURegisterAPIGetOnuAutoAuthenticationRuleConfigListRequest) QueryParam(queryParam OnuRegisterAuthenticationPageQueryRequestDTO) OLTONURegisterAPIGetOnuAutoAuthenticationRuleConfigListRequest {
-	r.queryParam = &queryParam
-	return r
 }
 
 func (r OLTONURegisterAPIGetOnuAutoAuthenticationRuleConfigListRequest) Execute() (*OperationResponseListPonAutoAuthenticationRuleConfigDTO, *http.Response, error) {
@@ -2431,7 +3229,7 @@ func (r OLTONURegisterAPIGetOnuAutoAuthenticationRuleConfigListRequest) Execute(
 /*
 GetOnuAutoAuthenticationRuleConfigList Get ONU auto authentication rule list
 
-Get ONU auto authentication rule list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45013  -  Pon port does not exist.
+Get ONU auto authentication rule list<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.<br/>-45013  -  Pon port does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2472,11 +3270,7 @@ func (a *OLTONURegisterAPIService) GetOnuAutoAuthenticationRuleConfigListExecute
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.queryParam == nil {
-		return localVarReturnValue, nil, reportError("queryParam is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "queryParam", r.queryParam, "form", "")
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -2551,12 +3345,6 @@ type OLTONURegisterAPIGetOnuAutoAuthenticationRuleConfigPageRequest struct {
 	omadacId string
 	siteId string
 	deviceMac string
-	queryParam *OnuRegisterAuthenticationPageQueryRequestDTO
-}
-
-func (r OLTONURegisterAPIGetOnuAutoAuthenticationRuleConfigPageRequest) QueryParam(queryParam OnuRegisterAuthenticationPageQueryRequestDTO) OLTONURegisterAPIGetOnuAutoAuthenticationRuleConfigPageRequest {
-	r.queryParam = &queryParam
-	return r
 }
 
 func (r OLTONURegisterAPIGetOnuAutoAuthenticationRuleConfigPageRequest) Execute() (*OperationResponsePageResponsePonAutoAuthenticationRuleConfigDTO, *http.Response, error) {
@@ -2566,7 +3354,7 @@ func (r OLTONURegisterAPIGetOnuAutoAuthenticationRuleConfigPageRequest) Execute(
 /*
 GetOnuAutoAuthenticationRuleConfigPage Get ONU auto authentication rule page
 
-Get ONU auto authentication rule page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45013  -  Pon port does not exist.
+Get ONU auto authentication rule page<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.<br/>-45013  -  Pon port does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2607,11 +3395,7 @@ func (a *OLTONURegisterAPIService) GetOnuAutoAuthenticationRuleConfigPageExecute
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.queryParam == nil {
-		return localVarReturnValue, nil, reportError("queryParam is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "queryParam", r.queryParam, "form", "")
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -2686,12 +3470,6 @@ type OLTONURegisterAPIGetOnuAutofindConfigListRequest struct {
 	omadacId string
 	siteId string
 	deviceMac string
-	queryParam *OnuRegisterAutoFindPageQueryRequestDTO
-}
-
-func (r OLTONURegisterAPIGetOnuAutofindConfigListRequest) QueryParam(queryParam OnuRegisterAutoFindPageQueryRequestDTO) OLTONURegisterAPIGetOnuAutofindConfigListRequest {
-	r.queryParam = &queryParam
-	return r
 }
 
 func (r OLTONURegisterAPIGetOnuAutofindConfigListRequest) Execute() (*OperationResponseListOnuAutofindConfigDTO, *http.Response, error) {
@@ -2701,7 +3479,7 @@ func (r OLTONURegisterAPIGetOnuAutofindConfigListRequest) Execute() (*OperationR
 /*
 GetOnuAutofindConfigList Get ONU auto find config list
 
-Get ONU auto find config list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+Get ONU auto find config list<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2742,11 +3520,7 @@ func (a *OLTONURegisterAPIService) GetOnuAutofindConfigListExecute(r OLTONURegis
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.queryParam == nil {
-		return localVarReturnValue, nil, reportError("queryParam is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "queryParam", r.queryParam, "form", "")
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -2821,12 +3595,6 @@ type OLTONURegisterAPIGetOnuAutofindConfigPageRequest struct {
 	omadacId string
 	siteId string
 	deviceMac string
-	queryParam *OnuRegisterAutoFindPageQueryRequestDTO
-}
-
-func (r OLTONURegisterAPIGetOnuAutofindConfigPageRequest) QueryParam(queryParam OnuRegisterAutoFindPageQueryRequestDTO) OLTONURegisterAPIGetOnuAutofindConfigPageRequest {
-	r.queryParam = &queryParam
-	return r
 }
 
 func (r OLTONURegisterAPIGetOnuAutofindConfigPageRequest) Execute() (*OperationResponsePageResponseOnuAutofindConfigDTO, *http.Response, error) {
@@ -2834,9 +3602,9 @@ func (r OLTONURegisterAPIGetOnuAutofindConfigPageRequest) Execute() (*OperationR
 }
 
 /*
-GetOnuAutofindConfigPage get ONU auto find config page
+GetOnuAutofindConfigPage Get ONU auto find config page
 
-get ONU auto find config page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+Get ONU auto find config page<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2877,11 +3645,7 @@ func (a *OLTONURegisterAPIService) GetOnuAutofindConfigPageExecute(r OLTONURegis
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.queryParam == nil {
-		return localVarReturnValue, nil, reportError("queryParam is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "queryParam", r.queryParam, "form", "")
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -2956,12 +3720,6 @@ type OLTONURegisterAPIGetOnuPonAutoAuthenticationConfigRequest struct {
 	omadacId string
 	siteId string
 	deviceMac string
-	queryParam *PonPortRequestDTO
-}
-
-func (r OLTONURegisterAPIGetOnuPonAutoAuthenticationConfigRequest) QueryParam(queryParam PonPortRequestDTO) OLTONURegisterAPIGetOnuPonAutoAuthenticationConfigRequest {
-	r.queryParam = &queryParam
-	return r
 }
 
 func (r OLTONURegisterAPIGetOnuPonAutoAuthenticationConfigRequest) Execute() (*OperationResponsePonAutoAuthenticationConfigDTO, *http.Response, error) {
@@ -2971,13 +3729,15 @@ func (r OLTONURegisterAPIGetOnuPonAutoAuthenticationConfigRequest) Execute() (*O
 /*
 GetOnuPonAutoAuthenticationConfig Get ONU pon auto authentication config
 
-Get ONU pon auto authentication config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.<br/>-45013  -  Pon port does not exist.
+Get ONU pon auto authentication config<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.<br/>-45013  -  Pon port does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
  @return OLTONURegisterAPIGetOnuPonAutoAuthenticationConfigRequest
+
+Deprecated
 */
 func (a *OLTONURegisterAPIService) GetOnuPonAutoAuthenticationConfig(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTONURegisterAPIGetOnuPonAutoAuthenticationConfigRequest {
 	return OLTONURegisterAPIGetOnuPonAutoAuthenticationConfigRequest{
@@ -2991,6 +3751,7 @@ func (a *OLTONURegisterAPIService) GetOnuPonAutoAuthenticationConfig(ctx context
 
 // Execute executes the request
 //  @return OperationResponsePonAutoAuthenticationConfigDTO
+// Deprecated
 func (a *OLTONURegisterAPIService) GetOnuPonAutoAuthenticationConfigExecute(r OLTONURegisterAPIGetOnuPonAutoAuthenticationConfigRequest) (*OperationResponsePonAutoAuthenticationConfigDTO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -3012,11 +3773,7 @@ func (a *OLTONURegisterAPIService) GetOnuPonAutoAuthenticationConfigExecute(r OL
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.queryParam == nil {
-		return localVarReturnValue, nil, reportError("queryParam is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "queryParam", r.queryParam, "form", "")
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -3100,13 +3857,15 @@ func (r OLTONURegisterAPIGetOnuRegisterAutofindConfigRequest) Execute() (*Operat
 /*
 GetOnuRegisterAutofindConfig Get ONU register auto find config
 
-Get ONU register auto find config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+Deprecated get-suffix path; use the autofind configs endpoint.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
  @return OLTONURegisterAPIGetOnuRegisterAutofindConfigRequest
+
+Deprecated
 */
 func (a *OLTONURegisterAPIService) GetOnuRegisterAutofindConfig(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTONURegisterAPIGetOnuRegisterAutofindConfigRequest {
 	return OLTONURegisterAPIGetOnuRegisterAutofindConfigRequest{
@@ -3120,6 +3879,7 @@ func (a *OLTONURegisterAPIService) GetOnuRegisterAutofindConfig(ctx context.Cont
 
 // Execute executes the request
 //  @return OperationResponseAutofindConfigDTO
+// Deprecated
 func (a *OLTONURegisterAPIService) GetOnuRegisterAutofindConfigExecute(r OLTONURegisterAPIGetOnuRegisterAutofindConfigRequest) (*OperationResponseAutofindConfigDTO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -3134,6 +3894,256 @@ func (a *OLTONURegisterAPIService) GetOnuRegisterAutofindConfigExecute(r OLTONUR
 	}
 
 	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/autofind/configs/get"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"deviceMac"+"}", url.PathEscape(parameterValueToString(r.deviceMac, "deviceMac")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type OLTONURegisterAPIGetOnuRegisterAutofindConfigNewRequest struct {
+	ctx context.Context
+	ApiService OLTONURegisterAPI
+	omadacId string
+	siteId string
+	deviceMac string
+}
+
+func (r OLTONURegisterAPIGetOnuRegisterAutofindConfigNewRequest) Execute() (*OperationResponseAutofindConfigDTO, *http.Response, error) {
+	return r.ApiService.GetOnuRegisterAutofindConfigNewExecute(r)
+}
+
+/*
+GetOnuRegisterAutofindConfigNew Get ONU register auto find config
+
+Get ONU register auto find config<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @return OLTONURegisterAPIGetOnuRegisterAutofindConfigNewRequest
+*/
+func (a *OLTONURegisterAPIService) GetOnuRegisterAutofindConfigNew(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTONURegisterAPIGetOnuRegisterAutofindConfigNewRequest {
+	return OLTONURegisterAPIGetOnuRegisterAutofindConfigNewRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		deviceMac: deviceMac,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseAutofindConfigDTO
+func (a *OLTONURegisterAPIService) GetOnuRegisterAutofindConfigNewExecute(r OLTONURegisterAPIGetOnuRegisterAutofindConfigNewRequest) (*OperationResponseAutofindConfigDTO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseAutofindConfigDTO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OLTONURegisterAPIService.GetOnuRegisterAutofindConfigNew")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/autofind/configs"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"deviceMac"+"}", url.PathEscape(parameterValueToString(r.deviceMac, "deviceMac")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type OLTONURegisterAPIGetPortConfigsRequest struct {
+	ctx context.Context
+	ApiService OLTONURegisterAPI
+	omadacId string
+	siteId string
+	deviceMac string
+}
+
+func (r OLTONURegisterAPIGetPortConfigsRequest) Execute() (*OperationResponsePonAutoAuthenticationConfigDTO, *http.Response, error) {
+	return r.ApiService.GetPortConfigsExecute(r)
+}
+
+/*
+GetPortConfigs Get ONU PON auto authentication config
+
+Get ONU PON auto authentication config<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.<br/>-45013  -  Pon port does not exist.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @return OLTONURegisterAPIGetPortConfigsRequest
+*/
+func (a *OLTONURegisterAPIService) GetPortConfigs(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTONURegisterAPIGetPortConfigsRequest {
+	return OLTONURegisterAPIGetPortConfigsRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		deviceMac: deviceMac,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponsePonAutoAuthenticationConfigDTO
+func (a *OLTONURegisterAPIService) GetPortConfigsExecute(r OLTONURegisterAPIGetPortConfigsRequest) (*OperationResponsePonAutoAuthenticationConfigDTO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponsePonAutoAuthenticationConfigDTO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OLTONURegisterAPIService.GetPortConfigs")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/onu-register/auto-authentication/port-configs"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"deviceMac"+"}", url.PathEscape(parameterValueToString(r.deviceMac, "deviceMac")), -1)

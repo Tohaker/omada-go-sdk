@@ -4,7 +4,6 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Site** | Pointer to **string** | Site ID | [optional] 
 **CombinedGateway** | Pointer to **bool** | Indicates whether it is a combined-gateway. | [optional] 
 **FirmwareVersion** | Pointer to **string** | Device firmware version. | [optional] 
 **HwVersion** | Pointer to **string** | Device hardware version. | [optional] 
@@ -12,9 +11,11 @@ Name | Type | Description | Notes
 **Model** | Pointer to **string** | Device model. | [optional] 
 **ModelVersion** | Pointer to **string** | Device model version. | [optional] 
 **Name** | Pointer to **string** | Device name. | [optional] 
-**PoePort** | Pointer to [**DevicePoePorts**](DevicePoePorts.md) |  | [optional] 
+**PoePort** | Pointer to [**DevicePoePorts**](DevicePoePorts.md) | Device poe ports info. | [optional] 
+**Site** | Pointer to **string** | Site ID | [optional] 
 **Sn** | Pointer to **string** | Device SN code. | [optional] 
 **Status** | Pointer to **int32** | Device status. | [optional] 
+**SupportSchedule** | Pointer to **bool** | Whether the device supports PoE schedule. true: supported; false: not supported. | [optional] 
 **Type** | Pointer to **string** | Device type. \&quot;gateway\&quot;, \&quot;switch\&quot; | [optional] 
 
 ## Methods
@@ -35,31 +36,6 @@ will change when the set of required properties is changed
 NewPoeDeviceDetailWithDefaults instantiates a new PoeDeviceDetail object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
-
-### GetSite
-
-`func (o *PoeDeviceDetail) GetSite() string`
-
-GetSite returns the Site field if non-nil, zero value otherwise.
-
-### GetSiteOk
-
-`func (o *PoeDeviceDetail) GetSiteOk() (*string, bool)`
-
-GetSiteOk returns a tuple with the Site field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetSite
-
-`func (o *PoeDeviceDetail) SetSite(v string)`
-
-SetSite sets Site field to given value.
-
-### HasSite
-
-`func (o *PoeDeviceDetail) HasSite() bool`
-
-HasSite returns a boolean if a field has been set.
 
 ### GetCombinedGateway
 
@@ -261,6 +237,31 @@ SetPoePort sets PoePort field to given value.
 
 HasPoePort returns a boolean if a field has been set.
 
+### GetSite
+
+`func (o *PoeDeviceDetail) GetSite() string`
+
+GetSite returns the Site field if non-nil, zero value otherwise.
+
+### GetSiteOk
+
+`func (o *PoeDeviceDetail) GetSiteOk() (*string, bool)`
+
+GetSiteOk returns a tuple with the Site field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSite
+
+`func (o *PoeDeviceDetail) SetSite(v string)`
+
+SetSite sets Site field to given value.
+
+### HasSite
+
+`func (o *PoeDeviceDetail) HasSite() bool`
+
+HasSite returns a boolean if a field has been set.
+
 ### GetSn
 
 `func (o *PoeDeviceDetail) GetSn() string`
@@ -310,6 +311,31 @@ SetStatus sets Status field to given value.
 `func (o *PoeDeviceDetail) HasStatus() bool`
 
 HasStatus returns a boolean if a field has been set.
+
+### GetSupportSchedule
+
+`func (o *PoeDeviceDetail) GetSupportSchedule() bool`
+
+GetSupportSchedule returns the SupportSchedule field if non-nil, zero value otherwise.
+
+### GetSupportScheduleOk
+
+`func (o *PoeDeviceDetail) GetSupportScheduleOk() (*bool, bool)`
+
+GetSupportScheduleOk returns a tuple with the SupportSchedule field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSupportSchedule
+
+`func (o *PoeDeviceDetail) SetSupportSchedule(v bool)`
+
+SetSupportSchedule sets SupportSchedule field to given value.
+
+### HasSupportSchedule
+
+`func (o *PoeDeviceDetail) HasSupportSchedule() bool`
+
+HasSupportSchedule returns a boolean if a field has been set.
 
 ### GetType
 

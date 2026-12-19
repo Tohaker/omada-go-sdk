@@ -19,11 +19,14 @@ import (
 // checks if the OntEthPortVlanConfigModifyDTO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OntEthPortVlanConfigModifyDTO{}
 
-// OntEthPortVlanConfigModifyDTO Configure the VLAN TAG processing mode of the ONT port
+// OntEthPortVlanConfigModifyDTO struct for OntEthPortVlanConfigModifyDTO
 type OntEthPortVlanConfigModifyDTO struct {
+	// Config item add list
 	ConfigItemAddList []OntPortVlanConfigAddItemDTO `json:"configItemAddList,omitempty"`
 	ConfigItemDeleteList []int32 `json:"configItemDeleteList,omitempty"`
+	// Config item edit list
 	ConfigItemEditList []OntPortVlanConfigItemDTO `json:"configItemEditList,omitempty"`
+	// VLAN configuration mode should be a value as follows: TRANSPARENT, OTHERS.
 	VlanConfigMode string `json:"vlanConfigMode"`
 }
 

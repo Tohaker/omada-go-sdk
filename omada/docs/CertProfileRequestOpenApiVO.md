@@ -6,11 +6,11 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **CaCertFileId** | Pointer to **string** | CA Certificate file id, it&#39;s obtained from the interface &#39;uploadCaCertFile&#39;; When type &#x3D; 0, Parameter [caCertFileId] should not be null. | [optional] 
 **ClientCertFileId** | Pointer to **string** | Client certificate file id, it&#39;s obtained from the interface &#39;uploadClientCertFile&#39;; When type &#x3D; 1, Parameter [clientCertFileId] should not be null. | [optional] 
-**Format** | **int32** | Cert profile format, format should be a value as follows: 0: X509; 1: DER. | 
-**Name** | **string** | Cert profile name, name should contain 1 to 64 characters. | 
+**Format** | **int32** | Cert profile format, format should be a value as follows: 0: X509; 1: DER. Required. | 
+**Name** | **string** | Cert profile name, name should contain 1 to 64 characters. Required. | 
 **PrivateKeyFileId** | Pointer to **string** | Client private key file id, it&#39;s obtained from the interface &#39;UploadClientPrivateKeyFile&#39;; When type &#x3D; 1, Parameter [privateKeyFileId] should not be null. | [optional] 
 **PrivateKeyPassword** | Pointer to **string** | Client private key password; When type &#x3D; 1, Parameter [privateKeyPassword] is an optional input. | [optional] 
-**Type** | **int32** | Cert profile type, type should be a value as follows: 0: CA Cert; 1: Client Cert.. | 
+**Type** | **int32** | Cert profile type, type should be a value as follows: 0: CA Cert; 1: Client Cert. Required. | 
 
 ## Methods
 

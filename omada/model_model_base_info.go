@@ -19,10 +19,11 @@ import (
 // checks if the ModelBaseInfo type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ModelBaseInfo{}
 
-// ModelBaseInfo Model base information list, include Model type information and currentVersion list
+// ModelBaseInfo struct for ModelBaseInfo
 type ModelBaseInfo struct {
 	// Model version list, software version, such as \"2.5.0 Build 20190118 Rel. 64821\".
 	CurrentVersion []string `json:"currentVersion,omitempty"`
+	// Model type information. Required.
 	ModelTypeInfo ModelTypeInfoOpenApiVO `json:"modelTypeInfo"`
 }
 

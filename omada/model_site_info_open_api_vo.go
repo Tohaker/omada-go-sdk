@@ -17,7 +17,7 @@ import (
 // checks if the SiteInfoOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SiteInfoOpenApiVO{}
 
-// SiteInfoOpenApiVO The sites which can be accessed.
+// SiteInfoOpenApiVO struct for SiteInfoOpenApiVO
 type SiteInfoOpenApiVO struct {
 	// Site ID
 	Id *string `json:"id,omitempty"`

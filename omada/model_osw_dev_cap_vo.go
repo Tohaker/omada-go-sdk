@@ -17,10 +17,12 @@ import (
 // checks if the OswDevCapVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswDevCapVO{}
 
-// OswDevCapVO Capability of device
+// OswDevCapVO struct for OswDevCapVO
 type OswDevCapVO struct {
 	// Arp Table Support
 	ArpTableSupport *bool `json:"arpTableSupport,omitempty"`
+	// Whether the device supports BPDU guard timer
+	BpduGuardTimerSupport *bool `json:"bpduGuardTimerSupport,omitempty"`
 	// Cable Test Support
 	CableTestSupport *bool `json:"cableTestSupport,omitempty"`
 	// CLI Support
@@ -33,6 +35,10 @@ type OswDevCapVO struct {
 	DhcpL2RelaySupport *bool `json:"dhcpL2RelaySupport,omitempty"`
 	// DHCP Manual Bind Num
 	DhcpManualBindNum *int32 `json:"dhcpManualBindNum,omitempty"`
+	// The preset DHCP options available for the Switch.
+	DhcpPresetOptions []DhcpOptionAppVO `json:"dhcpPresetOptions,omitempty"`
+	// Maximum number of DHCP ranges per VLAN interface
+	DhcpRangePoolSize *int32 `json:"dhcpRangePoolSize,omitempty"`
 	// Whether the device supports DHCP server address pool
 	DhcpRangeSupport *bool `json:"dhcpRangeSupport,omitempty"`
 	// DHCP Relay Interface Num
@@ -49,6 +55,8 @@ type OswDevCapVO struct {
 	DomainTraceRouteSupport *bool `json:"domainTraceRouteSupport,omitempty"`
 	// eee Support
 	EeeSupport *bool `json:"eeeSupport,omitempty"`
+	// ERPS Support
+	ErpsSupport *bool `json:"erpsSupport,omitempty"`
 	// Agile Series Switch QoS Support
 	EsQosSupport *bool `json:"esQosSupport,omitempty"`
 	// ES STP Extend Support
@@ -71,23 +79,36 @@ type OswDevCapVO struct {
 	JumboOddSupport *bool `json:"jumboOddSupport,omitempty"`
 	// Jumbo Support
 	JumboSupport *bool `json:"jumboSupport,omitempty"`
+	// Capability of lag
 	LagCap *LagCapVO `json:"lagCap,omitempty"`
 	// Locate port Support
 	LocatePortSupport *bool `json:"locatePortSupport,omitempty"`
+	// Loopback Interface Num
+	LoopbackIfNum *int32 `json:"loopbackIfNum,omitempty"`
 	// Loopback Interface Create Support
-	LoopbackInterfaceCreateSupport *bool `json:"loopbackInterfaceCreateSupport,omitempty"`
+	LoopbackInterfaceConfigSupport *bool `json:"loopbackInterfaceConfigSupport,omitempty"`
 	// Loopback Interface Support
 	LoopbackInterfaceSupport *bool `json:"loopbackInterfaceSupport,omitempty"`
 	// Loopback Detect Vlan Based Support
 	LoopbackVlanBasedSupport *bool `json:"loopbackVlanBasedSupport,omitempty"`
+	// The maximum length of the Custom DHCP Option String supported by the device
+	MaxCustomDhcpOptionStringLength *int32 `json:"maxCustomDhcpOptionStringLength,omitempty"`
+	// Maximum number of ERPS rings supported by the device
+	MaxErpsRingNum *int32 `json:"maxErpsRingNum,omitempty"`
 	// Max Lacp Member
+	MaxLacpMember *int32 `json:"maxLacpMember,omitempty"`
+	// Max Static Lag Member
 	MaxLagMember *int32 `json:"maxLagMember,omitempty"`
 	// Max Lag Num
 	MaxLagNum *int32 `json:"maxLagNum,omitempty"`
+	// The maximum mac learning limit supported by the device ports
+	MaxMacLearningLimit *int32 `json:"maxMacLearningLimit,omitempty"`
 	// Max Mirror Group
 	MaxMirrorGroup *int32 `json:"maxMirrorGroup,omitempty"`
 	// Max Mirrored Port
 	MaxMirroredPort *int32 `json:"maxMirroredPort,omitempty"`
+	// Maximum number of ERPS protection instances supported by the device
+	MaxProtectionInstanceNum *int32 `json:"maxProtectionInstanceNum,omitempty"`
 	// Max DHCP relay server num
 	MaxRelayServerNum *int32 `json:"maxRelayServerNum,omitempty"`
 	// Max Stack Group Number
@@ -110,6 +131,8 @@ type OswDevCapVO struct {
 	MstpPortSupport *bool `json:"mstpPortSupport,omitempty"`
 	// MTU In VLAN Support
 	MtuInVlanSupport *bool `json:"mtuInVlanSupport,omitempty"`
+	// Indicates whether the device supports configuring PVID as none
+	NativeNetworkIdNoneSupport *bool `json:"nativeNetworkIdNoneSupport,omitempty"`
 	// Need full sync
 	NeedFullSync *bool `json:"needFullSync,omitempty"`
 	// Network Check Support
@@ -120,6 +143,8 @@ type OswDevCapVO struct {
 	OspfDeadIntervalSupport *bool `json:"ospfDeadIntervalSupport,omitempty"`
 	// OSPF Interface Passive Support
 	OspfPassiveSupport *bool `json:"ospfPassiveSupport,omitempty"`
+	// The maximum number of OSPF areas supported in a single OSPF process
+	OspfProcessAreaNum *int32 `json:"ospfProcessAreaNum,omitempty"`
 	// OSPF Support
 	OspfSupport *bool `json:"ospfSupport,omitempty"`
 	// Oui Based Vlan Support
@@ -140,6 +165,8 @@ type OswDevCapVO struct {
 	QosForVlanSupport *bool `json:"qosForVlanSupport,omitempty"`
 	// QoS Support
 	QosSupport *bool `json:"qosSupport,omitempty"`
+	// Indicates whether the device supports reset button
+	ResetButtonSupport *bool `json:"resetButtonSupport,omitempty"`
 	// RPVST Extend Support
 	RpvstExtendSupport *bool `json:"rpvstExtendSupport,omitempty"`
 	// Max Rpvst Instance Num
@@ -150,7 +177,7 @@ type OswDevCapVO struct {
 	SfpNum *int32 `json:"sfpNum,omitempty"`
 	// SNMP Support
 	SnmpSupport *bool `json:"snmpSupport,omitempty"`
-	// Stack Port Capability
+	// Stack port capability. The map key is the device MAC address, and the map value is the list of standard stack ports of that device.
 	StackPortCap *map[string][]string `json:"stackPortCap,omitempty"`
 	// Static Route Num
 	StaticRouteNum *int32 `json:"staticRouteNum,omitempty"`
@@ -172,6 +199,8 @@ type OswDevCapVO struct {
 	SupportClearCounters *bool `json:"supportClearCounters,omitempty"`
 	// Whether the device supports config sync
 	SupportConfigSync *bool `json:"supportConfigSync,omitempty"`
+	// Whether the device supports reporting DDM transceiver module information. If true, the transceiver module information can be displayed on the device details page.
+	SupportDDMTransceiverModel *bool `json:"supportDDMTransceiverModel,omitempty"`
 	// Whether support dhcp snoop
 	SupportDhcpSnoop *bool `json:"supportDhcpSnoop,omitempty"`
 	// Whether the device supports ES health check
@@ -184,14 +213,28 @@ type OswDevCapVO struct {
 	SupportGetDhcpClientTable *bool `json:"supportGetDhcpClientTable,omitempty"`
 	// Whether the device supports getting DHCP server info via get message
 	SupportGetDhcpServerInfo *bool `json:"supportGetDhcpServerInfo,omitempty"`
+	// Whether the device supports getting ERPS info via get message
+	SupportGetErpsInfo *bool `json:"supportGetErpsInfo,omitempty"`
+	// Whether the device supports getting Interface info via get message
+	SupportGetInterfaceInfo *bool `json:"supportGetInterfaceInfo,omitempty"`
 	// Whether the device supports getting OSPF neighbor table via get message
 	SupportGetOspfNeighborTable *bool `json:"supportGetOspfNeighborTable,omitempty"`
 	// Whether the device supports getting VLAN interface info via get message
 	SupportGetVlanIfInfo *bool `json:"supportGetVlanIfInfo,omitempty"`
 	// Whether support impb
 	SupportImpb *bool `json:"supportImpb,omitempty"`
+	// Whether support ip source guard
+	SupportIpSourceGuard *bool `json:"supportIpSourceGuard,omitempty"`
+	// Whether support ip source guard lag
+	SupportIpSourceGuardLag *bool `json:"supportIpSourceGuardLag,omitempty"`
 	// Whether the device supports reporting port layout information.
 	SupportLayout *bool `json:"supportLayout,omitempty"`
+	// Whether support LLDP Authentication
+	SupportLldpAuth *bool `json:"supportLldpAuth,omitempty"`
+	// Whether the device supports maximum mac address learning protection
+	SupportMacLearning *bool `json:"supportMacLearning,omitempty"`
+	// Whether the device supports sticky mode of maximum mac address learning protection
+	SupportMacLearningSticky *bool `json:"supportMacLearningSticky,omitempty"`
 	// Whether the device supports MAD
 	SupportMad *bool `json:"supportMad,omitempty"`
 	// Whether the device supports MLAG
@@ -206,12 +249,20 @@ type OswDevCapVO struct {
 	SupportSdm *bool `json:"supportSdm,omitempty"`
 	// Whether the device supports returning TPCL resource information
 	SupportTpclResInfo *bool `json:"supportTpclResInfo,omitempty"`
+	// Whether the device supports IPv6 configuration on VLAN interfaces
+	SupportVlanIfIpv6 *bool `json:"supportVlanIfIpv6,omitempty"`
 	// Whether the device supports VRF
 	SupportVrf *bool `json:"supportVrf,omitempty"`
+	// Indicates whether the device supports Bluetooth button
+	TapViewSupport *bool `json:"tapViewSupport,omitempty"`
 	// Terminal Support
 	TerminalSupport *bool `json:"terminalSupport,omitempty"`
 	// Traceroute Support
 	TracerouteSupport *bool `json:"tracerouteSupport,omitempty"`
+	// List of unsupported VRF name expressions
+	UnSupportedVrfNameExpressions []string `json:"unSupportedVrfNameExpressions,omitempty"`
+	// List of unsupported VRF names
+	UnSupportedVrfNames []string `json:"unSupportedVrfNames,omitempty"`
 	// Uplink Support
 	UplinkSupport *bool `json:"uplinkSupport,omitempty"`
 	// Vlan Interface Num
@@ -273,6 +324,38 @@ func (o *OswDevCapVO) HasArpTableSupport() bool {
 // SetArpTableSupport gets a reference to the given bool and assigns it to the ArpTableSupport field.
 func (o *OswDevCapVO) SetArpTableSupport(v bool) {
 	o.ArpTableSupport = &v
+}
+
+// GetBpduGuardTimerSupport returns the BpduGuardTimerSupport field value if set, zero value otherwise.
+func (o *OswDevCapVO) GetBpduGuardTimerSupport() bool {
+	if o == nil || IsNil(o.BpduGuardTimerSupport) {
+		var ret bool
+		return ret
+	}
+	return *o.BpduGuardTimerSupport
+}
+
+// GetBpduGuardTimerSupportOk returns a tuple with the BpduGuardTimerSupport field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswDevCapVO) GetBpduGuardTimerSupportOk() (*bool, bool) {
+	if o == nil || IsNil(o.BpduGuardTimerSupport) {
+		return nil, false
+	}
+	return o.BpduGuardTimerSupport, true
+}
+
+// HasBpduGuardTimerSupport returns a boolean if a field has been set.
+func (o *OswDevCapVO) HasBpduGuardTimerSupport() bool {
+	if o != nil && !IsNil(o.BpduGuardTimerSupport) {
+		return true
+	}
+
+	return false
+}
+
+// SetBpduGuardTimerSupport gets a reference to the given bool and assigns it to the BpduGuardTimerSupport field.
+func (o *OswDevCapVO) SetBpduGuardTimerSupport(v bool) {
+	o.BpduGuardTimerSupport = &v
 }
 
 // GetCableTestSupport returns the CableTestSupport field value if set, zero value otherwise.
@@ -465,6 +548,70 @@ func (o *OswDevCapVO) HasDhcpManualBindNum() bool {
 // SetDhcpManualBindNum gets a reference to the given int32 and assigns it to the DhcpManualBindNum field.
 func (o *OswDevCapVO) SetDhcpManualBindNum(v int32) {
 	o.DhcpManualBindNum = &v
+}
+
+// GetDhcpPresetOptions returns the DhcpPresetOptions field value if set, zero value otherwise.
+func (o *OswDevCapVO) GetDhcpPresetOptions() []DhcpOptionAppVO {
+	if o == nil || IsNil(o.DhcpPresetOptions) {
+		var ret []DhcpOptionAppVO
+		return ret
+	}
+	return o.DhcpPresetOptions
+}
+
+// GetDhcpPresetOptionsOk returns a tuple with the DhcpPresetOptions field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswDevCapVO) GetDhcpPresetOptionsOk() ([]DhcpOptionAppVO, bool) {
+	if o == nil || IsNil(o.DhcpPresetOptions) {
+		return nil, false
+	}
+	return o.DhcpPresetOptions, true
+}
+
+// HasDhcpPresetOptions returns a boolean if a field has been set.
+func (o *OswDevCapVO) HasDhcpPresetOptions() bool {
+	if o != nil && !IsNil(o.DhcpPresetOptions) {
+		return true
+	}
+
+	return false
+}
+
+// SetDhcpPresetOptions gets a reference to the given []DhcpOptionAppVO and assigns it to the DhcpPresetOptions field.
+func (o *OswDevCapVO) SetDhcpPresetOptions(v []DhcpOptionAppVO) {
+	o.DhcpPresetOptions = v
+}
+
+// GetDhcpRangePoolSize returns the DhcpRangePoolSize field value if set, zero value otherwise.
+func (o *OswDevCapVO) GetDhcpRangePoolSize() int32 {
+	if o == nil || IsNil(o.DhcpRangePoolSize) {
+		var ret int32
+		return ret
+	}
+	return *o.DhcpRangePoolSize
+}
+
+// GetDhcpRangePoolSizeOk returns a tuple with the DhcpRangePoolSize field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswDevCapVO) GetDhcpRangePoolSizeOk() (*int32, bool) {
+	if o == nil || IsNil(o.DhcpRangePoolSize) {
+		return nil, false
+	}
+	return o.DhcpRangePoolSize, true
+}
+
+// HasDhcpRangePoolSize returns a boolean if a field has been set.
+func (o *OswDevCapVO) HasDhcpRangePoolSize() bool {
+	if o != nil && !IsNil(o.DhcpRangePoolSize) {
+		return true
+	}
+
+	return false
+}
+
+// SetDhcpRangePoolSize gets a reference to the given int32 and assigns it to the DhcpRangePoolSize field.
+func (o *OswDevCapVO) SetDhcpRangePoolSize(v int32) {
+	o.DhcpRangePoolSize = &v
 }
 
 // GetDhcpRangeSupport returns the DhcpRangeSupport field value if set, zero value otherwise.
@@ -721,6 +868,38 @@ func (o *OswDevCapVO) HasEeeSupport() bool {
 // SetEeeSupport gets a reference to the given bool and assigns it to the EeeSupport field.
 func (o *OswDevCapVO) SetEeeSupport(v bool) {
 	o.EeeSupport = &v
+}
+
+// GetErpsSupport returns the ErpsSupport field value if set, zero value otherwise.
+func (o *OswDevCapVO) GetErpsSupport() bool {
+	if o == nil || IsNil(o.ErpsSupport) {
+		var ret bool
+		return ret
+	}
+	return *o.ErpsSupport
+}
+
+// GetErpsSupportOk returns a tuple with the ErpsSupport field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswDevCapVO) GetErpsSupportOk() (*bool, bool) {
+	if o == nil || IsNil(o.ErpsSupport) {
+		return nil, false
+	}
+	return o.ErpsSupport, true
+}
+
+// HasErpsSupport returns a boolean if a field has been set.
+func (o *OswDevCapVO) HasErpsSupport() bool {
+	if o != nil && !IsNil(o.ErpsSupport) {
+		return true
+	}
+
+	return false
+}
+
+// SetErpsSupport gets a reference to the given bool and assigns it to the ErpsSupport field.
+func (o *OswDevCapVO) SetErpsSupport(v bool) {
+	o.ErpsSupport = &v
 }
 
 // GetEsQosSupport returns the EsQosSupport field value if set, zero value otherwise.
@@ -1139,36 +1318,68 @@ func (o *OswDevCapVO) SetLocatePortSupport(v bool) {
 	o.LocatePortSupport = &v
 }
 
-// GetLoopbackInterfaceCreateSupport returns the LoopbackInterfaceCreateSupport field value if set, zero value otherwise.
-func (o *OswDevCapVO) GetLoopbackInterfaceCreateSupport() bool {
-	if o == nil || IsNil(o.LoopbackInterfaceCreateSupport) {
-		var ret bool
+// GetLoopbackIfNum returns the LoopbackIfNum field value if set, zero value otherwise.
+func (o *OswDevCapVO) GetLoopbackIfNum() int32 {
+	if o == nil || IsNil(o.LoopbackIfNum) {
+		var ret int32
 		return ret
 	}
-	return *o.LoopbackInterfaceCreateSupport
+	return *o.LoopbackIfNum
 }
 
-// GetLoopbackInterfaceCreateSupportOk returns a tuple with the LoopbackInterfaceCreateSupport field value if set, nil otherwise
+// GetLoopbackIfNumOk returns a tuple with the LoopbackIfNum field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *OswDevCapVO) GetLoopbackInterfaceCreateSupportOk() (*bool, bool) {
-	if o == nil || IsNil(o.LoopbackInterfaceCreateSupport) {
+func (o *OswDevCapVO) GetLoopbackIfNumOk() (*int32, bool) {
+	if o == nil || IsNil(o.LoopbackIfNum) {
 		return nil, false
 	}
-	return o.LoopbackInterfaceCreateSupport, true
+	return o.LoopbackIfNum, true
 }
 
-// HasLoopbackInterfaceCreateSupport returns a boolean if a field has been set.
-func (o *OswDevCapVO) HasLoopbackInterfaceCreateSupport() bool {
-	if o != nil && !IsNil(o.LoopbackInterfaceCreateSupport) {
+// HasLoopbackIfNum returns a boolean if a field has been set.
+func (o *OswDevCapVO) HasLoopbackIfNum() bool {
+	if o != nil && !IsNil(o.LoopbackIfNum) {
 		return true
 	}
 
 	return false
 }
 
-// SetLoopbackInterfaceCreateSupport gets a reference to the given bool and assigns it to the LoopbackInterfaceCreateSupport field.
-func (o *OswDevCapVO) SetLoopbackInterfaceCreateSupport(v bool) {
-	o.LoopbackInterfaceCreateSupport = &v
+// SetLoopbackIfNum gets a reference to the given int32 and assigns it to the LoopbackIfNum field.
+func (o *OswDevCapVO) SetLoopbackIfNum(v int32) {
+	o.LoopbackIfNum = &v
+}
+
+// GetLoopbackInterfaceConfigSupport returns the LoopbackInterfaceConfigSupport field value if set, zero value otherwise.
+func (o *OswDevCapVO) GetLoopbackInterfaceConfigSupport() bool {
+	if o == nil || IsNil(o.LoopbackInterfaceConfigSupport) {
+		var ret bool
+		return ret
+	}
+	return *o.LoopbackInterfaceConfigSupport
+}
+
+// GetLoopbackInterfaceConfigSupportOk returns a tuple with the LoopbackInterfaceConfigSupport field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswDevCapVO) GetLoopbackInterfaceConfigSupportOk() (*bool, bool) {
+	if o == nil || IsNil(o.LoopbackInterfaceConfigSupport) {
+		return nil, false
+	}
+	return o.LoopbackInterfaceConfigSupport, true
+}
+
+// HasLoopbackInterfaceConfigSupport returns a boolean if a field has been set.
+func (o *OswDevCapVO) HasLoopbackInterfaceConfigSupport() bool {
+	if o != nil && !IsNil(o.LoopbackInterfaceConfigSupport) {
+		return true
+	}
+
+	return false
+}
+
+// SetLoopbackInterfaceConfigSupport gets a reference to the given bool and assigns it to the LoopbackInterfaceConfigSupport field.
+func (o *OswDevCapVO) SetLoopbackInterfaceConfigSupport(v bool) {
+	o.LoopbackInterfaceConfigSupport = &v
 }
 
 // GetLoopbackInterfaceSupport returns the LoopbackInterfaceSupport field value if set, zero value otherwise.
@@ -1235,6 +1446,102 @@ func (o *OswDevCapVO) SetLoopbackVlanBasedSupport(v bool) {
 	o.LoopbackVlanBasedSupport = &v
 }
 
+// GetMaxCustomDhcpOptionStringLength returns the MaxCustomDhcpOptionStringLength field value if set, zero value otherwise.
+func (o *OswDevCapVO) GetMaxCustomDhcpOptionStringLength() int32 {
+	if o == nil || IsNil(o.MaxCustomDhcpOptionStringLength) {
+		var ret int32
+		return ret
+	}
+	return *o.MaxCustomDhcpOptionStringLength
+}
+
+// GetMaxCustomDhcpOptionStringLengthOk returns a tuple with the MaxCustomDhcpOptionStringLength field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswDevCapVO) GetMaxCustomDhcpOptionStringLengthOk() (*int32, bool) {
+	if o == nil || IsNil(o.MaxCustomDhcpOptionStringLength) {
+		return nil, false
+	}
+	return o.MaxCustomDhcpOptionStringLength, true
+}
+
+// HasMaxCustomDhcpOptionStringLength returns a boolean if a field has been set.
+func (o *OswDevCapVO) HasMaxCustomDhcpOptionStringLength() bool {
+	if o != nil && !IsNil(o.MaxCustomDhcpOptionStringLength) {
+		return true
+	}
+
+	return false
+}
+
+// SetMaxCustomDhcpOptionStringLength gets a reference to the given int32 and assigns it to the MaxCustomDhcpOptionStringLength field.
+func (o *OswDevCapVO) SetMaxCustomDhcpOptionStringLength(v int32) {
+	o.MaxCustomDhcpOptionStringLength = &v
+}
+
+// GetMaxErpsRingNum returns the MaxErpsRingNum field value if set, zero value otherwise.
+func (o *OswDevCapVO) GetMaxErpsRingNum() int32 {
+	if o == nil || IsNil(o.MaxErpsRingNum) {
+		var ret int32
+		return ret
+	}
+	return *o.MaxErpsRingNum
+}
+
+// GetMaxErpsRingNumOk returns a tuple with the MaxErpsRingNum field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswDevCapVO) GetMaxErpsRingNumOk() (*int32, bool) {
+	if o == nil || IsNil(o.MaxErpsRingNum) {
+		return nil, false
+	}
+	return o.MaxErpsRingNum, true
+}
+
+// HasMaxErpsRingNum returns a boolean if a field has been set.
+func (o *OswDevCapVO) HasMaxErpsRingNum() bool {
+	if o != nil && !IsNil(o.MaxErpsRingNum) {
+		return true
+	}
+
+	return false
+}
+
+// SetMaxErpsRingNum gets a reference to the given int32 and assigns it to the MaxErpsRingNum field.
+func (o *OswDevCapVO) SetMaxErpsRingNum(v int32) {
+	o.MaxErpsRingNum = &v
+}
+
+// GetMaxLacpMember returns the MaxLacpMember field value if set, zero value otherwise.
+func (o *OswDevCapVO) GetMaxLacpMember() int32 {
+	if o == nil || IsNil(o.MaxLacpMember) {
+		var ret int32
+		return ret
+	}
+	return *o.MaxLacpMember
+}
+
+// GetMaxLacpMemberOk returns a tuple with the MaxLacpMember field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswDevCapVO) GetMaxLacpMemberOk() (*int32, bool) {
+	if o == nil || IsNil(o.MaxLacpMember) {
+		return nil, false
+	}
+	return o.MaxLacpMember, true
+}
+
+// HasMaxLacpMember returns a boolean if a field has been set.
+func (o *OswDevCapVO) HasMaxLacpMember() bool {
+	if o != nil && !IsNil(o.MaxLacpMember) {
+		return true
+	}
+
+	return false
+}
+
+// SetMaxLacpMember gets a reference to the given int32 and assigns it to the MaxLacpMember field.
+func (o *OswDevCapVO) SetMaxLacpMember(v int32) {
+	o.MaxLacpMember = &v
+}
+
 // GetMaxLagMember returns the MaxLagMember field value if set, zero value otherwise.
 func (o *OswDevCapVO) GetMaxLagMember() int32 {
 	if o == nil || IsNil(o.MaxLagMember) {
@@ -1299,6 +1606,38 @@ func (o *OswDevCapVO) SetMaxLagNum(v int32) {
 	o.MaxLagNum = &v
 }
 
+// GetMaxMacLearningLimit returns the MaxMacLearningLimit field value if set, zero value otherwise.
+func (o *OswDevCapVO) GetMaxMacLearningLimit() int32 {
+	if o == nil || IsNil(o.MaxMacLearningLimit) {
+		var ret int32
+		return ret
+	}
+	return *o.MaxMacLearningLimit
+}
+
+// GetMaxMacLearningLimitOk returns a tuple with the MaxMacLearningLimit field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswDevCapVO) GetMaxMacLearningLimitOk() (*int32, bool) {
+	if o == nil || IsNil(o.MaxMacLearningLimit) {
+		return nil, false
+	}
+	return o.MaxMacLearningLimit, true
+}
+
+// HasMaxMacLearningLimit returns a boolean if a field has been set.
+func (o *OswDevCapVO) HasMaxMacLearningLimit() bool {
+	if o != nil && !IsNil(o.MaxMacLearningLimit) {
+		return true
+	}
+
+	return false
+}
+
+// SetMaxMacLearningLimit gets a reference to the given int32 and assigns it to the MaxMacLearningLimit field.
+func (o *OswDevCapVO) SetMaxMacLearningLimit(v int32) {
+	o.MaxMacLearningLimit = &v
+}
+
 // GetMaxMirrorGroup returns the MaxMirrorGroup field value if set, zero value otherwise.
 func (o *OswDevCapVO) GetMaxMirrorGroup() int32 {
 	if o == nil || IsNil(o.MaxMirrorGroup) {
@@ -1361,6 +1700,38 @@ func (o *OswDevCapVO) HasMaxMirroredPort() bool {
 // SetMaxMirroredPort gets a reference to the given int32 and assigns it to the MaxMirroredPort field.
 func (o *OswDevCapVO) SetMaxMirroredPort(v int32) {
 	o.MaxMirroredPort = &v
+}
+
+// GetMaxProtectionInstanceNum returns the MaxProtectionInstanceNum field value if set, zero value otherwise.
+func (o *OswDevCapVO) GetMaxProtectionInstanceNum() int32 {
+	if o == nil || IsNil(o.MaxProtectionInstanceNum) {
+		var ret int32
+		return ret
+	}
+	return *o.MaxProtectionInstanceNum
+}
+
+// GetMaxProtectionInstanceNumOk returns a tuple with the MaxProtectionInstanceNum field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswDevCapVO) GetMaxProtectionInstanceNumOk() (*int32, bool) {
+	if o == nil || IsNil(o.MaxProtectionInstanceNum) {
+		return nil, false
+	}
+	return o.MaxProtectionInstanceNum, true
+}
+
+// HasMaxProtectionInstanceNum returns a boolean if a field has been set.
+func (o *OswDevCapVO) HasMaxProtectionInstanceNum() bool {
+	if o != nil && !IsNil(o.MaxProtectionInstanceNum) {
+		return true
+	}
+
+	return false
+}
+
+// SetMaxProtectionInstanceNum gets a reference to the given int32 and assigns it to the MaxProtectionInstanceNum field.
+func (o *OswDevCapVO) SetMaxProtectionInstanceNum(v int32) {
+	o.MaxProtectionInstanceNum = &v
 }
 
 // GetMaxRelayServerNum returns the MaxRelayServerNum field value if set, zero value otherwise.
@@ -1715,6 +2086,38 @@ func (o *OswDevCapVO) SetMtuInVlanSupport(v bool) {
 	o.MtuInVlanSupport = &v
 }
 
+// GetNativeNetworkIdNoneSupport returns the NativeNetworkIdNoneSupport field value if set, zero value otherwise.
+func (o *OswDevCapVO) GetNativeNetworkIdNoneSupport() bool {
+	if o == nil || IsNil(o.NativeNetworkIdNoneSupport) {
+		var ret bool
+		return ret
+	}
+	return *o.NativeNetworkIdNoneSupport
+}
+
+// GetNativeNetworkIdNoneSupportOk returns a tuple with the NativeNetworkIdNoneSupport field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswDevCapVO) GetNativeNetworkIdNoneSupportOk() (*bool, bool) {
+	if o == nil || IsNil(o.NativeNetworkIdNoneSupport) {
+		return nil, false
+	}
+	return o.NativeNetworkIdNoneSupport, true
+}
+
+// HasNativeNetworkIdNoneSupport returns a boolean if a field has been set.
+func (o *OswDevCapVO) HasNativeNetworkIdNoneSupport() bool {
+	if o != nil && !IsNil(o.NativeNetworkIdNoneSupport) {
+		return true
+	}
+
+	return false
+}
+
+// SetNativeNetworkIdNoneSupport gets a reference to the given bool and assigns it to the NativeNetworkIdNoneSupport field.
+func (o *OswDevCapVO) SetNativeNetworkIdNoneSupport(v bool) {
+	o.NativeNetworkIdNoneSupport = &v
+}
+
 // GetNeedFullSync returns the NeedFullSync field value if set, zero value otherwise.
 func (o *OswDevCapVO) GetNeedFullSync() bool {
 	if o == nil || IsNil(o.NeedFullSync) {
@@ -1873,6 +2276,38 @@ func (o *OswDevCapVO) HasOspfPassiveSupport() bool {
 // SetOspfPassiveSupport gets a reference to the given bool and assigns it to the OspfPassiveSupport field.
 func (o *OswDevCapVO) SetOspfPassiveSupport(v bool) {
 	o.OspfPassiveSupport = &v
+}
+
+// GetOspfProcessAreaNum returns the OspfProcessAreaNum field value if set, zero value otherwise.
+func (o *OswDevCapVO) GetOspfProcessAreaNum() int32 {
+	if o == nil || IsNil(o.OspfProcessAreaNum) {
+		var ret int32
+		return ret
+	}
+	return *o.OspfProcessAreaNum
+}
+
+// GetOspfProcessAreaNumOk returns a tuple with the OspfProcessAreaNum field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswDevCapVO) GetOspfProcessAreaNumOk() (*int32, bool) {
+	if o == nil || IsNil(o.OspfProcessAreaNum) {
+		return nil, false
+	}
+	return o.OspfProcessAreaNum, true
+}
+
+// HasOspfProcessAreaNum returns a boolean if a field has been set.
+func (o *OswDevCapVO) HasOspfProcessAreaNum() bool {
+	if o != nil && !IsNil(o.OspfProcessAreaNum) {
+		return true
+	}
+
+	return false
+}
+
+// SetOspfProcessAreaNum gets a reference to the given int32 and assigns it to the OspfProcessAreaNum field.
+func (o *OswDevCapVO) SetOspfProcessAreaNum(v int32) {
+	o.OspfProcessAreaNum = &v
 }
 
 // GetOspfSupport returns the OspfSupport field value if set, zero value otherwise.
@@ -2193,6 +2628,38 @@ func (o *OswDevCapVO) HasQosSupport() bool {
 // SetQosSupport gets a reference to the given bool and assigns it to the QosSupport field.
 func (o *OswDevCapVO) SetQosSupport(v bool) {
 	o.QosSupport = &v
+}
+
+// GetResetButtonSupport returns the ResetButtonSupport field value if set, zero value otherwise.
+func (o *OswDevCapVO) GetResetButtonSupport() bool {
+	if o == nil || IsNil(o.ResetButtonSupport) {
+		var ret bool
+		return ret
+	}
+	return *o.ResetButtonSupport
+}
+
+// GetResetButtonSupportOk returns a tuple with the ResetButtonSupport field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswDevCapVO) GetResetButtonSupportOk() (*bool, bool) {
+	if o == nil || IsNil(o.ResetButtonSupport) {
+		return nil, false
+	}
+	return o.ResetButtonSupport, true
+}
+
+// HasResetButtonSupport returns a boolean if a field has been set.
+func (o *OswDevCapVO) HasResetButtonSupport() bool {
+	if o != nil && !IsNil(o.ResetButtonSupport) {
+		return true
+	}
+
+	return false
+}
+
+// SetResetButtonSupport gets a reference to the given bool and assigns it to the ResetButtonSupport field.
+func (o *OswDevCapVO) SetResetButtonSupport(v bool) {
+	o.ResetButtonSupport = &v
 }
 
 // GetRpvstExtendSupport returns the RpvstExtendSupport field value if set, zero value otherwise.
@@ -2707,6 +3174,38 @@ func (o *OswDevCapVO) SetSupportConfigSync(v bool) {
 	o.SupportConfigSync = &v
 }
 
+// GetSupportDDMTransceiverModel returns the SupportDDMTransceiverModel field value if set, zero value otherwise.
+func (o *OswDevCapVO) GetSupportDDMTransceiverModel() bool {
+	if o == nil || IsNil(o.SupportDDMTransceiverModel) {
+		var ret bool
+		return ret
+	}
+	return *o.SupportDDMTransceiverModel
+}
+
+// GetSupportDDMTransceiverModelOk returns a tuple with the SupportDDMTransceiverModel field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswDevCapVO) GetSupportDDMTransceiverModelOk() (*bool, bool) {
+	if o == nil || IsNil(o.SupportDDMTransceiverModel) {
+		return nil, false
+	}
+	return o.SupportDDMTransceiverModel, true
+}
+
+// HasSupportDDMTransceiverModel returns a boolean if a field has been set.
+func (o *OswDevCapVO) HasSupportDDMTransceiverModel() bool {
+	if o != nil && !IsNil(o.SupportDDMTransceiverModel) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportDDMTransceiverModel gets a reference to the given bool and assigns it to the SupportDDMTransceiverModel field.
+func (o *OswDevCapVO) SetSupportDDMTransceiverModel(v bool) {
+	o.SupportDDMTransceiverModel = &v
+}
+
 // GetSupportDhcpSnoop returns the SupportDhcpSnoop field value if set, zero value otherwise.
 func (o *OswDevCapVO) GetSupportDhcpSnoop() bool {
 	if o == nil || IsNil(o.SupportDhcpSnoop) {
@@ -2899,6 +3398,70 @@ func (o *OswDevCapVO) SetSupportGetDhcpServerInfo(v bool) {
 	o.SupportGetDhcpServerInfo = &v
 }
 
+// GetSupportGetErpsInfo returns the SupportGetErpsInfo field value if set, zero value otherwise.
+func (o *OswDevCapVO) GetSupportGetErpsInfo() bool {
+	if o == nil || IsNil(o.SupportGetErpsInfo) {
+		var ret bool
+		return ret
+	}
+	return *o.SupportGetErpsInfo
+}
+
+// GetSupportGetErpsInfoOk returns a tuple with the SupportGetErpsInfo field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswDevCapVO) GetSupportGetErpsInfoOk() (*bool, bool) {
+	if o == nil || IsNil(o.SupportGetErpsInfo) {
+		return nil, false
+	}
+	return o.SupportGetErpsInfo, true
+}
+
+// HasSupportGetErpsInfo returns a boolean if a field has been set.
+func (o *OswDevCapVO) HasSupportGetErpsInfo() bool {
+	if o != nil && !IsNil(o.SupportGetErpsInfo) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportGetErpsInfo gets a reference to the given bool and assigns it to the SupportGetErpsInfo field.
+func (o *OswDevCapVO) SetSupportGetErpsInfo(v bool) {
+	o.SupportGetErpsInfo = &v
+}
+
+// GetSupportGetInterfaceInfo returns the SupportGetInterfaceInfo field value if set, zero value otherwise.
+func (o *OswDevCapVO) GetSupportGetInterfaceInfo() bool {
+	if o == nil || IsNil(o.SupportGetInterfaceInfo) {
+		var ret bool
+		return ret
+	}
+	return *o.SupportGetInterfaceInfo
+}
+
+// GetSupportGetInterfaceInfoOk returns a tuple with the SupportGetInterfaceInfo field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswDevCapVO) GetSupportGetInterfaceInfoOk() (*bool, bool) {
+	if o == nil || IsNil(o.SupportGetInterfaceInfo) {
+		return nil, false
+	}
+	return o.SupportGetInterfaceInfo, true
+}
+
+// HasSupportGetInterfaceInfo returns a boolean if a field has been set.
+func (o *OswDevCapVO) HasSupportGetInterfaceInfo() bool {
+	if o != nil && !IsNil(o.SupportGetInterfaceInfo) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportGetInterfaceInfo gets a reference to the given bool and assigns it to the SupportGetInterfaceInfo field.
+func (o *OswDevCapVO) SetSupportGetInterfaceInfo(v bool) {
+	o.SupportGetInterfaceInfo = &v
+}
+
 // GetSupportGetOspfNeighborTable returns the SupportGetOspfNeighborTable field value if set, zero value otherwise.
 func (o *OswDevCapVO) GetSupportGetOspfNeighborTable() bool {
 	if o == nil || IsNil(o.SupportGetOspfNeighborTable) {
@@ -2995,6 +3558,70 @@ func (o *OswDevCapVO) SetSupportImpb(v bool) {
 	o.SupportImpb = &v
 }
 
+// GetSupportIpSourceGuard returns the SupportIpSourceGuard field value if set, zero value otherwise.
+func (o *OswDevCapVO) GetSupportIpSourceGuard() bool {
+	if o == nil || IsNil(o.SupportIpSourceGuard) {
+		var ret bool
+		return ret
+	}
+	return *o.SupportIpSourceGuard
+}
+
+// GetSupportIpSourceGuardOk returns a tuple with the SupportIpSourceGuard field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswDevCapVO) GetSupportIpSourceGuardOk() (*bool, bool) {
+	if o == nil || IsNil(o.SupportIpSourceGuard) {
+		return nil, false
+	}
+	return o.SupportIpSourceGuard, true
+}
+
+// HasSupportIpSourceGuard returns a boolean if a field has been set.
+func (o *OswDevCapVO) HasSupportIpSourceGuard() bool {
+	if o != nil && !IsNil(o.SupportIpSourceGuard) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportIpSourceGuard gets a reference to the given bool and assigns it to the SupportIpSourceGuard field.
+func (o *OswDevCapVO) SetSupportIpSourceGuard(v bool) {
+	o.SupportIpSourceGuard = &v
+}
+
+// GetSupportIpSourceGuardLag returns the SupportIpSourceGuardLag field value if set, zero value otherwise.
+func (o *OswDevCapVO) GetSupportIpSourceGuardLag() bool {
+	if o == nil || IsNil(o.SupportIpSourceGuardLag) {
+		var ret bool
+		return ret
+	}
+	return *o.SupportIpSourceGuardLag
+}
+
+// GetSupportIpSourceGuardLagOk returns a tuple with the SupportIpSourceGuardLag field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswDevCapVO) GetSupportIpSourceGuardLagOk() (*bool, bool) {
+	if o == nil || IsNil(o.SupportIpSourceGuardLag) {
+		return nil, false
+	}
+	return o.SupportIpSourceGuardLag, true
+}
+
+// HasSupportIpSourceGuardLag returns a boolean if a field has been set.
+func (o *OswDevCapVO) HasSupportIpSourceGuardLag() bool {
+	if o != nil && !IsNil(o.SupportIpSourceGuardLag) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportIpSourceGuardLag gets a reference to the given bool and assigns it to the SupportIpSourceGuardLag field.
+func (o *OswDevCapVO) SetSupportIpSourceGuardLag(v bool) {
+	o.SupportIpSourceGuardLag = &v
+}
+
 // GetSupportLayout returns the SupportLayout field value if set, zero value otherwise.
 func (o *OswDevCapVO) GetSupportLayout() bool {
 	if o == nil || IsNil(o.SupportLayout) {
@@ -3025,6 +3652,102 @@ func (o *OswDevCapVO) HasSupportLayout() bool {
 // SetSupportLayout gets a reference to the given bool and assigns it to the SupportLayout field.
 func (o *OswDevCapVO) SetSupportLayout(v bool) {
 	o.SupportLayout = &v
+}
+
+// GetSupportLldpAuth returns the SupportLldpAuth field value if set, zero value otherwise.
+func (o *OswDevCapVO) GetSupportLldpAuth() bool {
+	if o == nil || IsNil(o.SupportLldpAuth) {
+		var ret bool
+		return ret
+	}
+	return *o.SupportLldpAuth
+}
+
+// GetSupportLldpAuthOk returns a tuple with the SupportLldpAuth field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswDevCapVO) GetSupportLldpAuthOk() (*bool, bool) {
+	if o == nil || IsNil(o.SupportLldpAuth) {
+		return nil, false
+	}
+	return o.SupportLldpAuth, true
+}
+
+// HasSupportLldpAuth returns a boolean if a field has been set.
+func (o *OswDevCapVO) HasSupportLldpAuth() bool {
+	if o != nil && !IsNil(o.SupportLldpAuth) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportLldpAuth gets a reference to the given bool and assigns it to the SupportLldpAuth field.
+func (o *OswDevCapVO) SetSupportLldpAuth(v bool) {
+	o.SupportLldpAuth = &v
+}
+
+// GetSupportMacLearning returns the SupportMacLearning field value if set, zero value otherwise.
+func (o *OswDevCapVO) GetSupportMacLearning() bool {
+	if o == nil || IsNil(o.SupportMacLearning) {
+		var ret bool
+		return ret
+	}
+	return *o.SupportMacLearning
+}
+
+// GetSupportMacLearningOk returns a tuple with the SupportMacLearning field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswDevCapVO) GetSupportMacLearningOk() (*bool, bool) {
+	if o == nil || IsNil(o.SupportMacLearning) {
+		return nil, false
+	}
+	return o.SupportMacLearning, true
+}
+
+// HasSupportMacLearning returns a boolean if a field has been set.
+func (o *OswDevCapVO) HasSupportMacLearning() bool {
+	if o != nil && !IsNil(o.SupportMacLearning) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportMacLearning gets a reference to the given bool and assigns it to the SupportMacLearning field.
+func (o *OswDevCapVO) SetSupportMacLearning(v bool) {
+	o.SupportMacLearning = &v
+}
+
+// GetSupportMacLearningSticky returns the SupportMacLearningSticky field value if set, zero value otherwise.
+func (o *OswDevCapVO) GetSupportMacLearningSticky() bool {
+	if o == nil || IsNil(o.SupportMacLearningSticky) {
+		var ret bool
+		return ret
+	}
+	return *o.SupportMacLearningSticky
+}
+
+// GetSupportMacLearningStickyOk returns a tuple with the SupportMacLearningSticky field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswDevCapVO) GetSupportMacLearningStickyOk() (*bool, bool) {
+	if o == nil || IsNil(o.SupportMacLearningSticky) {
+		return nil, false
+	}
+	return o.SupportMacLearningSticky, true
+}
+
+// HasSupportMacLearningSticky returns a boolean if a field has been set.
+func (o *OswDevCapVO) HasSupportMacLearningSticky() bool {
+	if o != nil && !IsNil(o.SupportMacLearningSticky) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportMacLearningSticky gets a reference to the given bool and assigns it to the SupportMacLearningSticky field.
+func (o *OswDevCapVO) SetSupportMacLearningSticky(v bool) {
+	o.SupportMacLearningSticky = &v
 }
 
 // GetSupportMad returns the SupportMad field value if set, zero value otherwise.
@@ -3251,6 +3974,38 @@ func (o *OswDevCapVO) SetSupportTpclResInfo(v bool) {
 	o.SupportTpclResInfo = &v
 }
 
+// GetSupportVlanIfIpv6 returns the SupportVlanIfIpv6 field value if set, zero value otherwise.
+func (o *OswDevCapVO) GetSupportVlanIfIpv6() bool {
+	if o == nil || IsNil(o.SupportVlanIfIpv6) {
+		var ret bool
+		return ret
+	}
+	return *o.SupportVlanIfIpv6
+}
+
+// GetSupportVlanIfIpv6Ok returns a tuple with the SupportVlanIfIpv6 field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswDevCapVO) GetSupportVlanIfIpv6Ok() (*bool, bool) {
+	if o == nil || IsNil(o.SupportVlanIfIpv6) {
+		return nil, false
+	}
+	return o.SupportVlanIfIpv6, true
+}
+
+// HasSupportVlanIfIpv6 returns a boolean if a field has been set.
+func (o *OswDevCapVO) HasSupportVlanIfIpv6() bool {
+	if o != nil && !IsNil(o.SupportVlanIfIpv6) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportVlanIfIpv6 gets a reference to the given bool and assigns it to the SupportVlanIfIpv6 field.
+func (o *OswDevCapVO) SetSupportVlanIfIpv6(v bool) {
+	o.SupportVlanIfIpv6 = &v
+}
+
 // GetSupportVrf returns the SupportVrf field value if set, zero value otherwise.
 func (o *OswDevCapVO) GetSupportVrf() bool {
 	if o == nil || IsNil(o.SupportVrf) {
@@ -3281,6 +4036,38 @@ func (o *OswDevCapVO) HasSupportVrf() bool {
 // SetSupportVrf gets a reference to the given bool and assigns it to the SupportVrf field.
 func (o *OswDevCapVO) SetSupportVrf(v bool) {
 	o.SupportVrf = &v
+}
+
+// GetTapViewSupport returns the TapViewSupport field value if set, zero value otherwise.
+func (o *OswDevCapVO) GetTapViewSupport() bool {
+	if o == nil || IsNil(o.TapViewSupport) {
+		var ret bool
+		return ret
+	}
+	return *o.TapViewSupport
+}
+
+// GetTapViewSupportOk returns a tuple with the TapViewSupport field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswDevCapVO) GetTapViewSupportOk() (*bool, bool) {
+	if o == nil || IsNil(o.TapViewSupport) {
+		return nil, false
+	}
+	return o.TapViewSupport, true
+}
+
+// HasTapViewSupport returns a boolean if a field has been set.
+func (o *OswDevCapVO) HasTapViewSupport() bool {
+	if o != nil && !IsNil(o.TapViewSupport) {
+		return true
+	}
+
+	return false
+}
+
+// SetTapViewSupport gets a reference to the given bool and assigns it to the TapViewSupport field.
+func (o *OswDevCapVO) SetTapViewSupport(v bool) {
+	o.TapViewSupport = &v
 }
 
 // GetTerminalSupport returns the TerminalSupport field value if set, zero value otherwise.
@@ -3345,6 +4132,70 @@ func (o *OswDevCapVO) HasTracerouteSupport() bool {
 // SetTracerouteSupport gets a reference to the given bool and assigns it to the TracerouteSupport field.
 func (o *OswDevCapVO) SetTracerouteSupport(v bool) {
 	o.TracerouteSupport = &v
+}
+
+// GetUnSupportedVrfNameExpressions returns the UnSupportedVrfNameExpressions field value if set, zero value otherwise.
+func (o *OswDevCapVO) GetUnSupportedVrfNameExpressions() []string {
+	if o == nil || IsNil(o.UnSupportedVrfNameExpressions) {
+		var ret []string
+		return ret
+	}
+	return o.UnSupportedVrfNameExpressions
+}
+
+// GetUnSupportedVrfNameExpressionsOk returns a tuple with the UnSupportedVrfNameExpressions field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswDevCapVO) GetUnSupportedVrfNameExpressionsOk() ([]string, bool) {
+	if o == nil || IsNil(o.UnSupportedVrfNameExpressions) {
+		return nil, false
+	}
+	return o.UnSupportedVrfNameExpressions, true
+}
+
+// HasUnSupportedVrfNameExpressions returns a boolean if a field has been set.
+func (o *OswDevCapVO) HasUnSupportedVrfNameExpressions() bool {
+	if o != nil && !IsNil(o.UnSupportedVrfNameExpressions) {
+		return true
+	}
+
+	return false
+}
+
+// SetUnSupportedVrfNameExpressions gets a reference to the given []string and assigns it to the UnSupportedVrfNameExpressions field.
+func (o *OswDevCapVO) SetUnSupportedVrfNameExpressions(v []string) {
+	o.UnSupportedVrfNameExpressions = v
+}
+
+// GetUnSupportedVrfNames returns the UnSupportedVrfNames field value if set, zero value otherwise.
+func (o *OswDevCapVO) GetUnSupportedVrfNames() []string {
+	if o == nil || IsNil(o.UnSupportedVrfNames) {
+		var ret []string
+		return ret
+	}
+	return o.UnSupportedVrfNames
+}
+
+// GetUnSupportedVrfNamesOk returns a tuple with the UnSupportedVrfNames field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswDevCapVO) GetUnSupportedVrfNamesOk() ([]string, bool) {
+	if o == nil || IsNil(o.UnSupportedVrfNames) {
+		return nil, false
+	}
+	return o.UnSupportedVrfNames, true
+}
+
+// HasUnSupportedVrfNames returns a boolean if a field has been set.
+func (o *OswDevCapVO) HasUnSupportedVrfNames() bool {
+	if o != nil && !IsNil(o.UnSupportedVrfNames) {
+		return true
+	}
+
+	return false
+}
+
+// SetUnSupportedVrfNames gets a reference to the given []string and assigns it to the UnSupportedVrfNames field.
+func (o *OswDevCapVO) SetUnSupportedVrfNames(v []string) {
+	o.UnSupportedVrfNames = v
 }
 
 // GetUplinkSupport returns the UplinkSupport field value if set, zero value otherwise.
@@ -3552,6 +4403,9 @@ func (o OswDevCapVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ArpTableSupport) {
 		toSerialize["arpTableSupport"] = o.ArpTableSupport
 	}
+	if !IsNil(o.BpduGuardTimerSupport) {
+		toSerialize["bpduGuardTimerSupport"] = o.BpduGuardTimerSupport
+	}
 	if !IsNil(o.CableTestSupport) {
 		toSerialize["cableTestSupport"] = o.CableTestSupport
 	}
@@ -3569,6 +4423,12 @@ func (o OswDevCapVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.DhcpManualBindNum) {
 		toSerialize["dhcpManualBindNum"] = o.DhcpManualBindNum
+	}
+	if !IsNil(o.DhcpPresetOptions) {
+		toSerialize["dhcpPresetOptions"] = o.DhcpPresetOptions
+	}
+	if !IsNil(o.DhcpRangePoolSize) {
+		toSerialize["dhcpRangePoolSize"] = o.DhcpRangePoolSize
 	}
 	if !IsNil(o.DhcpRangeSupport) {
 		toSerialize["dhcpRangeSupport"] = o.DhcpRangeSupport
@@ -3593,6 +4453,9 @@ func (o OswDevCapVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.EeeSupport) {
 		toSerialize["eeeSupport"] = o.EeeSupport
+	}
+	if !IsNil(o.ErpsSupport) {
+		toSerialize["erpsSupport"] = o.ErpsSupport
 	}
 	if !IsNil(o.EsQosSupport) {
 		toSerialize["esQosSupport"] = o.EsQosSupport
@@ -3633,8 +4496,11 @@ func (o OswDevCapVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.LocatePortSupport) {
 		toSerialize["locatePortSupport"] = o.LocatePortSupport
 	}
-	if !IsNil(o.LoopbackInterfaceCreateSupport) {
-		toSerialize["loopbackInterfaceCreateSupport"] = o.LoopbackInterfaceCreateSupport
+	if !IsNil(o.LoopbackIfNum) {
+		toSerialize["loopbackIfNum"] = o.LoopbackIfNum
+	}
+	if !IsNil(o.LoopbackInterfaceConfigSupport) {
+		toSerialize["loopbackInterfaceConfigSupport"] = o.LoopbackInterfaceConfigSupport
 	}
 	if !IsNil(o.LoopbackInterfaceSupport) {
 		toSerialize["loopbackInterfaceSupport"] = o.LoopbackInterfaceSupport
@@ -3642,17 +4508,32 @@ func (o OswDevCapVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.LoopbackVlanBasedSupport) {
 		toSerialize["loopbackVlanBasedSupport"] = o.LoopbackVlanBasedSupport
 	}
+	if !IsNil(o.MaxCustomDhcpOptionStringLength) {
+		toSerialize["maxCustomDhcpOptionStringLength"] = o.MaxCustomDhcpOptionStringLength
+	}
+	if !IsNil(o.MaxErpsRingNum) {
+		toSerialize["maxErpsRingNum"] = o.MaxErpsRingNum
+	}
+	if !IsNil(o.MaxLacpMember) {
+		toSerialize["maxLacpMember"] = o.MaxLacpMember
+	}
 	if !IsNil(o.MaxLagMember) {
 		toSerialize["maxLagMember"] = o.MaxLagMember
 	}
 	if !IsNil(o.MaxLagNum) {
 		toSerialize["maxLagNum"] = o.MaxLagNum
 	}
+	if !IsNil(o.MaxMacLearningLimit) {
+		toSerialize["maxMacLearningLimit"] = o.MaxMacLearningLimit
+	}
 	if !IsNil(o.MaxMirrorGroup) {
 		toSerialize["maxMirrorGroup"] = o.MaxMirrorGroup
 	}
 	if !IsNil(o.MaxMirroredPort) {
 		toSerialize["maxMirroredPort"] = o.MaxMirroredPort
+	}
+	if !IsNil(o.MaxProtectionInstanceNum) {
+		toSerialize["maxProtectionInstanceNum"] = o.MaxProtectionInstanceNum
 	}
 	if !IsNil(o.MaxRelayServerNum) {
 		toSerialize["maxRelayServerNum"] = o.MaxRelayServerNum
@@ -3687,6 +4568,9 @@ func (o OswDevCapVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.MtuInVlanSupport) {
 		toSerialize["mtuInVlanSupport"] = o.MtuInVlanSupport
 	}
+	if !IsNil(o.NativeNetworkIdNoneSupport) {
+		toSerialize["nativeNetworkIdNoneSupport"] = o.NativeNetworkIdNoneSupport
+	}
 	if !IsNil(o.NeedFullSync) {
 		toSerialize["needFullSync"] = o.NeedFullSync
 	}
@@ -3701,6 +4585,9 @@ func (o OswDevCapVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.OspfPassiveSupport) {
 		toSerialize["ospfPassiveSupport"] = o.OspfPassiveSupport
+	}
+	if !IsNil(o.OspfProcessAreaNum) {
+		toSerialize["ospfProcessAreaNum"] = o.OspfProcessAreaNum
 	}
 	if !IsNil(o.OspfSupport) {
 		toSerialize["ospfSupport"] = o.OspfSupport
@@ -3731,6 +4618,9 @@ func (o OswDevCapVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.QosSupport) {
 		toSerialize["qosSupport"] = o.QosSupport
+	}
+	if !IsNil(o.ResetButtonSupport) {
+		toSerialize["resetButtonSupport"] = o.ResetButtonSupport
 	}
 	if !IsNil(o.RpvstExtendSupport) {
 		toSerialize["rpvstExtendSupport"] = o.RpvstExtendSupport
@@ -3780,6 +4670,9 @@ func (o OswDevCapVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.SupportConfigSync) {
 		toSerialize["supportConfigSync"] = o.SupportConfigSync
 	}
+	if !IsNil(o.SupportDDMTransceiverModel) {
+		toSerialize["supportDDMTransceiverModel"] = o.SupportDDMTransceiverModel
+	}
 	if !IsNil(o.SupportDhcpSnoop) {
 		toSerialize["supportDhcpSnoop"] = o.SupportDhcpSnoop
 	}
@@ -3798,6 +4691,12 @@ func (o OswDevCapVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.SupportGetDhcpServerInfo) {
 		toSerialize["supportGetDhcpServerInfo"] = o.SupportGetDhcpServerInfo
 	}
+	if !IsNil(o.SupportGetErpsInfo) {
+		toSerialize["supportGetErpsInfo"] = o.SupportGetErpsInfo
+	}
+	if !IsNil(o.SupportGetInterfaceInfo) {
+		toSerialize["supportGetInterfaceInfo"] = o.SupportGetInterfaceInfo
+	}
 	if !IsNil(o.SupportGetOspfNeighborTable) {
 		toSerialize["supportGetOspfNeighborTable"] = o.SupportGetOspfNeighborTable
 	}
@@ -3807,8 +4706,23 @@ func (o OswDevCapVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.SupportImpb) {
 		toSerialize["supportImpb"] = o.SupportImpb
 	}
+	if !IsNil(o.SupportIpSourceGuard) {
+		toSerialize["supportIpSourceGuard"] = o.SupportIpSourceGuard
+	}
+	if !IsNil(o.SupportIpSourceGuardLag) {
+		toSerialize["supportIpSourceGuardLag"] = o.SupportIpSourceGuardLag
+	}
 	if !IsNil(o.SupportLayout) {
 		toSerialize["supportLayout"] = o.SupportLayout
+	}
+	if !IsNil(o.SupportLldpAuth) {
+		toSerialize["supportLldpAuth"] = o.SupportLldpAuth
+	}
+	if !IsNil(o.SupportMacLearning) {
+		toSerialize["supportMacLearning"] = o.SupportMacLearning
+	}
+	if !IsNil(o.SupportMacLearningSticky) {
+		toSerialize["supportMacLearningSticky"] = o.SupportMacLearningSticky
 	}
 	if !IsNil(o.SupportMad) {
 		toSerialize["supportMad"] = o.SupportMad
@@ -3831,14 +4745,26 @@ func (o OswDevCapVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.SupportTpclResInfo) {
 		toSerialize["supportTpclResInfo"] = o.SupportTpclResInfo
 	}
+	if !IsNil(o.SupportVlanIfIpv6) {
+		toSerialize["supportVlanIfIpv6"] = o.SupportVlanIfIpv6
+	}
 	if !IsNil(o.SupportVrf) {
 		toSerialize["supportVrf"] = o.SupportVrf
+	}
+	if !IsNil(o.TapViewSupport) {
+		toSerialize["tapViewSupport"] = o.TapViewSupport
 	}
 	if !IsNil(o.TerminalSupport) {
 		toSerialize["terminalSupport"] = o.TerminalSupport
 	}
 	if !IsNil(o.TracerouteSupport) {
 		toSerialize["tracerouteSupport"] = o.TracerouteSupport
+	}
+	if !IsNil(o.UnSupportedVrfNameExpressions) {
+		toSerialize["unSupportedVrfNameExpressions"] = o.UnSupportedVrfNameExpressions
+	}
+	if !IsNil(o.UnSupportedVrfNames) {
+		toSerialize["unSupportedVrfNames"] = o.UnSupportedVrfNames
 	}
 	if !IsNil(o.UplinkSupport) {
 		toSerialize["uplinkSupport"] = o.UplinkSupport

@@ -19,7 +19,7 @@ import (
 // checks if the LteWanPortSettingOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &LteWanPortSettingOpenApiVO{}
 
-// LteWanPortSettingOpenApiVO A list of LTE wan setting.
+// LteWanPortSettingOpenApiVO struct for LteWanPortSettingOpenApiVO
 type LteWanPortSettingOpenApiVO struct {
 	// First SIM card's bandMode: 0:auto, 1:manual, only for networkMode 4g Only and 4G Preferred
 	BandMode *int32 `json:"bandMode,omitempty"`
@@ -39,7 +39,9 @@ type LteWanPortSettingOpenApiVO struct {
 	DataRoaming bool `json:"dataRoaming"`
 	// Second SIM card's data roaming
 	DataRoaming2 *bool `json:"dataRoaming2,omitempty"`
+	// First SIM card's dial-up setting
 	DialupSetting DialupSettingOpenApiVO `json:"dialupSetting"`
+	// Second SIM card's dial-up setting
 	DialupSetting2 *DialupSettingOpenApiVO `json:"dialupSetting2,omitempty"`
 	// First SIM card's failoverTimeout. Set the dial-up timeout (100 to 3552 seconds). If the connection is not successfully established within the specified time, the gateway will use the other SIM card to connect to the internet.
 	FailoverTimeout *int32 `json:"failoverTimeout,omitempty"`
@@ -53,10 +55,10 @@ type LteWanPortSettingOpenApiVO struct {
 	NetworkMode2 *int32 `json:"networkMode2,omitempty"`
 	// Port description
 	PortDescription *string `json:"portDescription,omitempty"`
+	// Port UUID
+	PortId string `json:"portId"`
 	// Port name
 	PortName *string `json:"portName,omitempty"`
-	// Port UUID
-	PortUuId string `json:"portUuId"`
 	// The SIM card being used
 	SimCardUsed *int32 `json:"simCardUsed,omitempty"`
 	// Which SIM card is used first.
@@ -73,13 +75,13 @@ type _LteWanPortSettingOpenApiVO LteWanPortSettingOpenApiVO
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewLteWanPortSettingOpenApiVO(dataRoaming bool, dialupSetting DialupSettingOpenApiVO, mobileData bool, networkMode int32, portUuId string) *LteWanPortSettingOpenApiVO {
+func NewLteWanPortSettingOpenApiVO(dataRoaming bool, dialupSetting DialupSettingOpenApiVO, mobileData bool, networkMode int32, portId string) *LteWanPortSettingOpenApiVO {
 	this := LteWanPortSettingOpenApiVO{}
 	this.DataRoaming = dataRoaming
 	this.DialupSetting = dialupSetting
 	this.MobileData = mobileData
 	this.NetworkMode = networkMode
-	this.PortUuId = portUuId
+	this.PortId = portId
 	return &this
 }
 
@@ -603,6 +605,30 @@ func (o *LteWanPortSettingOpenApiVO) SetPortDescription(v string) {
 	o.PortDescription = &v
 }
 
+// GetPortId returns the PortId field value
+func (o *LteWanPortSettingOpenApiVO) GetPortId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.PortId
+}
+
+// GetPortIdOk returns a tuple with the PortId field value
+// and a boolean to check if the value has been set.
+func (o *LteWanPortSettingOpenApiVO) GetPortIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.PortId, true
+}
+
+// SetPortId sets field value
+func (o *LteWanPortSettingOpenApiVO) SetPortId(v string) {
+	o.PortId = v
+}
+
 // GetPortName returns the PortName field value if set, zero value otherwise.
 func (o *LteWanPortSettingOpenApiVO) GetPortName() string {
 	if o == nil || IsNil(o.PortName) {
@@ -633,30 +659,6 @@ func (o *LteWanPortSettingOpenApiVO) HasPortName() bool {
 // SetPortName gets a reference to the given string and assigns it to the PortName field.
 func (o *LteWanPortSettingOpenApiVO) SetPortName(v string) {
 	o.PortName = &v
-}
-
-// GetPortUuId returns the PortUuId field value
-func (o *LteWanPortSettingOpenApiVO) GetPortUuId() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.PortUuId
-}
-
-// GetPortUuIdOk returns a tuple with the PortUuId field value
-// and a boolean to check if the value has been set.
-func (o *LteWanPortSettingOpenApiVO) GetPortUuIdOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.PortUuId, true
-}
-
-// SetPortUuId sets field value
-func (o *LteWanPortSettingOpenApiVO) SetPortUuId(v string) {
-	o.PortUuId = v
 }
 
 // GetSimCardUsed returns the SimCardUsed field value if set, zero value otherwise.
@@ -840,10 +842,10 @@ func (o LteWanPortSettingOpenApiVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.PortDescription) {
 		toSerialize["portDescription"] = o.PortDescription
 	}
+	toSerialize["portId"] = o.PortId
 	if !IsNil(o.PortName) {
 		toSerialize["portName"] = o.PortName
 	}
-	toSerialize["portUuId"] = o.PortUuId
 	if !IsNil(o.SimCardUsed) {
 		toSerialize["simCardUsed"] = o.SimCardUsed
 	}
@@ -868,7 +870,7 @@ func (o *LteWanPortSettingOpenApiVO) UnmarshalJSON(data []byte) (err error) {
 		"dialupSetting",
 		"mobileData",
 		"networkMode",
-		"portUuId",
+		"portId",
 	}
 
 	allProperties := make(map[string]interface{})

@@ -4,26 +4,26 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**LDAPSetting** | Pointer to [**LdapSettingOpenApiVO**](LdapSettingOpenApiVO.md) |  | [optional] 
 **AuthType** | Pointer to **int32** | Authentication type of the SSL VPN server should be a value as follows: 0: local; 1: radius; 2: LDAP. | [optional] 
-**ExistLdap** | Pointer to **bool** | Whether LDAP Authentication has been configured in SSL VPN Server. | [optional] 
-**ExistRadius** | Pointer to **bool** | Whether RADIUS Authentication has been configured in SSL VPN Server. | [optional] 
-**ExitAtIdle** | Pointer to **bool** | Whether to exit when idle | [optional] 
-**ExitTime** | Pointer to **int32** | Exit time should be within the range of 5–3600(s). It is required when parameter [exitAtIdle] is true. | [optional] 
+**ExistLdap** | Pointer to **bool** | Whether LDAP Authentication has been configured in SSL VPN Server. true: configured; false: not configured. | [optional] 
+**ExistRadius** | Pointer to **bool** | Whether RADIUS Authentication has been configured in SSL VPN Server. true: configured; false: not configured. | [optional] 
+**ExitAtIdle** | Pointer to **bool** | Whether to exit when idle. true: exit when idle; false: do not exit when idle. | [optional] 
+**ExitTime** | Pointer to **int32** | Exit time should be within the range of 5–3600. It is required when parameter [exitAtIdle] is true. Unit: second. | [optional] 
 **Id** | Pointer to **string** | ID of the SSL VPN server. | [optional] 
-**IpLockSetting** | Pointer to [**LockSettingOpenApiVO**](LockSettingOpenApiVO.md) |  | [optional] 
+**IpLockSetting** | Pointer to [**LockSettingOpenApiVO**](LockSettingOpenApiVO.md) | IP lock config. | [optional] 
 **IpPoolEnd** | Pointer to **string** | The end IP of the IP pool. | [optional] 
 **IpPoolStart** | Pointer to **string** | The start IP of the IP pool. | [optional] 
-**NameLockSetting** | Pointer to [**LockSettingOpenApiVO**](LockSettingOpenApiVO.md) |  | [optional] 
+**LdapSetting** | Pointer to [**LdapSettingOpenApiVO**](LdapSettingOpenApiVO.md) | It is required when parameter [authType] is 2. | [optional] 
+**NameLockSetting** | Pointer to [**LockSettingOpenApiVO**](LockSettingOpenApiVO.md) | Name lock config. | [optional] 
 **PrimaryDns** | Pointer to **string** | Primary DNS Server of the SSL VPN server. | [optional] 
-**RadiusSetting** | Pointer to [**RadiusSettingOpenApiVO**](RadiusSettingOpenApiVO.md) |  | [optional] 
+**RadiusSetting** | Pointer to [**RadiusSettingOpenApiVO**](RadiusSettingOpenApiVO.md) | It is required when parameter [authType] is 1. | [optional] 
 **SecondaryDns** | Pointer to **string** | Secondary DNS Server of the SSL VPN server. | [optional] 
 **ServicePort** | Pointer to **int32** | Service port of the SSL VPN server should be within the range of 1–65535 | [optional] 
-**Status** | **bool** | Status of the SSL VPN server. | 
-**SupportByDsLiteAndMapE** | Pointer to **bool** | Whether this feature is supported for the DS-Lite or Map-E WAN connection types. | [optional] 
-**SupportLDAP** | Pointer to **bool** | Whether the adopted gateway supports LDAP. | [optional] 
-**SupportRadius** | Pointer to **bool** | Whether the adopted gateway supports Radius. | [optional] 
-**TotalTraffic** | Pointer to **bool** | Whether to proxy all traffic. | [optional] 
+**Status** | **bool** | Status of the SSL VPN server. true: enabled; false: disabled. Required. | 
+**SupportByDsLiteAndMapE** | Pointer to **bool** | Whether this feature is supported for the DS-Lite or Map-E WAN connection types. true: supported; false: not supported. | [optional] 
+**SupportLdap** | Pointer to **bool** | Whether the adopted gateway supports LDAP. true: supported; false: not supported. | [optional] 
+**SupportRadius** | Pointer to **bool** | Whether the adopted gateway supports Radius. true: supported; false: not supported. | [optional] 
+**TotalTraffic** | Pointer to **bool** | Whether to proxy all traffic. true: proxy all traffic; false: do not proxy all traffic. | [optional] 
 **WanIp** | Pointer to **string** | WAP IP of the SSL VPN server. | [optional] 
 **WanPort** | Pointer to **string** | WAN port of the SSL VPN server. WAN port ID can be obtained from &#39;Get internet basic info&#39; interface | [optional] 
 
@@ -45,31 +45,6 @@ will change when the set of required properties is changed
 NewSslVpnServerSettingWithDefaults instantiates a new SslVpnServerSetting object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
-
-### GetLDAPSetting
-
-`func (o *SslVpnServerSetting) GetLDAPSetting() LdapSettingOpenApiVO`
-
-GetLDAPSetting returns the LDAPSetting field if non-nil, zero value otherwise.
-
-### GetLDAPSettingOk
-
-`func (o *SslVpnServerSetting) GetLDAPSettingOk() (*LdapSettingOpenApiVO, bool)`
-
-GetLDAPSettingOk returns a tuple with the LDAPSetting field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetLDAPSetting
-
-`func (o *SslVpnServerSetting) SetLDAPSetting(v LdapSettingOpenApiVO)`
-
-SetLDAPSetting sets LDAPSetting field to given value.
-
-### HasLDAPSetting
-
-`func (o *SslVpnServerSetting) HasLDAPSetting() bool`
-
-HasLDAPSetting returns a boolean if a field has been set.
 
 ### GetAuthType
 
@@ -296,6 +271,31 @@ SetIpPoolStart sets IpPoolStart field to given value.
 
 HasIpPoolStart returns a boolean if a field has been set.
 
+### GetLdapSetting
+
+`func (o *SslVpnServerSetting) GetLdapSetting() LdapSettingOpenApiVO`
+
+GetLdapSetting returns the LdapSetting field if non-nil, zero value otherwise.
+
+### GetLdapSettingOk
+
+`func (o *SslVpnServerSetting) GetLdapSettingOk() (*LdapSettingOpenApiVO, bool)`
+
+GetLdapSettingOk returns a tuple with the LdapSetting field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLdapSetting
+
+`func (o *SslVpnServerSetting) SetLdapSetting(v LdapSettingOpenApiVO)`
+
+SetLdapSetting sets LdapSetting field to given value.
+
+### HasLdapSetting
+
+`func (o *SslVpnServerSetting) HasLdapSetting() bool`
+
+HasLdapSetting returns a boolean if a field has been set.
+
 ### GetNameLockSetting
 
 `func (o *SslVpnServerSetting) GetNameLockSetting() LockSettingOpenApiVO`
@@ -466,30 +466,30 @@ SetSupportByDsLiteAndMapE sets SupportByDsLiteAndMapE field to given value.
 
 HasSupportByDsLiteAndMapE returns a boolean if a field has been set.
 
-### GetSupportLDAP
+### GetSupportLdap
 
-`func (o *SslVpnServerSetting) GetSupportLDAP() bool`
+`func (o *SslVpnServerSetting) GetSupportLdap() bool`
 
-GetSupportLDAP returns the SupportLDAP field if non-nil, zero value otherwise.
+GetSupportLdap returns the SupportLdap field if non-nil, zero value otherwise.
 
-### GetSupportLDAPOk
+### GetSupportLdapOk
 
-`func (o *SslVpnServerSetting) GetSupportLDAPOk() (*bool, bool)`
+`func (o *SslVpnServerSetting) GetSupportLdapOk() (*bool, bool)`
 
-GetSupportLDAPOk returns a tuple with the SupportLDAP field if it's non-nil, zero value otherwise
+GetSupportLdapOk returns a tuple with the SupportLdap field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetSupportLDAP
+### SetSupportLdap
 
-`func (o *SslVpnServerSetting) SetSupportLDAP(v bool)`
+`func (o *SslVpnServerSetting) SetSupportLdap(v bool)`
 
-SetSupportLDAP sets SupportLDAP field to given value.
+SetSupportLdap sets SupportLdap field to given value.
 
-### HasSupportLDAP
+### HasSupportLdap
 
-`func (o *SslVpnServerSetting) HasSupportLDAP() bool`
+`func (o *SslVpnServerSetting) HasSupportLdap() bool`
 
-HasSupportLDAP returns a boolean if a field has been set.
+HasSupportLdap returns a boolean if a field has been set.
 
 ### GetSupportRadius
 

@@ -5,8 +5,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AttemptMessages** | Pointer to [**[]OpenApiWebhookAttemptMessageVO**](OpenApiWebhookAttemptMessageVO.md) | Attempt Message of Dispatch Log Detail | [optional] 
-**DispatchDetail** | Pointer to [**OpenApiDispatchLogDetailVO**](OpenApiDispatchLogDetailVO.md) |  | [optional] 
-**DispatchMessage** | Pointer to [**OpenApiWebhookLogMessageVO**](OpenApiWebhookLogMessageVO.md) |  | [optional] 
+**DispatchDetail** | Pointer to [**OpenApiDispatchLogDetailVO**](OpenApiDispatchLogDetailVO.md) | Dispatch Log Detail | [optional] 
+**DispatchMessage** | Pointer to [**OpenApiWebhookLogMessageVO**](OpenApiWebhookLogMessageVO.md) | Dispatch Log Message | [optional] 
 
 ## Methods
 

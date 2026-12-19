@@ -4,11 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**From55To45** | Pointer to **int32** |  | [optional] 
-**From65To55** | Pointer to **int32** |  | [optional] 
-**From71To65** | Pointer to **int32** |  | [optional] 
-**LessThan72** | Pointer to **int32** |  | [optional] 
-**MoreThan45** | Pointer to **int32** |  | [optional] 
+**From55To45** | Pointer to **int32** | Number of clients with RSSI from -55 dBm inclusive to -45 dBm exclusive. | [optional] 
+**From65To55** | Pointer to **int32** | Number of clients with RSSI from -65 dBm inclusive to -55 dBm exclusive. | [optional] 
+**From71To65** | Pointer to **int32** | Number of clients with RSSI above -72 dBm and below -65 dBm. | [optional] 
+**LessThan72** | Pointer to **int32** | Number of clients with RSSI of -72 dBm or lower. | [optional] 
+**MoreThan45** | Pointer to **int32** | Number of clients with RSSI of -45 dBm or higher. | [optional] 
 
 ## Methods
 

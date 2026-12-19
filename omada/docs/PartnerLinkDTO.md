@@ -4,21 +4,21 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Channel** | Pointer to **int32** |  | [optional] 
-**DownRate** | Pointer to **int64** |  | [optional] 
-**RadioId** | Pointer to **int32** |  | [optional] 
-**Rssi** | Pointer to **int32** |  | [optional] 
-**RssiPercent** | Pointer to **float32** |  | [optional] 
-**Rx** | Pointer to **int32** |  | [optional] 
-**RxDropPkts** | Pointer to **int64** |  | [optional] 
-**RxErrPkts** | Pointer to **int64** |  | [optional] 
-**RxRate** | Pointer to **string** |  | [optional] 
-**Snr** | Pointer to **int32** |  | [optional] 
-**Tx** | Pointer to **int32** |  | [optional] 
-**TxDropPkts** | Pointer to **int64** |  | [optional] 
-**TxErrPkts** | Pointer to **int64** |  | [optional] 
-**TxRate** | Pointer to **string** |  | [optional] 
-**UpRate** | Pointer to **int64** |  | [optional] 
+**Channel** | Pointer to **int32** | Channel used by the partner link. | [optional] 
+**DownRate** | Pointer to **int64** | Controller-calculated downlink rate for the partner radio in bps. | [optional] 
+**RadioId** | Pointer to **int32** | Radio ID used by the partner link. | [optional] 
+**Rssi** | Pointer to **int32** | Wireless signal strength for the partner link in dBm. | [optional] 
+**RssiPercent** | Pointer to **float32** | Wireless signal strength percentage for the partner link from 0 to 100. | [optional] 
+**Rx** | Pointer to **int32** | Wireless receive rate for the partner link, in Mbps. | [optional] 
+**RxDropPkts** | Pointer to **int64** | Number of packets dropped on receive for the partner link. | [optional] 
+**RxErrPkts** | Pointer to **int64** | Number of packets with receive errors for the partner link. | [optional] 
+**RxRate** | Pointer to **string** | Wireless receive rate for the partner link. | [optional] 
+**Snr** | Pointer to **int32** | Signal-to-noise ratio (SNR) for the partner link. | [optional] 
+**Tx** | Pointer to **int32** | Wireless transmit rate for the partner link, in Mbps. | [optional] 
+**TxDropPkts** | Pointer to **int64** | Number of packets dropped on transmit for the partner link. | [optional] 
+**TxErrPkts** | Pointer to **int64** | Number of packets with transmit errors for the partner link. | [optional] 
+**TxRate** | Pointer to **string** | Wireless transmit rate for the partner link. | [optional] 
+**UpRate** | Pointer to **int64** | Controller-calculated uplink rate for the partner radio in bps. | [optional] 
 
 ## Methods
 

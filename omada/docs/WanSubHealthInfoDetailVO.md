@@ -9,10 +9,10 @@ Name | Type | Description | Notes
 **AverageMos** | Pointer to **float32** | Average mean opinion score | [optional] 
 **AveragePktLoss** | Pointer to **float32** | Average packet loss | [optional] 
 **Incidents** | Pointer to [**[]AnomalyBriefCountVO**](AnomalyBriefCountVO.md) | Incident information for this health dimension, null if no incidents | [optional] 
-**Jitter** | Pointer to [**[]TimeValueItemVO**](TimeValueItemVO.md) | List of jitter | [optional] 
-**Latency** | Pointer to [**[]TimeValueItemVO**](TimeValueItemVO.md) | List of latency | [optional] 
-**Mos** | Pointer to [**[]TimeFloatValueItemVO**](TimeFloatValueItemVO.md) | List of mos | [optional] 
-**PktLoss** | Pointer to [**[]TimeFloatValueItemVO**](TimeFloatValueItemVO.md) | List of packet loss | [optional] 
+**PastJitter** | Pointer to [**[]TimeValueItemVO**](TimeValueItemVO.md) | List of jitter | [optional] 
+**PastLatency** | Pointer to [**[]TimeValueItemVO**](TimeValueItemVO.md) | List of latency | [optional] 
+**PastMos** | Pointer to [**[]TimeFloatValueItemVO**](TimeFloatValueItemVO.md) | List of mos | [optional] 
+**PastPktLoss** | Pointer to [**[]TimeFloatValueItemVO**](TimeFloatValueItemVO.md) | List of packet loss | [optional] 
 **SummaryScore** | Pointer to **int32** | Sub dimension health score | [optional] 
 **Support** | Pointer to **bool** | Sub dimension support | [optional] 
 
@@ -160,105 +160,105 @@ SetIncidents sets Incidents field to given value.
 
 HasIncidents returns a boolean if a field has been set.
 
-### GetJitter
+### GetPastJitter
 
-`func (o *WanSubHealthInfoDetailVO) GetJitter() []TimeValueItemVO`
+`func (o *WanSubHealthInfoDetailVO) GetPastJitter() []TimeValueItemVO`
 
-GetJitter returns the Jitter field if non-nil, zero value otherwise.
+GetPastJitter returns the PastJitter field if non-nil, zero value otherwise.
 
-### GetJitterOk
+### GetPastJitterOk
 
-`func (o *WanSubHealthInfoDetailVO) GetJitterOk() (*[]TimeValueItemVO, bool)`
+`func (o *WanSubHealthInfoDetailVO) GetPastJitterOk() (*[]TimeValueItemVO, bool)`
 
-GetJitterOk returns a tuple with the Jitter field if it's non-nil, zero value otherwise
+GetPastJitterOk returns a tuple with the PastJitter field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetJitter
+### SetPastJitter
 
-`func (o *WanSubHealthInfoDetailVO) SetJitter(v []TimeValueItemVO)`
+`func (o *WanSubHealthInfoDetailVO) SetPastJitter(v []TimeValueItemVO)`
 
-SetJitter sets Jitter field to given value.
+SetPastJitter sets PastJitter field to given value.
 
-### HasJitter
+### HasPastJitter
 
-`func (o *WanSubHealthInfoDetailVO) HasJitter() bool`
+`func (o *WanSubHealthInfoDetailVO) HasPastJitter() bool`
 
-HasJitter returns a boolean if a field has been set.
+HasPastJitter returns a boolean if a field has been set.
 
-### GetLatency
+### GetPastLatency
 
-`func (o *WanSubHealthInfoDetailVO) GetLatency() []TimeValueItemVO`
+`func (o *WanSubHealthInfoDetailVO) GetPastLatency() []TimeValueItemVO`
 
-GetLatency returns the Latency field if non-nil, zero value otherwise.
+GetPastLatency returns the PastLatency field if non-nil, zero value otherwise.
 
-### GetLatencyOk
+### GetPastLatencyOk
 
-`func (o *WanSubHealthInfoDetailVO) GetLatencyOk() (*[]TimeValueItemVO, bool)`
+`func (o *WanSubHealthInfoDetailVO) GetPastLatencyOk() (*[]TimeValueItemVO, bool)`
 
-GetLatencyOk returns a tuple with the Latency field if it's non-nil, zero value otherwise
+GetPastLatencyOk returns a tuple with the PastLatency field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetLatency
+### SetPastLatency
 
-`func (o *WanSubHealthInfoDetailVO) SetLatency(v []TimeValueItemVO)`
+`func (o *WanSubHealthInfoDetailVO) SetPastLatency(v []TimeValueItemVO)`
 
-SetLatency sets Latency field to given value.
+SetPastLatency sets PastLatency field to given value.
 
-### HasLatency
+### HasPastLatency
 
-`func (o *WanSubHealthInfoDetailVO) HasLatency() bool`
+`func (o *WanSubHealthInfoDetailVO) HasPastLatency() bool`
 
-HasLatency returns a boolean if a field has been set.
+HasPastLatency returns a boolean if a field has been set.
 
-### GetMos
+### GetPastMos
 
-`func (o *WanSubHealthInfoDetailVO) GetMos() []TimeFloatValueItemVO`
+`func (o *WanSubHealthInfoDetailVO) GetPastMos() []TimeFloatValueItemVO`
 
-GetMos returns the Mos field if non-nil, zero value otherwise.
+GetPastMos returns the PastMos field if non-nil, zero value otherwise.
 
-### GetMosOk
+### GetPastMosOk
 
-`func (o *WanSubHealthInfoDetailVO) GetMosOk() (*[]TimeFloatValueItemVO, bool)`
+`func (o *WanSubHealthInfoDetailVO) GetPastMosOk() (*[]TimeFloatValueItemVO, bool)`
 
-GetMosOk returns a tuple with the Mos field if it's non-nil, zero value otherwise
+GetPastMosOk returns a tuple with the PastMos field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetMos
+### SetPastMos
 
-`func (o *WanSubHealthInfoDetailVO) SetMos(v []TimeFloatValueItemVO)`
+`func (o *WanSubHealthInfoDetailVO) SetPastMos(v []TimeFloatValueItemVO)`
 
-SetMos sets Mos field to given value.
+SetPastMos sets PastMos field to given value.
 
-### HasMos
+### HasPastMos
 
-`func (o *WanSubHealthInfoDetailVO) HasMos() bool`
+`func (o *WanSubHealthInfoDetailVO) HasPastMos() bool`
 
-HasMos returns a boolean if a field has been set.
+HasPastMos returns a boolean if a field has been set.
 
-### GetPktLoss
+### GetPastPktLoss
 
-`func (o *WanSubHealthInfoDetailVO) GetPktLoss() []TimeFloatValueItemVO`
+`func (o *WanSubHealthInfoDetailVO) GetPastPktLoss() []TimeFloatValueItemVO`
 
-GetPktLoss returns the PktLoss field if non-nil, zero value otherwise.
+GetPastPktLoss returns the PastPktLoss field if non-nil, zero value otherwise.
 
-### GetPktLossOk
+### GetPastPktLossOk
 
-`func (o *WanSubHealthInfoDetailVO) GetPktLossOk() (*[]TimeFloatValueItemVO, bool)`
+`func (o *WanSubHealthInfoDetailVO) GetPastPktLossOk() (*[]TimeFloatValueItemVO, bool)`
 
-GetPktLossOk returns a tuple with the PktLoss field if it's non-nil, zero value otherwise
+GetPastPktLossOk returns a tuple with the PastPktLoss field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetPktLoss
+### SetPastPktLoss
 
-`func (o *WanSubHealthInfoDetailVO) SetPktLoss(v []TimeFloatValueItemVO)`
+`func (o *WanSubHealthInfoDetailVO) SetPastPktLoss(v []TimeFloatValueItemVO)`
 
-SetPktLoss sets PktLoss field to given value.
+SetPastPktLoss sets PastPktLoss field to given value.
 
-### HasPktLoss
+### HasPastPktLoss
 
-`func (o *WanSubHealthInfoDetailVO) HasPktLoss() bool`
+`func (o *WanSubHealthInfoDetailVO) HasPastPktLoss() bool`
 
-HasPktLoss returns a boolean if a field has been set.
+HasPastPktLoss returns a boolean if a field has been set.
 
 ### GetSummaryScore
 

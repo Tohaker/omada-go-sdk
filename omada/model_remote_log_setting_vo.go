@@ -19,16 +19,18 @@ import (
 // checks if the RemoteLogSettingVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &RemoteLogSettingVO{}
 
-// RemoteLogSettingVO Site remote logging.
+// RemoteLogSettingVO struct for RemoteLogSettingVO
 type RemoteLogSettingVO struct {
-	// Whether to enable the feature
+	// Whether to enable the feature. true: remote logging is enabled; false: remote logging is disabled. Required.
 	Enable bool `json:"enable"`
 	// The IP address of the remote log server
 	Host *string `json:"host,omitempty"`
-	// Whether it contains client log
+	// Whether it contains client log. true: client logs are included; false: client logs are not included.
 	MoreClientLog *bool `json:"moreClientLog,omitempty"`
 	// Port of the remote log server, port should be within the range of 1-65535
 	Port *int32 `json:"port,omitempty"`
+	// Syslog Protocol. 0：default; 1：RFC 5424; 2：RFC 3164
+	Protocol *int32 `json:"protocol,omitempty"`
 	// Data Source. Resource should be a value as follows: 0: new created; 1: from template; 2: override
 	Resource *int32 `json:"resource,omitempty"`
 }
@@ -173,6 +175,38 @@ func (o *RemoteLogSettingVO) SetPort(v int32) {
 	o.Port = &v
 }
 
+// GetProtocol returns the Protocol field value if set, zero value otherwise.
+func (o *RemoteLogSettingVO) GetProtocol() int32 {
+	if o == nil || IsNil(o.Protocol) {
+		var ret int32
+		return ret
+	}
+	return *o.Protocol
+}
+
+// GetProtocolOk returns a tuple with the Protocol field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RemoteLogSettingVO) GetProtocolOk() (*int32, bool) {
+	if o == nil || IsNil(o.Protocol) {
+		return nil, false
+	}
+	return o.Protocol, true
+}
+
+// HasProtocol returns a boolean if a field has been set.
+func (o *RemoteLogSettingVO) HasProtocol() bool {
+	if o != nil && !IsNil(o.Protocol) {
+		return true
+	}
+
+	return false
+}
+
+// SetProtocol gets a reference to the given int32 and assigns it to the Protocol field.
+func (o *RemoteLogSettingVO) SetProtocol(v int32) {
+	o.Protocol = &v
+}
+
 // GetResource returns the Resource field value if set, zero value otherwise.
 func (o *RemoteLogSettingVO) GetResource() int32 {
 	if o == nil || IsNil(o.Resource) {
@@ -224,6 +258,9 @@ func (o RemoteLogSettingVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Port) {
 		toSerialize["port"] = o.Port
+	}
+	if !IsNil(o.Protocol) {
+		toSerialize["protocol"] = o.Protocol
 	}
 	if !IsNil(o.Resource) {
 		toSerialize["resource"] = o.Resource

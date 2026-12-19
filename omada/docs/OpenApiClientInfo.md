@@ -14,10 +14,10 @@ Name | Type | Description | Notes
 **Blocked** | Pointer to **bool** | Whether the client is blocked. | [optional] 
 **Capabilities** | Pointer to **[]string** | One or more of the following values: Station、DOCSIS cable device、Telephone、Router、WLAN access point、Bridge、Repeater、other. | [optional] 
 **Channel** | Pointer to **int32** | (Wireless)  Actual channel. | [optional] 
-**ClientLockToApSetting** | Pointer to [**ClientLockToApDetailSetting**](ClientLockToApDetailSetting.md) |  | [optional] 
-**ConnectDevType** | Pointer to **string** | connect device type should be a value as follows: ap, switch, gateway. | [optional] 
+**ClientLockToApSetting** | Pointer to [**ClientLockToApDetailSetting**](ClientLockToApDetailSetting.md) | Client lock to ap setting. | [optional] 
+**ConnectDevType** | Pointer to **string** | Connect device type should be a value as follows: ap, switch, gateway. | [optional] 
 **ConnectType** | Pointer to **int32** | Connect type should be a value as follows: 0: wireless guest; 1: wireless user; 2: wired user. | [optional] 
-**ConnectedToWirelessRouter** | Pointer to **bool** | true: Client is connecting to a wireless router. | [optional] 
+**ConnectedToWirelessRouter** | Pointer to **bool** | True: Client is connecting to a wireless router. | [optional] 
 **Description** | Pointer to **string** | Device description. | [optional] 
 **DeviceCategory** | Pointer to **string** | Device Category: loT, TV, computer, phone... | [optional] 
 **DeviceType** | Pointer to **string** | Device Type: iphone, ipod, android, pc, printer, tv... | [optional] 
@@ -31,13 +31,15 @@ Name | Type | Description | Notes
 **HealthScore** | Pointer to **int32** | 1~3: poor; 4~7: fair; 0: no data; 8~10 good. | [optional] 
 **HostName** | Pointer to **string** | Host name, device name. | [optional] 
 **Id** | Pointer to **string** | Client ID. | [optional] 
-**IncidentNum** | Pointer to **int32** | Number of anomaly incidents in the last 10 minutes. | [optional] 
+**Incidents** | Pointer to **int32** | Number of anomaly incidents in the last 10 minutes. | [optional] 
 **Ip** | Pointer to **string** | IP Address. | [optional] 
-**IpSetting** | Pointer to [**ClientIpSetting**](ClientIpSetting.md) |  | [optional] 
+**IpSetting** | Pointer to [**ClientIpSetting**](ClientIpSetting.md) | Client IP setting. | [optional] 
 **Ipv6List** | Pointer to **[]string** | IPv6 Address. | [optional] 
 **LagId** | Pointer to **int32** | (Wired) LAG ID. Exists only when the client is connected to the LAG. | [optional] 
 **LastSeen** | Pointer to **int64** | Last found time, timestamp (ms). | [optional] 
 **LocateEnable** | Pointer to **bool** | Whether locate function is enabled | [optional] 
+**LockAp** | Pointer to **bool** | Whether the client is locked to AP, true: locked to AP, false: not locked to AP. | [optional] 
+**LockApList** | Pointer to [**[]LockDeviceInfoOpenApiVO**](LockDeviceInfoOpenApiVO.md) | List of APs to which the client is locked. | [optional] 
 **Mac** | Pointer to **string** | Client MAC Address. | [optional] 
 **Manager** | Pointer to **bool** | Whether it is the client currently being managed. | [optional] 
 **Model** | Pointer to **string** | Model of client device. | [optional] 
@@ -50,7 +52,7 @@ Name | Type | Description | Notes
 **PowerSave** | Pointer to **bool** | (Wireless)  true: Power save mode enabled. | [optional] 
 **PpskProfileName** | Pointer to **string** | (Wireless)  SSID PPSK profile name | [optional] 
 **RadioId** | Pointer to **int32** | (Wireless) Radio ID should be a value as follows: 0: 2.4GHz; 1: 5GHz-1; 2:5GHz-2; 3: 6GHz. | [optional] 
-**RateLimit** | Pointer to [**RateLimitSettingOfClient**](RateLimitSettingOfClient.md) |  | [optional] 
+**RateLimit** | Pointer to [**RateLimitSettingOfClient**](RateLimitSettingOfClient.md) | RateLimit setting. | [optional] 
 **Rssi** | Pointer to **int32** | (Wireless) Signal strength, unit: dBm. | [optional] 
 **RxRate** | Pointer to **int64** | (Wireless) Uplink negotiation rate (Kbit/s). | [optional] 
 **SignalLevel** | Pointer to **int32** | (Wireless) Signal strength percentage should be within the range of 0-100. | [optional] 
@@ -78,7 +80,7 @@ Name | Type | Description | Notes
 **Vendor** | Pointer to **string** | Vendor. | [optional] 
 **Vid** | Pointer to **int32** | (Wired) vlan. | [optional] 
 **WifiMode** | Pointer to **int32** | (Wireless) Wifi mode should be a value as follows: 0: 11a; 1: 11b; 2: 11g; 3: 11na; 4: 11ng; 5: 11ac; 6: 11axa; 7: 11axg; 8: 11beg; 9: 11bea. | [optional] 
-**Wireless** | Pointer to **bool** | true: Wireless device (connectDevType&#x3D;ap);  false: Not wireless device(connectDevType&#x3D;switch or gateway). | [optional] 
+**Wireless** | Pointer to **bool** | True: Wireless device (connectDevType&#x3D;ap);  false: Not wireless device(connectDevType&#x3D;switch or gateway). | [optional] 
 
 ## Methods
 
@@ -774,30 +776,30 @@ SetId sets Id field to given value.
 
 HasId returns a boolean if a field has been set.
 
-### GetIncidentNum
+### GetIncidents
 
-`func (o *OpenApiClientInfo) GetIncidentNum() int32`
+`func (o *OpenApiClientInfo) GetIncidents() int32`
 
-GetIncidentNum returns the IncidentNum field if non-nil, zero value otherwise.
+GetIncidents returns the Incidents field if non-nil, zero value otherwise.
 
-### GetIncidentNumOk
+### GetIncidentsOk
 
-`func (o *OpenApiClientInfo) GetIncidentNumOk() (*int32, bool)`
+`func (o *OpenApiClientInfo) GetIncidentsOk() (*int32, bool)`
 
-GetIncidentNumOk returns a tuple with the IncidentNum field if it's non-nil, zero value otherwise
+GetIncidentsOk returns a tuple with the Incidents field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetIncidentNum
+### SetIncidents
 
-`func (o *OpenApiClientInfo) SetIncidentNum(v int32)`
+`func (o *OpenApiClientInfo) SetIncidents(v int32)`
 
-SetIncidentNum sets IncidentNum field to given value.
+SetIncidents sets Incidents field to given value.
 
-### HasIncidentNum
+### HasIncidents
 
-`func (o *OpenApiClientInfo) HasIncidentNum() bool`
+`func (o *OpenApiClientInfo) HasIncidents() bool`
 
-HasIncidentNum returns a boolean if a field has been set.
+HasIncidents returns a boolean if a field has been set.
 
 ### GetIp
 
@@ -948,6 +950,56 @@ SetLocateEnable sets LocateEnable field to given value.
 `func (o *OpenApiClientInfo) HasLocateEnable() bool`
 
 HasLocateEnable returns a boolean if a field has been set.
+
+### GetLockAp
+
+`func (o *OpenApiClientInfo) GetLockAp() bool`
+
+GetLockAp returns the LockAp field if non-nil, zero value otherwise.
+
+### GetLockApOk
+
+`func (o *OpenApiClientInfo) GetLockApOk() (*bool, bool)`
+
+GetLockApOk returns a tuple with the LockAp field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLockAp
+
+`func (o *OpenApiClientInfo) SetLockAp(v bool)`
+
+SetLockAp sets LockAp field to given value.
+
+### HasLockAp
+
+`func (o *OpenApiClientInfo) HasLockAp() bool`
+
+HasLockAp returns a boolean if a field has been set.
+
+### GetLockApList
+
+`func (o *OpenApiClientInfo) GetLockApList() []LockDeviceInfoOpenApiVO`
+
+GetLockApList returns the LockApList field if non-nil, zero value otherwise.
+
+### GetLockApListOk
+
+`func (o *OpenApiClientInfo) GetLockApListOk() (*[]LockDeviceInfoOpenApiVO, bool)`
+
+GetLockApListOk returns a tuple with the LockApList field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLockApList
+
+`func (o *OpenApiClientInfo) SetLockApList(v []LockDeviceInfoOpenApiVO)`
+
+SetLockApList sets LockApList field to given value.
+
+### HasLockApList
+
+`func (o *OpenApiClientInfo) HasLockApList() bool`
+
+HasLockApList returns a boolean if a field has been set.
 
 ### GetMac
 

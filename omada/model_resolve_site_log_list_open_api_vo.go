@@ -21,7 +21,7 @@ var _ MappedNullable = &ResolveSiteLogListOpenApiVO{}
 
 // ResolveSiteLogListOpenApiVO struct for ResolveSiteLogListOpenApiVO
 type ResolveSiteLogListOpenApiVO struct {
-	// The end timeStamp of the resolve site alert log, unit: MS.
+	// The end timeStamp of the resolve site alert log, unit: millisecond
 	EndTime int64 `json:"endTime"`
 	// The module of the resolve site alert log; It is required when [selectType] is 'all', filterModule should be a value as follows: 'System' or 'Device'.
 	FilterModule *string `json:"filterModule,omitempty"`
@@ -29,7 +29,7 @@ type ResolveSiteLogListOpenApiVO struct {
 	Logs []string `json:"logs,omitempty"`
 	// Select type of logs. include: include selected logs, exclude: all but exclude selected logs, all: include all logs(Parameter [logs] need input '[]').
 	SelectType string `json:"selectType"`
-	// The start timeStamp of the resolve site alert log, unit: MS.
+	// The start timeStamp of the resolve site alert log, unit: millisecond
 	StartTime int64 `json:"startTime"`
 }
 

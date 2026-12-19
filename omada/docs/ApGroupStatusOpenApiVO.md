@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ApGroupNum** | Pointer to **int64** | the number of AP Groups | [optional] 
-**Exceeded** | Pointer to **bool** | whether the number of AP Groups exceeds the limit | [optional] 
+**Exceeded** | Pointer to **bool** | Whether the number of AP Groups exceeds the limit. true: the limit is exceeded; false: the limit is not exceeded. | [optional] 
 
 ## Methods
 

@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Layer3Access** | Pointer to **bool** |  | [optional] 
-**Resource** | Pointer to **int32** |  | [optional] 
-**SshEnable** | **bool** |  | 
-**SshServerPort** | Pointer to **int32** |  | [optional] 
+**Layer3Access** | Pointer to **bool** | Whether layer 3 access is allowed | [optional] 
+**Resource** | Pointer to **int32** | Data Source. Resource should be a value as follows: 0: new created; 1: from template; 2: override | [optional] 
+**SshEnable** | **bool** | Whether SSH is enabled | 
+**SshServerPort** | Pointer to **int32** | SSH server port | [optional] 
 
 ## Methods
 

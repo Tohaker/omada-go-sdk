@@ -14,35 +14,35 @@ import (
 	"encoding/json"
 )
 
-// checks if the OperationResponseTopologyAvailableNetworkAndSSID type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &OperationResponseTopologyAvailableNetworkAndSSID{}
+// checks if the OperationResponseTopologyAvailableNetworkAndSsid type satisfies the MappedNullable interface at compile time
+var _ MappedNullable = &OperationResponseTopologyAvailableNetworkAndSsid{}
 
-// OperationResponseTopologyAvailableNetworkAndSSID struct for OperationResponseTopologyAvailableNetworkAndSSID
-type OperationResponseTopologyAvailableNetworkAndSSID struct {
+// OperationResponseTopologyAvailableNetworkAndSsid struct for OperationResponseTopologyAvailableNetworkAndSsid
+type OperationResponseTopologyAvailableNetworkAndSsid struct {
 	ErrorCode *int32 `json:"errorCode,omitempty"`
 	Msg *string `json:"msg,omitempty"`
-	Result *TopologyAvailableNetworkAndSSID `json:"result,omitempty"`
+	Result *TopologyAvailableNetworkAndSsid `json:"result,omitempty"`
 }
 
-// NewOperationResponseTopologyAvailableNetworkAndSSID instantiates a new OperationResponseTopologyAvailableNetworkAndSSID object
+// NewOperationResponseTopologyAvailableNetworkAndSsid instantiates a new OperationResponseTopologyAvailableNetworkAndSsid object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewOperationResponseTopologyAvailableNetworkAndSSID() *OperationResponseTopologyAvailableNetworkAndSSID {
-	this := OperationResponseTopologyAvailableNetworkAndSSID{}
+func NewOperationResponseTopologyAvailableNetworkAndSsid() *OperationResponseTopologyAvailableNetworkAndSsid {
+	this := OperationResponseTopologyAvailableNetworkAndSsid{}
 	return &this
 }
 
-// NewOperationResponseTopologyAvailableNetworkAndSSIDWithDefaults instantiates a new OperationResponseTopologyAvailableNetworkAndSSID object
+// NewOperationResponseTopologyAvailableNetworkAndSsidWithDefaults instantiates a new OperationResponseTopologyAvailableNetworkAndSsid object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewOperationResponseTopologyAvailableNetworkAndSSIDWithDefaults() *OperationResponseTopologyAvailableNetworkAndSSID {
-	this := OperationResponseTopologyAvailableNetworkAndSSID{}
+func NewOperationResponseTopologyAvailableNetworkAndSsidWithDefaults() *OperationResponseTopologyAvailableNetworkAndSsid {
+	this := OperationResponseTopologyAvailableNetworkAndSsid{}
 	return &this
 }
 
 // GetErrorCode returns the ErrorCode field value if set, zero value otherwise.
-func (o *OperationResponseTopologyAvailableNetworkAndSSID) GetErrorCode() int32 {
+func (o *OperationResponseTopologyAvailableNetworkAndSsid) GetErrorCode() int32 {
 	if o == nil || IsNil(o.ErrorCode) {
 		var ret int32
 		return ret
@@ -52,7 +52,7 @@ func (o *OperationResponseTopologyAvailableNetworkAndSSID) GetErrorCode() int32 
 
 // GetErrorCodeOk returns a tuple with the ErrorCode field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *OperationResponseTopologyAvailableNetworkAndSSID) GetErrorCodeOk() (*int32, bool) {
+func (o *OperationResponseTopologyAvailableNetworkAndSsid) GetErrorCodeOk() (*int32, bool) {
 	if o == nil || IsNil(o.ErrorCode) {
 		return nil, false
 	}
@@ -60,7 +60,7 @@ func (o *OperationResponseTopologyAvailableNetworkAndSSID) GetErrorCodeOk() (*in
 }
 
 // HasErrorCode returns a boolean if a field has been set.
-func (o *OperationResponseTopologyAvailableNetworkAndSSID) HasErrorCode() bool {
+func (o *OperationResponseTopologyAvailableNetworkAndSsid) HasErrorCode() bool {
 	if o != nil && !IsNil(o.ErrorCode) {
 		return true
 	}
@@ -69,12 +69,12 @@ func (o *OperationResponseTopologyAvailableNetworkAndSSID) HasErrorCode() bool {
 }
 
 // SetErrorCode gets a reference to the given int32 and assigns it to the ErrorCode field.
-func (o *OperationResponseTopologyAvailableNetworkAndSSID) SetErrorCode(v int32) {
+func (o *OperationResponseTopologyAvailableNetworkAndSsid) SetErrorCode(v int32) {
 	o.ErrorCode = &v
 }
 
 // GetMsg returns the Msg field value if set, zero value otherwise.
-func (o *OperationResponseTopologyAvailableNetworkAndSSID) GetMsg() string {
+func (o *OperationResponseTopologyAvailableNetworkAndSsid) GetMsg() string {
 	if o == nil || IsNil(o.Msg) {
 		var ret string
 		return ret
@@ -84,7 +84,7 @@ func (o *OperationResponseTopologyAvailableNetworkAndSSID) GetMsg() string {
 
 // GetMsgOk returns a tuple with the Msg field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *OperationResponseTopologyAvailableNetworkAndSSID) GetMsgOk() (*string, bool) {
+func (o *OperationResponseTopologyAvailableNetworkAndSsid) GetMsgOk() (*string, bool) {
 	if o == nil || IsNil(o.Msg) {
 		return nil, false
 	}
@@ -92,7 +92,7 @@ func (o *OperationResponseTopologyAvailableNetworkAndSSID) GetMsgOk() (*string, 
 }
 
 // HasMsg returns a boolean if a field has been set.
-func (o *OperationResponseTopologyAvailableNetworkAndSSID) HasMsg() bool {
+func (o *OperationResponseTopologyAvailableNetworkAndSsid) HasMsg() bool {
 	if o != nil && !IsNil(o.Msg) {
 		return true
 	}
@@ -101,14 +101,14 @@ func (o *OperationResponseTopologyAvailableNetworkAndSSID) HasMsg() bool {
 }
 
 // SetMsg gets a reference to the given string and assigns it to the Msg field.
-func (o *OperationResponseTopologyAvailableNetworkAndSSID) SetMsg(v string) {
+func (o *OperationResponseTopologyAvailableNetworkAndSsid) SetMsg(v string) {
 	o.Msg = &v
 }
 
 // GetResult returns the Result field value if set, zero value otherwise.
-func (o *OperationResponseTopologyAvailableNetworkAndSSID) GetResult() TopologyAvailableNetworkAndSSID {
+func (o *OperationResponseTopologyAvailableNetworkAndSsid) GetResult() TopologyAvailableNetworkAndSsid {
 	if o == nil || IsNil(o.Result) {
-		var ret TopologyAvailableNetworkAndSSID
+		var ret TopologyAvailableNetworkAndSsid
 		return ret
 	}
 	return *o.Result
@@ -116,7 +116,7 @@ func (o *OperationResponseTopologyAvailableNetworkAndSSID) GetResult() TopologyA
 
 // GetResultOk returns a tuple with the Result field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *OperationResponseTopologyAvailableNetworkAndSSID) GetResultOk() (*TopologyAvailableNetworkAndSSID, bool) {
+func (o *OperationResponseTopologyAvailableNetworkAndSsid) GetResultOk() (*TopologyAvailableNetworkAndSsid, bool) {
 	if o == nil || IsNil(o.Result) {
 		return nil, false
 	}
@@ -124,7 +124,7 @@ func (o *OperationResponseTopologyAvailableNetworkAndSSID) GetResultOk() (*Topol
 }
 
 // HasResult returns a boolean if a field has been set.
-func (o *OperationResponseTopologyAvailableNetworkAndSSID) HasResult() bool {
+func (o *OperationResponseTopologyAvailableNetworkAndSsid) HasResult() bool {
 	if o != nil && !IsNil(o.Result) {
 		return true
 	}
@@ -132,12 +132,12 @@ func (o *OperationResponseTopologyAvailableNetworkAndSSID) HasResult() bool {
 	return false
 }
 
-// SetResult gets a reference to the given TopologyAvailableNetworkAndSSID and assigns it to the Result field.
-func (o *OperationResponseTopologyAvailableNetworkAndSSID) SetResult(v TopologyAvailableNetworkAndSSID) {
+// SetResult gets a reference to the given TopologyAvailableNetworkAndSsid and assigns it to the Result field.
+func (o *OperationResponseTopologyAvailableNetworkAndSsid) SetResult(v TopologyAvailableNetworkAndSsid) {
 	o.Result = &v
 }
 
-func (o OperationResponseTopologyAvailableNetworkAndSSID) MarshalJSON() ([]byte, error) {
+func (o OperationResponseTopologyAvailableNetworkAndSsid) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
@@ -145,7 +145,7 @@ func (o OperationResponseTopologyAvailableNetworkAndSSID) MarshalJSON() ([]byte,
 	return json.Marshal(toSerialize)
 }
 
-func (o OperationResponseTopologyAvailableNetworkAndSSID) ToMap() (map[string]interface{}, error) {
+func (o OperationResponseTopologyAvailableNetworkAndSsid) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.ErrorCode) {
 		toSerialize["errorCode"] = o.ErrorCode
@@ -159,38 +159,38 @@ func (o OperationResponseTopologyAvailableNetworkAndSSID) ToMap() (map[string]in
 	return toSerialize, nil
 }
 
-type NullableOperationResponseTopologyAvailableNetworkAndSSID struct {
-	value *OperationResponseTopologyAvailableNetworkAndSSID
+type NullableOperationResponseTopologyAvailableNetworkAndSsid struct {
+	value *OperationResponseTopologyAvailableNetworkAndSsid
 	isSet bool
 }
 
-func (v NullableOperationResponseTopologyAvailableNetworkAndSSID) Get() *OperationResponseTopologyAvailableNetworkAndSSID {
+func (v NullableOperationResponseTopologyAvailableNetworkAndSsid) Get() *OperationResponseTopologyAvailableNetworkAndSsid {
 	return v.value
 }
 
-func (v *NullableOperationResponseTopologyAvailableNetworkAndSSID) Set(val *OperationResponseTopologyAvailableNetworkAndSSID) {
+func (v *NullableOperationResponseTopologyAvailableNetworkAndSsid) Set(val *OperationResponseTopologyAvailableNetworkAndSsid) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableOperationResponseTopologyAvailableNetworkAndSSID) IsSet() bool {
+func (v NullableOperationResponseTopologyAvailableNetworkAndSsid) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableOperationResponseTopologyAvailableNetworkAndSSID) Unset() {
+func (v *NullableOperationResponseTopologyAvailableNetworkAndSsid) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableOperationResponseTopologyAvailableNetworkAndSSID(val *OperationResponseTopologyAvailableNetworkAndSSID) *NullableOperationResponseTopologyAvailableNetworkAndSSID {
-	return &NullableOperationResponseTopologyAvailableNetworkAndSSID{value: val, isSet: true}
+func NewNullableOperationResponseTopologyAvailableNetworkAndSsid(val *OperationResponseTopologyAvailableNetworkAndSsid) *NullableOperationResponseTopologyAvailableNetworkAndSsid {
+	return &NullableOperationResponseTopologyAvailableNetworkAndSsid{value: val, isSet: true}
 }
 
-func (v NullableOperationResponseTopologyAvailableNetworkAndSSID) MarshalJSON() ([]byte, error) {
+func (v NullableOperationResponseTopologyAvailableNetworkAndSsid) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableOperationResponseTopologyAvailableNetworkAndSSID) UnmarshalJSON(src []byte) error {
+func (v *NullableOperationResponseTopologyAvailableNetworkAndSsid) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

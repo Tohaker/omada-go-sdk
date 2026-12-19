@@ -1,18 +1,18 @@
 # OswPortLayoutAPI
 
-All URIs are relative to *https://use1-omada-northbound.tplinkcloud.com*
+All URIs are relative to *http://localhost:8088*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**GetOswPortLayoutVO**](OswPortLayoutAPI.md#getoswportlayoutvo) | **Get** /openapi/v1/{omadacId}/port/layout | Get all osw port layout.
+[**GetOswPortLayoutVO**](OswPortLayoutAPI.md#getoswportlayoutvo) | **Get** /openapi/v1/{omadacId}/port/layout | Get all OSW port layout
 
 
 
 ## GetOswPortLayoutVO
 
-> OperationResponse GetOswPortLayoutVO(ctx, omadacId).Execute()
+> OperationResponseOswPortLayoutVO GetOswPortLayoutVO(ctx, omadacId).Execute()
 
-Get all osw port layout.
+Get all OSW port layout
 
 
 
@@ -38,7 +38,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `OswPortLayoutAPI.GetOswPortLayoutVO``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetOswPortLayoutVO`: OperationResponse
+	// response from `GetOswPortLayoutVO`: OperationResponseOswPortLayoutVO
 	fmt.Fprintf(os.Stdout, "Response from `OswPortLayoutAPI.GetOswPortLayoutVO`: %v\n", resp)
 }
 ```
@@ -62,7 +62,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**OperationResponse**](OperationResponse.md)
+[**OperationResponseOswPortLayoutVO**](OperationResponseOswPortLayoutVO.md)
 
 ### Authorization
 

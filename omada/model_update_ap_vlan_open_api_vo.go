@@ -19,7 +19,9 @@ var _ MappedNullable = &UpdateApVlanOpenApiVO{}
 
 // UpdateApVlanOpenApiVO struct for UpdateApVlanOpenApiVO
 type UpdateApVlanOpenApiVO struct {
+	// Management VLAN setting.
 	MvlanSetting *ApMvlanSettingOpenApiVO `json:"mvlanSetting,omitempty"`
+	// VoIP VLAN setting.
 	VoipVlanSetting *ApVoipVlanSettingOpenApiVO `json:"voipVlanSetting,omitempty"`
 }
 

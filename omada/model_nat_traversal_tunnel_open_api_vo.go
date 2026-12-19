@@ -21,32 +21,36 @@ var _ MappedNullable = &NatTraversalTunnelOpenApiVO{}
 
 // NatTraversalTunnelOpenApiVO struct for NatTraversalTunnelOpenApiVO
 type NatTraversalTunnelOpenApiVO struct {
-	// App type of the remote access tunnel for the local target device. HTTP, HTTPS, SSH, TELNET.
+	// App type of the remote access tunnel for the local target device. HTTP, HTTPS, SSH, TELNET. Required.
 	AppType string `json:"appType"`
 	// If the remote access tunnel enabled auto login. true: Auto login is enabled; false: Auto login is disabled.
 	AutoLogin *bool `json:"autoLogin,omitempty"`
 	// Client's type of the remote access tunnel for the client.
 	ClientDeviceType *string `json:"clientDeviceType,omitempty"`
-	// Client's manager of the remote access tunnel for the client.
+	// Client's manager of the remote access tunnel for the client. true: The client is the manager; false: The client is not the manager.
 	ClientManager *bool `json:"clientManager,omitempty"`
 	// Client's model of the remote access tunnel for the client.
 	ClientModel *string `json:"clientModel,omitempty"`
 	// Client's name of the remote access tunnel for the client.
 	ClientName *string `json:"clientName,omitempty"`
+	// If the remote access tunnel is a custom tunnel. true: The remote access tunnel is a custom tunnel; false: The remote access tunnel is not a custom tunnel.
+	CustomTunnel *bool `json:"customTunnel,omitempty"`
 	// Valid duration time of the remote access tunnel, 1-24 hours.
 	Duration *int32 `json:"duration,omitempty"`
-	// IP address of the local target device.
+	// IP address of the local target device. Required.
 	LocalAddress string `json:"localAddress"`
 	// Mac of the local target device.
 	LocalMac *string `json:"localMac,omitempty"`
-	// Port of the local target device's service.
+	// Port of the local target device's service. Required.
 	LocalPort int32 `json:"localPort"`
-	// Name of the remote access tunnel.
+	// Name of the remote access tunnel. Required.
 	Name string `json:"name"`
-	// If open the remote access tunnel after create.
+	// If open the remote access tunnel after create. true: The remote access tunnel is connected; false: The remote access tunnel is disconnected.
 	OpenStatus *bool `json:"openStatus,omitempty"`
 	// Entry of the remote access tunnel.1: custom tunnel 2: device tunnel 3:device detail 4:client detail
 	TunnelEntryType *int32 `json:"tunnelEntryType,omitempty"`
+	// Type of the device of the remote access tunnel.
+	Type *string `json:"type,omitempty"`
 }
 
 type _NatTraversalTunnelOpenApiVO NatTraversalTunnelOpenApiVO
@@ -256,6 +260,38 @@ func (o *NatTraversalTunnelOpenApiVO) SetClientName(v string) {
 	o.ClientName = &v
 }
 
+// GetCustomTunnel returns the CustomTunnel field value if set, zero value otherwise.
+func (o *NatTraversalTunnelOpenApiVO) GetCustomTunnel() bool {
+	if o == nil || IsNil(o.CustomTunnel) {
+		var ret bool
+		return ret
+	}
+	return *o.CustomTunnel
+}
+
+// GetCustomTunnelOk returns a tuple with the CustomTunnel field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *NatTraversalTunnelOpenApiVO) GetCustomTunnelOk() (*bool, bool) {
+	if o == nil || IsNil(o.CustomTunnel) {
+		return nil, false
+	}
+	return o.CustomTunnel, true
+}
+
+// HasCustomTunnel returns a boolean if a field has been set.
+func (o *NatTraversalTunnelOpenApiVO) HasCustomTunnel() bool {
+	if o != nil && !IsNil(o.CustomTunnel) {
+		return true
+	}
+
+	return false
+}
+
+// SetCustomTunnel gets a reference to the given bool and assigns it to the CustomTunnel field.
+func (o *NatTraversalTunnelOpenApiVO) SetCustomTunnel(v bool) {
+	o.CustomTunnel = &v
+}
+
 // GetDuration returns the Duration field value if set, zero value otherwise.
 func (o *NatTraversalTunnelOpenApiVO) GetDuration() int32 {
 	if o == nil || IsNil(o.Duration) {
@@ -456,6 +492,38 @@ func (o *NatTraversalTunnelOpenApiVO) SetTunnelEntryType(v int32) {
 	o.TunnelEntryType = &v
 }
 
+// GetType returns the Type field value if set, zero value otherwise.
+func (o *NatTraversalTunnelOpenApiVO) GetType() string {
+	if o == nil || IsNil(o.Type) {
+		var ret string
+		return ret
+	}
+	return *o.Type
+}
+
+// GetTypeOk returns a tuple with the Type field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *NatTraversalTunnelOpenApiVO) GetTypeOk() (*string, bool) {
+	if o == nil || IsNil(o.Type) {
+		return nil, false
+	}
+	return o.Type, true
+}
+
+// HasType returns a boolean if a field has been set.
+func (o *NatTraversalTunnelOpenApiVO) HasType() bool {
+	if o != nil && !IsNil(o.Type) {
+		return true
+	}
+
+	return false
+}
+
+// SetType gets a reference to the given string and assigns it to the Type field.
+func (o *NatTraversalTunnelOpenApiVO) SetType(v string) {
+	o.Type = &v
+}
+
 func (o NatTraversalTunnelOpenApiVO) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -482,6 +550,9 @@ func (o NatTraversalTunnelOpenApiVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ClientName) {
 		toSerialize["clientName"] = o.ClientName
 	}
+	if !IsNil(o.CustomTunnel) {
+		toSerialize["customTunnel"] = o.CustomTunnel
+	}
 	if !IsNil(o.Duration) {
 		toSerialize["duration"] = o.Duration
 	}
@@ -496,6 +567,9 @@ func (o NatTraversalTunnelOpenApiVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.TunnelEntryType) {
 		toSerialize["tunnelEntryType"] = o.TunnelEntryType
+	}
+	if !IsNil(o.Type) {
+		toSerialize["type"] = o.Type
 	}
 	return toSerialize, nil
 }

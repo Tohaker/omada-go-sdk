@@ -1,18 +1,18 @@
 # SSOAPI
 
-All URIs are relative to *https://use1-omada-northbound.tplinkcloud.com*
+All URIs are relative to *http://localhost:8088*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**CreateExternalUserGroup**](SSOAPI.md#createexternalusergroup) | **Post** /openapi/v1/{omadacId}/sso/external-user-groups | Create new external user group
-[**CreateIdpMetadata**](SSOAPI.md#createidpmetadata) | **Post** /openapi/v1/{omadacId}/sso/saml-idps | Create new idp
+[**CreateIdpMetadata**](SSOAPI.md#createidpmetadata) | **Post** /openapi/v1/{omadacId}/sso/saml-idps | Create new IDP
 [**DeleteExternalUserGroup**](SSOAPI.md#deleteexternalusergroup) | **Delete** /openapi/v1/{omadacId}/sso/external-user-groups/{externalUserGroupId} | Delete an existing external user group
-[**DeleteIdpMetadata**](SSOAPI.md#deleteidpmetadata) | **Delete** /openapi/v1/{omadacId}/sso/saml-idps/{idpId} | Delete an existing idp
+[**DeleteIdpMetadata**](SSOAPI.md#deleteidpmetadata) | **Delete** /openapi/v1/{omadacId}/sso/saml-idps/{idpId} | Delete an existing IDP
 [**GetExternalUserGroupList**](SSOAPI.md#getexternalusergrouplist) | **Get** /openapi/v1/{omadacId}/sso/external-user-groups | Get external user group list
 [**GetExternalUserList**](SSOAPI.md#getexternaluserlist) | **Get** /openapi/v1/{omadacId}/sso/external-users | Get external user list
-[**GetIdpMetadataList**](SSOAPI.md#getidpmetadatalist) | **Get** /openapi/v1/{omadacId}/sso/saml-idps | Get idp list
+[**GetIdpMetadataList**](SSOAPI.md#getidpmetadatalist) | **Get** /openapi/v1/{omadacId}/sso/saml-idps | Get IDP list
 [**ModifyExternalUserGroup**](SSOAPI.md#modifyexternalusergroup) | **Put** /openapi/v1/{omadacId}/sso/external-user-groups/{externalUserGroupId} | Modify an existing external user group
-[**ModifyIdpMetadata**](SSOAPI.md#modifyidpmetadata) | **Put** /openapi/v1/{omadacId}/sso/saml-idps/{idpId} | Modify an existing idp
+[**ModifyIdpMetadata**](SSOAPI.md#modifyidpmetadata) | **Put** /openapi/v1/{omadacId}/sso/saml-idps/{idpId} | Modify an existing IDP
 
 
 
@@ -92,7 +92,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseResponseIdVO CreateIdpMetadata(ctx, omadacId).IdpMetadataOpenApiVO(idpMetadataOpenApiVO).Execute()
 
-Create new idp
+Create new IDP
 
 
 
@@ -237,7 +237,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult DeleteIdpMetadata(ctx, omadacId, idpId).Execute()
 
-Delete an existing idp
+Delete an existing IDP
 
 
 
@@ -308,7 +308,7 @@ Name | Type | Description  | Notes
 
 ## GetExternalUserGroupList
 
-> OperationResponseGridVOExternalUserGroupDetailOpenApiVO GetExternalUserGroupList(ctx, omadacId).Page(page).PageSize(pageSize).SortsName(sortsName).SearchKey(searchKey).Execute()
+> OperationResponseGridVOExternalUserGroupDetailOpenApiVO GetExternalUserGroupList(ctx, omadacId).Page(page).PageSize(pageSize).SearchKey(searchKey).Execute()
 
 Get external user group list
 
@@ -328,14 +328,13 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
-	sortsName := "sortsName_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 	searchKey := "searchKey_example" // string | Fuzzy query parameters, support field name (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.SSOAPI.GetExternalUserGroupList(context.Background(), omadacId).Page(page).PageSize(pageSize).SortsName(sortsName).SearchKey(searchKey).Execute()
+	resp, r, err := apiClient.SSOAPI.GetExternalUserGroupList(context.Background(), omadacId).Page(page).PageSize(pageSize).SearchKey(searchKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `SSOAPI.GetExternalUserGroupList``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -361,9 +360,8 @@ Other parameters are passed through a pointer to a apiGetExternalUserGroupListRe
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
- **sortsName** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
  **searchKey** | **string** | Fuzzy query parameters, support field name | 
 
 ### Return type
@@ -406,8 +404,8 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 	sortsUserName := "sortsUserName_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
 	searchKey := "searchKey_example" // string | Fuzzy query parameters, support field userName (optional)
 
@@ -439,8 +437,8 @@ Other parameters are passed through a pointer to a apiGetExternalUserListRequest
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
  **sortsUserName** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
  **searchKey** | **string** | Fuzzy query parameters, support field userName | 
 
@@ -466,7 +464,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseGridVOIdpMetadataDetailOpenApiVO GetIdpMetadataList(ctx, omadacId).Page(page).PageSize(pageSize).SortsIdpName(sortsIdpName).Execute()
 
-Get idp list
+Get IDP list
 
 
 
@@ -484,8 +482,8 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–100. Defaults to 20. (optional) (default to 20)
 	sortsIdpName := "sortsIdpName_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -516,8 +514,8 @@ Other parameters are passed through a pointer to a apiGetIdpMetadataListRequest 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–100. Defaults to 20. | [default to 20]
  **sortsIdpName** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
 
 ### Return type
@@ -617,7 +615,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult ModifyIdpMetadata(ctx, omadacId, idpId).IdpMetadataOpenApiVO(idpMetadataOpenApiVO).Execute()
 
-Modify an existing idp
+Modify an existing IDP
 
 
 
@@ -635,7 +633,7 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	idpId := "idpId_example" // string | IdP id
+	idpId := "idpId_example" // string | IdP ID
 	idpMetadataOpenApiVO := *openapiclient.NewIdpMetadataOpenApiVO("EntityId_example", "LoginUrl_example", "Name_example", "X509Certificate_example") // IdpMetadataOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -657,7 +655,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
-**idpId** | **string** | IdP id | 
+**idpId** | **string** | IdP ID | 
 
 ### Other Parameters
 

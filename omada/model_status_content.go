@@ -23,6 +23,7 @@ type StatusContent struct {
 	Mac *bool `json:"mac,omitempty"`
 	// Whether to query device model name.
 	Name *bool `json:"name,omitempty"`
+	// WAN port status items to query via SMS.
 	Ports []ContentPortInfo `json:"ports,omitempty"`
 	// Whether to query device boot time.
 	Uptime *bool `json:"uptime,omitempty"`

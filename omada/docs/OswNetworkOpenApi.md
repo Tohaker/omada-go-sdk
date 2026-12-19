@@ -4,14 +4,15 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**DhcpRelay** | Pointer to [**OswDhcpRelayOpenApiVO**](OswDhcpRelayOpenApiVO.md) |  | [optional] 
-**DhcpServer** | Pointer to [**OswDhcpServerOpenApiVO**](OswDhcpServerOpenApiVO.md) |  | [optional] 
+**DhcpRelay** | Pointer to [**OswDhcpRelayOpenApiVO**](OswDhcpRelayOpenApiVO.md) | Network DHCP relay settings. Required when mode is 2. | [optional] 
+**DhcpServer** | Pointer to [**OswDhcpServerOpenApiVO**](OswDhcpServerOpenApiVO.md) | Network DHCP server settings. Required when mode is 1. | [optional] 
 **Id** | **string** | Network ID | 
-**Ip** | Pointer to [**OswIpSettingOpenApiVO**](OswIpSettingOpenApiVO.md) |  | [optional] 
-**Ipv6** | Pointer to [**OswIpv6SettingOpenApiVO**](OswIpv6SettingOpenApiVO.md) |  | [optional] 
+**InterfaceInfo** | Pointer to [**OswInterfaceInfoVO**](OswInterfaceInfoVO.md) | Interface information | [optional] 
+**Ip** | Pointer to [**OswIpSettingOpenApiVO**](OswIpSettingOpenApiVO.md) | Network IP setting. | [optional] 
+**Ipv6** | Pointer to [**OswIpv6SettingOpenApiVO**](OswIpv6SettingOpenApiVO.md) | Network IPV6 setting. Required when ipv6Enable is true. | [optional] 
 **Ipv6Enable** | Pointer to **bool** | Enable IPV6 or not. | [optional] 
 **Mode** | **int32** | DHCP mode. 0: None, mode 1: DHCP Server, mode 2: DHCP Relay | 
-**Mtu** | Pointer to **int32** | MTU, MTU value should be less than or equal to the jumbo value | [optional] 
+**Mtu** | Pointer to **int32** | MTU, MTU value should be within the range of 512-9216 and less than or equal to the jumbo value | [optional] 
 **Mvlan** | **bool** | Indicate the vlan is management vlan or not. | 
 **Name** | Pointer to **string** | Switch network name. | [optional] 
 **Status** | Pointer to **bool** | Enable status of the network vlan. Note: this field only takes effect when toggling switch status on the Interface list page and is ignored by other switch network edit APIs. | [optional] 
@@ -106,6 +107,31 @@ and a boolean to check if the value has been set.
 
 SetId sets Id field to given value.
 
+
+### GetInterfaceInfo
+
+`func (o *OswNetworkOpenApi) GetInterfaceInfo() OswInterfaceInfoVO`
+
+GetInterfaceInfo returns the InterfaceInfo field if non-nil, zero value otherwise.
+
+### GetInterfaceInfoOk
+
+`func (o *OswNetworkOpenApi) GetInterfaceInfoOk() (*OswInterfaceInfoVO, bool)`
+
+GetInterfaceInfoOk returns a tuple with the InterfaceInfo field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetInterfaceInfo
+
+`func (o *OswNetworkOpenApi) SetInterfaceInfo(v OswInterfaceInfoVO)`
+
+SetInterfaceInfo sets InterfaceInfo field to given value.
+
+### HasInterfaceInfo
+
+`func (o *OswNetworkOpenApi) HasInterfaceInfo() bool`
+
+HasInterfaceInfo returns a boolean if a field has been set.
 
 ### GetIp
 

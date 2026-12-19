@@ -7,15 +7,15 @@ Name | Type | Description | Notes
 **ApplyToAllPortals** | Pointer to **bool** | Is the localuser effective for all portals, including all newly created portals | [optional] 
 **BindingType** | **int32** | MAC binding type should be a value as follows: 0: no binding; 1: static binding; 2: dynamic binding. | 
 **Enable** | **bool** | Whether to enable. | 
-**ExpirationTime** | **int64** | Expiration timestamp. Unit:ms. | 
+**ExpirationTime** | **int64** | Expiration timestamp. unit: millisecond | 
 **Logout** | Pointer to **bool** | local user logout. enable local user logout | [optional] 
 **MacAddress** | Pointer to **string** | Mac address,the value is only available when the macType is static binding or dynamic binding. | [optional] 
 **MaxUsers** | Pointer to **int32** | The maximum number of users online at the same time when the MAC binding type is No Binding. It cannot be modified after initialization. MaxUsers should be within the range of 1–2048. | [optional] 
 **Name** | Pointer to **string** | Name should contain 1 to 128 characters, with no spaces at the beginning and end, and spaces in the middle | [optional] 
 **Password** | **string** | Password should contain 1 to 128 characters. | 
 **Phone** | Pointer to **string** | Phone number should contain 1 to 20 characters. | [optional] 
-**Portals** | **[]string** | Bound portal ID list. Portal can be created using &#39;Add portal&#39; interface, and portal ID can be obtained from &#39;Get portal list in a site&#39; interface | 
-**RateLimit** | [**RateLimitOpenApiVO**](RateLimitOpenApiVO.md) |  | 
+**Portals** | Pointer to **[]string** | Bound portal ID list. Portal can be created using &#39;Add portal&#39; interface, and portal ID can be obtained from &#39;Get portal list in a site&#39; interface | [optional] 
+**RateLimit** | [**RateLimitOpenApiVO**](RateLimitOpenApiVO.md) | When configuring rate limit, can only configure one of rateLimitProfileId or customRateLimit. | 
 **TrafficLimit** | Pointer to **int64** | Traffic limit in MB. It should be within the range of 1–10485760. | [optional] 
 **TrafficLimitEnable** | **bool** | Whether to enable traffic limit. | 
 **TrafficLimitFrequency** | Pointer to **int32** | Frequency of traffic limit should be a value as follows: 0: total; 1: daily; 2: weekly; 3: monthly. | [optional] 
@@ -24,7 +24,7 @@ Name | Type | Description | Notes
 
 ### NewModifyLocalUserOpenApiVO
 
-`func NewModifyLocalUserOpenApiVO(bindingType int32, enable bool, expirationTime int64, password string, portals []string, rateLimit RateLimitOpenApiVO, trafficLimitEnable bool, ) *ModifyLocalUserOpenApiVO`
+`func NewModifyLocalUserOpenApiVO(bindingType int32, enable bool, expirationTime int64, password string, rateLimit RateLimitOpenApiVO, trafficLimitEnable bool, ) *ModifyLocalUserOpenApiVO`
 
 NewModifyLocalUserOpenApiVO instantiates a new ModifyLocalUserOpenApiVO object
 This constructor will assign default values to properties that have it defined,
@@ -288,6 +288,11 @@ and a boolean to check if the value has been set.
 
 SetPortals sets Portals field to given value.
 
+### HasPortals
+
+`func (o *ModifyLocalUserOpenApiVO) HasPortals() bool`
+
+HasPortals returns a boolean if a field has been set.
 
 ### GetRateLimit
 

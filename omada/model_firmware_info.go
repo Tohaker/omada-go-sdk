@@ -23,10 +23,11 @@ type FirmwareInfo struct {
 	Description *string `json:"description,omitempty"`
 	// ID
 	Id *string `json:"id,omitempty"`
+	// Model type information.
 	ModelTypeInfo *ModelTypeInfoOpenApiVO `json:"modelTypeInfo,omitempty"`
 	// File name
 	Name *string `json:"name,omitempty"`
-	// Uploaded timestamp (ms)
+	// Uploaded timestamp (ms). Unit: millisecond.
 	UploadTime *int64 `json:"uploadTime,omitempty"`
 }
 

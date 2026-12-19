@@ -5,9 +5,9 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Ip** | Pointer to **string** | IP of the SSL VPN lock. It is required when parameter [type] is 1. | [optional] 
-**TotalLockTime** | **int32** | Total lock time of the SSL VPN lock should be within the range of 1–1080(min). | 
-**Type** | **int32** | Type of the SSL VPN lock should be a value as follows: 0:username, 1:IP. It can not be modified. | 
-**Username** | Pointer to **string** | Username of the SSL VPN lock. It is required when parameter [type] is 0. | [optional] 
+**TotalLockTime** | **int32** | Total lock time of the SSL VPN lock should be within the range of 1–1080. Required. Unit: minute. Unit: millisecond. | 
+**Type** | **int32** | Type of the SSL VPN lock should be a value as follows: 0: username; 1: IP. It cannot be modified. Required. | 
+**Username** | Pointer to **string** | Username of the SSL VPN lock. 1-20 characters, using a combination of letters, digits and underscores. It is required when parameter [type] is 0. | [optional] 
 
 ## Methods
 

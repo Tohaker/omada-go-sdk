@@ -19,6 +19,7 @@ var _ MappedNullable = &SiteMulticastRateLimitSetting{}
 
 // SiteMulticastRateLimitSetting Site multicast rate limit setting
 type SiteMulticastRateLimitSetting struct {
+	// Multicast rate-limit settings.
 	McastRateLimit *McastRateLimitSettingVO `json:"mcastRateLimit,omitempty"`
 }
 

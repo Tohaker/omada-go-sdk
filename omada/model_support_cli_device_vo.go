@@ -25,6 +25,7 @@ type SupportCliDeviceVO struct {
 	DeviceSeriesType *int32 `json:"deviceSeriesType,omitempty"`
 	// Ip address
 	Ip *string `json:"ip,omitempty"`
+	// The numeric (long) form of the IP address, used for sorting.
 	IpLong *int64 `json:"ipLong,omitempty"`
 	// Device mac
 	Mac *string `json:"mac,omitempty"`

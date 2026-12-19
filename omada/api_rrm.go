@@ -23,9 +23,9 @@ import (
 type RrmAPI interface {
 
 	/*
-	GetRrmIncompatibleAps Get incompatible rrm ap list
+	GetRrmIncompatibleAps Get incompatible RRM AP list
 
-	Get incompatible rrm ap list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Network Config Page View Only
+	Get incompatible RRM AP list<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -39,9 +39,9 @@ type RrmAPI interface {
 	GetRrmIncompatibleApsExecute(r RrmAPIGetRrmIncompatibleApsRequest) (*OperationResponseGridVORrmIncompatibleApOpenApiVO, *http.Response, error)
 
 	/*
-	GetRrmSetting Get Rrm setting
+	GetRrmSetting Get RRM setting
 
-	Get RRM setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Get RRM setting<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -55,25 +55,9 @@ type RrmAPI interface {
 	GetRrmSettingExecute(r RrmAPIGetRrmSettingRequest) (*OperationResponseRrmSettingOpenApiVO, *http.Response, error)
 
 	/*
-	GetRrmSettingTemplate Get Rrm template setting
+	ModifyRrmSetting Modify RRM setting
 
-	Get RRM template setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param omadacId Omada ID
-	@param siteTemplateId Site Template ID
-	@return RrmAPIGetRrmSettingTemplateRequest
-	*/
-	GetRrmSettingTemplate(ctx context.Context, omadacId string, siteTemplateId string) RrmAPIGetRrmSettingTemplateRequest
-
-	// GetRrmSettingTemplateExecute executes the request
-	//  @return OperationResponseRrmSettingOpenApiVO
-	GetRrmSettingTemplateExecute(r RrmAPIGetRrmSettingTemplateRequest) (*OperationResponseRrmSettingOpenApiVO, *http.Response, error)
-
-	/*
-	ModifyRrmSetting Modify Rrm setting
-
-	Modify Rrm setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-34800  -  No SSIDs are configured on the corresponding radio band.<br/>-34803  -  The AP is performing WLAN optimization. Please try again later.
+	Modify RRM setting<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-34800  -  No SSIDs are configured on the corresponding radio band.<br/>-34803  -  Optimizing WLAN... Please wait.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -85,22 +69,6 @@ type RrmAPI interface {
 	// ModifyRrmSettingExecute executes the request
 	//  @return OperationResponseWithoutResult
 	ModifyRrmSettingExecute(r RrmAPIModifyRrmSettingRequest) (*OperationResponseWithoutResult, *http.Response, error)
-
-	/*
-	ModifyRrmSettingTemplate Modify Rrm template setting
-
-	Modify Rrm template setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param omadacId Omada ID
-	@param siteTemplateId Site Template ID
-	@return RrmAPIModifyRrmSettingTemplateRequest
-	*/
-	ModifyRrmSettingTemplate(ctx context.Context, omadacId string, siteTemplateId string) RrmAPIModifyRrmSettingTemplateRequest
-
-	// ModifyRrmSettingTemplateExecute executes the request
-	//  @return OperationResponseWithoutResult
-	ModifyRrmSettingTemplateExecute(r RrmAPIModifyRrmSettingTemplateRequest) (*OperationResponseWithoutResult, *http.Response, error)
 }
 
 // RrmAPIService RrmAPI service
@@ -117,13 +85,13 @@ type RrmAPIGetRrmIncompatibleApsRequest struct {
 	searchKey *string
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r RrmAPIGetRrmIncompatibleApsRequest) Page(page int32) RrmAPIGetRrmIncompatibleApsRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r RrmAPIGetRrmIncompatibleApsRequest) PageSize(pageSize int32) RrmAPIGetRrmIncompatibleApsRequest {
 	r.pageSize = &pageSize
 	return r
@@ -146,9 +114,9 @@ func (r RrmAPIGetRrmIncompatibleApsRequest) Execute() (*OperationResponseGridVOR
 }
 
 /*
-GetRrmIncompatibleAps Get incompatible rrm ap list
+GetRrmIncompatibleAps Get incompatible RRM AP list
 
-Get incompatible rrm ap list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Network Config Page View Only
+Get incompatible RRM AP list<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -186,15 +154,21 @@ func (a *RrmAPIService) GetRrmIncompatibleApsExecute(r RrmAPIGetRrmIncompatibleA
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 10
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.sortsName != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.name", r.sortsName, "form", "")
 	}
@@ -281,9 +255,9 @@ func (r RrmAPIGetRrmSettingRequest) Execute() (*OperationResponseRrmSettingOpenA
 }
 
 /*
-GetRrmSetting Get Rrm setting
+GetRrmSetting Get RRM setting
 
-Get RRM setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Get RRM setting<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -390,127 +364,6 @@ func (a *RrmAPIService) GetRrmSettingExecute(r RrmAPIGetRrmSettingRequest) (*Ope
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type RrmAPIGetRrmSettingTemplateRequest struct {
-	ctx context.Context
-	ApiService RrmAPI
-	omadacId string
-	siteTemplateId string
-}
-
-func (r RrmAPIGetRrmSettingTemplateRequest) Execute() (*OperationResponseRrmSettingOpenApiVO, *http.Response, error) {
-	return r.ApiService.GetRrmSettingTemplateExecute(r)
-}
-
-/*
-GetRrmSettingTemplate Get Rrm template setting
-
-Get RRM template setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param omadacId Omada ID
- @param siteTemplateId Site Template ID
- @return RrmAPIGetRrmSettingTemplateRequest
-*/
-func (a *RrmAPIService) GetRrmSettingTemplate(ctx context.Context, omadacId string, siteTemplateId string) RrmAPIGetRrmSettingTemplateRequest {
-	return RrmAPIGetRrmSettingTemplateRequest{
-		ApiService: a,
-		ctx: ctx,
-		omadacId: omadacId,
-		siteTemplateId: siteTemplateId,
-	}
-}
-
-// Execute executes the request
-//  @return OperationResponseRrmSettingOpenApiVO
-func (a *RrmAPIService) GetRrmSettingTemplateExecute(r RrmAPIGetRrmSettingTemplateRequest) (*OperationResponseRrmSettingOpenApiVO, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OperationResponseRrmSettingOpenApiVO
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "RrmAPIService.GetRrmSettingTemplate")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/rrm/config"
-	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteTemplateId"+"}", url.PathEscape(parameterValueToString(r.siteTemplateId, "siteTemplateId")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
 type RrmAPIModifyRrmSettingRequest struct {
 	ctx context.Context
 	ApiService RrmAPI
@@ -529,9 +382,9 @@ func (r RrmAPIModifyRrmSettingRequest) Execute() (*OperationResponseWithoutResul
 }
 
 /*
-ModifyRrmSetting Modify Rrm setting
+ModifyRrmSetting Modify RRM setting
 
-Modify Rrm setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-34800  -  No SSIDs are configured on the corresponding radio band.<br/>-34803  -  The AP is performing WLAN optimization. Please try again later.
+Modify RRM setting<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-34800  -  No SSIDs are configured on the corresponding radio band.<br/>-34803  -  Optimizing WLAN... Please wait.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -565,138 +418,6 @@ func (a *RrmAPIService) ModifyRrmSettingExecute(r RrmAPIModifyRrmSettingRequest)
 	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/rrm/config"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.rrmSettingOpenApiVO == nil {
-		return localVarReturnValue, nil, reportError("rrmSettingOpenApiVO is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.rrmSettingOpenApiVO
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type RrmAPIModifyRrmSettingTemplateRequest struct {
-	ctx context.Context
-	ApiService RrmAPI
-	omadacId string
-	siteTemplateId string
-	rrmSettingOpenApiVO *RrmSettingOpenApiVO
-}
-
-func (r RrmAPIModifyRrmSettingTemplateRequest) RrmSettingOpenApiVO(rrmSettingOpenApiVO RrmSettingOpenApiVO) RrmAPIModifyRrmSettingTemplateRequest {
-	r.rrmSettingOpenApiVO = &rrmSettingOpenApiVO
-	return r
-}
-
-func (r RrmAPIModifyRrmSettingTemplateRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.ModifyRrmSettingTemplateExecute(r)
-}
-
-/*
-ModifyRrmSettingTemplate Modify Rrm template setting
-
-Modify Rrm template setting<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param omadacId Omada ID
- @param siteTemplateId Site Template ID
- @return RrmAPIModifyRrmSettingTemplateRequest
-*/
-func (a *RrmAPIService) ModifyRrmSettingTemplate(ctx context.Context, omadacId string, siteTemplateId string) RrmAPIModifyRrmSettingTemplateRequest {
-	return RrmAPIModifyRrmSettingTemplateRequest{
-		ApiService: a,
-		ctx: ctx,
-		omadacId: omadacId,
-		siteTemplateId: siteTemplateId,
-	}
-}
-
-// Execute executes the request
-//  @return OperationResponseWithoutResult
-func (a *RrmAPIService) ModifyRrmSettingTemplateExecute(r RrmAPIModifyRrmSettingTemplateRequest) (*OperationResponseWithoutResult, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OperationResponseWithoutResult
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "RrmAPIService.ModifyRrmSettingTemplate")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/rrm/config"
-	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteTemplateId"+"}", url.PathEscape(parameterValueToString(r.siteTemplateId, "siteTemplateId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}

@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**MacFilterEnable** | Pointer to **bool** | SSID MAC Filter global config status. True: enable, false: disable. | [optional] 
+**MacFilterEnable** | Pointer to **bool** | SSID MAC Filter global config status. true: enabled; false: disabled. | [optional] 
 **MacFilterId** | Pointer to **string** | This field represents MAC Group Profile ID. MAC Group Profile can be created using Create a new group profile interface, and MAC Group Profile ID can be obtained from Get group profile list by type interface. | [optional] 
 **OuiProfileIdList** | Pointer to **[]string** | This field represents OUI Profile ID list. OUI Profile can be created using Create OUI profile interface, and OUI Profile ID can be obtained from Get OUI profile summary list interface. | [optional] 
 **Policy** | Pointer to **int32** | SSID MAC Filter policy config mode; It should be a value as follows: 0: Deny List, 1: Allow List. | [optional] 

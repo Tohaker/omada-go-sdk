@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **DefaultRole** | Pointer to **bool** | Whether role is default role | [optional] 
 **Id** | Pointer to **string** | Role ID | [optional] 
 **Name** | Pointer to **string** | Role Name | [optional] 
-**Privilege** | Pointer to [**ControllerRoleVO**](ControllerRoleVO.md) |  | [optional] 
+**Privilege** | Pointer to **map[string]int32** | Privileges granted to the role. The map key is the permission name, and the map value is the permission value: 0 means not granted, and a value greater than 0 means granted. For details of the map key, see the Standard and Customer-Level Privileges appendix in the Open API Access Guide 7.10.1. | [optional] 
 **Source** | Pointer to **int32** | Role created resource. It should be a value as follows: 0: default; 1:create by standard controller or customer controller; 2: create by MSP | [optional] 
 **Type** | Pointer to **int32** | Role Type should be a value as follows: 0: standard; 1: customer; 2: msp. | [optional] 
 
@@ -107,20 +107,20 @@ HasName returns a boolean if a field has been set.
 
 ### GetPrivilege
 
-`func (o *ControllerRoleDetailVO) GetPrivilege() ControllerRoleVO`
+`func (o *ControllerRoleDetailVO) GetPrivilege() map[string]int32`
 
 GetPrivilege returns the Privilege field if non-nil, zero value otherwise.
 
 ### GetPrivilegeOk
 
-`func (o *ControllerRoleDetailVO) GetPrivilegeOk() (*ControllerRoleVO, bool)`
+`func (o *ControllerRoleDetailVO) GetPrivilegeOk() (*map[string]int32, bool)`
 
 GetPrivilegeOk returns a tuple with the Privilege field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPrivilege
 
-`func (o *ControllerRoleDetailVO) SetPrivilege(v ControllerRoleVO)`
+`func (o *ControllerRoleDetailVO) SetPrivilege(v map[string]int32)`
 
 SetPrivilege sets Privilege field to given value.
 

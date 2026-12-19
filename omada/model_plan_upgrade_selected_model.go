@@ -19,12 +19,13 @@ import (
 // checks if the PlanUpgradeSelectedModel type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &PlanUpgradeSelectedModel{}
 
-// PlanUpgradeSelectedModel List of model selected for planned upgrade
+// PlanUpgradeSelectedModel struct for PlanUpgradeSelectedModel
 type PlanUpgradeSelectedModel struct {
-	// Selected model version list, software version, such as \"2.5.0 Build 20190118 Rel. 64821\".
+	// Selected model version list, software version, such as \"2.5.0 Build 20190118 Rel. 64821\". Required.
 	CurrentVersion []string `json:"currentVersion"`
+	// Model type information. Required.
 	ModelTypeInfo ModelTypeInfoOpenApiVO `json:"modelTypeInfo"`
-	// Target version.
+	// Target version. Required.
 	TargetVersion string `json:"targetVersion"`
 }
 

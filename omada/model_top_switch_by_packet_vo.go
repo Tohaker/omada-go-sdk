@@ -17,7 +17,7 @@ import (
 // checks if the TopSwitchByPacketVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &TopSwitchByPacketVO{}
 
-// TopSwitchByPacketVO Top switch by packet loss and error
+// TopSwitchByPacketVO struct for TopSwitchByPacketVO
 type TopSwitchByPacketVO struct {
 	// Not supported by the firmware on some devices
 	NeedTip *bool `json:"needTip,omitempty"`

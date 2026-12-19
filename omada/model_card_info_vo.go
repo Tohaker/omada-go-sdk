@@ -19,51 +19,87 @@ var _ MappedNullable = &CardInfoVO{}
 
 // CardInfoVO struct for CardInfoVO
 type CardInfoVO struct {
+	// Alert summary.
 	AlertSummary *AlertSummaryTrendVO `json:"alertSummary,omitempty"`
+	// AP health.
 	ApHealth []DeviceHealthVO `json:"apHealth,omitempty"`
+	// AP status.
 	ApStatus []OnlineOfflineVO `json:"apStatus,omitempty"`
+	// Application categories.
 	AppCategories *AppCategoryTrafficsVO `json:"appCategories,omitempty"`
+	// Client connection trend.
 	ClientConnectionTrend *ClientConnectionTrend `json:"clientConnectionTrend,omitempty"`
+	// Client health trend.
 	ClientHealthTrend []ClientHealthTrendVO `json:"clientHealthTrend,omitempty"`
+	// Client traffic info.
 	ClientTraffic *ClientTrafficInfo `json:"clientTraffic,omitempty"`
 	// Clients association activities with time.
 	ClientsAssociationActivities []ClientAssociationActivities `json:"clientsAssociationActivities,omitempty"`
-	// Clients data rate distribution trend
+	// Clients data rate distribution trend.
 	ClientsDataRate []DataRateDistributionVO `json:"clientsDataRate,omitempty"`
+	// Client statistics overview.
 	ClientsOverview *ClientStatisticsOverview `json:"clientsOverview,omitempty"`
-	// Clients RSSI distribution trend
+	// Clients RSSI distribution trend.
 	ClientsRssi []RssiDistributionVO `json:"clientsRssi,omitempty"`
-	// Clients SNR distribution trend
+	// Clients SNR distribution trend.
 	ClientsSnr []SnrDistributionVO `json:"clientsSnr,omitempty"`
+	// Client distribution with association times.
 	ClientsWithOnboardingTimes *ClientsWithOnBoardingTimes `json:"clientsWithOnboardingTimes,omitempty"`
+	// Device health trend.
 	DeviceHealthTrend []DeviceHealthVO `json:"deviceHealthTrend,omitempty"`
+	// Device status.
 	DeviceStatus []OnlineOfflineVO `json:"deviceStatus,omitempty"`
+	// Gateway summary.
 	GatewaySummary *GatewaySummaryVO `json:"gatewaySummary,omitempty"`
+	// Internet.
 	Internet *NetworkActivityVO `json:"internet,omitempty"`
-	// ISP Load
+	// ISP Load.
 	IspLoad []IspLoadVO `json:"ispLoad,omitempty"`
+	// Network.
 	Network *NetworkVO `json:"network,omitempty"`
+	// Overview summary.
 	OverviewSummary *OverViewSummaryVO `json:"overviewSummary,omitempty"`
+	// PoE power trend.
 	PoePowerTrend []PoePowerTrendVO `json:"poePowerTrend,omitempty"`
+	// Switch alert and reboot.
 	SwitchAlertReboot *SwitchAlertRebootVO `json:"switchAlertReboot,omitempty"`
+	// Switch health trend.
 	SwitchHealthTrend []DeviceHealthVO `json:"switchHealthTrend,omitempty"`
+	// Switch status.
 	SwitchStatus []OnlineOfflineVO `json:"switchStatus,omitempty"`
+	// Top AP by connection failure.
 	TopApByConnFailure *TopApByConnFailureVO `json:"topApByConnFailure,omitempty"`
+	// Top AP by CPU and memory.
 	TopApByCpuAndMemory *ApUtilizationVO `json:"topApByCpuAndMemory,omitempty"`
+	// Top AP by interference.
 	TopApByInterference *TopApByInterferenceVO `json:"topApByInterference,omitempty"`
+	// Top AP by retry and drop.
 	TopApByRtAndDrop *TopApByRtDropVO `json:"topApByRtAndDrop,omitempty"`
+	// Top AP by traffic and client.
 	TopApByTrafficAndClient *TopApByTrafficAndClientVO `json:"topApByTrafficAndClient,omitempty"`
+	// Top applications by traffic.
 	TopApplicationByTraffic []TopApplicationByTrafficVO `json:"topApplicationByTraffic,omitempty"`
+	// Top traffic and uptime clients.
 	TopClient *TopTrafficAndUptimeClients `json:"topClient,omitempty"`
+	// Top SSID by traffic.
 	TopSsidByTraffic []TopSsidTrafficVO `json:"topSsidByTraffic,omitempty"`
+	// Top switch by packet loss and error.
 	TopSwitchByPacket *TopSwitchByPacketVO `json:"topSwitchByPacket,omitempty"`
+	// Top switch by traffic and PoE power.
 	TopSwitchByTrafficAndPoePower *TopSwitchVO `json:"topSwitchByTrafficAndPoePower,omitempty"`
+	// Top switch CPU and memory.
 	TopSwitchCpuMemory *SwitchUtilizationVO `json:"topSwitchCpuMemory,omitempty"`
+	// Traffic distribution.
 	TrafficDistribution *TrafficDistributionVO `json:"trafficDistribution,omitempty"`
+	// Traffic summary.
 	TrafficSummary *TrafficSummaryVO `json:"trafficSummary,omitempty"`
+	// WAN health trend.
 	WanHealthTrend []WanHealthTrendVO `json:"wanHealthTrend,omitempty"`
+	// Wi-Fi health.
 	WifiHealth *WifiHealthVO `json:"wifiHealth,omitempty"`
+	// Wireless traffic.
 	WirelessTraffic *WirelessTrafficVO `json:"wirelessTraffic,omitempty"`
+	// Wireless traffic details.
 	WirelessTrafficSingle *WirelessTrafficSingleVO `json:"wirelessTrafficSingle,omitempty"`
 }
 

@@ -27,6 +27,7 @@ type VlanNetworkDeliverDataVO struct {
 	DeliveringDevices []string `json:"deliveringDevices,omitempty"`
 	// Delivering stacks
 	DeliveringStacks []string `json:"deliveringStacks,omitempty"`
+	// Device config
 	DeviceConfig *SelectPortBindingBriefVO `json:"deviceConfig,omitempty"`
 	// Delivered device num
 	DoneDevicesNum *int32 `json:"doneDevicesNum,omitempty"`
@@ -34,6 +35,7 @@ type VlanNetworkDeliverDataVO struct {
 	FailDevices []string `json:"failDevices,omitempty"`
 	// Failed stacks
 	FailStacks []string `json:"failStacks,omitempty"`
+	// Lan network
 	LanNetwork *LanNetworkVO `json:"lanNetwork,omitempty"`
 	// Delivering state. 0: free ( it means the network has been already delivered)  1: delivering 2. deliver done.
 	State *int32 `json:"state,omitempty"`

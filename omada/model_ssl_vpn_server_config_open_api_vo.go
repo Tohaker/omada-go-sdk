@@ -21,29 +21,33 @@ var _ MappedNullable = &SslVpnServerConfigOpenApiVO{}
 
 // SslVpnServerConfigOpenApiVO struct for SslVpnServerConfigOpenApiVO
 type SslVpnServerConfigOpenApiVO struct {
-	LDAPSetting *LdapSettingOpenApiVO `json:"LDAPSetting,omitempty"`
 	// Authentication type of the SSL VPN server should be a value as follows: 0: local; 1: radius; 2: LDAP. It is required when parameter [status] is true.
 	AuthType *int32 `json:"authType,omitempty"`
-	// Whether to exit when idle.  It is required when parameter [status] is true.
+	// Whether to exit when idle. true: exit when idle; false: do not exit when idle. It is required when parameter [status] is true.
 	ExitAtIdle *bool `json:"exitAtIdle,omitempty"`
-	// Exit time should be within the range of 5–3600(s). It is required when parameter [exitAtIdle] is true.
+	// Exit time should be within the range of 5–3600. It is required when parameter [exitAtIdle] is true. Unit: second.
 	ExitTime *int32 `json:"exitTime,omitempty"`
+	// IP lock config. It is required when parameter [status] is true.
 	IpLockSetting *LockSettingOpenApiVO `json:"ipLockSetting,omitempty"`
 	// The end IP of the IP pool. It is required when parameter [status] is true.
 	IpPoolEnd *string `json:"ipPoolEnd,omitempty"`
 	// The start IP of the IP pool. It is required when parameter [status] is true.
 	IpPoolStart *string `json:"ipPoolStart,omitempty"`
+	// It is required when parameter [authType] is 2.
+	LdapSetting *LdapSettingOpenApiVO `json:"ldapSetting,omitempty"`
+	// Name lock config. It is required when parameter [status] is true.
 	NameLockSetting *LockSettingOpenApiVO `json:"nameLockSetting,omitempty"`
 	// Primary DNS Server of the SSL VPN server. It is required when parameter [status] is true.
 	PrimaryDns *string `json:"primaryDns,omitempty"`
+	// It is required when parameter [authType] is 1.
 	RadiusSetting *RadiusSettingOpenApiVO `json:"radiusSetting,omitempty"`
 	// Secondary DNS Server of the SSL VPN server.
 	SecondaryDns *string `json:"secondaryDns,omitempty"`
 	// Service port of the SSL VPN server. Default value is 1194. It is required when parameter [status] is true, and it should be within the range of 1–65535
 	ServicePort *int32 `json:"servicePort,omitempty"`
-	// Status of the SSL VPN server.
+	// Status of the SSL VPN server. true: enabled; false: disabled. Required.
 	Status bool `json:"status"`
-	// Whether to proxy all traffic. It is required when parameter [status] is true.
+	// Whether to proxy all traffic. true: proxy all traffic; false: do not proxy all traffic. It is required when parameter [status] is true.
 	TotalTraffic *bool `json:"totalTraffic,omitempty"`
 	// WAN port ID of the SSL VPN server. It is required when parameter [status] is true. WAN port ID can be obtained from 'Get internet basic info' interface
 	WanPort *string `json:"wanPort,omitempty"`
@@ -67,38 +71,6 @@ func NewSslVpnServerConfigOpenApiVO(status bool) *SslVpnServerConfigOpenApiVO {
 func NewSslVpnServerConfigOpenApiVOWithDefaults() *SslVpnServerConfigOpenApiVO {
 	this := SslVpnServerConfigOpenApiVO{}
 	return &this
-}
-
-// GetLDAPSetting returns the LDAPSetting field value if set, zero value otherwise.
-func (o *SslVpnServerConfigOpenApiVO) GetLDAPSetting() LdapSettingOpenApiVO {
-	if o == nil || IsNil(o.LDAPSetting) {
-		var ret LdapSettingOpenApiVO
-		return ret
-	}
-	return *o.LDAPSetting
-}
-
-// GetLDAPSettingOk returns a tuple with the LDAPSetting field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *SslVpnServerConfigOpenApiVO) GetLDAPSettingOk() (*LdapSettingOpenApiVO, bool) {
-	if o == nil || IsNil(o.LDAPSetting) {
-		return nil, false
-	}
-	return o.LDAPSetting, true
-}
-
-// HasLDAPSetting returns a boolean if a field has been set.
-func (o *SslVpnServerConfigOpenApiVO) HasLDAPSetting() bool {
-	if o != nil && !IsNil(o.LDAPSetting) {
-		return true
-	}
-
-	return false
-}
-
-// SetLDAPSetting gets a reference to the given LdapSettingOpenApiVO and assigns it to the LDAPSetting field.
-func (o *SslVpnServerConfigOpenApiVO) SetLDAPSetting(v LdapSettingOpenApiVO) {
-	o.LDAPSetting = &v
 }
 
 // GetAuthType returns the AuthType field value if set, zero value otherwise.
@@ -291,6 +263,38 @@ func (o *SslVpnServerConfigOpenApiVO) HasIpPoolStart() bool {
 // SetIpPoolStart gets a reference to the given string and assigns it to the IpPoolStart field.
 func (o *SslVpnServerConfigOpenApiVO) SetIpPoolStart(v string) {
 	o.IpPoolStart = &v
+}
+
+// GetLdapSetting returns the LdapSetting field value if set, zero value otherwise.
+func (o *SslVpnServerConfigOpenApiVO) GetLdapSetting() LdapSettingOpenApiVO {
+	if o == nil || IsNil(o.LdapSetting) {
+		var ret LdapSettingOpenApiVO
+		return ret
+	}
+	return *o.LdapSetting
+}
+
+// GetLdapSettingOk returns a tuple with the LdapSetting field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SslVpnServerConfigOpenApiVO) GetLdapSettingOk() (*LdapSettingOpenApiVO, bool) {
+	if o == nil || IsNil(o.LdapSetting) {
+		return nil, false
+	}
+	return o.LdapSetting, true
+}
+
+// HasLdapSetting returns a boolean if a field has been set.
+func (o *SslVpnServerConfigOpenApiVO) HasLdapSetting() bool {
+	if o != nil && !IsNil(o.LdapSetting) {
+		return true
+	}
+
+	return false
+}
+
+// SetLdapSetting gets a reference to the given LdapSettingOpenApiVO and assigns it to the LdapSetting field.
+func (o *SslVpnServerConfigOpenApiVO) SetLdapSetting(v LdapSettingOpenApiVO) {
+	o.LdapSetting = &v
 }
 
 // GetNameLockSetting returns the NameLockSetting field value if set, zero value otherwise.
@@ -551,9 +555,6 @@ func (o SslVpnServerConfigOpenApiVO) MarshalJSON() ([]byte, error) {
 
 func (o SslVpnServerConfigOpenApiVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.LDAPSetting) {
-		toSerialize["LDAPSetting"] = o.LDAPSetting
-	}
 	if !IsNil(o.AuthType) {
 		toSerialize["authType"] = o.AuthType
 	}
@@ -571,6 +572,9 @@ func (o SslVpnServerConfigOpenApiVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.IpPoolStart) {
 		toSerialize["ipPoolStart"] = o.IpPoolStart
+	}
+	if !IsNil(o.LdapSetting) {
+		toSerialize["ldapSetting"] = o.LdapSetting
 	}
 	if !IsNil(o.NameLockSetting) {
 		toSerialize["nameLockSetting"] = o.NameLockSetting

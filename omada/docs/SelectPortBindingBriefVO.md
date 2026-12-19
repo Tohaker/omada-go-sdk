@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **InternetPorts** | Pointer to **[]string** | Internet Ports | [optional] 
 **PortIsolationEnable** | Pointer to **bool** | Enable Port Isolation, only valid when creating network. | [optional] 
 **TagIds** | Pointer to **[]string** | Tag ID Set | [optional] 
+**VlanVersion** | Pointer to **int32** | VLAN Version for gateway, null/1: the VLAN will take effects on selected ports. 2: the selected ports will be configured as an Access port. You can obtain VLAN Version from &#39;Query Site Config Version&#39; | [optional] 
 
 ## Methods
 
@@ -153,6 +154,31 @@ SetTagIds sets TagIds field to given value.
 `func (o *SelectPortBindingBriefVO) HasTagIds() bool`
 
 HasTagIds returns a boolean if a field has been set.
+
+### GetVlanVersion
+
+`func (o *SelectPortBindingBriefVO) GetVlanVersion() int32`
+
+GetVlanVersion returns the VlanVersion field if non-nil, zero value otherwise.
+
+### GetVlanVersionOk
+
+`func (o *SelectPortBindingBriefVO) GetVlanVersionOk() (*int32, bool)`
+
+GetVlanVersionOk returns a tuple with the VlanVersion field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetVlanVersion
+
+`func (o *SelectPortBindingBriefVO) SetVlanVersion(v int32)`
+
+SetVlanVersion sets VlanVersion field to given value.
+
+### HasVlanVersion
+
+`func (o *SelectPortBindingBriefVO) HasVlanVersion() bool`
+
+HasVlanVersion returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

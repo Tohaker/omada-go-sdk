@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AutoSwitchOffWifi** | Pointer to **bool** | Whether enable to auto switch off wifi | [optional] 
-**AutoSwitchOffWifiInterval** | Pointer to **int32** | The interval of auto switch off wifi | [optional] 
+**AutoSwitchOffWifiInterval** | Pointer to **int32** | The interval of auto switch off wifi. Unit: second. | [optional] 
 **Channel** | Pointer to **string** | Channel Index; The channel index list supported by device can be obtained from interface : Get available channel list of ap; If select auto configuration need to enter 0. | [optional] 
 **ChannelLimitEnable** | Pointer to **bool** | Enable channel limit(site level) | [optional] 
 **ChannelRange** | Pointer to **[]int32** | Custom optional channel freq collection. | [optional] 

@@ -17,8 +17,9 @@ import (
 // checks if the ApConfigResultPortSettingVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ApConfigResultPortSettingVO{}
 
-// ApConfigResultPortSettingVO port setting config result list
+// ApConfigResultPortSettingVO struct for ApConfigResultPortSettingVO
 type ApConfigResultPortSettingVO struct {
+	// ap port config result detail setting.
 	ApPortConfigResultSettings *ApPortConfigResultSettingsVO `json:"apPortConfigResultSettings,omitempty"`
 	// error code.
 	ErrorCode *int32 `json:"errorCode,omitempty"`

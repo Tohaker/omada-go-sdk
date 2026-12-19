@@ -17,7 +17,7 @@ import (
 // checks if the LanNetworkEntryVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &LanNetworkEntryVO{}
 
-// LanNetworkEntryVO It can be issued when the type is either \"Network\" or \"Custom\". For the \"Network\" type, multiple options are available; for the \"Custom\" type, a single option is required.
+// LanNetworkEntryVO struct for LanNetworkEntryVO
 type LanNetworkEntryVO struct {
 	// The LAN Network ID
 	NetworkId *string `json:"networkId,omitempty"`

@@ -17,10 +17,11 @@ import (
 // checks if the OswBriefPortInfoOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswBriefPortInfoOpenApiVO{}
 
-// OswBriefPortInfoOpenApiVO Port list
+// OswBriefPortInfoOpenApiVO struct for OswBriefPortInfoOpenApiVO
 type OswBriefPortInfoOpenApiVO struct {
 	// Port
 	Port *int32 `json:"port,omitempty"`
+	// Standard port
 	StandardPort *OswStandPortVO `json:"standardPort,omitempty"`
 }
 

@@ -23,13 +23,13 @@ var _ MappedNullable = &ReportExportV2{}
 type ReportExportV2 struct {
 	// The email list to send report
 	EmailList []string `json:"emailList,omitempty"`
-	// The report end time
+	// Report data end time as a Unix timestamp in milliseconds.
 	End int64 `json:"end"`
 	// The report name
 	ReportName string `json:"reportName"`
-	// The report type. 0 : pdf, 1 : csv.
+	// Report format. 0: PDF, 1: CSV.
 	ReportType int32 `json:"reportType"`
-	// The report start time
+	// Report data start time as a Unix timestamp in milliseconds.
 	Start int64 `json:"start"`
 	// The tab need to export
 	TabIdList []string `json:"tabIdList"`

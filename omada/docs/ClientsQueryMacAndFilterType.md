@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**FilterType** | Pointer to **string** | Filter type | [optional] 
-**Mac** | Pointer to **string** | Device mac | [optional] 
+**FilterType** | Pointer to **string** | Filter query parameters, support field filter client group type. 0: except ipc; 1: just ipc; 0,1: all client. | [optional] 
+**Mac** | Pointer to **string** | Device MAC address. | [optional] 
 
 ## Methods
 

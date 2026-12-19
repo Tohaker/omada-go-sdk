@@ -4,14 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Client2g** | Pointer to **int32** | 2g Client Count | [optional] 
-**Client2g5g** | Pointer to **int32** | 2g And 5g Client Count | [optional] 
-**Client2g5g6g** | Pointer to **int32** | 2g, 5g And 6g Client Count | [optional] 
-**Client2g6g** | Pointer to **int32** | 2g And 6g Client Count | [optional] 
-**Client5g** | Pointer to **int32** | 5g Client Count | [optional] 
-**Client5g6g** | Pointer to **int32** | 5g And 6g Client Count | [optional] 
-**Client6g** | Pointer to **int32** | 6g Client Count | [optional] 
-**WiredClient** | Pointer to **int32** | Wired Client Count | [optional] 
+**Client2g** | Pointer to **int32** | Number of clients connected only through the 2 GHz band. | [optional] 
+**Client2g5g** | Pointer to **int32** | Number of clients connected through both the 2 GHz and 5 GHz bands. | [optional] 
+**Client2g5g6g** | Pointer to **int32** | Number of clients connected through the 2 GHz, 5 GHz, and 6 GHz bands. | [optional] 
+**Client2g6g** | Pointer to **int32** | Number of clients connected through both the 2 GHz and 6 GHz bands. | [optional] 
+**Client5g** | Pointer to **int32** | Number of clients connected only through the 5 GHz band. | [optional] 
+**Client5g6g** | Pointer to **int32** | Number of clients connected through both the 5 GHz and 6 GHz bands. | [optional] 
+**Client6g** | Pointer to **int32** | Number of clients connected only through the 6 GHz band. | [optional] 
+**WiredClient** | Pointer to **int32** | Number of wired clients. | [optional] 
 
 ## Methods
 

@@ -19,10 +19,11 @@ import (
 // checks if the SsidVlanSettingOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SsidVlanSettingOpenApiVO{}
 
-// SsidVlanSettingOpenApiVO This field is required when Parameter [vlanEnable] is true. A newly added field is added to set the SSID VLAN configuration. If the field vlanId is entered, this field must be null.
+// SsidVlanSettingOpenApiVO struct for SsidVlanSettingOpenApiVO
 type SsidVlanSettingOpenApiVO struct {
+	// If mode=1, this field must be entered.
 	CustomConfig *SsidVlanCustomSettingOpenApiVO `json:"customConfig,omitempty"`
-	// should be a value as follows: 0:Default; 1:Custom.
+	// SSID VLAN Setting mode. It should be a value as follows: 0:Default; 1:Custom.
 	Mode int32 `json:"mode"`
 }
 

@@ -17,7 +17,7 @@ import (
 // checks if the LinkErrorHealthInfoDetailVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &LinkErrorHealthInfoDetailVO{}
 
-// LinkErrorHealthInfoDetailVO Port link error info and score
+// LinkErrorHealthInfoDetailVO struct for LinkErrorHealthInfoDetailVO
 type LinkErrorHealthInfoDetailVO struct {
 	// Average value of common dimension, such as cpu、memory
 	AverageNum *int32 `json:"averageNum,omitempty"`

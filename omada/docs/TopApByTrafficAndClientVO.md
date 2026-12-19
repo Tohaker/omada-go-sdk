@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**TopApByClientMax** | Pointer to [**[]TopModelBaseVO**](TopModelBaseVO.md) |  | [optional] 
-**TopApByClientMin** | Pointer to [**[]TopModelBaseVO**](TopModelBaseVO.md) |  | [optional] 
-**TopApByTrafficMax** | Pointer to [**[]TopModelBaseVO**](TopModelBaseVO.md) |  | [optional] 
-**TopApByTrafficMin** | Pointer to [**[]TopModelBaseVO**](TopModelBaseVO.md) |  | [optional] 
+**TopApByClientMax** | Pointer to [**[]TopModelBaseVO**](TopModelBaseVO.md) | APs with the most clients | [optional] 
+**TopApByClientMin** | Pointer to [**[]TopModelBaseVO**](TopModelBaseVO.md) | APs with the fewest clients | [optional] 
+**TopApByTrafficMax** | Pointer to [**[]TopModelBaseVO**](TopModelBaseVO.md) | APs with the highest traffic | [optional] 
+**TopApByTrafficMin** | Pointer to [**[]TopModelBaseVO**](TopModelBaseVO.md) | APs with the lowest traffic | [optional] 
 
 ## Methods
 

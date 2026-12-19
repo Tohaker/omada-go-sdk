@@ -21,7 +21,7 @@ var _ MappedNullable = &UpdateWifiCallingOpenApiVO{}
 
 // UpdateWifiCallingOpenApiVO struct for UpdateWifiCallingOpenApiVO
 type UpdateWifiCallingOpenApiVO struct {
-	// SSID Wi-Fi Calling global config status. True: enable, false: disable.
+	// SSID Wi-Fi Calling global config status. true: enabled; false: disabled. Required.
 	WifiCallingEnable bool `json:"wifiCallingEnable"`
 	// This field represents Wi-Fi Calling Profile ID. Wi-Fi Calling Profile can be created using Create a new wifi calling profile.
 	WifiCallingId *string `json:"wifiCallingId,omitempty"`

@@ -7,9 +7,9 @@ Name | Type | Description | Notes
 **AuthType** | **int32** | Authtype should be a value as follows: 0：PAP; 1:CHAP. | 
 **DefaultGroup** | **string** | Only for SSL VPN. Default user group ID for the user on the LDAP/Radius server. User group can be created using &#39;Create SSL VPN user group&#39; interface, and user group ID can be obtained from &#39;Get user group list for SSL VPN server&#39; interface. | 
 **NasIp** | Pointer to **string** | NAS IP | [optional] 
-**OverTime** | **int32** | Request Timeout, 1~60(s). | 
+**OverTime** | **int32** | Request Timeout, 1~60(s). Unit: second. | 
 **ProfileId** | **string** | Profile ID. LDAP profile can be created using &#39;Create a new LDAP profile&#39; interface, and LDAP profile ID can be obtained from &#39;Get LDAP profile list&#39; interface. Radius profile can be created using &#39;Create a new RADIUS profile&#39; interface, and RADIUS profile ID can be obtained from &#39;Get RADIUS profile list&#39; interface. | 
-**RepeatTime** | **int32** | Repeat time should be within the range of 1–10. | 
+**RepeatTime** | **int32** | Repeat time should be within the range of 1–10. Unit: second. | 
 
 ## Methods
 

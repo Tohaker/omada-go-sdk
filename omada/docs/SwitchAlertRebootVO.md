@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**SwitchAlert** | Pointer to [**SwitchAlertVO**](SwitchAlertVO.md) |  | [optional] 
-**SwitchRebootTimes** | Pointer to [**SwitchRebootTimesVO**](SwitchRebootTimesVO.md) |  | [optional] 
+**SwitchAlert** | Pointer to [**SwitchAlertVO**](SwitchAlertVO.md) | Switch alert | [optional] 
+**SwitchRebootTimes** | Pointer to [**SwitchRebootTimesVO**](SwitchRebootTimesVO.md) | Switch reboot times | [optional] 
 
 ## Methods
 

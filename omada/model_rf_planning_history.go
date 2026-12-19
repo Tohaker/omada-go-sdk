@@ -33,9 +33,16 @@ type RFPlanningHistory struct {
 	ChannelWidthDeployEnable *bool `json:"channelWidthDeployEnable,omitempty"`
 	// 0: This entry does not correspond to the current configuration. 1: The recommended values are the current configuration. 2: The previous/origin values are the current configuration.
 	CurrentConfig *int32 `json:"currentConfig,omitempty"`
+	// The number of devices that support WLAN Optimization, the number of devices that do not support WLAN Optimization, and the number of devices that failed to scan.
+	DeviceNumInfo *WLANOptimizationDeviceResultSummary `json:"deviceNumInfo,omitempty"`
+	// MAC addresses of the devices that failed to scan on the 2.4 GHz band.
 	FailedMacs2g *string `json:"failedMacs2g,omitempty"`
+	// MAC addresses of the devices that failed to scan on the 5 GHz band.
 	FailedMacs5g *string `json:"failedMacs5g,omitempty"`
+	// MAC addresses of the devices that failed to scan on the 6 GHz band.
 	FailedMacs6g *string `json:"failedMacs6g,omitempty"`
+	// Planning histroy ID, unified primary ID
+	Id *string `json:"id,omitempty"`
 	// True: Succeeded to apply settings recommended by the algorithm. False or null: Failed to apply settings recommended by the algorithm. 
 	IsAppliedSuccess *bool `json:"isAppliedSuccess,omitempty"`
 	// True: Succeeded to obtain device scan results. False: Failed to obtain device scan results.
@@ -44,12 +51,17 @@ type RFPlanningHistory struct {
 	Length *int32 `json:"length,omitempty"`
 	// 0: by WLAN Optimization schedule. 1: by one-click WLAN Optimization. 2: by RRM schedule(Deprecated). 3: by RRM adaptive.
 	Mode *int32 `json:"mode,omitempty"`
+	// Detailed error message shown when the scan fails.
 	Msg *string `json:"msg,omitempty"`
+	// Message type code corresponding to msg. It should be a value as follows:-1: normal (no error message); 0: Failed to apply Wi-Fi optimization to some devices; 1: No SSIDs are configured on the corresponding radio band; 2: No connected APs; 3: Scan for power adjustment failed; 4: Please configure AI WLAN optimization and then apply the feature; 5: No wired APs available for AI RF Planning; 6: RF Scanning, this may take several minutes; 7: No APs available for AI RF Planning.
 	MsgType *int32 `json:"msgType,omitempty"`
-	// Planning histroy ID.
+	// Planning histroy ID, kept for backward compatibility and equivalent to id. This field will be removed in a future release; use id instead.
+	// Deprecated
 	PlanningHistroyId *string `json:"planningHistroyId,omitempty"`
 	// Whether to enable power adjustment.
 	PowerAdjustEnable *bool `json:"powerAdjustEnable,omitempty"`
+	// 0: Succeeded. 1: Failed. 2: No Action.
+	Result *int32 `json:"result,omitempty"`
 	// Timestamp corresponding to the start of optimization.
 	Time *int64 `json:"time,omitempty"`
 }
@@ -295,6 +307,38 @@ func (o *RFPlanningHistory) SetCurrentConfig(v int32) {
 	o.CurrentConfig = &v
 }
 
+// GetDeviceNumInfo returns the DeviceNumInfo field value if set, zero value otherwise.
+func (o *RFPlanningHistory) GetDeviceNumInfo() WLANOptimizationDeviceResultSummary {
+	if o == nil || IsNil(o.DeviceNumInfo) {
+		var ret WLANOptimizationDeviceResultSummary
+		return ret
+	}
+	return *o.DeviceNumInfo
+}
+
+// GetDeviceNumInfoOk returns a tuple with the DeviceNumInfo field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RFPlanningHistory) GetDeviceNumInfoOk() (*WLANOptimizationDeviceResultSummary, bool) {
+	if o == nil || IsNil(o.DeviceNumInfo) {
+		return nil, false
+	}
+	return o.DeviceNumInfo, true
+}
+
+// HasDeviceNumInfo returns a boolean if a field has been set.
+func (o *RFPlanningHistory) HasDeviceNumInfo() bool {
+	if o != nil && !IsNil(o.DeviceNumInfo) {
+		return true
+	}
+
+	return false
+}
+
+// SetDeviceNumInfo gets a reference to the given WLANOptimizationDeviceResultSummary and assigns it to the DeviceNumInfo field.
+func (o *RFPlanningHistory) SetDeviceNumInfo(v WLANOptimizationDeviceResultSummary) {
+	o.DeviceNumInfo = &v
+}
+
 // GetFailedMacs2g returns the FailedMacs2g field value if set, zero value otherwise.
 func (o *RFPlanningHistory) GetFailedMacs2g() string {
 	if o == nil || IsNil(o.FailedMacs2g) {
@@ -389,6 +433,38 @@ func (o *RFPlanningHistory) HasFailedMacs6g() bool {
 // SetFailedMacs6g gets a reference to the given string and assigns it to the FailedMacs6g field.
 func (o *RFPlanningHistory) SetFailedMacs6g(v string) {
 	o.FailedMacs6g = &v
+}
+
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *RFPlanningHistory) GetId() string {
+	if o == nil || IsNil(o.Id) {
+		var ret string
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RFPlanningHistory) GetIdOk() (*string, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *RFPlanningHistory) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given string and assigns it to the Id field.
+func (o *RFPlanningHistory) SetId(v string) {
+	o.Id = &v
 }
 
 // GetIsAppliedSuccess returns the IsAppliedSuccess field value if set, zero value otherwise.
@@ -584,6 +660,7 @@ func (o *RFPlanningHistory) SetMsgType(v int32) {
 }
 
 // GetPlanningHistroyId returns the PlanningHistroyId field value if set, zero value otherwise.
+// Deprecated
 func (o *RFPlanningHistory) GetPlanningHistroyId() string {
 	if o == nil || IsNil(o.PlanningHistroyId) {
 		var ret string
@@ -594,6 +671,7 @@ func (o *RFPlanningHistory) GetPlanningHistroyId() string {
 
 // GetPlanningHistroyIdOk returns a tuple with the PlanningHistroyId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *RFPlanningHistory) GetPlanningHistroyIdOk() (*string, bool) {
 	if o == nil || IsNil(o.PlanningHistroyId) {
 		return nil, false
@@ -611,6 +689,7 @@ func (o *RFPlanningHistory) HasPlanningHistroyId() bool {
 }
 
 // SetPlanningHistroyId gets a reference to the given string and assigns it to the PlanningHistroyId field.
+// Deprecated
 func (o *RFPlanningHistory) SetPlanningHistroyId(v string) {
 	o.PlanningHistroyId = &v
 }
@@ -645,6 +724,38 @@ func (o *RFPlanningHistory) HasPowerAdjustEnable() bool {
 // SetPowerAdjustEnable gets a reference to the given bool and assigns it to the PowerAdjustEnable field.
 func (o *RFPlanningHistory) SetPowerAdjustEnable(v bool) {
 	o.PowerAdjustEnable = &v
+}
+
+// GetResult returns the Result field value if set, zero value otherwise.
+func (o *RFPlanningHistory) GetResult() int32 {
+	if o == nil || IsNil(o.Result) {
+		var ret int32
+		return ret
+	}
+	return *o.Result
+}
+
+// GetResultOk returns a tuple with the Result field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RFPlanningHistory) GetResultOk() (*int32, bool) {
+	if o == nil || IsNil(o.Result) {
+		return nil, false
+	}
+	return o.Result, true
+}
+
+// HasResult returns a boolean if a field has been set.
+func (o *RFPlanningHistory) HasResult() bool {
+	if o != nil && !IsNil(o.Result) {
+		return true
+	}
+
+	return false
+}
+
+// SetResult gets a reference to the given int32 and assigns it to the Result field.
+func (o *RFPlanningHistory) SetResult(v int32) {
+	o.Result = &v
 }
 
 // GetTime returns the Time field value if set, zero value otherwise.
@@ -710,6 +821,9 @@ func (o RFPlanningHistory) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.CurrentConfig) {
 		toSerialize["currentConfig"] = o.CurrentConfig
 	}
+	if !IsNil(o.DeviceNumInfo) {
+		toSerialize["deviceNumInfo"] = o.DeviceNumInfo
+	}
 	if !IsNil(o.FailedMacs2g) {
 		toSerialize["failedMacs2g"] = o.FailedMacs2g
 	}
@@ -718,6 +832,9 @@ func (o RFPlanningHistory) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.FailedMacs6g) {
 		toSerialize["failedMacs6g"] = o.FailedMacs6g
+	}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
 	}
 	if !IsNil(o.IsAppliedSuccess) {
 		toSerialize["isAppliedSuccess"] = o.IsAppliedSuccess
@@ -742,6 +859,9 @@ func (o RFPlanningHistory) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.PowerAdjustEnable) {
 		toSerialize["powerAdjustEnable"] = o.PowerAdjustEnable
+	}
+	if !IsNil(o.Result) {
+		toSerialize["result"] = o.Result
 	}
 	if !IsNil(o.Time) {
 		toSerialize["time"] = o.Time

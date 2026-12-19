@@ -5,21 +5,21 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ExcludeDeviceMacs** | Pointer to **[]string** | A list of exclude Device MAC for the candidate. | [optional] 
-**Filters** | Pointer to **map[string]map[string]interface{}** |  | [optional] 
+**Filters** | Pointer to **map[string]map[string]interface{}** | Filter conditions in key/value form. The map key is a filterable field name; the map value is the required filter condition. | [optional] 
 **GroupId** | Pointer to **string** | The ID of the SD-WAN group. | [optional] 
-**Page** | **int32** | Start from 1. | 
-**PageSize** | **int32** | It should be within the range of 1–1000. | 
+**Page** | Pointer to **int32** | Start from 1. Defaults to 1. | [optional] [default to 1]
+**PageSize** | Pointer to **int32** | It should be within the range of 1–1000. Defaults to 20. | [optional] [default to 20]
 **Role** | **int32** | The role in SD-WAN Group. 0:Hub,1:Spoke | 
-**SearchField** | Pointer to **string** |  | [optional] 
+**SearchField** | Pointer to **string** | The search fields separated by commas, for example \&quot;clientMac,clientName\&quot;. When null, the default search fields are used. | [optional] 
 **SearchKey** | Pointer to **string** | Look for a specific piece of data. | [optional] 
-**Sorts** | Pointer to **map[string]string** |  | [optional] 
+**Sorts** | Pointer to **map[string]string** | Sort rules in key/value form. The map key is a sortable field name; the map value is asc or desc. | [optional] 
 **TunnelLimit** | **int32** | The maximum number of VPN tunnels that can be created. Used to filter devices that meet the minimum supported tunnel count. Only those that support a tunnel count greater than the minimum will be listed. | 
 
 ## Methods
 
 ### NewQuerySdWanCandidateDevice
 
-`func NewQuerySdWanCandidateDevice(page int32, pageSize int32, role int32, tunnelLimit int32, ) *QuerySdWanCandidateDevice`
+`func NewQuerySdWanCandidateDevice(role int32, tunnelLimit int32, ) *QuerySdWanCandidateDevice`
 
 NewQuerySdWanCandidateDevice instantiates a new QuerySdWanCandidateDevice object
 This constructor will assign default values to properties that have it defined,
@@ -128,6 +128,11 @@ and a boolean to check if the value has been set.
 
 SetPage sets Page field to given value.
 
+### HasPage
+
+`func (o *QuerySdWanCandidateDevice) HasPage() bool`
+
+HasPage returns a boolean if a field has been set.
 
 ### GetPageSize
 
@@ -148,6 +153,11 @@ and a boolean to check if the value has been set.
 
 SetPageSize sets PageSize field to given value.
 
+### HasPageSize
+
+`func (o *QuerySdWanCandidateDevice) HasPageSize() bool`
+
+HasPageSize returns a boolean if a field has been set.
 
 ### GetRole
 

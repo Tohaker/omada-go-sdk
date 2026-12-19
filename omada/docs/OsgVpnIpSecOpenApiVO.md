@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **Direction** | Pointer to **string** | SA direction, in/out. | [optional] 
 **EspAuthentication** | Pointer to **string** | ESP Authentication Algorithm. | [optional] 
 **EspEncryption** | Pointer to **string** | ESP Encryption Algorithm. | [optional] 
+**Id** | Pointer to **string** | ID of portId,unified primary ID | [optional] 
 **LocalPeerIp** | Pointer to **string** | IP address of the local peer. | [optional] 
 **LocalSa** | Pointer to **string** | Local network segment of SA cover. | [optional] 
 **Name** | Pointer to **string** | IPsec name. | [optional] 
@@ -15,7 +16,7 @@ Name | Type | Description | Notes
 **RemotePeerIp** | Pointer to **string** | IP address of the remote peer. | [optional] 
 **RemoteSa** | Pointer to **string** | Remote network segment of SA cover. | [optional] 
 **Spi** | Pointer to **int64** | Security Parameter Index of SA. | [optional] 
-**VpnId** | Pointer to **int32** | VPN Item Id. | [optional] 
+**VpnId** | Pointer to **int32** | VPN Item Id. This field will be removed in a future release; use id instead. | [optional] 
 
 ## Methods
 
@@ -135,6 +136,31 @@ SetEspEncryption sets EspEncryption field to given value.
 `func (o *OsgVpnIpSecOpenApiVO) HasEspEncryption() bool`
 
 HasEspEncryption returns a boolean if a field has been set.
+
+### GetId
+
+`func (o *OsgVpnIpSecOpenApiVO) GetId() string`
+
+GetId returns the Id field if non-nil, zero value otherwise.
+
+### GetIdOk
+
+`func (o *OsgVpnIpSecOpenApiVO) GetIdOk() (*string, bool)`
+
+GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetId
+
+`func (o *OsgVpnIpSecOpenApiVO) SetId(v string)`
+
+SetId sets Id field to given value.
+
+### HasId
+
+`func (o *OsgVpnIpSecOpenApiVO) HasId() bool`
+
+HasId returns a boolean if a field has been set.
 
 ### GetLocalPeerIp
 

@@ -6,9 +6,10 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AvgDownRate** | Pointer to **int64** | Average downlink rate (Byte/s). | [optional] 
 **AvgRxR** | Pointer to **int64** | (Wireless) Average uplink negotiation rate (bit/s). | [optional] 
-**AvgSignal** | Pointer to **map[string]int32** | (Wireless) Average signal on each channel, the key is radioId(0: 2.4GHz; 1: 5GHz-1; 2:5GHz-2; 3: 6GHz), the value is average signal(unit: dBm). | [optional] 
+**AvgSignal** | Pointer to **int32** | (Wireless) Average signal strength, unit: dBm. | [optional] 
 **AvgTxR** | Pointer to **int64** | (Wireless) Average downlink negotiation rate (bit/s). | [optional] 
 **AvgUpRate** | Pointer to **int64** | Average uplink rate (Byte/s). | [optional] 
+**MultiLinkAvgSignal** | Pointer to **map[string]int32** | Average signal on each channel. The map key is the radio ID (0: 2.4GHz; 1: 5GHz-1; 2: 5GHz-2; 3: 6GHz), and the map value is the average signal in dBm. | [optional] 
 **Stats** | Pointer to [**[]ClientStatisticalDataDetail**](ClientStatisticalDataDetail.md) | Client Statistical Data Detail list. | [optional] 
 **TotalDown** | Pointer to **int64** | Client total downstream traffic (Byte). | [optional] 
 **TotalTxFP** | Pointer to **int64** | Total number of downstream failed packets. | [optional] 
@@ -85,20 +86,20 @@ HasAvgRxR returns a boolean if a field has been set.
 
 ### GetAvgSignal
 
-`func (o *ClientStatisticalDataDetailResult) GetAvgSignal() map[string]int32`
+`func (o *ClientStatisticalDataDetailResult) GetAvgSignal() int32`
 
 GetAvgSignal returns the AvgSignal field if non-nil, zero value otherwise.
 
 ### GetAvgSignalOk
 
-`func (o *ClientStatisticalDataDetailResult) GetAvgSignalOk() (*map[string]int32, bool)`
+`func (o *ClientStatisticalDataDetailResult) GetAvgSignalOk() (*int32, bool)`
 
 GetAvgSignalOk returns a tuple with the AvgSignal field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAvgSignal
 
-`func (o *ClientStatisticalDataDetailResult) SetAvgSignal(v map[string]int32)`
+`func (o *ClientStatisticalDataDetailResult) SetAvgSignal(v int32)`
 
 SetAvgSignal sets AvgSignal field to given value.
 
@@ -157,6 +158,31 @@ SetAvgUpRate sets AvgUpRate field to given value.
 `func (o *ClientStatisticalDataDetailResult) HasAvgUpRate() bool`
 
 HasAvgUpRate returns a boolean if a field has been set.
+
+### GetMultiLinkAvgSignal
+
+`func (o *ClientStatisticalDataDetailResult) GetMultiLinkAvgSignal() map[string]int32`
+
+GetMultiLinkAvgSignal returns the MultiLinkAvgSignal field if non-nil, zero value otherwise.
+
+### GetMultiLinkAvgSignalOk
+
+`func (o *ClientStatisticalDataDetailResult) GetMultiLinkAvgSignalOk() (*map[string]int32, bool)`
+
+GetMultiLinkAvgSignalOk returns a tuple with the MultiLinkAvgSignal field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMultiLinkAvgSignal
+
+`func (o *ClientStatisticalDataDetailResult) SetMultiLinkAvgSignal(v map[string]int32)`
+
+SetMultiLinkAvgSignal sets MultiLinkAvgSignal field to given value.
+
+### HasMultiLinkAvgSignal
+
+`func (o *ClientStatisticalDataDetailResult) HasMultiLinkAvgSignal() bool`
+
+HasMultiLinkAvgSignal returns a boolean if a field has been set.
 
 ### GetStats
 

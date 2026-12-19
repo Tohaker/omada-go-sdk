@@ -6,8 +6,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **NetId** | Pointer to **string** | Lan Network IDs | [optional] 
 **SearchKey** | Pointer to **string** | Search Key | [optional] 
-**SelectMacs** | [**BatchSelectMacsVO**](BatchSelectMacsVO.md) |  | 
-**SortMap** | Pointer to **map[string]string** | Sort Direction. The keys that can be sorted are:mac, ip, net_name, description, status, clientName, name, value is asc or desc | [optional] 
+**SelectMacs** | [**BatchSelectMacsVO**](BatchSelectMacsVO.md) | Selected Macs | 
+**SortMap** | Pointer to **map[string]string** | Sort rules for the DHCP reservation list. The map key is a sortable field name (mac, ip, net_name, description, status, clientName, or name), and the map value is the sort direction (asc or desc). | [optional] 
 **Type** | Pointer to **string** | Device types for which IP is reserved | [optional] 
 
 ## Methods

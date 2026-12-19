@@ -23,9 +23,9 @@ import (
 type DisableNatAPI interface {
 
 	/*
-	AddDisableNat1 Create Disable Nat
+	AddDisableNat1 Create Disable NAT
 
-	Create Disable Nat.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+	Create Disable NAT. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -39,14 +39,14 @@ type DisableNatAPI interface {
 	AddDisableNat1Execute(r DisableNatAPIAddDisableNat1Request) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	DeleteDisableNat1 Delete Disable Nat
+	DeleteDisableNat1 Delete Disable NAT
 
-	Delete Disable Nat.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+	Delete Disable NAT.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param disableNatId Disable Nat ID
+	@param disableNatId Disable NAT ID
 	@return DisableNatAPIDeleteDisableNat1Request
 	*/
 	DeleteDisableNat1(ctx context.Context, omadacId string, siteId string, disableNatId string) DisableNatAPIDeleteDisableNat1Request
@@ -56,30 +56,30 @@ type DisableNatAPI interface {
 	DeleteDisableNat1Execute(r DisableNatAPIDeleteDisableNat1Request) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	GetDisableNatGrid1 Get Disable Nat Grid
+	GetSiteDisableNatGrid Get Disable NAT grid
 
-	Get Disable Nat Grid.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
+	Get Disable NAT Grid.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@return DisableNatAPIGetDisableNatGrid1Request
+	@return DisableNatAPIGetSiteDisableNatGridRequest
 	*/
-	GetDisableNatGrid1(ctx context.Context, omadacId string, siteId string) DisableNatAPIGetDisableNatGrid1Request
+	GetSiteDisableNatGrid(ctx context.Context, omadacId string, siteId string) DisableNatAPIGetSiteDisableNatGridRequest
 
-	// GetDisableNatGrid1Execute executes the request
+	// GetSiteDisableNatGridExecute executes the request
 	//  @return OperationResponseGridVODisableNatDetailOpenApiVO
-	GetDisableNatGrid1Execute(r DisableNatAPIGetDisableNatGrid1Request) (*OperationResponseGridVODisableNatDetailOpenApiVO, *http.Response, error)
+	GetSiteDisableNatGridExecute(r DisableNatAPIGetSiteDisableNatGridRequest) (*OperationResponseGridVODisableNatDetailOpenApiVO, *http.Response, error)
 
 	/*
-	ModifyDisableNat Modify Disable Nat
+	ModifyDisableNat Modify Disable NAT
 
-	Modify Disable Nat.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+	Modify Disable NAT.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param disableNatId Disable Nat ID
+	@param disableNatId Disable NAT ID
 	@return DisableNatAPIModifyDisableNatRequest
 	*/
 	ModifyDisableNat(ctx context.Context, omadacId string, siteId string, disableNatId string) DisableNatAPIModifyDisableNatRequest
@@ -110,9 +110,9 @@ func (r DisableNatAPIAddDisableNat1Request) Execute() (*OperationResponseWithout
 }
 
 /*
-AddDisableNat1 Create Disable Nat
+AddDisableNat1 Create Disable NAT
 
-Create Disable Nat.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+Create Disable NAT. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -237,14 +237,14 @@ func (r DisableNatAPIDeleteDisableNat1Request) Execute() (*OperationResponseWith
 }
 
 /*
-DeleteDisableNat1 Delete Disable Nat
+DeleteDisableNat1 Delete Disable NAT
 
-Delete Disable Nat.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+Delete Disable NAT.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param disableNatId Disable Nat ID
+ @param disableNatId Disable NAT ID
  @return DisableNatAPIDeleteDisableNat1Request
 */
 func (a *DisableNatAPIService) DeleteDisableNat1(ctx context.Context, omadacId string, siteId string, disableNatId string) DisableNatAPIDeleteDisableNat1Request {
@@ -349,43 +349,43 @@ func (a *DisableNatAPIService) DeleteDisableNat1Execute(r DisableNatAPIDeleteDis
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type DisableNatAPIGetDisableNatGrid1Request struct {
+type DisableNatAPIGetSiteDisableNatGridRequest struct {
 	ctx context.Context
 	ApiService DisableNatAPI
-	page *int32
-	pageSize *int32
 	omadacId string
 	siteId string
+	page *int32
+	pageSize *int32
 }
 
-// Start page number. Start from 1.
-func (r DisableNatAPIGetDisableNatGrid1Request) Page(page int32) DisableNatAPIGetDisableNatGrid1Request {
+// Start page number. Start from 1. Defaults to 1.
+func (r DisableNatAPIGetSiteDisableNatGridRequest) Page(page int32) DisableNatAPIGetSiteDisableNatGridRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
-func (r DisableNatAPIGetDisableNatGrid1Request) PageSize(pageSize int32) DisableNatAPIGetDisableNatGrid1Request {
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
+func (r DisableNatAPIGetSiteDisableNatGridRequest) PageSize(pageSize int32) DisableNatAPIGetSiteDisableNatGridRequest {
 	r.pageSize = &pageSize
 	return r
 }
 
-func (r DisableNatAPIGetDisableNatGrid1Request) Execute() (*OperationResponseGridVODisableNatDetailOpenApiVO, *http.Response, error) {
-	return r.ApiService.GetDisableNatGrid1Execute(r)
+func (r DisableNatAPIGetSiteDisableNatGridRequest) Execute() (*OperationResponseGridVODisableNatDetailOpenApiVO, *http.Response, error) {
+	return r.ApiService.GetSiteDisableNatGridExecute(r)
 }
 
 /*
-GetDisableNatGrid1 Get Disable Nat Grid
+GetSiteDisableNatGrid Get Disable NAT grid
 
-Get Disable Nat Grid.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
+Get Disable NAT Grid.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @return DisableNatAPIGetDisableNatGrid1Request
+ @return DisableNatAPIGetSiteDisableNatGridRequest
 */
-func (a *DisableNatAPIService) GetDisableNatGrid1(ctx context.Context, omadacId string, siteId string) DisableNatAPIGetDisableNatGrid1Request {
-	return DisableNatAPIGetDisableNatGrid1Request{
+func (a *DisableNatAPIService) GetSiteDisableNatGrid(ctx context.Context, omadacId string, siteId string) DisableNatAPIGetSiteDisableNatGridRequest {
+	return DisableNatAPIGetSiteDisableNatGridRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -395,7 +395,7 @@ func (a *DisableNatAPIService) GetDisableNatGrid1(ctx context.Context, omadacId 
 
 // Execute executes the request
 //  @return OperationResponseGridVODisableNatDetailOpenApiVO
-func (a *DisableNatAPIService) GetDisableNatGrid1Execute(r DisableNatAPIGetDisableNatGrid1Request) (*OperationResponseGridVODisableNatDetailOpenApiVO, *http.Response, error) {
+func (a *DisableNatAPIService) GetSiteDisableNatGridExecute(r DisableNatAPIGetSiteDisableNatGridRequest) (*OperationResponseGridVODisableNatDetailOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -403,7 +403,7 @@ func (a *DisableNatAPIService) GetDisableNatGrid1Execute(r DisableNatAPIGetDisab
 		localVarReturnValue  *OperationResponseGridVODisableNatDetailOpenApiVO
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DisableNatAPIService.GetDisableNatGrid1")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DisableNatAPIService.GetSiteDisableNatGrid")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -415,15 +415,21 @@ func (a *DisableNatAPIService) GetDisableNatGrid1Execute(r DisableNatAPIGetDisab
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -511,14 +517,14 @@ func (r DisableNatAPIModifyDisableNatRequest) Execute() (*OperationResponseWitho
 }
 
 /*
-ModifyDisableNat Modify Disable Nat
+ModifyDisableNat Modify Disable NAT
 
-Modify Disable Nat.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+Modify Disable NAT.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param disableNatId Disable Nat ID
+ @param disableNatId Disable NAT ID
  @return DisableNatAPIModifyDisableNatRequest
 */
 func (a *DisableNatAPIService) ModifyDisableNat(ctx context.Context, omadacId string, siteId string, disableNatId string) DisableNatAPIModifyDisableNatRequest {

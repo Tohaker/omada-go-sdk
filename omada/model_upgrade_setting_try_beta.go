@@ -21,7 +21,7 @@ var _ MappedNullable = &UpgradeSettingTryBeta{}
 
 // UpgradeSettingTryBeta struct for UpgradeSettingTryBeta
 type UpgradeSettingTryBeta struct {
-	// Try beta switch status
+	// Try beta switch status. true: enabled; false: disabled. Required.
 	Enable bool `json:"enable"`
 }
 

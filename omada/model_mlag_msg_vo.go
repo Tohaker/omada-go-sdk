@@ -17,11 +17,14 @@ import (
 // checks if the MlagMsgVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &MlagMsgVO{}
 
-// MlagMsgVO The mlag info if it belongs to a mlag.
+// MlagMsgVO struct for MlagMsgVO
 type MlagMsgVO struct {
 	// Set of DAD Link Ports
 	DadLinkPort []int32 `json:"dadLinkPort,omitempty"`
-	// M-LAG ID
+	// M-LAG ID, unified primary ID
+	Id *string `json:"id,omitempty"`
+	// M-LAG ID, kept for backward compatibility and equivalent to id. This field will be removed in a future release; use id instead
+	// Deprecated
 	MlagId *string `json:"mlagId,omitempty"`
 	// M-LAG Group Name
 	MlagName *string `json:"mlagName,omitempty"`
@@ -82,7 +85,40 @@ func (o *MlagMsgVO) SetDadLinkPort(v []int32) {
 	o.DadLinkPort = v
 }
 
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *MlagMsgVO) GetId() string {
+	if o == nil || IsNil(o.Id) {
+		var ret string
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *MlagMsgVO) GetIdOk() (*string, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *MlagMsgVO) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given string and assigns it to the Id field.
+func (o *MlagMsgVO) SetId(v string) {
+	o.Id = &v
+}
+
 // GetMlagId returns the MlagId field value if set, zero value otherwise.
+// Deprecated
 func (o *MlagMsgVO) GetMlagId() string {
 	if o == nil || IsNil(o.MlagId) {
 		var ret string
@@ -93,6 +129,7 @@ func (o *MlagMsgVO) GetMlagId() string {
 
 // GetMlagIdOk returns a tuple with the MlagId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *MlagMsgVO) GetMlagIdOk() (*string, bool) {
 	if o == nil || IsNil(o.MlagId) {
 		return nil, false
@@ -110,6 +147,7 @@ func (o *MlagMsgVO) HasMlagId() bool {
 }
 
 // SetMlagId gets a reference to the given string and assigns it to the MlagId field.
+// Deprecated
 func (o *MlagMsgVO) SetMlagId(v string) {
 	o.MlagId = &v
 }
@@ -254,6 +292,9 @@ func (o MlagMsgVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.DadLinkPort) {
 		toSerialize["dadLinkPort"] = o.DadLinkPort
+	}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
 	}
 	if !IsNil(o.MlagId) {
 		toSerialize["mlagId"] = o.MlagId

@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ApMacs** | Pointer to **[]string** | aps mac list | [optional] 
-**TargetSite** | **string** | Target site ID | 
+**TargetSite** | **string** | Target site ID. Required. | 
 
 ## Methods
 

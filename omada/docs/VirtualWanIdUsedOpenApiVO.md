@@ -7,8 +7,9 @@ Name | Type | Description | Notes
 **AllowDelete** | Pointer to **bool** | Whether all Virtual WAN related functions are allowed to be deleted. | [optional] 
 **AllowDeleteFunctions** | Pointer to **[]string** | The Virtual WAN related settings that are allowed to be deleted. | [optional] 
 **Functions** | Pointer to **[]string** | The functions that have adopted the current Virtual WAN | [optional] 
+**Id** | Pointer to **string** | ID of virtualWanId,unified primary ID | [optional] 
 **NotAllowDeleteFunctions** | Pointer to **[]string** | The Virtual WAN related settings that are not allowed to be deleted. | [optional] 
-**VirtualWanId** | Pointer to **string** | The ID of the Virtual WAN. | [optional] 
+**VirtualWanId** | Pointer to **string** | The ID of the Virtual WAN. This field will be removed in a future release; use id instead. | [optional] 
 
 ## Methods
 
@@ -103,6 +104,31 @@ SetFunctions sets Functions field to given value.
 `func (o *VirtualWanIdUsedOpenApiVO) HasFunctions() bool`
 
 HasFunctions returns a boolean if a field has been set.
+
+### GetId
+
+`func (o *VirtualWanIdUsedOpenApiVO) GetId() string`
+
+GetId returns the Id field if non-nil, zero value otherwise.
+
+### GetIdOk
+
+`func (o *VirtualWanIdUsedOpenApiVO) GetIdOk() (*string, bool)`
+
+GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetId
+
+`func (o *VirtualWanIdUsedOpenApiVO) SetId(v string)`
+
+SetId sets Id field to given value.
+
+### HasId
+
+`func (o *VirtualWanIdUsedOpenApiVO) HasId() bool`
+
+HasId returns a boolean if a field has been set.
 
 ### GetNotAllowDeleteFunctions
 

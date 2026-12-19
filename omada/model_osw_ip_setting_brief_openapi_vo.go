@@ -19,7 +19,7 @@ import (
 // checks if the OswIpSettingBriefOpenapiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswIpSettingBriefOpenapiVO{}
 
-// OswIpSettingBriefOpenapiVO Network IP setting. Only valid when deviceType is 2.
+// OswIpSettingBriefOpenapiVO struct for OswIpSettingBriefOpenapiVO
 type OswIpSettingBriefOpenapiVO struct {
 	// Static IP for mode 0, like 192.168.0.1
 	Ip *string `json:"ip,omitempty"`

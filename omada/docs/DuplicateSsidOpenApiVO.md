@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **DuplicateSsidNames** | Pointer to **[]string** | The SSID Names that are duplicated by site | [optional] 
 **SiteId** | Pointer to **string** | The site ID | [optional] 
-**SsidNameMap** | Pointer to **map[string]int64** | The SSIDs that are duplicated by site | [optional] 
+**SsidNameMap** | Pointer to **map[string]int64** | Duplicate SSID names in the site. The map key is the SSID name, and the map value is the number of SSIDs that use this name. | [optional] 
 
 ## Methods
 

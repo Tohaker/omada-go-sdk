@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Name** | **string** | Webhook name. It should contain 1 to 128 characters. | 
+**Name** | **string** | Webhook name. It should contain 1 to 128 characters. Required. | 
 **ShardedSecret** | Pointer to **string** | Webhook Sharded Secret. It should contain 0 to 128 characters. | [optional] 
-**Template** | **int32** | Webhook template, it should be a value as follow: 0:Omada template, 1:Google chat template. Example: 0.  | 
-**UrlList** | **[]string** | Webhook URL List. Up to 3 entries are allowed for the URL list | 
+**Template** | **int32** | Webhook template, it should be a value as follow: 0:Omada template, 1:Google chat template. Example: 0. Required. | 
+**UrlList** | **[]string** | Webhook URL List. Up to 3 entries are allowed for the URL list. Required. | 
 
 ## Methods
 

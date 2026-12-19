@@ -1,20 +1,16 @@
 # HealthAPI
 
-All URIs are relative to *https://use1-omada-northbound.tplinkcloud.com*
+All URIs are relative to *http://localhost:8088*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**GetApHealthDetail**](HealthAPI.md#getaphealthdetail) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/eaps/{apMac}/health/detail | Get ap health detail
-[**GetApHealthTimeList**](HealthAPI.md#getaphealthtimelist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/eaps/{apMac}/health/timeline | Get ap health time line
-[**GetClientHealthDetail**](HealthAPI.md#getclienthealthdetail) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/clients/{clientMac}/health/detail | Get client health detail
+[**GetApHealthDetail**](HealthAPI.md#getaphealthdetail) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/eaps/{apMac}/health/detail | Get AP health detail
+[**GetApHealthDetailInBatch**](HealthAPI.md#getaphealthdetailinbatch) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/eaps/health/detail | Batch get ap health detail
+[**GetApHealthTimeList**](HealthAPI.md#getaphealthtimelist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/eaps/{apMac}/health/timeline | Get AP health time line
+[**GetClientHealthDetailByVersionHeader**](HealthAPI.md#getclienthealthdetailbyversionheader) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/clients/{clientMac}/health/detail | Get client health detail V2
 [**GetClientHealthDetailV2**](HealthAPI.md#getclienthealthdetailv2) | **Get** /openapi/v2/{omadacId}/sites/{siteId}/clients/{clientMac}/health/detail | Get client health detail (V2)
 [**GetClientHealthTimeList**](HealthAPI.md#getclienthealthtimelist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/clients/{clientMac}/health/timeline | Get client health time line
-[**GetMspApHealthDetail**](HealthAPI.md#getmspaphealthdetail) | **Get** /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/eaps/{apMac}/health/detail | Get msp ap health detail
-[**GetMspApHealthTimeList**](HealthAPI.md#getmspaphealthtimelist) | **Get** /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/eaps/{apMac}/health/timeline | Get msp ap health time line
-[**GetMspOsgHealthDetail**](HealthAPI.md#getmsposghealthdetail) | **Get** /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/gateways/{gatewayMac}/health/detail | Get msp gateway health detail
-[**GetMspOsgHealthTimeList**](HealthAPI.md#getmsposghealthtimelist) | **Get** /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/gateways/{gatewayMac}/health/timeline | Get msp gateway health time line
-[**GetMspOswHealthDetail**](HealthAPI.md#getmsposwhealthdetail) | **Get** /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/switches/{switchMac}/health/detail | Get msp switch health detail
-[**GetMspOswHealthTimeList**](HealthAPI.md#getmsposwhealthtimelist) | **Get** /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/switches/{switchMac}/health/timeline | Get msp switch health time line
+[**GetGatewayHealthDetailInBatch**](HealthAPI.md#getgatewayhealthdetailinbatch) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/gateways/health/detail | Batch get gateway health detail
 [**GetMultiOswHealthTimeList**](HealthAPI.md#getmultioswhealthtimelist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switches/health/timeline | Batch get switch health time line
 [**GetOsgHealthDetail**](HealthAPI.md#getosghealthdetail) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/health/detail | Get gateway health detail
 [**GetOsgHealthTimeList**](HealthAPI.md#getosghealthtimelist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/health/timeline | Get gateway health time line
@@ -22,9 +18,10 @@ Method | HTTP request | Description
 [**GetOswHealthTimeList**](HealthAPI.md#getoswhealthtimelist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/health/timeline | Get switch health time line
 [**GetSiteClientHealthTimeList**](HealthAPI.md#getsiteclienthealthtimelist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/health/client/timeline | Get site client health time line
 [**GetSiteHealthTimeList**](HealthAPI.md#getsitehealthtimelist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/health/timeline | Get site health time line
-[**GetWifiClientInfoList**](HealthAPI.md#getwificlientinfolist) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/wifi/health/client/list | Get site wifi top k device/client 
-[**GetWifiHealthTimeList**](HealthAPI.md#getwifihealthtimelist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/wifi/health/timeline | Get site wifi health time line
-[**GetWifiSubHealthTimeList**](HealthAPI.md#getwifisubhealthtimelist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/wifi/sub/health/timeline | Get site wifi sub health detail 
+[**GetSwitchHealthDetailInBatch**](HealthAPI.md#getswitchhealthdetailinbatch) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/switches/health/detail | Batch get switch health detail
+[**GetWifiClientInfoList**](HealthAPI.md#getwificlientinfolist) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/wifi/health/client/list | Query site Wi-Fi top k device/client
+[**GetWifiHealthTimeList**](HealthAPI.md#getwifihealthtimelist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/wifi/health/timeline | Get site Wi-Fi health time line
+[**GetWifiSubHealthTimeList**](HealthAPI.md#getwifisubhealthtimelist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/wifi/sub/health/timeline | Get site Wi-Fi sub health detail 
 
 
 
@@ -32,7 +29,7 @@ Method | HTTP request | Description
 
 > OperationResponseApHealthDetailVO GetApHealthDetail(ctx, omadacId, siteId, apMac).Start(start).End(end).Execute()
 
-Get ap health detail
+Get AP health detail
 
 
 
@@ -52,7 +49,7 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	apMac := "apMac_example" // string | AP MAC address, like AA-BB-CC-DD-EE-FF
-	start := int64(789) // int64 | Start timestamp, in milliseconds, such as 174951360000
+	start := int64(789) // int64 | Start timestamp, in milliseconds, such as 1749513600000
 	end := int64(789) // int64 | End timestamp, in milliseconds, such as 1749600000000
 
 	configuration := openapiclient.NewConfiguration()
@@ -87,7 +84,7 @@ Name | Type | Description  | Notes
 
 
 
- **start** | **int64** | Start timestamp, in milliseconds, such as 174951360000 | 
+ **start** | **int64** | Start timestamp, in milliseconds, such as 1749513600000 | 
  **end** | **int64** | End timestamp, in milliseconds, such as 1749600000000 | 
 
 ### Return type
@@ -108,11 +105,86 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## GetApHealthDetailInBatch
+
+> OperationResponseGridVODeviceHealthDetailBatchVOApHealthDetailVO GetApHealthDetailInBatch(ctx, omadacId, siteId).DeviceHealthDetailBatchQueryVO(deviceHealthDetailBatchQueryVO).Execute()
+
+Batch get ap health detail
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	deviceHealthDetailBatchQueryVO := *openapiclient.NewDeviceHealthDetailBatchQueryVO(int64(123), int64(123)) // DeviceHealthDetailBatchQueryVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.HealthAPI.GetApHealthDetailInBatch(context.Background(), omadacId, siteId).DeviceHealthDetailBatchQueryVO(deviceHealthDetailBatchQueryVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `HealthAPI.GetApHealthDetailInBatch``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetApHealthDetailInBatch`: OperationResponseGridVODeviceHealthDetailBatchVOApHealthDetailVO
+	fmt.Fprintf(os.Stdout, "Response from `HealthAPI.GetApHealthDetailInBatch`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetApHealthDetailInBatchRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **deviceHealthDetailBatchQueryVO** | [**DeviceHealthDetailBatchQueryVO**](DeviceHealthDetailBatchQueryVO.md) |  | 
+
+### Return type
+
+[**OperationResponseGridVODeviceHealthDetailBatchVOApHealthDetailVO**](OperationResponseGridVODeviceHealthDetailBatchVOApHealthDetailVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## GetApHealthTimeList
 
 > OperationResponseTimeScoreListVO GetApHealthTimeList(ctx, omadacId, siteId, apMac).Start(start).End(end).Execute()
 
-Get ap health time line
+Get AP health time line
 
 
 
@@ -132,7 +204,7 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	apMac := "apMac_example" // string | AP MAC address, like AA-BB-CC-DD-EE-FF
-	start := int64(789) // int64 | Start timestamp, in milliseconds, such as 174951360000
+	start := int64(789) // int64 | Start timestamp, in milliseconds, such as 1749513600000
 	end := int64(789) // int64 | End timestamp, in milliseconds, such as 1749600000000
 
 	configuration := openapiclient.NewConfiguration()
@@ -167,7 +239,7 @@ Name | Type | Description  | Notes
 
 
 
- **start** | **int64** | Start timestamp, in milliseconds, such as 174951360000 | 
+ **start** | **int64** | Start timestamp, in milliseconds, such as 1749513600000 | 
  **end** | **int64** | End timestamp, in milliseconds, such as 1749600000000 | 
 
 ### Return type
@@ -188,11 +260,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetClientHealthDetail
+## GetClientHealthDetailByVersionHeader
 
-> OperationResponseClientHealthDetailVO GetClientHealthDetail(ctx, omadacId, siteId, clientMac).Start(start).End(end).Execute()
+> OperationResponseClientHealthDetailV2VO GetClientHealthDetailByVersionHeader(ctx, omadacId, siteId, clientMac).Start(start).End(end).ApiVersion(apiVersion).Execute()
 
-Get client health detail
+Get client health detail V2
 
 
 
@@ -212,18 +284,19 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	clientMac := "clientMac_example" // string | Client MAC address, like AA-BB-CC-DD-EE-FF
-	start := int64(789) // int64 | Start timestamp, in milliseconds, such as 174951360000
+	start := int64(789) // int64 | Start timestamp, in milliseconds, such as 1749513600000
 	end := int64(789) // int64 | End timestamp, in milliseconds, such as 1749600000000
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.HealthAPI.GetClientHealthDetail(context.Background(), omadacId, siteId, clientMac).Start(start).End(end).Execute()
+	resp, r, err := apiClient.HealthAPI.GetClientHealthDetailByVersionHeader(context.Background(), omadacId, siteId, clientMac).Start(start).End(end).ApiVersion(apiVersion).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `HealthAPI.GetClientHealthDetail``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `HealthAPI.GetClientHealthDetailByVersionHeader``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetClientHealthDetail`: OperationResponseClientHealthDetailVO
-	fmt.Fprintf(os.Stdout, "Response from `HealthAPI.GetClientHealthDetail`: %v\n", resp)
+	// response from `GetClientHealthDetailByVersionHeader`: OperationResponseClientHealthDetailV2VO
+	fmt.Fprintf(os.Stdout, "Response from `HealthAPI.GetClientHealthDetailByVersionHeader`: %v\n", resp)
 }
 ```
 
@@ -239,7 +312,7 @@ Name | Type | Description  | Notes
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiGetClientHealthDetailRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiGetClientHealthDetailByVersionHeaderRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
@@ -247,12 +320,13 @@ Name | Type | Description  | Notes
 
 
 
- **start** | **int64** | Start timestamp, in milliseconds, such as 174951360000 | 
+ **start** | **int64** | Start timestamp, in milliseconds, such as 1749513600000 | 
  **end** | **int64** | End timestamp, in milliseconds, such as 1749600000000 | 
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
 
 ### Return type
 
-[**OperationResponseClientHealthDetailVO**](OperationResponseClientHealthDetailVO.md)
+[**OperationResponseClientHealthDetailV2VO**](OperationResponseClientHealthDetailV2VO.md)
 
 ### Authorization
 
@@ -292,7 +366,7 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	clientMac := "clientMac_example" // string | Client MAC address, like AA-BB-CC-DD-EE-FF
-	start := int64(789) // int64 | Start timestamp, in milliseconds, such as 174951360000
+	start := int64(789) // int64 | Start timestamp, in milliseconds, such as 1749513600000
 	end := int64(789) // int64 | End timestamp, in milliseconds, such as 1749600000000
 
 	configuration := openapiclient.NewConfiguration()
@@ -327,7 +401,7 @@ Name | Type | Description  | Notes
 
 
 
- **start** | **int64** | Start timestamp, in milliseconds, such as 174951360000 | 
+ **start** | **int64** | Start timestamp, in milliseconds, such as 1749513600000 | 
  **end** | **int64** | End timestamp, in milliseconds, such as 1749600000000 | 
 
 ### Return type
@@ -372,7 +446,7 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	clientMac := "clientMac_example" // string | Client MAC address, like AA-BB-CC-DD-EE-FF
-	start := int64(789) // int64 | Start timestamp, in milliseconds, such as 174951360000
+	start := int64(789) // int64 | Start timestamp, in milliseconds, such as 1749513600000
 	end := int64(789) // int64 | End timestamp, in milliseconds, such as 1749600000000
 
 	configuration := openapiclient.NewConfiguration()
@@ -407,7 +481,7 @@ Name | Type | Description  | Notes
 
 
 
- **start** | **int64** | Start timestamp, in milliseconds, such as 174951360000 | 
+ **start** | **int64** | Start timestamp, in milliseconds, such as 1749513600000 | 
  **end** | **int64** | End timestamp, in milliseconds, such as 1749600000000 | 
 
 ### Return type
@@ -428,94 +502,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetMspApHealthDetail
+## GetGatewayHealthDetailInBatch
 
-> OperationResponseApHealthDetailVO GetMspApHealthDetail(ctx, mspId, customerId, siteId, apMac).Start(start).End(end).Execute()
+> OperationResponseGridVODeviceHealthDetailBatchVOOsgHealthDetailVO GetGatewayHealthDetailInBatch(ctx, omadacId, siteId).DeviceHealthDetailBatchQueryVO(deviceHealthDetailBatchQueryVO).Execute()
 
-Get msp ap health detail
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
-)
-
-func main() {
-	mspId := "mspId_example" // string | MSP ID
-	customerId := "customerId_example" // string | Customer ID
-	siteId := "siteId_example" // string | Site ID
-	apMac := "apMac_example" // string | AP MAC address, like AA-BB-CC-DD-EE-FF
-	start := int64(789) // int64 | Start timestamp, in milliseconds, such as 174951360000
-	end := int64(789) // int64 | End timestamp, in milliseconds, such as 1749600000000
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.HealthAPI.GetMspApHealthDetail(context.Background(), mspId, customerId, siteId, apMac).Start(start).End(end).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `HealthAPI.GetMspApHealthDetail``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `GetMspApHealthDetail`: OperationResponseApHealthDetailVO
-	fmt.Fprintf(os.Stdout, "Response from `HealthAPI.GetMspApHealthDetail`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**mspId** | **string** | MSP ID | 
-**customerId** | **string** | Customer ID | 
-**siteId** | **string** | Site ID | 
-**apMac** | **string** | AP MAC address, like AA-BB-CC-DD-EE-FF | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiGetMspApHealthDetailRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
-
-
-
- **start** | **int64** | Start timestamp, in milliseconds, such as 174951360000 | 
- **end** | **int64** | End timestamp, in milliseconds, such as 1749600000000 | 
-
-### Return type
-
-[**OperationResponseApHealthDetailVO**](OperationResponseApHealthDetailVO.md)
-
-### Authorization
-
-[AccessToken](../README.md#accesstoken)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: */*
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## GetMspApHealthTimeList
-
-> OperationResponseTimeScoreListVO GetMspApHealthTimeList(ctx, mspId, customerId, siteId, apMac).Start(start).End(end).Execute()
-
-Get msp ap health time line
+Batch get gateway health detail
 
 
 
@@ -532,22 +523,19 @@ import (
 )
 
 func main() {
-	mspId := "mspId_example" // string | MSP ID
-	customerId := "customerId_example" // string | Customer ID
+	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	apMac := "apMac_example" // string | AP MAC address, like AA-BB-CC-DD-EE-FF
-	start := int64(789) // int64 | Start timestamp, in milliseconds, such as 174951360000
-	end := int64(789) // int64 | End timestamp, in milliseconds, such as 1749600000000
+	deviceHealthDetailBatchQueryVO := *openapiclient.NewDeviceHealthDetailBatchQueryVO(int64(123), int64(123)) // DeviceHealthDetailBatchQueryVO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.HealthAPI.GetMspApHealthTimeList(context.Background(), mspId, customerId, siteId, apMac).Start(start).End(end).Execute()
+	resp, r, err := apiClient.HealthAPI.GetGatewayHealthDetailInBatch(context.Background(), omadacId, siteId).DeviceHealthDetailBatchQueryVO(deviceHealthDetailBatchQueryVO).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `HealthAPI.GetMspApHealthTimeList``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `HealthAPI.GetGatewayHealthDetailInBatch``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetMspApHealthTimeList`: OperationResponseTimeScoreListVO
-	fmt.Fprintf(os.Stdout, "Response from `HealthAPI.GetMspApHealthTimeList`: %v\n", resp)
+	// response from `GetGatewayHealthDetailInBatch`: OperationResponseGridVODeviceHealthDetailBatchVOOsgHealthDetailVO
+	fmt.Fprintf(os.Stdout, "Response from `HealthAPI.GetGatewayHealthDetailInBatch`: %v\n", resp)
 }
 ```
 
@@ -557,28 +545,23 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**mspId** | **string** | MSP ID | 
-**customerId** | **string** | Customer ID | 
+**omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**apMac** | **string** | AP MAC address, like AA-BB-CC-DD-EE-FF | 
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiGetMspApHealthTimeListRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiGetGatewayHealthDetailInBatchRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
-
-
- **start** | **int64** | Start timestamp, in milliseconds, such as 174951360000 | 
- **end** | **int64** | End timestamp, in milliseconds, such as 1749600000000 | 
+ **deviceHealthDetailBatchQueryVO** | [**DeviceHealthDetailBatchQueryVO**](DeviceHealthDetailBatchQueryVO.md) |  | 
 
 ### Return type
 
-[**OperationResponseTimeScoreListVO**](OperationResponseTimeScoreListVO.md)
+[**OperationResponseGridVODeviceHealthDetailBatchVOOsgHealthDetailVO**](OperationResponseGridVODeviceHealthDetailBatchVOOsgHealthDetailVO.md)
 
 ### Authorization
 
@@ -586,341 +569,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
-- **Accept**: */*
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## GetMspOsgHealthDetail
-
-> OperationResponseOsgHealthDetailVO GetMspOsgHealthDetail(ctx, mspId, customerId, siteId, gatewayMac).Start(start).End(end).WirelessRouter(wirelessRouter).Execute()
-
-Get msp gateway health detail
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
-)
-
-func main() {
-	mspId := "mspId_example" // string | MSP ID
-	customerId := "customerId_example" // string | Customer ID
-	siteId := "siteId_example" // string | Site ID
-	gatewayMac := "gatewayMac_example" // string | Gateway MAC address, like AA-BB-CC-DD-EE-FF
-	start := int64(789) // int64 | Start timestamp, in milliseconds, such as 174951360000
-	end := int64(789) // int64 | End timestamp, in milliseconds, such as 1749600000000
-	wirelessRouter := true // bool | Whether the device is a wireless router (optional)
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.HealthAPI.GetMspOsgHealthDetail(context.Background(), mspId, customerId, siteId, gatewayMac).Start(start).End(end).WirelessRouter(wirelessRouter).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `HealthAPI.GetMspOsgHealthDetail``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `GetMspOsgHealthDetail`: OperationResponseOsgHealthDetailVO
-	fmt.Fprintf(os.Stdout, "Response from `HealthAPI.GetMspOsgHealthDetail`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**mspId** | **string** | MSP ID | 
-**customerId** | **string** | Customer ID | 
-**siteId** | **string** | Site ID | 
-**gatewayMac** | **string** | Gateway MAC address, like AA-BB-CC-DD-EE-FF | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiGetMspOsgHealthDetailRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
-
-
-
- **start** | **int64** | Start timestamp, in milliseconds, such as 174951360000 | 
- **end** | **int64** | End timestamp, in milliseconds, such as 1749600000000 | 
- **wirelessRouter** | **bool** | Whether the device is a wireless router | 
-
-### Return type
-
-[**OperationResponseOsgHealthDetailVO**](OperationResponseOsgHealthDetailVO.md)
-
-### Authorization
-
-[AccessToken](../README.md#accesstoken)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: */*
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## GetMspOsgHealthTimeList
-
-> OperationResponseTimeScoreListVO GetMspOsgHealthTimeList(ctx, mspId, customerId, siteId, gatewayMac).Start(start).End(end).Execute()
-
-Get msp gateway health time line
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
-)
-
-func main() {
-	mspId := "mspId_example" // string | MSP ID
-	customerId := "customerId_example" // string | Customer ID
-	siteId := "siteId_example" // string | Site ID
-	gatewayMac := "gatewayMac_example" // string | Gateway MAC address, like AA-BB-CC-DD-EE-FF
-	start := int64(789) // int64 | Start timestamp, in milliseconds, such as 174951360000
-	end := int64(789) // int64 | End timestamp, in milliseconds, such as 1749600000000
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.HealthAPI.GetMspOsgHealthTimeList(context.Background(), mspId, customerId, siteId, gatewayMac).Start(start).End(end).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `HealthAPI.GetMspOsgHealthTimeList``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `GetMspOsgHealthTimeList`: OperationResponseTimeScoreListVO
-	fmt.Fprintf(os.Stdout, "Response from `HealthAPI.GetMspOsgHealthTimeList`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**mspId** | **string** | MSP ID | 
-**customerId** | **string** | Customer ID | 
-**siteId** | **string** | Site ID | 
-**gatewayMac** | **string** | Gateway MAC address, like AA-BB-CC-DD-EE-FF | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiGetMspOsgHealthTimeListRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
-
-
-
- **start** | **int64** | Start timestamp, in milliseconds, such as 174951360000 | 
- **end** | **int64** | End timestamp, in milliseconds, such as 1749600000000 | 
-
-### Return type
-
-[**OperationResponseTimeScoreListVO**](OperationResponseTimeScoreListVO.md)
-
-### Authorization
-
-[AccessToken](../README.md#accesstoken)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: */*
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## GetMspOswHealthDetail
-
-> OperationResponseOswHealthDetailVO GetMspOswHealthDetail(ctx, mspId, customerId, siteId, switchMac).Start(start).End(end).Execute()
-
-Get msp switch health detail
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
-)
-
-func main() {
-	mspId := "mspId_example" // string | MSP ID
-	customerId := "customerId_example" // string | Customer ID
-	siteId := "siteId_example" // string | Site ID
-	switchMac := "switchMac_example" // string | Switch MAC address, like AA-BB-CC-DD-EE-FF
-	start := int64(789) // int64 | Start timestamp, in milliseconds, such as 174951360000
-	end := int64(789) // int64 | End timestamp, in milliseconds, such as 1749600000000
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.HealthAPI.GetMspOswHealthDetail(context.Background(), mspId, customerId, siteId, switchMac).Start(start).End(end).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `HealthAPI.GetMspOswHealthDetail``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `GetMspOswHealthDetail`: OperationResponseOswHealthDetailVO
-	fmt.Fprintf(os.Stdout, "Response from `HealthAPI.GetMspOswHealthDetail`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**mspId** | **string** | MSP ID | 
-**customerId** | **string** | Customer ID | 
-**siteId** | **string** | Site ID | 
-**switchMac** | **string** | Switch MAC address, like AA-BB-CC-DD-EE-FF | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiGetMspOswHealthDetailRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
-
-
-
- **start** | **int64** | Start timestamp, in milliseconds, such as 174951360000 | 
- **end** | **int64** | End timestamp, in milliseconds, such as 1749600000000 | 
-
-### Return type
-
-[**OperationResponseOswHealthDetailVO**](OperationResponseOswHealthDetailVO.md)
-
-### Authorization
-
-[AccessToken](../README.md#accesstoken)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: */*
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## GetMspOswHealthTimeList
-
-> OperationResponseTimeScoreListVO GetMspOswHealthTimeList(ctx, mspId, customerId, siteId, switchMac).Start(start).End(end).Execute()
-
-Get msp switch health time line
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
-)
-
-func main() {
-	mspId := "mspId_example" // string | MSP ID
-	customerId := "customerId_example" // string | Customer ID
-	siteId := "siteId_example" // string | Site ID
-	switchMac := "switchMac_example" // string | Switch MAC address, like AA-BB-CC-DD-EE-FF
-	start := int64(789) // int64 | Start timestamp, in milliseconds, such as 174951360000
-	end := int64(789) // int64 | End timestamp, in milliseconds, such as 1749600000000
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.HealthAPI.GetMspOswHealthTimeList(context.Background(), mspId, customerId, siteId, switchMac).Start(start).End(end).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `HealthAPI.GetMspOswHealthTimeList``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `GetMspOswHealthTimeList`: OperationResponseTimeScoreListVO
-	fmt.Fprintf(os.Stdout, "Response from `HealthAPI.GetMspOswHealthTimeList`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**mspId** | **string** | MSP ID | 
-**customerId** | **string** | Customer ID | 
-**siteId** | **string** | Site ID | 
-**switchMac** | **string** | Switch MAC address, like AA-BB-CC-DD-EE-FF | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiGetMspOswHealthTimeListRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
-
-
-
- **start** | **int64** | Start timestamp, in milliseconds, such as 174951360000 | 
- **end** | **int64** | End timestamp, in milliseconds, such as 1749600000000 | 
-
-### Return type
-
-[**OperationResponseTimeScoreListVO**](OperationResponseTimeScoreListVO.md)
-
-### Authorization
-
-[AccessToken](../README.md#accesstoken)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: */*
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -952,7 +601,7 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	macs := "macs_example" // string | Switch MAC address list, using comma separator, like AA-BB-CC-DD-EE-FF,FF-EE-DD-CC-BB-AA
-	start := int64(789) // int64 | Start timestamp, in milliseconds, such as 174951360000
+	start := int64(789) // int64 | Start timestamp, in milliseconds, such as 1749513600000
 	end := int64(789) // int64 | End timestamp, in milliseconds, such as 1749600000000
 
 	configuration := openapiclient.NewConfiguration()
@@ -986,7 +635,7 @@ Name | Type | Description  | Notes
 
 
  **macs** | **string** | Switch MAC address list, using comma separator, like AA-BB-CC-DD-EE-FF,FF-EE-DD-CC-BB-AA | 
- **start** | **int64** | Start timestamp, in milliseconds, such as 174951360000 | 
+ **start** | **int64** | Start timestamp, in milliseconds, such as 1749513600000 | 
  **end** | **int64** | End timestamp, in milliseconds, such as 1749600000000 | 
 
 ### Return type
@@ -1031,7 +680,7 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	gatewayMac := "gatewayMac_example" // string | Gateway MAC address, like AA-BB-CC-DD-EE-FF
-	start := int64(789) // int64 | Start timestamp, in milliseconds, such as 174951360000
+	start := int64(789) // int64 | Start timestamp, in milliseconds, such as 1749513600000
 	end := int64(789) // int64 | End timestamp, in milliseconds, such as 1749600000000
 	wirelessRouter := true // bool | Whether the device is a wireless router (optional)
 
@@ -1067,7 +716,7 @@ Name | Type | Description  | Notes
 
 
 
- **start** | **int64** | Start timestamp, in milliseconds, such as 174951360000 | 
+ **start** | **int64** | Start timestamp, in milliseconds, such as 1749513600000 | 
  **end** | **int64** | End timestamp, in milliseconds, such as 1749600000000 | 
  **wirelessRouter** | **bool** | Whether the device is a wireless router | 
 
@@ -1113,7 +762,7 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	gatewayMac := "gatewayMac_example" // string | Gateway MAC address, like AA-BB-CC-DD-EE-FF
-	start := int64(789) // int64 | Start timestamp, in milliseconds, such as 174951360000
+	start := int64(789) // int64 | Start timestamp, in milliseconds, such as 1749513600000
 	end := int64(789) // int64 | End timestamp, in milliseconds, such as 1749600000000
 
 	configuration := openapiclient.NewConfiguration()
@@ -1148,7 +797,7 @@ Name | Type | Description  | Notes
 
 
 
- **start** | **int64** | Start timestamp, in milliseconds, such as 174951360000 | 
+ **start** | **int64** | Start timestamp, in milliseconds, such as 1749513600000 | 
  **end** | **int64** | End timestamp, in milliseconds, such as 1749600000000 | 
 
 ### Return type
@@ -1193,7 +842,7 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	switchMac := "switchMac_example" // string | Switch MAC address, like AA-BB-CC-DD-EE-FF
-	start := int64(789) // int64 | Start timestamp, in milliseconds, such as 174951360000
+	start := int64(789) // int64 | Start timestamp, in milliseconds, such as 1749513600000
 	end := int64(789) // int64 | End timestamp, in milliseconds, such as 1749600000000
 
 	configuration := openapiclient.NewConfiguration()
@@ -1228,7 +877,7 @@ Name | Type | Description  | Notes
 
 
 
- **start** | **int64** | Start timestamp, in milliseconds, such as 174951360000 | 
+ **start** | **int64** | Start timestamp, in milliseconds, such as 1749513600000 | 
  **end** | **int64** | End timestamp, in milliseconds, such as 1749600000000 | 
 
 ### Return type
@@ -1273,7 +922,7 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	switchMac := "switchMac_example" // string | Switch MAC address, like AA-BB-CC-DD-EE-FF
-	start := int64(789) // int64 | Start timestamp, in milliseconds, such as 174951360000
+	start := int64(789) // int64 | Start timestamp, in milliseconds, such as 1749513600000
 	end := int64(789) // int64 | End timestamp, in milliseconds, such as 1749600000000
 
 	configuration := openapiclient.NewConfiguration()
@@ -1308,7 +957,7 @@ Name | Type | Description  | Notes
 
 
 
- **start** | **int64** | Start timestamp, in milliseconds, such as 174951360000 | 
+ **start** | **int64** | Start timestamp, in milliseconds, such as 1749513600000 | 
  **end** | **int64** | End timestamp, in milliseconds, such as 1749600000000 | 
 
 ### Return type
@@ -1352,7 +1001,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	start := int64(789) // int64 | Start timestamp, in milliseconds, such as 174951360000
+	start := int64(789) // int64 | Start timestamp, in milliseconds, such as 1749513600000
 	end := int64(789) // int64 | End timestamp, in milliseconds, such as 1749600000000
 
 	configuration := openapiclient.NewConfiguration()
@@ -1385,7 +1034,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **start** | **int64** | Start timestamp, in milliseconds, such as 174951360000 | 
+ **start** | **int64** | Start timestamp, in milliseconds, such as 1749513600000 | 
  **end** | **int64** | End timestamp, in milliseconds, such as 1749600000000 | 
 
 ### Return type
@@ -1429,7 +1078,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	start := int64(789) // int64 | Start timestamp, in milliseconds, such as 174951360000
+	start := int64(789) // int64 | Start timestamp, in milliseconds, such as 1749513600000
 	end := int64(789) // int64 | End timestamp, in milliseconds, such as 1749600000000
 
 	configuration := openapiclient.NewConfiguration()
@@ -1462,7 +1111,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **start** | **int64** | Start timestamp, in milliseconds, such as 174951360000 | 
+ **start** | **int64** | Start timestamp, in milliseconds, such as 1749513600000 | 
  **end** | **int64** | End timestamp, in milliseconds, such as 1749600000000 | 
 
 ### Return type
@@ -1483,11 +1132,86 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## GetSwitchHealthDetailInBatch
+
+> OperationResponseGridVODeviceHealthDetailBatchVOOswHealthDetailVO GetSwitchHealthDetailInBatch(ctx, omadacId, siteId).DeviceHealthDetailBatchQueryVO(deviceHealthDetailBatchQueryVO).Execute()
+
+Batch get switch health detail
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	deviceHealthDetailBatchQueryVO := *openapiclient.NewDeviceHealthDetailBatchQueryVO(int64(123), int64(123)) // DeviceHealthDetailBatchQueryVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.HealthAPI.GetSwitchHealthDetailInBatch(context.Background(), omadacId, siteId).DeviceHealthDetailBatchQueryVO(deviceHealthDetailBatchQueryVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `HealthAPI.GetSwitchHealthDetailInBatch``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetSwitchHealthDetailInBatch`: OperationResponseGridVODeviceHealthDetailBatchVOOswHealthDetailVO
+	fmt.Fprintf(os.Stdout, "Response from `HealthAPI.GetSwitchHealthDetailInBatch`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetSwitchHealthDetailInBatchRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **deviceHealthDetailBatchQueryVO** | [**DeviceHealthDetailBatchQueryVO**](DeviceHealthDetailBatchQueryVO.md) |  | 
+
+### Return type
+
+[**OperationResponseGridVODeviceHealthDetailBatchVOOswHealthDetailVO**](OperationResponseGridVODeviceHealthDetailBatchVOOswHealthDetailVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## GetWifiClientInfoList
 
-> WifiClientInfoVO GetWifiClientInfoList(ctx, omadacId, siteId).WifiDeviceAndClientQueryVO(wifiDeviceAndClientQueryVO).Execute()
+> OperationResponseWifiClientInfoVO GetWifiClientInfoList(ctx, omadacId, siteId).WifiDeviceAndClientQueryVO(wifiDeviceAndClientQueryVO).Execute()
 
-Get site wifi top k device/client 
+Query site Wi-Fi top k device/client
 
 
 
@@ -1515,7 +1239,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `HealthAPI.GetWifiClientInfoList``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetWifiClientInfoList`: WifiClientInfoVO
+	// response from `GetWifiClientInfoList`: OperationResponseWifiClientInfoVO
 	fmt.Fprintf(os.Stdout, "Response from `HealthAPI.GetWifiClientInfoList`: %v\n", resp)
 }
 ```
@@ -1542,7 +1266,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**WifiClientInfoVO**](WifiClientInfoVO.md)
+[**OperationResponseWifiClientInfoVO**](OperationResponseWifiClientInfoVO.md)
 
 ### Authorization
 
@@ -1562,7 +1286,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseTimeScoreListVO GetWifiHealthTimeList(ctx, omadacId, siteId).Start(start).End(end).Execute()
 
-Get site wifi health time line
+Get site Wi-Fi health time line
 
 
 
@@ -1581,7 +1305,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	start := int64(789) // int64 | Start timestamp, in milliseconds, such as 174951360000
+	start := int64(789) // int64 | Start timestamp, in milliseconds, such as 1749513600000
 	end := int64(789) // int64 | End timestamp, in milliseconds, such as 1749600000000
 
 	configuration := openapiclient.NewConfiguration()
@@ -1614,7 +1338,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **start** | **int64** | Start timestamp, in milliseconds, such as 174951360000 | 
+ **start** | **int64** | Start timestamp, in milliseconds, such as 1749513600000 | 
  **end** | **int64** | End timestamp, in milliseconds, such as 1749600000000 | 
 
 ### Return type
@@ -1637,9 +1361,9 @@ Name | Type | Description  | Notes
 
 ## GetWifiSubHealthTimeList
 
-> WifiHealthDetailVO GetWifiSubHealthTimeList(ctx, omadacId, siteId).Start(start).End(end).Execute()
+> OperationResponseWifiHealthDetailVO GetWifiSubHealthTimeList(ctx, omadacId, siteId).Start(start).End(end).Execute()
 
-Get site wifi sub health detail 
+Get site Wi-Fi sub health detail 
 
 
 
@@ -1658,7 +1382,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	start := int64(789) // int64 | Start timestamp, in milliseconds, such as 174951360000
+	start := int64(789) // int64 | Start timestamp, in milliseconds, such as 1749513600000
 	end := int64(789) // int64 | End timestamp, in milliseconds, such as 1749600000000
 
 	configuration := openapiclient.NewConfiguration()
@@ -1668,7 +1392,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `HealthAPI.GetWifiSubHealthTimeList``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetWifiSubHealthTimeList`: WifiHealthDetailVO
+	// response from `GetWifiSubHealthTimeList`: OperationResponseWifiHealthDetailVO
 	fmt.Fprintf(os.Stdout, "Response from `HealthAPI.GetWifiSubHealthTimeList`: %v\n", resp)
 }
 ```
@@ -1691,12 +1415,12 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **start** | **int64** | Start timestamp, in milliseconds, such as 174951360000 | 
+ **start** | **int64** | Start timestamp, in milliseconds, such as 1749513600000 | 
  **end** | **int64** | End timestamp, in milliseconds, such as 1749600000000 | 
 
 ### Return type
 
-[**WifiHealthDetailVO**](WifiHealthDetailVO.md)
+[**OperationResponseWifiHealthDetailVO**](OperationResponseWifiHealthDetailVO.md)
 
 ### Authorization
 

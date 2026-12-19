@@ -4,22 +4,22 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AdminStatus** | **string** | The admin status   | 
-**CreationMode** | **string** | The creation mode  | 
+**AdminStatus** | **string** | Admin status should be a value as follows: DISABLE; ENABLE. | 
+**CreationMode** | **string** | Creation mode should be a value as follows: MANUAL; AUTO. | 
 **Description** | **string** | The description should be 1-32 characters, including uppercase and lowercase letters, numbers, and underscores. | 
 **EntriesNumber** | **int32** | Number of service ports. The entriesNumber should be within the range of 0 to 127. | 
-**EtherType** | **string** | The Ether Type value  | 
+**EtherType** | **string** | Ether type should be a value as follows: NONE; IPV4OE; IPV6OE; PPPOE. | 
 **GemId** | **int32** | The value of the GEM ID. The gemId should be within the range of 1-1023 | 
-**InUse** | **string** | Indicate whether the profile has been used  | 
+**InUse** | **string** | In use should be a value as follows: DISABLE; ENABLE. | 
 **InboundTrafficProfileId** | **int32** | The inboundTrafficProfileId should be within the range of 1 to 1023 (Traffic profiles that already exist on the system). Using -1 means that the item is not configured, and is displayed as --. | 
 **InnerVlan** | **int32** | The innerVlan should be within the range of 1 to 4094.This configuration item appears if and only if Translate-And-Add/Add/Add-Double is selected for tag_action, using -1 means that the item is not configured, and the effect will be displayed as --. | 
 **InnerVlanPriority** | **int32** | The innerVlanPriority should be within the range of 0 to 7. Only takes effect when Translate-And-Add/Add/Add-Double is selected for tag_action. Using -1 means that the item is not configured, and is displayed as --. | 
 **OutboundTrafficProfileId** | **int32** | The outboundTrafficProfileId should be within the range of 1 to 1023 (Traffic profiles that already exist in the system). Using -1 means that the item is not configured, and is displayed as --. | 
 **ServicePortId** | **string** | Display Service Port Entry ID. The servicePortId should be within the range of 1 to 127. | 
 **ServicePortProfileId** | **string** | Service template ID. The servicePortProfileId should be within the range of 1 to 127. | 
-**StatisticPerformance** | **string** | The statistic performance  | 
+**StatisticPerformance** | **string** | Statistic performance should be a value as follows: DISABLE; ENABLE. | 
 **Svlan** | **int32** | The value of the SVLAN. The svlan should be within the range of 1 to 4094. | 
-**TagAction** | **string** | TAG Action  | 
+**TagAction** | **string** | Tag action should be a value as follows: DEFAULT; TRANSPARENT; TRANSLATE; TRANSLATE_AND_ADD; ADD_DOUBLE. | 
 **UserVlan** | **int32** | The value of the User VLAN. The userVlan should be within the range of 1 to 4094. | 
 **UserVlanPriority** | **int32** | The value of the User VLAN Priority. The userVlanPriority should be within the range of 0 to 7.A value of -1 means that the item is not configured. | 
 

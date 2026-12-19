@@ -21,8 +21,9 @@ var _ MappedNullable = &BatchSiteImportVO{}
 
 // BatchSiteImportVO struct for BatchSiteImportVO
 type BatchSiteImportVO struct {
+	// File server configuration. Required.
 	FileServerConfig FileServerOpenApiVO `json:"fileServerConfig"`
-	// Site import config list. max size 300.
+	// Site import config list. max size 300. Required.
 	SiteImportConfigList []SiteImportOpenApiVO `json:"siteImportConfigList"`
 }
 

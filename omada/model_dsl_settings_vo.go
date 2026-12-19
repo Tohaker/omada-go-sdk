@@ -19,9 +19,13 @@ var _ MappedNullable = &DslSettingsVO{}
 
 // DslSettingsVO struct for DslSettingsVO
 type DslSettingsVO struct {
+	// The annex type of DSL settings. 0: Annex Auto, 1: Annex A, 2: Annex B, 3: Annex I, 4: Annex J, 5: Annex M, 6: Annex A/L, 7: Annex B/J, 8: Annex A/I/J/M
 	Annex *int32 `json:"annex,omitempty"`
+	// The bit swap setting. 0: disabled, 1: enabled
 	BitSwap *int32 `json:"bitSwap,omitempty"`
+	// The modulation type of DSL settings. 0: Auto Sync-up, 1: ADSL Auto Sync-up, 2: ADSL2, 3: ADSL2+, 4: G.dmt, 5: T1.423, 6: VDSL2, 7: G.Lite
 	Modulation *int32 `json:"modulation,omitempty"`
+	// The SRA (Seamless Rate Adaptation) setting. 0: disabled, 1: enabled
 	Sra *int32 `json:"sra,omitempty"`
 }
 

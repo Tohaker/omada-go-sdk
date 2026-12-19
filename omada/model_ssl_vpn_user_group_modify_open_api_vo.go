@@ -12,6 +12,8 @@ package omada
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the SslVpnUserGroupModifyOpenApiVO type satisfies the MappedNullable interface at compile time
@@ -19,20 +21,21 @@ var _ MappedNullable = &SslVpnUserGroupModifyOpenApiVO{}
 
 // SslVpnUserGroupModifyOpenApiVO struct for SslVpnUserGroupModifyOpenApiVO
 type SslVpnUserGroupModifyOpenApiVO struct {
-	// Attribute value used for LDAP authentication. It should contain 1 to 20 characters.
-	LdapAttribute *string `json:"ldapAttribute,omitempty"`
-	// Attribute value used for radius authentication. It should contain 1 to 20 characters.
+	// Attribute value used for radius authentication. It should contain 0 to 20 characters.
 	RadiusAttribute *string `json:"radiusAttribute,omitempty"`
 	// Resource group ID list of the SSL VPN user group. Resource group can be created using 'Create SSL VPN resource group' interface, and Resource group ID can be obtained from 'Get resource group list for SSL VPN server' interface.
-	ResourceGroupList []string `json:"resourceGroupList,omitempty"`
+	ResourceGroupList []string `json:"resourceGroupList"`
 }
+
+type _SslVpnUserGroupModifyOpenApiVO SslVpnUserGroupModifyOpenApiVO
 
 // NewSslVpnUserGroupModifyOpenApiVO instantiates a new SslVpnUserGroupModifyOpenApiVO object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewSslVpnUserGroupModifyOpenApiVO() *SslVpnUserGroupModifyOpenApiVO {
+func NewSslVpnUserGroupModifyOpenApiVO(resourceGroupList []string) *SslVpnUserGroupModifyOpenApiVO {
 	this := SslVpnUserGroupModifyOpenApiVO{}
+	this.ResourceGroupList = resourceGroupList
 	return &this
 }
 
@@ -42,38 +45,6 @@ func NewSslVpnUserGroupModifyOpenApiVO() *SslVpnUserGroupModifyOpenApiVO {
 func NewSslVpnUserGroupModifyOpenApiVOWithDefaults() *SslVpnUserGroupModifyOpenApiVO {
 	this := SslVpnUserGroupModifyOpenApiVO{}
 	return &this
-}
-
-// GetLdapAttribute returns the LdapAttribute field value if set, zero value otherwise.
-func (o *SslVpnUserGroupModifyOpenApiVO) GetLdapAttribute() string {
-	if o == nil || IsNil(o.LdapAttribute) {
-		var ret string
-		return ret
-	}
-	return *o.LdapAttribute
-}
-
-// GetLdapAttributeOk returns a tuple with the LdapAttribute field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *SslVpnUserGroupModifyOpenApiVO) GetLdapAttributeOk() (*string, bool) {
-	if o == nil || IsNil(o.LdapAttribute) {
-		return nil, false
-	}
-	return o.LdapAttribute, true
-}
-
-// HasLdapAttribute returns a boolean if a field has been set.
-func (o *SslVpnUserGroupModifyOpenApiVO) HasLdapAttribute() bool {
-	if o != nil && !IsNil(o.LdapAttribute) {
-		return true
-	}
-
-	return false
-}
-
-// SetLdapAttribute gets a reference to the given string and assigns it to the LdapAttribute field.
-func (o *SslVpnUserGroupModifyOpenApiVO) SetLdapAttribute(v string) {
-	o.LdapAttribute = &v
 }
 
 // GetRadiusAttribute returns the RadiusAttribute field value if set, zero value otherwise.
@@ -108,34 +79,26 @@ func (o *SslVpnUserGroupModifyOpenApiVO) SetRadiusAttribute(v string) {
 	o.RadiusAttribute = &v
 }
 
-// GetResourceGroupList returns the ResourceGroupList field value if set, zero value otherwise.
+// GetResourceGroupList returns the ResourceGroupList field value
 func (o *SslVpnUserGroupModifyOpenApiVO) GetResourceGroupList() []string {
-	if o == nil || IsNil(o.ResourceGroupList) {
+	if o == nil {
 		var ret []string
 		return ret
 	}
+
 	return o.ResourceGroupList
 }
 
-// GetResourceGroupListOk returns a tuple with the ResourceGroupList field value if set, nil otherwise
+// GetResourceGroupListOk returns a tuple with the ResourceGroupList field value
 // and a boolean to check if the value has been set.
 func (o *SslVpnUserGroupModifyOpenApiVO) GetResourceGroupListOk() ([]string, bool) {
-	if o == nil || IsNil(o.ResourceGroupList) {
+	if o == nil {
 		return nil, false
 	}
 	return o.ResourceGroupList, true
 }
 
-// HasResourceGroupList returns a boolean if a field has been set.
-func (o *SslVpnUserGroupModifyOpenApiVO) HasResourceGroupList() bool {
-	if o != nil && !IsNil(o.ResourceGroupList) {
-		return true
-	}
-
-	return false
-}
-
-// SetResourceGroupList gets a reference to the given []string and assigns it to the ResourceGroupList field.
+// SetResourceGroupList sets field value
 func (o *SslVpnUserGroupModifyOpenApiVO) SetResourceGroupList(v []string) {
 	o.ResourceGroupList = v
 }
@@ -150,16 +113,48 @@ func (o SslVpnUserGroupModifyOpenApiVO) MarshalJSON() ([]byte, error) {
 
 func (o SslVpnUserGroupModifyOpenApiVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.LdapAttribute) {
-		toSerialize["ldapAttribute"] = o.LdapAttribute
-	}
 	if !IsNil(o.RadiusAttribute) {
 		toSerialize["radiusAttribute"] = o.RadiusAttribute
 	}
-	if !IsNil(o.ResourceGroupList) {
-		toSerialize["resourceGroupList"] = o.ResourceGroupList
-	}
+	toSerialize["resourceGroupList"] = o.ResourceGroupList
 	return toSerialize, nil
+}
+
+func (o *SslVpnUserGroupModifyOpenApiVO) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"resourceGroupList",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varSslVpnUserGroupModifyOpenApiVO := _SslVpnUserGroupModifyOpenApiVO{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varSslVpnUserGroupModifyOpenApiVO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = SslVpnUserGroupModifyOpenApiVO(varSslVpnUserGroupModifyOpenApiVO)
+
+	return err
 }
 
 type NullableSslVpnUserGroupModifyOpenApiVO struct {

@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**SiteStatisticMap** | Pointer to [**map[string]SiteStatisticInfo**](SiteStatisticInfo.md) |  | [optional] 
+**SiteStatisticMap** | Pointer to [**map[string]SiteStatisticInfo**](SiteStatisticInfo.md) | Site summary statistic map. The map key is the site ID; the map value is the statistic of that site. Sites that cannot be queried are not included in the map. | [optional] 
 
 ## Methods
 

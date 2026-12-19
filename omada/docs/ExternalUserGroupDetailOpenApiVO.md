@@ -5,14 +5,14 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AllSite** | Pointer to **bool** | Whether having all site permissions. | [optional] 
-**EndTime** | Pointer to **int64** | The end time of the user&#39;s validity period. time range: end timestamp (Millisecond). | [optional] 
+**EndTime** | Pointer to **int64** | The end time of the user&#39;s validity period. time range: end timestamp (Millisecond). Unit: millisecond. | [optional] 
 **Id** | Pointer to **string** | External user group ID. | [optional] 
 **Name** | Pointer to **string** | External user group name. | [optional] 
 **RoleId** | Pointer to **string** | Role ID. | [optional] 
 **RoleName** | Pointer to **string** | Role name. | [optional] 
 **RoleType** | Pointer to **int32** | Role type. It should be a value as follows: 0: standard, 1: customer, 2: msp. | [optional] 
 **Sites** | Pointer to [**[]SiteInfoOpenApiVO**](SiteInfoOpenApiVO.md) | The sites which can be accessed. | [optional] 
-**StartTime** | Pointer to **int64** | The start time of the user&#39;s validity period. time range: start timestamp (Millisecond). | [optional] 
+**StartTime** | Pointer to **int64** | The start time of the user&#39;s validity period. time range: start timestamp (Millisecond). Unit: millisecond. | [optional] 
 **TemporaryEnable** | Pointer to **bool** | Whether the user wants to enable the temporary worker permissione | [optional] 
 **TemporaryValidity** | Pointer to **int32** | Whether the temporary user is still valid | [optional] 
 

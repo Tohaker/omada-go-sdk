@@ -1,10 +1,11 @@
 # CLIAPI
 
-All URIs are relative to *https://use1-omada-northbound.tplinkcloud.com*
+All URIs are relative to *http://localhost:8088*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**ApplyCliConfig**](CLIAPI.md#applycliconfig) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/cli/configs/config-id/{configId}/apply | Apply the CLI configuration
+[**BatchDeleteCliConfigs**](CLIAPI.md#batchdeletecliconfigs) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/cli/configs/cli-type/{cliType}/batch-delete | Batch delete existing CLI configurations
 [**CreateCliConfig**](CLIAPI.md#createcliconfig) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/cli/config/cli-type/{cliType}/save | Create a new CLI configuration
 [**DeleteCliConfig**](CLIAPI.md#deletecliconfig) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/cli/configs/cli-type/{cliType} | Delete the CLI configuration
 [**ExportCliVariableToFile**](CLIAPI.md#exportclivariabletofile) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/cli/export/variable | Export CLI variable
@@ -12,9 +13,10 @@ Method | HTTP request | Description
 [**GetCliDevice**](CLIAPI.md#getclidevice) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/cli/config/devices | Get device list when importing device configuration
 [**GetCliDeviceByType**](CLIAPI.md#getclidevicebytype) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/cli/config/devices/device-type/{deviceType} | Get device list when creating CLI
 [**GetCliList**](CLIAPI.md#getclilist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/cli/configs/cli-type/{cliType}/device-type/{deviceType} | Get the CLI configuration list
-[**GetModelAndVersionListByType**](CLIAPI.md#getmodelandversionlistbytype) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/cli/models/device-type/{deviceType} | Get model and version for model CLI.
+[**GetModelAndVersionListByType**](CLIAPI.md#getmodelandversionlistbytype) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/cli/models/device-type/{deviceType} | Get model and version for model CLI
 [**ImportCliVariableToFile**](CLIAPI.md#importclivariabletofile) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/cli/import/variable | Import CLI variable
 [**ModifyCliConfig**](CLIAPI.md#modifycliconfig) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/cli/config/cli-type/{cliType}/config-id/{configId} | Modify the CLI configuration content
+[**ValidateDeviceCliName**](CLIAPI.md#validatedevicecliname) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/cli/configs/cli-type/{cliType}/validate-name | Validate if the CLI name is duplicate
 
 
 
@@ -87,6 +89,84 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## BatchDeleteCliConfigs
+
+> OperationResponseWithoutResult BatchDeleteCliConfigs(ctx, omadacId, siteId, cliType).DeleteCliOpenApiVO(deleteCliOpenApiVO).Execute()
+
+Batch delete existing CLI configurations
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	cliType := "cliType_example" // string | CLI type should be a value as follows: 0: site CLI; 1: device CLI； 2：model CLI. Site template only supports site CLI. Site template only supports site CLI.
+	deleteCliOpenApiVO := *openapiclient.NewDeleteCliOpenApiVO() // DeleteCliOpenApiVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.CLIAPI.BatchDeleteCliConfigs(context.Background(), omadacId, siteId, cliType).DeleteCliOpenApiVO(deleteCliOpenApiVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `CLIAPI.BatchDeleteCliConfigs``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `BatchDeleteCliConfigs`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `CLIAPI.BatchDeleteCliConfigs`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**cliType** | **string** | CLI type should be a value as follows: 0: site CLI; 1: device CLI； 2：model CLI. Site template only supports site CLI. Site template only supports site CLI. | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiBatchDeleteCliConfigsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+ **deleteCliOpenApiVO** | [**DeleteCliOpenApiVO**](DeleteCliOpenApiVO.md) |  | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: */*
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -574,12 +654,12 @@ import (
 )
 
 func main() {
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	cliType := "cliType_example" // string | CLI type should be a value as follows: 0: site CLI; 1: device CLI； 2：model CLI. Site template only supports site CLI. Site template only supports site CLI.
 	deviceType := "deviceType_example" // string | Device Type. Supported type: switch.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -611,12 +691,12 @@ Other parameters are passed through a pointer to a apiGetCliListRequest struct v
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
 
 
 
 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -640,7 +720,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseListModelAndModelVersionVO GetModelAndVersionListByType(ctx, omadacId, siteId, deviceType).Execute()
 
-Get model and version for model CLI.
+Get model and version for model CLI
 
 
 
@@ -861,6 +941,86 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ValidateDeviceCliName
+
+> OperationResponseWithoutResult ValidateDeviceCliName(ctx, omadacId, siteId, cliType).Name(name).ConfigId(configId).Execute()
+
+Validate if the CLI name is duplicate
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	cliType := "cliType_example" // string | CLI type should be a value as follows: 0: site CLI; 1: device CLI； 2：model CLI. Site template only supports site CLI. Site template only supports site CLI.
+	name := "name_example" // string | The CLI configuration name to validate. It must comply with the naming rules for the selected CLI type.
+	configId := "configId_example" // string | CLI Config ID (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.CLIAPI.ValidateDeviceCliName(context.Background(), omadacId, siteId, cliType).Name(name).ConfigId(configId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `CLIAPI.ValidateDeviceCliName``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ValidateDeviceCliName`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `CLIAPI.ValidateDeviceCliName`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**cliType** | **string** | CLI type should be a value as follows: 0: site CLI; 1: device CLI； 2：model CLI. Site template only supports site CLI. Site template only supports site CLI. | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiValidateDeviceCliNameRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+ **name** | **string** | The CLI configuration name to validate. It must comply with the naming rules for the selected CLI type. | 
+ **configId** | **string** | CLI Config ID | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: */*
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

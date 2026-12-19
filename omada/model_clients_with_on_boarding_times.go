@@ -17,7 +17,7 @@ import (
 // checks if the ClientsWithOnBoardingTimes type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ClientsWithOnBoardingTimes{}
 
-// ClientsWithOnBoardingTimes Client distribution with association times.
+// ClientsWithOnBoardingTimes struct for ClientsWithOnBoardingTimes
 type ClientsWithOnBoardingTimes struct {
 	// Number of clients with failed association,
 	Fails *int32 `json:"fails,omitempty"`

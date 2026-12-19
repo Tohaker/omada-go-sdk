@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ServerConfig** | [**FileServerOpenApiVO**](FileServerOpenApiVO.md) |  | 
+**ServerConfig** | [**FileServerOpenApiVO**](FileServerOpenApiVO.md) | File server configuration. | 
 **SiteInfos** | [**[]FileServerSiteRestoreVO**](FileServerSiteRestoreVO.md) | Sites to restore. | 
 
 ## Methods

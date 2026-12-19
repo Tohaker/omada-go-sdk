@@ -19,18 +19,23 @@ import (
 // checks if the UsbLteSettingOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &UsbLteSettingOpenApiVO{}
 
-// UsbLteSettingOpenApiVO A list of USB LTE setting.
+// UsbLteSettingOpenApiVO struct for UsbLteSettingOpenApiVO
 type UsbLteSettingOpenApiVO struct {
 	// 0:Auto, 1:PAP, 2:CHAP
 	AuthType int32 `json:"authType"`
+	// It is required when [configType] is 0.
 	AutoConfig *AutoConfigOpenApiVO `json:"autoConfig,omitempty"`
 	// 0: Auto; 1：Manually.
 	ConfigType int32 `json:"configType"`
 	// 1: Connect Automatically, 2: Connect Manually
 	ConnectionMode int32 `json:"connectionMode"`
+	// DHCP options for the USB LTE WAN connection.
 	DhcpOptions []WanDhcpOptionOpenApiVO `json:"dhcpOptions,omitempty"`
+	// It is required when [dnsEnable] is true
 	DnsConfig *DnsConfigOpenApiVO `json:"dnsConfig,omitempty"`
+	// Whether to enable custom DNS configuration.
 	DnsEnable bool `json:"dnsEnable"`
+	// It is required when [configType] is 1.
 	ManuallyConfig *ManuallyConfigOpenApiVO `json:"manuallyConfig,omitempty"`
 	// MTU range from 576 ~ 1500
 	MtuSize int32 `json:"mtuSize"`
@@ -43,9 +48,10 @@ type UsbLteSettingOpenApiVO struct {
 	// Port Name
 	PortName *string `json:"portName,omitempty"`
 	// whether to use usb2.0, false means close, default is open
-	ReduceUsbRif *bool `json:"reduceUsbRif,omitempty"`
+	ReduceUsbRfi *bool `json:"reduceUsbRfi,omitempty"`
 	// USB modem name
 	UsbModem *string `json:"usbModem,omitempty"`
+	// USB modem status message ID. Values range from 0 to 8; PIN is required when the value is 1 or 3.
 	UsbModemMsgId *int32 `json:"usbModemMsgId,omitempty"`
 }
 
@@ -442,36 +448,36 @@ func (o *UsbLteSettingOpenApiVO) SetPortName(v string) {
 	o.PortName = &v
 }
 
-// GetReduceUsbRif returns the ReduceUsbRif field value if set, zero value otherwise.
-func (o *UsbLteSettingOpenApiVO) GetReduceUsbRif() bool {
-	if o == nil || IsNil(o.ReduceUsbRif) {
+// GetReduceUsbRfi returns the ReduceUsbRfi field value if set, zero value otherwise.
+func (o *UsbLteSettingOpenApiVO) GetReduceUsbRfi() bool {
+	if o == nil || IsNil(o.ReduceUsbRfi) {
 		var ret bool
 		return ret
 	}
-	return *o.ReduceUsbRif
+	return *o.ReduceUsbRfi
 }
 
-// GetReduceUsbRifOk returns a tuple with the ReduceUsbRif field value if set, nil otherwise
+// GetReduceUsbRfiOk returns a tuple with the ReduceUsbRfi field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *UsbLteSettingOpenApiVO) GetReduceUsbRifOk() (*bool, bool) {
-	if o == nil || IsNil(o.ReduceUsbRif) {
+func (o *UsbLteSettingOpenApiVO) GetReduceUsbRfiOk() (*bool, bool) {
+	if o == nil || IsNil(o.ReduceUsbRfi) {
 		return nil, false
 	}
-	return o.ReduceUsbRif, true
+	return o.ReduceUsbRfi, true
 }
 
-// HasReduceUsbRif returns a boolean if a field has been set.
-func (o *UsbLteSettingOpenApiVO) HasReduceUsbRif() bool {
-	if o != nil && !IsNil(o.ReduceUsbRif) {
+// HasReduceUsbRfi returns a boolean if a field has been set.
+func (o *UsbLteSettingOpenApiVO) HasReduceUsbRfi() bool {
+	if o != nil && !IsNil(o.ReduceUsbRfi) {
 		return true
 	}
 
 	return false
 }
 
-// SetReduceUsbRif gets a reference to the given bool and assigns it to the ReduceUsbRif field.
-func (o *UsbLteSettingOpenApiVO) SetReduceUsbRif(v bool) {
-	o.ReduceUsbRif = &v
+// SetReduceUsbRfi gets a reference to the given bool and assigns it to the ReduceUsbRfi field.
+func (o *UsbLteSettingOpenApiVO) SetReduceUsbRfi(v bool) {
+	o.ReduceUsbRfi = &v
 }
 
 // GetUsbModem returns the UsbModem field value if set, zero value otherwise.
@@ -575,8 +581,8 @@ func (o UsbLteSettingOpenApiVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.PortName) {
 		toSerialize["portName"] = o.PortName
 	}
-	if !IsNil(o.ReduceUsbRif) {
-		toSerialize["reduceUsbRif"] = o.ReduceUsbRif
+	if !IsNil(o.ReduceUsbRfi) {
+		toSerialize["reduceUsbRfi"] = o.ReduceUsbRfi
 	}
 	if !IsNil(o.UsbModem) {
 		toSerialize["usbModem"] = o.UsbModem

@@ -19,7 +19,7 @@ var _ MappedNullable = &FunctionOpenApiVO{}
 
 // FunctionOpenApiVO struct for FunctionOpenApiVO
 type FunctionOpenApiVO struct {
-	// Check used function.
+	// List of functions currently using the target item.
 	Functions []string `json:"functions,omitempty"`
 }
 

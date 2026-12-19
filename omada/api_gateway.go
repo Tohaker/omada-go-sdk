@@ -17,6 +17,7 @@ import (
 	"net/http"
 	"net/url"
 	"strings"
+	"os"
 )
 
 
@@ -25,7 +26,7 @@ type GatewayAPI interface {
 	/*
 	BatchModifyPortConfig Batch modify gateway port config
 
-	Batch modify gateway port config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-39507  -  Gateway mirroring port reaches max limit.<br/>-39706  -  Please choose at least one port or LAG to be mirrored.<br/>-39718  -  Mirrored ports contain invalid port.
+	Batch modify gateway port config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-39507  -  Gateway mirroring port reaches max limit.<br/>-39706  -  Please choose at least one port or LAG to be mirrored.<br/>-39718  -  Mirrored ports contain invalid port.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -40,9 +41,9 @@ type GatewayAPI interface {
 	BatchModifyPortConfigExecute(r GatewayAPIBatchModifyPortConfigRequest) (*OperationResponseGatewayPortsConfigEntity, *http.Response, error)
 
 	/*
-	ChangeInternetState Change Internet State
+	ChangeInternetState Change internet state
 
-	change internet state<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
+	change internet state<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -59,7 +60,7 @@ type GatewayAPI interface {
 	/*
 	ChangeIpv6State Modify IPv6 state
 
-	Modify IPv6 state<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39505  -  Failed to change the state of the internet connection for the WAN port of the gateway.
+	Modify IPv6 state<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39505  -  Failed to change the state of the internet connection for the WAN port of the gateway.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -76,7 +77,7 @@ type GatewayAPI interface {
 	/*
 	ChangeOduMode Change mode for 5G-Outdoor
 
-	Change mode for 5G-Outdoor<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+	Change mode for 5G-Outdoor<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -91,27 +92,9 @@ type GatewayAPI interface {
 	ChangeOduModeExecute(r GatewayAPIChangeOduModeRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	ChangeOduModeForMsp Change mode for 5G-Outdoor for msp
-
-	Change mode for 5G-Outdoor for msp.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param mspId MSP ID
-	@param customerId Customer ID
-	@param siteId Site ID
-	@param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
-	@return GatewayAPIChangeOduModeForMspRequest
-	*/
-	ChangeOduModeForMsp(ctx context.Context, mspId string, customerId string, siteId string, gatewayMac string) GatewayAPIChangeOduModeForMspRequest
-
-	// ChangeOduModeForMspExecute executes the request
-	//  @return OperationResponseWithoutResult
-	ChangeOduModeForMspExecute(r GatewayAPIChangeOduModeForMspRequest) (*OperationResponseWithoutResult, *http.Response, error)
-
-	/*
 	ChangePinSetting Modify PIN management information of an LTE model
 
-	Modify PIN management information of an LTE model.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35411  -  The gateway does not support Dual-SIM standby.<br/>-44301  -  Failed to get any response from the gateway.<br/>-44305  -  Do not make any configuration changes until the device is stably connected.<br/>-44308  -  Filed to change sim pin setting, please check your sim card status
+	Modify PIN management information of an LTE model.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35411  -  The gateway does not support Dual-SIM standby.<br/>-44301  -  Failed to get any response from the gateway.<br/>-44305  -  Do not make any configuration changes until the device is stably connected.<br/>-44308  -  Filed to change sim pin setting, please check your sim card status.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -126,15 +109,15 @@ type GatewayAPI interface {
 	ChangePinSettingExecute(r GatewayAPIChangePinSettingRequest) (*OperationResponseOsgLtePinLockResultOpenApiVO, *http.Response, error)
 
 	/*
-	DeleteIspFile Delete isp file
+	DeleteIspFile Delete ISP file
 
-	Delete isp file<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
+	Delete isp file<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
-	@param fileId fileId
+	@param fileId File ID
 	@return GatewayAPIDeleteIspFileRequest
 	*/
 	DeleteIspFile(ctx context.Context, omadacId string, siteId string, gatewayMac string, fileId string) GatewayAPIDeleteIspFileRequest
@@ -144,9 +127,9 @@ type GatewayAPI interface {
 	DeleteIspFileExecute(r GatewayAPIDeleteIspFileRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	GetClientDhcpLeaseTimes Get gateway dhcp client lease time
+	GetClientDhcpLeaseTimes Query gateway DHCP client lease time
 
-	Get gateway dhcp client lease time.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-35927  -  The current gateway does not support obtaining the DHCP Client List.
+	Get gateway DHCP client lease time.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-35934  -  The current gateway does not support obtaining the DHCP Client List.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -160,9 +143,9 @@ type GatewayAPI interface {
 	GetClientDhcpLeaseTimesExecute(r GatewayAPIGetClientDhcpLeaseTimesRequest) (*OperationResponseListClientDhcpLeaseTimeOpenApiVO, *http.Response, error)
 
 	/*
-	GetEnableWanDetail Get enable wan port detail
+	GetEnableWanDetail Get enable WAN port detail
 
-	Get enable wan port detail<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Incidents Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+	Get enable WAN port detail<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Incidents Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -179,7 +162,7 @@ type GatewayAPI interface {
 	/*
 	GetGatewayInfo1 Get gateway info
 
-	Get gateway info<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-39507  -  Gateway mirroring port reaches max limit.<br/>-39706  -  Please choose at least one port or LAG to be mirrored.<br/>-39718  -  Mirrored ports contain invalid port.
+	Get gateway info<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-39507  -  Gateway mirroring port reaches max limit.<br/>-39706  -  Please choose at least one port or LAG to be mirrored.<br/>-39718  -  Mirrored ports contain invalid port.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -194,9 +177,61 @@ type GatewayAPI interface {
 	GetGatewayInfo1Execute(r GatewayAPIGetGatewayInfo1Request) (*OperationResponseGatewayInfo, *http.Response, error)
 
 	/*
+	GetGatewayOverview Get site gateway overview
+
+	Get site gateway overview<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return GatewayAPIGetGatewayOverviewRequest
+	*/
+	GetGatewayOverview(ctx context.Context, omadacId string, siteId string) GatewayAPIGetGatewayOverviewRequest
+
+	// GetGatewayOverviewExecute executes the request
+	//  @return OperationResponseGatewayOverviewInfoVO
+	GetGatewayOverviewExecute(r GatewayAPIGetGatewayOverviewRequest) (*OperationResponseGatewayOverviewInfoVO, *http.Response, error)
+
+	/*
+	GetGatewayPortDetails Get gateway port details
+
+	Get gateway port details<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39501  -  This gateway does not exist.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
+	@return GatewayAPIGetGatewayPortDetailsRequest
+	*/
+	GetGatewayPortDetails(ctx context.Context, omadacId string, siteId string, gatewayMac string) GatewayAPIGetGatewayPortDetailsRequest
+
+	// GetGatewayPortDetailsExecute executes the request
+	//  @return OperationResponseGatewayPortDetails
+	GetGatewayPortDetailsExecute(r GatewayAPIGetGatewayPortDetailsRequest) (*OperationResponseGatewayPortDetails, *http.Response, error)
+
+	/*
+	GetGatewayPortVlan1 Get gateway port VLANs
+
+	Get gateway port VLANs<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39501  -  This gateway does not exist.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
+	@param networkId Network ID
+	@param vlan VLAN ID
+	@return GatewayAPIGetGatewayPortVlan1Request
+	*/
+	GetGatewayPortVlan1(ctx context.Context, omadacId string, siteId string, gatewayMac string, networkId string, vlan int32) GatewayAPIGetGatewayPortVlan1Request
+
+	// GetGatewayPortVlan1Execute executes the request
+	//  @return OperationResponseOsgPortNetworkVO
+	GetGatewayPortVlan1Execute(r GatewayAPIGetGatewayPortVlan1Request) (*OperationResponseOsgPortNetworkVO, *http.Response, error)
+
+	/*
 	GetGeneralConfig1 Get gateway general config
 
-	Get gateway general config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+	Get gateway general config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -211,9 +246,26 @@ type GatewayAPI interface {
 	GetGeneralConfig1Execute(r GatewayAPIGetGeneralConfig1Request) (*OperationResponseGatewayGeneralConfig, *http.Response, error)
 
 	/*
-	GetGridDhcpUserList1 Get gateway dhcp user list
+	GetGridArpTable Get ARP table from gateway
 
-	Get gateway dhcp user list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35912  -  Fail to obtain DHCP Client List.<br/>-35927  -  The current gateway does not support obtaining the DHCP Client List.
+	Get ARP Table From Gateway.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35924  -  Fail to obtain ARP Table.<br/>-35925  -  The current gateway does not support obtaining ARP Table.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
+	@return GatewayAPIGetGridArpTableRequest
+	*/
+	GetGridArpTable(ctx context.Context, omadacId string, siteId string, gatewayMac string) GatewayAPIGetGridArpTableRequest
+
+	// GetGridArpTableExecute executes the request
+	//  @return OperationResponseArpTableGridVOArpEntryVO
+	GetGridArpTableExecute(r GatewayAPIGetGridArpTableRequest) (*OperationResponseArpTableGridVOArpEntryVO, *http.Response, error)
+
+	/*
+	GetGridDhcpUserList1 Get gateway DHCP user list
+
+	Get gateway DHCP user list.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35912  -  Fail to obtain DHCP Client List.<br/>-35934  -  The current gateway does not support obtaining the DHCP Client List.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -228,14 +280,14 @@ type GatewayAPI interface {
 	GetGridDhcpUserList1Execute(r GatewayAPIGetGridDhcpUserList1Request) (*OperationResponseOsgDhcpUserGridVOOsgDhcpUserVO, *http.Response, error)
 
 	/*
-	GetIpptLanIpv6 Get lan ipv6 config for ippt
+	GetIpptLanIpv6 Get LAN IPv6 config for ippt
 
-	Get lan ipv6 config for ippt<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+	Get LAN ipv6 config for ippt<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param gatewayMac Device MAC address, like AA-BB-CC-DD-EE-FF
+	@param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
 	@return GatewayAPIGetIpptLanIpv6Request
 	*/
 	GetIpptLanIpv6(ctx context.Context, omadacId string, siteId string, gatewayMac string) GatewayAPIGetIpptLanIpv6Request
@@ -245,9 +297,9 @@ type GatewayAPI interface {
 	GetIpptLanIpv6Execute(r GatewayAPIGetIpptLanIpv6Request) (*OperationResponseIpv6ForIpptOpenApiVO, *http.Response, error)
 
 	/*
-	GetLanStatus Get gateway lan status
+	GetLanStatus Get gateway LAN status
 
-	Get gateway lan status<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+	Get gateway LAN status<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -264,7 +316,7 @@ type GatewayAPI interface {
 	/*
 	GetPinSetting Get PIN setting
 
-	Get PIN setting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44300  -  The gateway does not support pin management.<br/>-44301  -  Failed to get any response from the gateway.<br/>-44305  -  Do not make any configuration changes until the device is stably connected.
+	Get PIN setting.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44300  -  The gateway does not support pin management.<br/>-44301  -  Failed to get any response from the gateway.<br/>-44305  -  Do not make any configuration changes until the device is stably connected.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -281,7 +333,7 @@ type GatewayAPI interface {
 	/*
 	GetPorts Get gateway ports
 
-	Get gateway ports<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Statics Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+	Get gateway ports<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Site Statics Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -292,13 +344,13 @@ type GatewayAPI interface {
 	GetPorts(ctx context.Context, omadacId string, siteId string, gatewayMac string) GatewayAPIGetPortsRequest
 
 	// GetPortsExecute executes the request
-	//  @return OperationResponseGatewayPortInfos
-	GetPortsExecute(r GatewayAPIGetPortsRequest) (*OperationResponseGatewayPortInfos, *http.Response, error)
+	//  @return OperationResponseListOsgPortInfoVO
+	GetPortsExecute(r GatewayAPIGetPortsRequest) (*OperationResponseListOsgPortInfoVO, *http.Response, error)
 
 	/*
 	GetSimCardUsed Get SIM card used
 
-	Get SIM card used<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+	Get SIM card used<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -313,9 +365,9 @@ type GatewayAPI interface {
 	GetSimCardUsedExecute(r GatewayAPIGetSimCardUsedRequest) (*OperationResponseOsgSimCardOpenApiVO, *http.Response, error)
 
 	/*
-	GetSpecifiedGatewayInfos Get global gateways wan status
+	GetSpecifiedGatewayInfos Get global gateways WAN status
 
-	Get global gateways wan status<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-7131  -  Controller ID not exist.
+	Get global gateways WAN status<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-7131  -  Controller ID not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -330,7 +382,7 @@ type GatewayAPI interface {
 	/*
 	GetSsidDetail1 Get SSID detail info
 
-	Get SSID detail info<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-39501  -  This gateway does not exist.
+	Get SSID detail info<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-39501  -  This gateway does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -345,9 +397,9 @@ type GatewayAPI interface {
 	GetSsidDetail1Execute(r GatewayAPIGetSsidDetail1Request) (*OperationResponseSsidDetailOpenApiVO, *http.Response, error)
 
 	/*
-	GetWanStatus Get gateway wan status
+	GetWanStatus Get gateway WAN status
 
-	Get gateway wan status<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+	Get gateway WAN status<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -362,9 +414,9 @@ type GatewayAPI interface {
 	GetWanStatusExecute(r GatewayAPIGetWanStatusRequest) (*OperationResponseListGatewayWanStatusEntity, *http.Response, error)
 
 	/*
-	IspUpgrade Upgrade isp
+	IspUpgrade Upgrade ISP
 
-	Upgrade isp<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44301  -  Failed to get any response from the gateway.<br/>-44303  -  Failed to upgrade isp file.<br/>-44304  -  Cannot perform the operation because file has exceeded the maximum cache time (5 min).<br/>-44305  -  Do not make any configuration changes until the device is stably connected.<br/>-44306  -  ISP file is too old.<br/>-44307  -  Failed to upload the ISP file. Please select the correct file and try again.
+	Upgrade isp<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44301  -  Failed to get any response from the gateway.<br/>-44303  -  Failed to update isp file.<br/>-44304  -  Cannot perform the operation because file has exceeded the maximum cache time (5 min).<br/>-44305  -  Do not make any configuration changes until the device is stably connected.<br/>-44306  -  ISP file is too old.<br/>-44307  -  Failed to upload the ISP file. Please select the correct file and try again.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -381,7 +433,7 @@ type GatewayAPI interface {
 	/*
 	ModifyConfigAdvanced Modify gateway advanced config
 
-	Modify gateway advanced config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+	Modify gateway advanced config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -398,7 +450,7 @@ type GatewayAPI interface {
 	/*
 	ModifyConfigCommonAdvanced Modify gateway advanced common config
 
-	Modify gateway advanced common config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+	Modify gateway advanced common config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -415,7 +467,7 @@ type GatewayAPI interface {
 	/*
 	ModifyConfigGeneral Modify gateway general config v2
 
-	Modify gateway general config v2<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39093  -  The length of the device name exceeds the limit.<br/>-39501  -  This gateway does not exist.
+	Modify gateway general config v2<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39093  -  The length of the device name exceeds the limit.<br/>-39501  -  This gateway does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -432,7 +484,7 @@ type GatewayAPI interface {
 	/*
 	ModifyConfigRadios Modify gateway radios config
 
-	Modify gateway radios config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39093  -  The length of the device name exceeds the limit.<br/>-39501  -  This gateway does not exist.<br/>-44405  -  The configuration has been overridden.
+	Modify gateway radios config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39093  -  The length of the device name exceeds the limit.<br/>-39501  -  This gateway does not exist.<br/>-44405  -  The configuration has been overridden.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -449,7 +501,7 @@ type GatewayAPI interface {
 	/*
 	ModifyConfigServices Modify gateway config service
 
-	Modify gateway config service<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+	Modify gateway config service<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -466,7 +518,7 @@ type GatewayAPI interface {
 	/*
 	ModifyConfigWirelessAdvanced Modify gateway advanced wireless config
 
-	Modify gateway advanced wireless config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+	Modify gateway advanced wireless config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -483,7 +535,7 @@ type GatewayAPI interface {
 	/*
 	ModifyConfigWlans Modify gateway wlans config
 
-	Modify gateway wlans config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33221  -  The SSID to be edited does not exist.<br/>-33222  -  The SSID should contain 1-32 characters.<br/>-33223  -  The security key can only contain 8-63 printable ASCII characters or 8-63 hexadecimal digits.<br/>-33231  -  The ssid' s name should not be the same with emergency ssid.<br/>-33242  -  This SSID VLAN ID cannot be same as the exist default LanNetwork profile.<br/>-33807  -  Invalid VLAN ID. Enter a number from 1 to 4094.<br/>-39093  -  The length of the device name exceeds the limit.<br/>-39306  -  This WLAN group does not exist.<br/>-39307  -  Failed to add this AP to the WLAN group because this AP is not in the site of the WLAN group.<br/>-39350  -  The SSID of the AP group is used in Gateway ACL. Please delete the related ACL rule first.<br/>-39501  -  This gateway does not exist.<br/>-44405  -  The configuration has been overridden.
+	Modify gateway wlans config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33221  -  The SSID to be edited does not exist.<br/>-33222  -  The SSID should contain 1-32 characters.<br/>-33223  -  The security key can only contain 8-63 printable ASCII characters or 8-63 hexadecimal digits.<br/>-33231  -  The ssid' s name should not be the same with emergency ssid.<br/>-33242  -  This SSID VLAN ID cannot be same as the exist default LanNetwork profile.<br/>-33807  -  Invalid VLAN ID. Enter a number from 1 to 4094.<br/>-39093  -  The length of the device name exceeds the limit.<br/>-39306  -  This WLAN group does not exist.<br/>-39307  -  Failed to add this AP to the WLAN group because this AP is not in the site of the WLAN group.<br/>-39350  -  The SSID of the WLAN group is used in Gateway ACL. Please delete the related ACL rule first.<br/>-39501  -  This gateway does not exist.<br/>-44405  -  The configuration has been overridden.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -500,7 +552,7 @@ type GatewayAPI interface {
 	/*
 	ModifyGeneralConfig1 Modify gateway general config
 
-	Modify gateway general config. This interface has been deprecated. Please use the following interface instead: Modify gateway general config v2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+	Modify gateway general config.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -518,9 +570,9 @@ type GatewayAPI interface {
 	ModifyGeneralConfig1Execute(r GatewayAPIModifyGeneralConfig1Request) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	ModifyIpptLanIpv6 Modify lan ipv6 config for ippt
+	ModifyIpptLanIpv6 Modify LAN IPv6 config for ippt
 
-	Modify lan ipv6 config for ippt<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+	Modify LAN ipv6 config for ippt<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -535,51 +587,15 @@ type GatewayAPI interface {
 	ModifyIpptLanIpv6Execute(r GatewayAPIModifyIpptLanIpv6Request) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	ModifyOsgConfigForMsp Modify gateway config for msp
-
-	Modify gateway config for msp<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param mspId MSP ID
-	@param customerId Customer ID
-	@param siteId Site ID
-	@param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
-	@return GatewayAPIModifyOsgConfigForMspRequest
-	*/
-	ModifyOsgConfigForMsp(ctx context.Context, mspId string, customerId string, siteId string, gatewayMac string) GatewayAPIModifyOsgConfigForMspRequest
-
-	// ModifyOsgConfigForMspExecute executes the request
-	//  @return OperationResponseWithoutResult
-	ModifyOsgConfigForMspExecute(r GatewayAPIModifyOsgConfigForMspRequest) (*OperationResponseWithoutResult, *http.Response, error)
-
-	/*
-	ModifyOsgConfigGeneralForMsp Modify general gateway config for msp
-
-	Modify general gateway config for msp<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param mspId MSP ID
-	@param customerId Customer ID
-	@param siteId Site ID
-	@param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
-	@return GatewayAPIModifyOsgConfigGeneralForMspRequest
-	*/
-	ModifyOsgConfigGeneralForMsp(ctx context.Context, mspId string, customerId string, siteId string, gatewayMac string) GatewayAPIModifyOsgConfigGeneralForMspRequest
-
-	// ModifyOsgConfigGeneralForMspExecute executes the request
-	//  @return OperationResponseWithoutResult
-	ModifyOsgConfigGeneralForMspExecute(r GatewayAPIModifyOsgConfigGeneralForMspRequest) (*OperationResponseWithoutResult, *http.Response, error)
-
-	/*
 	ModifyPortConfig1 Modify gateway port config
 
-	Modify gateway port config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-39507  -  Gateway mirroring port reaches max limit.<br/>-39706  -  Please choose at least one port or LAG to be mirrored.<br/>-39718  -  Mirrored ports contain invalid port.
+	Modify gateway port config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-39507  -  Gateway mirroring port reaches max limit.<br/>-39706  -  Please choose at least one port or LAG to be mirrored.<br/>-39718  -  Mirrored ports contain invalid port.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
-	@param port Gateway port number
+	@param port Port ID
 	@return GatewayAPIModifyPortConfig1Request
 	*/
 	ModifyPortConfig1(ctx context.Context, omadacId string, siteId string, gatewayMac string, port string) GatewayAPIModifyPortConfig1Request
@@ -589,9 +605,9 @@ type GatewayAPI interface {
 	ModifyPortConfig1Execute(r GatewayAPIModifyPortConfig1Request) (*OperationResponseGatewayPortSettingConfig, *http.Response, error)
 
 	/*
-	ModifySshSettingByMac Modify SSH setting by mac
+	ModifySshSettingByMac Modify SSH setting by MAC
 
-	Modify SSH setting by mac<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+	Modify SSH setting by mac<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -606,9 +622,9 @@ type GatewayAPI interface {
 	ModifySshSettingByMacExecute(r GatewayAPIModifySshSettingByMacRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	ModifySsidBasicConfig modify SSID basic config
+	ModifySsidBasicConfig Modify SSID basic config
 
-	modify SSID basic config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33217  -  Invalid SSID security mode.<br/>-33219  -  This SSID already exists.<br/>-33220  -  Enter a different SSID to override the current SSID.<br/>-33231  -  The ssid' s name should not be the same with emergency ssid.<br/>-33235  -  PPSK without RADIUS do not support WPA Mode with WPA3-SAE.<br/>-33238  -  The number of SSIDs on %band% has reached the limit. At most 8 SSIDs can be created on each band.<br/>-33240  -  The SSID name should be between 1 and 32 bytes.
+	Modify SSID basic config<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33217  -  Invalid SSID security mode.<br/>-33219  -  This SSID already exists.<br/>-33220  -  Enter a different SSID to override the current SSID.<br/>-33231  -  The ssid' s name should not be the same with emergency ssid.<br/>-33235  -  PPSK without RADIUS do not support WPA Mode with WPA3-SAE.<br/>-33238  -  The number of SSIDs on %band% has reached the limit. At most 8 SSIDs can be created on each band.<br/>-33240  -  The SSID name should be between 1 and 32 bytes.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -624,9 +640,9 @@ type GatewayAPI interface {
 	ModifySsidBasicConfigExecute(r GatewayAPIModifySsidBasicConfigRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	ModifySsidMacFilterConfig Update SSID mac filter config
+	ModifySsidMacFilterConfig Update SSID MAC filter config
 
-	Update SSID MAC filter config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	Update SSID MAC filter config<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -644,7 +660,7 @@ type GatewayAPI interface {
 	/*
 	MoveToSite1 Move devices to another site
 
-	Move devices to another site<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
+	Move devices to another site<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -658,32 +674,32 @@ type GatewayAPI interface {
 	MoveToSite1Execute(r GatewayAPIMoveToSite1Request) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	MspMoveToCustomer2 Move site to target customer
+	ReEnablePorts Re-enable gateway port
 
-	Move site to target customer<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33421  -  The gateway model in the target site is different from the gateway model configured in the WAN Settings Overrides in the original site.<br/>-39034  -  Failed to move this site because the devices are upgrading.<br/>-39035  -  Failed to move this site because the devices are rebooting.<br/>-39036  -  Failed to move this site because the devices are synchronizing configurations.<br/>-39037  -  Failed to move this site because the devices are provisioning.<br/>-39050  -  This device does not exist.<br/>-39502  -  Failed to move the gateway. The target site already has a gateway.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param mspId MSP ID
-	@param customerId Customer ID
-	@param siteId Site ID
-	@return GatewayAPIMspMoveToCustomer2Request
-	*/
-	MspMoveToCustomer2(ctx context.Context, mspId string, customerId string, siteId string) GatewayAPIMspMoveToCustomer2Request
-
-	// MspMoveToCustomer2Execute executes the request
-	//  @return OperationResponseWithoutResult
-	MspMoveToCustomer2Execute(r GatewayAPIMspMoveToCustomer2Request) (*OperationResponseWithoutResult, *http.Response, error)
-
-	/*
-	RecoveryPoePort Recovery gateway poe port
-
-	Recovery gateway poe port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-39508  -  The current gateway model or firmware version does not support poe restart.
+	Re-enable gateway port<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-39511  -  This gateway does not support re-enabling ports.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
-	@param port Gateway port number
+	@return GatewayAPIReEnablePortsRequest
+	*/
+	ReEnablePorts(ctx context.Context, omadacId string, siteId string, gatewayMac string) GatewayAPIReEnablePortsRequest
+
+	// ReEnablePortsExecute executes the request
+	//  @return OperationResponseOperationResponseWithoutResult
+	ReEnablePortsExecute(r GatewayAPIReEnablePortsRequest) (*OperationResponseOperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	RecoveryPoePort Recovery gateway PoE port
+
+	Recovery gateway PoE port<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-39508  -  The current gateway model or firmware version does not support poe restart.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
+	@param port Port ID
 	@return GatewayAPIRecoveryPoePortRequest
 	*/
 	RecoveryPoePort(ctx context.Context, omadacId string, siteId string, gatewayMac string, port string) GatewayAPIRecoveryPoePortRequest
@@ -693,9 +709,9 @@ type GatewayAPI interface {
 	RecoveryPoePortExecute(r GatewayAPIRecoveryPoePortRequest) (*OperationResponseOperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	UploadIspFile Upload isp upgrade file
+	UploadIspFile Upload ISP upgrade file
 
-	Upload isp upgrade file<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44302  -  Failed to upload. Please upload the file that is no more than 512 KB.
+	Upload isp upgrade file. The uploaded file must comply with the format and size limits defined by this interface.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44302  -  Failed to upload. Please upload the file that is no more than 512 KB.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -734,7 +750,7 @@ func (r GatewayAPIBatchModifyPortConfigRequest) Execute() (*OperationResponseGat
 /*
 BatchModifyPortConfig Batch modify gateway port config
 
-Batch modify gateway port config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-39507  -  Gateway mirroring port reaches max limit.<br/>-39706  -  Please choose at least one port or LAG to be mirrored.<br/>-39718  -  Mirrored ports contain invalid port.
+Batch modify gateway port config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-39507  -  Gateway mirroring port reaches max limit.<br/>-39706  -  Please choose at least one port or LAG to be mirrored.<br/>-39718  -  Mirrored ports contain invalid port.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -868,9 +884,9 @@ func (r GatewayAPIChangeInternetStateRequest) Execute() (*OperationResponseWitho
 }
 
 /*
-ChangeInternetState Change Internet State
+ChangeInternetState Change internet state
 
-change internet state<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
+change internet state<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1006,7 +1022,7 @@ func (r GatewayAPIChangeIpv6StateRequest) Execute() (*OperationResponseWithoutRe
 /*
 ChangeIpv6State Modify IPv6 state
 
-Modify IPv6 state<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39505  -  Failed to change the state of the internet connection for the WAN port of the gateway.
+Modify IPv6 state<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39505  -  Failed to change the state of the internet connection for the WAN port of the gateway.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1142,7 +1158,7 @@ func (r GatewayAPIChangeOduModeRequest) Execute() (*OperationResponseWithoutResu
 /*
 ChangeOduMode Change mode for 5G-Outdoor
 
-Change mode for 5G-Outdoor<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+Change mode for 5G-Outdoor<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1257,146 +1273,6 @@ func (a *GatewayAPIService) ChangeOduModeExecute(r GatewayAPIChangeOduModeReques
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type GatewayAPIChangeOduModeForMspRequest struct {
-	ctx context.Context
-	ApiService GatewayAPI
-	mspId string
-	customerId string
-	siteId string
-	gatewayMac string
-	changeOduModeVO *ChangeOduModeVO
-}
-
-func (r GatewayAPIChangeOduModeForMspRequest) ChangeOduModeVO(changeOduModeVO ChangeOduModeVO) GatewayAPIChangeOduModeForMspRequest {
-	r.changeOduModeVO = &changeOduModeVO
-	return r
-}
-
-func (r GatewayAPIChangeOduModeForMspRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.ChangeOduModeForMspExecute(r)
-}
-
-/*
-ChangeOduModeForMsp Change mode for 5G-Outdoor for msp
-
-Change mode for 5G-Outdoor for msp.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param mspId MSP ID
- @param customerId Customer ID
- @param siteId Site ID
- @param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
- @return GatewayAPIChangeOduModeForMspRequest
-*/
-func (a *GatewayAPIService) ChangeOduModeForMsp(ctx context.Context, mspId string, customerId string, siteId string, gatewayMac string) GatewayAPIChangeOduModeForMspRequest {
-	return GatewayAPIChangeOduModeForMspRequest{
-		ApiService: a,
-		ctx: ctx,
-		mspId: mspId,
-		customerId: customerId,
-		siteId: siteId,
-		gatewayMac: gatewayMac,
-	}
-}
-
-// Execute executes the request
-//  @return OperationResponseWithoutResult
-func (a *GatewayAPIService) ChangeOduModeForMspExecute(r GatewayAPIChangeOduModeForMspRequest) (*OperationResponseWithoutResult, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OperationResponseWithoutResult
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GatewayAPIService.ChangeOduModeForMsp")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/gateways/{gatewayMac}/change-mode"
-	localVarPath = strings.Replace(localVarPath, "{"+"mspId"+"}", url.PathEscape(parameterValueToString(r.mspId, "mspId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"customerId"+"}", url.PathEscape(parameterValueToString(r.customerId, "customerId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"gatewayMac"+"}", url.PathEscape(parameterValueToString(r.gatewayMac, "gatewayMac")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.changeOduModeVO == nil {
-		return localVarReturnValue, nil, reportError("changeOduModeVO is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.changeOduModeVO
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
 type GatewayAPIChangePinSettingRequest struct {
 	ctx context.Context
 	ApiService GatewayAPI
@@ -1418,7 +1294,7 @@ func (r GatewayAPIChangePinSettingRequest) Execute() (*OperationResponseOsgLtePi
 /*
 ChangePinSetting Modify PIN management information of an LTE model
 
-Modify PIN management information of an LTE model.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35411  -  The gateway does not support Dual-SIM standby.<br/>-44301  -  Failed to get any response from the gateway.<br/>-44305  -  Do not make any configuration changes until the device is stably connected.<br/>-44308  -  Filed to change sim pin setting, please check your sim card status
+Modify PIN management information of an LTE model.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35411  -  The gateway does not support Dual-SIM standby.<br/>-44301  -  Failed to get any response from the gateway.<br/>-44305  -  Do not make any configuration changes until the device is stably connected.<br/>-44308  -  Filed to change sim pin setting, please check your sim card status.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1547,15 +1423,15 @@ func (r GatewayAPIDeleteIspFileRequest) Execute() (*OperationResponseWithoutResu
 }
 
 /*
-DeleteIspFile Delete isp file
+DeleteIspFile Delete ISP file
 
-Delete isp file<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
+Delete isp file<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
- @param fileId fileId
+ @param fileId File ID
  @return GatewayAPIDeleteIspFileRequest
 */
 func (a *GatewayAPIService) DeleteIspFile(ctx context.Context, omadacId string, siteId string, gatewayMac string, fileId string) GatewayAPIDeleteIspFileRequest {
@@ -1680,9 +1556,9 @@ func (r GatewayAPIGetClientDhcpLeaseTimesRequest) Execute() (*OperationResponseL
 }
 
 /*
-GetClientDhcpLeaseTimes Get gateway dhcp client lease time
+GetClientDhcpLeaseTimes Query gateway DHCP client lease time
 
-Get gateway dhcp client lease time.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-35927  -  The current gateway does not support obtaining the DHCP Client List.
+Get gateway DHCP client lease time.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-35934  -  The current gateway does not support obtaining the DHCP Client List.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1807,9 +1683,9 @@ func (r GatewayAPIGetEnableWanDetailRequest) Execute() (*OperationResponseWanDet
 }
 
 /*
-GetEnableWanDetail Get enable wan port detail
+GetEnableWanDetail Get enable WAN port detail
 
-Get enable wan port detail<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Incidents Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+Get enable WAN port detail<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Incidents Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1934,7 +1810,7 @@ func (r GatewayAPIGetGatewayInfo1Request) Execute() (*OperationResponseGatewayIn
 /*
 GetGatewayInfo1 Get gateway info
 
-Get gateway info<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-39507  -  Gateway mirroring port reaches max limit.<br/>-39706  -  Please choose at least one port or LAG to be mirrored.<br/>-39718  -  Mirrored ports contain invalid port.
+Get gateway info<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-39507  -  Gateway mirroring port reaches max limit.<br/>-39706  -  Please choose at least one port or LAG to be mirrored.<br/>-39718  -  Mirrored ports contain invalid port.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2044,6 +1920,385 @@ func (a *GatewayAPIService) GetGatewayInfo1Execute(r GatewayAPIGetGatewayInfo1Re
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type GatewayAPIGetGatewayOverviewRequest struct {
+	ctx context.Context
+	ApiService GatewayAPI
+	omadacId string
+	siteId string
+}
+
+func (r GatewayAPIGetGatewayOverviewRequest) Execute() (*OperationResponseGatewayOverviewInfoVO, *http.Response, error) {
+	return r.ApiService.GetGatewayOverviewExecute(r)
+}
+
+/*
+GetGatewayOverview Get site gateway overview
+
+Get site gateway overview<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return GatewayAPIGetGatewayOverviewRequest
+*/
+func (a *GatewayAPIService) GetGatewayOverview(ctx context.Context, omadacId string, siteId string) GatewayAPIGetGatewayOverviewRequest {
+	return GatewayAPIGetGatewayOverviewRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseGatewayOverviewInfoVO
+func (a *GatewayAPIService) GetGatewayOverviewExecute(r GatewayAPIGetGatewayOverviewRequest) (*OperationResponseGatewayOverviewInfoVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseGatewayOverviewInfoVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GatewayAPIService.GetGatewayOverview")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/gateways/overview"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type GatewayAPIGetGatewayPortDetailsRequest struct {
+	ctx context.Context
+	ApiService GatewayAPI
+	omadacId string
+	siteId string
+	gatewayMac string
+}
+
+func (r GatewayAPIGetGatewayPortDetailsRequest) Execute() (*OperationResponseGatewayPortDetails, *http.Response, error) {
+	return r.ApiService.GetGatewayPortDetailsExecute(r)
+}
+
+/*
+GetGatewayPortDetails Get gateway port details
+
+Get gateway port details<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39501  -  This gateway does not exist.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
+ @return GatewayAPIGetGatewayPortDetailsRequest
+*/
+func (a *GatewayAPIService) GetGatewayPortDetails(ctx context.Context, omadacId string, siteId string, gatewayMac string) GatewayAPIGetGatewayPortDetailsRequest {
+	return GatewayAPIGetGatewayPortDetailsRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		gatewayMac: gatewayMac,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseGatewayPortDetails
+func (a *GatewayAPIService) GetGatewayPortDetailsExecute(r GatewayAPIGetGatewayPortDetailsRequest) (*OperationResponseGatewayPortDetails, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseGatewayPortDetails
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GatewayAPIService.GetGatewayPortDetails")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/port-details"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"gatewayMac"+"}", url.PathEscape(parameterValueToString(r.gatewayMac, "gatewayMac")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type GatewayAPIGetGatewayPortVlan1Request struct {
+	ctx context.Context
+	ApiService GatewayAPI
+	omadacId string
+	siteId string
+	gatewayMac string
+	networkId string
+	vlan int32
+}
+
+func (r GatewayAPIGetGatewayPortVlan1Request) Execute() (*OperationResponseOsgPortNetworkVO, *http.Response, error) {
+	return r.ApiService.GetGatewayPortVlan1Execute(r)
+}
+
+/*
+GetGatewayPortVlan1 Get gateway port VLANs
+
+Get gateway port VLANs<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39501  -  This gateway does not exist.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
+ @param networkId Network ID
+ @param vlan VLAN ID
+ @return GatewayAPIGetGatewayPortVlan1Request
+*/
+func (a *GatewayAPIService) GetGatewayPortVlan1(ctx context.Context, omadacId string, siteId string, gatewayMac string, networkId string, vlan int32) GatewayAPIGetGatewayPortVlan1Request {
+	return GatewayAPIGetGatewayPortVlan1Request{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		gatewayMac: gatewayMac,
+		networkId: networkId,
+		vlan: vlan,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseOsgPortNetworkVO
+func (a *GatewayAPIService) GetGatewayPortVlan1Execute(r GatewayAPIGetGatewayPortVlan1Request) (*OperationResponseOsgPortNetworkVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseOsgPortNetworkVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GatewayAPIService.GetGatewayPortVlan1")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/port-vlan/{networkId}/vlan/{vlan}"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"gatewayMac"+"}", url.PathEscape(parameterValueToString(r.gatewayMac, "gatewayMac")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"networkId"+"}", url.PathEscape(parameterValueToString(r.networkId, "networkId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"vlan"+"}", url.PathEscape(parameterValueToString(r.vlan, "vlan")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type GatewayAPIGetGeneralConfig1Request struct {
 	ctx context.Context
 	ApiService GatewayAPI
@@ -2059,7 +2314,7 @@ func (r GatewayAPIGetGeneralConfig1Request) Execute() (*OperationResponseGateway
 /*
 GetGeneralConfig1 Get gateway general config
 
-Get gateway general config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+Get gateway general config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2169,6 +2424,159 @@ func (a *GatewayAPIService) GetGeneralConfig1Execute(r GatewayAPIGetGeneralConfi
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type GatewayAPIGetGridArpTableRequest struct {
+	ctx context.Context
+	ApiService GatewayAPI
+	omadacId string
+	siteId string
+	gatewayMac string
+	page *int32
+	pageSize *int32
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r GatewayAPIGetGridArpTableRequest) Page(page int32) GatewayAPIGetGridArpTableRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
+func (r GatewayAPIGetGridArpTableRequest) PageSize(pageSize int32) GatewayAPIGetGridArpTableRequest {
+	r.pageSize = &pageSize
+	return r
+}
+
+func (r GatewayAPIGetGridArpTableRequest) Execute() (*OperationResponseArpTableGridVOArpEntryVO, *http.Response, error) {
+	return r.ApiService.GetGridArpTableExecute(r)
+}
+
+/*
+GetGridArpTable Get ARP table from gateway
+
+Get ARP Table From Gateway.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35924  -  Fail to obtain ARP Table.<br/>-35925  -  The current gateway does not support obtaining ARP Table.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
+ @return GatewayAPIGetGridArpTableRequest
+*/
+func (a *GatewayAPIService) GetGridArpTable(ctx context.Context, omadacId string, siteId string, gatewayMac string) GatewayAPIGetGridArpTableRequest {
+	return GatewayAPIGetGridArpTableRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		gatewayMac: gatewayMac,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseArpTableGridVOArpEntryVO
+func (a *GatewayAPIService) GetGridArpTableExecute(r GatewayAPIGetGridArpTableRequest) (*OperationResponseArpTableGridVOArpEntryVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseArpTableGridVOArpEntryVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GatewayAPIService.GetGridArpTable")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/arp-table"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"gatewayMac"+"}", url.PathEscape(parameterValueToString(r.gatewayMac, "gatewayMac")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type GatewayAPIGetGridDhcpUserList1Request struct {
 	ctx context.Context
 	ApiService GatewayAPI
@@ -2179,13 +2587,13 @@ type GatewayAPIGetGridDhcpUserList1Request struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r GatewayAPIGetGridDhcpUserList1Request) Page(page int32) GatewayAPIGetGridDhcpUserList1Request {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
 func (r GatewayAPIGetGridDhcpUserList1Request) PageSize(pageSize int32) GatewayAPIGetGridDhcpUserList1Request {
 	r.pageSize = &pageSize
 	return r
@@ -2196,9 +2604,9 @@ func (r GatewayAPIGetGridDhcpUserList1Request) Execute() (*OperationResponseOsgD
 }
 
 /*
-GetGridDhcpUserList1 Get gateway dhcp user list
+GetGridDhcpUserList1 Get gateway DHCP user list
 
-Get gateway dhcp user list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35912  -  Fail to obtain DHCP Client List.<br/>-35927  -  The current gateway does not support obtaining the DHCP Client List.
+Get gateway DHCP user list.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35912  -  Fail to obtain DHCP Client List.<br/>-35934  -  The current gateway does not support obtaining the DHCP Client List.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2239,15 +2647,21 @@ func (a *GatewayAPIService) GetGridDhcpUserList1Execute(r GatewayAPIGetGridDhcpU
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -2329,14 +2743,14 @@ func (r GatewayAPIGetIpptLanIpv6Request) Execute() (*OperationResponseIpv6ForIpp
 }
 
 /*
-GetIpptLanIpv6 Get lan ipv6 config for ippt
+GetIpptLanIpv6 Get LAN IPv6 config for ippt
 
-Get lan ipv6 config for ippt<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+Get LAN ipv6 config for ippt<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param gatewayMac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
  @return GatewayAPIGetIpptLanIpv6Request
 */
 func (a *GatewayAPIService) GetIpptLanIpv6(ctx context.Context, omadacId string, siteId string, gatewayMac string) GatewayAPIGetIpptLanIpv6Request {
@@ -2454,9 +2868,9 @@ func (r GatewayAPIGetLanStatusRequest) Execute() (*OperationResponseListLanStatu
 }
 
 /*
-GetLanStatus Get gateway lan status
+GetLanStatus Get gateway LAN status
 
-Get gateway lan status<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+Get gateway LAN status<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2581,7 +2995,7 @@ func (r GatewayAPIGetPinSettingRequest) Execute() (*OperationResponseOsgPinDetai
 /*
 GetPinSetting Get PIN setting
 
-Get PIN setting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44300  -  The gateway does not support pin management.<br/>-44301  -  Failed to get any response from the gateway.<br/>-44305  -  Do not make any configuration changes until the device is stably connected.
+Get PIN setting.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44300  -  The gateway does not support pin management.<br/>-44301  -  Failed to get any response from the gateway.<br/>-44305  -  Do not make any configuration changes until the device is stably connected.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2699,14 +3113,14 @@ type GatewayAPIGetPortsRequest struct {
 	gatewayMac string
 }
 
-func (r GatewayAPIGetPortsRequest) Execute() (*OperationResponseGatewayPortInfos, *http.Response, error) {
+func (r GatewayAPIGetPortsRequest) Execute() (*OperationResponseListOsgPortInfoVO, *http.Response, error) {
 	return r.ApiService.GetPortsExecute(r)
 }
 
 /*
 GetPorts Get gateway ports
 
-Get gateway ports<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Statics Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+Get gateway ports<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Site Statics Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2725,13 +3139,13 @@ func (a *GatewayAPIService) GetPorts(ctx context.Context, omadacId string, siteI
 }
 
 // Execute executes the request
-//  @return OperationResponseGatewayPortInfos
-func (a *GatewayAPIService) GetPortsExecute(r GatewayAPIGetPortsRequest) (*OperationResponseGatewayPortInfos, *http.Response, error) {
+//  @return OperationResponseListOsgPortInfoVO
+func (a *GatewayAPIService) GetPortsExecute(r GatewayAPIGetPortsRequest) (*OperationResponseListOsgPortInfoVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponseGatewayPortInfos
+		localVarReturnValue  *OperationResponseListOsgPortInfoVO
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GatewayAPIService.GetPorts")
@@ -2831,7 +3245,7 @@ func (r GatewayAPIGetSimCardUsedRequest) Execute() (*OperationResponseOsgSimCard
 /*
 GetSimCardUsed Get SIM card used
 
-Get SIM card used<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+Get SIM card used<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2949,13 +3363,13 @@ type GatewayAPIGetSpecifiedGatewayInfosRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r GatewayAPIGetSpecifiedGatewayInfosRequest) Page(page int32) GatewayAPIGetSpecifiedGatewayInfosRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
 func (r GatewayAPIGetSpecifiedGatewayInfosRequest) PageSize(pageSize int32) GatewayAPIGetSpecifiedGatewayInfosRequest {
 	r.pageSize = &pageSize
 	return r
@@ -2966,9 +3380,9 @@ func (r GatewayAPIGetSpecifiedGatewayInfosRequest) Execute() (*OperationResponse
 }
 
 /*
-GetSpecifiedGatewayInfos Get global gateways wan status
+GetSpecifiedGatewayInfos Get global gateways WAN status
 
-Get global gateways wan status<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-7131  -  Controller ID not exist.
+Get global gateways WAN status<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-7131  -  Controller ID not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3003,15 +3417,21 @@ func (a *GatewayAPIService) GetSpecifiedGatewayInfosExecute(r GatewayAPIGetSpeci
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -3095,7 +3515,7 @@ func (r GatewayAPIGetSsidDetail1Request) Execute() (*OperationResponseSsidDetail
 /*
 GetSsidDetail1 Get SSID detail info
 
-Get SSID detail info<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-39501  -  This gateway does not exist.
+Get SSID detail info<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-39501  -  This gateway does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3218,9 +3638,9 @@ func (r GatewayAPIGetWanStatusRequest) Execute() (*OperationResponseListGatewayW
 }
 
 /*
-GetWanStatus Get gateway wan status
+GetWanStatus Get gateway WAN status
 
-Get gateway wan status<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+Get gateway WAN status<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3349,9 +3769,9 @@ func (r GatewayAPIIspUpgradeRequest) Execute() (*OperationResponseWithoutResult,
 }
 
 /*
-IspUpgrade Upgrade isp
+IspUpgrade Upgrade ISP
 
-Upgrade isp<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44301  -  Failed to get any response from the gateway.<br/>-44303  -  Failed to upgrade isp file.<br/>-44304  -  Cannot perform the operation because file has exceeded the maximum cache time (5 min).<br/>-44305  -  Do not make any configuration changes until the device is stably connected.<br/>-44306  -  ISP file is too old.<br/>-44307  -  Failed to upload the ISP file. Please select the correct file and try again.
+Upgrade isp<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44301  -  Failed to get any response from the gateway.<br/>-44303  -  Failed to update isp file.<br/>-44304  -  Cannot perform the operation because file has exceeded the maximum cache time (5 min).<br/>-44305  -  Do not make any configuration changes until the device is stably connected.<br/>-44306  -  ISP file is too old.<br/>-44307  -  Failed to upload the ISP file. Please select the correct file and try again.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3487,7 +3907,7 @@ func (r GatewayAPIModifyConfigAdvancedRequest) Execute() (*OperationResponseWith
 /*
 ModifyConfigAdvanced Modify gateway advanced config
 
-Modify gateway advanced config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+Modify gateway advanced config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3623,7 +4043,7 @@ func (r GatewayAPIModifyConfigCommonAdvancedRequest) Execute() (*OperationRespon
 /*
 ModifyConfigCommonAdvanced Modify gateway advanced common config
 
-Modify gateway advanced common config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+Modify gateway advanced common config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3759,7 +4179,7 @@ func (r GatewayAPIModifyConfigGeneralRequest) Execute() (*OperationResponseWitho
 /*
 ModifyConfigGeneral Modify gateway general config v2
 
-Modify gateway general config v2<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39093  -  The length of the device name exceeds the limit.<br/>-39501  -  This gateway does not exist.
+Modify gateway general config v2<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39093  -  The length of the device name exceeds the limit.<br/>-39501  -  This gateway does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3895,7 +4315,7 @@ func (r GatewayAPIModifyConfigRadiosRequest) Execute() (*OperationResponseWithou
 /*
 ModifyConfigRadios Modify gateway radios config
 
-Modify gateway radios config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39093  -  The length of the device name exceeds the limit.<br/>-39501  -  This gateway does not exist.<br/>-44405  -  The configuration has been overridden.
+Modify gateway radios config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39093  -  The length of the device name exceeds the limit.<br/>-39501  -  This gateway does not exist.<br/>-44405  -  The configuration has been overridden.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4031,7 +4451,7 @@ func (r GatewayAPIModifyConfigServicesRequest) Execute() (*OperationResponseWith
 /*
 ModifyConfigServices Modify gateway config service
 
-Modify gateway config service<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+Modify gateway config service<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4167,7 +4587,7 @@ func (r GatewayAPIModifyConfigWirelessAdvancedRequest) Execute() (*OperationResp
 /*
 ModifyConfigWirelessAdvanced Modify gateway advanced wireless config
 
-Modify gateway advanced wireless config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+Modify gateway advanced wireless config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4303,7 +4723,7 @@ func (r GatewayAPIModifyConfigWlansRequest) Execute() (*OperationResponseWithout
 /*
 ModifyConfigWlans Modify gateway wlans config
 
-Modify gateway wlans config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33221  -  The SSID to be edited does not exist.<br/>-33222  -  The SSID should contain 1-32 characters.<br/>-33223  -  The security key can only contain 8-63 printable ASCII characters or 8-63 hexadecimal digits.<br/>-33231  -  The ssid' s name should not be the same with emergency ssid.<br/>-33242  -  This SSID VLAN ID cannot be same as the exist default LanNetwork profile.<br/>-33807  -  Invalid VLAN ID. Enter a number from 1 to 4094.<br/>-39093  -  The length of the device name exceeds the limit.<br/>-39306  -  This WLAN group does not exist.<br/>-39307  -  Failed to add this AP to the WLAN group because this AP is not in the site of the WLAN group.<br/>-39350  -  The SSID of the AP group is used in Gateway ACL. Please delete the related ACL rule first.<br/>-39501  -  This gateway does not exist.<br/>-44405  -  The configuration has been overridden.
+Modify gateway wlans config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33221  -  The SSID to be edited does not exist.<br/>-33222  -  The SSID should contain 1-32 characters.<br/>-33223  -  The security key can only contain 8-63 printable ASCII characters or 8-63 hexadecimal digits.<br/>-33231  -  The ssid' s name should not be the same with emergency ssid.<br/>-33242  -  This SSID VLAN ID cannot be same as the exist default LanNetwork profile.<br/>-33807  -  Invalid VLAN ID. Enter a number from 1 to 4094.<br/>-39093  -  The length of the device name exceeds the limit.<br/>-39306  -  This WLAN group does not exist.<br/>-39307  -  Failed to add this AP to the WLAN group because this AP is not in the site of the WLAN group.<br/>-39350  -  The SSID of the WLAN group is used in Gateway ACL. Please delete the related ACL rule first.<br/>-39501  -  This gateway does not exist.<br/>-44405  -  The configuration has been overridden.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4439,7 +4859,7 @@ func (r GatewayAPIModifyGeneralConfig1Request) Execute() (*OperationResponseWith
 /*
 ModifyGeneralConfig1 Modify gateway general config
 
-Modify gateway general config. This interface has been deprecated. Please use the following interface instead: Modify gateway general config v2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+Modify gateway general config.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4576,9 +4996,9 @@ func (r GatewayAPIModifyIpptLanIpv6Request) Execute() (*OperationResponseWithout
 }
 
 /*
-ModifyIpptLanIpv6 Modify lan ipv6 config for ippt
+ModifyIpptLanIpv6 Modify LAN IPv6 config for ippt
 
-Modify lan ipv6 config for ippt<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+Modify LAN ipv6 config for ippt<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4693,286 +5113,6 @@ func (a *GatewayAPIService) ModifyIpptLanIpv6Execute(r GatewayAPIModifyIpptLanIp
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type GatewayAPIModifyOsgConfigForMspRequest struct {
-	ctx context.Context
-	ApiService GatewayAPI
-	mspId string
-	customerId string
-	siteId string
-	gatewayMac string
-	gatewayOsgMspConfig *GatewayOsgMspConfig
-}
-
-func (r GatewayAPIModifyOsgConfigForMspRequest) GatewayOsgMspConfig(gatewayOsgMspConfig GatewayOsgMspConfig) GatewayAPIModifyOsgConfigForMspRequest {
-	r.gatewayOsgMspConfig = &gatewayOsgMspConfig
-	return r
-}
-
-func (r GatewayAPIModifyOsgConfigForMspRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.ModifyOsgConfigForMspExecute(r)
-}
-
-/*
-ModifyOsgConfigForMsp Modify gateway config for msp
-
-Modify gateway config for msp<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param mspId MSP ID
- @param customerId Customer ID
- @param siteId Site ID
- @param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
- @return GatewayAPIModifyOsgConfigForMspRequest
-*/
-func (a *GatewayAPIService) ModifyOsgConfigForMsp(ctx context.Context, mspId string, customerId string, siteId string, gatewayMac string) GatewayAPIModifyOsgConfigForMspRequest {
-	return GatewayAPIModifyOsgConfigForMspRequest{
-		ApiService: a,
-		ctx: ctx,
-		mspId: mspId,
-		customerId: customerId,
-		siteId: siteId,
-		gatewayMac: gatewayMac,
-	}
-}
-
-// Execute executes the request
-//  @return OperationResponseWithoutResult
-func (a *GatewayAPIService) ModifyOsgConfigForMspExecute(r GatewayAPIModifyOsgConfigForMspRequest) (*OperationResponseWithoutResult, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodPatch
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OperationResponseWithoutResult
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GatewayAPIService.ModifyOsgConfigForMsp")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/gateways/{gatewayMac}"
-	localVarPath = strings.Replace(localVarPath, "{"+"mspId"+"}", url.PathEscape(parameterValueToString(r.mspId, "mspId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"customerId"+"}", url.PathEscape(parameterValueToString(r.customerId, "customerId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"gatewayMac"+"}", url.PathEscape(parameterValueToString(r.gatewayMac, "gatewayMac")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.gatewayOsgMspConfig == nil {
-		return localVarReturnValue, nil, reportError("gatewayOsgMspConfig is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.gatewayOsgMspConfig
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type GatewayAPIModifyOsgConfigGeneralForMspRequest struct {
-	ctx context.Context
-	ApiService GatewayAPI
-	mspId string
-	customerId string
-	siteId string
-	gatewayMac string
-	gatewayMspConfigGeneral *GatewayMspConfigGeneral
-}
-
-func (r GatewayAPIModifyOsgConfigGeneralForMspRequest) GatewayMspConfigGeneral(gatewayMspConfigGeneral GatewayMspConfigGeneral) GatewayAPIModifyOsgConfigGeneralForMspRequest {
-	r.gatewayMspConfigGeneral = &gatewayMspConfigGeneral
-	return r
-}
-
-func (r GatewayAPIModifyOsgConfigGeneralForMspRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.ModifyOsgConfigGeneralForMspExecute(r)
-}
-
-/*
-ModifyOsgConfigGeneralForMsp Modify general gateway config for msp
-
-Modify general gateway config for msp<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param mspId MSP ID
- @param customerId Customer ID
- @param siteId Site ID
- @param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
- @return GatewayAPIModifyOsgConfigGeneralForMspRequest
-*/
-func (a *GatewayAPIService) ModifyOsgConfigGeneralForMsp(ctx context.Context, mspId string, customerId string, siteId string, gatewayMac string) GatewayAPIModifyOsgConfigGeneralForMspRequest {
-	return GatewayAPIModifyOsgConfigGeneralForMspRequest{
-		ApiService: a,
-		ctx: ctx,
-		mspId: mspId,
-		customerId: customerId,
-		siteId: siteId,
-		gatewayMac: gatewayMac,
-	}
-}
-
-// Execute executes the request
-//  @return OperationResponseWithoutResult
-func (a *GatewayAPIService) ModifyOsgConfigGeneralForMspExecute(r GatewayAPIModifyOsgConfigGeneralForMspRequest) (*OperationResponseWithoutResult, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OperationResponseWithoutResult
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GatewayAPIService.ModifyOsgConfigGeneralForMsp")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/gateways/{gatewayMac}/config/general"
-	localVarPath = strings.Replace(localVarPath, "{"+"mspId"+"}", url.PathEscape(parameterValueToString(r.mspId, "mspId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"customerId"+"}", url.PathEscape(parameterValueToString(r.customerId, "customerId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"gatewayMac"+"}", url.PathEscape(parameterValueToString(r.gatewayMac, "gatewayMac")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.gatewayMspConfigGeneral == nil {
-		return localVarReturnValue, nil, reportError("gatewayMspConfigGeneral is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.gatewayMspConfigGeneral
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
 type GatewayAPIModifyPortConfig1Request struct {
 	ctx context.Context
 	ApiService GatewayAPI
@@ -4995,13 +5135,13 @@ func (r GatewayAPIModifyPortConfig1Request) Execute() (*OperationResponseGateway
 /*
 ModifyPortConfig1 Modify gateway port config
 
-Modify gateway port config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-39507  -  Gateway mirroring port reaches max limit.<br/>-39706  -  Please choose at least one port or LAG to be mirrored.<br/>-39718  -  Mirrored ports contain invalid port.
+Modify gateway port config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-39507  -  Gateway mirroring port reaches max limit.<br/>-39706  -  Please choose at least one port or LAG to be mirrored.<br/>-39718  -  Mirrored ports contain invalid port.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
- @param port Gateway port number
+ @param port Port ID
  @return GatewayAPIModifyPortConfig1Request
 */
 func (a *GatewayAPIService) ModifyPortConfig1(ctx context.Context, omadacId string, siteId string, gatewayMac string, port string) GatewayAPIModifyPortConfig1Request {
@@ -5132,9 +5272,9 @@ func (r GatewayAPIModifySshSettingByMacRequest) Execute() (*OperationResponseWit
 }
 
 /*
-ModifySshSettingByMac Modify SSH setting by mac
+ModifySshSettingByMac Modify SSH setting by MAC
 
-Modify SSH setting by mac<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
+Modify SSH setting by mac<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -5269,9 +5409,9 @@ func (r GatewayAPIModifySsidBasicConfigRequest) Execute() (*OperationResponseWit
 }
 
 /*
-ModifySsidBasicConfig modify SSID basic config
+ModifySsidBasicConfig Modify SSID basic config
 
-modify SSID basic config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33217  -  Invalid SSID security mode.<br/>-33219  -  This SSID already exists.<br/>-33220  -  Enter a different SSID to override the current SSID.<br/>-33231  -  The ssid' s name should not be the same with emergency ssid.<br/>-33235  -  PPSK without RADIUS do not support WPA Mode with WPA3-SAE.<br/>-33238  -  The number of SSIDs on %band% has reached the limit. At most 8 SSIDs can be created on each band.<br/>-33240  -  The SSID name should be between 1 and 32 bytes.
+Modify SSID basic config<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33217  -  Invalid SSID security mode.<br/>-33219  -  This SSID already exists.<br/>-33220  -  Enter a different SSID to override the current SSID.<br/>-33231  -  The ssid' s name should not be the same with emergency ssid.<br/>-33235  -  PPSK without RADIUS do not support WPA Mode with WPA3-SAE.<br/>-33238  -  The number of SSIDs on %band% has reached the limit. At most 8 SSIDs can be created on each band.<br/>-33240  -  The SSID name should be between 1 and 32 bytes.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -5409,9 +5549,9 @@ func (r GatewayAPIModifySsidMacFilterConfigRequest) Execute() (*OperationRespons
 }
 
 /*
-ModifySsidMacFilterConfig Update SSID mac filter config
+ModifySsidMacFilterConfig Update SSID MAC filter config
 
-Update SSID MAC filter config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+Update SSID MAC filter config<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -5549,7 +5689,7 @@ func (r GatewayAPIMoveToSite1Request) Execute() (*OperationResponseWithoutResult
 /*
 MoveToSite1 Move devices to another site
 
-Move devices to another site<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
+Move devices to another site<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -5661,74 +5801,65 @@ func (a *GatewayAPIService) MoveToSite1Execute(r GatewayAPIMoveToSite1Request) (
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type GatewayAPIMspMoveToCustomer2Request struct {
+type GatewayAPIReEnablePortsRequest struct {
 	ctx context.Context
 	ApiService GatewayAPI
-	mspId string
-	customerId string
+	omadacId string
 	siteId string
-	moveToCustomerOpenApiVO *MoveToCustomerOpenApiVO
+	gatewayMac string
 }
 
-func (r GatewayAPIMspMoveToCustomer2Request) MoveToCustomerOpenApiVO(moveToCustomerOpenApiVO MoveToCustomerOpenApiVO) GatewayAPIMspMoveToCustomer2Request {
-	r.moveToCustomerOpenApiVO = &moveToCustomerOpenApiVO
-	return r
-}
-
-func (r GatewayAPIMspMoveToCustomer2Request) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.MspMoveToCustomer2Execute(r)
+func (r GatewayAPIReEnablePortsRequest) Execute() (*OperationResponseOperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.ReEnablePortsExecute(r)
 }
 
 /*
-MspMoveToCustomer2 Move site to target customer
+ReEnablePorts Re-enable gateway port
 
-Move site to target customer<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33421  -  The gateway model in the target site is different from the gateway model configured in the WAN Settings Overrides in the original site.<br/>-39034  -  Failed to move this site because the devices are upgrading.<br/>-39035  -  Failed to move this site because the devices are rebooting.<br/>-39036  -  Failed to move this site because the devices are synchronizing configurations.<br/>-39037  -  Failed to move this site because the devices are provisioning.<br/>-39050  -  This device does not exist.<br/>-39502  -  Failed to move the gateway. The target site already has a gateway.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
+Re-enable gateway port<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-39511  -  This gateway does not support re-enabling ports.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param mspId MSP ID
- @param customerId Customer ID
+ @param omadacId Omada ID
  @param siteId Site ID
- @return GatewayAPIMspMoveToCustomer2Request
+ @param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
+ @return GatewayAPIReEnablePortsRequest
 */
-func (a *GatewayAPIService) MspMoveToCustomer2(ctx context.Context, mspId string, customerId string, siteId string) GatewayAPIMspMoveToCustomer2Request {
-	return GatewayAPIMspMoveToCustomer2Request{
+func (a *GatewayAPIService) ReEnablePorts(ctx context.Context, omadacId string, siteId string, gatewayMac string) GatewayAPIReEnablePortsRequest {
+	return GatewayAPIReEnablePortsRequest{
 		ApiService: a,
 		ctx: ctx,
-		mspId: mspId,
-		customerId: customerId,
+		omadacId: omadacId,
 		siteId: siteId,
+		gatewayMac: gatewayMac,
 	}
 }
 
 // Execute executes the request
-//  @return OperationResponseWithoutResult
-func (a *GatewayAPIService) MspMoveToCustomer2Execute(r GatewayAPIMspMoveToCustomer2Request) (*OperationResponseWithoutResult, *http.Response, error) {
+//  @return OperationResponseOperationResponseWithoutResult
+func (a *GatewayAPIService) ReEnablePortsExecute(r GatewayAPIReEnablePortsRequest) (*OperationResponseOperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponseWithoutResult
+		localVarReturnValue  *OperationResponseOperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GatewayAPIService.MspMoveToCustomer2")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GatewayAPIService.ReEnablePorts")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/cmd/gateways/move"
-	localVarPath = strings.Replace(localVarPath, "{"+"mspId"+"}", url.PathEscape(parameterValueToString(r.mspId, "mspId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"customerId"+"}", url.PathEscape(parameterValueToString(r.customerId, "customerId")), -1)
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/ports/re-enable"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"gatewayMac"+"}", url.PathEscape(parameterValueToString(r.gatewayMac, "gatewayMac")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.moveToCustomerOpenApiVO == nil {
-		return localVarReturnValue, nil, reportError("moveToCustomerOpenApiVO is required and must be specified")
-	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
+	localVarHTTPContentTypes := []string{}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -5744,8 +5875,6 @@ func (a *GatewayAPIService) MspMoveToCustomer2Execute(r GatewayAPIMspMoveToCusto
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
-	// body params
-	localVarPostBody = r.moveToCustomerOpenApiVO
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -5811,15 +5940,15 @@ func (r GatewayAPIRecoveryPoePortRequest) Execute() (*OperationResponseOperation
 }
 
 /*
-RecoveryPoePort Recovery gateway poe port
+RecoveryPoePort Recovery gateway PoE port
 
-Recovery gateway poe port<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-39508  -  The current gateway model or firmware version does not support poe restart.
+Recovery gateway PoE port<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-39508  -  The current gateway model or firmware version does not support poe restart.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
- @param port Gateway port number
+ @param port Port ID
  @return GatewayAPIRecoveryPoePortRequest
 */
 func (a *GatewayAPIService) RecoveryPoePort(ctx context.Context, omadacId string, siteId string, gatewayMac string, port string) GatewayAPIRecoveryPoePortRequest {
@@ -5932,11 +6061,11 @@ type GatewayAPIUploadIspFileRequest struct {
 	omadacId string
 	siteId string
 	gatewayMac string
-	uploadSSLKeyRequest *UploadSSLKeyRequest
+	file *os.File
 }
 
-func (r GatewayAPIUploadIspFileRequest) UploadSSLKeyRequest(uploadSSLKeyRequest UploadSSLKeyRequest) GatewayAPIUploadIspFileRequest {
-	r.uploadSSLKeyRequest = &uploadSSLKeyRequest
+func (r GatewayAPIUploadIspFileRequest) File(file *os.File) GatewayAPIUploadIspFileRequest {
+	r.file = file
 	return r
 }
 
@@ -5945,9 +6074,9 @@ func (r GatewayAPIUploadIspFileRequest) Execute() (*OperationResponseWithoutResu
 }
 
 /*
-UploadIspFile Upload isp upgrade file
+UploadIspFile Upload ISP upgrade file
 
-Upload isp upgrade file<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44302  -  Failed to upload. Please upload the file that is no more than 512 KB.
+Upload isp upgrade file. The uploaded file must comply with the format and size limits defined by this interface.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39501  -  This gateway does not exist.<br/>-44302  -  Failed to upload. Please upload the file that is no more than 512 KB.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -5988,9 +6117,12 @@ func (a *GatewayAPIService) UploadIspFileExecute(r GatewayAPIUploadIspFileReques
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.file == nil {
+		return localVarReturnValue, nil, reportError("file is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
+	localVarHTTPContentTypes := []string{"multipart/form-data"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -6006,8 +6138,21 @@ func (a *GatewayAPIService) UploadIspFileExecute(r GatewayAPIUploadIspFileReques
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
-	// body params
-	localVarPostBody = r.uploadSSLKeyRequest
+	var fileLocalVarFormFileName string
+	var fileLocalVarFileName     string
+	var fileLocalVarFileBytes    []byte
+
+	fileLocalVarFormFileName = "file"
+	fileLocalVarFile := r.file
+
+	if fileLocalVarFile != nil {
+		fbs, _ := io.ReadAll(fileLocalVarFile)
+
+		fileLocalVarFileBytes = fbs
+		fileLocalVarFileName = fileLocalVarFile.Name()
+		fileLocalVarFile.Close()
+		formFiles = append(formFiles, formFile{fileBytes: fileLocalVarFileBytes, fileName: fileLocalVarFileName, formFileName: fileLocalVarFormFileName})
+	}
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {

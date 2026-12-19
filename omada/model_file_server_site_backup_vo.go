@@ -23,6 +23,7 @@ var _ MappedNullable = &FileServerSiteBackupVO{}
 type FileServerSiteBackupVO struct {
 	// Saving path of directory for all backup config files, example: /backup. Parameter [filePath] should be 1 - 128 ASCII characters.
 	FilePath string `json:"filePath"`
+	// File server configuration.
 	ServerConfig FileServerOpenApiVO `json:"serverConfig"`
 	// Site ID list to backup, up to 300 entries are allowed for the site ID list.
 	SiteIds []string `json:"siteIds"`

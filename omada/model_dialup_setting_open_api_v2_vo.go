@@ -19,7 +19,7 @@ import (
 // checks if the DialupSettingOpenApiV2VO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &DialupSettingOpenApiV2VO{}
 
-// DialupSettingOpenApiV2VO Second SIM card's dial-up setting
+// DialupSettingOpenApiV2VO struct for DialupSettingOpenApiV2VO
 type DialupSettingOpenApiV2VO struct {
 	// APN profile ID, only for apnMode manual
 	Apn *string `json:"apn,omitempty"`
@@ -27,8 +27,10 @@ type DialupSettingOpenApiV2VO struct {
 	ApnMode int32 `json:"apnMode"`
 	// SIM card's bandMode: 0:auto, 1:manual, only for networkMode 4g Only and 4G Preferred
 	BandMode *int32 `json:"bandMode,omitempty"`
-	// SIM card's 5g bands. Only for band mode manual
+	// SIM card's 4g bands. Only for band mode manual
 	Bands []string `json:"bands,omitempty"`
+	// SIM card's 5g bands. Only for band mode manual
+	Bands5g []string `json:"bands5g,omitempty"`
 	// SIM card's data roaming
 	DataRoaming bool `json:"dataRoaming"`
 	// SIM card's failoverTimeout. Set the dial-up timeout (100 to 3552 seconds). If the connection is not successfully established within the specified time, the gateway will use the other SIM card to connect to the internet.
@@ -184,6 +186,38 @@ func (o *DialupSettingOpenApiV2VO) HasBands() bool {
 // SetBands gets a reference to the given []string and assigns it to the Bands field.
 func (o *DialupSettingOpenApiV2VO) SetBands(v []string) {
 	o.Bands = v
+}
+
+// GetBands5g returns the Bands5g field value if set, zero value otherwise.
+func (o *DialupSettingOpenApiV2VO) GetBands5g() []string {
+	if o == nil || IsNil(o.Bands5g) {
+		var ret []string
+		return ret
+	}
+	return o.Bands5g
+}
+
+// GetBands5gOk returns a tuple with the Bands5g field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DialupSettingOpenApiV2VO) GetBands5gOk() ([]string, bool) {
+	if o == nil || IsNil(o.Bands5g) {
+		return nil, false
+	}
+	return o.Bands5g, true
+}
+
+// HasBands5g returns a boolean if a field has been set.
+func (o *DialupSettingOpenApiV2VO) HasBands5g() bool {
+	if o != nil && !IsNil(o.Bands5g) {
+		return true
+	}
+
+	return false
+}
+
+// SetBands5g gets a reference to the given []string and assigns it to the Bands5g field.
+func (o *DialupSettingOpenApiV2VO) SetBands5g(v []string) {
+	o.Bands5g = v
 }
 
 // GetDataRoaming returns the DataRoaming field value
@@ -373,6 +407,9 @@ func (o DialupSettingOpenApiV2VO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Bands) {
 		toSerialize["bands"] = o.Bands
+	}
+	if !IsNil(o.Bands5g) {
+		toSerialize["bands5g"] = o.Bands5g
 	}
 	toSerialize["dataRoaming"] = o.DataRoaming
 	if !IsNil(o.FailoverTimeout) {

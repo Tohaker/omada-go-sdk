@@ -17,15 +17,15 @@ import (
 // checks if the SsidRateControlOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SsidRateControlOpenApiVO{}
 
-// SsidRateControlOpenApiVO SSID 802.11 Rate Control config.
+// SsidRateControlOpenApiVO struct for SsidRateControlOpenApiVO
 type SsidRateControlOpenApiVO struct {
-	// Whether to disable 2G CCK Rates. If this field is true, Parameter [lowerDensity2g] can not enter the following values: [1, 2, 5.5, 11].
+	// Whether to disable 2G CCK Rates. If this field is true, Parameter [lowerDensity2g] can not enter the following values: [1, 2, 5.5, 11]. true: disable CCK rates; false: allow CCK rates.
 	CckRatesDisable *bool `json:"cckRatesDisable,omitempty"`
-	// Whether to require clients to use rates at or above the specified value of 2.4GHz Data Rate Control.
+	// Whether to require clients to use rates at or above the specified value of 2.4GHz Data Rate Control. true: required; false: not required.
 	ClientRatesRequire2g *bool `json:"clientRatesRequire2g,omitempty"`
-	// Whether to require clients to use rates at or above the specified value of 5GHz Data Rate Control.
+	// Whether to require clients to use rates at or above the specified value of 5GHz Data Rate Control. true: required; false: not required.
 	ClientRatesRequire5g *bool `json:"clientRatesRequire5g,omitempty"`
-	// Whether to require clients to use rates at or above the specified value of 6GHz Data Rate Control.
+	// Whether to require clients to use rates at or above the specified value of 6GHz Data Rate Control. true: required; false: not required.
 	ClientRatesRequire6g *bool `json:"clientRatesRequire6g,omitempty"`
 	// 2.4GHz Data Rate Control higher density value(Unit: Mbps); It should be a value as follows: [54].
 	HigherDensity2g *int32 `json:"higherDensity2g,omitempty"`
@@ -41,23 +41,23 @@ type SsidRateControlOpenApiVO struct {
 	LowerDensity6g *int32 `json:"lowerDensity6g,omitempty"`
 	// 2.4GHz Manage Rate Control lower density value(Unit: Mbps); It should be a value as follows: [1, 2, 5.5, 6, 9, 11, 12, 18, 24, 36, 48, 54]. The higher density value is fixed at 54.
 	ManageRateControl2g *float32 `json:"manageRateControl2g,omitempty"`
-	// Whether to enable 2.4GHz Manage Rate Control.
+	// Whether to enable 2.4GHz Manage Rate Control. true: enabled; false: disabled.
 	ManageRateControl2gEnable *bool `json:"manageRateControl2gEnable,omitempty"`
 	// 5GHz Manage Rate Control lower density value(Unit: Mbps); It should be a value as follows: [6, 9, 12, 18, 24, 36, 48, 54]. The higher density value is fixed at 54.
 	ManageRateControl5g *int32 `json:"manageRateControl5g,omitempty"`
-	// Whether to enable 5GHz Manage Rate Control.
+	// Whether to enable 5GHz Manage Rate Control. true: enabled; false: disabled.
 	ManageRateControl5gEnable *bool `json:"manageRateControl5gEnable,omitempty"`
-	// Whether to enable 2.4GHz Data Rate Control
+	// Whether to enable 2.4GHz Data Rate Control. true: enabled; false: disabled.
 	Rate2gCtrlEnable *bool `json:"rate2gCtrlEnable,omitempty"`
-	// Whether to enable 5GHz Data Rate Control.
+	// Whether to enable 5GHz Data Rate Control. true: enabled; false: disabled.
 	Rate5gCtrlEnable *bool `json:"rate5gCtrlEnable,omitempty"`
-	// Whether to enable 6GHz Data Rate Control.
+	// Whether to enable 6GHz Data Rate Control. true: enabled; false: disabled.
 	Rate6gCtrlEnable *bool `json:"rate6gCtrlEnable,omitempty"`
-	// Whether to enable send beacons at 1Mbps of 2.4GHz Data Rate Control.
+	// Whether to enable send beacons at 6Mbps of 2.4GHz Data Rate Control. true: enabled; false: disabled.
 	SendBeacons2g *bool `json:"sendBeacons2g,omitempty"`
-	// Whether to enable send beacons at 6Mbps of 5GHz Data Rate Control.
+	// Whether to enable send beacons at 6Mbps of 5GHz Data Rate Control. true: enabled; false: disabled.
 	SendBeacons5g *bool `json:"sendBeacons5g,omitempty"`
-	// Whether to enable send beacons at 6Mbps of 6GHz Data Rate Control.
+	// Whether to enable send beacons at 6Mbps of 6GHz Data Rate Control. true: enabled; false: disabled.
 	SendBeacons6g *bool `json:"sendBeacons6g,omitempty"`
 }
 

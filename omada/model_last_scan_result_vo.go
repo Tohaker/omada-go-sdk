@@ -17,7 +17,7 @@ import (
 // checks if the LastScanResultVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &LastScanResultVO{}
 
-// LastScanResultVO The results of the last scan.
+// LastScanResultVO struct for LastScanResultVO
 type LastScanResultVO struct {
 	// Index after WLAN Optimization, between 0 and 100.
 	AfterIndex *int32 `json:"afterIndex,omitempty"`

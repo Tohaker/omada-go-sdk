@@ -17,7 +17,7 @@ import (
 // checks if the DhcpIpVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &DhcpIpVO{}
 
-// DhcpIpVO The dhcp ip and mask info obtained from device.
+// DhcpIpVO struct for DhcpIpVO
 type DhcpIpVO struct {
 	// DHCP Server IP, like 192.168.0.1.
 	Ip *string `json:"ip,omitempty"`

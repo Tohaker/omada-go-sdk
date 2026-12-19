@@ -19,7 +19,7 @@ import (
 // checks if the ApVoipVlanSettingOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ApVoipVlanSettingOpenApiVO{}
 
-// ApVoipVlanSettingOpenApiVO VoIP VLAN setting.
+// ApVoipVlanSettingOpenApiVO struct for ApVoipVlanSettingOpenApiVO
 type ApVoipVlanSettingOpenApiVO struct {
 	// VoIP VLAN IP. Parameter [ip] should not be null when [ipType] is 0.
 	Ip *string `json:"ip,omitempty"`

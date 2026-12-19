@@ -17,7 +17,7 @@ import (
 // checks if the ApBtDetailOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ApBtDetailOpenApiVO{}
 
-// ApBtDetailOpenApiVO Detailed information about the devices bound to this configuration.
+// ApBtDetailOpenApiVO struct for ApBtDetailOpenApiVO
 type ApBtDetailOpenApiVO struct {
 	// Device type.
 	DeviceType *string `json:"deviceType,omitempty"`

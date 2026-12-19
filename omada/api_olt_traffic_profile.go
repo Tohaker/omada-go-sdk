@@ -25,41 +25,81 @@ type OLTTrafficProfileAPI interface {
 	/*
 	AddTrafficProfile Create new traffic profile
 
-	Create new traffic profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	Deprecated add path; use the traffic-profiles collection endpoint.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
 	@return OLTTrafficProfileAPIAddTrafficProfileRequest
+
+	Deprecated
 	*/
 	AddTrafficProfile(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTTrafficProfileAPIAddTrafficProfileRequest
 
 	// AddTrafficProfileExecute executes the request
 	//  @return OperationResponseDeviceResponseBodyTrafficProfileAddResultDTO
+	// Deprecated
 	AddTrafficProfileExecute(r OLTTrafficProfileAPIAddTrafficProfileRequest) (*OperationResponseDeviceResponseBodyTrafficProfileAddResultDTO, *http.Response, error)
 
 	/*
-	DeleteTrafficProfile Delete an existing traffic profile
+	BatchDeleteTrafficProfiles Batch delete existing traffic profiles
 
-	Delete an existing traffic profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	Delete an existing traffic profile<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+	@return OLTTrafficProfileAPIBatchDeleteTrafficProfilesRequest
+	*/
+	BatchDeleteTrafficProfiles(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTTrafficProfileAPIBatchDeleteTrafficProfilesRequest
+
+	// BatchDeleteTrafficProfilesExecute executes the request
+	//  @return OperationResponseDeviceResponseBodyTrafficProfileDeleteResultDTO
+	BatchDeleteTrafficProfilesExecute(r OLTTrafficProfileAPIBatchDeleteTrafficProfilesRequest) (*OperationResponseDeviceResponseBodyTrafficProfileDeleteResultDTO, *http.Response, error)
+
+	/*
+	CreateTrafficProfile Create new traffic profile
+
+	Create new traffic profile. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+	@return OLTTrafficProfileAPICreateTrafficProfileRequest
+	*/
+	CreateTrafficProfile(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTTrafficProfileAPICreateTrafficProfileRequest
+
+	// CreateTrafficProfileExecute executes the request
+	//  @return OperationResponseDeviceResponseBodyTrafficProfileAddResultDTO
+	CreateTrafficProfileExecute(r OLTTrafficProfileAPICreateTrafficProfileRequest) (*OperationResponseDeviceResponseBodyTrafficProfileAddResultDTO, *http.Response, error)
+
+	/*
+	DeleteTrafficProfile Delete an existing traffic profile
+
+	Deprecated delete path; use the batch-delete endpoint.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId
+	@param siteId
+	@param deviceMac
 	@return OLTTrafficProfileAPIDeleteTrafficProfileRequest
+
+	Deprecated
 	*/
 	DeleteTrafficProfile(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTTrafficProfileAPIDeleteTrafficProfileRequest
 
 	// DeleteTrafficProfileExecute executes the request
 	//  @return OperationResponseDeviceResponseBodyTrafficProfileDeleteResultDTO
+	// Deprecated
 	DeleteTrafficProfileExecute(r OLTTrafficProfileAPIDeleteTrafficProfileRequest) (*OperationResponseDeviceResponseBodyTrafficProfileDeleteResultDTO, *http.Response, error)
 
 	/*
 	EditTrafficProfile Modify an existing traffic profile
 
-	Modify an existing traffic profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	Modify an existing traffic profile<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -76,7 +116,7 @@ type OLTTrafficProfileAPI interface {
 	/*
 	GetTrafficProfileList Get traffic profile list
 
-	Get traffic profile list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	Get traffic profile list<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -93,7 +133,7 @@ type OLTTrafficProfileAPI interface {
 	/*
 	GetTrafficProfilePage Get traffic profile page
 
-	Get traffic profile page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	Get traffic profile page<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -106,6 +146,23 @@ type OLTTrafficProfileAPI interface {
 	// GetTrafficProfilePageExecute executes the request
 	//  @return OperationResponsePageResponseTrafficProfileVO
 	GetTrafficProfilePageExecute(r OLTTrafficProfileAPIGetTrafficProfilePageRequest) (*OperationResponsePageResponseTrafficProfileVO, *http.Response, error)
+
+	/*
+	GetTrafficProfileRange Get traffic profile range
+
+	Get traffic profile range<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+	@return OLTTrafficProfileAPIGetTrafficProfileRangeRequest
+	*/
+	GetTrafficProfileRange(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTTrafficProfileAPIGetTrafficProfileRangeRequest
+
+	// GetTrafficProfileRangeExecute executes the request
+	//  @return OperationResponseDeviceResponseBodyTrafficProfilesRangeDTO
+	GetTrafficProfileRangeExecute(r OLTTrafficProfileAPIGetTrafficProfileRangeRequest) (*OperationResponseDeviceResponseBodyTrafficProfilesRangeDTO, *http.Response, error)
 }
 
 // OLTTrafficProfileAPIService OLTTrafficProfileAPI service
@@ -132,13 +189,15 @@ func (r OLTTrafficProfileAPIAddTrafficProfileRequest) Execute() (*OperationRespo
 /*
 AddTrafficProfile Create new traffic profile
 
-Create new traffic profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+Deprecated add path; use the traffic-profiles collection endpoint.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
  @return OLTTrafficProfileAPIAddTrafficProfileRequest
+
+Deprecated
 */
 func (a *OLTTrafficProfileAPIService) AddTrafficProfile(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTTrafficProfileAPIAddTrafficProfileRequest {
 	return OLTTrafficProfileAPIAddTrafficProfileRequest{
@@ -152,6 +211,7 @@ func (a *OLTTrafficProfileAPIService) AddTrafficProfile(ctx context.Context, oma
 
 // Execute executes the request
 //  @return OperationResponseDeviceResponseBodyTrafficProfileAddResultDTO
+// Deprecated
 func (a *OLTTrafficProfileAPIService) AddTrafficProfileExecute(r OLTTrafficProfileAPIAddTrafficProfileRequest) (*OperationResponseDeviceResponseBodyTrafficProfileAddResultDTO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -166,6 +226,278 @@ func (a *OLTTrafficProfileAPIService) AddTrafficProfileExecute(r OLTTrafficProfi
 	}
 
 	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/traffic/profiles/add"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"deviceMac"+"}", url.PathEscape(parameterValueToString(r.deviceMac, "deviceMac")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.trafficProfileDTO == nil {
+		return localVarReturnValue, nil, reportError("trafficProfileDTO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.trafficProfileDTO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type OLTTrafficProfileAPIBatchDeleteTrafficProfilesRequest struct {
+	ctx context.Context
+	ApiService OLTTrafficProfileAPI
+	omadacId string
+	siteId string
+	deviceMac string
+	intIdListRequest *IntIdListRequest
+}
+
+func (r OLTTrafficProfileAPIBatchDeleteTrafficProfilesRequest) IntIdListRequest(intIdListRequest IntIdListRequest) OLTTrafficProfileAPIBatchDeleteTrafficProfilesRequest {
+	r.intIdListRequest = &intIdListRequest
+	return r
+}
+
+func (r OLTTrafficProfileAPIBatchDeleteTrafficProfilesRequest) Execute() (*OperationResponseDeviceResponseBodyTrafficProfileDeleteResultDTO, *http.Response, error) {
+	return r.ApiService.BatchDeleteTrafficProfilesExecute(r)
+}
+
+/*
+BatchDeleteTrafficProfiles Batch delete existing traffic profiles
+
+Delete an existing traffic profile<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @return OLTTrafficProfileAPIBatchDeleteTrafficProfilesRequest
+*/
+func (a *OLTTrafficProfileAPIService) BatchDeleteTrafficProfiles(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTTrafficProfileAPIBatchDeleteTrafficProfilesRequest {
+	return OLTTrafficProfileAPIBatchDeleteTrafficProfilesRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		deviceMac: deviceMac,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseDeviceResponseBodyTrafficProfileDeleteResultDTO
+func (a *OLTTrafficProfileAPIService) BatchDeleteTrafficProfilesExecute(r OLTTrafficProfileAPIBatchDeleteTrafficProfilesRequest) (*OperationResponseDeviceResponseBodyTrafficProfileDeleteResultDTO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseDeviceResponseBodyTrafficProfileDeleteResultDTO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OLTTrafficProfileAPIService.BatchDeleteTrafficProfiles")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/traffic/profiles/batch-delete"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"deviceMac"+"}", url.PathEscape(parameterValueToString(r.deviceMac, "deviceMac")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.intIdListRequest == nil {
+		return localVarReturnValue, nil, reportError("intIdListRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.intIdListRequest
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type OLTTrafficProfileAPICreateTrafficProfileRequest struct {
+	ctx context.Context
+	ApiService OLTTrafficProfileAPI
+	omadacId string
+	siteId string
+	deviceMac string
+	trafficProfileDTO *TrafficProfileDTO
+}
+
+func (r OLTTrafficProfileAPICreateTrafficProfileRequest) TrafficProfileDTO(trafficProfileDTO TrafficProfileDTO) OLTTrafficProfileAPICreateTrafficProfileRequest {
+	r.trafficProfileDTO = &trafficProfileDTO
+	return r
+}
+
+func (r OLTTrafficProfileAPICreateTrafficProfileRequest) Execute() (*OperationResponseDeviceResponseBodyTrafficProfileAddResultDTO, *http.Response, error) {
+	return r.ApiService.CreateTrafficProfileExecute(r)
+}
+
+/*
+CreateTrafficProfile Create new traffic profile
+
+Create new traffic profile. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @return OLTTrafficProfileAPICreateTrafficProfileRequest
+*/
+func (a *OLTTrafficProfileAPIService) CreateTrafficProfile(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTTrafficProfileAPICreateTrafficProfileRequest {
+	return OLTTrafficProfileAPICreateTrafficProfileRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		deviceMac: deviceMac,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseDeviceResponseBodyTrafficProfileAddResultDTO
+func (a *OLTTrafficProfileAPIService) CreateTrafficProfileExecute(r OLTTrafficProfileAPICreateTrafficProfileRequest) (*OperationResponseDeviceResponseBodyTrafficProfileAddResultDTO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseDeviceResponseBodyTrafficProfileAddResultDTO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OLTTrafficProfileAPIService.CreateTrafficProfile")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/traffic/profiles"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"deviceMac"+"}", url.PathEscape(parameterValueToString(r.deviceMac, "deviceMac")), -1)
@@ -268,13 +600,15 @@ func (r OLTTrafficProfileAPIDeleteTrafficProfileRequest) Execute() (*OperationRe
 /*
 DeleteTrafficProfile Delete an existing traffic profile
 
-Delete an existing traffic profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+Deprecated delete path; use the batch-delete endpoint.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param omadacId Omada ID
- @param siteId Site ID
- @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @param omadacId
+ @param siteId
+ @param deviceMac
  @return OLTTrafficProfileAPIDeleteTrafficProfileRequest
+
+Deprecated
 */
 func (a *OLTTrafficProfileAPIService) DeleteTrafficProfile(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTTrafficProfileAPIDeleteTrafficProfileRequest {
 	return OLTTrafficProfileAPIDeleteTrafficProfileRequest{
@@ -288,6 +622,7 @@ func (a *OLTTrafficProfileAPIService) DeleteTrafficProfile(ctx context.Context, 
 
 // Execute executes the request
 //  @return OperationResponseDeviceResponseBodyTrafficProfileDeleteResultDTO
+// Deprecated
 func (a *OLTTrafficProfileAPIService) DeleteTrafficProfileExecute(r OLTTrafficProfileAPIDeleteTrafficProfileRequest) (*OperationResponseDeviceResponseBodyTrafficProfileDeleteResultDTO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -404,7 +739,7 @@ func (r OLTTrafficProfileAPIEditTrafficProfileRequest) Execute() (*OperationResp
 /*
 EditTrafficProfile Modify an existing traffic profile
 
-Modify an existing traffic profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+Modify an existing traffic profile<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -525,12 +860,6 @@ type OLTTrafficProfileAPIGetTrafficProfileListRequest struct {
 	omadacId string
 	siteId string
 	deviceMac string
-	queryParam *TrafficProfileListQueryDTO
-}
-
-func (r OLTTrafficProfileAPIGetTrafficProfileListRequest) QueryParam(queryParam TrafficProfileListQueryDTO) OLTTrafficProfileAPIGetTrafficProfileListRequest {
-	r.queryParam = &queryParam
-	return r
 }
 
 func (r OLTTrafficProfileAPIGetTrafficProfileListRequest) Execute() (*OperationResponseListTrafficProfileVO, *http.Response, error) {
@@ -540,7 +869,7 @@ func (r OLTTrafficProfileAPIGetTrafficProfileListRequest) Execute() (*OperationR
 /*
 GetTrafficProfileList Get traffic profile list
 
-Get traffic profile list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+Get traffic profile list<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -581,11 +910,7 @@ func (a *OLTTrafficProfileAPIService) GetTrafficProfileListExecute(r OLTTrafficP
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.queryParam == nil {
-		return localVarReturnValue, nil, reportError("queryParam is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "queryParam", r.queryParam, "form", "")
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -660,12 +985,6 @@ type OLTTrafficProfileAPIGetTrafficProfilePageRequest struct {
 	omadacId string
 	siteId string
 	deviceMac string
-	queryParam *TrafficProfilePageQueryDTO
-}
-
-func (r OLTTrafficProfileAPIGetTrafficProfilePageRequest) QueryParam(queryParam TrafficProfilePageQueryDTO) OLTTrafficProfileAPIGetTrafficProfilePageRequest {
-	r.queryParam = &queryParam
-	return r
 }
 
 func (r OLTTrafficProfileAPIGetTrafficProfilePageRequest) Execute() (*OperationResponsePageResponseTrafficProfileVO, *http.Response, error) {
@@ -675,7 +994,7 @@ func (r OLTTrafficProfileAPIGetTrafficProfilePageRequest) Execute() (*OperationR
 /*
 GetTrafficProfilePage Get traffic profile page
 
-Get traffic profile page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+Get traffic profile page<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -716,11 +1035,132 @@ func (a *OLTTrafficProfileAPIService) GetTrafficProfilePageExecute(r OLTTrafficP
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.queryParam == nil {
-		return localVarReturnValue, nil, reportError("queryParam is required and must be specified")
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
 	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "queryParam", r.queryParam, "form", "")
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type OLTTrafficProfileAPIGetTrafficProfileRangeRequest struct {
+	ctx context.Context
+	ApiService OLTTrafficProfileAPI
+	omadacId string
+	siteId string
+	deviceMac string
+}
+
+func (r OLTTrafficProfileAPIGetTrafficProfileRangeRequest) Execute() (*OperationResponseDeviceResponseBodyTrafficProfilesRangeDTO, *http.Response, error) {
+	return r.ApiService.GetTrafficProfileRangeExecute(r)
+}
+
+/*
+GetTrafficProfileRange Get traffic profile range
+
+Get traffic profile range<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @return OLTTrafficProfileAPIGetTrafficProfileRangeRequest
+*/
+func (a *OLTTrafficProfileAPIService) GetTrafficProfileRange(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTTrafficProfileAPIGetTrafficProfileRangeRequest {
+	return OLTTrafficProfileAPIGetTrafficProfileRangeRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		deviceMac: deviceMac,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseDeviceResponseBodyTrafficProfilesRangeDTO
+func (a *OLTTrafficProfileAPIService) GetTrafficProfileRangeExecute(r OLTTrafficProfileAPIGetTrafficProfileRangeRequest) (*OperationResponseDeviceResponseBodyTrafficProfilesRangeDTO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseDeviceResponseBodyTrafficProfilesRangeDTO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OLTTrafficProfileAPIService.GetTrafficProfileRange")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/traffic/profiles/range"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"deviceMac"+"}", url.PathEscape(parameterValueToString(r.deviceMac, "deviceMac")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 

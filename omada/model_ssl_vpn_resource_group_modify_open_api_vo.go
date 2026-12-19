@@ -12,6 +12,8 @@ package omada
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the SslVpnResourceGroupModifyOpenApiVO type satisfies the MappedNullable interface at compile time
@@ -20,15 +22,18 @@ var _ MappedNullable = &SslVpnResourceGroupModifyOpenApiVO{}
 // SslVpnResourceGroupModifyOpenApiVO struct for SslVpnResourceGroupModifyOpenApiVO
 type SslVpnResourceGroupModifyOpenApiVO struct {
 	// Resources ID list of the SSL VPN resource group. Resource can be created using 'Create SSL VPN resource' interface, and resource ID can be obtained from 'Get resource list for SSL VPN server' interface.
-	ResourcesList []string `json:"resourcesList,omitempty"`
+	ResourcesList []string `json:"resourcesList"`
 }
+
+type _SslVpnResourceGroupModifyOpenApiVO SslVpnResourceGroupModifyOpenApiVO
 
 // NewSslVpnResourceGroupModifyOpenApiVO instantiates a new SslVpnResourceGroupModifyOpenApiVO object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewSslVpnResourceGroupModifyOpenApiVO() *SslVpnResourceGroupModifyOpenApiVO {
+func NewSslVpnResourceGroupModifyOpenApiVO(resourcesList []string) *SslVpnResourceGroupModifyOpenApiVO {
 	this := SslVpnResourceGroupModifyOpenApiVO{}
+	this.ResourcesList = resourcesList
 	return &this
 }
 
@@ -40,34 +45,26 @@ func NewSslVpnResourceGroupModifyOpenApiVOWithDefaults() *SslVpnResourceGroupMod
 	return &this
 }
 
-// GetResourcesList returns the ResourcesList field value if set, zero value otherwise.
+// GetResourcesList returns the ResourcesList field value
 func (o *SslVpnResourceGroupModifyOpenApiVO) GetResourcesList() []string {
-	if o == nil || IsNil(o.ResourcesList) {
+	if o == nil {
 		var ret []string
 		return ret
 	}
+
 	return o.ResourcesList
 }
 
-// GetResourcesListOk returns a tuple with the ResourcesList field value if set, nil otherwise
+// GetResourcesListOk returns a tuple with the ResourcesList field value
 // and a boolean to check if the value has been set.
 func (o *SslVpnResourceGroupModifyOpenApiVO) GetResourcesListOk() ([]string, bool) {
-	if o == nil || IsNil(o.ResourcesList) {
+	if o == nil {
 		return nil, false
 	}
 	return o.ResourcesList, true
 }
 
-// HasResourcesList returns a boolean if a field has been set.
-func (o *SslVpnResourceGroupModifyOpenApiVO) HasResourcesList() bool {
-	if o != nil && !IsNil(o.ResourcesList) {
-		return true
-	}
-
-	return false
-}
-
-// SetResourcesList gets a reference to the given []string and assigns it to the ResourcesList field.
+// SetResourcesList sets field value
 func (o *SslVpnResourceGroupModifyOpenApiVO) SetResourcesList(v []string) {
 	o.ResourcesList = v
 }
@@ -82,10 +79,45 @@ func (o SslVpnResourceGroupModifyOpenApiVO) MarshalJSON() ([]byte, error) {
 
 func (o SslVpnResourceGroupModifyOpenApiVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.ResourcesList) {
-		toSerialize["resourcesList"] = o.ResourcesList
-	}
+	toSerialize["resourcesList"] = o.ResourcesList
 	return toSerialize, nil
+}
+
+func (o *SslVpnResourceGroupModifyOpenApiVO) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"resourcesList",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varSslVpnResourceGroupModifyOpenApiVO := _SslVpnResourceGroupModifyOpenApiVO{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varSslVpnResourceGroupModifyOpenApiVO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = SslVpnResourceGroupModifyOpenApiVO(varSslVpnResourceGroupModifyOpenApiVO)
+
+	return err
 }
 
 type NullableSslVpnResourceGroupModifyOpenApiVO struct {

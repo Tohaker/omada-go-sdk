@@ -23,7 +23,7 @@ type WipsConfigOpenApiVO struct {
 	DeauthEn *bool `json:"deauthEn,omitempty"`
 	// Wireless IPS dynamic block list config status; true:enable, false:disable.
 	DynamicEn *bool `json:"dynamicEn,omitempty"`
-	// Wireless IPS device locking duration config status; It should be within the range of 300–36000; this field is required when parameter [dynamicEn] is true.
+	// Wireless IPS device locking duration config status; It should be within the range of 300–36000 seconds. Returned when parameter [dynamicEn] is true. Unit: second.
 	LockTime *int32 `json:"lockTime,omitempty"`
 	// Wireless IPS config status; true:enable, false:disable.
 	Status *bool `json:"status,omitempty"`

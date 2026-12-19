@@ -5,16 +5,16 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AutoCreatePsks** | **bool** | Whether to enable auto create psks | 
-**Expiration** | Pointer to [**PPSKExpirationVO**](PPSKExpirationVO.md) |  | [optional] 
+**Expiration** | Pointer to [**PPSKExpirationVO**](PPSKExpirationVO.md) | PPSK Profile expiration time config. | [optional] 
 **Length** | Pointer to **int32** | This field is required when Parameter [autoCreatePsks] is true; PSK Password Length, should be within the range of 8-63. | [optional] 
 **Number** | Pointer to **int32** | This field is required when Parameter [autoCreatePsks] is true; Generate Number, should be within the range of 1-1024. | [optional] 
 **Ppsk** | Pointer to [**[]PpskSettingV2**](PpskSettingV2.md) | This field is required when Parameter [autoCreatePsks] is false; PPSK List In the PPSK Profile | [optional] 
 **Prefix** | Pointer to **string** | This field is required when Parameter [autoCreatePsks] is true; PSK Name Prefix, should contain 1 to 60 visible ASCII characters. | [optional] 
 **ProfileName** | **string** | PPSK Profile Name, should contain 1 to 64 characters. | 
-**RateLimit** | Pointer to [**PPSKRateLimitSettingVO**](PPSKRateLimitSettingVO.md) |  | [optional] 
-**Vlan** | Pointer to **int32** | This field is required when Parameter [autoCreatePsks] is true; PSK Bound Vlan, should be within the range of 1-4094. | [optional] 
+**RateLimit** | Pointer to [**PPSKRateLimitSettingVO**](PPSKRateLimitSettingVO.md) | PPSK Profile Rate Limit config. | [optional] 
+**Vlan** | Pointer to **int32** | This field is required when Parameter [autoCreatePsks] is true; PSK Bound Vlan, should be within the range of 1-4094. Parameters [vlan] and [vlanPool] cannot be specified at the same time. | [optional] 
 **VlanInterval** | Pointer to **int32** | This field is required when Parameter [autoCreatePsks] is true; The interval of vlan when auto creating psk | [optional] 
-**VlanPool** | Pointer to **string** | This field is required when Parameter [autoCreatePsks] is true; PSK Bound Vlan range, should be like: 10-1000. | [optional] 
+**VlanPool** | Pointer to **string** | This field is required when Parameter [autoCreatePsks] is true; PSK Bound Vlan range, should be like: 10-1000. Parameters [vlan] and [vlanPool] cannot be specified at the same time. | [optional] 
 
 ## Methods
 

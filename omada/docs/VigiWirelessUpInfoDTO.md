@@ -4,11 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Channel** | Pointer to **int32** | Wireless Vigi Channel | [optional] 
-**MultiLink** | Pointer to [**[]MultiLinkEntryDTO**](MultiLinkEntryDTO.md) | Vigi MultiLink In MLO Mode | [optional] 
-**Radio** | Pointer to **int32** | Wireless Vigi Radio | [optional] 
-**Ssid** | Pointer to **string** | Wireless Vigi Ssid | [optional] 
-**Support5g2** | Pointer to **bool** | Whether The Vigi Supports 5g2 Or Not | [optional] 
+**Channel** | Pointer to **int32** | Wireless VIGI channel. | [optional] 
+**MultiLink** | Pointer to [**[]MultiLinkEntryDTO**](MultiLinkEntryDTO.md) | Per-band link information for VIGI MLO mode. | [optional] 
+**Radio** | Pointer to **int32** | Wireless VIGI radio band. | [optional] 
+**Ssid** | Pointer to **string** | Wireless VIGI SSID. | [optional] 
+**Support5g2** | Pointer to **bool** | Whether the VIGI device supports the second 5 GHz radio. | [optional] 
 
 ## Methods
 

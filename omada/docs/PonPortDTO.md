@@ -4,25 +4,26 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AutoDetectInterval** | Pointer to **int32** | Set the interval time for port traffic ONU detection, unit: minutes.AutoDetectInternal should be within the range of 1 to 100.Default value:15 | [optional] 
+**AutoDetectInterval** | Pointer to **int32** | Set the interval time for port traffic ONU detection, unit: minutes. Unit: millisecond.AutoDetectInternal should be within the range of 1 to 100.Default value:15 | [optional] 
 **DbaCalculateMode** | Pointer to **string** | Configure the DBA calculation cycle mode. DbaCalculateMode should be a value as follows: MIN_DELAY:In minimum delay mode, the DBA calculation cycle is related to the number of T-CONTs. The more T-CONTs there are, the longer the calculation cycle. Under the premise that the bandwidth can complete the calculation, it is advisable to use as few calculation cycles as possible. When dealing with TDM services, the minimum delay mode must be selected; MAX_BW:In maximum bandwidth utilization mode, the DBA calculation cycle is allocated over multiple frames, with each frame lasting 125 µs. This method is suitable when the service does not have high delay requirements. | [optional] 
 **DownLinkSpeed** | Pointer to **int32** | The downstream rate of the PON port. The range of values varies by model. | [optional] 
 **DownlinkList** | Pointer to [**[]DeviceVO**](DeviceVO.md) | Down link device list | [optional] 
 **DownstreamFEC** | Pointer to **string** | Whether to start downstream FEC function of the port.DownstreamFEC should be a value as follows:DISABLE,ENABLE. | [optional] 
-**DuplexLink** | Pointer to **string** | Duplex mode.DuplexLink should be a value as follows:FULL | [optional] 
+**DuplexLink** | Pointer to **string** | Duplex mode.DuplexLink should be a value as follows:FULL. | [optional] 
 **KeyExchangePeriod** | Pointer to **int32** | Configure the downstream encryption ONT key update time. KeyExchangePeriod should be a value between 0 to 60 minutes, where 0 means key update is disabled. | [optional] 
-**LinkStatus** | Pointer to **string** | Pon port link status.LinkStatus should be a value as follows:INACTIVE,ACTIVE_WORKING,ACTIVE_WORKING_NONE,ACTIVE_STANDBY | [optional] 
-**LongLaserOnuAutoDetect** | Pointer to **string** | Whether to enable port rogue ONU automatic detection function.LongLaserOnuAutoDetect should be a value as follows:DISABLE,ENABLE.Default value:DISABLE | [optional] 
-**LongLaserOnuAutoIsolate** | Pointer to **string** | Whether to enable port rogue ONU automatic isolation function.LongLaserOnuAutoIsolate should be a value as follows:DISABLE,ENABLE.Default value:DISABLE | [optional] 
+**LinkStatus** | Pointer to **string** | Link status should be a value as follows: 0: Inactive; 1: Active working; 2: Active working with no ONU; 3: Active standby. | [optional] 
+**LongLaserOnuAutoDetect** | Pointer to **string** | Long laser ONU auto detect should be a value as follows: DISABLE; ENABLE. Default value: DISABLE. | [optional] 
+**LongLaserOnuAutoIsolate** | Pointer to **string** | Long laser ONU auto isolate should be a value as follows: DISABLE; ENABLE. Default value: DISABLE. | [optional] 
 **MaxDistance** | Pointer to **int32** | The maximum logical distance of the ONT.MaxDistance should be within the range of 1 to 60 (km). The difference between the maximum logical distance and the minimum logical distance must not exceed 40 km. | [optional] 
 **MinDistance** | Pointer to **int32** | The minimum logical distance of the ONT.MinDistance should be within the range of 1 to 40 (km). The difference between the maximum logical distance and the minimum logical distance must not exceed 40 km. | [optional] 
 **OnuIsolate** | Pointer to **string** | Set ONU isolation function.(only DS-P7001-04、DS-P7001-08 OLT support this function,other olts should not provide or display this field)When enabled, different ONUs on the same port cannot communicate with each other.OnuIsolate should be a value as follows:DISABLE,ENABLE. | [optional] 
 **OnuNum** | Pointer to **int32** | Online ONU number | [optional] 
+**PonMode** | Pointer to **string** | PON port working mode for XGSPON OLT NONE: The PON port is not working, GPON: The PON port is working in GPON mode,  XGSPON: The PON port is working in XGSPON mode, COMBO: The PON port is working in both GPON and XGSPON mode. | [optional] 
 **PortId** | Pointer to **string** | Port ID | [optional] 
 **PortIsolate** | Pointer to **string** | Set port isolation function.(only DS-P7001-04、DS-P7001-08 OLT support this function,other olts should not provide or display this field)When enabled, the port cannot communicate with other ports, and the ONU on this port cannot communicate with ONUs on other ports.PortIsolation should be a value as follows:DISABLE,ENABLE. | [optional] 
-**Speed** | Pointer to **string** | Speed configured by customer.Speed should be a value as follows:GPON,XG_PON,XGS_PON,NONE | [optional] 
+**Speed** | Pointer to **string** | Speed should be a value as follows: 0: GPON; 1: XG-PON; 2: XGS-PON; 3: None. | [optional] 
 **Status** | Pointer to **string** | Whether to enable the laser for the PON port.Status should be a value as follows:DISABLE,ENABLE. | [optional] 
-**Type** | Pointer to **string** | Pon port type,type should be a value as follows:COPPER,COMBO,SFP | [optional] 
+**Type** | Pointer to **string** | Pon port type,type should be a value as follows:COPPER,COMBO,SFP,SFP+ | [optional] 
 **UpLinkSpeed** | Pointer to **int32** | The upstream rate of the PON port, unit: M. The range of values varies by model. | [optional] 
 
 ## Methods
@@ -393,6 +394,31 @@ SetOnuNum sets OnuNum field to given value.
 `func (o *PonPortDTO) HasOnuNum() bool`
 
 HasOnuNum returns a boolean if a field has been set.
+
+### GetPonMode
+
+`func (o *PonPortDTO) GetPonMode() string`
+
+GetPonMode returns the PonMode field if non-nil, zero value otherwise.
+
+### GetPonModeOk
+
+`func (o *PonPortDTO) GetPonModeOk() (*string, bool)`
+
+GetPonModeOk returns a tuple with the PonMode field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPonMode
+
+`func (o *PonPortDTO) SetPonMode(v string)`
+
+SetPonMode sets PonMode field to given value.
+
+### HasPonMode
+
+`func (o *PonPortDTO) HasPonMode() bool`
+
+HasPonMode returns a boolean if a field has been set.
 
 ### GetPortId
 

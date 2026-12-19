@@ -19,7 +19,7 @@ import (
 // checks if the SelfSiteRestoreVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SelfSiteRestoreVO{}
 
-// SelfSiteRestoreVO Site restore info list to restore. Up to 300 entries are allowed for the site restore info list.
+// SelfSiteRestoreVO struct for SelfSiteRestoreVO
 type SelfSiteRestoreVO struct {
 	// Site backup file name. Parameter [fileName] should be 1 - 128 ASCII characters.
 	FileName string `json:"fileName"`

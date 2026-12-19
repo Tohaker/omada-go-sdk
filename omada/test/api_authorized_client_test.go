@@ -38,6 +38,21 @@ func Test_omada_AuthorizedClientAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test AuthorizedClientAPIService BatchDeleteAuthedRecords", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.AuthorizedClientAPI.BatchDeleteAuthedRecords(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test AuthorizedClientAPIService CancelAuthClient", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -75,9 +90,9 @@ func Test_omada_AuthorizedClientAPIService(t *testing.T) {
 
 		var omadacId string
 		var siteId string
-		var id string
+		var authedRecordId string
 
-		resp, httpRes, err := apiClient.AuthorizedClientAPI.DeleteHotspotAuthedClient(context.Background(), omadacId, siteId, id).Execute()
+		resp, httpRes, err := apiClient.AuthorizedClientAPI.DeleteHotspotAuthedClient(context.Background(), omadacId, siteId, authedRecordId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -91,9 +106,9 @@ func Test_omada_AuthorizedClientAPIService(t *testing.T) {
 
 		var omadacId string
 		var siteId string
-		var id string
+		var authedRecordId string
 
-		resp, httpRes, err := apiClient.AuthorizedClientAPI.DisconnectHotspotAuthedClient(context.Background(), omadacId, siteId, id).Execute()
+		resp, httpRes, err := apiClient.AuthorizedClientAPI.DisconnectHotspotAuthedClient(context.Background(), omadacId, siteId, authedRecordId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -122,9 +137,9 @@ func Test_omada_AuthorizedClientAPIService(t *testing.T) {
 
 		var omadacId string
 		var siteId string
-		var id string
+		var authedRecordId string
 
-		resp, httpRes, err := apiClient.AuthorizedClientAPI.ExtendHotspotAuthedClient(context.Background(), omadacId, siteId, id).Execute()
+		resp, httpRes, err := apiClient.AuthorizedClientAPI.ExtendHotspotAuthedClient(context.Background(), omadacId, siteId, authedRecordId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

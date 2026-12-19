@@ -19,17 +19,17 @@ var _ MappedNullable = &BriefDeviceInfoDetailForBatchAdoptOpenApiVO{}
 
 // BriefDeviceInfoDetailForBatchAdoptOpenApiVO struct for BriefDeviceInfoDetailForBatchAdoptOpenApiVO
 type BriefDeviceInfoDetailForBatchAdoptOpenApiVO struct {
-	// device compatible
+	// Device firmware and controller compatibility type.Compatible should be a value as follows: 0:COMPATIBLE;1:HIGH_MAJOR_VER;2:LOW_MAJOR_VER;3:HIGH_MINOR_VER;4:LOW_MINOR_VER;7:HIGH_COMPONENT_VER;10:DEVICE_NOT_COMPATIBLE;11:HIGH_ADOPT_COMMPONENT;12:DEVICE_CATEGORY_NOT_COMPATIBLE;14:DEVICE_NOT_COMPATIBLE_IN_CLUSTER
 	Compatible *int32 `json:"compatible,omitempty"`
 	// Device type: 0: advanced 1: pro
 	DeviceSeriesType *int32 `json:"deviceSeriesType,omitempty"`
-	// Whether it is an ES device or not
+	// Whether it is an ES device or not. true: The device is an ES device; false: The device is not an ES device.
 	Es *bool `json:"es,omitempty"`
 	// device hardware version
 	HwVersion *string `json:"hwVersion,omitempty"`
-	// device inWhitelist
+	// device inWhitelist. true: The device is in the whitelist; false: The device is not in the whitelist.
 	InWhitelist *bool `json:"inWhitelist,omitempty"`
-	// license status. 0 means unactive; 1 means unbind; 2 means expired; 3 means active; 4 means incompatible
+	// license status(Only for CBC). 0 means unactive; 1 means unbind; 2 means expired; 3 means active; 4 means incompatible
 	LicenseStatus *int32 `json:"licenseStatus,omitempty"`
 	// device mac
 	Mac *string `json:"mac,omitempty"`
@@ -41,13 +41,13 @@ type BriefDeviceInfoDetailForBatchAdoptOpenApiVO struct {
 	Name *string `json:"name,omitempty"`
 	// the omadacId of device
 	OmadacId *string `json:"omadacId,omitempty"`
-	// device status subcategory: connected， pending， wireless pending
+	// Status of device,status should be a value as follows: 0:Disconnected;1:Disconnected(Migrating);10:Provisioning;11:Configuring;12:Upgrading;13:Rebooting;14:Connected;15:Connected(Wireless);16:Connected(Migrating);17:Connected(Wireless,Migrating);20:Pending;21:Pending(Wireless);22:Adopting;23:Adopting(Wireless);24:Adopt Failed;25:Adopt Failed(Wireless);26:Managed By Others;27:Managed By Others(Wireless);30:Heartbeat Missed;31:Heartbeat Missed(Wireless);32:Heartbeat Missed(Migrating);33:Heartbeat Missed(Wireless,Migrating);40:Isolated;41:Isolated(Migrating);50:Slice Configuring;100:Repeated;101:Not Initialized;102:Unsupport Firmware
 	Status *int32 `json:"status,omitempty"`
-	// device status: connected, pending, and disconnected
+	// Category of device status,statusCategory should be a value as follows: 0:Disconnected;1:Connected;2:Pending;3:Heartbeat Missed;4:Isolated
 	StatusCategory *int32 `json:"statusCategory,omitempty"`
-	// device type
+	// device type, such as AP, Switch, Gateway
 	Type *string `json:"type,omitempty"`
-	// Whether the device is wireless
+	// Whether the device is wireless. true: The device is wireless; false: The device is wired.
 	Wireless *bool `json:"wireless,omitempty"`
 }
 

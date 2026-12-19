@@ -23,6 +23,7 @@ type OswOspfNeighborGridVOOswOspfNeighborVO struct {
 	CurrentPage *int32 `json:"currentPage,omitempty"`
 	// Number of entries per page.
 	CurrentSize *int32 `json:"currentSize,omitempty"`
+	// Items on the current page.
 	Data []OswOspfNeighborVO `json:"data,omitempty"`
 	// List of interface name
 	Interfaces []string `json:"interfaces,omitempty"`

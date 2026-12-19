@@ -1,45 +1,46 @@
 # SIMAPI
 
-All URIs are relative to *https://use1-omada-northbound.tplinkcloud.com*
+All URIs are relative to *http://localhost:8088*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**CorrectSimQuota**](SIMAPI.md#correctsimquota) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/sim/correct | Correct SIM data
 [**CorrectSimQuotaByMac**](SIMAPI.md#correctsimquotabymac) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/sim/correct | Correct SIM data
 [**CreateMailServer**](SIMAPI.md#createmailserver) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/setting/mails | Create mail server
-[**CreateMailServerByMac**](SIMAPI.md#createmailserverbymac) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/mails | Create mail server by mac
+[**CreateMailServerByMac**](SIMAPI.md#createmailserverbymac) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/mails | Create mail server by MAC
 [**ExportSmsMessage**](SIMAPI.md#exportsmsmessage) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/sim/sms/export | Export SMS message
+[**ExportSmsMessageByMacByVersionHeader**](SIMAPI.md#exportsmsmessagebymacbyversionheader) | **Post** /openapi/v1/{omadacId}/files/sites/{siteId}/gateways/{gatewayMac}/sim/sms/export | Export SMS message by MAC V2
 [**ExportSmsMessageBymac**](SIMAPI.md#exportsmsmessagebymac) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/sim/sms/export | Export SMS message by mac
 [**ExportSmsMessageBymacV2**](SIMAPI.md#exportsmsmessagebymacv2) | **Post** /openapi/v2/{omadacId}/files/sites/{siteId}/gateways/{gatewayMac}/sim/sms/export | Export SMS message by mac V2
 [**GetGridSimCardSmsInboxMessage**](SIMAPI.md#getgridsimcardsmsinboxmessage) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/sim/sms/inbox/{simCard} | Get one of Dual-SIM card&#39;s SMS inbox message
-[**GetGridSimCardSmsInboxMessageByMac**](SIMAPI.md#getgridsimcardsmsinboxmessagebymac) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/sim/sms/inbox/{simCard} | Get one of Dual-SIM card&#39;s SMS inbox message by mac
+[**GetGridSimCardSmsInboxMessageByMac**](SIMAPI.md#getgridsimcardsmsinboxmessagebymac) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/sim/sms/inbox/{simCard} | Get one of Dual-SIM card&#39;s SMS inbox message by MAC
 [**GetGridSimCardSmsOutboxMessage**](SIMAPI.md#getgridsimcardsmsoutboxmessage) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/sim/sms/outbox/{simCard} | Get one of Dual-SIM card&#39;s SMS outbox message
-[**GetGridSimCardSmsOutboxMessageByMac**](SIMAPI.md#getgridsimcardsmsoutboxmessagebymac) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/sim/sms/outbox/{simCard} | Get one of Dual-SIM card&#39;s SMS outbox message by mac
+[**GetGridSimCardSmsOutboxMessageByMac**](SIMAPI.md#getgridsimcardsmsoutboxmessagebymac) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/sim/sms/outbox/{simCard} | Get one of Dual-SIM card&#39;s SMS outbox message by MAC
 [**GetGridSmsInboxMessage**](SIMAPI.md#getgridsmsinboxmessage) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/sim/sms/inbox | Get SMS inbox message
-[**GetGridSmsInboxMessageByMac**](SIMAPI.md#getgridsmsinboxmessagebymac) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/sim/sms/inbox | Get SMS inbox message by mac
+[**GetGridSmsInboxMessageByMac**](SIMAPI.md#getgridsmsinboxmessagebymac) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/sim/sms/inbox | Get SMS inbox message by MAC
 [**GetGridSmsOutboxMessage**](SIMAPI.md#getgridsmsoutboxmessage) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/sim/sms/outbox | Get SMS outbox message
-[**GetGridSmsOutboxMessageByMac**](SIMAPI.md#getgridsmsoutboxmessagebymac) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/sim/sms/outbox | Get SMS outbox message by mac
+[**GetGridSmsOutboxMessageByMac**](SIMAPI.md#getgridsmsoutboxmessagebymac) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/sim/sms/outbox | Get SMS outbox message by MAC
 [**GetMailServer**](SIMAPI.md#getmailserver) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/mails | Get mail server
-[**GetMailServerByMac**](SIMAPI.md#getmailserverbymac) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/mails | Get mail server by mac
+[**GetMailServerByMac**](SIMAPI.md#getmailserverbymac) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/mails | Get mail server by MAC
 [**GetSupportSms**](SIMAPI.md#getsupportsms) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/sim/sms/support | Get support SMS
 [**GetSupportSmsByMac**](SIMAPI.md#getsupportsmsbymac) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/sim/sms/support | Get support SMS
 [**ModifyMailServer**](SIMAPI.md#modifymailserver) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/setting/mails/{mailId} | Modify mail server
 [**ModifySimQuotaSetting**](SIMAPI.md#modifysimquotasetting) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/sim/quota | Modify SIM data setting
-[**ModifySimQuotaSettingByMac**](SIMAPI.md#modifysimquotasettingbymac) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/sim/quota | Modify SIM data setting by mac
+[**ModifySimQuotaSettingByMac**](SIMAPI.md#modifysimquotasettingbymac) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/sim/quota | Modify SIM data setting by MAC
 [**ModifySmsPolicySetting**](SIMAPI.md#modifysmspolicysetting) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/sim/sms/policy | Modify SMS policy setting
 [**ModifySmsPolicySettingByMac**](SIMAPI.md#modifysmspolicysettingbymac) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/sim/sms/policy | Modify SMS policy setting
 [**ModifySmsRouterCommand**](SIMAPI.md#modifysmsroutercommand) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/sim/sms/router-command | Modify SMS router command
-[**ModifySmsRouterCommandByMac**](SIMAPI.md#modifysmsroutercommandbymac) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/sim/sms/router-command | Modify SMS router command by mac
+[**ModifySmsRouterCommandByMac**](SIMAPI.md#modifysmsroutercommandbymac) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/sim/sms/router-command | Modify SMS router command by MAC
 [**OperateSmsMessage**](SIMAPI.md#operatesmsmessage) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/sim/sms/operate | Operate SMS message
-[**OperateSmsMessageByMac**](SIMAPI.md#operatesmsmessagebymac) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/sim/sms/operate | Operate SMS message by mac
+[**OperateSmsMessageByMac**](SIMAPI.md#operatesmsmessagebymac) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/sim/sms/operate | Operate SMS message by MAC
 [**QuerySimCardQuotaSetting**](SIMAPI.md#querysimcardquotasetting) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/sim/quota/{simCard} | Get one of Dual-SIM card&#39;s SIM data setting
-[**QuerySimCardQuotaSettingByMac**](SIMAPI.md#querysimcardquotasettingbymac) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/sim/quota/{simCard} | Get one of Dual-SIM card&#39;s SIM data setting by mac
+[**QuerySimCardQuotaSettingByMac**](SIMAPI.md#querysimcardquotasettingbymac) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/sim/quota/{simCard} | Get one of Dual-SIM card&#39;s SIM data setting by MAC
 [**QuerySimQuotaSetting**](SIMAPI.md#querysimquotasetting) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/sim/quota | Get SIM data setting
-[**QuerySimQuotaSettingByMac**](SIMAPI.md#querysimquotasettingbymac) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/sim/quota | Get SIM data setting by mac
+[**QuerySimQuotaSettingByMac**](SIMAPI.md#querysimquotasettingbymac) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/sim/quota | Get SIM data setting by MAC
 [**QuerySmsPolicySetting**](SIMAPI.md#querysmspolicysetting) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/sim/sms/policy | Query SMS policy setting
-[**QuerySmsPolicySettingByMac**](SIMAPI.md#querysmspolicysettingbymac) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/sim/sms/policy | Query SMS policy setting by mac
+[**QuerySmsPolicySettingByMac**](SIMAPI.md#querysmspolicysettingbymac) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/sim/sms/policy | Query SMS policy setting by MAC
 [**QuerySmsRouterCommand**](SIMAPI.md#querysmsroutercommand) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/sim/sms/router-command | Query SMS router command
-[**QuerySmsRouterCommandByMac**](SIMAPI.md#querysmsroutercommandbymac) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/sim/sms/router-command | Query SMS router command by mac
+[**QuerySmsRouterCommandByMac**](SIMAPI.md#querysmsroutercommandbymac) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/sim/sms/router-command | Query SMS router command by MAC
 [**SendSmsMessage**](SIMAPI.md#sendsmsmessage) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/sim/sms/send | Send SMS message
 [**SendSmsMessageByMac**](SIMAPI.md#sendsmsmessagebymac) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/sim/sms/send | Send SMS message
 
@@ -143,7 +144,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	gatewayMac := "gatewayMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
+	gatewayMac := "gatewayMac_example" // string | Gateway MAC address, like AA-BB-CC-DD-EE-FF
 	correctSimQuota := *openapiclient.NewCorrectSimQuota() // CorrectSimQuota | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -166,7 +167,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**gatewayMac** | **string** | Device MAC address, like AA-BB-CC-DD-EE-FF | 
+**gatewayMac** | **string** | Gateway MAC address, like AA-BB-CC-DD-EE-FF | 
 
 ### Other Parameters
 
@@ -277,7 +278,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult CreateMailServerByMac(ctx, omadacId, siteId, gatewayMac).MailServerOpenApiVO(mailServerOpenApiVO).Execute()
 
-Create mail server by mac
+Create mail server by MAC
 
 
 
@@ -296,7 +297,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	gatewayMac := "gatewayMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
+	gatewayMac := "gatewayMac_example" // string | Gateway MAC address, like AA-BB-CC-DD-EE-FF
 	mailServerOpenApiVO := *openapiclient.NewMailServerOpenApiVO(false, "Receiver_example", "Sender_example", false) // MailServerOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -319,7 +320,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**gatewayMac** | **string** | Device MAC address, like AA-BB-CC-DD-EE-FF | 
+**gatewayMac** | **string** | Gateway MAC address, like AA-BB-CC-DD-EE-FF | 
 
 ### Other Parameters
 
@@ -426,6 +427,86 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## ExportSmsMessageByMacByVersionHeader
+
+> OperationResponseWithoutResult ExportSmsMessageByMacByVersionHeader(ctx, omadacId, siteId, gatewayMac).ApiVersion(apiVersion).ExportMessage(exportMessage).Execute()
+
+Export SMS message by MAC V2
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	gatewayMac := "gatewayMac_example" // string | Gateway MAC address, like AA-BB-CC-DD-EE-FF
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
+	exportMessage := *openapiclient.NewExportMessage(int64(123), int32(123), int64(123), int32(123)) // ExportMessage | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.SIMAPI.ExportSmsMessageByMacByVersionHeader(context.Background(), omadacId, siteId, gatewayMac).ApiVersion(apiVersion).ExportMessage(exportMessage).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `SIMAPI.ExportSmsMessageByMacByVersionHeader``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ExportSmsMessageByMacByVersionHeader`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `SIMAPI.ExportSmsMessageByMacByVersionHeader`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**gatewayMac** | **string** | Gateway MAC address, like AA-BB-CC-DD-EE-FF | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiExportSmsMessageByMacByVersionHeaderRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
+ **exportMessage** | [**ExportMessage**](ExportMessage.md) |  | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## ExportSmsMessageBymac
 
 > OperationResponseWithoutResult ExportSmsMessageBymac(ctx, omadacId, siteId, gatewayMac).ExportMessage(exportMessage).Execute()
@@ -449,7 +530,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	gatewayMac := "gatewayMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
+	gatewayMac := "gatewayMac_example" // string | Gateway MAC address, like AA-BB-CC-DD-EE-FF
 	exportMessage := *openapiclient.NewExportMessage(int64(123), int32(123), int64(123), int32(123)) // ExportMessage | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -472,7 +553,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**gatewayMac** | **string** | Device MAC address, like AA-BB-CC-DD-EE-FF | 
+**gatewayMac** | **string** | Gateway MAC address, like AA-BB-CC-DD-EE-FF | 
 
 ### Other Parameters
 
@@ -527,7 +608,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	gatewayMac := "gatewayMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
+	gatewayMac := "gatewayMac_example" // string | Gateway MAC address, like AA-BB-CC-DD-EE-FF
 	exportMessage := *openapiclient.NewExportMessage(int64(123), int32(123), int64(123), int32(123)) // ExportMessage | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -550,7 +631,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**gatewayMac** | **string** | Device MAC address, like AA-BB-CC-DD-EE-FF | 
+**gatewayMac** | **string** | Gateway MAC address, like AA-BB-CC-DD-EE-FF | 
 
 ### Other Parameters
 
@@ -603,11 +684,11 @@ import (
 )
 
 func main() {
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	simCard := "simCard_example" // string | SIM card. 1: SIM1; 2: SIM2.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -638,11 +719,11 @@ Other parameters are passed through a pointer to a apiGetGridSimCardSmsInboxMess
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
 
 
 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -666,7 +747,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseGridVOInboxMessage GetGridSimCardSmsInboxMessageByMac(ctx, omadacId, siteId, gatewayMac, simCard).Page(page).PageSize(pageSize).Execute()
 
-Get one of Dual-SIM card's SMS inbox message by mac
+Get one of Dual-SIM card's SMS inbox message by MAC
 
 
 
@@ -683,12 +764,12 @@ import (
 )
 
 func main() {
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	gatewayMac := "gatewayMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
+	gatewayMac := "gatewayMac_example" // string | Gateway MAC address, like AA-BB-CC-DD-EE-FF
 	simCard := "simCard_example" // string | SIM card. 1: SIM1; 2: SIM2.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -710,7 +791,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**gatewayMac** | **string** | Device MAC address, like AA-BB-CC-DD-EE-FF | 
+**gatewayMac** | **string** | Gateway MAC address, like AA-BB-CC-DD-EE-FF | 
 **simCard** | **string** | SIM card. 1: SIM1; 2: SIM2. | 
 
 ### Other Parameters
@@ -720,12 +801,12 @@ Other parameters are passed through a pointer to a apiGetGridSimCardSmsInboxMess
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
 
 
 
 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -766,11 +847,11 @@ import (
 )
 
 func main() {
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	simCard := "simCard_example" // string | SIM card. 1: SIM1; 2: SIM2.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -801,11 +882,11 @@ Other parameters are passed through a pointer to a apiGetGridSimCardSmsOutboxMes
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
 
 
 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -829,7 +910,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseOutboxMessageOpenApiGridVOOutboxMessage GetGridSimCardSmsOutboxMessageByMac(ctx, omadacId, siteId, gatewayMac, simCard).Page(page).PageSize(pageSize).Execute()
 
-Get one of Dual-SIM card's SMS outbox message by mac
+Get one of Dual-SIM card's SMS outbox message by MAC
 
 
 
@@ -846,12 +927,12 @@ import (
 )
 
 func main() {
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	gatewayMac := "gatewayMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
+	gatewayMac := "gatewayMac_example" // string | Gateway MAC address, like AA-BB-CC-DD-EE-FF
 	simCard := "simCard_example" // string | SIM card. 1: SIM1; 2: SIM2.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -873,7 +954,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**gatewayMac** | **string** | Device MAC address, like AA-BB-CC-DD-EE-FF | 
+**gatewayMac** | **string** | Gateway MAC address, like AA-BB-CC-DD-EE-FF | 
 **simCard** | **string** | SIM card. 1: SIM1; 2: SIM2. | 
 
 ### Other Parameters
@@ -883,12 +964,12 @@ Other parameters are passed through a pointer to a apiGetGridSimCardSmsOutboxMes
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
 
 
 
 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -929,10 +1010,10 @@ import (
 )
 
 func main() {
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -962,10 +1043,10 @@ Other parameters are passed through a pointer to a apiGetGridSmsInboxMessageRequ
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
 
 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -989,7 +1070,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseGridVOInboxMessage GetGridSmsInboxMessageByMac(ctx, omadacId, siteId, gatewayMac).Page(page).PageSize(pageSize).Execute()
 
-Get SMS inbox message by mac
+Get SMS inbox message by MAC
 
 
 
@@ -1006,11 +1087,11 @@ import (
 )
 
 func main() {
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	gatewayMac := "gatewayMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
+	gatewayMac := "gatewayMac_example" // string | Gateway MAC address, like AA-BB-CC-DD-EE-FF
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1032,7 +1113,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**gatewayMac** | **string** | Device MAC address, like AA-BB-CC-DD-EE-FF | 
+**gatewayMac** | **string** | Gateway MAC address, like AA-BB-CC-DD-EE-FF | 
 
 ### Other Parameters
 
@@ -1041,11 +1122,11 @@ Other parameters are passed through a pointer to a apiGetGridSmsInboxMessageByMa
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
 
 
 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -1086,10 +1167,10 @@ import (
 )
 
 func main() {
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1119,10 +1200,10 @@ Other parameters are passed through a pointer to a apiGetGridSmsOutboxMessageReq
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
 
 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -1146,7 +1227,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseOutboxMessageOpenApiGridVOOutboxMessage GetGridSmsOutboxMessageByMac(ctx, omadacId, siteId, gatewayMac).Page(page).PageSize(pageSize).Execute()
 
-Get SMS outbox message by mac
+Get SMS outbox message by MAC
 
 
 
@@ -1163,11 +1244,11 @@ import (
 )
 
 func main() {
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	gatewayMac := "gatewayMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
+	gatewayMac := "gatewayMac_example" // string | Gateway MAC address, like AA-BB-CC-DD-EE-FF
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1189,7 +1270,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**gatewayMac** | **string** | Device MAC address, like AA-BB-CC-DD-EE-FF | 
+**gatewayMac** | **string** | Gateway MAC address, like AA-BB-CC-DD-EE-FF | 
 
 ### Other Parameters
 
@@ -1198,11 +1279,11 @@ Other parameters are passed through a pointer to a apiGetGridSmsOutboxMessageByM
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
 
 
 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -1299,7 +1380,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseMailServerOpenApiVO GetMailServerByMac(ctx, omadacId, siteId, gatewayMac).Execute()
 
-Get mail server by mac
+Get mail server by MAC
 
 
 
@@ -1318,7 +1399,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	gatewayMac := "gatewayMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
+	gatewayMac := "gatewayMac_example" // string | Gateway MAC address, like AA-BB-CC-DD-EE-FF
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1340,7 +1421,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**gatewayMac** | **string** | Device MAC address, like AA-BB-CC-DD-EE-FF | 
+**gatewayMac** | **string** | Gateway MAC address, like AA-BB-CC-DD-EE-FF | 
 
 ### Other Parameters
 
@@ -1467,7 +1548,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	gatewayMac := "gatewayMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
+	gatewayMac := "gatewayMac_example" // string | Gateway MAC address, like AA-BB-CC-DD-EE-FF
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1489,7 +1570,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**gatewayMac** | **string** | Device MAC address, like AA-BB-CC-DD-EE-FF | 
+**gatewayMac** | **string** | Gateway MAC address, like AA-BB-CC-DD-EE-FF | 
 
 ### Other Parameters
 
@@ -1677,7 +1758,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult ModifySimQuotaSettingByMac(ctx, omadacId, siteId, gatewayMac).SimQuotaSetting(simQuotaSetting).Execute()
 
-Modify SIM data setting by mac
+Modify SIM data setting by MAC
 
 
 
@@ -1696,7 +1777,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	gatewayMac := "gatewayMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
+	gatewayMac := "gatewayMac_example" // string | Gateway MAC address, like AA-BB-CC-DD-EE-FF
 	simQuotaSetting := *openapiclient.NewSimQuotaSetting() // SimQuotaSetting | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -1719,7 +1800,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**gatewayMac** | **string** | Device MAC address, like AA-BB-CC-DD-EE-FF | 
+**gatewayMac** | **string** | Gateway MAC address, like AA-BB-CC-DD-EE-FF | 
 
 ### Other Parameters
 
@@ -1849,7 +1930,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	gatewayMac := "gatewayMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
+	gatewayMac := "gatewayMac_example" // string | Gateway MAC address, like AA-BB-CC-DD-EE-FF
 	smaPolicySetting := *openapiclient.NewSmaPolicySetting(int32(123)) // SmaPolicySetting | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -1872,7 +1953,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**gatewayMac** | **string** | Device MAC address, like AA-BB-CC-DD-EE-FF | 
+**gatewayMac** | **string** | Gateway MAC address, like AA-BB-CC-DD-EE-FF | 
 
 ### Other Parameters
 
@@ -1983,7 +2064,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult ModifySmsRouterCommandByMac(ctx, omadacId, siteId, gatewayMac).SmsRouterCommand(smsRouterCommand).Execute()
 
-Modify SMS router command by mac
+Modify SMS router command by MAC
 
 
 
@@ -2002,7 +2083,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	gatewayMac := "gatewayMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
+	gatewayMac := "gatewayMac_example" // string | Gateway MAC address, like AA-BB-CC-DD-EE-FF
 	smsRouterCommand := *openapiclient.NewSmsRouterCommand(false, false, false) // SmsRouterCommand | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -2025,7 +2106,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**gatewayMac** | **string** | Device MAC address, like AA-BB-CC-DD-EE-FF | 
+**gatewayMac** | **string** | Gateway MAC address, like AA-BB-CC-DD-EE-FF | 
 
 ### Other Parameters
 
@@ -2136,7 +2217,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult OperateSmsMessageByMac(ctx, omadacId, siteId, gatewayMac).OperateMessage(operateMessage).Execute()
 
-Operate SMS message by mac
+Operate SMS message by MAC
 
 
 
@@ -2155,7 +2236,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	gatewayMac := "gatewayMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
+	gatewayMac := "gatewayMac_example" // string | Gateway MAC address, like AA-BB-CC-DD-EE-FF
 	operateMessage := *openapiclient.NewOperateMessage(int32(123), int32(123)) // OperateMessage | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -2178,7 +2259,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**gatewayMac** | **string** | Device MAC address, like AA-BB-CC-DD-EE-FF | 
+**gatewayMac** | **string** | Gateway MAC address, like AA-BB-CC-DD-EE-FF | 
 
 ### Other Parameters
 
@@ -2290,7 +2371,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseSimQuotaSetting QuerySimCardQuotaSettingByMac(ctx, omadacId, siteId, gatewayMac, simCard).Execute()
 
-Get one of Dual-SIM card's SIM data setting by mac
+Get one of Dual-SIM card's SIM data setting by MAC
 
 
 
@@ -2309,7 +2390,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	gatewayMac := "gatewayMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
+	gatewayMac := "gatewayMac_example" // string | Gateway MAC address, like AA-BB-CC-DD-EE-FF
 	simCard := "simCard_example" // string | SIM card. 1: SIM1; 2: SIM2.
 
 	configuration := openapiclient.NewConfiguration()
@@ -2332,7 +2413,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**gatewayMac** | **string** | Device MAC address, like AA-BB-CC-DD-EE-FF | 
+**gatewayMac** | **string** | Gateway MAC address, like AA-BB-CC-DD-EE-FF | 
 **simCard** | **string** | SIM card. 1: SIM1; 2: SIM2. | 
 
 ### Other Parameters
@@ -2442,7 +2523,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseSimQuotaSetting QuerySimQuotaSettingByMac(ctx, omadacId, siteId, gatewayMac).Execute()
 
-Get SIM data setting by mac
+Get SIM data setting by MAC
 
 
 
@@ -2461,7 +2542,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	gatewayMac := "gatewayMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
+	gatewayMac := "gatewayMac_example" // string | Gateway MAC address, like AA-BB-CC-DD-EE-FF
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -2483,7 +2564,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**gatewayMac** | **string** | Device MAC address, like AA-BB-CC-DD-EE-FF | 
+**gatewayMac** | **string** | Gateway MAC address, like AA-BB-CC-DD-EE-FF | 
 
 ### Other Parameters
 
@@ -2591,7 +2672,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseSmaPolicySetting QuerySmsPolicySettingByMac(ctx, omadacId, siteId, gatewayMac).Execute()
 
-Query SMS policy setting by mac
+Query SMS policy setting by MAC
 
 
 
@@ -2610,7 +2691,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	gatewayMac := "gatewayMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
+	gatewayMac := "gatewayMac_example" // string | Gateway MAC address, like AA-BB-CC-DD-EE-FF
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -2632,7 +2713,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**gatewayMac** | **string** | Device MAC address, like AA-BB-CC-DD-EE-FF | 
+**gatewayMac** | **string** | Gateway MAC address, like AA-BB-CC-DD-EE-FF | 
 
 ### Other Parameters
 
@@ -2740,7 +2821,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseSmsRouterCommand QuerySmsRouterCommandByMac(ctx, omadacId, siteId, gatewayMac).Execute()
 
-Query SMS router command by mac
+Query SMS router command by MAC
 
 
 
@@ -2759,7 +2840,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	gatewayMac := "gatewayMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
+	gatewayMac := "gatewayMac_example" // string | Gateway MAC address, like AA-BB-CC-DD-EE-FF
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -2781,7 +2862,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**gatewayMac** | **string** | Device MAC address, like AA-BB-CC-DD-EE-FF | 
+**gatewayMac** | **string** | Gateway MAC address, like AA-BB-CC-DD-EE-FF | 
 
 ### Other Parameters
 
@@ -2910,7 +2991,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	gatewayMac := "gatewayMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
+	gatewayMac := "gatewayMac_example" // string | Gateway MAC address, like AA-BB-CC-DD-EE-FF
 	sendMessage := *openapiclient.NewSendMessage("Receiver_example", int32(123)) // SendMessage | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -2933,7 +3014,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**gatewayMac** | **string** | Device MAC address, like AA-BB-CC-DD-EE-FF | 
+**gatewayMac** | **string** | Gateway MAC address, like AA-BB-CC-DD-EE-FF | 
 
 ### Other Parameters
 

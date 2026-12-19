@@ -19,7 +19,7 @@ import (
 // checks if the SdWanLanNetworkNatReq type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SdWanLanNetworkNatReq{}
 
-// SdWanLanNetworkNatReq A list of original custom route
+// SdWanLanNetworkNatReq struct for SdWanLanNetworkNatReq
 type SdWanLanNetworkNatReq struct {
 	// The Gateway Subnet of the lan network
 	GatewaySubnet string `json:"gatewaySubnet"`

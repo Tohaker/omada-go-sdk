@@ -7,8 +7,9 @@ Name | Type | Description | Notes
 **DeviceMacs** | **[]string** | MAC address of the selected devices. E.g. AA-BB-CC-DD-11-22 | 
 **Id** | Pointer to **string** | Reboot Schedule Id. | [optional] 
 **Name** | **string** | Reboot Schedule name should contain 1 to 128 characters. | 
+**OswStackIds** | Pointer to **[]string** | Stack IDs of the selected OSW devices. | [optional] 
 **Status** | **bool** | Reboot Schedule status. | 
-**Time** | [**RebootScheduleTimeOpenApiVO**](RebootScheduleTimeOpenApiVO.md) |  | 
+**Time** | [**RebootScheduleTimeOpenApiVO**](RebootScheduleTimeOpenApiVO.md) | Execution time setting. | 
 
 ## Methods
 
@@ -93,6 +94,31 @@ and a boolean to check if the value has been set.
 
 SetName sets Name field to given value.
 
+
+### GetOswStackIds
+
+`func (o *RebootScheduleOpenApiVO) GetOswStackIds() []string`
+
+GetOswStackIds returns the OswStackIds field if non-nil, zero value otherwise.
+
+### GetOswStackIdsOk
+
+`func (o *RebootScheduleOpenApiVO) GetOswStackIdsOk() (*[]string, bool)`
+
+GetOswStackIdsOk returns a tuple with the OswStackIds field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOswStackIds
+
+`func (o *RebootScheduleOpenApiVO) SetOswStackIds(v []string)`
+
+SetOswStackIds sets OswStackIds field to given value.
+
+### HasOswStackIds
+
+`func (o *RebootScheduleOpenApiVO) HasOswStackIds() bool`
+
+HasOswStackIds returns a boolean if a field has been set.
 
 ### GetStatus
 

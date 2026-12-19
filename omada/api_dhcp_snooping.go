@@ -25,116 +25,235 @@ type DhcpSnoopingAPI interface {
 	/*
 	CreateDhcpSnoops Create new dhcp snoops
 
-	Create new dhcp snoops<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Create new dhcp snoops
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param omadacId Omada ID
-	@param siteId Site ID
+	@param omadacId
+	@param siteId siteId
 	@return DhcpSnoopingAPICreateDhcpSnoopsRequest
+
+	Deprecated
 	*/
 	CreateDhcpSnoops(ctx context.Context, omadacId string, siteId string) DhcpSnoopingAPICreateDhcpSnoopsRequest
 
 	// CreateDhcpSnoopsExecute executes the request
 	//  @return ResponseIdVO
+	// Deprecated
 	CreateDhcpSnoopsExecute(r DhcpSnoopingAPICreateDhcpSnoopsRequest) (*ResponseIdVO, *http.Response, error)
 
 	/*
-	DeleteDhcpSnoop Delete an existing dhcp snoop
+	CreateDhcpSnoopsDhcpSnoop Create new DHCP snoops
 
-	Delete an existing dhcp snoop<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39820  -  The DHCP Snooping entry does not exist.
+	Create new DHCP snoops. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
+	@return DhcpSnoopingAPICreateDhcpSnoopsDhcpSnoopRequest
+	*/
+	CreateDhcpSnoopsDhcpSnoop(ctx context.Context, omadacId string, siteId string) DhcpSnoopingAPICreateDhcpSnoopsDhcpSnoopRequest
+
+	// CreateDhcpSnoopsDhcpSnoopExecute executes the request
+	//  @return OperationResponseListResponseIdVO
+	CreateDhcpSnoopsDhcpSnoopExecute(r DhcpSnoopingAPICreateDhcpSnoopsDhcpSnoopRequest) (*OperationResponseListResponseIdVO, *http.Response, error)
+
+	/*
+	DeleteDhcpSnoop Delete an existing dhcp snoop
+
+	Delete an existing dhcp snoop
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId
+	@param siteId siteId
 	@param dhcpSnoopId dhcpSnoopId
 	@return DhcpSnoopingAPIDeleteDhcpSnoopRequest
+
+	Deprecated
 	*/
 	DeleteDhcpSnoop(ctx context.Context, omadacId string, siteId string, dhcpSnoopId string) DhcpSnoopingAPIDeleteDhcpSnoopRequest
 
 	// DeleteDhcpSnoopExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	DeleteDhcpSnoopExecute(r DhcpSnoopingAPIDeleteDhcpSnoopRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	GetDhcpSnoopImpbs Get the impbs with given omadacid, siteid and mac and stackId.
+	DeleteDhcpSnoops Delete an existing DHCP snoop
 
-	Get the impbs with given omadacid, siteid and mac and stackId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param omadacId Omada ID
-	@param siteId Site ID
-	@return DhcpSnoopingAPIGetDhcpSnoopImpbsRequest
-	*/
-	GetDhcpSnoopImpbs(ctx context.Context, omadacId string, siteId string) DhcpSnoopingAPIGetDhcpSnoopImpbsRequest
-
-	// GetDhcpSnoopImpbsExecute executes the request
-	//  @return OperationResponse
-	GetDhcpSnoopImpbsExecute(r DhcpSnoopingAPIGetDhcpSnoopImpbsRequest) (*OperationResponse, *http.Response, error)
-
-	/*
-	GetDhcpSnoopStatus Get dhcp snoop status
-
-	Get dhcp snoop status<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param omadacId Omada ID
-	@param siteId Site ID
-	@return DhcpSnoopingAPIGetDhcpSnoopStatusRequest
-	*/
-	GetDhcpSnoopStatus(ctx context.Context, omadacId string, siteId string) DhcpSnoopingAPIGetDhcpSnoopStatusRequest
-
-	// GetDhcpSnoopStatusExecute executes the request
-	//  @return OperationResponse
-	GetDhcpSnoopStatusExecute(r DhcpSnoopingAPIGetDhcpSnoopStatusRequest) (*OperationResponse, *http.Response, error)
-
-	/*
-	GetGridDhcpSnoops Get dhcp snoop list
-
-	Get dhcp snoop list<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param omadacId Omada ID
-	@param siteId Site ID
-	@return DhcpSnoopingAPIGetGridDhcpSnoopsRequest
-	*/
-	GetGridDhcpSnoops(ctx context.Context, omadacId string, siteId string) DhcpSnoopingAPIGetGridDhcpSnoopsRequest
-
-	// GetGridDhcpSnoopsExecute executes the request
-	//  @return OperationResponse
-	GetGridDhcpSnoopsExecute(r DhcpSnoopingAPIGetGridDhcpSnoopsRequest) (*OperationResponse, *http.Response, error)
-
-	/*
-	ModifyDhcpSnoop Modify a dhcp snoop
-
-	Modify a dhcp snoop<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39820  -  The DHCP Snooping entry does not exist.
+	Delete an existing DHCP snoop<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-39820  -  The DHCP Snooping entry does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param dhcpSnoopId dhcpSnoopId
+	@return DhcpSnoopingAPIDeleteDhcpSnoopsRequest
+	*/
+	DeleteDhcpSnoops(ctx context.Context, omadacId string, siteId string, dhcpSnoopId string) DhcpSnoopingAPIDeleteDhcpSnoopsRequest
+
+	// DeleteDhcpSnoopsExecute executes the request
+	//  @return OperationResponseWithoutResult
+	DeleteDhcpSnoopsExecute(r DhcpSnoopingAPIDeleteDhcpSnoopsRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	GetDhcpSnoopImpbs Get the impbs with given omadacid, siteid and mac and stackId.
+
+	Get the impbs with given omadacid, siteid and mac and stackId. This API has no replacement and is scheduled for removal on the specified date.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId
+	@param siteId siteId
+	@return DhcpSnoopingAPIGetDhcpSnoopImpbsRequest
+
+	Deprecated
+	*/
+	GetDhcpSnoopImpbs(ctx context.Context, omadacId string, siteId string) DhcpSnoopingAPIGetDhcpSnoopImpbsRequest
+
+	// GetDhcpSnoopImpbsExecute executes the request
+	//  @return OperationResponse
+	// Deprecated
+	GetDhcpSnoopImpbsExecute(r DhcpSnoopingAPIGetDhcpSnoopImpbsRequest) (*OperationResponse, *http.Response, error)
+
+	/*
+	GetDhcpSnoopStatus Get dhcp snoop status
+
+	Get dhcp snoop status
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId
+	@param siteId siteId
+	@return DhcpSnoopingAPIGetDhcpSnoopStatusRequest
+
+	Deprecated
+	*/
+	GetDhcpSnoopStatus(ctx context.Context, omadacId string, siteId string) DhcpSnoopingAPIGetDhcpSnoopStatusRequest
+
+	// GetDhcpSnoopStatusExecute executes the request
+	//  @return OperationResponseDhcpSnoopStatusVO
+	// Deprecated
+	GetDhcpSnoopStatusExecute(r DhcpSnoopingAPIGetDhcpSnoopStatusRequest) (*OperationResponseDhcpSnoopStatusVO, *http.Response, error)
+
+	/*
+	GetDhcpSnoopStatusNew Get DHCP snoop status
+
+	Get DHCP snoop status<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return DhcpSnoopingAPIGetDhcpSnoopStatusNewRequest
+	*/
+	GetDhcpSnoopStatusNew(ctx context.Context, omadacId string, siteId string) DhcpSnoopingAPIGetDhcpSnoopStatusNewRequest
+
+	// GetDhcpSnoopStatusNewExecute executes the request
+	//  @return OperationResponseDhcpSnoopStatusVO
+	GetDhcpSnoopStatusNewExecute(r DhcpSnoopingAPIGetDhcpSnoopStatusNewRequest) (*OperationResponseDhcpSnoopStatusVO, *http.Response, error)
+
+	/*
+	GetDhcpSnoops Get DHCP snoop list
+
+	Get DHCP snoop list<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return DhcpSnoopingAPIGetDhcpSnoopsRequest
+	*/
+	GetDhcpSnoops(ctx context.Context, omadacId string, siteId string) DhcpSnoopingAPIGetDhcpSnoopsRequest
+
+	// GetDhcpSnoopsExecute executes the request
+	//  @return OperationResponseGridVODhcpSnoopVO
+	GetDhcpSnoopsExecute(r DhcpSnoopingAPIGetDhcpSnoopsRequest) (*OperationResponseGridVODhcpSnoopVO, *http.Response, error)
+
+	/*
+	GetGridDhcpSnoops Get dhcp snoop list
+
+	Get dhcp snoop list
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId
+	@param siteId
+	@return DhcpSnoopingAPIGetGridDhcpSnoopsRequest
+
+	Deprecated
+	*/
+	GetGridDhcpSnoops(ctx context.Context, omadacId string, siteId string) DhcpSnoopingAPIGetGridDhcpSnoopsRequest
+
+	// GetGridDhcpSnoopsExecute executes the request
+	//  @return OperationResponse
+	// Deprecated
+	GetGridDhcpSnoopsExecute(r DhcpSnoopingAPIGetGridDhcpSnoopsRequest) (*OperationResponse, *http.Response, error)
+
+	/*
+	ModifyDhcpSnoop Modify a dhcp snoop
+
+	Modify a dhcp snoop
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId
+	@param siteId siteId
+	@param dhcpSnoopId dhcpSnoopId
 	@return DhcpSnoopingAPIModifyDhcpSnoopRequest
+
+	Deprecated
 	*/
 	ModifyDhcpSnoop(ctx context.Context, omadacId string, siteId string, dhcpSnoopId string) DhcpSnoopingAPIModifyDhcpSnoopRequest
 
 	// ModifyDhcpSnoopExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	ModifyDhcpSnoopExecute(r DhcpSnoopingAPIModifyDhcpSnoopRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	ModifyDhcpSnoopStatus Modify dhcp snoop status
 
-	Modify a dhcp snoop status<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Modify a dhcp snoop status
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param omadacId Omada ID
-	@param siteId Site ID
+	@param omadacId
+	@param siteId siteId
 	@return DhcpSnoopingAPIModifyDhcpSnoopStatusRequest
+
+	Deprecated
 	*/
 	ModifyDhcpSnoopStatus(ctx context.Context, omadacId string, siteId string) DhcpSnoopingAPIModifyDhcpSnoopStatusRequest
 
 	// ModifyDhcpSnoopStatusExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	ModifyDhcpSnoopStatusExecute(r DhcpSnoopingAPIModifyDhcpSnoopStatusRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	ModifyDhcpSnoopStatusNew Modify DHCP snoop status
+
+	Modify a DHCP snoop status<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return DhcpSnoopingAPIModifyDhcpSnoopStatusNewRequest
+	*/
+	ModifyDhcpSnoopStatusNew(ctx context.Context, omadacId string, siteId string) DhcpSnoopingAPIModifyDhcpSnoopStatusNewRequest
+
+	// ModifyDhcpSnoopStatusNewExecute executes the request
+	//  @return OperationResponseWithoutResult
+	ModifyDhcpSnoopStatusNewExecute(r DhcpSnoopingAPIModifyDhcpSnoopStatusNewRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	ModifyDhcpSnoops Modify a DHCP snoop
+
+	Modify a DHCP snoop<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-39820  -  The DHCP Snooping entry does not exist.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param dhcpSnoopId dhcpSnoopId
+	@return DhcpSnoopingAPIModifyDhcpSnoopsRequest
+	*/
+	ModifyDhcpSnoops(ctx context.Context, omadacId string, siteId string, dhcpSnoopId string) DhcpSnoopingAPIModifyDhcpSnoopsRequest
+
+	// ModifyDhcpSnoopsExecute executes the request
+	//  @return OperationResponseWithoutResult
+	ModifyDhcpSnoopsExecute(r DhcpSnoopingAPIModifyDhcpSnoopsRequest) (*OperationResponseWithoutResult, *http.Response, error)
 }
 
 // DhcpSnoopingAPIService DhcpSnoopingAPI service
@@ -160,12 +279,14 @@ func (r DhcpSnoopingAPICreateDhcpSnoopsRequest) Execute() (*ResponseIdVO, *http.
 /*
 CreateDhcpSnoops Create new dhcp snoops
 
-Create new dhcp snoops<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Create new dhcp snoops
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param omadacId Omada ID
- @param siteId Site ID
+ @param omadacId
+ @param siteId siteId
  @return DhcpSnoopingAPICreateDhcpSnoopsRequest
+
+Deprecated
 */
 func (a *DhcpSnoopingAPIService) CreateDhcpSnoops(ctx context.Context, omadacId string, siteId string) DhcpSnoopingAPICreateDhcpSnoopsRequest {
 	return DhcpSnoopingAPICreateDhcpSnoopsRequest{
@@ -178,6 +299,7 @@ func (a *DhcpSnoopingAPIService) CreateDhcpSnoops(ctx context.Context, omadacId 
 
 // Execute executes the request
 //  @return ResponseIdVO
+// Deprecated
 func (a *DhcpSnoopingAPIService) CreateDhcpSnoopsExecute(r DhcpSnoopingAPICreateDhcpSnoopsRequest) (*ResponseIdVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -272,6 +394,138 @@ func (a *DhcpSnoopingAPIService) CreateDhcpSnoopsExecute(r DhcpSnoopingAPICreate
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type DhcpSnoopingAPICreateDhcpSnoopsDhcpSnoopRequest struct {
+	ctx context.Context
+	ApiService DhcpSnoopingAPI
+	omadacId string
+	siteId string
+	createDhcpSnoopOpenApiVO *CreateDhcpSnoopOpenApiVO
+}
+
+func (r DhcpSnoopingAPICreateDhcpSnoopsDhcpSnoopRequest) CreateDhcpSnoopOpenApiVO(createDhcpSnoopOpenApiVO CreateDhcpSnoopOpenApiVO) DhcpSnoopingAPICreateDhcpSnoopsDhcpSnoopRequest {
+	r.createDhcpSnoopOpenApiVO = &createDhcpSnoopOpenApiVO
+	return r
+}
+
+func (r DhcpSnoopingAPICreateDhcpSnoopsDhcpSnoopRequest) Execute() (*OperationResponseListResponseIdVO, *http.Response, error) {
+	return r.ApiService.CreateDhcpSnoopsDhcpSnoopExecute(r)
+}
+
+/*
+CreateDhcpSnoopsDhcpSnoop Create new DHCP snoops
+
+Create new DHCP snoops. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return DhcpSnoopingAPICreateDhcpSnoopsDhcpSnoopRequest
+*/
+func (a *DhcpSnoopingAPIService) CreateDhcpSnoopsDhcpSnoop(ctx context.Context, omadacId string, siteId string) DhcpSnoopingAPICreateDhcpSnoopsDhcpSnoopRequest {
+	return DhcpSnoopingAPICreateDhcpSnoopsDhcpSnoopRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseListResponseIdVO
+func (a *DhcpSnoopingAPIService) CreateDhcpSnoopsDhcpSnoopExecute(r DhcpSnoopingAPICreateDhcpSnoopsDhcpSnoopRequest) (*OperationResponseListResponseIdVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseListResponseIdVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DhcpSnoopingAPIService.CreateDhcpSnoopsDhcpSnoop")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/dhcp-snoops"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.createDhcpSnoopOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("createDhcpSnoopOpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.createDhcpSnoopOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type DhcpSnoopingAPIDeleteDhcpSnoopRequest struct {
 	ctx context.Context
 	ApiService DhcpSnoopingAPI
@@ -287,13 +541,15 @@ func (r DhcpSnoopingAPIDeleteDhcpSnoopRequest) Execute() (*OperationResponseWith
 /*
 DeleteDhcpSnoop Delete an existing dhcp snoop
 
-Delete an existing dhcp snoop<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39820  -  The DHCP Snooping entry does not exist.
+Delete an existing dhcp snoop
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param omadacId Omada ID
- @param siteId Site ID
+ @param omadacId
+ @param siteId siteId
  @param dhcpSnoopId dhcpSnoopId
  @return DhcpSnoopingAPIDeleteDhcpSnoopRequest
+
+Deprecated
 */
 func (a *DhcpSnoopingAPIService) DeleteDhcpSnoop(ctx context.Context, omadacId string, siteId string, dhcpSnoopId string) DhcpSnoopingAPIDeleteDhcpSnoopRequest {
 	return DhcpSnoopingAPIDeleteDhcpSnoopRequest{
@@ -307,6 +563,7 @@ func (a *DhcpSnoopingAPIService) DeleteDhcpSnoop(ctx context.Context, omadacId s
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *DhcpSnoopingAPIService) DeleteDhcpSnoopExecute(r DhcpSnoopingAPIDeleteDhcpSnoopRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
@@ -321,6 +578,131 @@ func (a *DhcpSnoopingAPIService) DeleteDhcpSnoopExecute(r DhcpSnoopingAPIDeleteD
 	}
 
 	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/dhcpSnoops/{dhcpSnoopId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"dhcpSnoopId"+"}", url.PathEscape(parameterValueToString(r.dhcpSnoopId, "dhcpSnoopId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type DhcpSnoopingAPIDeleteDhcpSnoopsRequest struct {
+	ctx context.Context
+	ApiService DhcpSnoopingAPI
+	omadacId string
+	siteId string
+	dhcpSnoopId string
+}
+
+func (r DhcpSnoopingAPIDeleteDhcpSnoopsRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.DeleteDhcpSnoopsExecute(r)
+}
+
+/*
+DeleteDhcpSnoops Delete an existing DHCP snoop
+
+Delete an existing DHCP snoop<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-39820  -  The DHCP Snooping entry does not exist.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param dhcpSnoopId dhcpSnoopId
+ @return DhcpSnoopingAPIDeleteDhcpSnoopsRequest
+*/
+func (a *DhcpSnoopingAPIService) DeleteDhcpSnoops(ctx context.Context, omadacId string, siteId string, dhcpSnoopId string) DhcpSnoopingAPIDeleteDhcpSnoopsRequest {
+	return DhcpSnoopingAPIDeleteDhcpSnoopsRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		dhcpSnoopId: dhcpSnoopId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *DhcpSnoopingAPIService) DeleteDhcpSnoopsExecute(r DhcpSnoopingAPIDeleteDhcpSnoopsRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodDelete
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DhcpSnoopingAPIService.DeleteDhcpSnoops")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/dhcp-snoops/{dhcpSnoopId}"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"dhcpSnoopId"+"}", url.PathEscape(parameterValueToString(r.dhcpSnoopId, "dhcpSnoopId")), -1)
@@ -417,12 +799,14 @@ func (r DhcpSnoopingAPIGetDhcpSnoopImpbsRequest) Execute() (*OperationResponse, 
 /*
 GetDhcpSnoopImpbs Get the impbs with given omadacid, siteid and mac and stackId.
 
-Get the impbs with given omadacid, siteid and mac and stackId.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get the impbs with given omadacid, siteid and mac and stackId. This API has no replacement and is scheduled for removal on the specified date.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param omadacId Omada ID
- @param siteId Site ID
+ @param omadacId
+ @param siteId siteId
  @return DhcpSnoopingAPIGetDhcpSnoopImpbsRequest
+
+Deprecated
 */
 func (a *DhcpSnoopingAPIService) GetDhcpSnoopImpbs(ctx context.Context, omadacId string, siteId string) DhcpSnoopingAPIGetDhcpSnoopImpbsRequest {
 	return DhcpSnoopingAPIGetDhcpSnoopImpbsRequest{
@@ -435,6 +819,7 @@ func (a *DhcpSnoopingAPIService) GetDhcpSnoopImpbs(ctx context.Context, omadacId
 
 // Execute executes the request
 //  @return OperationResponse
+// Deprecated
 func (a *DhcpSnoopingAPIService) GetDhcpSnoopImpbsExecute(r DhcpSnoopingAPIGetDhcpSnoopImpbsRequest) (*OperationResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -536,19 +921,21 @@ type DhcpSnoopingAPIGetDhcpSnoopStatusRequest struct {
 	siteId string
 }
 
-func (r DhcpSnoopingAPIGetDhcpSnoopStatusRequest) Execute() (*OperationResponse, *http.Response, error) {
+func (r DhcpSnoopingAPIGetDhcpSnoopStatusRequest) Execute() (*OperationResponseDhcpSnoopStatusVO, *http.Response, error) {
 	return r.ApiService.GetDhcpSnoopStatusExecute(r)
 }
 
 /*
 GetDhcpSnoopStatus Get dhcp snoop status
 
-Get dhcp snoop status<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get dhcp snoop status
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param omadacId Omada ID
- @param siteId Site ID
+ @param omadacId
+ @param siteId siteId
  @return DhcpSnoopingAPIGetDhcpSnoopStatusRequest
+
+Deprecated
 */
 func (a *DhcpSnoopingAPIService) GetDhcpSnoopStatus(ctx context.Context, omadacId string, siteId string) DhcpSnoopingAPIGetDhcpSnoopStatusRequest {
 	return DhcpSnoopingAPIGetDhcpSnoopStatusRequest{
@@ -560,13 +947,14 @@ func (a *DhcpSnoopingAPIService) GetDhcpSnoopStatus(ctx context.Context, omadacI
 }
 
 // Execute executes the request
-//  @return OperationResponse
-func (a *DhcpSnoopingAPIService) GetDhcpSnoopStatusExecute(r DhcpSnoopingAPIGetDhcpSnoopStatusRequest) (*OperationResponse, *http.Response, error) {
+//  @return OperationResponseDhcpSnoopStatusVO
+// Deprecated
+func (a *DhcpSnoopingAPIService) GetDhcpSnoopStatusExecute(r DhcpSnoopingAPIGetDhcpSnoopStatusRequest) (*OperationResponseDhcpSnoopStatusVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponse
+		localVarReturnValue  *OperationResponseDhcpSnoopStatusVO
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DhcpSnoopingAPIService.GetDhcpSnoopStatus")
@@ -650,22 +1038,292 @@ func (a *DhcpSnoopingAPIService) GetDhcpSnoopStatusExecute(r DhcpSnoopingAPIGetD
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type DhcpSnoopingAPIGetGridDhcpSnoopsRequest struct {
+type DhcpSnoopingAPIGetDhcpSnoopStatusNewRequest struct {
 	ctx context.Context
 	ApiService DhcpSnoopingAPI
-	page *int32
-	pageSize *int32
 	omadacId string
 	siteId string
 }
 
-// Start page number. Start from 1.
+func (r DhcpSnoopingAPIGetDhcpSnoopStatusNewRequest) Execute() (*OperationResponseDhcpSnoopStatusVO, *http.Response, error) {
+	return r.ApiService.GetDhcpSnoopStatusNewExecute(r)
+}
+
+/*
+GetDhcpSnoopStatusNew Get DHCP snoop status
+
+Get DHCP snoop status<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return DhcpSnoopingAPIGetDhcpSnoopStatusNewRequest
+*/
+func (a *DhcpSnoopingAPIService) GetDhcpSnoopStatusNew(ctx context.Context, omadacId string, siteId string) DhcpSnoopingAPIGetDhcpSnoopStatusNewRequest {
+	return DhcpSnoopingAPIGetDhcpSnoopStatusNewRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseDhcpSnoopStatusVO
+func (a *DhcpSnoopingAPIService) GetDhcpSnoopStatusNewExecute(r DhcpSnoopingAPIGetDhcpSnoopStatusNewRequest) (*OperationResponseDhcpSnoopStatusVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseDhcpSnoopStatusVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DhcpSnoopingAPIService.GetDhcpSnoopStatusNew")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/dhcp-snoops/status"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type DhcpSnoopingAPIGetDhcpSnoopsRequest struct {
+	ctx context.Context
+	ApiService DhcpSnoopingAPI
+	omadacId string
+	siteId string
+	page *int32
+	pageSize *int32
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r DhcpSnoopingAPIGetDhcpSnoopsRequest) Page(page int32) DhcpSnoopingAPIGetDhcpSnoopsRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
+func (r DhcpSnoopingAPIGetDhcpSnoopsRequest) PageSize(pageSize int32) DhcpSnoopingAPIGetDhcpSnoopsRequest {
+	r.pageSize = &pageSize
+	return r
+}
+
+func (r DhcpSnoopingAPIGetDhcpSnoopsRequest) Execute() (*OperationResponseGridVODhcpSnoopVO, *http.Response, error) {
+	return r.ApiService.GetDhcpSnoopsExecute(r)
+}
+
+/*
+GetDhcpSnoops Get DHCP snoop list
+
+Get DHCP snoop list<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return DhcpSnoopingAPIGetDhcpSnoopsRequest
+*/
+func (a *DhcpSnoopingAPIService) GetDhcpSnoops(ctx context.Context, omadacId string, siteId string) DhcpSnoopingAPIGetDhcpSnoopsRequest {
+	return DhcpSnoopingAPIGetDhcpSnoopsRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseGridVODhcpSnoopVO
+func (a *DhcpSnoopingAPIService) GetDhcpSnoopsExecute(r DhcpSnoopingAPIGetDhcpSnoopsRequest) (*OperationResponseGridVODhcpSnoopVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseGridVODhcpSnoopVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DhcpSnoopingAPIService.GetDhcpSnoops")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/dhcp-snoops"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type DhcpSnoopingAPIGetGridDhcpSnoopsRequest struct {
+	ctx context.Context
+	ApiService DhcpSnoopingAPI
+	omadacId string
+	siteId string
+	page *int32
+	pageSize *int32
+}
+
+// Start page number. Start from 1. Defaults to 1.
 func (r DhcpSnoopingAPIGetGridDhcpSnoopsRequest) Page(page int32) DhcpSnoopingAPIGetGridDhcpSnoopsRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r DhcpSnoopingAPIGetGridDhcpSnoopsRequest) PageSize(pageSize int32) DhcpSnoopingAPIGetGridDhcpSnoopsRequest {
 	r.pageSize = &pageSize
 	return r
@@ -678,12 +1336,14 @@ func (r DhcpSnoopingAPIGetGridDhcpSnoopsRequest) Execute() (*OperationResponse, 
 /*
 GetGridDhcpSnoops Get dhcp snoop list
 
-Get dhcp snoop list<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get dhcp snoop list
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param omadacId Omada ID
- @param siteId Site ID
+ @param omadacId
+ @param siteId
  @return DhcpSnoopingAPIGetGridDhcpSnoopsRequest
+
+Deprecated
 */
 func (a *DhcpSnoopingAPIService) GetGridDhcpSnoops(ctx context.Context, omadacId string, siteId string) DhcpSnoopingAPIGetGridDhcpSnoopsRequest {
 	return DhcpSnoopingAPIGetGridDhcpSnoopsRequest{
@@ -696,6 +1356,7 @@ func (a *DhcpSnoopingAPIService) GetGridDhcpSnoops(ctx context.Context, omadacId
 
 // Execute executes the request
 //  @return OperationResponse
+// Deprecated
 func (a *DhcpSnoopingAPIService) GetGridDhcpSnoopsExecute(r DhcpSnoopingAPIGetGridDhcpSnoopsRequest) (*OperationResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -716,15 +1377,21 @@ func (a *DhcpSnoopingAPIService) GetGridDhcpSnoopsExecute(r DhcpSnoopingAPIGetGr
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -814,13 +1481,15 @@ func (r DhcpSnoopingAPIModifyDhcpSnoopRequest) Execute() (*OperationResponseWith
 /*
 ModifyDhcpSnoop Modify a dhcp snoop
 
-Modify a dhcp snoop<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39820  -  The DHCP Snooping entry does not exist.
+Modify a dhcp snoop
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param omadacId Omada ID
- @param siteId Site ID
+ @param omadacId
+ @param siteId siteId
  @param dhcpSnoopId dhcpSnoopId
  @return DhcpSnoopingAPIModifyDhcpSnoopRequest
+
+Deprecated
 */
 func (a *DhcpSnoopingAPIService) ModifyDhcpSnoop(ctx context.Context, omadacId string, siteId string, dhcpSnoopId string) DhcpSnoopingAPIModifyDhcpSnoopRequest {
 	return DhcpSnoopingAPIModifyDhcpSnoopRequest{
@@ -834,6 +1503,7 @@ func (a *DhcpSnoopingAPIService) ModifyDhcpSnoop(ctx context.Context, omadacId s
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *DhcpSnoopingAPIService) ModifyDhcpSnoopExecute(r DhcpSnoopingAPIModifyDhcpSnoopRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPatch
@@ -949,12 +1619,14 @@ func (r DhcpSnoopingAPIModifyDhcpSnoopStatusRequest) Execute() (*OperationRespon
 /*
 ModifyDhcpSnoopStatus Modify dhcp snoop status
 
-Modify a dhcp snoop status<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Modify a dhcp snoop status
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param omadacId Omada ID
- @param siteId Site ID
+ @param omadacId
+ @param siteId siteId
  @return DhcpSnoopingAPIModifyDhcpSnoopStatusRequest
+
+Deprecated
 */
 func (a *DhcpSnoopingAPIService) ModifyDhcpSnoopStatus(ctx context.Context, omadacId string, siteId string) DhcpSnoopingAPIModifyDhcpSnoopStatusRequest {
 	return DhcpSnoopingAPIModifyDhcpSnoopStatusRequest{
@@ -967,6 +1639,7 @@ func (a *DhcpSnoopingAPIService) ModifyDhcpSnoopStatus(ctx context.Context, omad
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *DhcpSnoopingAPIService) ModifyDhcpSnoopStatusExecute(r DhcpSnoopingAPIModifyDhcpSnoopStatusRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPatch
@@ -1010,6 +1683,274 @@ func (a *DhcpSnoopingAPIService) ModifyDhcpSnoopStatusExecute(r DhcpSnoopingAPIM
 	}
 	// body params
 	localVarPostBody = r.dhcpSnoopStatusVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type DhcpSnoopingAPIModifyDhcpSnoopStatusNewRequest struct {
+	ctx context.Context
+	ApiService DhcpSnoopingAPI
+	omadacId string
+	siteId string
+	dhcpSnoopStatusVO *DhcpSnoopStatusVO
+}
+
+func (r DhcpSnoopingAPIModifyDhcpSnoopStatusNewRequest) DhcpSnoopStatusVO(dhcpSnoopStatusVO DhcpSnoopStatusVO) DhcpSnoopingAPIModifyDhcpSnoopStatusNewRequest {
+	r.dhcpSnoopStatusVO = &dhcpSnoopStatusVO
+	return r
+}
+
+func (r DhcpSnoopingAPIModifyDhcpSnoopStatusNewRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.ModifyDhcpSnoopStatusNewExecute(r)
+}
+
+/*
+ModifyDhcpSnoopStatusNew Modify DHCP snoop status
+
+Modify a DHCP snoop status<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return DhcpSnoopingAPIModifyDhcpSnoopStatusNewRequest
+*/
+func (a *DhcpSnoopingAPIService) ModifyDhcpSnoopStatusNew(ctx context.Context, omadacId string, siteId string) DhcpSnoopingAPIModifyDhcpSnoopStatusNewRequest {
+	return DhcpSnoopingAPIModifyDhcpSnoopStatusNewRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *DhcpSnoopingAPIService) ModifyDhcpSnoopStatusNewExecute(r DhcpSnoopingAPIModifyDhcpSnoopStatusNewRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPatch
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DhcpSnoopingAPIService.ModifyDhcpSnoopStatusNew")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/dhcp-snoops/status"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.dhcpSnoopStatusVO == nil {
+		return localVarReturnValue, nil, reportError("dhcpSnoopStatusVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.dhcpSnoopStatusVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type DhcpSnoopingAPIModifyDhcpSnoopsRequest struct {
+	ctx context.Context
+	ApiService DhcpSnoopingAPI
+	omadacId string
+	siteId string
+	dhcpSnoopId string
+	modifyDhcpSnoopOpenApiVO *ModifyDhcpSnoopOpenApiVO
+}
+
+func (r DhcpSnoopingAPIModifyDhcpSnoopsRequest) ModifyDhcpSnoopOpenApiVO(modifyDhcpSnoopOpenApiVO ModifyDhcpSnoopOpenApiVO) DhcpSnoopingAPIModifyDhcpSnoopsRequest {
+	r.modifyDhcpSnoopOpenApiVO = &modifyDhcpSnoopOpenApiVO
+	return r
+}
+
+func (r DhcpSnoopingAPIModifyDhcpSnoopsRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.ModifyDhcpSnoopsExecute(r)
+}
+
+/*
+ModifyDhcpSnoops Modify a DHCP snoop
+
+Modify a DHCP snoop<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-39820  -  The DHCP Snooping entry does not exist.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param dhcpSnoopId dhcpSnoopId
+ @return DhcpSnoopingAPIModifyDhcpSnoopsRequest
+*/
+func (a *DhcpSnoopingAPIService) ModifyDhcpSnoops(ctx context.Context, omadacId string, siteId string, dhcpSnoopId string) DhcpSnoopingAPIModifyDhcpSnoopsRequest {
+	return DhcpSnoopingAPIModifyDhcpSnoopsRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		dhcpSnoopId: dhcpSnoopId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *DhcpSnoopingAPIService) ModifyDhcpSnoopsExecute(r DhcpSnoopingAPIModifyDhcpSnoopsRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPatch
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DhcpSnoopingAPIService.ModifyDhcpSnoops")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/dhcp-snoops/{dhcpSnoopId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"dhcpSnoopId"+"}", url.PathEscape(parameterValueToString(r.dhcpSnoopId, "dhcpSnoopId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.modifyDhcpSnoopOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("modifyDhcpSnoopOpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.modifyDhcpSnoopOpenApiVO
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {

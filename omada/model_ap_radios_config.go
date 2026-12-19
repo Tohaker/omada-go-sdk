@@ -19,10 +19,15 @@ var _ MappedNullable = &ApRadiosConfig{}
 
 // ApRadiosConfig struct for ApRadiosConfig
 type ApRadiosConfig struct {
+	// Radio setting 2g
 	RadioSetting2g *ApRadioSetting `json:"radioSetting2g,omitempty"`
+	// Radio setting 5g
 	RadioSetting5g *ApRadioSetting `json:"radioSetting5g,omitempty"`
+	// Radio setting 5g1
 	RadioSetting5g1 *ApRadioSetting `json:"radioSetting5g1,omitempty"`
+	// Radio setting 5g2
 	RadioSetting5g2 *ApRadioSetting `json:"radioSetting5g2,omitempty"`
+	// Radio setting 6g
 	RadioSetting6g *ApRadioSetting `json:"radioSetting6g,omitempty"`
 }
 

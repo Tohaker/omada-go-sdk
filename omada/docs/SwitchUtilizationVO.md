@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**TopSwitchCpu** | Pointer to [**[]TopModelBaseVO**](TopModelBaseVO.md) |  | [optional] 
-**TopSwitchMemory** | Pointer to [**[]TopModelBaseVO**](TopModelBaseVO.md) |  | [optional] 
+**TopSwitchCpu** | Pointer to [**[]TopModelBaseVO**](TopModelBaseVO.md) | Top switches by CPU utilization | [optional] 
+**TopSwitchMemory** | Pointer to [**[]TopModelBaseVO**](TopModelBaseVO.md) | Top switches by memory utilization | [optional] 
 
 ## Methods
 

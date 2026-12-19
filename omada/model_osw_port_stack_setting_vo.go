@@ -17,12 +17,16 @@ import (
 // checks if the OswPortStackSettingVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswPortStackSettingVO{}
 
-// OswPortStackSettingVO Port Stack Setting
+// OswPortStackSettingVO struct for OswPortStackSettingVO
 type OswPortStackSettingVO struct {
+	// Stack ID
+	Id *string `json:"id,omitempty"`
+	// Basic configuration of the LAG
 	LagSetting *OswStackLagVO `json:"lagSetting,omitempty"`
 	// Mirrored Standard Ports
 	MirroredPorts []OswStandPortVO `json:"mirroredPorts,omitempty"`
-	// Stack ID
+	// Stack ID. The field will be removed in a future release; use id instead.
+	// Deprecated
 	StackId *string `json:"stackId,omitempty"`
 }
 
@@ -41,6 +45,38 @@ func NewOswPortStackSettingVO() *OswPortStackSettingVO {
 func NewOswPortStackSettingVOWithDefaults() *OswPortStackSettingVO {
 	this := OswPortStackSettingVO{}
 	return &this
+}
+
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *OswPortStackSettingVO) GetId() string {
+	if o == nil || IsNil(o.Id) {
+		var ret string
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswPortStackSettingVO) GetIdOk() (*string, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *OswPortStackSettingVO) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given string and assigns it to the Id field.
+func (o *OswPortStackSettingVO) SetId(v string) {
+	o.Id = &v
 }
 
 // GetLagSetting returns the LagSetting field value if set, zero value otherwise.
@@ -108,6 +144,7 @@ func (o *OswPortStackSettingVO) SetMirroredPorts(v []OswStandPortVO) {
 }
 
 // GetStackId returns the StackId field value if set, zero value otherwise.
+// Deprecated
 func (o *OswPortStackSettingVO) GetStackId() string {
 	if o == nil || IsNil(o.StackId) {
 		var ret string
@@ -118,6 +155,7 @@ func (o *OswPortStackSettingVO) GetStackId() string {
 
 // GetStackIdOk returns a tuple with the StackId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *OswPortStackSettingVO) GetStackIdOk() (*string, bool) {
 	if o == nil || IsNil(o.StackId) {
 		return nil, false
@@ -135,6 +173,7 @@ func (o *OswPortStackSettingVO) HasStackId() bool {
 }
 
 // SetStackId gets a reference to the given string and assigns it to the StackId field.
+// Deprecated
 func (o *OswPortStackSettingVO) SetStackId(v string) {
 	o.StackId = &v
 }
@@ -149,6 +188,9 @@ func (o OswPortStackSettingVO) MarshalJSON() ([]byte, error) {
 
 func (o OswPortStackSettingVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
+	}
 	if !IsNil(o.LagSetting) {
 		toSerialize["lagSetting"] = o.LagSetting
 	}

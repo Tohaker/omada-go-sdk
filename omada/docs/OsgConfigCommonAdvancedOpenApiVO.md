@@ -4,11 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**EchoServer** | Pointer to **string** |  | [optional] 
-**HwOffloadEnable** | Pointer to **bool** |  | [optional] 
+**EchoServer** | Pointer to **string** | Echo server domain name or IP address. | [optional] 
+**HwOffloadEnable** | Pointer to **bool** | Enable or disable hardware offload. | [optional] 
 **LldpEnable** | Pointer to **bool** | Deprecated, filed lldpSetting is recommended | [optional] 
-**LldpSetting** | Pointer to **int32** |  | [optional] 
-**PoeSettings** | Pointer to [**[]OsgPortPoeVO**](OsgPortPoeVO.md) |  | [optional] 
+**LldpSetting** | Pointer to **int32** | LLDP setting should be a value as follows: 0: Off; 1: On; 2: Follow the site setting. | [optional] 
+**PoeSettings** | Pointer to [**[]OsgPortPoeVO**](OsgPortPoeVO.md) | Port PoE setting list. | [optional] 
 
 ## Methods
 

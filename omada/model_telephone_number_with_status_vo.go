@@ -17,18 +17,31 @@ import (
 // checks if the TelephoneNumberWithStatusVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &TelephoneNumberWithStatusVO{}
 
-// TelephoneNumberWithStatusVO The list of registration result.
+// TelephoneNumberWithStatusVO struct for TelephoneNumberWithStatusVO
 type TelephoneNumberWithStatusVO struct {
+	// Device MAC address.
 	DeviceMac *string `json:"deviceMac,omitempty"`
+	// Gateway feature description.
 	FeatureDescription []FeatureInfoVO `json:"featureDescription,omitempty"`
+	// Phone number Id
+	Id *string `json:"id,omitempty"`
+	// Telephone number.
 	Number *string `json:"number,omitempty"`
+	// Telephone number password.
 	Password *string `json:"password,omitempty"`
+	// Phone number Id. kept for backward compatibility and equivalent to id. This field will be removed in a future release; use id instead.
 	PhoneNumberId *string `json:"phoneNumberId,omitempty"`
+	// Port to which the telephone number belongs. Gateway only.
 	Port *int32 `json:"port,omitempty"`
+	// Telephone number prefix.
 	Prefix *string `json:"prefix,omitempty"`
+	// Provider profile ID.
 	ProfileId *string `json:"profileId,omitempty"`
+	// Provider profile name.
 	ProfileName *string `json:"profileName,omitempty"`
+	// Telephone number registration status. 0: unregistered, 1: registered, 2: registering, 3: unknown.
 	Status *int32 `json:"status,omitempty"`
+	// Telephone number username.
 	Username *string `json:"username,omitempty"`
 }
 
@@ -111,6 +124,38 @@ func (o *TelephoneNumberWithStatusVO) HasFeatureDescription() bool {
 // SetFeatureDescription gets a reference to the given []FeatureInfoVO and assigns it to the FeatureDescription field.
 func (o *TelephoneNumberWithStatusVO) SetFeatureDescription(v []FeatureInfoVO) {
 	o.FeatureDescription = v
+}
+
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *TelephoneNumberWithStatusVO) GetId() string {
+	if o == nil || IsNil(o.Id) {
+		var ret string
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *TelephoneNumberWithStatusVO) GetIdOk() (*string, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *TelephoneNumberWithStatusVO) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given string and assigns it to the Id field.
+func (o *TelephoneNumberWithStatusVO) SetId(v string) {
+	o.Id = &v
 }
 
 // GetNumber returns the Number field value if set, zero value otherwise.
@@ -416,6 +461,9 @@ func (o TelephoneNumberWithStatusVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.FeatureDescription) {
 		toSerialize["featureDescription"] = o.FeatureDescription
+	}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
 	}
 	if !IsNil(o.Number) {
 		toSerialize["number"] = o.Number

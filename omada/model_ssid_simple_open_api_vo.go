@@ -17,7 +17,7 @@ import (
 // checks if the SsidSimpleOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SsidSimpleOpenApiVO{}
 
-// SsidSimpleOpenApiVO SSID list with MAC-Based authentication configured
+// SsidSimpleOpenApiVO struct for SsidSimpleOpenApiVO
 type SsidSimpleOpenApiVO struct {
 	// ID of SSID
 	Id *string `json:"id,omitempty"`

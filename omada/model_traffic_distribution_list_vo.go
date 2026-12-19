@@ -17,7 +17,7 @@ import (
 // checks if the TrafficDistributionListVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &TrafficDistributionListVO{}
 
-// TrafficDistributionListVO traffic data point
+// TrafficDistributionListVO struct for TrafficDistributionListVO
 type TrafficDistributionListVO struct {
 	// time
 	Time *int64 `json:"time,omitempty"`

@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | Pointer to **int32** |  | [optional] 
-**Pg** | Pointer to **bool** |  | [optional] 
-**Su** | Pointer to **bool** |  | [optional] 
+**Id** | Pointer to **int32** | Redundant power supply identifier. | [optional] 
+**Pg** | Pointer to **bool** | Redundant power supply plugged-in status. | [optional] 
+**Su** | Pointer to **bool** | Redundant power supply operating status. | [optional] 
 
 ## Methods
 

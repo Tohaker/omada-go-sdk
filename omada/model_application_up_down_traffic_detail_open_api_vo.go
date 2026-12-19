@@ -17,9 +17,10 @@ import (
 // checks if the ApplicationUpDownTrafficDetailOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ApplicationUpDownTrafficDetailOpenApiVO{}
 
-// ApplicationUpDownTrafficDetailOpenApiVO Application uplink and downlink traffic data.
+// ApplicationUpDownTrafficDetailOpenApiVO struct for ApplicationUpDownTrafficDetailOpenApiVO
 type ApplicationUpDownTrafficDetailOpenApiVO struct {
-	// Application ID.
+	// The id of the application. This field will be removed in a future release; use id instead.
+	// Deprecated
 	ApplicationId *int32 `json:"applicationId,omitempty"`
 	// Application name, such as: Microsoft Bing, Baidu and Microsoft Services.
 	ApplicationName *string `json:"applicationName,omitempty"`
@@ -27,6 +28,8 @@ type ApplicationUpDownTrafficDetailOpenApiVO struct {
 	Down *int64 `json:"down,omitempty"`
 	// Number of downstream packets
 	DownPacket *int64 `json:"downPacket,omitempty"`
+	// The id of the application, unified primary ID.
+	Id *int32 `json:"id,omitempty"`
 	// Up traffic.
 	Up *int64 `json:"up,omitempty"`
 	// Number of upstream packets
@@ -51,6 +54,7 @@ func NewApplicationUpDownTrafficDetailOpenApiVOWithDefaults() *ApplicationUpDown
 }
 
 // GetApplicationId returns the ApplicationId field value if set, zero value otherwise.
+// Deprecated
 func (o *ApplicationUpDownTrafficDetailOpenApiVO) GetApplicationId() int32 {
 	if o == nil || IsNil(o.ApplicationId) {
 		var ret int32
@@ -61,6 +65,7 @@ func (o *ApplicationUpDownTrafficDetailOpenApiVO) GetApplicationId() int32 {
 
 // GetApplicationIdOk returns a tuple with the ApplicationId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *ApplicationUpDownTrafficDetailOpenApiVO) GetApplicationIdOk() (*int32, bool) {
 	if o == nil || IsNil(o.ApplicationId) {
 		return nil, false
@@ -78,6 +83,7 @@ func (o *ApplicationUpDownTrafficDetailOpenApiVO) HasApplicationId() bool {
 }
 
 // SetApplicationId gets a reference to the given int32 and assigns it to the ApplicationId field.
+// Deprecated
 func (o *ApplicationUpDownTrafficDetailOpenApiVO) SetApplicationId(v int32) {
 	o.ApplicationId = &v
 }
@@ -178,6 +184,38 @@ func (o *ApplicationUpDownTrafficDetailOpenApiVO) SetDownPacket(v int64) {
 	o.DownPacket = &v
 }
 
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *ApplicationUpDownTrafficDetailOpenApiVO) GetId() int32 {
+	if o == nil || IsNil(o.Id) {
+		var ret int32
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ApplicationUpDownTrafficDetailOpenApiVO) GetIdOk() (*int32, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *ApplicationUpDownTrafficDetailOpenApiVO) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given int32 and assigns it to the Id field.
+func (o *ApplicationUpDownTrafficDetailOpenApiVO) SetId(v int32) {
+	o.Id = &v
+}
+
 // GetUp returns the Up field value if set, zero value otherwise.
 func (o *ApplicationUpDownTrafficDetailOpenApiVO) GetUp() int64 {
 	if o == nil || IsNil(o.Up) {
@@ -263,6 +301,9 @@ func (o ApplicationUpDownTrafficDetailOpenApiVO) ToMap() (map[string]interface{}
 	}
 	if !IsNil(o.DownPacket) {
 		toSerialize["downPacket"] = o.DownPacket
+	}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
 	}
 	if !IsNil(o.Up) {
 		toSerialize["up"] = o.Up

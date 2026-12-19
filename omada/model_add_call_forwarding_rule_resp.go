@@ -19,7 +19,9 @@ var _ MappedNullable = &AddCallForwardingRuleResp{}
 
 // AddCallForwardingRuleResp struct for AddCallForwardingRuleResp
 type AddCallForwardingRuleResp struct {
-	// Call Forwarding rule id.
+	// ID of ruleId,unified primary ID
+	Id *string `json:"id,omitempty"`
+	// Call Forwarding rule id. This field will be removed in a future release; use id instead.
 	RuleId *string `json:"ruleId,omitempty"`
 }
 
@@ -38,6 +40,38 @@ func NewAddCallForwardingRuleResp() *AddCallForwardingRuleResp {
 func NewAddCallForwardingRuleRespWithDefaults() *AddCallForwardingRuleResp {
 	this := AddCallForwardingRuleResp{}
 	return &this
+}
+
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *AddCallForwardingRuleResp) GetId() string {
+	if o == nil || IsNil(o.Id) {
+		var ret string
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AddCallForwardingRuleResp) GetIdOk() (*string, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *AddCallForwardingRuleResp) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given string and assigns it to the Id field.
+func (o *AddCallForwardingRuleResp) SetId(v string) {
+	o.Id = &v
 }
 
 // GetRuleId returns the RuleId field value if set, zero value otherwise.
@@ -82,6 +116,9 @@ func (o AddCallForwardingRuleResp) MarshalJSON() ([]byte, error) {
 
 func (o AddCallForwardingRuleResp) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
+	}
 	if !IsNil(o.RuleId) {
 		toSerialize["ruleId"] = o.RuleId
 	}

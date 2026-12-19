@@ -17,7 +17,7 @@ import (
 // checks if the PortBindingVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &PortBindingVO{}
 
-// PortBindingVO Device List
+// PortBindingVO struct for PortBindingVO
 type PortBindingVO struct {
 	// Selected lags.
 	Lags []int32 `json:"lags,omitempty"`

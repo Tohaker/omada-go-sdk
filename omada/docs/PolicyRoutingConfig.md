@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **InterfaceId** | Pointer to **string** | Interface ID | [optional] 
 **InterfaceType** | Pointer to **int32** | InterfaceType should be a value as follows: 0: WAN; 2: L2TP; 3: PPTP; 4: multi-select WAN or VPN or virtual WAN. | [optional] 
 **Name** | **string** | Name, name should contain 1 to 64 characters. | 
-**Protocols** | **[]int32** | For the values of protocols, refer to section 5.5.2 of the Open API Access Guide. | 
+**Protocols** | **[]int32** | For the values of protocols, refer to section 7.5.2 of the OpenAPI Access Guide. | 
 **SourceIds** | **[]string** | Source IDs, which depends on sourceType, for example: if sourceType is network, sourceIds should be LAN network ID. LAN Network can be created using &#39;Create LAN network&#39; interface, and LAN Network ID can be obtained from &#39;Get LAN network list&#39; interface. | 
 **SourceType** | **int32** | SourceType should be a value as follows: 0: Network; 1: IP Group; 2: IP port Group | 
 **Status** | **bool** | Status | 

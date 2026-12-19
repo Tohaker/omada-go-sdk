@@ -17,7 +17,7 @@ import (
 // checks if the ClientCardBucketVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ClientCardBucketVO{}
 
-// ClientCardBucketVO Distribution buckets for this card
+// ClientCardBucketVO struct for ClientCardBucketVO
 type ClientCardBucketVO struct {
 	// Number of 2.4GHz clients in this bucket
 	Clients2g *int32 `json:"clients2g,omitempty"`

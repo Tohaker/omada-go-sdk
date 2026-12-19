@@ -17,7 +17,7 @@ import (
 // checks if the OswMlagPeerSettingVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswMlagPeerSettingVO{}
 
-// OswMlagPeerSettingVO M-LAG group peer device setting
+// OswMlagPeerSettingVO struct for OswMlagPeerSettingVO
 type OswMlagPeerSettingVO struct {
 	// Device mac
 	Mac *string `json:"mac,omitempty"`

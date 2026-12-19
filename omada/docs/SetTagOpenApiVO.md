@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Macs** | Pointer to **[]string** | Device MAC list, like AA-BB-CC-DD-EE-FF | [optional] 
-**TagIds** | **[]string** | Tag ID list | 
+**TagIds** | **[]string** | Tag ID list. Required. | 
 
 ## Methods
 

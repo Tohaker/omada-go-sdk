@@ -21,42 +21,51 @@ var _ MappedNullable = &UpdateSsidBasicConfigOpenApiVO{}
 
 // UpdateSsidBasicConfigOpenApiVO struct for UpdateSsidBasicConfigOpenApiVO
 type UpdateSsidBasicConfigOpenApiVO struct {
-	CondBroadcastCtrl *CondBroadcastCtrlVO `json:"CondBroadcastCtrl,omitempty"`
-	// Whether to enable auto wan access. True: enable, false: disable.
+	// Whether to enable auto wan access. true: enabled; false: disabled.
 	AutoWanAccess *bool `json:"autoWanAccess,omitempty"`
-	// SSID band. The lowest bit indicates whether 2.4G is included; the second lowest bit indicates whether 5G is included; the third lowest bit indicates whether 6G is included; 1 means included while 0 means not included. For example, 7(111) means that 2G/5G/6G are enabled; 1(001) means that 2G is enabled. (When 5G is included，it means 5G/5G1/5G2 are enabled.)
+	// SSID band. The lowest bit indicates whether 2.4G is included; the second lowest bit indicates whether 5G is included; the third lowest bit indicates whether 6G is included; 1 means included while 0 means not included. For example, 7(111) means that 2G/5G/6G are enabled; 1(001) means that 2G is enabled. (When 5G is included，it means 5G/5G1/5G2 are enabled.) Required.
 	Band int32 `json:"band"`
-	// SSID broadcast config status. True: enable, false: disable.
+	// SSID broadcast config status. true: enabled; false: disabled. Required.
 	Broadcast bool `json:"broadcast"`
-	// SSID 802.11r config status. True: enable, false: disable.
+	// Condition Broadcast Control config.
+	CondBroadcastCtrl *CondBroadcastCtrlVO `json:"condBroadcastCtrl,omitempty"`
+	// SSID 802.11r config status. true: enabled; false: disabled. Required.
 	Enable11r bool `json:"enable11r"`
 	// SSID Enhanced IoT Connectivity config status. True: enable, false: disable. This configuration can be enabled only when the 5GHz and 6GHz bands are disabled, the parameters [versionEnt] and [versionPsk] are not set to 4, and the following configurations are disabled: [hotspotV2Enable], [bandSteer], [arpCastEnable], [loadBalance], [enable11r], [gikRekeyPskEnable], [pmfMode], [mloEnable].
 	EnhancedIotConnectivity *bool `json:"enhancedIotConnectivity,omitempty"`
+	// WPA-Enterprise SSID config. This is necessary when the value of security is 2(WPA-Enterprise).
 	EntSetting *SsidEnterpriseSettingOpenApiVO `json:"entSetting,omitempty"`
-	// SSID EoGre Tunnel config status. True: enable, false: disable; This configuration can be enabled only when the [VPN - EoGre Tunnel] global config is enabled.
+	// SSID EoGre Tunnel config status. true: enabled; false: disabled; This configuration can be enabled only when the [VPN - EoGre Tunnel] global config is enabled.
 	GreEnable *bool `json:"greEnable,omitempty"`
-	// SSID guest network config status. True: enable, false: disable.
+	// SSID guest network config status. true: enabled; false: disabled. Required.
 	GuestNetEnable bool `json:"guestNetEnable"`
-	// If this field is true, the SSID password will be hidden.
+	// SSID password visibility. true: hidden; false: visible.
 	HidePwd *bool `json:"hidePwd,omitempty"`
-	// SSID MLO config status. True: enable, false: disable.
+	// SSID MLO config status. true: enabled; false: disabled. Required.
 	MloEnable bool `json:"mloEnable"`
 	// SSID name. It should contain 1 to 32 UTF-8 characters.
 	Name string `json:"name"`
-	// Opportunistic Wireless Encryption, also known as Enhanced Open, is a certification provided by the Wi-Fi Alliance as part of the WPA3 wireless security standard. OWE will enable two wireless VAPs per radio, one for access of OWE-supported stations, and one for access of other stations. An SSID with OWE enabled will be counted as two SSID entries for 2G and 5G. Only for security is None and band contains 2.4G or 5G.
+	// Opportunistic Wireless Encryption, also known as Enhanced Open, is a certification provided by the Wi-Fi Alliance as part of the WPA3 wireless security standard. OWE will enable two wireless VAPs per radio, one for access of OWE-supported stations, and one for access of other stations. An SSID with OWE enabled will be counted as two SSID entries for 2G and 5G. Only for security is None and band contains 2.4G or 5G. true: enabled; false: disabled.
 	OweEnable *bool `json:"oweEnable,omitempty"`
-	// SSID PMF mode. It should be a value as follows: 1: Mandatory; 2: Capable; 3: Disable.
+	// SSID PMF mode. It should be a value as follows: 1: Mandatory; 2: Capable; 3: Disable. Required.
 	PmfMode int32 `json:"pmfMode"`
+	// PPSK without RADIUS/PPSK without RADIUS SSID config. This is necessary when the value of security is 4(PPSK without RADIUS), 5(PPSK with RADIUS).
 	PpskSetting *SsidPpskSettingOpenApiVO `json:"ppskSetting,omitempty"`
 	// SSID prohibitWifiShare config status. True: enable, false: disable.
 	ProhibitWifiShare *bool `json:"prohibitWifiShare,omitempty"`
+	// WPA-Personal SSID config. This is necessary when the value of security is 3(WPA-Personal), 4(PPSK without RADIUS), 5(PPSK with RADIUS).
 	PskSetting *SsidPskSettingOpenApiVO `json:"pskSetting,omitempty"`
-	// SSID security mode; Security should be a value as follows: 0: None; 2: WPA-Enterprise; 3: WPA-Personal; 4: PPSK without RADIUS; 5: PPSK with RADIUS.
+	// SSID security mode; Security should be a value as follows: 0: None; 2: WPA-Enterprise; 3: WPA-Personal; 4: PPSK without RADIUS; 5: PPSK with RADIUS. Required.
 	Security int32 `json:"security"`
-	// SSID VLAN config status. True: enable, false: disable.
+	// Share SSID.
+	SharingNetwork *SharingNetworkOpenApiVO `json:"sharingNetwork,omitempty"`
+	// SSID show on screen. True: enable, false: disable. Only SSIDs configured with either WPAP or NONE authentication support enabling this setting, and the maximum number of SSIDs allowed to enable this configuration within a single site is 8.
+	ShowOnScreen *bool `json:"showOnScreen,omitempty"`
+	// SSID VLAN config status. true: enabled; false: disabled. Required.
 	VlanEnable bool `json:"vlanEnable"`
 	// SSID VLAN ID. This field is required when Parameter [vlanEnable] is true; It should be within the range of 1–4094. 
 	VlanId *int32 `json:"vlanId,omitempty"`
+	// A newly added field is added to set the SSID VLAN configuration. 
 	VlanSetting *SsidVlanSettingOpenApiVO `json:"vlanSetting,omitempty"`
 }
 
@@ -86,38 +95,6 @@ func NewUpdateSsidBasicConfigOpenApiVO(band int32, broadcast bool, enable11r boo
 func NewUpdateSsidBasicConfigOpenApiVOWithDefaults() *UpdateSsidBasicConfigOpenApiVO {
 	this := UpdateSsidBasicConfigOpenApiVO{}
 	return &this
-}
-
-// GetCondBroadcastCtrl returns the CondBroadcastCtrl field value if set, zero value otherwise.
-func (o *UpdateSsidBasicConfigOpenApiVO) GetCondBroadcastCtrl() CondBroadcastCtrlVO {
-	if o == nil || IsNil(o.CondBroadcastCtrl) {
-		var ret CondBroadcastCtrlVO
-		return ret
-	}
-	return *o.CondBroadcastCtrl
-}
-
-// GetCondBroadcastCtrlOk returns a tuple with the CondBroadcastCtrl field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *UpdateSsidBasicConfigOpenApiVO) GetCondBroadcastCtrlOk() (*CondBroadcastCtrlVO, bool) {
-	if o == nil || IsNil(o.CondBroadcastCtrl) {
-		return nil, false
-	}
-	return o.CondBroadcastCtrl, true
-}
-
-// HasCondBroadcastCtrl returns a boolean if a field has been set.
-func (o *UpdateSsidBasicConfigOpenApiVO) HasCondBroadcastCtrl() bool {
-	if o != nil && !IsNil(o.CondBroadcastCtrl) {
-		return true
-	}
-
-	return false
-}
-
-// SetCondBroadcastCtrl gets a reference to the given CondBroadcastCtrlVO and assigns it to the CondBroadcastCtrl field.
-func (o *UpdateSsidBasicConfigOpenApiVO) SetCondBroadcastCtrl(v CondBroadcastCtrlVO) {
-	o.CondBroadcastCtrl = &v
 }
 
 // GetAutoWanAccess returns the AutoWanAccess field value if set, zero value otherwise.
@@ -198,6 +175,38 @@ func (o *UpdateSsidBasicConfigOpenApiVO) GetBroadcastOk() (*bool, bool) {
 // SetBroadcast sets field value
 func (o *UpdateSsidBasicConfigOpenApiVO) SetBroadcast(v bool) {
 	o.Broadcast = v
+}
+
+// GetCondBroadcastCtrl returns the CondBroadcastCtrl field value if set, zero value otherwise.
+func (o *UpdateSsidBasicConfigOpenApiVO) GetCondBroadcastCtrl() CondBroadcastCtrlVO {
+	if o == nil || IsNil(o.CondBroadcastCtrl) {
+		var ret CondBroadcastCtrlVO
+		return ret
+	}
+	return *o.CondBroadcastCtrl
+}
+
+// GetCondBroadcastCtrlOk returns a tuple with the CondBroadcastCtrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateSsidBasicConfigOpenApiVO) GetCondBroadcastCtrlOk() (*CondBroadcastCtrlVO, bool) {
+	if o == nil || IsNil(o.CondBroadcastCtrl) {
+		return nil, false
+	}
+	return o.CondBroadcastCtrl, true
+}
+
+// HasCondBroadcastCtrl returns a boolean if a field has been set.
+func (o *UpdateSsidBasicConfigOpenApiVO) HasCondBroadcastCtrl() bool {
+	if o != nil && !IsNil(o.CondBroadcastCtrl) {
+		return true
+	}
+
+	return false
+}
+
+// SetCondBroadcastCtrl gets a reference to the given CondBroadcastCtrlVO and assigns it to the CondBroadcastCtrl field.
+func (o *UpdateSsidBasicConfigOpenApiVO) SetCondBroadcastCtrl(v CondBroadcastCtrlVO) {
+	o.CondBroadcastCtrl = &v
 }
 
 // GetEnable11r returns the Enable11r field value
@@ -600,6 +609,70 @@ func (o *UpdateSsidBasicConfigOpenApiVO) SetSecurity(v int32) {
 	o.Security = v
 }
 
+// GetSharingNetwork returns the SharingNetwork field value if set, zero value otherwise.
+func (o *UpdateSsidBasicConfigOpenApiVO) GetSharingNetwork() SharingNetworkOpenApiVO {
+	if o == nil || IsNil(o.SharingNetwork) {
+		var ret SharingNetworkOpenApiVO
+		return ret
+	}
+	return *o.SharingNetwork
+}
+
+// GetSharingNetworkOk returns a tuple with the SharingNetwork field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateSsidBasicConfigOpenApiVO) GetSharingNetworkOk() (*SharingNetworkOpenApiVO, bool) {
+	if o == nil || IsNil(o.SharingNetwork) {
+		return nil, false
+	}
+	return o.SharingNetwork, true
+}
+
+// HasSharingNetwork returns a boolean if a field has been set.
+func (o *UpdateSsidBasicConfigOpenApiVO) HasSharingNetwork() bool {
+	if o != nil && !IsNil(o.SharingNetwork) {
+		return true
+	}
+
+	return false
+}
+
+// SetSharingNetwork gets a reference to the given SharingNetworkOpenApiVO and assigns it to the SharingNetwork field.
+func (o *UpdateSsidBasicConfigOpenApiVO) SetSharingNetwork(v SharingNetworkOpenApiVO) {
+	o.SharingNetwork = &v
+}
+
+// GetShowOnScreen returns the ShowOnScreen field value if set, zero value otherwise.
+func (o *UpdateSsidBasicConfigOpenApiVO) GetShowOnScreen() bool {
+	if o == nil || IsNil(o.ShowOnScreen) {
+		var ret bool
+		return ret
+	}
+	return *o.ShowOnScreen
+}
+
+// GetShowOnScreenOk returns a tuple with the ShowOnScreen field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateSsidBasicConfigOpenApiVO) GetShowOnScreenOk() (*bool, bool) {
+	if o == nil || IsNil(o.ShowOnScreen) {
+		return nil, false
+	}
+	return o.ShowOnScreen, true
+}
+
+// HasShowOnScreen returns a boolean if a field has been set.
+func (o *UpdateSsidBasicConfigOpenApiVO) HasShowOnScreen() bool {
+	if o != nil && !IsNil(o.ShowOnScreen) {
+		return true
+	}
+
+	return false
+}
+
+// SetShowOnScreen gets a reference to the given bool and assigns it to the ShowOnScreen field.
+func (o *UpdateSsidBasicConfigOpenApiVO) SetShowOnScreen(v bool) {
+	o.ShowOnScreen = &v
+}
+
 // GetVlanEnable returns the VlanEnable field value
 func (o *UpdateSsidBasicConfigOpenApiVO) GetVlanEnable() bool {
 	if o == nil {
@@ -698,14 +771,14 @@ func (o UpdateSsidBasicConfigOpenApiVO) MarshalJSON() ([]byte, error) {
 
 func (o UpdateSsidBasicConfigOpenApiVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.CondBroadcastCtrl) {
-		toSerialize["CondBroadcastCtrl"] = o.CondBroadcastCtrl
-	}
 	if !IsNil(o.AutoWanAccess) {
 		toSerialize["autoWanAccess"] = o.AutoWanAccess
 	}
 	toSerialize["band"] = o.Band
 	toSerialize["broadcast"] = o.Broadcast
+	if !IsNil(o.CondBroadcastCtrl) {
+		toSerialize["condBroadcastCtrl"] = o.CondBroadcastCtrl
+	}
 	toSerialize["enable11r"] = o.Enable11r
 	if !IsNil(o.EnhancedIotConnectivity) {
 		toSerialize["enhancedIotConnectivity"] = o.EnhancedIotConnectivity
@@ -736,6 +809,12 @@ func (o UpdateSsidBasicConfigOpenApiVO) ToMap() (map[string]interface{}, error) 
 		toSerialize["pskSetting"] = o.PskSetting
 	}
 	toSerialize["security"] = o.Security
+	if !IsNil(o.SharingNetwork) {
+		toSerialize["sharingNetwork"] = o.SharingNetwork
+	}
+	if !IsNil(o.ShowOnScreen) {
+		toSerialize["showOnScreen"] = o.ShowOnScreen
+	}
 	toSerialize["vlanEnable"] = o.VlanEnable
 	if !IsNil(o.VlanId) {
 		toSerialize["vlanId"] = o.VlanId

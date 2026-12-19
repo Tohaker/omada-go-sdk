@@ -19,8 +19,6 @@ var _ MappedNullable = &VpnUserResponse{}
 
 // VpnUserResponse struct for VpnUserResponse
 type VpnUserResponse struct {
-	// ID of current Site.
-	Site *string `json:"Site,omitempty"`
 	// Client mode should be a value as follows: 0: Client-To-Site, 1: Site-To-Site.
 	ClientMode *int32 `json:"clientMode,omitempty"`
 	// Whether the Local IP is configured.
@@ -33,7 +31,7 @@ type VpnUserResponse struct {
 	Id *string `json:"id,omitempty"`
 	// Local IP of the VPN user.
 	LocalIp *string `json:"localIp,omitempty"`
-	// Max connections should be within the range of 1–100.
+	// Max connections of the VPN user.
 	MaxConnections *int32 `json:"maxConnections,omitempty"`
 	// ID of current Controller.
 	OmadacId *string `json:"omadacId,omitempty"`
@@ -45,6 +43,8 @@ type VpnUserResponse struct {
 	ServerNames *string `json:"serverNames,omitempty"`
 	// Servers of the VPN user. Server can be created using 'Create client-to-site VPN server' interface, and server ID can be obtained from 'Get client-to-site VPN server list' interface.
 	Servers []string `json:"servers,omitempty"`
+	// ID of current Site.
+	Site *string `json:"site,omitempty"`
 	// Status of the SSL VPN user.
 	Status *bool `json:"status,omitempty"`
 	// User remote subnets of the VPN user.
@@ -70,38 +70,6 @@ func NewVpnUserResponse() *VpnUserResponse {
 func NewVpnUserResponseWithDefaults() *VpnUserResponse {
 	this := VpnUserResponse{}
 	return &this
-}
-
-// GetSite returns the Site field value if set, zero value otherwise.
-func (o *VpnUserResponse) GetSite() string {
-	if o == nil || IsNil(o.Site) {
-		var ret string
-		return ret
-	}
-	return *o.Site
-}
-
-// GetSiteOk returns a tuple with the Site field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *VpnUserResponse) GetSiteOk() (*string, bool) {
-	if o == nil || IsNil(o.Site) {
-		return nil, false
-	}
-	return o.Site, true
-}
-
-// HasSite returns a boolean if a field has been set.
-func (o *VpnUserResponse) HasSite() bool {
-	if o != nil && !IsNil(o.Site) {
-		return true
-	}
-
-	return false
-}
-
-// SetSite gets a reference to the given string and assigns it to the Site field.
-func (o *VpnUserResponse) SetSite(v string) {
-	o.Site = &v
 }
 
 // GetClientMode returns the ClientMode field value if set, zero value otherwise.
@@ -488,6 +456,38 @@ func (o *VpnUserResponse) SetServers(v []string) {
 	o.Servers = v
 }
 
+// GetSite returns the Site field value if set, zero value otherwise.
+func (o *VpnUserResponse) GetSite() string {
+	if o == nil || IsNil(o.Site) {
+		var ret string
+		return ret
+	}
+	return *o.Site
+}
+
+// GetSiteOk returns a tuple with the Site field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *VpnUserResponse) GetSiteOk() (*string, bool) {
+	if o == nil || IsNil(o.Site) {
+		return nil, false
+	}
+	return o.Site, true
+}
+
+// HasSite returns a boolean if a field has been set.
+func (o *VpnUserResponse) HasSite() bool {
+	if o != nil && !IsNil(o.Site) {
+		return true
+	}
+
+	return false
+}
+
+// SetSite gets a reference to the given string and assigns it to the Site field.
+func (o *VpnUserResponse) SetSite(v string) {
+	o.Site = &v
+}
+
 // GetStatus returns the Status field value if set, zero value otherwise.
 func (o *VpnUserResponse) GetStatus() bool {
 	if o == nil || IsNil(o.Status) {
@@ -626,9 +626,6 @@ func (o VpnUserResponse) MarshalJSON() ([]byte, error) {
 
 func (o VpnUserResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Site) {
-		toSerialize["Site"] = o.Site
-	}
 	if !IsNil(o.ClientMode) {
 		toSerialize["clientMode"] = o.ClientMode
 	}
@@ -664,6 +661,9 @@ func (o VpnUserResponse) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Servers) {
 		toSerialize["servers"] = o.Servers
+	}
+	if !IsNil(o.Site) {
+		toSerialize["site"] = o.Site
 	}
 	if !IsNil(o.Status) {
 		toSerialize["status"] = o.Status

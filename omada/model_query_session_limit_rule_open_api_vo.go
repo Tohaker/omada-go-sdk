@@ -31,7 +31,7 @@ type QuerySessionLimitRuleOpenApiVO struct {
 	Index *int32 `json:"index,omitempty"`
 	// IP of the session limit rule.
 	Ip *string `json:"ip,omitempty"`
-	// Max sessions should be within the range of 1–999999.
+	// Max sessions should be within the range of 1–2147483647.
 	MaxSession int32 `json:"maxSession"`
 	// Name should contain 1 to 64 characters.
 	Name string `json:"name"`

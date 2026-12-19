@@ -19,13 +19,21 @@ var _ MappedNullable = &ClientAssociationTimeDistributionVO{}
 
 // ClientAssociationTimeDistributionVO struct for ClientAssociationTimeDistributionVO
 type ClientAssociationTimeDistributionVO struct {
+	// Number of clients whose association failed.
 	Fails *int32 `json:"fails,omitempty"`
+	// Number of clients with an association duration from 2 seconds inclusive to 4 seconds exclusive.
 	From2To4sNum *int32 `json:"from2To4sNum,omitempty"`
+	// Number of clients with an association duration from 4 seconds inclusive to 6 seconds exclusive.
 	From4To6sNum *int32 `json:"from4To6sNum,omitempty"`
+	// Number of clients with an association duration from 6 seconds inclusive to 8 seconds exclusive.
 	From6To8sNum *int32 `json:"from6To8sNum,omitempty"`
+	// Number of clients with an association duration from 8 seconds inclusive to 10 seconds exclusive.
 	From8To10sNum *int32 `json:"from8To10sNum,omitempty"`
+	// Percentage of clients with an association duration below 10 seconds.
 	LessThan10sPercent *int32 `json:"lessThan10sPercent,omitempty"`
+	// Number of clients with an association duration below 2 seconds.
 	LessThan2sNum *int32 `json:"lessThan2sNum,omitempty"`
+	// Number of clients with an association duration of 10 seconds or longer.
 	MoreThan10sNum *int32 `json:"moreThan10sNum,omitempty"`
 }
 

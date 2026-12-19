@@ -23,24 +23,25 @@ var _ MappedNullable = &CreateSiteEntity{}
 type CreateSiteEntity struct {
 	// Address of the site
 	Address *string `json:"address,omitempty"`
+	// Device Account settings. Required.
 	DeviceAccountSetting DeviceAccountSettingOpenApiVO `json:"deviceAccountSetting"`
 	// Latitude of the site should be within the range of -90 - 90.
 	Latitude *float64 `json:"latitude,omitempty"`
 	// Longitude of the site should be within the range of -180 - 180.
 	Longitude *float64 `json:"longitude,omitempty"`
-	// Name of the site should contain 1 to 64 characters.
+	// Name of the site should contain 1 to 64 characters. Required.
 	Name string `json:"name"`
-	// Country/Region of the site; For the values of region, refer to the abbreviation of the ISO country code; For example, you need to input \"United States\" for the United States of America.
+	// Country/Region of the site; For the values of region, refer to the abbreviation of the ISO country code; For example, you need to input \"United States\" for the United States of America. Required.
 	Region string `json:"region"`
-	// For the values of the scenario of the site, refer to result of the interface for Get scenario list.
+	// For the values of the scenario of the site, refer to result of the interface for Get scenario list. Required.
 	Scenario string `json:"scenario"`
-	// Whether the site supports adopting Agile Series Switches
+	// Whether the site supports adopting Agile Series Switches. true: supported; false: not supported.
 	SupportES *bool `json:"supportES,omitempty"`
-	// Whether the site supports adopting Non-Agile Series Switches
+	// Whether the site supports adopting Non-Agile Series Switches. true: supported; false: not supported.
 	SupportL2 *bool `json:"supportL2,omitempty"`
 	// Site tag ID, Site tag ID can be created using \"Create new site tag\" interface, and site tag ID can be obtained from \"Get site tag list\" interface
 	TagIds []string `json:"tagIds,omitempty"`
-	// For the values of the timezone of the site, refer to section 5.1 of the Open API Access Guide.
+	// For the values of the timezone of the site, refer to section 7.1 of the OpenAPI Access Guide. Required.
 	TimeZone string `json:"timeZone"`
 	// Type of the site should be 0 or 1, and 0 means basic site, 1 means pro site.
 	Type *int32 `json:"type,omitempty"`

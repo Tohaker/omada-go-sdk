@@ -17,9 +17,12 @@ import (
 // checks if the RuleEntity type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &RuleEntity{}
 
-// RuleEntity Rule list
+// RuleEntity struct for RuleEntity
 type RuleEntity struct {
-	// Rule ID
+	// Rule ID, unified primary ID.
+	Id *int32 `json:"id,omitempty"`
+	// Rule ID, This field will be removed in a future release; use id instead.
+	// Deprecated
 	RuleId *int32 `json:"ruleId,omitempty"`
 	// Rule name
 	RuleName *string `json:"ruleName,omitempty"`
@@ -42,7 +45,40 @@ func NewRuleEntityWithDefaults() *RuleEntity {
 	return &this
 }
 
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *RuleEntity) GetId() int32 {
+	if o == nil || IsNil(o.Id) {
+		var ret int32
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RuleEntity) GetIdOk() (*int32, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *RuleEntity) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given int32 and assigns it to the Id field.
+func (o *RuleEntity) SetId(v int32) {
+	o.Id = &v
+}
+
 // GetRuleId returns the RuleId field value if set, zero value otherwise.
+// Deprecated
 func (o *RuleEntity) GetRuleId() int32 {
 	if o == nil || IsNil(o.RuleId) {
 		var ret int32
@@ -53,6 +89,7 @@ func (o *RuleEntity) GetRuleId() int32 {
 
 // GetRuleIdOk returns a tuple with the RuleId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *RuleEntity) GetRuleIdOk() (*int32, bool) {
 	if o == nil || IsNil(o.RuleId) {
 		return nil, false
@@ -70,6 +107,7 @@ func (o *RuleEntity) HasRuleId() bool {
 }
 
 // SetRuleId gets a reference to the given int32 and assigns it to the RuleId field.
+// Deprecated
 func (o *RuleEntity) SetRuleId(v int32) {
 	o.RuleId = &v
 }
@@ -116,6 +154,9 @@ func (o RuleEntity) MarshalJSON() ([]byte, error) {
 
 func (o RuleEntity) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
+	}
 	if !IsNil(o.RuleId) {
 		toSerialize["ruleId"] = o.RuleId
 	}

@@ -27,6 +27,7 @@ type ExportClientListOpenApiVO struct {
 	Format int32 `json:"format"`
 	// Export columns mode. 0：All Columns  1: CurrentDisplayColumns.
 	Mode int32 `json:"mode"`
+	// Query data used to filter and sort the client list for export.
 	QueryDataVO *OpenApiQueryDataVO `json:"queryDataVO,omitempty"`
 	// IDs of the site of the data to be exported.
 	SiteIds []string `json:"siteIds"`

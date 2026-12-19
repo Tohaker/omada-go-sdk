@@ -19,7 +19,6 @@ var _ MappedNullable = &IpsecVpnStats{}
 
 // IpsecVpnStats struct for IpsecVpnStats
 type IpsecVpnStats struct {
-	Site *string `json:"Site,omitempty"`
 	// SA direction should be a value as follows: in; out
 	Direction *string `json:"direction,omitempty"`
 	// VPN ID
@@ -34,6 +33,8 @@ type IpsecVpnStats struct {
 	RemotePeerIp *string `json:"remotePeerIp,omitempty"`
 	// Remote network segment of SA Cover
 	RemoteSa *string `json:"remoteSa,omitempty"`
+	// site Id
+	Site *string `json:"site,omitempty"`
 	// VPN status, whether to enable VPN 
 	Status *bool `json:"status,omitempty"`
 }
@@ -53,38 +54,6 @@ func NewIpsecVpnStats() *IpsecVpnStats {
 func NewIpsecVpnStatsWithDefaults() *IpsecVpnStats {
 	this := IpsecVpnStats{}
 	return &this
-}
-
-// GetSite returns the Site field value if set, zero value otherwise.
-func (o *IpsecVpnStats) GetSite() string {
-	if o == nil || IsNil(o.Site) {
-		var ret string
-		return ret
-	}
-	return *o.Site
-}
-
-// GetSiteOk returns a tuple with the Site field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *IpsecVpnStats) GetSiteOk() (*string, bool) {
-	if o == nil || IsNil(o.Site) {
-		return nil, false
-	}
-	return o.Site, true
-}
-
-// HasSite returns a boolean if a field has been set.
-func (o *IpsecVpnStats) HasSite() bool {
-	if o != nil && !IsNil(o.Site) {
-		return true
-	}
-
-	return false
-}
-
-// SetSite gets a reference to the given string and assigns it to the Site field.
-func (o *IpsecVpnStats) SetSite(v string) {
-	o.Site = &v
 }
 
 // GetDirection returns the Direction field value if set, zero value otherwise.
@@ -311,6 +280,38 @@ func (o *IpsecVpnStats) SetRemoteSa(v string) {
 	o.RemoteSa = &v
 }
 
+// GetSite returns the Site field value if set, zero value otherwise.
+func (o *IpsecVpnStats) GetSite() string {
+	if o == nil || IsNil(o.Site) {
+		var ret string
+		return ret
+	}
+	return *o.Site
+}
+
+// GetSiteOk returns a tuple with the Site field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *IpsecVpnStats) GetSiteOk() (*string, bool) {
+	if o == nil || IsNil(o.Site) {
+		return nil, false
+	}
+	return o.Site, true
+}
+
+// HasSite returns a boolean if a field has been set.
+func (o *IpsecVpnStats) HasSite() bool {
+	if o != nil && !IsNil(o.Site) {
+		return true
+	}
+
+	return false
+}
+
+// SetSite gets a reference to the given string and assigns it to the Site field.
+func (o *IpsecVpnStats) SetSite(v string) {
+	o.Site = &v
+}
+
 // GetStatus returns the Status field value if set, zero value otherwise.
 func (o *IpsecVpnStats) GetStatus() bool {
 	if o == nil || IsNil(o.Status) {
@@ -353,9 +354,6 @@ func (o IpsecVpnStats) MarshalJSON() ([]byte, error) {
 
 func (o IpsecVpnStats) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Site) {
-		toSerialize["Site"] = o.Site
-	}
 	if !IsNil(o.Direction) {
 		toSerialize["direction"] = o.Direction
 	}
@@ -376,6 +374,9 @@ func (o IpsecVpnStats) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.RemoteSa) {
 		toSerialize["remoteSa"] = o.RemoteSa
+	}
+	if !IsNil(o.Site) {
+		toSerialize["site"] = o.Site
 	}
 	if !IsNil(o.Status) {
 		toSerialize["status"] = o.Status

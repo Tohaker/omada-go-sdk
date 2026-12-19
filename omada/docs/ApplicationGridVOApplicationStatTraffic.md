@@ -6,8 +6,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **CurrentPage** | Pointer to **int32** | Current page number. | [optional] 
 **CurrentSize** | Pointer to **int32** | Number of entries per page. | [optional] 
-**Data** | Pointer to [**[]ApplicationStatTraffic**](ApplicationStatTraffic.md) |  | [optional] 
-**Stat** | Pointer to [**ApplicationStatVO**](ApplicationStatVO.md) |  | [optional] 
+**Data** | Pointer to [**[]ApplicationStatTraffic**](ApplicationStatTraffic.md) | Items on the current page. | [optional] 
+**Stat** | Pointer to [**ApplicationStatVO**](ApplicationStatVO.md) | Application statistics. | [optional] 
 **TotalRows** | Pointer to **int64** | Total rows of all items. | [optional] 
 
 ## Methods

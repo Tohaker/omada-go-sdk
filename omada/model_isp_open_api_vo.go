@@ -19,7 +19,7 @@ import (
 // checks if the IspOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &IspOpenApiVO{}
 
-// IspOpenApiVO ISP info in the location, including index and name
+// IspOpenApiVO struct for IspOpenApiVO
 type IspOpenApiVO struct {
 	// ISP index
 	Index int32 `json:"index"`

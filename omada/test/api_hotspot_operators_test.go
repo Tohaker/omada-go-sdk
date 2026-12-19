@@ -43,9 +43,9 @@ func Test_omada_HotspotOperatorsAPIService(t *testing.T) {
 
 		var omadacId string
 		var siteId string
-		var id string
+		var operatorId string
 
-		resp, httpRes, err := apiClient.HotspotOperatorsAPI.DeleteHotspotOperator(context.Background(), omadacId, siteId, id).Execute()
+		resp, httpRes, err := apiClient.HotspotOperatorsAPI.DeleteHotspotOperator(context.Background(), omadacId, siteId, operatorId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -59,9 +59,9 @@ func Test_omada_HotspotOperatorsAPIService(t *testing.T) {
 
 		var omadacId string
 		var siteId string
-		var id string
+		var operatorId string
 
-		resp, httpRes, err := apiClient.HotspotOperatorsAPI.GetHotspotOperatorDetail(context.Background(), omadacId, siteId, id).Execute()
+		resp, httpRes, err := apiClient.HotspotOperatorsAPI.GetHotspotOperatorDetail(context.Background(), omadacId, siteId, operatorId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -90,9 +90,9 @@ func Test_omada_HotspotOperatorsAPIService(t *testing.T) {
 
 		var omadacId string
 		var siteId string
-		var id string
+		var operatorId string
 
-		resp, httpRes, err := apiClient.HotspotOperatorsAPI.ModifyHotspotOperator(context.Background(), omadacId, siteId, id).Execute()
+		resp, httpRes, err := apiClient.HotspotOperatorsAPI.ModifyHotspotOperator(context.Background(), omadacId, siteId, operatorId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

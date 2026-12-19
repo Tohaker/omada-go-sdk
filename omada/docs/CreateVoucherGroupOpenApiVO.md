@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **ApplyToAllPortals** | **bool** | Is the voucher effective for all portals, including all newly created portals | 
 **CodeForm** | **[]int32** | The character types contained in the voucher code. It should be a value as follows: 0: Number, 1: Letter. For example, [0] indicates that the code only contains numbers; [0, 1] indicates that the code contains numbers and letters | 
 **CodeLength** | **int32** | The length of voucher code. It should be within the range of 6–10. | 
-**Currency** | Pointer to **string** | Currency Short Code of voucher. For the values of Currency Short Code, refer to section 5.4.2 of the Open API Access Guide. | [optional] 
+**Currency** | Pointer to **string** | Currency Short Code of voucher. For the values of Currency Short Code, refer to section 7.4.1 of the OpenAPI Access Guide. | [optional] 
 **Description** | Pointer to **string** | Description of the voucher group | [optional] 
 **Duration** | **int64** | Duration of one use, unit: minute. It should be within the range of 1–14400000. | 
 **DurationType** | **int32** | The duration type of the voucher. It should be a value as follows: 0: Client duration, each client expires after the duration is used. 1: Voucher duration, after reaching the voucher duration, clients using the voucher will expire | 
@@ -20,8 +20,8 @@ Name | Type | Description | Notes
 **Name** | **string** | Voucher group name. It should contain 1-32 characters | 
 **Portals** | Pointer to **[]string** | Bound portal ID list. Portal can be created using &#39;Add portal&#39; interface, and portal ID can be obtained from &#39;Get portal list in a site&#39; interface | [optional] 
 **PrintComments** | Pointer to **string** | Print comments of the voucher group | [optional] 
-**RateLimit** | [**RateLimitOpenApiVO**](RateLimitOpenApiVO.md) |  | 
-**Schedule** | Pointer to [**VoucherScheduleOpenApiVO**](VoucherScheduleOpenApiVO.md) |  | [optional] 
+**RateLimit** | [**RateLimitOpenApiVO**](RateLimitOpenApiVO.md) | When configuring rate limit, can only configure one of rateLimitProfileId or customRateLimit | 
+**Schedule** | Pointer to [**VoucherScheduleOpenApiVO**](VoucherScheduleOpenApiVO.md) | Specified time period that voucher can be used. When parameter [validityType] is 2, parameter [schedule] is required | [optional] 
 **TimingType** | **int32** | The timing type of the voucher. It should be a value as follows: 0: Timing by time, clients can use vouchers for specified time duration. 1: Timing by usage, clients can use vouchers for the duration of actual usage | 
 **TrafficLimit** | Pointer to **int64** | Traffic limit in MB. It should be within the range of 1–10485760 | [optional] 
 **TrafficLimitEnable** | **bool** | Whether to enable traffic limit | 

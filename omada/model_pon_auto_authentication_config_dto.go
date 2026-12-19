@@ -21,13 +21,13 @@ var _ MappedNullable = &PonAutoAuthenticationConfigDTO{}
 
 // PonAutoAuthenticationConfigDTO struct for PonAutoAuthenticationConfigDTO
 type PonAutoAuthenticationConfigDTO struct {
-	// Authentication mode used by the automatically discovered ONU.AuthenticationMethod should be a value as follows:PASSWORD_AUTH,SN_AUTH,LOID_AUTH,SN_AND_PASSWORD_AUTH,LOID_AND_PASSWORD_AUTH
+	// Authentication method should be a value as follows: PASSWORD_AUTH; SN_AUTH; LOID_AUTH; SN_AND_PASSWORD_AUTH; LOID_AND_PASSWORD_AUTH.
 	AuthenticationMethod *string `json:"authenticationMethod,omitempty"`
-	// Auto authentication status should be a value as follows:ENABLE,DISABLE
+	// Auto authentication status should be a value as follows:ENABLE,DISABLE.
 	AutoAuthenticationStatus *string `json:"autoAuthenticationStatus,omitempty"`
-	// ONU auto discovery mode.DiscoveryMode should be a value as follows:ALWAYS_ON,ONCE_ON 
+	// ONU auto discovery mode.DiscoveryMode should be a value as follows:ALWAYS_ON,ONCE_ON.
 	DiscoveryMode *string `json:"discoveryMode,omitempty"`
-	// ONU match mode of automatic authentication.OnuMatchMode should be a value as follows:ALL_ONU,EQUID_AUTH,EQUID_SWVER_AUTH,VENDOR_AUTH
+	// ONU match mode should be a value as follows: ALL_ONU; EQUID_AUTH; EQUID_SWVER_AUTH; VENDOR_AUTH.
 	OnuMatchMode *string `json:"onuMatchMode,omitempty"`
 	// Pon port.e.g.GPON 1/0/1
 	PonPort string `json:"ponPort"`

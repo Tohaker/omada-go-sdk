@@ -1,44 +1,48 @@
 # ProfilesAPI
 
-All URIs are relative to *https://use1-omada-northbound.tplinkcloud.com*
+All URIs are relative to *http://localhost:8088*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**AddPSKs**](ProfilesAPI.md#addpsks) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/ppsk-profile/{profileId}/psks | Add PSKs to PPSK profile
 [**AddPSKsToPPSKProfile**](ProfilesAPI.md#addpskstoppskprofile) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/ppsk-profile/{profileId}/add-psk | Add PSKs to PPSK profile
-[**AutoCreatePPSK**](ProfilesAPI.md#autocreateppsk) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/ppsk-profile/generate-psk | Auto Create PSKs
-[**CopyWifiCallingProfile**](ProfilesAPI.md#copywificallingprofile) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/profiles/wifi-calling/{profileId}/copy | Copy wifi calling profile
+[**AutoCreatePPSK**](ProfilesAPI.md#autocreateppsk) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/ppsk-profile/generate-psk | Auto create PSKs
+[**BatchDeletePSKs**](ProfilesAPI.md#batchdeletepsks) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/ppsk-profile/{profileId}/psks/batch-delete | Batch delete existing PSKs in a PPSK profile
+[**CheckUsedGroupProfile**](ProfilesAPI.md#checkusedgroupprofile) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/profiles/groups/{groupType}/{groupId}/check-used | Check used function for Group
+[**CheckUsedGroupProfileDeprecated**](ProfilesAPI.md#checkusedgroupprofiledeprecated) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/profiles/groups/{groupType}/{groupId}/checkUsed | Check used function for group
+[**CopyWifiCallingProfile**](ProfilesAPI.md#copywificallingprofile) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/profiles/wifi-calling/{profileId}/copy | Copy Wi-Fi calling profile
 [**CreateApnProfile**](ProfilesAPI.md#createapnprofile) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/profiles/apn | Create a new APN profile
-[**CreateApnProfileByMac**](ProfilesAPI.md#createapnprofilebymac) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/profiles/apns | Create a new APN profile by mac
+[**CreateApnProfileByMac**](ProfilesAPI.md#createapnprofilebymac) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/profiles/apns | Create a new APN profile by MAC
 [**CreateGoogleLdapProfile**](ProfilesAPI.md#creategoogleldapprofile) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/profiles/ldap/google | Create a new google LDAP profile
 [**CreateGroupProfile**](ProfilesAPI.md#creategroupprofile) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/profiles/groups | Create a new group profile
 [**CreateLdapProfile**](ProfilesAPI.md#createldapprofile) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/profiles/ldap | Create a new LDAP profile
-[**CreateMdnsProfile**](ProfilesAPI.md#createmdnsprofile) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/profiles/bonjour-service | Create new Bonjour Service
+[**CreateMdnsProfile**](ProfilesAPI.md#createmdnsprofile) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/profiles/bonjour-service | Create new Bonjour service
 [**CreateOuiProfile**](ProfilesAPI.md#createouiprofile) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/oui-profiles | Create OUI profile
-[**CreatePPSKProfile**](ProfilesAPI.md#createppskprofile) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/ppsk-profile | Create PPSK profile
+[**CreatePPSKProfileByVersionHeader**](ProfilesAPI.md#createppskprofilebyversionheader) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/ppsk-profile | Create PPSK profile V2
 [**CreatePPSKProfileV2**](ProfilesAPI.md#createppskprofilev2) | **Post** /openapi/v2/{omadacId}/sites/{siteId}/ppsk-profile | Create PPSK profile V2
 [**CreateRadiusProfile**](ProfilesAPI.md#createradiusprofile) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/profiles/radius | Create a new RADIUS profile
 [**CreateRadiusUser**](ProfilesAPI.md#createradiususer) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/profiles/radius-server/users | Create a new Build-in RADIUS profile user
 [**CreateRateLimitProfile**](ProfilesAPI.md#createratelimitprofile) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/rate-limit-profiles | Create rate limit profile
-[**CreateServiceType**](ProfilesAPI.md#createservicetype) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/profiles/service-type | Create new Gateway QoS Service
+[**CreateServiceType**](ProfilesAPI.md#createservicetype) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/profiles/service-type | Create new gateway QoS service
 [**CreateTimeRangeProfile**](ProfilesAPI.md#createtimerangeprofile) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/time-range-profiles | Create time range profile
-[**CreateWifiCallingProfile**](ProfilesAPI.md#createwificallingprofile) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/profiles/wifi-calling | Create a new wifi calling profile
-[**DeleteAllPPSKProfiles**](ProfilesAPI.md#deleteallppskprofiles) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/ppsk-profiles | Delete All PPSK profiles
+[**CreateWifiCallingProfile**](ProfilesAPI.md#createwificallingprofile) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/profiles/wifi-calling | Create a new Wi-Fi calling profile
+[**DeleteAllPPSKProfiles**](ProfilesAPI.md#deleteallppskprofiles) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/ppsk-profiles | Delete all PPSK profiles
 [**DeleteApnProfile**](ProfilesAPI.md#deleteapnprofile) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/profiles/apn/{profileId} | Delete an exist APN profile
 [**DeleteGoogleLdapProfile**](ProfilesAPI.md#deletegoogleldapprofile) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/profiles/ldap/google/{profileId} | Delete an exist google LDAP profile
 [**DeleteGroupProfile**](ProfilesAPI.md#deletegroupprofile) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/profiles/groups/{groupType}/{groupId} | Delete an exist group profile
 [**DeleteLdapProfile**](ProfilesAPI.md#deleteldapprofile) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/profiles/ldap/{ldapProfileId} | Delete an exist LDAP profile
-[**DeleteMdnsProfile**](ProfilesAPI.md#deletemdnsprofile) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/profiles/bonjour-service/{id} | Delete an existing Bonjour Service
-[**DeleteOuiProfile**](ProfilesAPI.md#deleteouiprofile) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/oui-profiles/{ouiId} | Delete OUI Profile
+[**DeleteMdnsProfile**](ProfilesAPI.md#deletemdnsprofile) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/profiles/bonjour-service/{mdnsProfileId} | Delete an existing Bonjour service
+[**DeleteOuiProfile**](ProfilesAPI.md#deleteouiprofile) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/oui-profiles/{ouiId} | Delete OUI profile
 [**DeletePPSKProfile**](ProfilesAPI.md#deleteppskprofile) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/ppsk-profile/{profileId} | Delete PPSK profile
 [**DeletePSKsToPPSKProfile**](ProfilesAPI.md#deletepskstoppskprofile) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/ppsk-profile/{profileId}/delete-psk | Delete PSKs to PPSK profile
 [**DeleteRadiusProfile**](ProfilesAPI.md#deleteradiusprofile) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/profiles/radius/{radiusProfileId} | Delete an exist RADIUS profile
 [**DeleteRadiusUser**](ProfilesAPI.md#deleteradiususer) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/profiles/radius-server/users/{userId} | Delete an exist Build-in RADIUS profile user
 [**DeleteRateLimitProfile**](ProfilesAPI.md#deleteratelimitprofile) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/rate-limit-profile/{profileId} | Delete rate limit profile
-[**DeleteServiceType**](ProfilesAPI.md#deleteservicetype) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/profiles/service-type/{id} | Delete an existing Gateway QoS Service
+[**DeleteServiceType**](ProfilesAPI.md#deleteservicetype) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/profiles/service-type/{serviceTypeId} | Delete an existing gateway QoS service
 [**DeleteTimeRangeProfile**](ProfilesAPI.md#deletetimerangeprofile) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/time-range-profile/{profileId} | Delete time range profile
-[**DeleteWifiCallingProfile**](ProfilesAPI.md#deletewificallingprofile) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/profiles/wifi-calling/{profileId} | Delete an exist wifi calling profile
+[**DeleteWifiCallingProfile**](ProfilesAPI.md#deletewificallingprofile) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/profiles/wifi-calling/{profileId} | Delete an exist Wi-Fi calling profile
 [**GetApnProfileList**](ProfilesAPI.md#getapnprofilelist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/profiles/apn | Get APN profile list
-[**GetApnProfilesForIppt**](ProfilesAPI.md#getapnprofilesforippt) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/profiles/apns | Get APN profile list by mac for ippt
+[**GetApnProfilesForIppt**](ProfilesAPI.md#getapnprofilesforippt) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/profiles/apns | Get APN profile list by MAC for ippt
 [**GetGoogleLdapProfileList**](ProfilesAPI.md#getgoogleldapprofilelist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/profiles/ldap/google | Get google LDAP profile list
 [**GetGroupProfiles**](ProfilesAPI.md#getgroupprofiles) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/profiles/groups | Get group profile list
 [**GetGroupProfilesByType**](ProfilesAPI.md#getgroupprofilesbytype) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/profiles/groups/{groupType} | Get group profile list by type
@@ -50,31 +54,32 @@ Method | HTTP request | Description
 [**GetRadiusProfileList**](ProfilesAPI.md#getradiusprofilelist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/profiles/radius | Get RADIUS profile list
 [**GetRadiusUserList**](ProfilesAPI.md#getradiususerlist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/profiles/radius-server/users | Get Build-in RADIUS profile user list
 [**GetRateLimitProfileList**](ProfilesAPI.md#getratelimitprofilelist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/rate-limit-profiles | Get rate limit profile list
-[**GetServiceTypeSummary**](ProfilesAPI.md#getservicetypesummary) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/profiles/service-type-summary | Get all Gateway QoS Service&#39;s ID and name info
+[**GetServiceTypeSummary**](ProfilesAPI.md#getservicetypesummary) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/profiles/service-type-summary | Get all gateway QoS Service&#39;s ID and name info
 [**GetTimeRangeList**](ProfilesAPI.md#gettimerangelist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/time-range-profiles | Get time range profile list
-[**GetWifiCallingProfiles**](ProfilesAPI.md#getwificallingprofiles) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/profiles/wifi-calling | Get wifi calling profile list
-[**ListMdnsProfile**](ProfilesAPI.md#listmdnsprofile) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/profiles/bonjour-service | Get Bonjour Service list
+[**GetWifiCallingProfiles**](ProfilesAPI.md#getwificallingprofiles) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/profiles/wifi-calling | Get Wi-Fi calling profile list
+[**ListMdnsProfile**](ProfilesAPI.md#listmdnsprofile) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/profiles/bonjour-service | Get Bonjour service list
 [**ListRateLimitForHotspot**](ProfilesAPI.md#listratelimitforhotspot) | **Get** /openapi/v1/{omadacId}/hotspot/sites/{siteId}/setting/profiles/rateLimits | get the rate limit list
-[**ListServiceType**](ProfilesAPI.md#listservicetype) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/profiles/service-type | Get Gateway QoS Service list
+[**ListRateLimitForHotspotV2**](ProfilesAPI.md#listratelimitforhotspotv2) | **Get** /openapi/v1/{omadacId}/hotspot/sites/{siteId}/setting/profiles/rate-limits | Get the rate limit list
+[**ListServiceType**](ProfilesAPI.md#listservicetype) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/profiles/service-type | Get gateway QoS service list
 [**ModifyApnProfile**](ProfilesAPI.md#modifyapnprofile) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/profiles/apn/{profileId} | Modify an exist APN profile
 [**ModifyGoogleLdapProfile**](ProfilesAPI.md#modifygoogleldapprofile) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/profiles/ldap/google/{profileId} | Modify an exist google LDAP profile
 [**ModifyGroupProfile**](ProfilesAPI.md#modifygroupprofile) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/profiles/groups/{groupType}/{groupId} | Modify an exist group profile
 [**ModifyLdapProfile**](ProfilesAPI.md#modifyldapprofile) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/profiles/ldap/{ldapProfileId} | Modify an exist LDAP profile
-[**ModifyMdnsProfile**](ProfilesAPI.md#modifymdnsprofile) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/profiles/bonjour-service/{id} | Modify an existing Bonjour Service
-[**ModifyOuiProfile**](ProfilesAPI.md#modifyouiprofile) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/oui-profiles/{ouiId} | Modify OUI Profile
+[**ModifyMdnsProfile**](ProfilesAPI.md#modifymdnsprofile) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/profiles/bonjour-service/{mdnsProfileId} | Modify an existing Bonjour service
+[**ModifyOuiProfile**](ProfilesAPI.md#modifyouiprofile) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/oui-profiles/{ouiId} | Modify OUI profile
 [**ModifyPPSKProfile**](ProfilesAPI.md#modifyppskprofile) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/ppsk-profile/{profileId} | Modify PPSK profile
 [**ModifyRadiusProfile**](ProfilesAPI.md#modifyradiusprofile) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/profiles/radius/{radiusProfileId} | Modify an exist RADIUS profile
 [**ModifyRadiusUser**](ProfilesAPI.md#modifyradiususer) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/profiles/radius-server/users/{userId} | Modify an exist Build-in RADIUS profile user
 [**ModifyRateLimitProfile**](ProfilesAPI.md#modifyratelimitprofile) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/rate-limit-profile/{profileId} | Modify rate limit profile
-[**ModifyServiceType**](ProfilesAPI.md#modifyservicetype) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/profiles/service-type/{id} | Modify an existing Gateway QoS Service
+[**ModifyServiceType**](ProfilesAPI.md#modifyservicetype) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/profiles/service-type/{serviceTypeId} | Modify an existing gateway QoS service
 [**ModifyTimeRangeProfile**](ProfilesAPI.md#modifytimerangeprofile) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/time-range-profile/{profileId} | Modify time range profile
-[**ModifyWifiCallingProfile**](ProfilesAPI.md#modifywificallingprofile) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/profiles/wifi-calling/{profileId} | Modify a wifi calling profile
+[**ModifyWifiCallingProfile**](ProfilesAPI.md#modifywificallingprofile) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/profiles/wifi-calling/{profileId} | Modify a Wi-Fi calling profile
 
 
 
-## AddPSKsToPPSKProfile
+## AddPSKs
 
-> OperationResponseWithoutResult AddPSKsToPPSKProfile(ctx, omadacId, siteId, profileId).AddPSKsOpenApiVO(addPSKsOpenApiVO).Execute()
+> OperationResponseWithoutResult AddPSKs(ctx, omadacId, siteId, profileId).AddPSKsOpenApiVO(addPSKsOpenApiVO).Execute()
 
 Add PSKs to PPSK profile
 
@@ -100,6 +105,84 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ProfilesAPI.AddPSKs(context.Background(), omadacId, siteId, profileId).AddPSKsOpenApiVO(addPSKsOpenApiVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ProfilesAPI.AddPSKs``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `AddPSKs`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `ProfilesAPI.AddPSKs`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**profileId** | **string** | PPSK profile Id | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiAddPSKsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+ **addPSKsOpenApiVO** | [**AddPSKsOpenApiVO**](AddPSKsOpenApiVO.md) |  | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## AddPSKsToPPSKProfile
+
+> OperationResponseWithoutResult AddPSKsToPPSKProfile(ctx, omadacId, siteId, profileId).AddPSKsOpenApiVO(addPSKsOpenApiVO).Execute()
+
+Add PSKs to PPSK profile
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	profileId := "profileId_example" // string | PPSK profile ID
+	addPSKsOpenApiVO := *openapiclient.NewAddPSKsOpenApiVO([]openapiclient.PpskSetting{*openapiclient.NewPpskSetting("Name_example", "Psk_example")}) // AddPSKsOpenApiVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
 	resp, r, err := apiClient.ProfilesAPI.AddPSKsToPPSKProfile(context.Background(), omadacId, siteId, profileId).AddPSKsOpenApiVO(addPSKsOpenApiVO).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `ProfilesAPI.AddPSKsToPPSKProfile``: %v\n", err)
@@ -118,7 +201,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**profileId** | **string** | PPSK profile Id | 
+**profileId** | **string** | PPSK profile ID | 
 
 ### Other Parameters
 
@@ -152,9 +235,9 @@ Name | Type | Description  | Notes
 
 ## AutoCreatePPSK
 
-> []PSK AutoCreatePPSK(ctx, omadacId, siteId).PpskAutoCreateSetting(ppskAutoCreateSetting).Execute()
+> OperationResponseListPSK AutoCreatePPSK(ctx, omadacId, siteId).PpskAutoCreateSetting(ppskAutoCreateSetting).Execute()
 
-Auto Create PSKs
+Auto create PSKs
 
 
 
@@ -182,7 +265,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `ProfilesAPI.AutoCreatePPSK``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `AutoCreatePPSK`: []PSK
+	// response from `AutoCreatePPSK`: OperationResponseListPSK
 	fmt.Fprintf(os.Stdout, "Response from `ProfilesAPI.AutoCreatePPSK`: %v\n", resp)
 }
 ```
@@ -209,7 +292,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**[]PSK**](PSK.md)
+[**OperationResponseListPSK**](OperationResponseListPSK.md)
 
 ### Authorization
 
@@ -225,11 +308,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## CopyWifiCallingProfile
+## BatchDeletePSKs
 
-> OperationResponse CopyWifiCallingProfile(ctx, omadacId, siteId, profileId).CopyWifiCallingProfileOpenApiVO(copyWifiCallingProfileOpenApiVO).Execute()
+> OperationResponseWithoutResult BatchDeletePSKs(ctx, omadacId, siteId, profileId).DeletePSKsOpenApiVO(deletePSKsOpenApiVO).Execute()
 
-Copy wifi calling profile
+Batch delete existing PSKs in a PPSK profile
 
 
 
@@ -248,7 +331,243 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	profileId := "profileId_example" // string | profileId
+	profileId := "profileId_example" // string | PPSK profile Id
+	deletePSKsOpenApiVO := *openapiclient.NewDeletePSKsOpenApiVO([]string{"PpskNameList_example"}) // DeletePSKsOpenApiVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ProfilesAPI.BatchDeletePSKs(context.Background(), omadacId, siteId, profileId).DeletePSKsOpenApiVO(deletePSKsOpenApiVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ProfilesAPI.BatchDeletePSKs``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `BatchDeletePSKs`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `ProfilesAPI.BatchDeletePSKs`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**profileId** | **string** | PPSK profile Id | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiBatchDeletePSKsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+ **deletePSKsOpenApiVO** | [**DeletePSKsOpenApiVO**](DeletePSKsOpenApiVO.md) |  | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## CheckUsedGroupProfile
+
+> OperationResponseFunctionOpenApiVO CheckUsedGroupProfile(ctx, omadacId, siteId, groupType, groupId).Execute()
+
+Check used function for Group
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	groupType := "groupType_example" // string | Type of group profile, 0:IP Group; 1:IP Port Group; 2：Mac Group; 3:IPv6 Group; 4:IPv6 Port Group; 5:Country Group; 7:Domain Group.
+	groupId := "groupId_example" // string | Group profile ID
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ProfilesAPI.CheckUsedGroupProfile(context.Background(), omadacId, siteId, groupType, groupId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ProfilesAPI.CheckUsedGroupProfile``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CheckUsedGroupProfile`: OperationResponseFunctionOpenApiVO
+	fmt.Fprintf(os.Stdout, "Response from `ProfilesAPI.CheckUsedGroupProfile`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**groupType** | **string** | Type of group profile, 0:IP Group; 1:IP Port Group; 2：Mac Group; 3:IPv6 Group; 4:IPv6 Port Group; 5:Country Group; 7:Domain Group. | 
+**groupId** | **string** | Group profile ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCheckUsedGroupProfileRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+
+
+### Return type
+
+[**OperationResponseFunctionOpenApiVO**](OperationResponseFunctionOpenApiVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## CheckUsedGroupProfileDeprecated
+
+> OperationResponseFunctionOpenApiVO CheckUsedGroupProfileDeprecated(ctx, omadacId, siteId, groupType, groupId).Execute()
+
+Check used function for group
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	groupType := "groupType_example" // string | Type of group profile, 0:IP Group; 1:IP Port Group; 2：Mac Group; 3:IPv6 Group; 4:IPv6 Port Group; 5:Country Group; 7:Domain Group.
+	groupId := "groupId_example" // string | Group profile ID
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ProfilesAPI.CheckUsedGroupProfileDeprecated(context.Background(), omadacId, siteId, groupType, groupId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ProfilesAPI.CheckUsedGroupProfileDeprecated``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CheckUsedGroupProfileDeprecated`: OperationResponseFunctionOpenApiVO
+	fmt.Fprintf(os.Stdout, "Response from `ProfilesAPI.CheckUsedGroupProfileDeprecated`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**groupType** | **string** | Type of group profile, 0:IP Group; 1:IP Port Group; 2：Mac Group; 3:IPv6 Group; 4:IPv6 Port Group; 5:Country Group; 7:Domain Group. | 
+**groupId** | **string** | Group profile ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCheckUsedGroupProfileDeprecatedRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+
+
+### Return type
+
+[**OperationResponseFunctionOpenApiVO**](OperationResponseFunctionOpenApiVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## CopyWifiCallingProfile
+
+> OperationResponse CopyWifiCallingProfile(ctx, omadacId, siteId, profileId).CopyWifiCallingProfileOpenApiVO(copyWifiCallingProfileOpenApiVO).Execute()
+
+Copy Wi-Fi calling profile
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	profileId := "profileId_example" // string | Wifi calling profile ID
 	copyWifiCallingProfileOpenApiVO := *openapiclient.NewCopyWifiCallingProfileOpenApiVO() // CopyWifiCallingProfileOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -271,7 +590,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**profileId** | **string** | profileId | 
+**profileId** | **string** | Wifi calling profile ID | 
 
 ### Other Parameters
 
@@ -382,7 +701,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseResIdOpenApiVO CreateApnProfileByMac(ctx, omadacId, siteId, gatewayMac).ApnProfileConfig(apnProfileConfig).Execute()
 
-Create a new APN profile by mac
+Create a new APN profile by MAC
 
 
 
@@ -401,7 +720,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	gatewayMac := "gatewayMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
+	gatewayMac := "gatewayMac_example" // string | Gateway MAC address, like AA-BB-CC-DD-EE-FF
 	apnProfileConfig := *openapiclient.NewApnProfileConfig(int32(123), int32(123), "Name_example", int32(123)) // ApnProfileConfig | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -424,7 +743,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**gatewayMac** | **string** | Device MAC address, like AA-BB-CC-DD-EE-FF | 
+**gatewayMac** | **string** | Gateway MAC address, like AA-BB-CC-DD-EE-FF | 
 
 ### Other Parameters
 
@@ -687,7 +1006,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseResponseIdVO CreateMdnsProfile(ctx, omadacId, siteId).BonjourServiceOpenApiVO(bonjourServiceOpenApiVO).Execute()
 
-Create new Bonjour Service
+Create new Bonjour service
 
 
 
@@ -760,7 +1079,7 @@ Name | Type | Description  | Notes
 
 ## CreateOuiProfile
 
-> OperationResponseWithoutResult CreateOuiProfile(ctx, omadacId, siteId).OuiProfileOpenApiVO(ouiProfileOpenApiVO).Execute()
+> OperationResponseResponseIdVO CreateOuiProfile(ctx, omadacId, siteId).OuiProfileOpenApiVO(ouiProfileOpenApiVO).Execute()
 
 Create OUI profile
 
@@ -790,7 +1109,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `ProfilesAPI.CreateOuiProfile``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `CreateOuiProfile`: OperationResponseWithoutResult
+	// response from `CreateOuiProfile`: OperationResponseResponseIdVO
 	fmt.Fprintf(os.Stdout, "Response from `ProfilesAPI.CreateOuiProfile`: %v\n", resp)
 }
 ```
@@ -817,7 +1136,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+[**OperationResponseResponseIdVO**](OperationResponseResponseIdVO.md)
 
 ### Authorization
 
@@ -833,11 +1152,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## CreatePPSKProfile
+## CreatePPSKProfileByVersionHeader
 
-> OperationResponseResponseIdVO CreatePPSKProfile(ctx, omadacId, siteId).PpskProfile(ppskProfile).Execute()
+> OperationResponseResponseIdVO CreatePPSKProfileByVersionHeader(ctx, omadacId, siteId).ApiVersion(apiVersion).PpskProfileV2(ppskProfileV2).Execute()
 
-Create PPSK profile
+Create PPSK profile V2
 
 
 
@@ -856,17 +1175,18 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	ppskProfile := *openapiclient.NewPpskProfile([]openapiclient.PpskSetting{*openapiclient.NewPpskSetting("Name_example", "Psk_example")}, "ProfileName_example") // PpskProfile | 
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
+	ppskProfileV2 := *openapiclient.NewPpskProfileV2(false, "ProfileName_example") // PpskProfileV2 | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ProfilesAPI.CreatePPSKProfile(context.Background(), omadacId, siteId).PpskProfile(ppskProfile).Execute()
+	resp, r, err := apiClient.ProfilesAPI.CreatePPSKProfileByVersionHeader(context.Background(), omadacId, siteId).ApiVersion(apiVersion).PpskProfileV2(ppskProfileV2).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `ProfilesAPI.CreatePPSKProfile``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `ProfilesAPI.CreatePPSKProfileByVersionHeader``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `CreatePPSKProfile`: OperationResponseResponseIdVO
-	fmt.Fprintf(os.Stdout, "Response from `ProfilesAPI.CreatePPSKProfile`: %v\n", resp)
+	// response from `CreatePPSKProfileByVersionHeader`: OperationResponseResponseIdVO
+	fmt.Fprintf(os.Stdout, "Response from `ProfilesAPI.CreatePPSKProfileByVersionHeader`: %v\n", resp)
 }
 ```
 
@@ -881,14 +1201,15 @@ Name | Type | Description  | Notes
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiCreatePPSKProfileRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiCreatePPSKProfileByVersionHeaderRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **ppskProfile** | [**PpskProfile**](PpskProfile.md) |  | 
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
+ **ppskProfileV2** | [**PpskProfileV2**](PpskProfileV2.md) |  | 
 
 ### Return type
 
@@ -1212,7 +1533,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseResponseIdVO CreateServiceType(ctx, omadacId, siteId).GatewayQosServiceOpenApiVO(gatewayQosServiceOpenApiVO).Execute()
 
-Create new Gateway QoS Service
+Create new gateway QoS service
 
 
 
@@ -1360,9 +1681,9 @@ Name | Type | Description  | Notes
 
 ## CreateWifiCallingProfile
 
-> OperationResponse CreateWifiCallingProfile(ctx, omadacId, siteId).CreateWifiCallingProfileOpenApiVO(createWifiCallingProfileOpenApiVO).Execute()
+> OperationResponseResultMapOpenApiVO CreateWifiCallingProfile(ctx, omadacId, siteId).CreateWifiCallingProfileOpenApiVO(createWifiCallingProfileOpenApiVO).Execute()
 
-Create a new wifi calling profile
+Create a new Wi-Fi calling profile
 
 
 
@@ -1381,7 +1702,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	createWifiCallingProfileOpenApiVO := *openapiclient.NewCreateWifiCallingProfileOpenApiVO() // CreateWifiCallingProfileOpenApiVO | 
+	createWifiCallingProfileOpenApiVO := *openapiclient.NewCreateWifiCallingProfileOpenApiVO([]openapiclient.CarrierOpenApiVO{*openapiclient.NewCarrierOpenApiVO("CarrierName_example", []openapiclient.EPDGOpenApiVO{*openapiclient.NewEPDGOpenApiVO(int32(123), int32(123))})}, "Name_example") // CreateWifiCallingProfileOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1390,7 +1711,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `ProfilesAPI.CreateWifiCallingProfile``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `CreateWifiCallingProfile`: OperationResponse
+	// response from `CreateWifiCallingProfile`: OperationResponseResultMapOpenApiVO
 	fmt.Fprintf(os.Stdout, "Response from `ProfilesAPI.CreateWifiCallingProfile`: %v\n", resp)
 }
 ```
@@ -1417,7 +1738,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**OperationResponse**](OperationResponse.md)
+[**OperationResponseResultMapOpenApiVO**](OperationResponseResultMapOpenApiVO.md)
 
 ### Authorization
 
@@ -1437,7 +1758,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult DeleteAllPPSKProfiles(ctx, omadacId, siteId).Execute()
 
-Delete All PPSK profiles
+Delete all PPSK profiles
 
 
 
@@ -1529,7 +1850,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	profileId := "profileId_example" // string | APN profile ID.
+	profileId := "profileId_example" // string | APN profile ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1551,7 +1872,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**profileId** | **string** | APN profile ID. | 
+**profileId** | **string** | APN profile ID | 
 
 ### Other Parameters
 
@@ -1605,7 +1926,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	profileId := "profileId_example" // string | google LDAP profile ID.
+	profileId := "profileId_example" // string | Google LDAP profile ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1627,7 +1948,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**profileId** | **string** | google LDAP profile ID. | 
+**profileId** | **string** | Google LDAP profile ID | 
 
 ### Other Parameters
 
@@ -1682,7 +2003,7 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	groupType := "groupType_example" // string | Type of group profile, 0:IP Group; 1:IP Port Group; 2：Mac Group; 3:IPv6 Group; 4:IPv6 Port Group; 5:Country Group; 7:Domain Group.
-	groupId := "groupId_example" // string | Group profile id.
+	groupId := "groupId_example" // string | Group profile ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1705,7 +2026,7 @@ Name | Type | Description  | Notes
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
 **groupType** | **string** | Type of group profile, 0:IP Group; 1:IP Port Group; 2：Mac Group; 3:IPv6 Group; 4:IPv6 Port Group; 5:Country Group; 7:Domain Group. | 
-**groupId** | **string** | Group profile id. | 
+**groupId** | **string** | Group profile ID | 
 
 ### Other Parameters
 
@@ -1815,9 +2136,9 @@ Name | Type | Description  | Notes
 
 ## DeleteMdnsProfile
 
-> OperationResponseWithoutResult DeleteMdnsProfile(ctx, omadacId, siteId, id).Execute()
+> OperationResponseWithoutResult DeleteMdnsProfile(ctx, omadacId, siteId, mdnsProfileId).Execute()
 
-Delete an existing Bonjour Service
+Delete an existing Bonjour service
 
 
 
@@ -1836,11 +2157,11 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	id := "id_example" // string | Bonjour Service ID
+	mdnsProfileId := "mdnsProfileId_example" // string | Bonjour Service ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ProfilesAPI.DeleteMdnsProfile(context.Background(), omadacId, siteId, id).Execute()
+	resp, r, err := apiClient.ProfilesAPI.DeleteMdnsProfile(context.Background(), omadacId, siteId, mdnsProfileId).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `ProfilesAPI.DeleteMdnsProfile``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1858,7 +2179,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**id** | **string** | Bonjour Service ID | 
+**mdnsProfileId** | **string** | Bonjour Service ID | 
 
 ### Other Parameters
 
@@ -1893,7 +2214,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult DeleteOuiProfile(ctx, omadacId, siteId, ouiId).Execute()
 
-Delete OUI Profile
+Delete OUI profile
 
 
 
@@ -1988,7 +2309,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	profileId := "profileId_example" // string | PPSK profile Id
+	profileId := "profileId_example" // string | PPSK profile ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -2010,7 +2331,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**profileId** | **string** | PPSK profile Id | 
+**profileId** | **string** | PPSK profile ID | 
 
 ### Other Parameters
 
@@ -2064,7 +2385,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	profileId := "profileId_example" // string | PPSK profile Id
+	profileId := "profileId_example" // string | PPSK profile ID
 	deletePSKsOpenApiVO := *openapiclient.NewDeletePSKsOpenApiVO([]string{"PpskNameList_example"}) // DeletePSKsOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -2087,7 +2408,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**profileId** | **string** | PPSK profile Id | 
+**profileId** | **string** | PPSK profile ID | 
 
 ### Other Parameters
 
@@ -2218,7 +2539,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	userId := "userId_example" // string | Build-in RADIUS profile user Id
+	userId := "userId_example" // string | Built-in RADIUS profile user ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -2240,7 +2561,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**userId** | **string** | Build-in RADIUS profile user Id | 
+**userId** | **string** | Built-in RADIUS profile user ID | 
 
 ### Other Parameters
 
@@ -2294,7 +2615,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	profileId := "profileId_example" // string | Profile ID
+	profileId := "profileId_example" // string | Rate limit profile ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -2316,7 +2637,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**profileId** | **string** | Profile ID | 
+**profileId** | **string** | Rate limit profile ID | 
 
 ### Other Parameters
 
@@ -2349,9 +2670,9 @@ Name | Type | Description  | Notes
 
 ## DeleteServiceType
 
-> OperationResponseWithoutResult DeleteServiceType(ctx, omadacId, siteId, id).Execute()
+> OperationResponseWithoutResult DeleteServiceType(ctx, omadacId, siteId, serviceTypeId).Execute()
 
-Delete an existing Gateway QoS Service
+Delete an existing gateway QoS service
 
 
 
@@ -2370,11 +2691,11 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	id := "id_example" // string | Gateway QoS Service ID
+	serviceTypeId := "serviceTypeId_example" // string | Gateway QoS Service ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ProfilesAPI.DeleteServiceType(context.Background(), omadacId, siteId, id).Execute()
+	resp, r, err := apiClient.ProfilesAPI.DeleteServiceType(context.Background(), omadacId, siteId, serviceTypeId).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `ProfilesAPI.DeleteServiceType``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2392,7 +2713,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**id** | **string** | Gateway QoS Service ID | 
+**serviceTypeId** | **string** | Gateway QoS Service ID | 
 
 ### Other Parameters
 
@@ -2446,7 +2767,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	profileId := "profileId_example" // string | Profile ID
+	profileId := "profileId_example" // string | Time range profile ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -2468,7 +2789,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**profileId** | **string** | Profile ID | 
+**profileId** | **string** | Time range profile ID | 
 
 ### Other Parameters
 
@@ -2503,7 +2824,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult DeleteWifiCallingProfile(ctx, omadacId, siteId, profileId).Execute()
 
-Delete an exist wifi calling profile
+Delete an exist Wi-Fi calling profile
 
 
 
@@ -2522,7 +2843,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	profileId := "profileId_example" // string | wifi calling profile ID.
+	profileId := "profileId_example" // string | Wifi calling profile ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -2544,7 +2865,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**profileId** | **string** | wifi calling profile ID. | 
+**profileId** | **string** | Wifi calling profile ID | 
 
 ### Other Parameters
 
@@ -2652,7 +2973,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseApnProfileData GetApnProfilesForIppt(ctx, omadacId, siteId, gatewayMac).Execute()
 
-Get APN profile list by mac for ippt
+Get APN profile list by MAC for ippt
 
 
 
@@ -2671,7 +2992,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	gatewayMac := "gatewayMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
+	gatewayMac := "gatewayMac_example" // string | Gateway MAC address, like AA-BB-CC-DD-EE-FF
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -2693,7 +3014,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**gatewayMac** | **string** | Device MAC address, like AA-BB-CC-DD-EE-FF | 
+**gatewayMac** | **string** | Gateway MAC address, like AA-BB-CC-DD-EE-FF | 
 
 ### Other Parameters
 
@@ -3113,10 +3434,10 @@ import (
 )
 
 func main() {
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -3146,10 +3467,10 @@ Other parameters are passed through a pointer to a apiGetOuiProfileListRequest s
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
 
 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -3192,7 +3513,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	profileId := "profileId_example" // string | PPSK profile Id
+	profileId := "profileId_example" // string | PPSK profile ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -3214,7 +3535,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**profileId** | **string** | PPSK profile Id | 
+**profileId** | **string** | PPSK profile ID | 
 
 ### Other Parameters
 
@@ -3414,8 +3735,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 	sortsUsername := "sortsUsername_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -3448,8 +3769,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
  **sortsUsername** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
 
 ### Return type
@@ -3547,7 +3868,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseResponseDataVOGatewayQosServiceSummaryOpenApiVO GetServiceTypeSummary(ctx, omadacId, siteId).Execute()
 
-Get all Gateway QoS Service's ID and name info
+Get all gateway QoS Service's ID and name info
 
 
 
@@ -3693,7 +4014,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseListWifiCallingProfileOpenApiVO GetWifiCallingProfiles(ctx, omadacId, siteId).Execute()
 
-Get wifi calling profile list
+Get Wi-Fi calling profile list
 
 
 
@@ -3766,7 +4087,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseResponseDataVOBonjourServiceDetailOpenApiVO ListMdnsProfile(ctx, omadacId, siteId).Execute()
 
-Get Bonjour Service list
+Get Bonjour service list
 
 
 
@@ -3908,11 +4229,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## ListServiceType
+## ListRateLimitForHotspotV2
 
-> OperationResponseGridVOGatewayQosServiceDetailOpenApiVO ListServiceType(ctx, omadacId, siteId).Page(page).PageSize(pageSize).Execute()
+> OperationResponseListRateLimitProfileVO ListRateLimitForHotspotV2(ctx, omadacId, siteId).Execute()
 
-Get Gateway QoS Service list
+Get the rate limit list
 
 
 
@@ -3931,8 +4252,81 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.ProfilesAPI.ListRateLimitForHotspotV2(context.Background(), omadacId, siteId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `ProfilesAPI.ListRateLimitForHotspotV2``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ListRateLimitForHotspotV2`: OperationResponseListRateLimitProfileVO
+	fmt.Fprintf(os.Stdout, "Response from `ProfilesAPI.ListRateLimitForHotspotV2`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiListRateLimitForHotspotV2Request struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+### Return type
+
+[**OperationResponseListRateLimitProfileVO**](OperationResponseListRateLimitProfileVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ListServiceType
+
+> OperationResponseGridVOGatewayQosServiceDetailOpenApiVO ListServiceType(ctx, omadacId, siteId).Page(page).PageSize(pageSize).Execute()
+
+Get gateway QoS service list
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -3964,8 +4358,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -4008,7 +4402,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	profileId := "profileId_example" // string | APN profile ID.
+	profileId := "profileId_example" // string | APN profile ID
 	apnProfileConfig := *openapiclient.NewApnProfileConfig(int32(123), int32(123), "Name_example", int32(123)) // ApnProfileConfig | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -4031,7 +4425,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**profileId** | **string** | APN profile ID. | 
+**profileId** | **string** | APN profile ID | 
 
 ### Other Parameters
 
@@ -4167,7 +4561,7 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	groupType := "groupType_example" // string | Type of group profile, 0:IP Group; 1:IP Port Group; 2：Mac Group; 3:IPv6 Group; 4:IPv6 Port Group; 5:Country Group; 7:Domain Group.
-	groupId := "groupId_example" // string | Group profile id.
+	groupId := "groupId_example" // string | Group profile ID
 	createGroupOpenApiVO := *openapiclient.NewCreateGroupOpenApiVO("Name_example", int32(123)) // CreateGroupOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -4191,7 +4585,7 @@ Name | Type | Description  | Notes
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
 **groupType** | **string** | Type of group profile, 0:IP Group; 1:IP Port Group; 2：Mac Group; 3:IPv6 Group; 4:IPv6 Port Group; 5:Country Group; 7:Domain Group. | 
-**groupId** | **string** | Group profile id. | 
+**groupId** | **string** | Group profile ID | 
 
 ### Other Parameters
 
@@ -4304,9 +4698,9 @@ Name | Type | Description  | Notes
 
 ## ModifyMdnsProfile
 
-> OperationResponseWithoutResult ModifyMdnsProfile(ctx, omadacId, siteId, id).BonjourServiceOpenApiVO(bonjourServiceOpenApiVO).Execute()
+> OperationResponseWithoutResult ModifyMdnsProfile(ctx, omadacId, siteId, mdnsProfileId).BonjourServiceOpenApiVO(bonjourServiceOpenApiVO).Execute()
 
-Modify an existing Bonjour Service
+Modify an existing Bonjour service
 
 
 
@@ -4325,12 +4719,12 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	id := "id_example" // string | Bonjour Service ID
+	mdnsProfileId := "mdnsProfileId_example" // string | Bonjour Service ID
 	bonjourServiceOpenApiVO := *openapiclient.NewBonjourServiceOpenApiVO("Name_example", []string{"ServiceIds_example"}) // BonjourServiceOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ProfilesAPI.ModifyMdnsProfile(context.Background(), omadacId, siteId, id).BonjourServiceOpenApiVO(bonjourServiceOpenApiVO).Execute()
+	resp, r, err := apiClient.ProfilesAPI.ModifyMdnsProfile(context.Background(), omadacId, siteId, mdnsProfileId).BonjourServiceOpenApiVO(bonjourServiceOpenApiVO).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `ProfilesAPI.ModifyMdnsProfile``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -4348,7 +4742,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**id** | **string** | Bonjour Service ID | 
+**mdnsProfileId** | **string** | Bonjour Service ID | 
 
 ### Other Parameters
 
@@ -4384,7 +4778,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult ModifyOuiProfile(ctx, omadacId, siteId, ouiId).OuiProfileOpenApiVO(ouiProfileOpenApiVO).Execute()
 
-Modify OUI Profile
+Modify OUI profile
 
 
 
@@ -4481,7 +4875,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	profileId := "profileId_example" // string | PPSK profile Id
+	profileId := "profileId_example" // string | PPSK profile ID
 	ppskProfile := *openapiclient.NewPpskProfile([]openapiclient.PpskSetting{*openapiclient.NewPpskSetting("Name_example", "Psk_example")}, "ProfileName_example") // PpskProfile | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -4504,7 +4898,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**profileId** | **string** | PPSK profile Id | 
+**profileId** | **string** | PPSK profile ID | 
 
 ### Other Parameters
 
@@ -4637,7 +5031,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	userId := "userId_example" // string | Build-in RADIUS profile user Id
+	userId := "userId_example" // string | Built-in RADIUS profile user ID
 	createRadiusUserOpenApiVO := *openapiclient.NewCreateRadiusUserOpenApiVO(int32(123)) // CreateRadiusUserOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -4660,7 +5054,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**userId** | **string** | Build-in RADIUS profile user Id | 
+**userId** | **string** | Built-in RADIUS profile user ID | 
 
 ### Other Parameters
 
@@ -4715,7 +5109,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	profileId := "profileId_example" // string | Profile ID
+	profileId := "profileId_example" // string | Rate limit profile ID
 	updateRateLimitProfileOpenApiVO := *openapiclient.NewUpdateRateLimitProfileOpenApiVO(false, "Name_example", false) // UpdateRateLimitProfileOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -4738,7 +5132,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**profileId** | **string** | Profile ID | 
+**profileId** | **string** | Rate limit profile ID | 
 
 ### Other Parameters
 
@@ -4772,9 +5166,9 @@ Name | Type | Description  | Notes
 
 ## ModifyServiceType
 
-> OperationResponseWithoutResult ModifyServiceType(ctx, omadacId, siteId, id).GatewayQosServiceOpenApiVO(gatewayQosServiceOpenApiVO).Execute()
+> OperationResponseWithoutResult ModifyServiceType(ctx, omadacId, siteId, serviceTypeId).GatewayQosServiceOpenApiVO(gatewayQosServiceOpenApiVO).Execute()
 
-Modify an existing Gateway QoS Service
+Modify an existing gateway QoS service
 
 
 
@@ -4793,12 +5187,12 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	id := "id_example" // string | Gateway QoS Service ID
+	serviceTypeId := "serviceTypeId_example" // string | Gateway QoS Service ID
 	gatewayQosServiceOpenApiVO := *openapiclient.NewGatewayQosServiceOpenApiVO("Name_example", int32(123)) // GatewayQosServiceOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.ProfilesAPI.ModifyServiceType(context.Background(), omadacId, siteId, id).GatewayQosServiceOpenApiVO(gatewayQosServiceOpenApiVO).Execute()
+	resp, r, err := apiClient.ProfilesAPI.ModifyServiceType(context.Background(), omadacId, siteId, serviceTypeId).GatewayQosServiceOpenApiVO(gatewayQosServiceOpenApiVO).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `ProfilesAPI.ModifyServiceType``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -4816,7 +5210,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**id** | **string** | Gateway QoS Service ID | 
+**serviceTypeId** | **string** | Gateway QoS Service ID | 
 
 ### Other Parameters
 
@@ -4871,7 +5265,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	profileId := "profileId_example" // string | Profile ID
+	profileId := "profileId_example" // string | Time range profile ID
 	updateTimeRangeProfileOpenApiVO := *openapiclient.NewUpdateTimeRangeProfileOpenApiVO(int32(123), "Name_example", []openapiclient.ScheduleTimeOpenApiVO{*openapiclient.NewScheduleTimeOpenApiVO(int32(123), int32(123), int32(123), int32(123), int32(123))}) // UpdateTimeRangeProfileOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -4894,7 +5288,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**profileId** | **string** | Profile ID | 
+**profileId** | **string** | Time range profile ID | 
 
 ### Other Parameters
 
@@ -4930,7 +5324,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult ModifyWifiCallingProfile(ctx, omadacId, siteId, profileId).CreateWifiCallingProfileOpenApiVO(createWifiCallingProfileOpenApiVO).Execute()
 
-Modify a wifi calling profile
+Modify a Wi-Fi calling profile
 
 
 
@@ -4949,8 +5343,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	profileId := "profileId_example" // string | Wifi calling profile ID.
-	createWifiCallingProfileOpenApiVO := *openapiclient.NewCreateWifiCallingProfileOpenApiVO() // CreateWifiCallingProfileOpenApiVO | 
+	profileId := "profileId_example" // string | Wifi calling profile ID
+	createWifiCallingProfileOpenApiVO := *openapiclient.NewCreateWifiCallingProfileOpenApiVO([]openapiclient.CarrierOpenApiVO{*openapiclient.NewCarrierOpenApiVO("CarrierName_example", []openapiclient.EPDGOpenApiVO{*openapiclient.NewEPDGOpenApiVO(int32(123), int32(123))})}, "Name_example") // CreateWifiCallingProfileOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -4972,7 +5366,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**profileId** | **string** | Wifi calling profile ID. | 
+**profileId** | **string** | Wifi calling profile ID | 
 
 ### Other Parameters
 

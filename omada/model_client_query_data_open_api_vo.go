@@ -12,8 +12,6 @@ package omada
 
 import (
 	"encoding/json"
-	"bytes"
-	"fmt"
 )
 
 // checks if the ClientQueryDataOpenApiVO type satisfies the MappedNullable interface at compile time
@@ -21,29 +19,30 @@ var _ MappedNullable = &ClientQueryDataOpenApiVO{}
 
 // ClientQueryDataOpenApiVO struct for ClientQueryDataOpenApiVO
 type ClientQueryDataOpenApiVO struct {
+	// Filters of the query.
 	Filters *ClientQueryFiltersOpenApiVO `json:"filters,omitempty"`
-	// Start from 1.
-	Page int32 `json:"page"`
-	// It should be within the range of 1–1000.
-	PageSize int32 `json:"pageSize"`
+	// Start from 1. Defaults to 1.
+	Page *int32 `json:"page,omitempty"`
+	// It should be within the range of 1–1000. Defaults to 20.
+	PageSize *int32 `json:"pageSize,omitempty"`
 	// Scope of clients to query, 0: all, 1: online(default), 2:offline, 3:blocked.
 	Scope *int32 `json:"scope,omitempty"`
 	// Fuzzy query parameters, support field name, mac, ip.
 	SearchKey *string `json:"searchKey,omitempty"`
-	// Sort rule, key: sort field, value: sort direction, value parameter may be one of asc or desc.Optional parameter.
+	// Sort rules in key/value form. The map key is a sortable field name, and the map value is the sort direction (asc or desc).
 	Sorts *map[string]string `json:"sorts,omitempty"`
 }
-
-type _ClientQueryDataOpenApiVO ClientQueryDataOpenApiVO
 
 // NewClientQueryDataOpenApiVO instantiates a new ClientQueryDataOpenApiVO object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewClientQueryDataOpenApiVO(page int32, pageSize int32) *ClientQueryDataOpenApiVO {
+func NewClientQueryDataOpenApiVO() *ClientQueryDataOpenApiVO {
 	this := ClientQueryDataOpenApiVO{}
-	this.Page = page
-	this.PageSize = pageSize
+	var page int32 = 1
+	this.Page = &page
+	var pageSize int32 = 20
+	this.PageSize = &pageSize
 	return &this
 }
 
@@ -52,6 +51,10 @@ func NewClientQueryDataOpenApiVO(page int32, pageSize int32) *ClientQueryDataOpe
 // but it doesn't guarantee that properties required by API are set
 func NewClientQueryDataOpenApiVOWithDefaults() *ClientQueryDataOpenApiVO {
 	this := ClientQueryDataOpenApiVO{}
+	var page int32 = 1
+	this.Page = &page
+	var pageSize int32 = 20
+	this.PageSize = &pageSize
 	return &this
 }
 
@@ -87,52 +90,68 @@ func (o *ClientQueryDataOpenApiVO) SetFilters(v ClientQueryFiltersOpenApiVO) {
 	o.Filters = &v
 }
 
-// GetPage returns the Page field value
+// GetPage returns the Page field value if set, zero value otherwise.
 func (o *ClientQueryDataOpenApiVO) GetPage() int32 {
-	if o == nil {
+	if o == nil || IsNil(o.Page) {
 		var ret int32
 		return ret
 	}
-
-	return o.Page
+	return *o.Page
 }
 
-// GetPageOk returns a tuple with the Page field value
+// GetPageOk returns a tuple with the Page field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *ClientQueryDataOpenApiVO) GetPageOk() (*int32, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Page) {
 		return nil, false
 	}
-	return &o.Page, true
+	return o.Page, true
 }
 
-// SetPage sets field value
+// HasPage returns a boolean if a field has been set.
+func (o *ClientQueryDataOpenApiVO) HasPage() bool {
+	if o != nil && !IsNil(o.Page) {
+		return true
+	}
+
+	return false
+}
+
+// SetPage gets a reference to the given int32 and assigns it to the Page field.
 func (o *ClientQueryDataOpenApiVO) SetPage(v int32) {
-	o.Page = v
+	o.Page = &v
 }
 
-// GetPageSize returns the PageSize field value
+// GetPageSize returns the PageSize field value if set, zero value otherwise.
 func (o *ClientQueryDataOpenApiVO) GetPageSize() int32 {
-	if o == nil {
+	if o == nil || IsNil(o.PageSize) {
 		var ret int32
 		return ret
 	}
-
-	return o.PageSize
+	return *o.PageSize
 }
 
-// GetPageSizeOk returns a tuple with the PageSize field value
+// GetPageSizeOk returns a tuple with the PageSize field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *ClientQueryDataOpenApiVO) GetPageSizeOk() (*int32, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.PageSize) {
 		return nil, false
 	}
-	return &o.PageSize, true
+	return o.PageSize, true
 }
 
-// SetPageSize sets field value
+// HasPageSize returns a boolean if a field has been set.
+func (o *ClientQueryDataOpenApiVO) HasPageSize() bool {
+	if o != nil && !IsNil(o.PageSize) {
+		return true
+	}
+
+	return false
+}
+
+// SetPageSize gets a reference to the given int32 and assigns it to the PageSize field.
 func (o *ClientQueryDataOpenApiVO) SetPageSize(v int32) {
-	o.PageSize = v
+	o.PageSize = &v
 }
 
 // GetScope returns the Scope field value if set, zero value otherwise.
@@ -244,8 +263,12 @@ func (o ClientQueryDataOpenApiVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Filters) {
 		toSerialize["filters"] = o.Filters
 	}
-	toSerialize["page"] = o.Page
-	toSerialize["pageSize"] = o.PageSize
+	if !IsNil(o.Page) {
+		toSerialize["page"] = o.Page
+	}
+	if !IsNil(o.PageSize) {
+		toSerialize["pageSize"] = o.PageSize
+	}
 	if !IsNil(o.Scope) {
 		toSerialize["scope"] = o.Scope
 	}
@@ -256,44 +279,6 @@ func (o ClientQueryDataOpenApiVO) ToMap() (map[string]interface{}, error) {
 		toSerialize["sorts"] = o.Sorts
 	}
 	return toSerialize, nil
-}
-
-func (o *ClientQueryDataOpenApiVO) UnmarshalJSON(data []byte) (err error) {
-	// This validates that all required properties are included in the JSON object
-	// by unmarshalling the object into a generic map with string keys and checking
-	// that every required field exists as a key in the generic map.
-	requiredProperties := []string{
-		"page",
-		"pageSize",
-	}
-
-	allProperties := make(map[string]interface{})
-
-	err = json.Unmarshal(data, &allProperties)
-
-	if err != nil {
-		return err;
-	}
-
-	for _, requiredProperty := range(requiredProperties) {
-		if _, exists := allProperties[requiredProperty]; !exists {
-			return fmt.Errorf("no value given for required property %v", requiredProperty)
-		}
-	}
-
-	varClientQueryDataOpenApiVO := _ClientQueryDataOpenApiVO{}
-
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varClientQueryDataOpenApiVO)
-
-	if err != nil {
-		return err
-	}
-
-	*o = ClientQueryDataOpenApiVO(varClientQueryDataOpenApiVO)
-
-	return err
 }
 
 type NullableClientQueryDataOpenApiVO struct {

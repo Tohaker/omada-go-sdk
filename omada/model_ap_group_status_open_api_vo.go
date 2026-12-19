@@ -21,7 +21,7 @@ var _ MappedNullable = &ApGroupStatusOpenApiVO{}
 type ApGroupStatusOpenApiVO struct {
 	// the number of AP Groups
 	ApGroupNum *int64 `json:"apGroupNum,omitempty"`
-	// whether the number of AP Groups exceeds the limit
+	// Whether the number of AP Groups exceeds the limit. true: the limit is exceeded; false: the limit is not exceeded.
 	Exceeded *bool `json:"exceeded,omitempty"`
 }
 

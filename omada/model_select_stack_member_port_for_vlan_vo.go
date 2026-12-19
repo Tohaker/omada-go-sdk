@@ -17,7 +17,7 @@ import (
 // checks if the SelectStackMemberPortForVlanVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SelectStackMemberPortForVlanVO{}
 
-// SelectStackMemberPortForVlanVO Ports
+// SelectStackMemberPortForVlanVO struct for SelectStackMemberPortForVlanVO
 type SelectStackMemberPortForVlanVO struct {
 	// Whether the port is affected.
 	Enable *bool `json:"Enable,omitempty"`
@@ -37,6 +37,7 @@ type SelectStackMemberPortForVlanVO struct {
 	Id *int32 `json:"id,omitempty"`
 	// Lag ID. It indicates the lag id of the port when the port is in a lag.
 	LagId *int32 `json:"lagId,omitempty"`
+	// Whether MAD is enabled on the port of the stack device.
 	MadEnable *bool `json:"madEnable,omitempty"`
 	// Name.
 	Name *string `json:"name,omitempty"`
@@ -64,6 +65,7 @@ type SelectStackMemberPortForVlanVO struct {
 	Type *int32 `json:"type,omitempty"`
 	// Whether the auto-select port is unselected by user.
 	UnSelectByUser *bool `json:"unSelectByUser,omitempty"`
+	// The upper device of the port
 	UpperDevice *DeviceBriefVO `json:"upperDevice,omitempty"`
 }
 

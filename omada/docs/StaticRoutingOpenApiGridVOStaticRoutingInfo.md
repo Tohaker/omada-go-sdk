@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **CurrentPage** | Pointer to **int32** | Current page number. | [optional] 
 **CurrentSize** | Pointer to **int32** | Number of entries per page. | [optional] 
-**Data** | Pointer to [**[]StaticRoutingInfo**](StaticRoutingInfo.md) |  | [optional] 
+**Data** | Pointer to [**[]StaticRoutingInfo**](StaticRoutingInfo.md) | Items on the current page. | [optional] 
 **SupportByDsLiteAndMapE** | Pointer to **bool** | Whether this feature is supported for the DS-Lite or Map-E WAN connection types. | [optional] 
 **SupportVirtualWan** | Pointer to **bool** | Whether Virtual Wan is supported in Static Route. | [optional] 
 **SupportVpnClient** | Pointer to **bool** | Whether VPN Client is supported in Static Route. | [optional] 

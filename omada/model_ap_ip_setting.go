@@ -21,9 +21,11 @@ var _ MappedNullable = &ApIPSetting{}
 
 // ApIPSetting struct for ApIPSetting
 type ApIPSetting struct {
+	// DHCP IP setting
 	DhcpIpSetting *DhcpIpSettingEntity `json:"dhcpIpSetting,omitempty"`
-	// Mode should be a value as follows: Static; DHCP
+	// Mode should be a value as follows: static; dhcp
 	Mode string `json:"mode"`
+	// Static IP setting
 	StaticIpSetting *StaticIpSettingEntity `json:"staticIpSetting,omitempty"`
 }
 

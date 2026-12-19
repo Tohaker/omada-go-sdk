@@ -4,13 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AccessCapacityScoreDetail** | Pointer to [**SubSingleHealthInfoDetailVO**](SubSingleHealthInfoDetailVO.md) |  | [optional] 
-**AccessTimeScoreDetail** | Pointer to [**SubSingleHealthInfoDetailVO**](SubSingleHealthInfoDetailVO.md) |  | [optional] 
-**ChannelInterUtilDetail** | Pointer to [**ChannelInterferenceSubHealthInfoVO**](ChannelInterferenceSubHealthInfoVO.md) |  | [optional] 
-**ChannelUtilScoreDetail** | Pointer to [**SubSingleHealthInfoDetailVO**](SubSingleHealthInfoDetailVO.md) |  | [optional] 
-**RssiScoreDetail** | Pointer to [**SubSingleHealthInfoDetailVO**](SubSingleHealthInfoDetailVO.md) |  | [optional] 
+**AccessCapacityScoreDetail** | Pointer to [**SubSingleHealthInfoDetailVO**](SubSingleHealthInfoDetailVO.md) | Access capacity score detail info | [optional] 
+**AccessTimeScoreDetail** | Pointer to [**SubSingleHealthInfoDetailVO**](SubSingleHealthInfoDetailVO.md) | Access time score detail info | [optional] 
+**ChannelInterUtilDetail** | Pointer to [**ChannelInterferenceSubHealthInfoVO**](ChannelInterferenceSubHealthInfoVO.md) | Channel interference rate score detail info | [optional] 
+**ChannelUtilScoreDetail** | Pointer to [**SubSingleHealthInfoDetailVO**](SubSingleHealthInfoDetailVO.md) | Channel utilization score detail info | [optional] 
+**RssiScoreDetail** | Pointer to [**SubSingleHealthInfoDetailVO**](SubSingleHealthInfoDetailVO.md) | Rssi score detail info | [optional] 
 **WifiHealthScore** | Pointer to **int32** | Wifi health score | [optional] 
-**WirelessClientQualityDetail** | Pointer to [**OnBoardingTimeSubHealthDetailVO**](OnBoardingTimeSubHealthDetailVO.md) |  | [optional] 
+**WirelessClientQualityDetail** | Pointer to [**OnBoardingTimeSubHealthDetailVO**](OnBoardingTimeSubHealthDetailVO.md) | Wireless client access quality detail info | [optional] 
 
 ## Methods
 

@@ -16,8 +16,8 @@ Name | Type | Description | Notes
 **SupportES** | Pointer to **bool** | Whether the site supports adopting Agile Series Switches | [optional] 
 **SupportL2** | Pointer to **bool** | Whether the site supports adopting Non-Agile Series Switches | [optional] 
 **TagIds** | Pointer to **[]string** | Site tag ID | [optional] 
-**TimeZone** | Pointer to **string** | For the values of the timezone of the site, refer to section 5.1 of the Open API Access Guide. | [optional] 
-**Type** | Pointer to **int32** | Site type(only for pro controller). It should be a value as follows: 0: Basic Site; 1: Pro Site | [optional] 
+**TimeZone** | Pointer to **string** | For the values of the timezone of the site, refer to section 7.1 of the OpenAPI Access Guide. | [optional] 
+**Type** | Pointer to **int32** | Site type. It should be a value as follows: 0: Basic Site; 1: Pro Site | [optional] 
 
 ## Methods
 

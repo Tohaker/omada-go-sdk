@@ -21,7 +21,7 @@ var _ MappedNullable = &OnuInformationAdminStatusEditConfigDTO{}
 
 // OnuInformationAdminStatusEditConfigDTO struct for OnuInformationAdminStatusEditConfigDTO
 type OnuInformationAdminStatusEditConfigDTO struct {
-	// Admin status should be a value as follows:ACTIVATE,DEACTIVATE
+	// Admin status should be a value as follows:ACTIVATE,DEACTIVATE.
 	AdminStatus string `json:"adminStatus"`
 	// ONU identifier list
 	Keys []string `json:"keys"`

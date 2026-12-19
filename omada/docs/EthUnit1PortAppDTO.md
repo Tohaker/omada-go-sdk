@@ -16,7 +16,7 @@ Name | Type | Description | Notes
 **SpeedLink** | Pointer to **int32** | Port speed negotiation mode: 0 represents Auto, and all other values are in Mbps. | [optional] 
 **SpeedMax** | Pointer to **int32** | The maximum rate that this port can achieve, in Mbps.SpeedMax should be null | [optional] 
 **Status** | Pointer to **int32** | Port switch status.Status should be a value as follows:0:DISABLE;1:ENABLE | [optional] 
-**Type** | Pointer to **int32** | Port type.Type should be null.Type is a value as follows:0:COPPER;1:COMBO;2:SFP;3:SFP+;4:RJ45 | [optional] 
+**Type** | Pointer to **int32** | Port type.Type should be null.Type is a value as follows:0:COPPER;1:COMBO;2:SFP;3:SFP+;4:RJ45;5:QSFP+ | [optional] 
 
 ## Methods
 

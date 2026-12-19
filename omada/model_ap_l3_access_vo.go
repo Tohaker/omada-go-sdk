@@ -17,7 +17,7 @@ import (
 // checks if the ApL3AccessVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ApL3AccessVO{}
 
-// ApL3AccessVO EAP L3 Accessibility setting.
+// ApL3AccessVO struct for ApL3AccessVO
 type ApL3AccessVO struct {
 	// Whether to enable the EAP L3 Accessibility setting.
 	Enable *bool `json:"enable,omitempty"`

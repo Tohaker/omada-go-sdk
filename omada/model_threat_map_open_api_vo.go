@@ -17,7 +17,7 @@ import (
 // checks if the ThreatMapOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ThreatMapOpenApiVO{}
 
-// ThreatMapOpenApiVO Threat Map List.
+// ThreatMapOpenApiVO struct for ThreatMapOpenApiVO
 type ThreatMapOpenApiVO struct {
 	// Number of threats.
 	Attempts *int64 `json:"attempts,omitempty"`

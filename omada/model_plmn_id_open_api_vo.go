@@ -17,7 +17,7 @@ import (
 // checks if the PlmnIdOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &PlmnIdOpenApiVO{}
 
-// PlmnIdOpenApiVO PLMN ID list, enter PLMN ID of 802.11u 3GPP cellular network.<br />Note: Up to 6 entries are allowed for the PLMN ID list.
+// PlmnIdOpenApiVO struct for PlmnIdOpenApiVO
 type PlmnIdOpenApiVO struct {
 	// Public Land Mobile Network ID.<br />Note: It should be between 10000 and 999999.
 	Value *string `json:"value,omitempty"`

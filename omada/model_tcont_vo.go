@@ -19,7 +19,7 @@ import (
 // checks if the TcontVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &TcontVO{}
 
-// TcontVO Content
+// TcontVO struct for TcontVO
 type TcontVO struct {
 	// The DBA template ID bound to the T-cont. DbaId should be a within the range of 0 to 512. Currently existing DBA templates, including DBA system templates, can also be referenced by the T-cont.
 	DbaId int32 `json:"dbaId"`

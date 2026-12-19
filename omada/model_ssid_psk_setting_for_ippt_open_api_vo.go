@@ -19,7 +19,7 @@ import (
 // checks if the SsidPskSettingForIpptOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SsidPskSettingForIpptOpenApiVO{}
 
-// SsidPskSettingForIpptOpenApiVO WPA-Personal SSID config. This is necessary when the value of security is 3(WPA-Personal).
+// SsidPskSettingForIpptOpenApiVO struct for SsidPskSettingForIpptOpenApiVO
 type SsidPskSettingForIpptOpenApiVO struct {
 	// WPA-Personal encryption. This is necessary when the value of security is 3(WPA-Personal); It should be a value as follows: 1: Auto; 3: AES; When versionPsk is WPA3-SAE, Parameter [encryptionPsk] must be AES.
 	EncryptionPsk int32 `json:"encryptionPsk"`

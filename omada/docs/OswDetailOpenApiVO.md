@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Macs** | Pointer to **[]string** | The collection of macs of the general switches. | [optional] 
+**Macs** | Pointer to **[]string** | The collection of macs of the general switches. Either macs or stackIds is required. However, device template APIs do not support stackIds. In device template scenarios, macs must be provided. | [optional] 
 **NetworkId** | **string** | Network ID. | 
-**StackIds** | Pointer to **[]string** | The collection of stack ids of the stack switches. | [optional] 
+**StackIds** | Pointer to **[]string** | The collection of stack ids of the stack switches. Either macs or stackIds is required. However, device template APIs do not support stackIds. In device template scenarios, macs must be provided. | [optional] 
 **Vlan** | **int32** | VLAN ID. | 
 
 ## Methods

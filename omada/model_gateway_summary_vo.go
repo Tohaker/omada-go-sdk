@@ -17,8 +17,9 @@ import (
 // checks if the GatewaySummaryVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &GatewaySummaryVO{}
 
-// GatewaySummaryVO Gateway summary
+// GatewaySummaryVO struct for GatewaySummaryVO
 type GatewaySummaryVO struct {
+	// Gateway alert
 	GatewayAlert *AlertVO `json:"gatewayAlert,omitempty"`
 	// Gateway CPU and memory utilization
 	GatewayUltilization []GatewayCpuMemUtilListVO `json:"gatewayUltilization,omitempty"`

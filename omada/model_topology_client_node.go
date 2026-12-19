@@ -19,7 +19,9 @@ var _ MappedNullable = &TopologyClientNode{}
 
 // TopologyClientNode Client In Topology.
 type TopologyClientNode struct {
+	// Connected network while connection is wired.
 	ConnectedNetwork *TopologyClientConnectedNetwork `json:"connectedNetwork,omitempty"`
+	// Connected SSID while connection is wireless.
 	ConnectedSsid *TopologyClientConnectedSsid `json:"connectedSsid,omitempty"`
 	// Realtime rxRate
 	DevRxRate *int64 `json:"devRxRate,omitempty"`
@@ -41,9 +43,11 @@ type TopologyClientNode struct {
 	Type *string `json:"type,omitempty"`
 	// Client Vendor.
 	Vendor *string `json:"vendor,omitempty"`
+	// Client uplink information while connection is wired.
 	WiredUpInfo *TopologyClientWiredUpInfo `json:"wiredUpInfo,omitempty"`
 	// Whether the client is wireless.
 	Wireless *bool `json:"wireless,omitempty"`
+	// Client uplink information while connection is wireless.
 	WirelessUpInfo *TopologyClientWirelessUpInfo `json:"wirelessUpInfo,omitempty"`
 }
 

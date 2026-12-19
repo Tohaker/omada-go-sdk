@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **Archived** | Pointer to **bool** | Whether archived. | [optional] 
 **Category** | Pointer to **int32** | Category. | [optional] 
 **Classification** | Pointer to **string** | Classification. | [optional] 
-**CreatTime** | Pointer to **int64** | Creat Time. | [optional] 
+**CreatTime** | Pointer to **int64** | Creat Time. Unit: second. | [optional] 
 **DataUsage** | Pointer to **int64** | Data Usage. | [optional] 
 **DstCountry** | Pointer to **string** | Destination Country. | [optional] 
 **DstIp** | Pointer to **string** | Destination Ip. | [optional] 

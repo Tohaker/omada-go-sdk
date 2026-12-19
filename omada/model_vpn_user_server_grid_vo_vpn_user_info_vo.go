@@ -19,12 +19,15 @@ var _ MappedNullable = &VpnUserServerGridVOVpnUserInfoVO{}
 
 // VpnUserServerGridVOVpnUserInfoVO struct for VpnUserServerGridVOVpnUserInfoVO
 type VpnUserServerGridVOVpnUserInfoVO struct {
+	// Number of unexpired items.
 	Available *int32 `json:"available,omitempty"`
 	// Current page number.
 	CurrentPage *int32 `json:"currentPage,omitempty"`
 	// Number of entries per page.
 	CurrentSize *int32 `json:"currentSize,omitempty"`
+	// Items on the current page.
 	Data []VpnUserInfoVO `json:"data,omitempty"`
+	// Number of expired items.
 	Expired *int32 `json:"expired,omitempty"`
 	// The maximum number of concurrent users supported by VPN.
 	MaxConcurrentUser *int32 `json:"maxConcurrentUser,omitempty"`
@@ -46,9 +49,11 @@ type VpnUserServerGridVOVpnUserInfoVO struct {
 	SupportServerOptional *bool `json:"supportServerOptional,omitempty"`
 	// Whether the SSLVPN configuration is supported by the VPN user.
 	SupportSslVpn *bool `json:"supportSslVpn,omitempty"`
+	// Number of total items.
 	Total *int32 `json:"total,omitempty"`
 	// Total rows of all items.
 	TotalRows *int64 `json:"totalRows,omitempty"`
+	// VPN server information associated with this user list.
 	VpnInfo *VpnUserServerInfoVO `json:"vpnInfo,omitempty"`
 }
 

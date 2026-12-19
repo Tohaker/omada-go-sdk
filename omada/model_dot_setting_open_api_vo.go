@@ -17,11 +17,11 @@ import (
 // checks if the DotSettingOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &DotSettingOpenApiVO{}
 
-// DotSettingOpenApiVO DNS proxy DoT setting, valid when parameter [type] is 2
+// DotSettingOpenApiVO struct for DotSettingOpenApiVO
 type DotSettingOpenApiVO struct {
 	// Custom Service list. Up to 2 DoT default and custom Servers can be selected, setting the parameter [enable] to true indicates the selection of the custom server.
 	CustomizedServers []DotCustomizedServerOpenApiVO `json:"customizedServers,omitempty"`
-	// Preconfigured Server List. DefaultServers should be a value as follows: 0:Google, 1：Cloudflare, 2：OpenDNS, 3：Quad9, 4: CleanBrowsing. Up to 2 DoT default and custom servers can be selected. For example, defaultServers : [0, 1] represents that you have selected default services Google and Cloudflare
+	// Preconfigured server list. defaultServers should be a value as follows: 0: Google; 1: Cloudflare; 2: OpenDNS; 3: Quad9; 4: CleanBrowsing. Up to 2 DoT default and custom servers can be selected.
 	DefaultServers []int32 `json:"defaultServers,omitempty"`
 }
 

@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Addr** | Pointer to **string** | Address IP, like 192.168.0.1 | [optional] 
-**ServerAddrs** | Pointer to **[]string** | Server Address IP List, like 192.168.0.1 | [optional] 
+**ServerAddrs** | Pointer to **[]string** | Server Address IP List, like 192.168.0.1. Required (at least one entry) when the network mode is 2 (DHCP Relay); entries should not be empty or duplicated. | [optional] 
 **VrfId** | Pointer to **string** | VRF ID | [optional] 
 
 ## Methods

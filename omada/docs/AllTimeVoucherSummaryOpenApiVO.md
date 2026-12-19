@@ -4,12 +4,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Created** | Pointer to [**VoucherSummaryOpenApiVO**](VoucherSummaryOpenApiVO.md) |  | [optional] 
-**Current** | Pointer to [**VoucherSummaryOpenApiVO**](VoucherSummaryOpenApiVO.md) |  | [optional] 
-**Expired** | Pointer to [**VoucherSummaryOpenApiVO**](VoucherSummaryOpenApiVO.md) |  | [optional] 
-**Inuse** | Pointer to [**VoucherSummaryOpenApiVO**](VoucherSummaryOpenApiVO.md) |  | [optional] 
+**Created** | Pointer to [**VoucherSummaryOpenApiVO**](VoucherSummaryOpenApiVO.md) | Summary of all created vouchers, including deleted vouchers | [optional] 
+**Current** | Pointer to [**VoucherSummaryOpenApiVO**](VoucherSummaryOpenApiVO.md) | Summary of current vouchers | [optional] 
+**Expired** | Pointer to [**VoucherSummaryOpenApiVO**](VoucherSummaryOpenApiVO.md) | Summary of expired vouchers | [optional] 
+**InUse** | Pointer to [**VoucherSummaryOpenApiVO**](VoucherSummaryOpenApiVO.md) | Summary of in use vouchers | [optional] 
 **SupportVoucherTrafficStat** | Pointer to **bool** | Whether the controller support voucher traffic statistics | [optional] 
-**Unused** | Pointer to [**VoucherSummaryOpenApiVO**](VoucherSummaryOpenApiVO.md) |  | [optional] 
+**Unused** | Pointer to [**VoucherSummaryOpenApiVO**](VoucherSummaryOpenApiVO.md) | Summary of unused vouchers | [optional] 
 
 ## Methods
 
@@ -105,30 +105,30 @@ SetExpired sets Expired field to given value.
 
 HasExpired returns a boolean if a field has been set.
 
-### GetInuse
+### GetInUse
 
-`func (o *AllTimeVoucherSummaryOpenApiVO) GetInuse() VoucherSummaryOpenApiVO`
+`func (o *AllTimeVoucherSummaryOpenApiVO) GetInUse() VoucherSummaryOpenApiVO`
 
-GetInuse returns the Inuse field if non-nil, zero value otherwise.
+GetInUse returns the InUse field if non-nil, zero value otherwise.
 
-### GetInuseOk
+### GetInUseOk
 
-`func (o *AllTimeVoucherSummaryOpenApiVO) GetInuseOk() (*VoucherSummaryOpenApiVO, bool)`
+`func (o *AllTimeVoucherSummaryOpenApiVO) GetInUseOk() (*VoucherSummaryOpenApiVO, bool)`
 
-GetInuseOk returns a tuple with the Inuse field if it's non-nil, zero value otherwise
+GetInUseOk returns a tuple with the InUse field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetInuse
+### SetInUse
 
-`func (o *AllTimeVoucherSummaryOpenApiVO) SetInuse(v VoucherSummaryOpenApiVO)`
+`func (o *AllTimeVoucherSummaryOpenApiVO) SetInUse(v VoucherSummaryOpenApiVO)`
 
-SetInuse sets Inuse field to given value.
+SetInUse sets InUse field to given value.
 
-### HasInuse
+### HasInUse
 
-`func (o *AllTimeVoucherSummaryOpenApiVO) HasInuse() bool`
+`func (o *AllTimeVoucherSummaryOpenApiVO) HasInUse() bool`
 
-HasInuse returns a boolean if a field has been set.
+HasInUse returns a boolean if a field has been set.
 
 ### GetSupportVoucherTrafficStat
 

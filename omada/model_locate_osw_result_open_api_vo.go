@@ -17,7 +17,7 @@ import (
 // checks if the LocateOswResultOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &LocateOswResultOpenApiVO{}
 
-// LocateOswResultOpenApiVO Locate switch ports error information
+// LocateOswResultOpenApiVO struct for LocateOswResultOpenApiVO
 type LocateOswResultOpenApiVO struct {
 	// Error code
 	ErrorCode *int32 `json:"errorCode,omitempty"`

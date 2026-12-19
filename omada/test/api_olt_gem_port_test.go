@@ -39,7 +39,7 @@ func Test_omada_OLTGemPortAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test OLTGemPortAPIService DeleteGemPort", func(t *testing.T) {
+	t.Run("Test OLTGemPortAPIService BatchDeleteGemPorts", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
@@ -48,7 +48,41 @@ func Test_omada_OLTGemPortAPIService(t *testing.T) {
 		var deviceMac string
 		var lineProfileId string
 
-		resp, httpRes, err := apiClient.OLTGemPortAPI.DeleteGemPort(context.Background(), omadacId, siteId, deviceMac, lineProfileId).Execute()
+		resp, httpRes, err := apiClient.OLTGemPortAPI.BatchDeleteGemPorts(context.Background(), omadacId, siteId, deviceMac, lineProfileId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test OLTGemPortAPIService CreateGemPorts", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var deviceMac string
+		var lineProfileId string
+
+		resp, httpRes, err := apiClient.OLTGemPortAPI.CreateGemPorts(context.Background(), omadacId, siteId, deviceMac, lineProfileId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test OLTGemPortAPIService DeleteGemPort", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var lineProfileId string
+		var deviceMac string
+
+		resp, httpRes, err := apiClient.OLTGemPortAPI.DeleteGemPort(context.Background(), omadacId, siteId, lineProfileId, deviceMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

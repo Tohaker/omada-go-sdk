@@ -4,8 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**LeaseTime** | Pointer to **int32** | lease time of the client | [optional] 
+**LeaseTime** | Pointer to **int32** | lease time of the client. Unit: second. | [optional] 
 **Mac** | Pointer to **string** | device mac | [optional] 
+**Status** | Pointer to **int32** | Status should be a value as follows: 0: Dynamic Binding; 1: Static Binding | [optional] 
 
 ## Methods
 
@@ -75,6 +76,31 @@ SetMac sets Mac field to given value.
 `func (o *ClientDhcpLeaseTimeOpenApiVO) HasMac() bool`
 
 HasMac returns a boolean if a field has been set.
+
+### GetStatus
+
+`func (o *ClientDhcpLeaseTimeOpenApiVO) GetStatus() int32`
+
+GetStatus returns the Status field if non-nil, zero value otherwise.
+
+### GetStatusOk
+
+`func (o *ClientDhcpLeaseTimeOpenApiVO) GetStatusOk() (*int32, bool)`
+
+GetStatusOk returns a tuple with the Status field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetStatus
+
+`func (o *ClientDhcpLeaseTimeOpenApiVO) SetStatus(v int32)`
+
+SetStatus sets Status field to given value.
+
+### HasStatus
+
+`func (o *ClientDhcpLeaseTimeOpenApiVO) HasStatus() bool`
+
+HasStatus returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

@@ -19,12 +19,14 @@ var _ MappedNullable = &OltDetailVO{}
 
 // OltDetailVO struct for OltDetailVO
 type OltDetailVO struct {
-	// Site of the device
-	Site *string `json:"Site,omitempty"`
 	// whether to active the device(cloud base exclusive)
 	Active *bool `json:"active,omitempty"`
 	// Whether the device is added in advanced.
 	AddedInAdvanced *bool `json:"addedInAdvanced,omitempty"`
+	// Adoption failure reason of the device.AdoptFailType should be a value as follows: -1:adoption timeout; -2:user/password error
+	AdoptFailType *int32 `json:"adoptFailType,omitempty"`
+	// Whether to enable Bluetooth
+	BluetoothEnable *bool `json:"bluetoothEnable,omitempty"`
 	// Whether the device is bound to device template
 	BoundDeviceTemplate *bool `json:"boundDeviceTemplate,omitempty"`
 	// Whether the site where the device is located is bound to a site template
@@ -33,7 +35,7 @@ type OltDetailVO struct {
 	Category *string `json:"category,omitempty"`
 	// Device firmware and controller compatibility type.Compatible should be a value as follows: 0:COMPATIBLE;1:HIGH_MAJOR_VER;2:LOW_MAJOR_VER;3:HIGH_MINOR_VER;4:LOW_MINOR_VER;7:HIGH_COMPONENT_VER;10:DEVICE_NOT_COMPATIBLE;11:HIGH_ADOPT_COMMPONENT;12:DEVICE_CATEGORY_NOT_COMPATIBLE;14:DEVICE_NOT_COMPATIBLE_IN_CLUSTER
 	Compatible *int32 `json:"compatible,omitempty"`
-	// Component information of the Omada Controller sent to the OLT
+	// Component information of the Omada Controller sent to the OLT. The map key is the component name, and the map value is the version and function version of that component.
 	Components *map[string]string `json:"components,omitempty"`
 	// Model complex used in the backend.Ap：model+(country)+modelVersion,  EAP225(EU) v3.0 Ap: specialModel+modelVersion, EAP225-Outdoor-1a20a950b8d950e8 v1.0  Gateway/Switch：model+modelVersion, Osg v3.0
 	CompoundModel *string `json:"compoundModel,omitempty"`
@@ -45,6 +47,7 @@ type OltDetailVO struct {
 	CustomName *string `json:"customName,omitempty"`
 	// Description of the device
 	Description *string `json:"description,omitempty"`
+	// Capability of device
 	DevCap *OltDevCapVO `json:"devCap,omitempty"`
 	// Device series type.DeviceSeriesType should be a value as follows: 0:advanced;1:pro
 	DeviceSeriesType *int32 `json:"deviceSeriesType,omitempty"`
@@ -68,6 +71,8 @@ type OltDetailVO struct {
 	Eost *int64 `json:"eost,omitempty"`
 	// Whether the device is Agile Series Switch
 	Es *bool `json:"es,omitempty"`
+	// Whether the device is factory
+	Factory *bool `json:"factory,omitempty"`
 	// Version of firmware,for example:2.5.0 Build 20190118 Rel. 64821
 	FirmwareVersion *string `json:"firmwareVersion,omitempty"`
 	// Forget ID of device
@@ -92,6 +97,9 @@ type OltDetailVO struct {
 	LicenseStatus *int32 `json:"licenseStatus,omitempty"`
 	// Remaining unbind count for license on detail Page of device(cloud base exclusive)
 	LicenseUnbindingLimit *int32 `json:"licenseUnbindingLimit,omitempty"`
+	// Whether locate function is enabled
+	LocateEnable *bool `json:"locateEnable,omitempty"`
+	// Device location
 	Location *DeviceLocationDetailVO `json:"location,omitempty"`
 	// Device mac
 	Mac *string `json:"mac,omitempty"`
@@ -109,6 +117,8 @@ type OltDetailVO struct {
 	OmadacId *string `json:"omadacId,omitempty"`
 	// Number of ONUs managed by the device
 	OnuCount *int32 `json:"onuCount,omitempty"`
+	// Whether the device is out of sync. 1: out of sync
+	OutOfSync *int32 `json:"outOfSync,omitempty"`
 	// Public ip address
 	PublicIp *string `json:"publicIp,omitempty"`
 	// Whether to remember the device(deprecated)
@@ -116,11 +126,16 @@ type OltDetailVO struct {
 	Remember *bool `json:"remember,omitempty"`
 	// Whether to remember the device.RememberDevice should be a value as follows: 0:off, 1:on, 2: follow site
 	RememberDevice *int32 `json:"rememberDevice,omitempty"`
+	// Details of Replace Device.
 	ReplaceDeviceInfo *DeviceReplaceSettingVO `json:"replaceDeviceInfo,omitempty"`
 	// Data source.Resource should be a value as follows: 0:new created;1:from template;2:override
 	Resource *int32 `json:"resource,omitempty"`
+	// Total real-time down-link traffic rate(byte/s)
+	RxRate *int64 `json:"rxRate,omitempty"`
 	// Model complex shown in the front end.Ap：model+(country)+modelVersion,EAP225(EU) v3.0  Gateway/Switch：model+modelVersion,Osg v3.0
 	ShowModel *string `json:"showModel,omitempty"`
+	// Site of the device
+	Site *string `json:"site,omitempty"`
 	// Site name of the device
 	SiteName *string `json:"siteName,omitempty"`
 	// Template ID bound to the site
@@ -133,7 +148,7 @@ type OltDetailVO struct {
 	SpecialModel *string `json:"specialModel,omitempty"`
 	// Supported rate list for all ports. Speeds should be a value as follows: 0:auto; 1:10M; 2:100M; 3:1000M; 4:2.5G; 5:10G; 6:5G; 7:25G; 8:100G; 9:40G; -1:error; no value:all rate supported
 	Speeds []int32 `json:"speeds,omitempty"`
-	// Status of device,status should be a value as follows: 0:Disconnected;1:Disconnected(Migrating);10:Provisioning;11:Configuring;12:Upgrading;13:Rebooting;14:Connected;15:Connected(Wireless);16:Connected(Migrating);17:Connected(Wireless,Migrating);20:Pending;21:Pending(Wireless);22:Adopting;23:Adopting(Wireless);24:Adopt Failed;25:Adopt Failed(Wireless);26:Managed By Others;27:Managed By Others(Wireless);30:Heartbeat Missed;31:Heartbeat Missed(Wireless);32:Heartbeat Missed(Migrating);33:Heartbeat Missed(Wireless,Migrating);40:Isolated;41:Isolated(Migrating);50:Slice Configuring
+	// Status of device,status should be a value as follows: 0:Disconnected;1:Disconnected(Migrating);10:Provisioning;11:Configuring;12:Upgrading;13:Rebooting;14:Connected;15:Connected(Wireless);16:Connected(Migrating);17:Connected(Wireless,Migrating);20:Pending;21:Pending(Wireless);22:Adopting;23:Adopting(Wireless);24:Adopt Failed;25:Adopt Failed(Wireless);26:Managed By Others;27:Managed By Others(Wireless);30:Heartbeat Missed;31:Heartbeat Missed(Wireless);32:Heartbeat Missed(Migrating);33:Heartbeat Missed(Wireless,Migrating);40:Isolated;41:Isolated(Migrating);50:Slice Configuring;100:Repeated;101:Not Initialized;102:Unsupport Firmware
 	Status *int32 `json:"status,omitempty"`
 	// Category of device status,statusCategory should be a value as follows: 0:Disconnected;1:Connected;2:Pending;3:Heartbeat Missed;4:Isolated
 	StatusCategory *int32 `json:"statusCategory,omitempty"`
@@ -147,10 +162,13 @@ type OltDetailVO struct {
 	TemplateId *string `json:"templateId,omitempty"`
 	// Name of the template bound to the device
 	TemplateName *string `json:"templateName,omitempty"`
+	// Total real-time up-link traffic rate(byte/s)
+	TxRate *int64 `json:"txRate,omitempty"`
 	// Device type:ap、gateway、switch、olt
 	Type *string `json:"type,omitempty"`
 	// Total real-time up-link traffic(byte)
 	Up *int64 `json:"up,omitempty"`
+	// Up-link device
 	Uplink *OltUplinkVO `json:"uplink,omitempty"`
 	// Runtime duration, for example:0 days 00:44:09
 	Uptime *string `json:"uptime,omitempty"`
@@ -175,38 +193,6 @@ func NewOltDetailVO() *OltDetailVO {
 func NewOltDetailVOWithDefaults() *OltDetailVO {
 	this := OltDetailVO{}
 	return &this
-}
-
-// GetSite returns the Site field value if set, zero value otherwise.
-func (o *OltDetailVO) GetSite() string {
-	if o == nil || IsNil(o.Site) {
-		var ret string
-		return ret
-	}
-	return *o.Site
-}
-
-// GetSiteOk returns a tuple with the Site field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *OltDetailVO) GetSiteOk() (*string, bool) {
-	if o == nil || IsNil(o.Site) {
-		return nil, false
-	}
-	return o.Site, true
-}
-
-// HasSite returns a boolean if a field has been set.
-func (o *OltDetailVO) HasSite() bool {
-	if o != nil && !IsNil(o.Site) {
-		return true
-	}
-
-	return false
-}
-
-// SetSite gets a reference to the given string and assigns it to the Site field.
-func (o *OltDetailVO) SetSite(v string) {
-	o.Site = &v
 }
 
 // GetActive returns the Active field value if set, zero value otherwise.
@@ -271,6 +257,70 @@ func (o *OltDetailVO) HasAddedInAdvanced() bool {
 // SetAddedInAdvanced gets a reference to the given bool and assigns it to the AddedInAdvanced field.
 func (o *OltDetailVO) SetAddedInAdvanced(v bool) {
 	o.AddedInAdvanced = &v
+}
+
+// GetAdoptFailType returns the AdoptFailType field value if set, zero value otherwise.
+func (o *OltDetailVO) GetAdoptFailType() int32 {
+	if o == nil || IsNil(o.AdoptFailType) {
+		var ret int32
+		return ret
+	}
+	return *o.AdoptFailType
+}
+
+// GetAdoptFailTypeOk returns a tuple with the AdoptFailType field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OltDetailVO) GetAdoptFailTypeOk() (*int32, bool) {
+	if o == nil || IsNil(o.AdoptFailType) {
+		return nil, false
+	}
+	return o.AdoptFailType, true
+}
+
+// HasAdoptFailType returns a boolean if a field has been set.
+func (o *OltDetailVO) HasAdoptFailType() bool {
+	if o != nil && !IsNil(o.AdoptFailType) {
+		return true
+	}
+
+	return false
+}
+
+// SetAdoptFailType gets a reference to the given int32 and assigns it to the AdoptFailType field.
+func (o *OltDetailVO) SetAdoptFailType(v int32) {
+	o.AdoptFailType = &v
+}
+
+// GetBluetoothEnable returns the BluetoothEnable field value if set, zero value otherwise.
+func (o *OltDetailVO) GetBluetoothEnable() bool {
+	if o == nil || IsNil(o.BluetoothEnable) {
+		var ret bool
+		return ret
+	}
+	return *o.BluetoothEnable
+}
+
+// GetBluetoothEnableOk returns a tuple with the BluetoothEnable field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OltDetailVO) GetBluetoothEnableOk() (*bool, bool) {
+	if o == nil || IsNil(o.BluetoothEnable) {
+		return nil, false
+	}
+	return o.BluetoothEnable, true
+}
+
+// HasBluetoothEnable returns a boolean if a field has been set.
+func (o *OltDetailVO) HasBluetoothEnable() bool {
+	if o != nil && !IsNil(o.BluetoothEnable) {
+		return true
+	}
+
+	return false
+}
+
+// SetBluetoothEnable gets a reference to the given bool and assigns it to the BluetoothEnable field.
+func (o *OltDetailVO) SetBluetoothEnable(v bool) {
+	o.BluetoothEnable = &v
 }
 
 // GetBoundDeviceTemplate returns the BoundDeviceTemplate field value if set, zero value otherwise.
@@ -977,6 +1027,38 @@ func (o *OltDetailVO) SetEs(v bool) {
 	o.Es = &v
 }
 
+// GetFactory returns the Factory field value if set, zero value otherwise.
+func (o *OltDetailVO) GetFactory() bool {
+	if o == nil || IsNil(o.Factory) {
+		var ret bool
+		return ret
+	}
+	return *o.Factory
+}
+
+// GetFactoryOk returns a tuple with the Factory field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OltDetailVO) GetFactoryOk() (*bool, bool) {
+	if o == nil || IsNil(o.Factory) {
+		return nil, false
+	}
+	return o.Factory, true
+}
+
+// HasFactory returns a boolean if a field has been set.
+func (o *OltDetailVO) HasFactory() bool {
+	if o != nil && !IsNil(o.Factory) {
+		return true
+	}
+
+	return false
+}
+
+// SetFactory gets a reference to the given bool and assigns it to the Factory field.
+func (o *OltDetailVO) SetFactory(v bool) {
+	o.Factory = &v
+}
+
 // GetFirmwareVersion returns the FirmwareVersion field value if set, zero value otherwise.
 func (o *OltDetailVO) GetFirmwareVersion() string {
 	if o == nil || IsNil(o.FirmwareVersion) {
@@ -1361,6 +1443,38 @@ func (o *OltDetailVO) SetLicenseUnbindingLimit(v int32) {
 	o.LicenseUnbindingLimit = &v
 }
 
+// GetLocateEnable returns the LocateEnable field value if set, zero value otherwise.
+func (o *OltDetailVO) GetLocateEnable() bool {
+	if o == nil || IsNil(o.LocateEnable) {
+		var ret bool
+		return ret
+	}
+	return *o.LocateEnable
+}
+
+// GetLocateEnableOk returns a tuple with the LocateEnable field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OltDetailVO) GetLocateEnableOk() (*bool, bool) {
+	if o == nil || IsNil(o.LocateEnable) {
+		return nil, false
+	}
+	return o.LocateEnable, true
+}
+
+// HasLocateEnable returns a boolean if a field has been set.
+func (o *OltDetailVO) HasLocateEnable() bool {
+	if o != nil && !IsNil(o.LocateEnable) {
+		return true
+	}
+
+	return false
+}
+
+// SetLocateEnable gets a reference to the given bool and assigns it to the LocateEnable field.
+func (o *OltDetailVO) SetLocateEnable(v bool) {
+	o.LocateEnable = &v
+}
+
 // GetLocation returns the Location field value if set, zero value otherwise.
 func (o *OltDetailVO) GetLocation() DeviceLocationDetailVO {
 	if o == nil || IsNil(o.Location) {
@@ -1649,6 +1763,38 @@ func (o *OltDetailVO) SetOnuCount(v int32) {
 	o.OnuCount = &v
 }
 
+// GetOutOfSync returns the OutOfSync field value if set, zero value otherwise.
+func (o *OltDetailVO) GetOutOfSync() int32 {
+	if o == nil || IsNil(o.OutOfSync) {
+		var ret int32
+		return ret
+	}
+	return *o.OutOfSync
+}
+
+// GetOutOfSyncOk returns a tuple with the OutOfSync field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OltDetailVO) GetOutOfSyncOk() (*int32, bool) {
+	if o == nil || IsNil(o.OutOfSync) {
+		return nil, false
+	}
+	return o.OutOfSync, true
+}
+
+// HasOutOfSync returns a boolean if a field has been set.
+func (o *OltDetailVO) HasOutOfSync() bool {
+	if o != nil && !IsNil(o.OutOfSync) {
+		return true
+	}
+
+	return false
+}
+
+// SetOutOfSync gets a reference to the given int32 and assigns it to the OutOfSync field.
+func (o *OltDetailVO) SetOutOfSync(v int32) {
+	o.OutOfSync = &v
+}
+
 // GetPublicIp returns the PublicIp field value if set, zero value otherwise.
 func (o *OltDetailVO) GetPublicIp() string {
 	if o == nil || IsNil(o.PublicIp) {
@@ -1812,6 +1958,38 @@ func (o *OltDetailVO) SetResource(v int32) {
 	o.Resource = &v
 }
 
+// GetRxRate returns the RxRate field value if set, zero value otherwise.
+func (o *OltDetailVO) GetRxRate() int64 {
+	if o == nil || IsNil(o.RxRate) {
+		var ret int64
+		return ret
+	}
+	return *o.RxRate
+}
+
+// GetRxRateOk returns a tuple with the RxRate field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OltDetailVO) GetRxRateOk() (*int64, bool) {
+	if o == nil || IsNil(o.RxRate) {
+		return nil, false
+	}
+	return o.RxRate, true
+}
+
+// HasRxRate returns a boolean if a field has been set.
+func (o *OltDetailVO) HasRxRate() bool {
+	if o != nil && !IsNil(o.RxRate) {
+		return true
+	}
+
+	return false
+}
+
+// SetRxRate gets a reference to the given int64 and assigns it to the RxRate field.
+func (o *OltDetailVO) SetRxRate(v int64) {
+	o.RxRate = &v
+}
+
 // GetShowModel returns the ShowModel field value if set, zero value otherwise.
 func (o *OltDetailVO) GetShowModel() string {
 	if o == nil || IsNil(o.ShowModel) {
@@ -1842,6 +2020,38 @@ func (o *OltDetailVO) HasShowModel() bool {
 // SetShowModel gets a reference to the given string and assigns it to the ShowModel field.
 func (o *OltDetailVO) SetShowModel(v string) {
 	o.ShowModel = &v
+}
+
+// GetSite returns the Site field value if set, zero value otherwise.
+func (o *OltDetailVO) GetSite() string {
+	if o == nil || IsNil(o.Site) {
+		var ret string
+		return ret
+	}
+	return *o.Site
+}
+
+// GetSiteOk returns a tuple with the Site field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OltDetailVO) GetSiteOk() (*string, bool) {
+	if o == nil || IsNil(o.Site) {
+		return nil, false
+	}
+	return o.Site, true
+}
+
+// HasSite returns a boolean if a field has been set.
+func (o *OltDetailVO) HasSite() bool {
+	if o != nil && !IsNil(o.Site) {
+		return true
+	}
+
+	return false
+}
+
+// SetSite gets a reference to the given string and assigns it to the Site field.
+func (o *OltDetailVO) SetSite(v string) {
+	o.Site = &v
 }
 
 // GetSiteName returns the SiteName field value if set, zero value otherwise.
@@ -2260,6 +2470,38 @@ func (o *OltDetailVO) SetTemplateName(v string) {
 	o.TemplateName = &v
 }
 
+// GetTxRate returns the TxRate field value if set, zero value otherwise.
+func (o *OltDetailVO) GetTxRate() int64 {
+	if o == nil || IsNil(o.TxRate) {
+		var ret int64
+		return ret
+	}
+	return *o.TxRate
+}
+
+// GetTxRateOk returns a tuple with the TxRate field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OltDetailVO) GetTxRateOk() (*int64, bool) {
+	if o == nil || IsNil(o.TxRate) {
+		return nil, false
+	}
+	return o.TxRate, true
+}
+
+// HasTxRate returns a boolean if a field has been set.
+func (o *OltDetailVO) HasTxRate() bool {
+	if o != nil && !IsNil(o.TxRate) {
+		return true
+	}
+
+	return false
+}
+
+// SetTxRate gets a reference to the given int64 and assigns it to the TxRate field.
+func (o *OltDetailVO) SetTxRate(v int64) {
+	o.TxRate = &v
+}
+
 // GetType returns the Type field value if set, zero value otherwise.
 func (o *OltDetailVO) GetType() string {
 	if o == nil || IsNil(o.Type) {
@@ -2462,14 +2704,17 @@ func (o OltDetailVO) MarshalJSON() ([]byte, error) {
 
 func (o OltDetailVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Site) {
-		toSerialize["Site"] = o.Site
-	}
 	if !IsNil(o.Active) {
 		toSerialize["active"] = o.Active
 	}
 	if !IsNil(o.AddedInAdvanced) {
 		toSerialize["addedInAdvanced"] = o.AddedInAdvanced
+	}
+	if !IsNil(o.AdoptFailType) {
+		toSerialize["adoptFailType"] = o.AdoptFailType
+	}
+	if !IsNil(o.BluetoothEnable) {
+		toSerialize["bluetoothEnable"] = o.BluetoothEnable
 	}
 	if !IsNil(o.BoundDeviceTemplate) {
 		toSerialize["boundDeviceTemplate"] = o.BoundDeviceTemplate
@@ -2537,6 +2782,9 @@ func (o OltDetailVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Es) {
 		toSerialize["es"] = o.Es
 	}
+	if !IsNil(o.Factory) {
+		toSerialize["factory"] = o.Factory
+	}
 	if !IsNil(o.FirmwareVersion) {
 		toSerialize["firmwareVersion"] = o.FirmwareVersion
 	}
@@ -2573,6 +2821,9 @@ func (o OltDetailVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.LicenseUnbindingLimit) {
 		toSerialize["licenseUnbindingLimit"] = o.LicenseUnbindingLimit
 	}
+	if !IsNil(o.LocateEnable) {
+		toSerialize["locateEnable"] = o.LocateEnable
+	}
 	if !IsNil(o.Location) {
 		toSerialize["location"] = o.Location
 	}
@@ -2600,6 +2851,9 @@ func (o OltDetailVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.OnuCount) {
 		toSerialize["onuCount"] = o.OnuCount
 	}
+	if !IsNil(o.OutOfSync) {
+		toSerialize["outOfSync"] = o.OutOfSync
+	}
 	if !IsNil(o.PublicIp) {
 		toSerialize["publicIp"] = o.PublicIp
 	}
@@ -2615,8 +2869,14 @@ func (o OltDetailVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Resource) {
 		toSerialize["resource"] = o.Resource
 	}
+	if !IsNil(o.RxRate) {
+		toSerialize["rxRate"] = o.RxRate
+	}
 	if !IsNil(o.ShowModel) {
 		toSerialize["showModel"] = o.ShowModel
+	}
+	if !IsNil(o.Site) {
+		toSerialize["site"] = o.Site
 	}
 	if !IsNil(o.SiteName) {
 		toSerialize["siteName"] = o.SiteName
@@ -2656,6 +2916,9 @@ func (o OltDetailVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.TemplateName) {
 		toSerialize["templateName"] = o.TemplateName
+	}
+	if !IsNil(o.TxRate) {
+		toSerialize["txRate"] = o.TxRate
 	}
 	if !IsNil(o.Type) {
 		toSerialize["type"] = o.Type

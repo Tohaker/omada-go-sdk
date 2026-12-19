@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | Pointer to **string** | ID of the SSL VPN resource group | [optional] 
-**Name** | **string** | Name of the SSL VPN resource group | 
+**Name** | **string** | Name of the SSL VPN resource group. Required. | 
 **ResourcesList** | Pointer to [**[]SslVpnResourceBriefInfo**](SslVpnResourceBriefInfo.md) | Resources list of the SSL VPN resource group | [optional] 
 
 ## Methods

@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ModelList** | Pointer to [**[]ModelUpgradeInfo**](ModelUpgradeInfo.md) |  | [optional] 
+**ModelList** | Pointer to [**[]ModelUpgradeInfo**](ModelUpgradeInfo.md) | List of model upgrade information included in the plan upgrade task. | [optional] 
 
 ## Methods
 

@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CustomSetting** | Pointer to [**CustomSettingVO**](CustomSettingVO.md) |  | [optional] 
+**CustomSetting** | Pointer to [**CustomSettingVO**](CustomSettingVO.md) | Custom setting. Cannot be null when parameter [mode] is 1. | [optional] 
 **Mode** | **int32** | 0: Auto configuration. 1: Custom configuration. | 
 
 ## Methods

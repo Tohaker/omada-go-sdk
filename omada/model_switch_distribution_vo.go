@@ -19,9 +19,13 @@ var _ MappedNullable = &SwitchDistributionVO{}
 
 // SwitchDistributionVO struct for SwitchDistributionVO
 type SwitchDistributionVO struct {
+	// Summary of switch clients outside the top three.
 	Others *DeviceClientVO `json:"others,omitempty"`
+	// Switch client distribution list. Each item contains the switch name, client count, and percentage among devices of the same type.
 	Switches []DeviceClientVO `json:"switches,omitempty"`
+	// Total number of clients on all switches.
 	TotalSwitchClients *int32 `json:"totalSwitchClients,omitempty"`
+	// Percentage of clients on all switches among all switch clients.
 	TotalSwitchDistribution *float64 `json:"totalSwitchDistribution,omitempty"`
 }
 

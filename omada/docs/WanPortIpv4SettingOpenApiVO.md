@@ -4,15 +4,15 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Ipv4Dhcp** | Pointer to [**Ipv4DhcpOpenApiVO**](Ipv4DhcpOpenApiVO.md) |  | [optional] 
-**Ipv4Dslite** | Pointer to [**Ipv4DsLiteOpenApiVO**](Ipv4DsLiteOpenApiVO.md) |  | [optional] 
-**Ipv4Ipoa** | Pointer to [**Ipv4IpoaOpenApiVO**](Ipv4IpoaOpenApiVO.md) |  | [optional] 
-**Ipv4L2tp** | Pointer to [**Ipv4L2tpOpenApiVO**](Ipv4L2tpOpenApiVO.md) |  | [optional] 
-**Ipv4Mape** | Pointer to [**Ipv4MapEOpenApiVO**](Ipv4MapEOpenApiVO.md) |  | [optional] 
-**Ipv4Pppoa** | Pointer to [**Ipv4PppoaOpenApiVO**](Ipv4PppoaOpenApiVO.md) |  | [optional] 
-**Ipv4Pppoe** | Pointer to [**Ipv4PppoeOpenApiVO**](Ipv4PppoeOpenApiVO.md) |  | [optional] 
-**Ipv4Pptp** | Pointer to [**Ipv4PptpOpenApiVO**](Ipv4PptpOpenApiVO.md) |  | [optional] 
-**Ipv4Static** | Pointer to [**Ipv4StaticOpenApiVO**](Ipv4StaticOpenApiVO.md) |  | [optional] 
+**Ipv4Dhcp** | Pointer to [**Ipv4DhcpOpenApiVO**](Ipv4DhcpOpenApiVO.md) | It is required when [protoType] is 1. | [optional] 
+**Ipv4Dslite** | Pointer to [**Ipv4DsLiteOpenApiVO**](Ipv4DsLiteOpenApiVO.md) | It is required when [protoType] is 5. | [optional] 
+**Ipv4Ipoa** | Pointer to [**Ipv4IpoaOpenApiVO**](Ipv4IpoaOpenApiVO.md) | It is required when [protoType] is 8. | [optional] 
+**Ipv4L2tp** | Pointer to [**Ipv4L2tpOpenApiVO**](Ipv4L2tpOpenApiVO.md) | It is required when [protoType] is 3. | [optional] 
+**Ipv4Mape** | Pointer to [**Ipv4MapEOpenApiVO**](Ipv4MapEOpenApiVO.md) | It is required when [protoType] is 6. | [optional] 
+**Ipv4Pppoa** | Pointer to [**Ipv4PppoaOpenApiVO**](Ipv4PppoaOpenApiVO.md) | It is required when [protoType] is 7. | [optional] 
+**Ipv4Pppoe** | Pointer to [**Ipv4PppoeOpenApiVO**](Ipv4PppoeOpenApiVO.md) | It is required when [protoType] is 2. | [optional] 
+**Ipv4Pptp** | Pointer to [**Ipv4PptpOpenApiVO**](Ipv4PptpOpenApiVO.md) | It is required when [protoType] is 4. | [optional] 
+**Ipv4Static** | Pointer to [**Ipv4StaticOpenApiVO**](Ipv4StaticOpenApiVO.md) | It is required when [protoType] is 0. | [optional] 
 **ProtoType** | **int32** | IPv4 connection type should be one of the following values: 0:static; 1:DHCP; 2:PPPoE; 3:L2TP; 4:PPTP; 5:DS-Lite; 6:MAP-E. | 
 **QosTagEnable** | **bool** | 802.1Q Tag. It takes effect when [vlanId] is not 0. | 
 **VlanId** | **int32** | VLAN ID should be within the range of 0–4094, 0 means disable. | 

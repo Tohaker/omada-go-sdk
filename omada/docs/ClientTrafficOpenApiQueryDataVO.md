@@ -6,19 +6,19 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ClientTrafficFilters** | Pointer to [**[]ClientTrafficFilterOpenApiVO**](ClientTrafficFilterOpenApiVO.md) | Client traffic filtering condition | [optional] 
 **End** | Pointer to **int64** | End timestamp, in seconds, such as 1682000000 | [optional] 
-**Filters** | Pointer to **map[string]map[string]interface{}** |  | [optional] 
-**Page** | **int32** | Start from 1. | 
-**PageSize** | **int32** | It should be within the range of 1–100. | 
-**SearchField** | Pointer to **string** |  | [optional] 
+**Filters** | Pointer to **map[string]map[string]interface{}** | Filter conditions in key/value form. The map key is a filterable field name; the map value is the required filter condition. | [optional] 
+**Page** | Pointer to **int32** | Start from 1. Defaults to 1. | [optional] [default to 1]
+**PageSize** | Pointer to **int32** | It should be within the range of 1–100. Defaults to 20. | [optional] [default to 20]
+**SearchField** | Pointer to **string** | The search fields separated by commas, for example \&quot;clientMac,clientName\&quot;. When null, the default search fields are used. | [optional] 
 **SearchKey** | Pointer to **string** | Look for a specific piece of data. | [optional] 
-**Sorts** | Pointer to **map[string]string** |  | [optional] 
+**Sorts** | Pointer to **map[string]string** | Sort rules in key/value form. The map key is a sortable field name; the map value is asc or desc. | [optional] 
 **Start** | Pointer to **int64** | Start timestamp, in seconds, such as 1682000000 | [optional] 
 
 ## Methods
 
 ### NewClientTrafficOpenApiQueryDataVO
 
-`func NewClientTrafficOpenApiQueryDataVO(page int32, pageSize int32, ) *ClientTrafficOpenApiQueryDataVO`
+`func NewClientTrafficOpenApiQueryDataVO() *ClientTrafficOpenApiQueryDataVO`
 
 NewClientTrafficOpenApiQueryDataVO instantiates a new ClientTrafficOpenApiQueryDataVO object
 This constructor will assign default values to properties that have it defined,
@@ -127,6 +127,11 @@ and a boolean to check if the value has been set.
 
 SetPage sets Page field to given value.
 
+### HasPage
+
+`func (o *ClientTrafficOpenApiQueryDataVO) HasPage() bool`
+
+HasPage returns a boolean if a field has been set.
 
 ### GetPageSize
 
@@ -147,6 +152,11 @@ and a boolean to check if the value has been set.
 
 SetPageSize sets PageSize field to given value.
 
+### HasPageSize
+
+`func (o *ClientTrafficOpenApiQueryDataVO) HasPageSize() bool`
+
+HasPageSize returns a boolean if a field has been set.
 
 ### GetSearchField
 

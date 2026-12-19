@@ -7,7 +7,9 @@ Name | Type | Description | Notes
 **Device** | Pointer to **[]string** | Device list. | [optional] 
 **DeviceDetail** | Pointer to [**[]ClientFilteringDeviceDetailOpenApiVO**](ClientFilteringDeviceDetailOpenApiVO.md) | Device detail info list. | [optional] 
 **DeviceType** | Pointer to [**[]ClientCategoryOptionsOpenApiVO**](ClientCategoryOptionsOpenApiVO.md) | Type list of clients. | [optional] 
+**LockToAps** | Pointer to [**[]LockToApDetailOpenApiVO**](LockToApDetailOpenApiVO.md) | List of APs referenced by clients&#39; Lock to AP settings on the site. Each item contains the AP MAC address and device name. Empty when no clients are locked to an AP or the site does not support Lock to AP. | [optional] 
 **Network** | Pointer to **[]string** | Network list. | [optional] 
+**PpskProfile** | Pointer to **[]string** | PPSK profile name list configured on the site. Empty when the account doesn&#39;t support PPSK profiles. | [optional] 
 **Ssid** | Pointer to **[]string** | Ssid list. | [optional] 
 **Vendor** | Pointer to **[]string** | Vendor list of clients. | [optional] 
 
@@ -105,6 +107,31 @@ SetDeviceType sets DeviceType field to given value.
 
 HasDeviceType returns a boolean if a field has been set.
 
+### GetLockToAps
+
+`func (o *ClientFilteringOptions) GetLockToAps() []LockToApDetailOpenApiVO`
+
+GetLockToAps returns the LockToAps field if non-nil, zero value otherwise.
+
+### GetLockToApsOk
+
+`func (o *ClientFilteringOptions) GetLockToApsOk() (*[]LockToApDetailOpenApiVO, bool)`
+
+GetLockToApsOk returns a tuple with the LockToAps field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLockToAps
+
+`func (o *ClientFilteringOptions) SetLockToAps(v []LockToApDetailOpenApiVO)`
+
+SetLockToAps sets LockToAps field to given value.
+
+### HasLockToAps
+
+`func (o *ClientFilteringOptions) HasLockToAps() bool`
+
+HasLockToAps returns a boolean if a field has been set.
+
 ### GetNetwork
 
 `func (o *ClientFilteringOptions) GetNetwork() []string`
@@ -129,6 +156,31 @@ SetNetwork sets Network field to given value.
 `func (o *ClientFilteringOptions) HasNetwork() bool`
 
 HasNetwork returns a boolean if a field has been set.
+
+### GetPpskProfile
+
+`func (o *ClientFilteringOptions) GetPpskProfile() []string`
+
+GetPpskProfile returns the PpskProfile field if non-nil, zero value otherwise.
+
+### GetPpskProfileOk
+
+`func (o *ClientFilteringOptions) GetPpskProfileOk() (*[]string, bool)`
+
+GetPpskProfileOk returns a tuple with the PpskProfile field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPpskProfile
+
+`func (o *ClientFilteringOptions) SetPpskProfile(v []string)`
+
+SetPpskProfile sets PpskProfile field to given value.
+
+### HasPpskProfile
+
+`func (o *ClientFilteringOptions) HasPpskProfile() bool`
+
+HasPpskProfile returns a boolean if a field has been set.
 
 ### GetSsid
 

@@ -22,6 +22,22 @@ func Test_omada_ProfilesAPIService(t *testing.T) {
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
 
+	t.Run("Test ProfilesAPIService AddPSKs", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var profileId string
+
+		resp, httpRes, err := apiClient.ProfilesAPI.AddPSKs(context.Background(), omadacId, siteId, profileId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test ProfilesAPIService AddPSKsToPPSKProfile", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -46,6 +62,56 @@ func Test_omada_ProfilesAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.ProfilesAPI.AutoCreatePPSK(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ProfilesAPIService BatchDeletePSKs", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var profileId string
+
+		resp, httpRes, err := apiClient.ProfilesAPI.BatchDeletePSKs(context.Background(), omadacId, siteId, profileId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ProfilesAPIService CheckUsedGroupProfile", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var groupType string
+		var groupId string
+
+		resp, httpRes, err := apiClient.ProfilesAPI.CheckUsedGroupProfile(context.Background(), omadacId, siteId, groupType, groupId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ProfilesAPIService CheckUsedGroupProfileDeprecated", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var groupType string
+		var groupId string
+
+		resp, httpRes, err := apiClient.ProfilesAPI.CheckUsedGroupProfileDeprecated(context.Background(), omadacId, siteId, groupType, groupId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -175,14 +241,14 @@ func Test_omada_ProfilesAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ProfilesAPIService CreatePPSKProfile", func(t *testing.T) {
+	t.Run("Test ProfilesAPIService CreatePPSKProfileByVersionHeader", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
 		var siteId string
 
-		resp, httpRes, err := apiClient.ProfilesAPI.CreatePPSKProfile(context.Background(), omadacId, siteId).Execute()
+		resp, httpRes, err := apiClient.ProfilesAPI.CreatePPSKProfileByVersionHeader(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -381,9 +447,9 @@ func Test_omada_ProfilesAPIService(t *testing.T) {
 
 		var omadacId string
 		var siteId string
-		var id string
+		var mdnsProfileId string
 
-		resp, httpRes, err := apiClient.ProfilesAPI.DeleteMdnsProfile(context.Background(), omadacId, siteId, id).Execute()
+		resp, httpRes, err := apiClient.ProfilesAPI.DeleteMdnsProfile(context.Background(), omadacId, siteId, mdnsProfileId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -493,9 +559,9 @@ func Test_omada_ProfilesAPIService(t *testing.T) {
 
 		var omadacId string
 		var siteId string
-		var id string
+		var serviceTypeId string
 
-		resp, httpRes, err := apiClient.ProfilesAPI.DeleteServiceType(context.Background(), omadacId, siteId, id).Execute()
+		resp, httpRes, err := apiClient.ProfilesAPI.DeleteServiceType(context.Background(), omadacId, siteId, serviceTypeId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -808,6 +874,21 @@ func Test_omada_ProfilesAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test ProfilesAPIService ListRateLimitForHotspotV2", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.ProfilesAPI.ListRateLimitForHotspotV2(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test ProfilesAPIService ListServiceType", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -894,9 +975,9 @@ func Test_omada_ProfilesAPIService(t *testing.T) {
 
 		var omadacId string
 		var siteId string
-		var id string
+		var mdnsProfileId string
 
-		resp, httpRes, err := apiClient.ProfilesAPI.ModifyMdnsProfile(context.Background(), omadacId, siteId, id).Execute()
+		resp, httpRes, err := apiClient.ProfilesAPI.ModifyMdnsProfile(context.Background(), omadacId, siteId, mdnsProfileId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -990,9 +1071,9 @@ func Test_omada_ProfilesAPIService(t *testing.T) {
 
 		var omadacId string
 		var siteId string
-		var id string
+		var serviceTypeId string
 
-		resp, httpRes, err := apiClient.ProfilesAPI.ModifyServiceType(context.Background(), omadacId, siteId, id).Execute()
+		resp, httpRes, err := apiClient.ProfilesAPI.ModifyServiceType(context.Background(), omadacId, siteId, serviceTypeId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

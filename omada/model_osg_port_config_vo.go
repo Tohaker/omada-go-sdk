@@ -21,36 +21,105 @@ var _ MappedNullable = &OsgPortConfigVO{}
 
 // OsgPortConfigVO struct for OsgPortConfigVO
 type OsgPortConfigVO struct {
+	// Available PVID name options.
 	AvailablePvidNames []OsgPvIdNameVO `json:"availablePvidNames,omitempty"`
+	// Available PVID options.
 	AvailablePvids []int32 `json:"availablePvids,omitempty"`
+	// Rate limit configuration.
 	BandCtrl *OsgPortBandCtrlVO `json:"bandCtrl,omitempty"`
+	// Bandwidth control type, 0: off, 1: rate limit, 2: storm control.
 	BandWidthCtrlType *int32 `json:"bandWidthCtrlType,omitempty"`
+	// DSL port settings.
 	DslSettings *DslSettingsVO `json:"dslSettings,omitempty"`
+	// Port duplex mode, 0: auto, 1: half, 2: full.
 	Duplex *int32 `json:"duplex,omitempty"`
+	// Extend mode enabled status.
+	ExtendModeEnable *bool `json:"extendModeEnable,omitempty"`
+	// Whether extend mode is supported.
+	ExtendModeSupport *bool `json:"extendModeSupport,omitempty"`
+	// Flow control enabled status.
 	FlowControl *bool `json:"flowControl,omitempty"`
+	// Indicates whether the port is selected by an enabled POE Schedule rule
+	InPoeSchedule *bool `json:"inPoeSchedule,omitempty"`
+	// Indicates whether the port is selected by an enabled Port Enable Schedule rule
+	InPortEnableSchedule *bool `json:"inPortEnableSchedule,omitempty"`
+	// Port IPTV mode, 1 : Internet Mode, 2: IPTV mode, 3: IP Phone mode. Only available when mode is LAN.
+	IptvMode *int32 `json:"iptvMode,omitempty"`
+	// Port link speed, 0: auto, 1: 10M, 2: 100M, 3: 1000M, 4: 2.5G, 5: 10G, 6: 5G.
 	LinkSpeed *int32 `json:"linkSpeed,omitempty"`
+	// Loopback control mode, 0: disabled, 1: port based, 3: VLAN based.
 	LoopbackControl *int32 `json:"loopbackControl,omitempty"`
+	// Maximum port bandwidth.
+	MaxBandwidth *int64 `json:"maxBandwidth,omitempty"`
+	// Port mirroring enabled status.
 	MirrorEnable *bool `json:"mirrorEnable,omitempty"`
+	// Port mirroring mode, 0: ingress, 1: egress, 2: ingress and egress.
 	MirrorMode *int32 `json:"mirrorMode,omitempty"`
+	// Mirrored port numbers.
 	MirroredPorts []int32 `json:"mirroredPorts,omitempty"`
+	// Native Network Bridge Vlan.
+	NativeBridgeVlan *int32 `json:"nativeBridgeVlan,omitempty"`
+	// Native Network ID, Native Network cannot be selected from Tagged Networks or Untagged Networks.
+	NativeNetworkId *string `json:"nativeNetworkId,omitempty"`
+	NetworkAssociatedFields *OsgPortConfigVO `json:"networkAssociatedFields,omitempty"`
+	// Network Mode, 0: Access 1: Trunk
+	NetworkMode *int32 `json:"networkMode,omitempty"`
+	// Network Tags Setting should be a value as follows: 0: Allow All; 1: Block All; 2: Custom
+	NetworkTagsSetting *int32 `json:"networkTagsSetting,omitempty"`
+	// Port PoE enabled status, 0: off, 1: on.
 	PoeMode *int32 `json:"poeMode,omitempty"`
+	// Port serial number.
 	Port int32 `json:"port"`
+	// Supported port link capabilities.
 	PortCap []OsgLinkVO `json:"portCap,omitempty"`
+	// Port isolation enabled status.
 	PortIsolationEnable *bool `json:"portIsolationEnable,omitempty"`
+	// Port numbers for batch editing.
 	PortList []int32 `json:"portList,omitempty"`
+	// Port statistics.
 	PortStat *OsgPortStatVO `json:"portStat,omitempty"`
+	// Whether the port supports PoE.
 	PortSupportPoe *bool `json:"portSupportPoe,omitempty"`
+	// Selected PVID.
 	Pvid *int32 `json:"pvid,omitempty"`
+	// Port configuration source.
 	Resource *int32 `json:"resource,omitempty"`
+	// Port enabled status, 0: off, 1: on.
 	Status *int32 `json:"status,omitempty"`
+	// Storm control configuration.
 	StormCtrl *OsgPortStormCtrlVO `json:"stormCtrl,omitempty"`
+	// Whether bandwidth control is supported.
 	SupportBandWidthCtrl *bool `json:"supportBandWidthCtrl,omitempty"`
+	// Whether flow control configuration is supported.
 	SupportFlowControl *bool `json:"supportFlowControl,omitempty"`
+	// Whether loopback control is supported.
 	SupportLoopbackControl *bool `json:"supportLoopbackControl,omitempty"`
+	// Whether port-based loopback control is supported.
+	SupportLoopbackControlPortBased *bool `json:"supportLoopbackControlPortBased,omitempty"`
+	// Whether spanning-tree loopback control is supported.
+	SupportLoopbackControlSpanningTree *bool `json:"supportLoopbackControlSpanningTree,omitempty"`
+	// Whether VLAN-based loopback control is supported.
+	SupportLoopbackControlVlanBased *bool `json:"supportLoopbackControlVlanBased,omitempty"`
+	// Whether port mirroring is supported.
 	SupportMirror *bool `json:"supportMirror,omitempty"`
+	// Whether port status configuration is supported.
 	SupportPortControl *bool `json:"supportPortControl,omitempty"`
+	// Whether port isolation is supported.
 	SupportPortIsolation *bool `json:"supportPortIsolation,omitempty"`
+	// Whether rate limiting is supported.
+	SupportRateLimit *bool `json:"supportRateLimit,omitempty"`
+	// Whether storm control is supported.
+	SupportStormCtrl *bool `json:"supportStormCtrl,omitempty"`
+	// Tagged VLANs configured on each bridge VLAN. The map key is the bridge VLAN ID, and the map value is the set of tagged VLAN IDs.
+	TagBridgeVlanMap *map[string][]int32 `json:"tagBridgeVlanMap,omitempty"`
+	// Tag Network IDs
+	TagNetworkIds []string `json:"tagNetworkIds,omitempty"`
+	// Port labels.
 	TagSet []string `json:"tagSet,omitempty"`
+	// Untagged VLANs configured on each bridge VLAN. The map key is the bridge VLAN ID, and the map value is the set of untagged VLAN IDs.
+	UntagBridgeVlanMap *map[string][]int32 `json:"untagBridgeVlanMap,omitempty"`
+	// Untag Network IDs
+	UntagNetworkIds []string `json:"untagNetworkIds,omitempty"`
 }
 
 type _OsgPortConfigVO OsgPortConfigVO
@@ -265,6 +334,70 @@ func (o *OsgPortConfigVO) SetDuplex(v int32) {
 	o.Duplex = &v
 }
 
+// GetExtendModeEnable returns the ExtendModeEnable field value if set, zero value otherwise.
+func (o *OsgPortConfigVO) GetExtendModeEnable() bool {
+	if o == nil || IsNil(o.ExtendModeEnable) {
+		var ret bool
+		return ret
+	}
+	return *o.ExtendModeEnable
+}
+
+// GetExtendModeEnableOk returns a tuple with the ExtendModeEnable field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OsgPortConfigVO) GetExtendModeEnableOk() (*bool, bool) {
+	if o == nil || IsNil(o.ExtendModeEnable) {
+		return nil, false
+	}
+	return o.ExtendModeEnable, true
+}
+
+// HasExtendModeEnable returns a boolean if a field has been set.
+func (o *OsgPortConfigVO) HasExtendModeEnable() bool {
+	if o != nil && !IsNil(o.ExtendModeEnable) {
+		return true
+	}
+
+	return false
+}
+
+// SetExtendModeEnable gets a reference to the given bool and assigns it to the ExtendModeEnable field.
+func (o *OsgPortConfigVO) SetExtendModeEnable(v bool) {
+	o.ExtendModeEnable = &v
+}
+
+// GetExtendModeSupport returns the ExtendModeSupport field value if set, zero value otherwise.
+func (o *OsgPortConfigVO) GetExtendModeSupport() bool {
+	if o == nil || IsNil(o.ExtendModeSupport) {
+		var ret bool
+		return ret
+	}
+	return *o.ExtendModeSupport
+}
+
+// GetExtendModeSupportOk returns a tuple with the ExtendModeSupport field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OsgPortConfigVO) GetExtendModeSupportOk() (*bool, bool) {
+	if o == nil || IsNil(o.ExtendModeSupport) {
+		return nil, false
+	}
+	return o.ExtendModeSupport, true
+}
+
+// HasExtendModeSupport returns a boolean if a field has been set.
+func (o *OsgPortConfigVO) HasExtendModeSupport() bool {
+	if o != nil && !IsNil(o.ExtendModeSupport) {
+		return true
+	}
+
+	return false
+}
+
+// SetExtendModeSupport gets a reference to the given bool and assigns it to the ExtendModeSupport field.
+func (o *OsgPortConfigVO) SetExtendModeSupport(v bool) {
+	o.ExtendModeSupport = &v
+}
+
 // GetFlowControl returns the FlowControl field value if set, zero value otherwise.
 func (o *OsgPortConfigVO) GetFlowControl() bool {
 	if o == nil || IsNil(o.FlowControl) {
@@ -295,6 +428,102 @@ func (o *OsgPortConfigVO) HasFlowControl() bool {
 // SetFlowControl gets a reference to the given bool and assigns it to the FlowControl field.
 func (o *OsgPortConfigVO) SetFlowControl(v bool) {
 	o.FlowControl = &v
+}
+
+// GetInPoeSchedule returns the InPoeSchedule field value if set, zero value otherwise.
+func (o *OsgPortConfigVO) GetInPoeSchedule() bool {
+	if o == nil || IsNil(o.InPoeSchedule) {
+		var ret bool
+		return ret
+	}
+	return *o.InPoeSchedule
+}
+
+// GetInPoeScheduleOk returns a tuple with the InPoeSchedule field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OsgPortConfigVO) GetInPoeScheduleOk() (*bool, bool) {
+	if o == nil || IsNil(o.InPoeSchedule) {
+		return nil, false
+	}
+	return o.InPoeSchedule, true
+}
+
+// HasInPoeSchedule returns a boolean if a field has been set.
+func (o *OsgPortConfigVO) HasInPoeSchedule() bool {
+	if o != nil && !IsNil(o.InPoeSchedule) {
+		return true
+	}
+
+	return false
+}
+
+// SetInPoeSchedule gets a reference to the given bool and assigns it to the InPoeSchedule field.
+func (o *OsgPortConfigVO) SetInPoeSchedule(v bool) {
+	o.InPoeSchedule = &v
+}
+
+// GetInPortEnableSchedule returns the InPortEnableSchedule field value if set, zero value otherwise.
+func (o *OsgPortConfigVO) GetInPortEnableSchedule() bool {
+	if o == nil || IsNil(o.InPortEnableSchedule) {
+		var ret bool
+		return ret
+	}
+	return *o.InPortEnableSchedule
+}
+
+// GetInPortEnableScheduleOk returns a tuple with the InPortEnableSchedule field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OsgPortConfigVO) GetInPortEnableScheduleOk() (*bool, bool) {
+	if o == nil || IsNil(o.InPortEnableSchedule) {
+		return nil, false
+	}
+	return o.InPortEnableSchedule, true
+}
+
+// HasInPortEnableSchedule returns a boolean if a field has been set.
+func (o *OsgPortConfigVO) HasInPortEnableSchedule() bool {
+	if o != nil && !IsNil(o.InPortEnableSchedule) {
+		return true
+	}
+
+	return false
+}
+
+// SetInPortEnableSchedule gets a reference to the given bool and assigns it to the InPortEnableSchedule field.
+func (o *OsgPortConfigVO) SetInPortEnableSchedule(v bool) {
+	o.InPortEnableSchedule = &v
+}
+
+// GetIptvMode returns the IptvMode field value if set, zero value otherwise.
+func (o *OsgPortConfigVO) GetIptvMode() int32 {
+	if o == nil || IsNil(o.IptvMode) {
+		var ret int32
+		return ret
+	}
+	return *o.IptvMode
+}
+
+// GetIptvModeOk returns a tuple with the IptvMode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OsgPortConfigVO) GetIptvModeOk() (*int32, bool) {
+	if o == nil || IsNil(o.IptvMode) {
+		return nil, false
+	}
+	return o.IptvMode, true
+}
+
+// HasIptvMode returns a boolean if a field has been set.
+func (o *OsgPortConfigVO) HasIptvMode() bool {
+	if o != nil && !IsNil(o.IptvMode) {
+		return true
+	}
+
+	return false
+}
+
+// SetIptvMode gets a reference to the given int32 and assigns it to the IptvMode field.
+func (o *OsgPortConfigVO) SetIptvMode(v int32) {
+	o.IptvMode = &v
 }
 
 // GetLinkSpeed returns the LinkSpeed field value if set, zero value otherwise.
@@ -359,6 +588,38 @@ func (o *OsgPortConfigVO) HasLoopbackControl() bool {
 // SetLoopbackControl gets a reference to the given int32 and assigns it to the LoopbackControl field.
 func (o *OsgPortConfigVO) SetLoopbackControl(v int32) {
 	o.LoopbackControl = &v
+}
+
+// GetMaxBandwidth returns the MaxBandwidth field value if set, zero value otherwise.
+func (o *OsgPortConfigVO) GetMaxBandwidth() int64 {
+	if o == nil || IsNil(o.MaxBandwidth) {
+		var ret int64
+		return ret
+	}
+	return *o.MaxBandwidth
+}
+
+// GetMaxBandwidthOk returns a tuple with the MaxBandwidth field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OsgPortConfigVO) GetMaxBandwidthOk() (*int64, bool) {
+	if o == nil || IsNil(o.MaxBandwidth) {
+		return nil, false
+	}
+	return o.MaxBandwidth, true
+}
+
+// HasMaxBandwidth returns a boolean if a field has been set.
+func (o *OsgPortConfigVO) HasMaxBandwidth() bool {
+	if o != nil && !IsNil(o.MaxBandwidth) {
+		return true
+	}
+
+	return false
+}
+
+// SetMaxBandwidth gets a reference to the given int64 and assigns it to the MaxBandwidth field.
+func (o *OsgPortConfigVO) SetMaxBandwidth(v int64) {
+	o.MaxBandwidth = &v
 }
 
 // GetMirrorEnable returns the MirrorEnable field value if set, zero value otherwise.
@@ -455,6 +716,166 @@ func (o *OsgPortConfigVO) HasMirroredPorts() bool {
 // SetMirroredPorts gets a reference to the given []int32 and assigns it to the MirroredPorts field.
 func (o *OsgPortConfigVO) SetMirroredPorts(v []int32) {
 	o.MirroredPorts = v
+}
+
+// GetNativeBridgeVlan returns the NativeBridgeVlan field value if set, zero value otherwise.
+func (o *OsgPortConfigVO) GetNativeBridgeVlan() int32 {
+	if o == nil || IsNil(o.NativeBridgeVlan) {
+		var ret int32
+		return ret
+	}
+	return *o.NativeBridgeVlan
+}
+
+// GetNativeBridgeVlanOk returns a tuple with the NativeBridgeVlan field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OsgPortConfigVO) GetNativeBridgeVlanOk() (*int32, bool) {
+	if o == nil || IsNil(o.NativeBridgeVlan) {
+		return nil, false
+	}
+	return o.NativeBridgeVlan, true
+}
+
+// HasNativeBridgeVlan returns a boolean if a field has been set.
+func (o *OsgPortConfigVO) HasNativeBridgeVlan() bool {
+	if o != nil && !IsNil(o.NativeBridgeVlan) {
+		return true
+	}
+
+	return false
+}
+
+// SetNativeBridgeVlan gets a reference to the given int32 and assigns it to the NativeBridgeVlan field.
+func (o *OsgPortConfigVO) SetNativeBridgeVlan(v int32) {
+	o.NativeBridgeVlan = &v
+}
+
+// GetNativeNetworkId returns the NativeNetworkId field value if set, zero value otherwise.
+func (o *OsgPortConfigVO) GetNativeNetworkId() string {
+	if o == nil || IsNil(o.NativeNetworkId) {
+		var ret string
+		return ret
+	}
+	return *o.NativeNetworkId
+}
+
+// GetNativeNetworkIdOk returns a tuple with the NativeNetworkId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OsgPortConfigVO) GetNativeNetworkIdOk() (*string, bool) {
+	if o == nil || IsNil(o.NativeNetworkId) {
+		return nil, false
+	}
+	return o.NativeNetworkId, true
+}
+
+// HasNativeNetworkId returns a boolean if a field has been set.
+func (o *OsgPortConfigVO) HasNativeNetworkId() bool {
+	if o != nil && !IsNil(o.NativeNetworkId) {
+		return true
+	}
+
+	return false
+}
+
+// SetNativeNetworkId gets a reference to the given string and assigns it to the NativeNetworkId field.
+func (o *OsgPortConfigVO) SetNativeNetworkId(v string) {
+	o.NativeNetworkId = &v
+}
+
+// GetNetworkAssociatedFields returns the NetworkAssociatedFields field value if set, zero value otherwise.
+func (o *OsgPortConfigVO) GetNetworkAssociatedFields() OsgPortConfigVO {
+	if o == nil || IsNil(o.NetworkAssociatedFields) {
+		var ret OsgPortConfigVO
+		return ret
+	}
+	return *o.NetworkAssociatedFields
+}
+
+// GetNetworkAssociatedFieldsOk returns a tuple with the NetworkAssociatedFields field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OsgPortConfigVO) GetNetworkAssociatedFieldsOk() (*OsgPortConfigVO, bool) {
+	if o == nil || IsNil(o.NetworkAssociatedFields) {
+		return nil, false
+	}
+	return o.NetworkAssociatedFields, true
+}
+
+// HasNetworkAssociatedFields returns a boolean if a field has been set.
+func (o *OsgPortConfigVO) HasNetworkAssociatedFields() bool {
+	if o != nil && !IsNil(o.NetworkAssociatedFields) {
+		return true
+	}
+
+	return false
+}
+
+// SetNetworkAssociatedFields gets a reference to the given OsgPortConfigVO and assigns it to the NetworkAssociatedFields field.
+func (o *OsgPortConfigVO) SetNetworkAssociatedFields(v OsgPortConfigVO) {
+	o.NetworkAssociatedFields = &v
+}
+
+// GetNetworkMode returns the NetworkMode field value if set, zero value otherwise.
+func (o *OsgPortConfigVO) GetNetworkMode() int32 {
+	if o == nil || IsNil(o.NetworkMode) {
+		var ret int32
+		return ret
+	}
+	return *o.NetworkMode
+}
+
+// GetNetworkModeOk returns a tuple with the NetworkMode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OsgPortConfigVO) GetNetworkModeOk() (*int32, bool) {
+	if o == nil || IsNil(o.NetworkMode) {
+		return nil, false
+	}
+	return o.NetworkMode, true
+}
+
+// HasNetworkMode returns a boolean if a field has been set.
+func (o *OsgPortConfigVO) HasNetworkMode() bool {
+	if o != nil && !IsNil(o.NetworkMode) {
+		return true
+	}
+
+	return false
+}
+
+// SetNetworkMode gets a reference to the given int32 and assigns it to the NetworkMode field.
+func (o *OsgPortConfigVO) SetNetworkMode(v int32) {
+	o.NetworkMode = &v
+}
+
+// GetNetworkTagsSetting returns the NetworkTagsSetting field value if set, zero value otherwise.
+func (o *OsgPortConfigVO) GetNetworkTagsSetting() int32 {
+	if o == nil || IsNil(o.NetworkTagsSetting) {
+		var ret int32
+		return ret
+	}
+	return *o.NetworkTagsSetting
+}
+
+// GetNetworkTagsSettingOk returns a tuple with the NetworkTagsSetting field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OsgPortConfigVO) GetNetworkTagsSettingOk() (*int32, bool) {
+	if o == nil || IsNil(o.NetworkTagsSetting) {
+		return nil, false
+	}
+	return o.NetworkTagsSetting, true
+}
+
+// HasNetworkTagsSetting returns a boolean if a field has been set.
+func (o *OsgPortConfigVO) HasNetworkTagsSetting() bool {
+	if o != nil && !IsNil(o.NetworkTagsSetting) {
+		return true
+	}
+
+	return false
+}
+
+// SetNetworkTagsSetting gets a reference to the given int32 and assigns it to the NetworkTagsSetting field.
+func (o *OsgPortConfigVO) SetNetworkTagsSetting(v int32) {
+	o.NetworkTagsSetting = &v
 }
 
 // GetPoeMode returns the PoeMode field value if set, zero value otherwise.
@@ -897,6 +1318,102 @@ func (o *OsgPortConfigVO) SetSupportLoopbackControl(v bool) {
 	o.SupportLoopbackControl = &v
 }
 
+// GetSupportLoopbackControlPortBased returns the SupportLoopbackControlPortBased field value if set, zero value otherwise.
+func (o *OsgPortConfigVO) GetSupportLoopbackControlPortBased() bool {
+	if o == nil || IsNil(o.SupportLoopbackControlPortBased) {
+		var ret bool
+		return ret
+	}
+	return *o.SupportLoopbackControlPortBased
+}
+
+// GetSupportLoopbackControlPortBasedOk returns a tuple with the SupportLoopbackControlPortBased field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OsgPortConfigVO) GetSupportLoopbackControlPortBasedOk() (*bool, bool) {
+	if o == nil || IsNil(o.SupportLoopbackControlPortBased) {
+		return nil, false
+	}
+	return o.SupportLoopbackControlPortBased, true
+}
+
+// HasSupportLoopbackControlPortBased returns a boolean if a field has been set.
+func (o *OsgPortConfigVO) HasSupportLoopbackControlPortBased() bool {
+	if o != nil && !IsNil(o.SupportLoopbackControlPortBased) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportLoopbackControlPortBased gets a reference to the given bool and assigns it to the SupportLoopbackControlPortBased field.
+func (o *OsgPortConfigVO) SetSupportLoopbackControlPortBased(v bool) {
+	o.SupportLoopbackControlPortBased = &v
+}
+
+// GetSupportLoopbackControlSpanningTree returns the SupportLoopbackControlSpanningTree field value if set, zero value otherwise.
+func (o *OsgPortConfigVO) GetSupportLoopbackControlSpanningTree() bool {
+	if o == nil || IsNil(o.SupportLoopbackControlSpanningTree) {
+		var ret bool
+		return ret
+	}
+	return *o.SupportLoopbackControlSpanningTree
+}
+
+// GetSupportLoopbackControlSpanningTreeOk returns a tuple with the SupportLoopbackControlSpanningTree field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OsgPortConfigVO) GetSupportLoopbackControlSpanningTreeOk() (*bool, bool) {
+	if o == nil || IsNil(o.SupportLoopbackControlSpanningTree) {
+		return nil, false
+	}
+	return o.SupportLoopbackControlSpanningTree, true
+}
+
+// HasSupportLoopbackControlSpanningTree returns a boolean if a field has been set.
+func (o *OsgPortConfigVO) HasSupportLoopbackControlSpanningTree() bool {
+	if o != nil && !IsNil(o.SupportLoopbackControlSpanningTree) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportLoopbackControlSpanningTree gets a reference to the given bool and assigns it to the SupportLoopbackControlSpanningTree field.
+func (o *OsgPortConfigVO) SetSupportLoopbackControlSpanningTree(v bool) {
+	o.SupportLoopbackControlSpanningTree = &v
+}
+
+// GetSupportLoopbackControlVlanBased returns the SupportLoopbackControlVlanBased field value if set, zero value otherwise.
+func (o *OsgPortConfigVO) GetSupportLoopbackControlVlanBased() bool {
+	if o == nil || IsNil(o.SupportLoopbackControlVlanBased) {
+		var ret bool
+		return ret
+	}
+	return *o.SupportLoopbackControlVlanBased
+}
+
+// GetSupportLoopbackControlVlanBasedOk returns a tuple with the SupportLoopbackControlVlanBased field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OsgPortConfigVO) GetSupportLoopbackControlVlanBasedOk() (*bool, bool) {
+	if o == nil || IsNil(o.SupportLoopbackControlVlanBased) {
+		return nil, false
+	}
+	return o.SupportLoopbackControlVlanBased, true
+}
+
+// HasSupportLoopbackControlVlanBased returns a boolean if a field has been set.
+func (o *OsgPortConfigVO) HasSupportLoopbackControlVlanBased() bool {
+	if o != nil && !IsNil(o.SupportLoopbackControlVlanBased) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportLoopbackControlVlanBased gets a reference to the given bool and assigns it to the SupportLoopbackControlVlanBased field.
+func (o *OsgPortConfigVO) SetSupportLoopbackControlVlanBased(v bool) {
+	o.SupportLoopbackControlVlanBased = &v
+}
+
 // GetSupportMirror returns the SupportMirror field value if set, zero value otherwise.
 func (o *OsgPortConfigVO) GetSupportMirror() bool {
 	if o == nil || IsNil(o.SupportMirror) {
@@ -993,6 +1510,134 @@ func (o *OsgPortConfigVO) SetSupportPortIsolation(v bool) {
 	o.SupportPortIsolation = &v
 }
 
+// GetSupportRateLimit returns the SupportRateLimit field value if set, zero value otherwise.
+func (o *OsgPortConfigVO) GetSupportRateLimit() bool {
+	if o == nil || IsNil(o.SupportRateLimit) {
+		var ret bool
+		return ret
+	}
+	return *o.SupportRateLimit
+}
+
+// GetSupportRateLimitOk returns a tuple with the SupportRateLimit field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OsgPortConfigVO) GetSupportRateLimitOk() (*bool, bool) {
+	if o == nil || IsNil(o.SupportRateLimit) {
+		return nil, false
+	}
+	return o.SupportRateLimit, true
+}
+
+// HasSupportRateLimit returns a boolean if a field has been set.
+func (o *OsgPortConfigVO) HasSupportRateLimit() bool {
+	if o != nil && !IsNil(o.SupportRateLimit) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportRateLimit gets a reference to the given bool and assigns it to the SupportRateLimit field.
+func (o *OsgPortConfigVO) SetSupportRateLimit(v bool) {
+	o.SupportRateLimit = &v
+}
+
+// GetSupportStormCtrl returns the SupportStormCtrl field value if set, zero value otherwise.
+func (o *OsgPortConfigVO) GetSupportStormCtrl() bool {
+	if o == nil || IsNil(o.SupportStormCtrl) {
+		var ret bool
+		return ret
+	}
+	return *o.SupportStormCtrl
+}
+
+// GetSupportStormCtrlOk returns a tuple with the SupportStormCtrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OsgPortConfigVO) GetSupportStormCtrlOk() (*bool, bool) {
+	if o == nil || IsNil(o.SupportStormCtrl) {
+		return nil, false
+	}
+	return o.SupportStormCtrl, true
+}
+
+// HasSupportStormCtrl returns a boolean if a field has been set.
+func (o *OsgPortConfigVO) HasSupportStormCtrl() bool {
+	if o != nil && !IsNil(o.SupportStormCtrl) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportStormCtrl gets a reference to the given bool and assigns it to the SupportStormCtrl field.
+func (o *OsgPortConfigVO) SetSupportStormCtrl(v bool) {
+	o.SupportStormCtrl = &v
+}
+
+// GetTagBridgeVlanMap returns the TagBridgeVlanMap field value if set, zero value otherwise.
+func (o *OsgPortConfigVO) GetTagBridgeVlanMap() map[string][]int32 {
+	if o == nil || IsNil(o.TagBridgeVlanMap) {
+		var ret map[string][]int32
+		return ret
+	}
+	return *o.TagBridgeVlanMap
+}
+
+// GetTagBridgeVlanMapOk returns a tuple with the TagBridgeVlanMap field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OsgPortConfigVO) GetTagBridgeVlanMapOk() (*map[string][]int32, bool) {
+	if o == nil || IsNil(o.TagBridgeVlanMap) {
+		return nil, false
+	}
+	return o.TagBridgeVlanMap, true
+}
+
+// HasTagBridgeVlanMap returns a boolean if a field has been set.
+func (o *OsgPortConfigVO) HasTagBridgeVlanMap() bool {
+	if o != nil && !IsNil(o.TagBridgeVlanMap) {
+		return true
+	}
+
+	return false
+}
+
+// SetTagBridgeVlanMap gets a reference to the given map[string][]int32 and assigns it to the TagBridgeVlanMap field.
+func (o *OsgPortConfigVO) SetTagBridgeVlanMap(v map[string][]int32) {
+	o.TagBridgeVlanMap = &v
+}
+
+// GetTagNetworkIds returns the TagNetworkIds field value if set, zero value otherwise.
+func (o *OsgPortConfigVO) GetTagNetworkIds() []string {
+	if o == nil || IsNil(o.TagNetworkIds) {
+		var ret []string
+		return ret
+	}
+	return o.TagNetworkIds
+}
+
+// GetTagNetworkIdsOk returns a tuple with the TagNetworkIds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OsgPortConfigVO) GetTagNetworkIdsOk() ([]string, bool) {
+	if o == nil || IsNil(o.TagNetworkIds) {
+		return nil, false
+	}
+	return o.TagNetworkIds, true
+}
+
+// HasTagNetworkIds returns a boolean if a field has been set.
+func (o *OsgPortConfigVO) HasTagNetworkIds() bool {
+	if o != nil && !IsNil(o.TagNetworkIds) {
+		return true
+	}
+
+	return false
+}
+
+// SetTagNetworkIds gets a reference to the given []string and assigns it to the TagNetworkIds field.
+func (o *OsgPortConfigVO) SetTagNetworkIds(v []string) {
+	o.TagNetworkIds = v
+}
+
 // GetTagSet returns the TagSet field value if set, zero value otherwise.
 func (o *OsgPortConfigVO) GetTagSet() []string {
 	if o == nil || IsNil(o.TagSet) {
@@ -1025,6 +1670,70 @@ func (o *OsgPortConfigVO) SetTagSet(v []string) {
 	o.TagSet = v
 }
 
+// GetUntagBridgeVlanMap returns the UntagBridgeVlanMap field value if set, zero value otherwise.
+func (o *OsgPortConfigVO) GetUntagBridgeVlanMap() map[string][]int32 {
+	if o == nil || IsNil(o.UntagBridgeVlanMap) {
+		var ret map[string][]int32
+		return ret
+	}
+	return *o.UntagBridgeVlanMap
+}
+
+// GetUntagBridgeVlanMapOk returns a tuple with the UntagBridgeVlanMap field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OsgPortConfigVO) GetUntagBridgeVlanMapOk() (*map[string][]int32, bool) {
+	if o == nil || IsNil(o.UntagBridgeVlanMap) {
+		return nil, false
+	}
+	return o.UntagBridgeVlanMap, true
+}
+
+// HasUntagBridgeVlanMap returns a boolean if a field has been set.
+func (o *OsgPortConfigVO) HasUntagBridgeVlanMap() bool {
+	if o != nil && !IsNil(o.UntagBridgeVlanMap) {
+		return true
+	}
+
+	return false
+}
+
+// SetUntagBridgeVlanMap gets a reference to the given map[string][]int32 and assigns it to the UntagBridgeVlanMap field.
+func (o *OsgPortConfigVO) SetUntagBridgeVlanMap(v map[string][]int32) {
+	o.UntagBridgeVlanMap = &v
+}
+
+// GetUntagNetworkIds returns the UntagNetworkIds field value if set, zero value otherwise.
+func (o *OsgPortConfigVO) GetUntagNetworkIds() []string {
+	if o == nil || IsNil(o.UntagNetworkIds) {
+		var ret []string
+		return ret
+	}
+	return o.UntagNetworkIds
+}
+
+// GetUntagNetworkIdsOk returns a tuple with the UntagNetworkIds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OsgPortConfigVO) GetUntagNetworkIdsOk() ([]string, bool) {
+	if o == nil || IsNil(o.UntagNetworkIds) {
+		return nil, false
+	}
+	return o.UntagNetworkIds, true
+}
+
+// HasUntagNetworkIds returns a boolean if a field has been set.
+func (o *OsgPortConfigVO) HasUntagNetworkIds() bool {
+	if o != nil && !IsNil(o.UntagNetworkIds) {
+		return true
+	}
+
+	return false
+}
+
+// SetUntagNetworkIds gets a reference to the given []string and assigns it to the UntagNetworkIds field.
+func (o *OsgPortConfigVO) SetUntagNetworkIds(v []string) {
+	o.UntagNetworkIds = v
+}
+
 func (o OsgPortConfigVO) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -1053,14 +1762,32 @@ func (o OsgPortConfigVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Duplex) {
 		toSerialize["duplex"] = o.Duplex
 	}
+	if !IsNil(o.ExtendModeEnable) {
+		toSerialize["extendModeEnable"] = o.ExtendModeEnable
+	}
+	if !IsNil(o.ExtendModeSupport) {
+		toSerialize["extendModeSupport"] = o.ExtendModeSupport
+	}
 	if !IsNil(o.FlowControl) {
 		toSerialize["flowControl"] = o.FlowControl
+	}
+	if !IsNil(o.InPoeSchedule) {
+		toSerialize["inPoeSchedule"] = o.InPoeSchedule
+	}
+	if !IsNil(o.InPortEnableSchedule) {
+		toSerialize["inPortEnableSchedule"] = o.InPortEnableSchedule
+	}
+	if !IsNil(o.IptvMode) {
+		toSerialize["iptvMode"] = o.IptvMode
 	}
 	if !IsNil(o.LinkSpeed) {
 		toSerialize["linkSpeed"] = o.LinkSpeed
 	}
 	if !IsNil(o.LoopbackControl) {
 		toSerialize["loopbackControl"] = o.LoopbackControl
+	}
+	if !IsNil(o.MaxBandwidth) {
+		toSerialize["maxBandwidth"] = o.MaxBandwidth
 	}
 	if !IsNil(o.MirrorEnable) {
 		toSerialize["mirrorEnable"] = o.MirrorEnable
@@ -1070,6 +1797,21 @@ func (o OsgPortConfigVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.MirroredPorts) {
 		toSerialize["mirroredPorts"] = o.MirroredPorts
+	}
+	if !IsNil(o.NativeBridgeVlan) {
+		toSerialize["nativeBridgeVlan"] = o.NativeBridgeVlan
+	}
+	if !IsNil(o.NativeNetworkId) {
+		toSerialize["nativeNetworkId"] = o.NativeNetworkId
+	}
+	if !IsNil(o.NetworkAssociatedFields) {
+		toSerialize["networkAssociatedFields"] = o.NetworkAssociatedFields
+	}
+	if !IsNil(o.NetworkMode) {
+		toSerialize["networkMode"] = o.NetworkMode
+	}
+	if !IsNil(o.NetworkTagsSetting) {
+		toSerialize["networkTagsSetting"] = o.NetworkTagsSetting
 	}
 	if !IsNil(o.PoeMode) {
 		toSerialize["poeMode"] = o.PoeMode
@@ -1111,6 +1853,15 @@ func (o OsgPortConfigVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.SupportLoopbackControl) {
 		toSerialize["supportLoopbackControl"] = o.SupportLoopbackControl
 	}
+	if !IsNil(o.SupportLoopbackControlPortBased) {
+		toSerialize["supportLoopbackControlPortBased"] = o.SupportLoopbackControlPortBased
+	}
+	if !IsNil(o.SupportLoopbackControlSpanningTree) {
+		toSerialize["supportLoopbackControlSpanningTree"] = o.SupportLoopbackControlSpanningTree
+	}
+	if !IsNil(o.SupportLoopbackControlVlanBased) {
+		toSerialize["supportLoopbackControlVlanBased"] = o.SupportLoopbackControlVlanBased
+	}
 	if !IsNil(o.SupportMirror) {
 		toSerialize["supportMirror"] = o.SupportMirror
 	}
@@ -1120,8 +1871,26 @@ func (o OsgPortConfigVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.SupportPortIsolation) {
 		toSerialize["supportPortIsolation"] = o.SupportPortIsolation
 	}
+	if !IsNil(o.SupportRateLimit) {
+		toSerialize["supportRateLimit"] = o.SupportRateLimit
+	}
+	if !IsNil(o.SupportStormCtrl) {
+		toSerialize["supportStormCtrl"] = o.SupportStormCtrl
+	}
+	if !IsNil(o.TagBridgeVlanMap) {
+		toSerialize["tagBridgeVlanMap"] = o.TagBridgeVlanMap
+	}
+	if !IsNil(o.TagNetworkIds) {
+		toSerialize["tagNetworkIds"] = o.TagNetworkIds
+	}
 	if !IsNil(o.TagSet) {
 		toSerialize["tagSet"] = o.TagSet
+	}
+	if !IsNil(o.UntagBridgeVlanMap) {
+		toSerialize["untagBridgeVlanMap"] = o.UntagBridgeVlanMap
+	}
+	if !IsNil(o.UntagNetworkIds) {
+		toSerialize["untagNetworkIds"] = o.UntagNetworkIds
 	}
 	return toSerialize, nil
 }

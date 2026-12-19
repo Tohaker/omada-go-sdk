@@ -1,6 +1,6 @@
 # InsightAPI
 
-All URIs are relative to *https://use1-omada-northbound.tplinkcloud.com*
+All URIs are relative to *http://localhost:8088*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
@@ -11,12 +11,13 @@ Method | HTTP request | Description
 [**ExportRogueApsGlobal**](InsightAPI.md#exportrogueapsglobal) | **Post** /openapi/v1/{omadacId}/files/neighbors | Export global Rogue AP scan results
 [**GetBatchChannelLoadsResult**](InsightAPI.md#getbatchchannelloadsresult) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/full-channel-detect/{historyId}/channel-load | Get channel utilization results of batch interference detection
 [**GetBatchFullChannelDetectApList**](InsightAPI.md#getbatchfullchanneldetectaplist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/full-channel-detect/{historyId}/ap-list | Get the AP list of batch interference detection
-[**GetBatchFullChannelDetectStatus**](InsightAPI.md#getbatchfullchanneldetectstatus) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/full-channel-detect/status | Get the interference detection status
-[**GetBatchInterferencesResult**](InsightAPI.md#getbatchinterferencesresult) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/full-channel-detect/{historyId}/grid/interference | Get Batch Interferences Result
-[**GetBatchWifiInterferencesResult**](InsightAPI.md#getbatchwifiinterferencesresult) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/full-channel-detect/{historyId}/grid/wifi-interference | Get WiFi interference results of batch interference detection
+[**GetBatchFullChannelDetectStatus**](InsightAPI.md#getbatchfullchanneldetectstatus) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/full-channel-detect/status | Query the interference detection status
+[**GetBatchInterferencesResult**](InsightAPI.md#getbatchinterferencesresult) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/full-channel-detect/{historyId}/grid/interference | Get batch Interferences result
+[**GetBatchWifiInterferencesResult**](InsightAPI.md#getbatchwifiinterferencesresult) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/full-channel-detect/{historyId}/grid/wifi-interference | Get Wi-Fi interference results of batch interference detection
 [**GetChannelLoadResult**](InsightAPI.md#getchannelloadresult) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/full-channel-detect/channel-load | Get channel utilization results of interference detection
 [**GetDisableFullChannelDetectApMacList**](InsightAPI.md#getdisablefullchanneldetectapmaclist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/full-channel-detect/batch/info | Get the MAC list of APs that cannot perform interference detection
 [**GetFullChannelDetectStatus**](InsightAPI.md#getfullchanneldetectstatus) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/full-channel-detect/status | Get the interference detection status of APs
+[**GetFullChannelDetectStatusForWirelessRouter**](InsightAPI.md#getfullchanneldetectstatusforwirelessrouter) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/full-channel-detect/status | Get the interference detection status of gateway
 [**GetGridEnableFullChannelDetectApList**](InsightAPI.md#getgridenablefullchanneldetectaplist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/grid/full-channel-detect/ap-list | Get the list of devices that can perform interference detection by page
 [**GetGridFullChannelDetectHistory**](InsightAPI.md#getgridfullchanneldetecthistory) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/full-channel-detect/grid/scan-history | Get the interference detection history by page
 [**GetGridOswRoutingTable**](InsightAPI.md#getgridoswroutingtable) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/routingTable | Get switch routing table
@@ -24,25 +25,32 @@ Method | HTTP request | Description
 [**GetGridRouting**](InsightAPI.md#getgridrouting) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/insight/routing/{type} | Get the routing table data interface
 [**GetGridStackRoutingTable**](InsightAPI.md#getgridstackroutingtable) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/stack/{stackId}/routingTable | Get stack routing table
 [**GetGridVpnClientStatus**](InsightAPI.md#getgridvpnclientstatus) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/vpn/stats/client | Get VPN Client status list
-[**GetGridVpnIpSec**](InsightAPI.md#getgridvpnipsec) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/vpn/stats/ipsec | Query the vpnStats ipsec list
+[**GetGridVpnClientStatusV2**](InsightAPI.md#getgridvpnclientstatusv2) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/vpn/stats/clients | Get VPN client status list
+[**GetGridVpnIpSec**](InsightAPI.md#getgridvpnipsec) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/vpn/stats/ipsec | Query the vpnStats IPSEC list
 [**GetGridVpnS2SPeersStatus**](InsightAPI.md#getgridvpns2speersstatus) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/vpn/stats/s2s/{vpnId}/peer | Get VPN Site-to-Site&#39;s peers status list
-[**GetGridVpnS2SStatus**](InsightAPI.md#getgridvpns2sstatus) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/vpn/stats/s2s | Get VPN Site-to-Site status list
+[**GetGridVpnS2SStatus**](InsightAPI.md#getgridvpns2sstatus) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/vpn/stats/s2s | Get VPN site-to-site status list
 [**GetGridVpnServerClientsStatus**](InsightAPI.md#getgridvpnserverclientsstatus) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/vpn/stats/server/{vpnId}/client | Get VPN Server&#39;s clients status list
+[**GetGridVpnServerClientsStatusV2**](InsightAPI.md#getgridvpnserverclientsstatusv2) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/vpn/stats/servers/{vpnId}/clients | Get VPN Server&#39;s clients status list
 [**GetGridVpnServerStatus**](InsightAPI.md#getgridvpnserverstatus) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/vpn/stats/server | Get VPN Server status list
+[**GetGridVpnServerStatusV2**](InsightAPI.md#getgridvpnserverstatusv2) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/vpn/stats/servers | Get VPN server status list
 [**GetGridVpnTunnel**](InsightAPI.md#getgridvpntunnel) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/vpn/stats/tunnel | Query the vpnStats tunnel list
-[**GetGridWidsData**](InsightAPI.md#getgridwidsdata) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/insight/wids | Query the Wireless IDS entry list
-[**GetGridWifiInterfResult**](InsightAPI.md#getgridwifiinterfresult) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/full-channel-detect/wlan-interference |  Get WiFi interference results of interference detection
-[**GetGridWipsBlackList**](InsightAPI.md#getgridwipsblacklist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/insight/wids/blacklist | Get the dynamic blacklist entry data of Wireless IDS
-[**GetInterfResult**](InsightAPI.md#getinterfresult) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/full-channel-detect/grid/interference | Get Interference result
-[**GetPortForwardStatus**](InsightAPI.md#getportforwardstatus) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/insight/port-forwarding/{type} | Get Port Forwarding Status
+[**GetGridWidsData**](InsightAPI.md#getgridwidsdata) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/insight/wids | Query the wireless IDS entry list
+[**GetGridWifiInterfResult**](InsightAPI.md#getgridwifiinterfresult) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/full-channel-detect/wlan-interference |  Get Wi-Fi interference results of interference detection
+[**GetGridWifiInterfResultForWirelessRouter**](InsightAPI.md#getgridwifiinterfresultforwirelessrouter) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/full-channel-detect/wlan-interference |  Get Wi-Fi interference results of interference detection
+[**GetGridWipsBlackList**](InsightAPI.md#getgridwipsblacklist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/insight/wids/blacklist | Get the dynamic blacklist entry data of wireless IDS
+[**GetInterfResult**](InsightAPI.md#getinterfresult) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/full-channel-detect/grid/interference | Get interference result
+[**GetPortForwardStatus**](InsightAPI.md#getportforwardstatus) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/insight/port-forwarding/{type} | Get port forwarding status
 [**GetSpectralScanHistoryResult**](InsightAPI.md#getspectralscanhistoryresult) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/spectral-scan/aps/{apMac}/spectral-scan-result/history | Get history results of environment scanning
 [**GetSpectralScanResult**](InsightAPI.md#getspectralscanresult) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/spectral-scan/aps/{apMac}/spectral-scan-result | Get current results of environment scanning
-[**RemoveWipsBlackList**](InsightAPI.md#removewipsblacklist) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/insight/wids/blacklist/{mac} | Remove the specified Device MAC from the blacklist of the reported device
+[**GetStackRoutingTable**](InsightAPI.md#getstackroutingtable) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/stack/{stackId}/routing-table | Get stack routing table
+[**GetSwitchRoutingTable**](InsightAPI.md#getswitchroutingtable) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/routing-table | Get switch routing table
+[**RemoveWipsBlackList**](InsightAPI.md#removewipsblacklist) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/insight/wids/blacklist/{mac} | Remove the specified device MAC from the blacklist of the reported device
 [**ScanRogueAps**](InsightAPI.md#scanrogueaps) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/cmd/rogueaps/scan | Scan Rogue APs
 [**StartBatchFullChannelDetect**](InsightAPI.md#startbatchfullchanneldetect) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/full-channel-detect-start | Enable batch interference detection
 [**StopSpectralScan**](InsightAPI.md#stopspectralscan) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/spectral-scan-stop | Stop environment scanning
-[**TerminateVpnTunnel**](InsightAPI.md#terminatevpntunnel) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/cmd/vpn/stats/tunnel/terminate | Terminating vpn tunnel
+[**TerminateVpnTunnel**](InsightAPI.md#terminatevpntunnel) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/cmd/vpn/stats/tunnel/terminate | Terminating VPN tunnel
 [**TriggerFullChannelDetect**](InsightAPI.md#triggerfullchanneldetect) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/full-channel-detect-start | Enable interference detection
+[**TriggerFullChannelDetectForWirelessRouter**](InsightAPI.md#triggerfullchanneldetectforwirelessrouter) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/full-channel-detect-start | Enable interference detection
 [**TriggerSpectralScan**](InsightAPI.md#triggerspectralscan) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/spectral-scan-start | Enable environment scanning
 
 
@@ -219,8 +227,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	historyId := "historyId_example" // string | Customer ID
-	format := int32(56) // int32 | export data format
+	historyId := "historyId_example" // string | The ID List of full channel detect
+	format := int32(56) // int32 | File format. 0: CSV, 1: XLSX
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -242,7 +250,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**historyId** | **string** | Customer ID | 
+**historyId** | **string** | The ID List of full channel detect | 
 
 ### Other Parameters
 
@@ -254,7 +262,7 @@ Name | Type | Description  | Notes
 
 
 
- **format** | **int32** | export data format | 
+ **format** | **int32** | File format. 0: CSV, 1: XLSX | 
 
 ### Return type
 
@@ -298,7 +306,7 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	apMac := "apMac_example" // string | AP MAC address, like AA-BB-CC-DD-EE-FF
-	format := int32(56) // int32 | export data format
+	format := int32(56) // int32 | File format. 0: CSV, 1: XLSX
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -332,7 +340,7 @@ Name | Type | Description  | Notes
 
 
 
- **format** | **int32** | export data format | 
+ **format** | **int32** | File format. 0: CSV, 1: XLSX | 
 
 ### Return type
 
@@ -447,8 +455,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	historyId := "historyId_example" // string | Customer ID
-	mac := "mac_example" // string | Mac Address, like AA-BB-CC-DD-EE-FF
+	historyId := "historyId_example" // string | The ID List of full channel detect
+	mac := "mac_example" // string | MAC address, like AA-BB-CC-DD-EE-FF
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -470,7 +478,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**historyId** | **string** | Customer ID | 
+**historyId** | **string** | The ID List of full channel detect | 
 
 ### Other Parameters
 
@@ -482,7 +490,7 @@ Name | Type | Description  | Notes
 
 
 
- **mac** | **string** | Mac Address, like AA-BB-CC-DD-EE-FF | 
+ **mac** | **string** | MAC address, like AA-BB-CC-DD-EE-FF | 
 
 ### Return type
 
@@ -525,7 +533,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	historyId := "historyId_example" // string | AP MAC address, like AA-BB-CC-DD-EE-FF
+	historyId := "historyId_example" // string | The ID List of full channel detect
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -547,7 +555,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**historyId** | **string** | AP MAC address, like AA-BB-CC-DD-EE-FF | 
+**historyId** | **string** | The ID List of full channel detect | 
 
 ### Other Parameters
 
@@ -582,7 +590,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseListBatchFullChannelDetectStatusOpenApiVO GetBatchFullChannelDetectStatus(ctx, omadacId, siteId).QueryBatchFullChannelDetectStatusVO(queryBatchFullChannelDetectStatusVO).Execute()
 
-Get the interference detection status
+Query the interference detection status
 
 
 
@@ -655,9 +663,9 @@ Name | Type | Description  | Notes
 
 ## GetBatchInterferencesResult
 
-> OperationResponseListApInterference GetBatchInterferencesResult(ctx, omadacId, siteId, historyId).Page(page).PageSize(pageSize).Execute()
+> OperationResponseGridVOApInterference GetBatchInterferencesResult(ctx, omadacId, siteId, historyId).Page(page).PageSize(pageSize).Execute()
 
-Get Batch Interferences Result
+Get batch Interferences result
 
 
 
@@ -676,9 +684,9 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	historyId := "historyId_example" // string | Customer ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	historyId := "historyId_example" // string | The ID List of full channel detect
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -687,7 +695,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `InsightAPI.GetBatchInterferencesResult``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetBatchInterferencesResult`: OperationResponseListApInterference
+	// response from `GetBatchInterferencesResult`: OperationResponseGridVOApInterference
 	fmt.Fprintf(os.Stdout, "Response from `InsightAPI.GetBatchInterferencesResult`: %v\n", resp)
 }
 ```
@@ -700,7 +708,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**historyId** | **string** | Customer ID | 
+**historyId** | **string** | The ID List of full channel detect | 
 
 ### Other Parameters
 
@@ -712,12 +720,12 @@ Name | Type | Description  | Notes
 
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
-[**OperationResponseListApInterference**](OperationResponseListApInterference.md)
+[**OperationResponseGridVOApInterference**](OperationResponseGridVOApInterference.md)
 
 ### Authorization
 
@@ -735,9 +743,9 @@ Name | Type | Description  | Notes
 
 ## GetBatchWifiInterferencesResult
 
-> OperationResponseGridVOBatchWifiInterferenceOpenApiVO GetBatchWifiInterferencesResult(ctx, omadacId, siteId, historyId).Page(page).PageSize(pageSize).FiltersType(filtersType).FiltersRadioId(filtersRadioId).FiltersMac(filtersMac).Execute()
+> OperationResponseGridVOBatchWifiInterferenceOpenApiVO GetBatchWifiInterferencesResult(ctx, omadacId, siteId, historyId).FiltersType(filtersType).Page(page).PageSize(pageSize).FiltersRadioId(filtersRadioId).FiltersMac(filtersMac).Execute()
 
-Get WiFi interference results of batch interference detection
+Get Wi-Fi interference results of batch interference detection
 
 
 
@@ -756,16 +764,16 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	historyId := "historyId_example" // string | Customer ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	historyId := "historyId_example" // string | The ID List of full channel detect
 	filtersType := "filtersType_example" // string | Filter query parameters, support field wifi-interference result type. 0: all device; 1: one device.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 	filtersRadioId := "filtersRadioId_example" // string | Filter query parameters, support field radio id. 0: 2.4G; 1: 5G; 3:6G. (optional)
 	filtersMac := "filtersMac_example" // string | Filter query parameters, support field AP MAC address, like AA-BB-CC-DD-EE-FF. When parameter [filter.type] is 0, this parameter is invalid. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.InsightAPI.GetBatchWifiInterferencesResult(context.Background(), omadacId, siteId, historyId).Page(page).PageSize(pageSize).FiltersType(filtersType).FiltersRadioId(filtersRadioId).FiltersMac(filtersMac).Execute()
+	resp, r, err := apiClient.InsightAPI.GetBatchWifiInterferencesResult(context.Background(), omadacId, siteId, historyId).FiltersType(filtersType).Page(page).PageSize(pageSize).FiltersRadioId(filtersRadioId).FiltersMac(filtersMac).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `InsightAPI.GetBatchWifiInterferencesResult``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -783,7 +791,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**historyId** | **string** | Customer ID | 
+**historyId** | **string** | The ID List of full channel detect | 
 
 ### Other Parameters
 
@@ -795,9 +803,9 @@ Name | Type | Description  | Notes
 
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
  **filtersType** | **string** | Filter query parameters, support field wifi-interference result type. 0: all device; 1: one device. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
  **filtersRadioId** | **string** | Filter query parameters, support field radio id. 0: 2.4G; 1: 5G; 3:6G. | 
  **filtersMac** | **string** | Filter query parameters, support field AP MAC address, like AA-BB-CC-DD-EE-FF. When parameter [filter.type] is 0, this parameter is invalid. | 
 
@@ -1044,9 +1052,85 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## GetFullChannelDetectStatusForWirelessRouter
+
+> OperationResponseWirelessRouterFullChannelScanStatus GetFullChannelDetectStatusForWirelessRouter(ctx, omadacId, siteId, gatewayMac).Execute()
+
+Get the interference detection status of gateway
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	gatewayMac := "gatewayMac_example" // string | Gateway MAC address, like AA-BB-CC-DD-EE-FF
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.InsightAPI.GetFullChannelDetectStatusForWirelessRouter(context.Background(), omadacId, siteId, gatewayMac).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `InsightAPI.GetFullChannelDetectStatusForWirelessRouter``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetFullChannelDetectStatusForWirelessRouter`: OperationResponseWirelessRouterFullChannelScanStatus
+	fmt.Fprintf(os.Stdout, "Response from `InsightAPI.GetFullChannelDetectStatusForWirelessRouter`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**gatewayMac** | **string** | Gateway MAC address, like AA-BB-CC-DD-EE-FF | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetFullChannelDetectStatusForWirelessRouterRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+
+### Return type
+
+[**OperationResponseWirelessRouterFullChannelScanStatus**](OperationResponseWirelessRouterFullChannelScanStatus.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## GetGridEnableFullChannelDetectApList
 
-> OperationResponseListEnableFullChannelDetectApInfoOpenApiVO GetGridEnableFullChannelDetectApList(ctx, omadacId, siteId).Page(page).PageSize(pageSize).Execute()
+> OperationResponseGridVOEnableFullChannelDetectApInfoOpenApiVO GetGridEnableFullChannelDetectApList(ctx, omadacId, siteId).Page(page).PageSize(pageSize).Execute()
 
 Get the list of devices that can perform interference detection by page
 
@@ -1067,8 +1151,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1077,7 +1161,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `InsightAPI.GetGridEnableFullChannelDetectApList``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetGridEnableFullChannelDetectApList`: OperationResponseListEnableFullChannelDetectApInfoOpenApiVO
+	// response from `GetGridEnableFullChannelDetectApList`: OperationResponseGridVOEnableFullChannelDetectApInfoOpenApiVO
 	fmt.Fprintf(os.Stdout, "Response from `InsightAPI.GetGridEnableFullChannelDetectApList`: %v\n", resp)
 }
 ```
@@ -1100,12 +1184,12 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
-[**OperationResponseListEnableFullChannelDetectApInfoOpenApiVO**](OperationResponseListEnableFullChannelDetectApInfoOpenApiVO.md)
+[**OperationResponseGridVOEnableFullChannelDetectApInfoOpenApiVO**](OperationResponseGridVOEnableFullChannelDetectApInfoOpenApiVO.md)
 
 ### Authorization
 
@@ -1144,8 +1228,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1177,8 +1261,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -1222,8 +1306,8 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	switchMac := "switchMac_example" // string | Switch MAC address, like AA-BB-CC-DD-EE-FF
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 10. (optional) (default to 10)
 	sortsDestinationIp := "sortsDestinationIp_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
 	filtersType := "filtersType_example" // string | Filter query parameters, support field type (optional)
 	searchKey := "searchKey_example" // string | Fuzzy query parameters, support field destinationIp (optional)
@@ -1260,8 +1344,8 @@ Name | Type | Description  | Notes
 
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 10. | [default to 10]
  **sortsDestinationIp** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
  **filtersType** | **string** | Filter query parameters, support field type | 
  **searchKey** | **string** | Fuzzy query parameters, support field destinationIp | 
@@ -1307,8 +1391,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1340,8 +1424,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -1385,8 +1469,8 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	type_ := "type__example" // string | Device type, the type should be gateway, switch.
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1420,8 +1504,8 @@ Name | Type | Description  | Notes
 
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -1465,8 +1549,8 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	stackId := "stackId_example" // string | Stack ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 	sortsDestinationIp := "sortsDestinationIp_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
 	filtersType := "filtersType_example" // string | Filter query parameters, support field type (optional)
 	searchKey := "searchKey_example" // string | Fuzzy query parameters, support field destinationIp (optional)
@@ -1503,8 +1587,8 @@ Name | Type | Description  | Notes
 
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
  **sortsDestinationIp** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
  **filtersType** | **string** | Filter query parameters, support field type | 
  **searchKey** | **string** | Fuzzy query parameters, support field destinationIp | 
@@ -1551,8 +1635,8 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	filtersVpnType := "filtersVpnType_example" // string | Filter query parameters, support field vpnType. 0: L2TP; 1: PPTP; 3: OpenVPN; 4: WireGuard.
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1585,8 +1669,87 @@ Name | Type | Description  | Notes
 
 
  **filtersVpnType** | **string** | Filter query parameters, support field vpnType. 0: L2TP; 1: PPTP; 3: OpenVPN; 4: WireGuard. | 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
+
+### Return type
+
+[**OperationResponseGridVOVpnTunnelStatusVO**](OperationResponseGridVOVpnTunnelStatusVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetGridVpnClientStatusV2
+
+> OperationResponseGridVOVpnTunnelStatusVO GetGridVpnClientStatusV2(ctx, omadacId, siteId).FiltersVpnType(filtersVpnType).Page(page).PageSize(pageSize).Execute()
+
+Get VPN client status list
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	filtersVpnType := "filtersVpnType_example" // string | Filter query parameters, support field vpnType. 0: L2TP; 1: PPTP; 3: OpenVPN; 4: WireGuard.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.InsightAPI.GetGridVpnClientStatusV2(context.Background(), omadacId, siteId).FiltersVpnType(filtersVpnType).Page(page).PageSize(pageSize).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `InsightAPI.GetGridVpnClientStatusV2``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetGridVpnClientStatusV2`: OperationResponseGridVOVpnTunnelStatusVO
+	fmt.Fprintf(os.Stdout, "Response from `InsightAPI.GetGridVpnClientStatusV2`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetGridVpnClientStatusV2Request struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **filtersVpnType** | **string** | Filter query parameters, support field vpnType. 0: L2TP; 1: PPTP; 3: OpenVPN; 4: WireGuard. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -1610,7 +1773,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseGridVOOsgVpnIpSecOpenApiVO GetGridVpnIpSec(ctx, omadacId, siteId).Page(page).PageSize(pageSize).Execute()
 
-Query the vpnStats ipsec list
+Query the vpnStats IPSEC list
 
 
 
@@ -1629,8 +1792,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1662,8 +1825,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -1685,7 +1848,7 @@ Name | Type | Description  | Notes
 
 ## GetGridVpnS2SPeersStatus
 
-> OperationResponseGetVpnResponseGridVOVpnTunnelRemoteStatusVO GetGridVpnS2SPeersStatus(ctx, omadacId, siteId, vpnId).Page(page).PageSize(pageSize).FiltersStatus(filtersStatus).SearchKey(searchKey).Execute()
+> OperationResponseGetVpnResponseGridVOVpnTunnelRemoteStatusVO GetGridVpnS2SPeersStatus(ctx, omadacId, siteId, vpnId).FiltersStatus(filtersStatus).SearchKey(searchKey).Page(page).PageSize(pageSize).Execute()
 
 Get VPN Site-to-Site's peers status list
 
@@ -1707,14 +1870,14 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	vpnId := "vpnId_example" // string | VPN ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
 	filtersStatus := "filtersStatus_example" // string | Filter query parameters, support field status. 0: disconnected; 1: connected. (optional)
-	searchKey := "searchKey_example" // string | searchKey (optional)
+	searchKey := "searchKey_example" // string | Fuzzy query parameters, support field name,remoteIp. (optional)
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.InsightAPI.GetGridVpnS2SPeersStatus(context.Background(), omadacId, siteId, vpnId).Page(page).PageSize(pageSize).FiltersStatus(filtersStatus).SearchKey(searchKey).Execute()
+	resp, r, err := apiClient.InsightAPI.GetGridVpnS2SPeersStatus(context.Background(), omadacId, siteId, vpnId).FiltersStatus(filtersStatus).SearchKey(searchKey).Page(page).PageSize(pageSize).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `InsightAPI.GetGridVpnS2SPeersStatus``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1744,10 +1907,10 @@ Name | Type | Description  | Notes
 
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
  **filtersStatus** | **string** | Filter query parameters, support field status. 0: disconnected; 1: connected. | 
- **searchKey** | **string** | searchKey | 
+ **searchKey** | **string** | Fuzzy query parameters, support field name,remoteIp. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -1771,7 +1934,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseGetVpnResponseGridVOVpnTunnelStatusVO GetGridVpnS2SStatus(ctx, omadacId, siteId).FiltersVpnType(filtersVpnType).Page(page).PageSize(pageSize).Execute()
 
-Get VPN Site-to-Site status list
+Get VPN site-to-site status list
 
 
 
@@ -1791,8 +1954,8 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	filtersVpnType := "filtersVpnType_example" // string | Filter query parameters, support field vpnType. 2: IPSec; 4: WireGuard.
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1825,8 +1988,8 @@ Name | Type | Description  | Notes
 
 
  **filtersVpnType** | **string** | Filter query parameters, support field vpnType. 2: IPSec; 4: WireGuard. | 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -1848,7 +2011,7 @@ Name | Type | Description  | Notes
 
 ## GetGridVpnServerClientsStatus
 
-> OperationResponseGridVOVpnTunnelRemoteStatusVO GetGridVpnServerClientsStatus(ctx, omadacId, siteId, vpnId).Page(page).PageSize(pageSize).FiltersStatus(filtersStatus).SearchKey(searchKey).Execute()
+> OperationResponseGridVOVpnTunnelRemoteStatusVO GetGridVpnServerClientsStatus(ctx, omadacId, siteId, vpnId).FiltersStatus(filtersStatus).SearchKey(searchKey).Page(page).PageSize(pageSize).Execute()
 
 Get VPN Server's clients status list
 
@@ -1870,14 +2033,14 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	vpnId := "vpnId_example" // string | VPN ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
 	filtersStatus := "filtersStatus_example" // string | Filter query parameters, support field status. 0: disconnected; 1: connected. (optional)
-	searchKey := "searchKey_example" // string | searchKey (optional)
+	searchKey := "searchKey_example" // string | Fuzzy query parameters, support field name,remoteIp. (optional)
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.InsightAPI.GetGridVpnServerClientsStatus(context.Background(), omadacId, siteId, vpnId).Page(page).PageSize(pageSize).FiltersStatus(filtersStatus).SearchKey(searchKey).Execute()
+	resp, r, err := apiClient.InsightAPI.GetGridVpnServerClientsStatus(context.Background(), omadacId, siteId, vpnId).FiltersStatus(filtersStatus).SearchKey(searchKey).Page(page).PageSize(pageSize).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `InsightAPI.GetGridVpnServerClientsStatus``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1907,10 +2070,94 @@ Name | Type | Description  | Notes
 
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **filtersStatus** | **string** | Filter query parameters, support field status. 0: disconnected; 1: connected. | 
+ **searchKey** | **string** | Fuzzy query parameters, support field name,remoteIp. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
+
+### Return type
+
+[**OperationResponseGridVOVpnTunnelRemoteStatusVO**](OperationResponseGridVOVpnTunnelRemoteStatusVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetGridVpnServerClientsStatusV2
+
+> OperationResponseGridVOVpnTunnelRemoteStatusVO GetGridVpnServerClientsStatusV2(ctx, omadacId, siteId, vpnId).FiltersStatus(filtersStatus).SearchKey(searchKey).Page(page).PageSize(pageSize).Execute()
+
+Get VPN Server's clients status list
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	vpnId := "vpnId_example" // string | VPN ID
+	filtersStatus := "filtersStatus_example" // string | Filter query parameters, support field status. 0: disconnected; 1: connected. (optional)
+	searchKey := "searchKey_example" // string | searchKey (optional)
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.InsightAPI.GetGridVpnServerClientsStatusV2(context.Background(), omadacId, siteId, vpnId).FiltersStatus(filtersStatus).SearchKey(searchKey).Page(page).PageSize(pageSize).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `InsightAPI.GetGridVpnServerClientsStatusV2``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetGridVpnServerClientsStatusV2`: OperationResponseGridVOVpnTunnelRemoteStatusVO
+	fmt.Fprintf(os.Stdout, "Response from `InsightAPI.GetGridVpnServerClientsStatusV2`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**vpnId** | **string** | VPN ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetGridVpnServerClientsStatusV2Request struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
  **filtersStatus** | **string** | Filter query parameters, support field status. 0: disconnected; 1: connected. | 
  **searchKey** | **string** | searchKey | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -1932,7 +2179,7 @@ Name | Type | Description  | Notes
 
 ## GetGridVpnServerStatus
 
-> OperationResponseVpnTunnelGridVOVpnTunnelStatusVO GetGridVpnServerStatus(ctx, omadacId, siteId).FiltersVpnType(filtersVpnType).Page(page).PageSize(pageSize).FiltersClientMode(filtersClientMode).SortsActiveClients(sortsActiveClients).SortsClients(sortsClients).Execute()
+> OperationResponseVpnTunnelGridVOVpnTunnelStatusVO GetGridVpnServerStatus(ctx, omadacId, siteId).FiltersVpnType(filtersVpnType).FiltersClientMode(filtersClientMode).SortsActiveClients(sortsActiveClients).SortsClients(sortsClients).Page(page).PageSize(pageSize).Execute()
 
 Get VPN Server status list
 
@@ -1954,15 +2201,15 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	filtersVpnType := "filtersVpnType_example" // string | Filter query parameters, support field vpnType. 0: L2TP; 1: PPTP; 2: IPSec; 3: OpenVPN; 4: WireGuard; 5: SSL VPN.
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
 	filtersClientMode := "filtersClientMode_example" // string | Filter query parameters, support field Client mode for VPN user. 0: NEM(Network Extension Mode) ; 1: Client. (optional)
 	sortsActiveClients := "sortsActiveClients_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
 	sortsClients := "sortsClients_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.InsightAPI.GetGridVpnServerStatus(context.Background(), omadacId, siteId).FiltersVpnType(filtersVpnType).Page(page).PageSize(pageSize).FiltersClientMode(filtersClientMode).SortsActiveClients(sortsActiveClients).SortsClients(sortsClients).Execute()
+	resp, r, err := apiClient.InsightAPI.GetGridVpnServerStatus(context.Background(), omadacId, siteId).FiltersVpnType(filtersVpnType).FiltersClientMode(filtersClientMode).SortsActiveClients(sortsActiveClients).SortsClients(sortsClients).Page(page).PageSize(pageSize).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `InsightAPI.GetGridVpnServerStatus``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1991,11 +2238,96 @@ Name | Type | Description  | Notes
 
 
  **filtersVpnType** | **string** | Filter query parameters, support field vpnType. 0: L2TP; 1: PPTP; 2: IPSec; 3: OpenVPN; 4: WireGuard; 5: SSL VPN. | 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
  **filtersClientMode** | **string** | Filter query parameters, support field Client mode for VPN user. 0: NEM(Network Extension Mode) ; 1: Client. | 
  **sortsActiveClients** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
  **sortsClients** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
+
+### Return type
+
+[**OperationResponseVpnTunnelGridVOVpnTunnelStatusVO**](OperationResponseVpnTunnelGridVOVpnTunnelStatusVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetGridVpnServerStatusV2
+
+> OperationResponseVpnTunnelGridVOVpnTunnelStatusVO GetGridVpnServerStatusV2(ctx, omadacId, siteId).FiltersVpnType(filtersVpnType).FiltersClientMode(filtersClientMode).SortsActiveClients(sortsActiveClients).SortsClients(sortsClients).Page(page).PageSize(pageSize).Execute()
+
+Get VPN server status list
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	filtersVpnType := "filtersVpnType_example" // string | Filter query parameters, support field vpnType. 0: L2TP; 1: PPTP; 2: IPSec; 3: OpenVPN; 4: WireGuard; 5: SSL VPN.
+	filtersClientMode := "filtersClientMode_example" // string | Filter query parameters, support field clientMode. 0: Network Extension Mode; 1: Client. (optional)
+	sortsActiveClients := "sortsActiveClients_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
+	sortsClients := "sortsClients_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.InsightAPI.GetGridVpnServerStatusV2(context.Background(), omadacId, siteId).FiltersVpnType(filtersVpnType).FiltersClientMode(filtersClientMode).SortsActiveClients(sortsActiveClients).SortsClients(sortsClients).Page(page).PageSize(pageSize).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `InsightAPI.GetGridVpnServerStatusV2``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetGridVpnServerStatusV2`: OperationResponseVpnTunnelGridVOVpnTunnelStatusVO
+	fmt.Fprintf(os.Stdout, "Response from `InsightAPI.GetGridVpnServerStatusV2`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetGridVpnServerStatusV2Request struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **filtersVpnType** | **string** | Filter query parameters, support field vpnType. 0: L2TP; 1: PPTP; 2: IPSec; 3: OpenVPN; 4: WireGuard; 5: SSL VPN. | 
+ **filtersClientMode** | **string** | Filter query parameters, support field clientMode. 0: Network Extension Mode; 1: Client. | 
+ **sortsActiveClients** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
+ **sortsClients** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -2038,8 +2370,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -2071,8 +2403,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -2096,7 +2428,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseGridVOWidsDataOpenApiVO GetGridWidsData(ctx, omadacId, siteId).Page(page).PageSize(pageSize).Execute()
 
-Query the Wireless IDS entry list
+Query the wireless IDS entry list
 
 
 
@@ -2115,8 +2447,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -2148,8 +2480,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -2173,7 +2505,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseGridVOApWifiInterferenceResult GetGridWifiInterfResult(ctx, omadacId, siteId, apMac).Page(page).PageSize(pageSize).Execute()
 
- Get WiFi interference results of interference detection
+ Get Wi-Fi interference results of interference detection
 
 
 
@@ -2193,8 +2525,8 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	apMac := "apMac_example" // string | AP MAC address, like AA-BB-CC-DD-EE-FF
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -2228,8 +2560,8 @@ Name | Type | Description  | Notes
 
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -2249,11 +2581,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetGridWipsBlackList
+## GetGridWifiInterfResultForWirelessRouter
 
-> OperationResponseGridVOWipsBlackListOpenApiVO GetGridWipsBlackList(ctx, omadacId, siteId).Page(page).PageSize(pageSize).Execute()
+> OperationResponseGridVOWirelessRouterWifiInterferenceResult GetGridWifiInterfResultForWirelessRouter(ctx, omadacId, siteId, gatewayMac).Page(page).PageSize(pageSize).Execute()
 
-Get the dynamic blacklist entry data of Wireless IDS
+ Get Wi-Fi interference results of interference detection
 
 
 
@@ -2272,8 +2604,88 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	gatewayMac := "gatewayMac_example" // string | Gateway MAC address, like AA-BB-CC-DD-EE-FF
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.InsightAPI.GetGridWifiInterfResultForWirelessRouter(context.Background(), omadacId, siteId, gatewayMac).Page(page).PageSize(pageSize).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `InsightAPI.GetGridWifiInterfResultForWirelessRouter``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetGridWifiInterfResultForWirelessRouter`: OperationResponseGridVOWirelessRouterWifiInterferenceResult
+	fmt.Fprintf(os.Stdout, "Response from `InsightAPI.GetGridWifiInterfResultForWirelessRouter`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**gatewayMac** | **string** | Gateway MAC address, like AA-BB-CC-DD-EE-FF | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetGridWifiInterfResultForWirelessRouterRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
+
+### Return type
+
+[**OperationResponseGridVOWirelessRouterWifiInterferenceResult**](OperationResponseGridVOWirelessRouterWifiInterferenceResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetGridWipsBlackList
+
+> OperationResponseGridVOWipsBlackListOpenApiVO GetGridWipsBlackList(ctx, omadacId, siteId).Page(page).PageSize(pageSize).Execute()
+
+Get the dynamic blacklist entry data of wireless IDS
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -2305,8 +2717,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -2328,9 +2740,9 @@ Name | Type | Description  | Notes
 
 ## GetInterfResult
 
-> OperationResponseApInterference GetInterfResult(ctx, omadacId, siteId, apMac).Page(page).PageSize(pageSize).Execute()
+> OperationResponseGridVOApInterference GetInterfResult(ctx, omadacId, siteId, apMac).Page(page).PageSize(pageSize).Execute()
 
-Get Interference result
+Get interference result
 
 
 
@@ -2350,8 +2762,8 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	apMac := "apMac_example" // string | AP MAC address, like AA-BB-CC-DD-EE-FF
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -2360,7 +2772,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `InsightAPI.GetInterfResult``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetInterfResult`: OperationResponseApInterference
+	// response from `GetInterfResult`: OperationResponseGridVOApInterference
 	fmt.Fprintf(os.Stdout, "Response from `InsightAPI.GetInterfResult`: %v\n", resp)
 }
 ```
@@ -2385,12 +2797,12 @@ Name | Type | Description  | Notes
 
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
-[**OperationResponseApInterference**](OperationResponseApInterference.md)
+[**OperationResponseGridVOApInterference**](OperationResponseGridVOApInterference.md)
 
 ### Authorization
 
@@ -2410,7 +2822,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseGridVOPortForwardingOpenApiVO GetPortForwardStatus(ctx, omadacId, siteId, type_).Page(page).PageSize(pageSize).Execute()
 
-Get Port Forwarding Status
+Get port forwarding status
 
 
 
@@ -2430,8 +2842,8 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	type_ := "type__example" // string | User/UPnP
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -2465,8 +2877,8 @@ Name | Type | Description  | Notes
 
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -2488,7 +2900,7 @@ Name | Type | Description  | Notes
 
 ## GetSpectralScanHistoryResult
 
-> OperationResponse GetSpectralScanHistoryResult(ctx, omadacId, siteId, apMac).Execute()
+> OperationResponseString GetSpectralScanHistoryResult(ctx, omadacId, siteId, apMac).Execute()
 
 Get history results of environment scanning
 
@@ -2518,7 +2930,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `InsightAPI.GetSpectralScanHistoryResult``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetSpectralScanHistoryResult`: OperationResponse
+	// response from `GetSpectralScanHistoryResult`: OperationResponseString
 	fmt.Fprintf(os.Stdout, "Response from `InsightAPI.GetSpectralScanHistoryResult`: %v\n", resp)
 }
 ```
@@ -2546,7 +2958,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**OperationResponse**](OperationResponse.md)
+[**OperationResponseString**](OperationResponseString.md)
 
 ### Authorization
 
@@ -2564,7 +2976,7 @@ Name | Type | Description  | Notes
 
 ## GetSpectralScanResult
 
-> OperationResponse GetSpectralScanResult(ctx, omadacId, siteId, apMac).Times(times).Execute()
+> OperationResponseSpectralScanVO GetSpectralScanResult(ctx, omadacId, siteId, apMac).Times(times).Execute()
 
 Get current results of environment scanning
 
@@ -2595,7 +3007,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `InsightAPI.GetSpectralScanResult``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetSpectralScanResult`: OperationResponse
+	// response from `GetSpectralScanResult`: OperationResponseSpectralScanVO
 	fmt.Fprintf(os.Stdout, "Response from `InsightAPI.GetSpectralScanResult`: %v\n", resp)
 }
 ```
@@ -2624,7 +3036,179 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**OperationResponse**](OperationResponse.md)
+[**OperationResponseSpectralScanVO**](OperationResponseSpectralScanVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetStackRoutingTable
+
+> OperationResponseGridVOStackRoutingOpenApiVO GetStackRoutingTable(ctx, omadacId, siteId, stackId).Page(page).PageSize(pageSize).SortsDestinationIp(sortsDestinationIp).FiltersType(filtersType).SearchKey(searchKey).Execute()
+
+Get stack routing table
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	stackId := "stackId_example" // string | Stack ID
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
+	sortsDestinationIp := "sortsDestinationIp_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
+	filtersType := "filtersType_example" // string | Filter query parameters, support field type (optional)
+	searchKey := "searchKey_example" // string | Fuzzy query parameters, support field destinationIp (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.InsightAPI.GetStackRoutingTable(context.Background(), omadacId, siteId, stackId).Page(page).PageSize(pageSize).SortsDestinationIp(sortsDestinationIp).FiltersType(filtersType).SearchKey(searchKey).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `InsightAPI.GetStackRoutingTable``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetStackRoutingTable`: OperationResponseGridVOStackRoutingOpenApiVO
+	fmt.Fprintf(os.Stdout, "Response from `InsightAPI.GetStackRoutingTable`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**stackId** | **string** | Stack ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetStackRoutingTableRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
+ **sortsDestinationIp** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
+ **filtersType** | **string** | Filter query parameters, support field type | 
+ **searchKey** | **string** | Fuzzy query parameters, support field destinationIp | 
+
+### Return type
+
+[**OperationResponseGridVOStackRoutingOpenApiVO**](OperationResponseGridVOStackRoutingOpenApiVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetSwitchRoutingTable
+
+> OperationResponseGridVOOswRoutingOpenApiVO GetSwitchRoutingTable(ctx, omadacId, siteId, switchMac).Page(page).PageSize(pageSize).SortsDestinationIp(sortsDestinationIp).FiltersType(filtersType).SearchKey(searchKey).Execute()
+
+Get switch routing table
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	switchMac := "switchMac_example" // string | Switch MAC address, like AA-BB-CC-DD-EE-FF
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
+	sortsDestinationIp := "sortsDestinationIp_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
+	filtersType := "filtersType_example" // string | Filter query parameters, support field type (optional)
+	searchKey := "searchKey_example" // string | Fuzzy query parameters, support field destinationIp (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.InsightAPI.GetSwitchRoutingTable(context.Background(), omadacId, siteId, switchMac).Page(page).PageSize(pageSize).SortsDestinationIp(sortsDestinationIp).FiltersType(filtersType).SearchKey(searchKey).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `InsightAPI.GetSwitchRoutingTable``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetSwitchRoutingTable`: OperationResponseGridVOOswRoutingOpenApiVO
+	fmt.Fprintf(os.Stdout, "Response from `InsightAPI.GetSwitchRoutingTable`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**switchMac** | **string** | Switch MAC address, like AA-BB-CC-DD-EE-FF | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetSwitchRoutingTableRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
+ **sortsDestinationIp** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
+ **filtersType** | **string** | Filter query parameters, support field type | 
+ **searchKey** | **string** | Fuzzy query parameters, support field destinationIp | 
+
+### Return type
+
+[**OperationResponseGridVOOswRoutingOpenApiVO**](OperationResponseGridVOOswRoutingOpenApiVO.md)
 
 ### Authorization
 
@@ -2644,7 +3228,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult RemoveWipsBlackList(ctx, omadacId, siteId, mac).RemoveBlackListOpenApiVO(removeBlackListOpenApiVO).Execute()
 
-Remove the specified Device MAC from the blacklist of the reported device
+Remove the specified device MAC from the blacklist of the reported device
 
 
 
@@ -2663,7 +3247,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	mac := "mac_example" // string | Mac Address
+	mac := "mac_example" // string | MAC address, like AA-BB-CC-DD-EE-FF
 	removeBlackListOpenApiVO := *openapiclient.NewRemoveBlackListOpenApiVO() // RemoveBlackListOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -2686,7 +3270,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**mac** | **string** | Mac Address | 
+**mac** | **string** | MAC address, like AA-BB-CC-DD-EE-FF | 
 
 ### Other Parameters
 
@@ -2946,7 +3530,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult TerminateVpnTunnel(ctx, omadacId, siteId).OsgVpnTunnelOpenApiVO(osgVpnTunnelOpenApiVO).Execute()
 
-Terminating vpn tunnel
+Terminating VPN tunnel
 
 
 
@@ -3068,6 +3652,84 @@ Name | Type | Description  | Notes
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiTriggerFullChannelDetectRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+ **fullChanScanCommandOpenApiVO** | [**FullChanScanCommandOpenApiVO**](FullChanScanCommandOpenApiVO.md) |  | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## TriggerFullChannelDetectForWirelessRouter
+
+> OperationResponseWithoutResult TriggerFullChannelDetectForWirelessRouter(ctx, omadacId, siteId, gatewayMac).FullChanScanCommandOpenApiVO(fullChanScanCommandOpenApiVO).Execute()
+
+Enable interference detection
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	gatewayMac := "gatewayMac_example" // string | Gateway MAC address, like AA-BB-CC-DD-EE-FF
+	fullChanScanCommandOpenApiVO := *openapiclient.NewFullChanScanCommandOpenApiVO() // FullChanScanCommandOpenApiVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.InsightAPI.TriggerFullChannelDetectForWirelessRouter(context.Background(), omadacId, siteId, gatewayMac).FullChanScanCommandOpenApiVO(fullChanScanCommandOpenApiVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `InsightAPI.TriggerFullChannelDetectForWirelessRouter``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `TriggerFullChannelDetectForWirelessRouter`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `InsightAPI.TriggerFullChannelDetectForWirelessRouter`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**gatewayMac** | **string** | Gateway MAC address, like AA-BB-CC-DD-EE-FF | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiTriggerFullChannelDetectForWirelessRouterRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes

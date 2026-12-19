@@ -17,7 +17,7 @@ import (
 // checks if the UnknownMulticastConfigVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &UnknownMulticastConfigVO{}
 
-// UnknownMulticastConfigVO UnknownMulticastConfigVO.
+// UnknownMulticastConfigVO struct for UnknownMulticastConfigVO
 type UnknownMulticastConfigVO struct {
 	// unknown multicast except device list
 	DeviceList []UnKnownMulticastExceptDeviceVO `json:"deviceList,omitempty"`

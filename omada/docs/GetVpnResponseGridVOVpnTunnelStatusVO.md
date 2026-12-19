@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **CurrentPage** | Pointer to **int32** | Current page number. | [optional] 
 **CurrentSize** | Pointer to **int32** | Number of entries per page. | [optional] 
-**Data** | Pointer to [**[]VpnTunnelStatusVO**](VpnTunnelStatusVO.md) |  | [optional] 
+**Data** | Pointer to [**[]VpnTunnelStatusVO**](VpnTunnelStatusVO.md) | Items on the current page. | [optional] 
 **SupportWireguardStatus** | Pointer to **bool** | Whether the current gateway supports reporting the WireGuard tunnel status, and amount number of connected and disconnected tunnels. | [optional] 
 **TotalRows** | Pointer to **int64** | Total rows of all items. | [optional] 
 

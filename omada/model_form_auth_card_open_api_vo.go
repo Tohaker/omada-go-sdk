@@ -19,7 +19,7 @@ import (
 // checks if the FormAuthCardOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &FormAuthCardOpenApiVO{}
 
-// FormAuthCardOpenApiVO Form card list.
+// FormAuthCardOpenApiVO struct for FormAuthCardOpenApiVO
 type FormAuthCardOpenApiVO struct {
 	// Drop-down menu or list of options for multiple-choice questions (exist if and only if cardType is 0, 1, 2), excluding questions with other options. Choices should contain 1-2000 characters
 	Choices []string `json:"choices"`

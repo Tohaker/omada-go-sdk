@@ -5,9 +5,9 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **End** | Pointer to **int64** | End time of history to export (millisecond timestamp) | [optional] 
-**ExportFormat** | **int32** | Export file format, should be a value as follows: 0: csv, 1: xlsx | 
-**FilterMode** | Pointer to **int32** | filtermode should be a value as follows: 1: rfPlanningHistory mode is manual; 2:rfPlanningHistory mode is adaptive | [optional] 
-**HistoryIds** | Pointer to **[]string** | RfPlanningHistoryId list | [optional] 
+**FilterMode** | Pointer to **int32** | Filter mode should be a value as follows: 1: rfPlanningHistory mode is manual; 2:rfPlanningHistory mode is adaptive | [optional] 
+**Format** | **int32** | Export file format, should be a value as follows: 0: csv, 1: xlsx | 
+**Ids** | Pointer to **[]string** | RfPlanningHistoryId list | [optional] 
 **Start** | Pointer to **int64** | Start time of history to export (millisecond timestamp) | [optional] 
 **Type** | Pointer to **string** | Export policy, type should be a value as follows:, all: export all history, include: export history in ids, exclude: exclude history in ids. | [optional] 
 
@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 
 ### NewExportRFPlanningHistoryOpenapiVO
 
-`func NewExportRFPlanningHistoryOpenapiVO(exportFormat int32, ) *ExportRFPlanningHistoryOpenapiVO`
+`func NewExportRFPlanningHistoryOpenapiVO(format int32, ) *ExportRFPlanningHistoryOpenapiVO`
 
 NewExportRFPlanningHistoryOpenapiVO instantiates a new ExportRFPlanningHistoryOpenapiVO object
 This constructor will assign default values to properties that have it defined,
@@ -55,26 +55,6 @@ SetEnd sets End field to given value.
 
 HasEnd returns a boolean if a field has been set.
 
-### GetExportFormat
-
-`func (o *ExportRFPlanningHistoryOpenapiVO) GetExportFormat() int32`
-
-GetExportFormat returns the ExportFormat field if non-nil, zero value otherwise.
-
-### GetExportFormatOk
-
-`func (o *ExportRFPlanningHistoryOpenapiVO) GetExportFormatOk() (*int32, bool)`
-
-GetExportFormatOk returns a tuple with the ExportFormat field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetExportFormat
-
-`func (o *ExportRFPlanningHistoryOpenapiVO) SetExportFormat(v int32)`
-
-SetExportFormat sets ExportFormat field to given value.
-
-
 ### GetFilterMode
 
 `func (o *ExportRFPlanningHistoryOpenapiVO) GetFilterMode() int32`
@@ -100,30 +80,50 @@ SetFilterMode sets FilterMode field to given value.
 
 HasFilterMode returns a boolean if a field has been set.
 
-### GetHistoryIds
+### GetFormat
 
-`func (o *ExportRFPlanningHistoryOpenapiVO) GetHistoryIds() []string`
+`func (o *ExportRFPlanningHistoryOpenapiVO) GetFormat() int32`
 
-GetHistoryIds returns the HistoryIds field if non-nil, zero value otherwise.
+GetFormat returns the Format field if non-nil, zero value otherwise.
 
-### GetHistoryIdsOk
+### GetFormatOk
 
-`func (o *ExportRFPlanningHistoryOpenapiVO) GetHistoryIdsOk() (*[]string, bool)`
+`func (o *ExportRFPlanningHistoryOpenapiVO) GetFormatOk() (*int32, bool)`
 
-GetHistoryIdsOk returns a tuple with the HistoryIds field if it's non-nil, zero value otherwise
+GetFormatOk returns a tuple with the Format field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetHistoryIds
+### SetFormat
 
-`func (o *ExportRFPlanningHistoryOpenapiVO) SetHistoryIds(v []string)`
+`func (o *ExportRFPlanningHistoryOpenapiVO) SetFormat(v int32)`
 
-SetHistoryIds sets HistoryIds field to given value.
+SetFormat sets Format field to given value.
 
-### HasHistoryIds
 
-`func (o *ExportRFPlanningHistoryOpenapiVO) HasHistoryIds() bool`
+### GetIds
 
-HasHistoryIds returns a boolean if a field has been set.
+`func (o *ExportRFPlanningHistoryOpenapiVO) GetIds() []string`
+
+GetIds returns the Ids field if non-nil, zero value otherwise.
+
+### GetIdsOk
+
+`func (o *ExportRFPlanningHistoryOpenapiVO) GetIdsOk() (*[]string, bool)`
+
+GetIdsOk returns a tuple with the Ids field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIds
+
+`func (o *ExportRFPlanningHistoryOpenapiVO) SetIds(v []string)`
+
+SetIds sets Ids field to given value.
+
+### HasIds
+
+`func (o *ExportRFPlanningHistoryOpenapiVO) HasIds() bool`
+
+HasIds returns a boolean if a field has been set.
 
 ### GetStart
 

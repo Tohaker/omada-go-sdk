@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AuthMode** | Pointer to **int32** | RADIUS auth mode, should be a value as follows: 1: PAP; 2: CHAP | [optional] 
-**AuthTimeout** | Pointer to [**AuthTimeOpenApiVO**](AuthTimeOpenApiVO.md) |  | [optional] 
+**AuthTimeout** | Pointer to [**AuthTimeOpenApiVO**](AuthTimeOpenApiVO.md) | RADIUS auth timeout setting. | [optional] 
 **DisconnectReq** | Pointer to **bool** | Whether to support disconnect messages. Only for Omada Local Controller | [optional] 
 **NasId** | Pointer to **string** | RADIUS Attribute: NasID, should contain 1 to 64 characters. | [optional] 
 **RadiusProfileId** | Pointer to **string** | This field represents radius profile ID. Radius profile can be created using &#39;Create a new RADIUS profile&#39; (&#39;Create a new RADIUS profile template&#39;) interface, and radius profile ID can be obtained from &#39;Get RADIUS profile list&#39; (&#39;Get RADIUS profile template list&#39;) interface | [optional] 

@@ -17,7 +17,7 @@ import (
 // checks if the ApSnmpVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ApSnmpVO{}
 
-// ApSnmpVO Snmp Setting.
+// ApSnmpVO struct for ApSnmpVO
 type ApSnmpVO struct {
 	// Contact, contact should contain 0 to 128 ASCII characters, spaces are not allowed.
 	Contact *string `json:"contact,omitempty"`

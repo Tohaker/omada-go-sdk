@@ -1,13 +1,13 @@
 # DisableNatAPI
 
-All URIs are relative to *https://use1-omada-northbound.tplinkcloud.com*
+All URIs are relative to *http://localhost:8088*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**AddDisableNat1**](DisableNatAPI.md#adddisablenat1) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/wired-networks/disable-nat | Create Disable Nat
-[**DeleteDisableNat1**](DisableNatAPI.md#deletedisablenat1) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/wired-networks/disable-nat/{disableNatId} | Delete Disable Nat
-[**GetDisableNatGrid1**](DisableNatAPI.md#getdisablenatgrid1) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/wired-networks/disable-nats | Get Disable Nat Grid
-[**ModifyDisableNat**](DisableNatAPI.md#modifydisablenat) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/wired-networks/disable-nat/{disableNatId} | Modify Disable Nat
+[**AddDisableNat1**](DisableNatAPI.md#adddisablenat1) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/wired-networks/disable-nat | Create Disable NAT
+[**DeleteDisableNat1**](DisableNatAPI.md#deletedisablenat1) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/wired-networks/disable-nat/{disableNatId} | Delete Disable NAT
+[**GetSiteDisableNatGrid**](DisableNatAPI.md#getsitedisablenatgrid) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/wired-networks/disable-nats | Get Disable NAT grid
+[**ModifyDisableNat**](DisableNatAPI.md#modifydisablenat) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/wired-networks/disable-nat/{disableNatId} | Modify Disable NAT
 
 
 
@@ -15,7 +15,7 @@ Method | HTTP request | Description
 
 > OperationResponseWithoutResult AddDisableNat1(ctx, omadacId, siteId).DisableNat(disableNat).Execute()
 
-Create Disable Nat
+Create Disable NAT
 
 
 
@@ -90,7 +90,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult DeleteDisableNat1(ctx, omadacId, siteId, disableNatId).Execute()
 
-Delete Disable Nat
+Delete Disable NAT
 
 
 
@@ -109,7 +109,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	disableNatId := "disableNatId_example" // string | Disable Nat ID
+	disableNatId := "disableNatId_example" // string | Disable NAT ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -131,7 +131,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**disableNatId** | **string** | Disable Nat ID | 
+**disableNatId** | **string** | Disable NAT ID | 
 
 ### Other Parameters
 
@@ -162,11 +162,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetDisableNatGrid1
+## GetSiteDisableNatGrid
 
-> OperationResponseGridVODisableNatDetailOpenApiVO GetDisableNatGrid1(ctx, omadacId, siteId).Page(page).PageSize(pageSize).Execute()
+> OperationResponseGridVODisableNatDetailOpenApiVO GetSiteDisableNatGrid(ctx, omadacId, siteId).Page(page).PageSize(pageSize).Execute()
 
-Get Disable Nat Grid
+Get Disable NAT grid
 
 
 
@@ -183,20 +183,20 @@ import (
 )
 
 func main() {
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.DisableNatAPI.GetDisableNatGrid1(context.Background(), omadacId, siteId).Page(page).PageSize(pageSize).Execute()
+	resp, r, err := apiClient.DisableNatAPI.GetSiteDisableNatGrid(context.Background(), omadacId, siteId).Page(page).PageSize(pageSize).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `DisableNatAPI.GetDisableNatGrid1``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `DisableNatAPI.GetSiteDisableNatGrid``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetDisableNatGrid1`: OperationResponseGridVODisableNatDetailOpenApiVO
-	fmt.Fprintf(os.Stdout, "Response from `DisableNatAPI.GetDisableNatGrid1`: %v\n", resp)
+	// response from `GetSiteDisableNatGrid`: OperationResponseGridVODisableNatDetailOpenApiVO
+	fmt.Fprintf(os.Stdout, "Response from `DisableNatAPI.GetSiteDisableNatGrid`: %v\n", resp)
 }
 ```
 
@@ -211,15 +211,15 @@ Name | Type | Description  | Notes
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiGetDisableNatGrid1Request struct via the builder pattern
+Other parameters are passed through a pointer to a apiGetSiteDisableNatGridRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
 
 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -243,7 +243,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult ModifyDisableNat(ctx, omadacId, siteId, disableNatId).DisableNat(disableNat).Execute()
 
-Modify Disable Nat
+Modify Disable NAT
 
 
 
@@ -262,7 +262,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	disableNatId := "disableNatId_example" // string | Disable Nat ID
+	disableNatId := "disableNatId_example" // string | Disable NAT ID
 	disableNat := *openapiclient.NewDisableNat("Interface_example", []string{"LanList_example"}, "Name_example", false) // DisableNat | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -285,7 +285,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**disableNatId** | **string** | Disable Nat ID | 
+**disableNatId** | **string** | Disable NAT ID | 
 
 ### Other Parameters
 

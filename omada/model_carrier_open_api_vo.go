@@ -12,25 +12,31 @@ package omada
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the CarrierOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &CarrierOpenApiVO{}
 
-// CarrierOpenApiVO carrierList
+// CarrierOpenApiVO struct for CarrierOpenApiVO
 type CarrierOpenApiVO struct {
 	// Carrier Name.
-	CarrierName *string `json:"carrierName,omitempty"`
+	CarrierName string `json:"carrierName"`
 	// epdgs
-	Epdgs []EPDGOpenApiVO `json:"epdgs,omitempty"`
+	Epdgs []EPDGOpenApiVO `json:"epdgs"`
 }
+
+type _CarrierOpenApiVO CarrierOpenApiVO
 
 // NewCarrierOpenApiVO instantiates a new CarrierOpenApiVO object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCarrierOpenApiVO() *CarrierOpenApiVO {
+func NewCarrierOpenApiVO(carrierName string, epdgs []EPDGOpenApiVO) *CarrierOpenApiVO {
 	this := CarrierOpenApiVO{}
+	this.CarrierName = carrierName
+	this.Epdgs = epdgs
 	return &this
 }
 
@@ -42,66 +48,50 @@ func NewCarrierOpenApiVOWithDefaults() *CarrierOpenApiVO {
 	return &this
 }
 
-// GetCarrierName returns the CarrierName field value if set, zero value otherwise.
+// GetCarrierName returns the CarrierName field value
 func (o *CarrierOpenApiVO) GetCarrierName() string {
-	if o == nil || IsNil(o.CarrierName) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.CarrierName
+
+	return o.CarrierName
 }
 
-// GetCarrierNameOk returns a tuple with the CarrierName field value if set, nil otherwise
+// GetCarrierNameOk returns a tuple with the CarrierName field value
 // and a boolean to check if the value has been set.
 func (o *CarrierOpenApiVO) GetCarrierNameOk() (*string, bool) {
-	if o == nil || IsNil(o.CarrierName) {
+	if o == nil {
 		return nil, false
 	}
-	return o.CarrierName, true
+	return &o.CarrierName, true
 }
 
-// HasCarrierName returns a boolean if a field has been set.
-func (o *CarrierOpenApiVO) HasCarrierName() bool {
-	if o != nil && !IsNil(o.CarrierName) {
-		return true
-	}
-
-	return false
-}
-
-// SetCarrierName gets a reference to the given string and assigns it to the CarrierName field.
+// SetCarrierName sets field value
 func (o *CarrierOpenApiVO) SetCarrierName(v string) {
-	o.CarrierName = &v
+	o.CarrierName = v
 }
 
-// GetEpdgs returns the Epdgs field value if set, zero value otherwise.
+// GetEpdgs returns the Epdgs field value
 func (o *CarrierOpenApiVO) GetEpdgs() []EPDGOpenApiVO {
-	if o == nil || IsNil(o.Epdgs) {
+	if o == nil {
 		var ret []EPDGOpenApiVO
 		return ret
 	}
+
 	return o.Epdgs
 }
 
-// GetEpdgsOk returns a tuple with the Epdgs field value if set, nil otherwise
+// GetEpdgsOk returns a tuple with the Epdgs field value
 // and a boolean to check if the value has been set.
 func (o *CarrierOpenApiVO) GetEpdgsOk() ([]EPDGOpenApiVO, bool) {
-	if o == nil || IsNil(o.Epdgs) {
+	if o == nil {
 		return nil, false
 	}
 	return o.Epdgs, true
 }
 
-// HasEpdgs returns a boolean if a field has been set.
-func (o *CarrierOpenApiVO) HasEpdgs() bool {
-	if o != nil && !IsNil(o.Epdgs) {
-		return true
-	}
-
-	return false
-}
-
-// SetEpdgs gets a reference to the given []EPDGOpenApiVO and assigns it to the Epdgs field.
+// SetEpdgs sets field value
 func (o *CarrierOpenApiVO) SetEpdgs(v []EPDGOpenApiVO) {
 	o.Epdgs = v
 }
@@ -116,13 +106,47 @@ func (o CarrierOpenApiVO) MarshalJSON() ([]byte, error) {
 
 func (o CarrierOpenApiVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.CarrierName) {
-		toSerialize["carrierName"] = o.CarrierName
-	}
-	if !IsNil(o.Epdgs) {
-		toSerialize["epdgs"] = o.Epdgs
-	}
+	toSerialize["carrierName"] = o.CarrierName
+	toSerialize["epdgs"] = o.Epdgs
 	return toSerialize, nil
+}
+
+func (o *CarrierOpenApiVO) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"carrierName",
+		"epdgs",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varCarrierOpenApiVO := _CarrierOpenApiVO{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varCarrierOpenApiVO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = CarrierOpenApiVO(varCarrierOpenApiVO)
+
+	return err
 }
 
 type NullableCarrierOpenApiVO struct {

@@ -4,13 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Dhcpv6** | Pointer to [**Dhcpv6Setting**](Dhcpv6Setting.md) |  | [optional] 
+**Dhcpv6** | Pointer to [**Dhcpv6Setting**](Dhcpv6Setting.md) | Dhcpv6 Setting | [optional] 
 **Enable** | **int32** | IPv6 enable should be a value as follows: 0: Disable (Default); 1: Enable | 
-**Passthrough** | Pointer to [**LanNetworkProtoPassThroughMode**](LanNetworkProtoPassThroughMode.md) |  | [optional] 
+**Passthrough** | Pointer to [**LanNetworkProtoPassThroughMode**](LanNetworkProtoPassThroughMode.md) | Lan network proto: Pass-Through mode | [optional] 
 **Proto** | **int32** | The IPv6 Connection Type of LAN port. Proto should be a value as follows:  0: \&quot;none\&quot; (Default); 1: \&quot;DHCPv6\&quot;; 2: \&quot;SLAAC+Stateless DHCP\&quot;; 3: \&quot;SLAAC+RDNSS\&quot;; 4: \&quot;passthrough\&quot; | 
-**Ra** | Pointer to [**RaSetting**](RaSetting.md) |  | [optional] 
-**Rdnss** | Pointer to [**LanNetworkProtoSLAACStatelessDHCPModeOrSLAACRDNSSMode**](LanNetworkProtoSLAACStatelessDHCPModeOrSLAACRDNSSMode.md) |  | [optional] 
-**Slaac** | Pointer to [**LanNetworkProtoSLAACStatelessDHCPModeOrSLAACRDNSSMode**](LanNetworkProtoSLAACStatelessDHCPModeOrSLAACRDNSSMode.md) |  | [optional] 
+**Ra** | Pointer to [**RaSetting**](RaSetting.md) | Ra Setting | [optional] 
+**Rdnss** | Pointer to [**LanNetworkProtoSLAACStatelessDHCPModeOrSLAACRDNSSMode**](LanNetworkProtoSLAACStatelessDHCPModeOrSLAACRDNSSMode.md) | Lan network proto: SLAAC+Stateless DHCP mode or SLAAC+RDNSS mode | [optional] 
+**Slaac** | Pointer to [**LanNetworkProtoSLAACStatelessDHCPModeOrSLAACRDNSSMode**](LanNetworkProtoSLAACStatelessDHCPModeOrSLAACRDNSSMode.md) | Lan network proto: SLAAC+Stateless DHCP mode or SLAAC+RDNSS mode | [optional] 
 
 ## Methods
 

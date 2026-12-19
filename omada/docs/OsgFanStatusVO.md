@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | Pointer to **int32** |  | [optional] 
-**Status** | Pointer to **int32** |  | [optional] 
+**Id** | Pointer to **int32** | Fan identifier. | [optional] 
+**Status** | Pointer to **int32** | Fan status, 0: error, 1: stopped, 2: low, 3: high. | [optional] 
 
 ## Methods
 

@@ -17,7 +17,7 @@ import (
 // checks if the TopTrafficAndUptimeClients type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &TopTrafficAndUptimeClients{}
 
-// TopTrafficAndUptimeClients Top traffic and uptime clients.
+// TopTrafficAndUptimeClients struct for TopTrafficAndUptimeClients
 type TopTrafficAndUptimeClients struct {
 	// Top traffic clients.
 	ActiveClients []TopTrafficClientInfo `json:"activeClients,omitempty"`

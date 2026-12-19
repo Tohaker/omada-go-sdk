@@ -6,9 +6,9 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AuthenticationType** | **int32** | Authentication Type, it should be a value as follows: 0: None, 1: Simple, 2: MD5. | 
 **Cost** | **int32** | The link cost. OSPF uses this value in computing shortest paths. cost should be within the range of 1 to 65535. | 
-**DeadInterval** | Pointer to **int32** | The dead interval for the specified interface in seconds. This specifies how long a router will wait to see a neighbor router&#39;s Hello packets before declaring that the router is down. This parameter must be the same for all routers attached to a network. It should be within the range of 1-65535 seconds and the default is 40. | [optional] 
+**DeadInterval** | Pointer to **int32** | The dead interval for the specified interface in seconds. This specifies how long a router will wait to see a neighbor router&#39;s Hello packets before declaring that the router is down. This parameter must be the same for all routers attached to a network. It should be within the range of 1-65535 seconds and the default is 40. Unit: second. | [optional] 
 **DeviceName** | **string** | Device Name | 
-**HelloInterval** | **int32** | The hello interval for the specified interface in seconds. This parameter must be the same for all routers attached to a network. It should be within the range of 1-65535 seconds and the default is 10 seconds. | 
+**HelloInterval** | **int32** | The hello interval for the specified interface in seconds. This parameter must be the same for all routers attached to a network. It should be within the range of 1-65535 seconds and the default is 10 seconds. Unit: second. | 
 **Id** | Pointer to **string** | OSPF Interface ID | [optional] 
 **IsStack** | Pointer to **bool** | Indicates whether the device is a stack member device. | [optional] 
 **LoopbackId** | Pointer to **int32** | Loopback ID should be within the range of 1-64. Not Null when type is 1. | [optional] 

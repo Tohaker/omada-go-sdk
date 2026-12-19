@@ -17,7 +17,7 @@ import (
 // checks if the MlagAdoptOswVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &MlagAdoptOswVO{}
 
-// MlagAdoptOswVO The switches contained in the M-LAG.
+// MlagAdoptOswVO struct for MlagAdoptOswVO
 type MlagAdoptOswVO struct {
 	// whether to active the device(cloud base exclusive).
 	Active *bool `json:"active,omitempty"`
@@ -27,7 +27,7 @@ type MlagAdoptOswVO struct {
 	Category *string `json:"category,omitempty"`
 	// Device type, 1: Gateway; 2: Switch; 3: Ap.
 	DeviceType *int32 `json:"deviceType,omitempty"`
-	// Expire timestamp of license(cloud base exclusive).
+	// Expire timestamp of license(cloud base exclusive). Unit: millisecond.
 	DueTime *int64 `json:"dueTime,omitempty"`
 	// Milliseconds from the current moment to the expiration time(cloud base exclusive)
 	DueTimeLeft *int64 `json:"dueTimeLeft,omitempty"`

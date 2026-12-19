@@ -25,41 +25,81 @@ type OLTDBAAPI interface {
 	/*
 	AddDBAProfile Create new DBA profile
 
-	Create new DBA profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	Deprecated add path; use the DBA profiles collection endpoint.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
 	@return OLTDBAAPIAddDBAProfileRequest
+
+	Deprecated
 	*/
 	AddDBAProfile(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTDBAAPIAddDBAProfileRequest
 
 	// AddDBAProfileExecute executes the request
 	//  @return OperationResponseDeviceResponseBodyDBAProfileDTO
+	// Deprecated
 	AddDBAProfileExecute(r OLTDBAAPIAddDBAProfileRequest) (*OperationResponseDeviceResponseBodyDBAProfileDTO, *http.Response, error)
 
 	/*
-	DeleteDBAProfile Delete an existing DBA profile
+	BatchDeleteDBAProfiles Batch delete existing DBA profiles
 
-	Delete an existing DBA profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	Delete an existing DBA profile<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+	@return OLTDBAAPIBatchDeleteDBAProfilesRequest
+	*/
+	BatchDeleteDBAProfiles(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTDBAAPIBatchDeleteDBAProfilesRequest
+
+	// BatchDeleteDBAProfilesExecute executes the request
+	//  @return OperationResponseDeviceResponseBodyDBAProfileDeleteResultDTO
+	BatchDeleteDBAProfilesExecute(r OLTDBAAPIBatchDeleteDBAProfilesRequest) (*OperationResponseDeviceResponseBodyDBAProfileDeleteResultDTO, *http.Response, error)
+
+	/*
+	CreateDBAProfile Create new DBA profile
+
+	Create new DBA profile. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+	@return OLTDBAAPICreateDBAProfileRequest
+	*/
+	CreateDBAProfile(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTDBAAPICreateDBAProfileRequest
+
+	// CreateDBAProfileExecute executes the request
+	//  @return OperationResponseDeviceResponseBodyDBAProfileDTO
+	CreateDBAProfileExecute(r OLTDBAAPICreateDBAProfileRequest) (*OperationResponseDeviceResponseBodyDBAProfileDTO, *http.Response, error)
+
+	/*
+	DeleteDBAProfile Delete an existing DBA profile
+
+	Deprecated delete path; use the batch-delete endpoint.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId
+	@param siteId
+	@param deviceMac
 	@return OLTDBAAPIDeleteDBAProfileRequest
+
+	Deprecated
 	*/
 	DeleteDBAProfile(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTDBAAPIDeleteDBAProfileRequest
 
 	// DeleteDBAProfileExecute executes the request
 	//  @return OperationResponseDeviceResponseBodyDBAProfileDeleteResultDTO
+	// Deprecated
 	DeleteDBAProfileExecute(r OLTDBAAPIDeleteDBAProfileRequest) (*OperationResponseDeviceResponseBodyDBAProfileDeleteResultDTO, *http.Response, error)
 
 	/*
 	EditDBAProfile Modify an existing DBA profile
 
-	Modify an existing DBA profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33507  -  This profile does not exist.<br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	Modify an existing DBA profile<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33507  -  This Profile does not exist.<br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -76,7 +116,7 @@ type OLTDBAAPI interface {
 	/*
 	GetDBAProfileList Get DBA profile list
 
-	Get DBA profile list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	Get DBA profile list<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -93,7 +133,7 @@ type OLTDBAAPI interface {
 	/*
 	GetDBAProfilePage Get DBA profile page
 
-	Get DBA profile page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	Get DBA profile page<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -106,6 +146,23 @@ type OLTDBAAPI interface {
 	// GetDBAProfilePageExecute executes the request
 	//  @return OperationResponsePageResponseDBAProfileVO
 	GetDBAProfilePageExecute(r OLTDBAAPIGetDBAProfilePageRequest) (*OperationResponsePageResponseDBAProfileVO, *http.Response, error)
+
+	/*
+	GetDBAProfileRange Get DBA profile range
+
+	Get DBA profile range<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+	@return OLTDBAAPIGetDBAProfileRangeRequest
+	*/
+	GetDBAProfileRange(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTDBAAPIGetDBAProfileRangeRequest
+
+	// GetDBAProfileRangeExecute executes the request
+	//  @return OperationResponseDeviceResponseBodyDBAProfilesRangeDTO
+	GetDBAProfileRangeExecute(r OLTDBAAPIGetDBAProfileRangeRequest) (*OperationResponseDeviceResponseBodyDBAProfilesRangeDTO, *http.Response, error)
 }
 
 // OLTDBAAPIService OLTDBAAPI service
@@ -132,13 +189,15 @@ func (r OLTDBAAPIAddDBAProfileRequest) Execute() (*OperationResponseDeviceRespon
 /*
 AddDBAProfile Create new DBA profile
 
-Create new DBA profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+Deprecated add path; use the DBA profiles collection endpoint.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
  @return OLTDBAAPIAddDBAProfileRequest
+
+Deprecated
 */
 func (a *OLTDBAAPIService) AddDBAProfile(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTDBAAPIAddDBAProfileRequest {
 	return OLTDBAAPIAddDBAProfileRequest{
@@ -152,6 +211,7 @@ func (a *OLTDBAAPIService) AddDBAProfile(ctx context.Context, omadacId string, s
 
 // Execute executes the request
 //  @return OperationResponseDeviceResponseBodyDBAProfileDTO
+// Deprecated
 func (a *OLTDBAAPIService) AddDBAProfileExecute(r OLTDBAAPIAddDBAProfileRequest) (*OperationResponseDeviceResponseBodyDBAProfileDTO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -166,6 +226,278 @@ func (a *OLTDBAAPIService) AddDBAProfileExecute(r OLTDBAAPIAddDBAProfileRequest)
 	}
 
 	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/dba/profiles/add"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"deviceMac"+"}", url.PathEscape(parameterValueToString(r.deviceMac, "deviceMac")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.dBAProfileModifyDTO == nil {
+		return localVarReturnValue, nil, reportError("dBAProfileModifyDTO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.dBAProfileModifyDTO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type OLTDBAAPIBatchDeleteDBAProfilesRequest struct {
+	ctx context.Context
+	ApiService OLTDBAAPI
+	omadacId string
+	siteId string
+	deviceMac string
+	intIdListRequest *IntIdListRequest
+}
+
+func (r OLTDBAAPIBatchDeleteDBAProfilesRequest) IntIdListRequest(intIdListRequest IntIdListRequest) OLTDBAAPIBatchDeleteDBAProfilesRequest {
+	r.intIdListRequest = &intIdListRequest
+	return r
+}
+
+func (r OLTDBAAPIBatchDeleteDBAProfilesRequest) Execute() (*OperationResponseDeviceResponseBodyDBAProfileDeleteResultDTO, *http.Response, error) {
+	return r.ApiService.BatchDeleteDBAProfilesExecute(r)
+}
+
+/*
+BatchDeleteDBAProfiles Batch delete existing DBA profiles
+
+Delete an existing DBA profile<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @return OLTDBAAPIBatchDeleteDBAProfilesRequest
+*/
+func (a *OLTDBAAPIService) BatchDeleteDBAProfiles(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTDBAAPIBatchDeleteDBAProfilesRequest {
+	return OLTDBAAPIBatchDeleteDBAProfilesRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		deviceMac: deviceMac,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseDeviceResponseBodyDBAProfileDeleteResultDTO
+func (a *OLTDBAAPIService) BatchDeleteDBAProfilesExecute(r OLTDBAAPIBatchDeleteDBAProfilesRequest) (*OperationResponseDeviceResponseBodyDBAProfileDeleteResultDTO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseDeviceResponseBodyDBAProfileDeleteResultDTO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OLTDBAAPIService.BatchDeleteDBAProfiles")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/dba/profiles/batch-delete"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"deviceMac"+"}", url.PathEscape(parameterValueToString(r.deviceMac, "deviceMac")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.intIdListRequest == nil {
+		return localVarReturnValue, nil, reportError("intIdListRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.intIdListRequest
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type OLTDBAAPICreateDBAProfileRequest struct {
+	ctx context.Context
+	ApiService OLTDBAAPI
+	omadacId string
+	siteId string
+	deviceMac string
+	dBAProfileModifyDTO *DBAProfileModifyDTO
+}
+
+func (r OLTDBAAPICreateDBAProfileRequest) DBAProfileModifyDTO(dBAProfileModifyDTO DBAProfileModifyDTO) OLTDBAAPICreateDBAProfileRequest {
+	r.dBAProfileModifyDTO = &dBAProfileModifyDTO
+	return r
+}
+
+func (r OLTDBAAPICreateDBAProfileRequest) Execute() (*OperationResponseDeviceResponseBodyDBAProfileDTO, *http.Response, error) {
+	return r.ApiService.CreateDBAProfileExecute(r)
+}
+
+/*
+CreateDBAProfile Create new DBA profile
+
+Create new DBA profile. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @return OLTDBAAPICreateDBAProfileRequest
+*/
+func (a *OLTDBAAPIService) CreateDBAProfile(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTDBAAPICreateDBAProfileRequest {
+	return OLTDBAAPICreateDBAProfileRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		deviceMac: deviceMac,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseDeviceResponseBodyDBAProfileDTO
+func (a *OLTDBAAPIService) CreateDBAProfileExecute(r OLTDBAAPICreateDBAProfileRequest) (*OperationResponseDeviceResponseBodyDBAProfileDTO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseDeviceResponseBodyDBAProfileDTO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OLTDBAAPIService.CreateDBAProfile")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/dba/profiles"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"deviceMac"+"}", url.PathEscape(parameterValueToString(r.deviceMac, "deviceMac")), -1)
@@ -268,13 +600,15 @@ func (r OLTDBAAPIDeleteDBAProfileRequest) Execute() (*OperationResponseDeviceRes
 /*
 DeleteDBAProfile Delete an existing DBA profile
 
-Delete an existing DBA profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+Deprecated delete path; use the batch-delete endpoint.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param omadacId Omada ID
- @param siteId Site ID
- @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @param omadacId
+ @param siteId
+ @param deviceMac
  @return OLTDBAAPIDeleteDBAProfileRequest
+
+Deprecated
 */
 func (a *OLTDBAAPIService) DeleteDBAProfile(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTDBAAPIDeleteDBAProfileRequest {
 	return OLTDBAAPIDeleteDBAProfileRequest{
@@ -288,6 +622,7 @@ func (a *OLTDBAAPIService) DeleteDBAProfile(ctx context.Context, omadacId string
 
 // Execute executes the request
 //  @return OperationResponseDeviceResponseBodyDBAProfileDeleteResultDTO
+// Deprecated
 func (a *OLTDBAAPIService) DeleteDBAProfileExecute(r OLTDBAAPIDeleteDBAProfileRequest) (*OperationResponseDeviceResponseBodyDBAProfileDeleteResultDTO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -404,7 +739,7 @@ func (r OLTDBAAPIEditDBAProfileRequest) Execute() (*OperationResponseDeviceRespo
 /*
 EditDBAProfile Modify an existing DBA profile
 
-Modify an existing DBA profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33507  -  This profile does not exist.<br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+Modify an existing DBA profile<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33507  -  This Profile does not exist.<br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -525,12 +860,6 @@ type OLTDBAAPIGetDBAProfileListRequest struct {
 	omadacId string
 	siteId string
 	deviceMac string
-	queryParam *DBAProfileListQueryDTO
-}
-
-func (r OLTDBAAPIGetDBAProfileListRequest) QueryParam(queryParam DBAProfileListQueryDTO) OLTDBAAPIGetDBAProfileListRequest {
-	r.queryParam = &queryParam
-	return r
 }
 
 func (r OLTDBAAPIGetDBAProfileListRequest) Execute() (*OperationResponseListDBAProfileVO, *http.Response, error) {
@@ -540,7 +869,7 @@ func (r OLTDBAAPIGetDBAProfileListRequest) Execute() (*OperationResponseListDBAP
 /*
 GetDBAProfileList Get DBA profile list
 
-Get DBA profile list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+Get DBA profile list<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -581,11 +910,7 @@ func (a *OLTDBAAPIService) GetDBAProfileListExecute(r OLTDBAAPIGetDBAProfileList
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.queryParam == nil {
-		return localVarReturnValue, nil, reportError("queryParam is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "queryParam", r.queryParam, "form", "")
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -660,12 +985,6 @@ type OLTDBAAPIGetDBAProfilePageRequest struct {
 	omadacId string
 	siteId string
 	deviceMac string
-	queryParam *DBAProfilePageQueryDTO
-}
-
-func (r OLTDBAAPIGetDBAProfilePageRequest) QueryParam(queryParam DBAProfilePageQueryDTO) OLTDBAAPIGetDBAProfilePageRequest {
-	r.queryParam = &queryParam
-	return r
 }
 
 func (r OLTDBAAPIGetDBAProfilePageRequest) Execute() (*OperationResponsePageResponseDBAProfileVO, *http.Response, error) {
@@ -675,7 +994,7 @@ func (r OLTDBAAPIGetDBAProfilePageRequest) Execute() (*OperationResponsePageResp
 /*
 GetDBAProfilePage Get DBA profile page
 
-Get DBA profile page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+Get DBA profile page<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -716,11 +1035,132 @@ func (a *OLTDBAAPIService) GetDBAProfilePageExecute(r OLTDBAAPIGetDBAProfilePage
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.queryParam == nil {
-		return localVarReturnValue, nil, reportError("queryParam is required and must be specified")
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
 	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "queryParam", r.queryParam, "form", "")
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type OLTDBAAPIGetDBAProfileRangeRequest struct {
+	ctx context.Context
+	ApiService OLTDBAAPI
+	omadacId string
+	siteId string
+	deviceMac string
+}
+
+func (r OLTDBAAPIGetDBAProfileRangeRequest) Execute() (*OperationResponseDeviceResponseBodyDBAProfilesRangeDTO, *http.Response, error) {
+	return r.ApiService.GetDBAProfileRangeExecute(r)
+}
+
+/*
+GetDBAProfileRange Get DBA profile range
+
+Get DBA profile range<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @return OLTDBAAPIGetDBAProfileRangeRequest
+*/
+func (a *OLTDBAAPIService) GetDBAProfileRange(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTDBAAPIGetDBAProfileRangeRequest {
+	return OLTDBAAPIGetDBAProfileRangeRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		deviceMac: deviceMac,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseDeviceResponseBodyDBAProfilesRangeDTO
+func (a *OLTDBAAPIService) GetDBAProfileRangeExecute(r OLTDBAAPIGetDBAProfileRangeRequest) (*OperationResponseDeviceResponseBodyDBAProfilesRangeDTO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseDeviceResponseBodyDBAProfilesRangeDTO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OLTDBAAPIService.GetDBAProfileRange")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/dba/profiles/range"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"deviceMac"+"}", url.PathEscape(parameterValueToString(r.deviceMac, "deviceMac")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 

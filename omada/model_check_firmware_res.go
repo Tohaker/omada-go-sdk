@@ -21,7 +21,7 @@ var _ MappedNullable = &CheckFirmwareRes{}
 type CheckFirmwareRes struct {
 	// List of the ap MAC address with firmware updates. E.g. AA-BB-CC-DD-11-22
 	ApMacList []string `json:"apMacList,omitempty"`
-	// Whether the task is complete
+	// Whether the task is complete. true: The task is complete; false: The task is not complete.
 	Finished *bool `json:"finished,omitempty"`
 	// List of gateway MAC address with firmware updates. E.g. AA-BB-CC-DD-11-22
 	GatewayMacList []string `json:"gatewayMacList,omitempty"`

@@ -19,7 +19,7 @@ import (
 // checks if the CustomAclOswOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &CustomAclOswOpenApiVO{}
 
-// CustomAclOswOpenApiVO Only for bindingType is custom switch vlan, list of selected device
+// CustomAclOswOpenApiVO struct for CustomAclOswOpenApiVO
 type CustomAclOswOpenApiVO struct {
 	// MAC
 	Mac string `json:"mac"`

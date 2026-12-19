@@ -19,8 +19,6 @@ var _ MappedNullable = &OswPortsSettingPoeVO{}
 
 // OswPortsSettingPoeVO struct for OswPortsSettingPoeVO
 type OswPortsSettingPoeVO struct {
-	// Site to which the port belongs
-	Site *string `json:"Site,omitempty"`
 	// Indicates whether the current port is configured as M-LAG dad Link
 	ConfigMlagDad *bool `json:"configMlagDad,omitempty"`
 	// Indicates whether the current port is configured as M-LAG peer Link
@@ -35,6 +33,7 @@ type OswPortsSettingPoeVO struct {
 	Disable *bool `json:"disable,omitempty"`
 	// Duplex should be a value as follows: 0: Auto; 1: Half; 2: Full
 	Duplex *int32 `json:"duplex,omitempty"`
+	// Lag Setting
 	LagSetting *OswStackLagVO `json:"lagSetting,omitempty"`
 	// Link Speed should be a value as follows: 0: auto; 1: 10M; 2: 100M; 3: 1000M; 4: 10G
 	LinkSpeed *int32 `json:"linkSpeed,omitempty"`
@@ -54,15 +53,19 @@ type OswPortsSettingPoeVO struct {
 	Port *int32 `json:"port,omitempty"`
 	// Port Name
 	PortName *string `json:"portName,omitempty"`
+	// Port Status
 	PortStatus *OswPortStatusVO `json:"portStatus,omitempty"`
 	// Poe Power
 	Power *float64 `json:"power,omitempty"`
+	// Site to which the port belongs
+	Site *string `json:"site,omitempty"`
 	// Stack ID to which the port belongs
 	StackId *string `json:"stackId,omitempty"`
 	// Stack Name to which the port belongs
 	StackName *string `json:"stackName,omitempty"`
 	// Number of the stacking port aggregation group to join
 	StackPortsGroupIndex *int32 `json:"stackPortsGroupIndex,omitempty"`
+	// Standard Port
 	StandardPort *OswStandPortVO `json:"standardPort,omitempty"`
 	// Indicates whether PoE is supported
 	SupportPoe *bool `json:"supportPoe,omitempty"`
@@ -103,38 +106,6 @@ func NewOswPortsSettingPoeVO() *OswPortsSettingPoeVO {
 func NewOswPortsSettingPoeVOWithDefaults() *OswPortsSettingPoeVO {
 	this := OswPortsSettingPoeVO{}
 	return &this
-}
-
-// GetSite returns the Site field value if set, zero value otherwise.
-func (o *OswPortsSettingPoeVO) GetSite() string {
-	if o == nil || IsNil(o.Site) {
-		var ret string
-		return ret
-	}
-	return *o.Site
-}
-
-// GetSiteOk returns a tuple with the Site field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *OswPortsSettingPoeVO) GetSiteOk() (*string, bool) {
-	if o == nil || IsNil(o.Site) {
-		return nil, false
-	}
-	return o.Site, true
-}
-
-// HasSite returns a boolean if a field has been set.
-func (o *OswPortsSettingPoeVO) HasSite() bool {
-	if o != nil && !IsNil(o.Site) {
-		return true
-	}
-
-	return false
-}
-
-// SetSite gets a reference to the given string and assigns it to the Site field.
-func (o *OswPortsSettingPoeVO) SetSite(v string) {
-	o.Site = &v
 }
 
 // GetConfigMlagDad returns the ConfigMlagDad field value if set, zero value otherwise.
@@ -745,6 +716,38 @@ func (o *OswPortsSettingPoeVO) SetPower(v float64) {
 	o.Power = &v
 }
 
+// GetSite returns the Site field value if set, zero value otherwise.
+func (o *OswPortsSettingPoeVO) GetSite() string {
+	if o == nil || IsNil(o.Site) {
+		var ret string
+		return ret
+	}
+	return *o.Site
+}
+
+// GetSiteOk returns a tuple with the Site field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswPortsSettingPoeVO) GetSiteOk() (*string, bool) {
+	if o == nil || IsNil(o.Site) {
+		return nil, false
+	}
+	return o.Site, true
+}
+
+// HasSite returns a boolean if a field has been set.
+func (o *OswPortsSettingPoeVO) HasSite() bool {
+	if o != nil && !IsNil(o.Site) {
+		return true
+	}
+
+	return false
+}
+
+// SetSite gets a reference to the given string and assigns it to the Site field.
+func (o *OswPortsSettingPoeVO) SetSite(v string) {
+	o.Site = &v
+}
+
 // GetStackId returns the StackId field value if set, zero value otherwise.
 func (o *OswPortsSettingPoeVO) GetStackId() string {
 	if o == nil || IsNil(o.StackId) {
@@ -1235,9 +1238,6 @@ func (o OswPortsSettingPoeVO) MarshalJSON() ([]byte, error) {
 
 func (o OswPortsSettingPoeVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Site) {
-		toSerialize["Site"] = o.Site
-	}
 	if !IsNil(o.ConfigMlagDad) {
 		toSerialize["configMlagDad"] = o.ConfigMlagDad
 	}
@@ -1294,6 +1294,9 @@ func (o OswPortsSettingPoeVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Power) {
 		toSerialize["power"] = o.Power
+	}
+	if !IsNil(o.Site) {
+		toSerialize["site"] = o.Site
 	}
 	if !IsNil(o.StackId) {
 		toSerialize["stackId"] = o.StackId

@@ -33,7 +33,7 @@ type PolicyRoutingConfig struct {
 	InterfaceType *int32 `json:"interfaceType,omitempty"`
 	// Name, name should contain 1 to 64 characters.
 	Name string `json:"name"`
-	// For the values of protocols, refer to section 5.5.2 of the Open API Access Guide.
+	// For the values of protocols, refer to section 7.5.2 of the OpenAPI Access Guide.
 	Protocols []int32 `json:"protocols"`
 	// Source IDs, which depends on sourceType, for example: if sourceType is network, sourceIds should be LAN network ID. LAN Network can be created using 'Create LAN network' interface, and LAN Network ID can be obtained from 'Get LAN network list' interface.
 	SourceIds []string `json:"sourceIds"`

@@ -4,13 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Channel** | Pointer to **int32** | Parameter [channel] should be a value as follows: 0: 2.4GHz  1: 5GHz-1  2:5GHz-2 3: 6GHz | [optional] 
+**Channel** | Pointer to **int32** | channel should be a value as follows: 0: 2.4GHz; 1: 5GHz-1; 2: 5GHz-2; 3: 6GHz. | [optional] 
 **DownlinkDevices** | Pointer to [**[]DeviceBriefVO**](DeviceBriefVO.md) | Downlink Devices | [optional] 
 **InterfaceId** | Pointer to **string** | Interface ID, for example: if interfaceType is network, interfaceId should be LAN network ID. LAN Network can be created using &#39;Create LAN network&#39; interface, and LAN Network ID can be obtained from &#39;Get LAN network list&#39; interface. | [optional] 
 **InterfaceName** | Pointer to **string** | Interface name. | [optional] 
-**InterfaceType** | Pointer to **int32** | Parameter [interfaceType] should be a value as follows: 0: Wired, 1: Wireless. | [optional] 
-**IsCopper** | Pointer to **bool** | Whether the port is copper when the port is combo. | [optional] 
-**LinkStatus** | Pointer to **int32** | Link status should be a value as follows: 0:LINK_DOWN;1:LINK_UP | [optional] 
+**InterfaceType** | Pointer to **int32** | interfaceType should be a value as follows: 0: Wired; 1: Wireless. | [optional] 
+**IsCopper** | Pointer to **bool** | true: The port is copper when the port is combo; false: The port is not copper when the port is combo; null: The port is not a combo port. | [optional] 
+**LinkStatus** | Pointer to **int32** | linkStatus should be a value as follows: 0: LINK_DOWN; 1: LINK_UP. | [optional] 
 
 ## Methods
 

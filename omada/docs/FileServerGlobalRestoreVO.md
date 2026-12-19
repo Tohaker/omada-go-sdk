@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **FilePath** | **string** | Saving directory path for backup file. Parameter [filePath] should be 1 - 128 ASCII characters. | 
-**ServerConfig** | [**FileServerOpenApiVO**](FileServerOpenApiVO.md) |  | 
+**ServerConfig** | [**FileServerOpenApiVO**](FileServerOpenApiVO.md) | File server configuration. | 
 **SkipDevice** | **bool** | Whether skip import devices. | 
 
 ## Methods

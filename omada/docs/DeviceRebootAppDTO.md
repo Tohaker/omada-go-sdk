@@ -5,9 +5,10 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ControlType** | Pointer to **int32** | Types of user access to the Omada Controller, such as local web access, etc. | [optional] 
+**Id** | Pointer to **string** | Generated device batch restart ID. | [optional] 
 **Issu** | Pointer to **int32** | Perform non-disruptive software upgrades, first upgrading the backup control board, then switching the primary and backup roles, and subsequently upgrading the other control board. Issu should be a value as follows: 1:ENABLE;0:DISABLE, effective only on the primary control board. | [optional] 
 **Mac** | **string** | List of device keys for devices to be restarted. | 
-**RebootId** | Pointer to **string** | Generated device batch restart ID. | [optional] 
+**RebootId** | Pointer to **string** | Generated device batch restart ID. This field will be removed in a future release; use id instead. | [optional] 
 **SaveCurrentConfig** | **int32** | Whether to save the current configuration. | 
 **Slots** | Pointer to **[]int32** | Slot ID list should be within the range of 1 to 4 | [optional] 
 **Status** | Pointer to **int32** | Status | [optional] 
@@ -57,6 +58,31 @@ SetControlType sets ControlType field to given value.
 `func (o *DeviceRebootAppDTO) HasControlType() bool`
 
 HasControlType returns a boolean if a field has been set.
+
+### GetId
+
+`func (o *DeviceRebootAppDTO) GetId() string`
+
+GetId returns the Id field if non-nil, zero value otherwise.
+
+### GetIdOk
+
+`func (o *DeviceRebootAppDTO) GetIdOk() (*string, bool)`
+
+GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetId
+
+`func (o *DeviceRebootAppDTO) SetId(v string)`
+
+SetId sets Id field to given value.
+
+### HasId
+
+`func (o *DeviceRebootAppDTO) HasId() bool`
+
+HasId returns a boolean if a field has been set.
 
 ### GetIssu
 

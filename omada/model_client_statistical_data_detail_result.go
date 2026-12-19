@@ -23,12 +23,14 @@ type ClientStatisticalDataDetailResult struct {
 	AvgDownRate *int64 `json:"avgDownRate,omitempty"`
 	// (Wireless) Average uplink negotiation rate (bit/s).
 	AvgRxR *int64 `json:"avgRxR,omitempty"`
-	// (Wireless) Average signal on each channel, the key is radioId(0: 2.4GHz; 1: 5GHz-1; 2:5GHz-2; 3: 6GHz), the value is average signal(unit: dBm).
-	AvgSignal *map[string]int32 `json:"avgSignal,omitempty"`
+	// (Wireless) Average signal strength, unit: dBm.
+	AvgSignal *int32 `json:"avgSignal,omitempty"`
 	// (Wireless) Average downlink negotiation rate (bit/s).
 	AvgTxR *int64 `json:"avgTxR,omitempty"`
 	// Average uplink rate (Byte/s).
 	AvgUpRate *int64 `json:"avgUpRate,omitempty"`
+	// Average signal on each channel. The map key is the radio ID (0: 2.4GHz; 1: 5GHz-1; 2: 5GHz-2; 3: 6GHz), and the map value is the average signal in dBm.
+	MultiLinkAvgSignal *map[string]int32 `json:"multiLinkAvgSignal,omitempty"`
 	// Client Statistical Data Detail list.
 	Stats []ClientStatisticalDataDetail `json:"stats,omitempty"`
 	// Client total downstream traffic (Byte).
@@ -121,9 +123,9 @@ func (o *ClientStatisticalDataDetailResult) SetAvgRxR(v int64) {
 }
 
 // GetAvgSignal returns the AvgSignal field value if set, zero value otherwise.
-func (o *ClientStatisticalDataDetailResult) GetAvgSignal() map[string]int32 {
+func (o *ClientStatisticalDataDetailResult) GetAvgSignal() int32 {
 	if o == nil || IsNil(o.AvgSignal) {
-		var ret map[string]int32
+		var ret int32
 		return ret
 	}
 	return *o.AvgSignal
@@ -131,7 +133,7 @@ func (o *ClientStatisticalDataDetailResult) GetAvgSignal() map[string]int32 {
 
 // GetAvgSignalOk returns a tuple with the AvgSignal field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ClientStatisticalDataDetailResult) GetAvgSignalOk() (*map[string]int32, bool) {
+func (o *ClientStatisticalDataDetailResult) GetAvgSignalOk() (*int32, bool) {
 	if o == nil || IsNil(o.AvgSignal) {
 		return nil, false
 	}
@@ -147,8 +149,8 @@ func (o *ClientStatisticalDataDetailResult) HasAvgSignal() bool {
 	return false
 }
 
-// SetAvgSignal gets a reference to the given map[string]int32 and assigns it to the AvgSignal field.
-func (o *ClientStatisticalDataDetailResult) SetAvgSignal(v map[string]int32) {
+// SetAvgSignal gets a reference to the given int32 and assigns it to the AvgSignal field.
+func (o *ClientStatisticalDataDetailResult) SetAvgSignal(v int32) {
 	o.AvgSignal = &v
 }
 
@@ -214,6 +216,38 @@ func (o *ClientStatisticalDataDetailResult) HasAvgUpRate() bool {
 // SetAvgUpRate gets a reference to the given int64 and assigns it to the AvgUpRate field.
 func (o *ClientStatisticalDataDetailResult) SetAvgUpRate(v int64) {
 	o.AvgUpRate = &v
+}
+
+// GetMultiLinkAvgSignal returns the MultiLinkAvgSignal field value if set, zero value otherwise.
+func (o *ClientStatisticalDataDetailResult) GetMultiLinkAvgSignal() map[string]int32 {
+	if o == nil || IsNil(o.MultiLinkAvgSignal) {
+		var ret map[string]int32
+		return ret
+	}
+	return *o.MultiLinkAvgSignal
+}
+
+// GetMultiLinkAvgSignalOk returns a tuple with the MultiLinkAvgSignal field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ClientStatisticalDataDetailResult) GetMultiLinkAvgSignalOk() (*map[string]int32, bool) {
+	if o == nil || IsNil(o.MultiLinkAvgSignal) {
+		return nil, false
+	}
+	return o.MultiLinkAvgSignal, true
+}
+
+// HasMultiLinkAvgSignal returns a boolean if a field has been set.
+func (o *ClientStatisticalDataDetailResult) HasMultiLinkAvgSignal() bool {
+	if o != nil && !IsNil(o.MultiLinkAvgSignal) {
+		return true
+	}
+
+	return false
+}
+
+// SetMultiLinkAvgSignal gets a reference to the given map[string]int32 and assigns it to the MultiLinkAvgSignal field.
+func (o *ClientStatisticalDataDetailResult) SetMultiLinkAvgSignal(v map[string]int32) {
+	o.MultiLinkAvgSignal = &v
 }
 
 // GetStats returns the Stats field value if set, zero value otherwise.
@@ -368,6 +402,9 @@ func (o ClientStatisticalDataDetailResult) ToMap() (map[string]interface{}, erro
 	}
 	if !IsNil(o.AvgUpRate) {
 		toSerialize["avgUpRate"] = o.AvgUpRate
+	}
+	if !IsNil(o.MultiLinkAvgSignal) {
+		toSerialize["multiLinkAvgSignal"] = o.MultiLinkAvgSignal
 	}
 	if !IsNil(o.Stats) {
 		toSerialize["stats"] = o.Stats

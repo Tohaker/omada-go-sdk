@@ -17,17 +17,27 @@ import (
 // checks if the OsgWanPortIpv4ConfigVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OsgWanPortIpv4ConfigVO{}
 
-// OsgWanPortIpv4ConfigVO Wan ipv4 config
+// OsgWanPortIpv4ConfigVO struct for OsgWanPortIpv4ConfigVO
 type OsgWanPortIpv4ConfigVO struct {
+	// The gateway of the WAN port.
 	Gateway *string `json:"gateway,omitempty"`
+	// The gateway of the secondary connection. It is not reported when the secondary connection does not exist.
 	Gateway2 *string `json:"gateway2,omitempty"`
+	// The IPv4 address of the WAN port.
 	Ip *string `json:"ip,omitempty"`
+	// The IPv4 address of the secondary connection of the WAN port. It is not reported when the secondary connection does not exist.
 	Ip2 *string `json:"ip2,omitempty"`
+	// The MAC address of the WAN port.
 	Mac *string `json:"mac,omitempty"`
+	// The subnet mask of the WAN port.
 	Netmask *string `json:"netmask,omitempty"`
+	// The primary DNS server of the WAN port.
 	PriDns *string `json:"priDns,omitempty"`
+	// The primary DNS server of the secondary connection. It is not reported when the secondary connection does not exist.
 	PriDns2 *string `json:"priDns2,omitempty"`
+	// The secondary DNS server of the WAN port.
 	SndDns *string `json:"sndDns,omitempty"`
+	// The secondary DNS server of the secondary connection. It is not reported when the secondary connection does not exist.
 	SndDns2 *string `json:"sndDns2,omitempty"`
 }
 

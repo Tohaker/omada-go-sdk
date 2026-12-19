@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Active** | Pointer to **bool** | whether to active the device(cloud base exclusive). | [optional] 
-**AddedInAdvanced** | Pointer to **bool** |  | [optional] 
+**AddedInAdvanced** | Pointer to **bool** | Whether the device is added offline in advance. | [optional] 
 **Category** | Pointer to **string** | Category of license. | [optional] 
 **CfgCheck** | Pointer to **int32** | MLAG group configuration check status should be a value as follows: 0: All cfg pass; 1: Type2 cfg not pass;2: Type1 and Type2 not pass;3: Type1 not pass | [optional] 
 **Compatible** | Pointer to **int32** | Device firmware and controller compatibility type.Compatible should be a value as follows: 0:COMPATIBLE;1:HIGH_MAJOR_VER;2:LOW_MAJOR_VER;3:HIGH_MINOR_VER;4:LOW_MINOR_VER;7:HIGH_COMPONENT_VER;10:DEVICE_NOT_COMPATIBLE;11:HIGH_ADOPT_COMMPONENT;12:DEVICE_CATEGORY_NOT_COMPATIBLE;14:DEVICE_NOT_COMPATIBLE_IN_CLUSTER. | [optional] 
@@ -19,15 +19,15 @@ Name | Type | Description | Notes
 **DadPeerIpv6** | Pointer to **string** | DAD Peer IPv6 | [optional] 
 **DadStatus** | Pointer to **int32** | DAD status should be a value as follows: 0: PEER_UNDETECTED; 1: NORMAL; 2: DAD_DISABLE. | [optional] 
 **DeviceType** | Pointer to **int32** | Device type, 1: Gateway; 2: Switch; 3: Ap. | [optional] 
-**DueTime** | Pointer to **int64** | Expire timestamp of license(cloud base exclusive). | [optional] 
+**DueTime** | Pointer to **int64** | Expire timestamp of license(cloud base exclusive). Unit: millisecond. | [optional] 
 **DueTimeLeft** | Pointer to **int64** | Milliseconds from the current moment to the expiration time(cloud base exclusive) | [optional] 
 **Eos** | Pointer to **int64** | End of support time of device(CBC exclusive). | [optional] 
 **Eost** | Pointer to **int64** | End of service time of device(CBC exclusive). | [optional] 
 **FirmwareVersion** | Pointer to **string** | Version of firmware,for example:2.5.0 Build 20190118 Rel. 64821. | [optional] 
 **HwVersion** | Pointer to **string** | Version of hardware,for example 1.0. | [optional] 
-**InWhiteList** | Pointer to **bool** | Whether the device is in white list. | [optional] 
+**InWhitelist** | Pointer to **bool** | Whether the device is in white list. | [optional] 
 **Ip** | Pointer to **string** | IP | [optional] 
-**Ipv6** | Pointer to **[]string** | Device IPv6 list. | [optional] 
+**Ipv6List** | Pointer to **[]string** | Device IPv6 list. | [optional] 
 **KaStatus** | Pointer to **int32** | Keep Alive status should be a value as follows: 0: HEARTBEAT_MISSED; 1: HEARTBEAT_NORMAL. | [optional] 
 **LicenseStatus** | Pointer to **int32** | License status(cloud base exclusive).LicenseStatus should be a value as follows: 0:unActive 1:Unbind 2:Expired 3:active. | [optional] 
 **LicenseUnbindingLimit** | Pointer to **int32** | Remaining unbind count for license on detail Page of device(cloud base exclusive). | [optional] 
@@ -596,30 +596,30 @@ SetHwVersion sets HwVersion field to given value.
 
 HasHwVersion returns a boolean if a field has been set.
 
-### GetInWhiteList
+### GetInWhitelist
 
-`func (o *OswMlagMemberVO) GetInWhiteList() bool`
+`func (o *OswMlagMemberVO) GetInWhitelist() bool`
 
-GetInWhiteList returns the InWhiteList field if non-nil, zero value otherwise.
+GetInWhitelist returns the InWhitelist field if non-nil, zero value otherwise.
 
-### GetInWhiteListOk
+### GetInWhitelistOk
 
-`func (o *OswMlagMemberVO) GetInWhiteListOk() (*bool, bool)`
+`func (o *OswMlagMemberVO) GetInWhitelistOk() (*bool, bool)`
 
-GetInWhiteListOk returns a tuple with the InWhiteList field if it's non-nil, zero value otherwise
+GetInWhitelistOk returns a tuple with the InWhitelist field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetInWhiteList
+### SetInWhitelist
 
-`func (o *OswMlagMemberVO) SetInWhiteList(v bool)`
+`func (o *OswMlagMemberVO) SetInWhitelist(v bool)`
 
-SetInWhiteList sets InWhiteList field to given value.
+SetInWhitelist sets InWhitelist field to given value.
 
-### HasInWhiteList
+### HasInWhitelist
 
-`func (o *OswMlagMemberVO) HasInWhiteList() bool`
+`func (o *OswMlagMemberVO) HasInWhitelist() bool`
 
-HasInWhiteList returns a boolean if a field has been set.
+HasInWhitelist returns a boolean if a field has been set.
 
 ### GetIp
 
@@ -646,30 +646,30 @@ SetIp sets Ip field to given value.
 
 HasIp returns a boolean if a field has been set.
 
-### GetIpv6
+### GetIpv6List
 
-`func (o *OswMlagMemberVO) GetIpv6() []string`
+`func (o *OswMlagMemberVO) GetIpv6List() []string`
 
-GetIpv6 returns the Ipv6 field if non-nil, zero value otherwise.
+GetIpv6List returns the Ipv6List field if non-nil, zero value otherwise.
 
-### GetIpv6Ok
+### GetIpv6ListOk
 
-`func (o *OswMlagMemberVO) GetIpv6Ok() (*[]string, bool)`
+`func (o *OswMlagMemberVO) GetIpv6ListOk() (*[]string, bool)`
 
-GetIpv6Ok returns a tuple with the Ipv6 field if it's non-nil, zero value otherwise
+GetIpv6ListOk returns a tuple with the Ipv6List field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetIpv6
+### SetIpv6List
 
-`func (o *OswMlagMemberVO) SetIpv6(v []string)`
+`func (o *OswMlagMemberVO) SetIpv6List(v []string)`
 
-SetIpv6 sets Ipv6 field to given value.
+SetIpv6List sets Ipv6List field to given value.
 
-### HasIpv6
+### HasIpv6List
 
-`func (o *OswMlagMemberVO) HasIpv6() bool`
+`func (o *OswMlagMemberVO) HasIpv6List() bool`
 
-HasIpv6 returns a boolean if a field has been set.
+HasIpv6List returns a boolean if a field has been set.
 
 ### GetKaStatus
 

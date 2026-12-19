@@ -21,7 +21,9 @@ var _ MappedNullable = &PortParamVO{}
 
 // PortParamVO struct for PortParamVO
 type PortParamVO struct {
+	// Port number whose counters are to be cleared. Required.
 	Port int32 `json:"port"`
+	// MAC address of the switch to which the port belongs. Required.
 	SwitchMac string `json:"switchMac"`
 }
 

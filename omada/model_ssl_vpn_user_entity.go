@@ -21,9 +21,9 @@ var _ MappedNullable = &SslVpnUserEntity{}
 
 // SslVpnUserEntity struct for SslVpnUserEntity
 type SslVpnUserEntity struct {
-	// Available of the SSL VPN user
+	// Available of the SSL VPN user. true: available; false: expired or unavailable.
 	Available *bool `json:"available,omitempty"`
-	// Concurrent number of the SSL VPN user
+	// Concurrent number of the SSL VPN user. Required.
 	ConcurrentNumber int32 `json:"concurrentNumber"`
 	// Group ID of the SSL VPN user. User group can be created using 'Create SSL VPN user group' interface, and User Group ID can be obtained from 'Get user group list for SSL VPN server' interface.
 	GroupId *string `json:"groupId,omitempty"`
@@ -31,13 +31,13 @@ type SslVpnUserEntity struct {
 	GroupName *string `json:"groupName,omitempty"`
 	// ID of the SSL VPN user
 	Id *string `json:"id,omitempty"`
-	// Name of the SSL VPN user
+	// Name of the SSL VPN user. Required.
 	Name string `json:"name"`
-	// Password of the SSL VPN user
+	// Password of the SSL VPN user. Required.
 	Password string `json:"password"`
-	// Status of the SSL VPN user
+	// Status of the SSL VPN user. true: enabled; false: disabled. Required.
 	Status bool `json:"status"`
-	// Validity of the SSL VPN user
+	// Validity of the SSL VPN user. Required.
 	Validity string `json:"validity"`
 }
 

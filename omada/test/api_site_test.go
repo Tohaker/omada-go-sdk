@@ -36,13 +36,13 @@ func Test_omada_SiteAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test SiteAPIService AddTag1", func(t *testing.T) {
+	t.Run("Test SiteAPIService AddSiteTag", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
 
-		resp, httpRes, err := apiClient.SiteAPI.AddTag1(context.Background(), omadacId).Execute()
+		resp, httpRes, err := apiClient.SiteAPI.AddSiteTag(context.Background(), omadacId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -92,20 +92,6 @@ func Test_omada_SiteAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test SiteAPIService CreateNewSiteByTemplate", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var omadacId string
-
-		resp, httpRes, err := apiClient.SiteAPI.CreateNewSiteByTemplate(context.Background(), omadacId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
 	t.Run("Test SiteAPIService DeleteScenario", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -113,6 +99,36 @@ func Test_omada_SiteAPIService(t *testing.T) {
 		var omadacId string
 
 		resp, httpRes, err := apiClient.SiteAPI.DeleteScenario(context.Background(), omadacId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test SiteAPIService DeleteSingleScenario", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var scenarioName string
+
+		resp, httpRes, err := apiClient.SiteAPI.DeleteSingleScenario(context.Background(), omadacId, scenarioName).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test SiteAPIService DeleteSingleTag", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var tagId string
+
+		resp, httpRes, err := apiClient.SiteAPI.DeleteSingleTag(context.Background(), omadacId, tagId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -135,28 +151,13 @@ func Test_omada_SiteAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test SiteAPIService DeleteTag1", func(t *testing.T) {
+	t.Run("Test SiteAPIService DeleteSiteTag", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
 
-		resp, httpRes, err := apiClient.SiteAPI.DeleteTag1(context.Background(), omadacId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test SiteAPIService GetAvailableSiteToBind", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var omadacId string
-		var siteTemplateId string
-
-		resp, httpRes, err := apiClient.SiteAPI.GetAvailableSiteToBind(context.Background(), omadacId, siteTemplateId).Execute()
+		resp, httpRes, err := apiClient.SiteAPI.DeleteSiteTag(context.Background(), omadacId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -172,21 +173,6 @@ func Test_omada_SiteAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.SiteAPI.GetNtpServerStatus(context.Background(), omadacId, siteId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test SiteAPIService GetNtpServerStatusTemplate", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var omadacId string
-		var siteTemplateId string
-
-		resp, httpRes, err := apiClient.SiteAPI.GetNtpServerStatusTemplate(context.Background(), omadacId, siteTemplateId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -345,21 +331,6 @@ func Test_omada_SiteAPIService(t *testing.T) {
 		var omadacId string
 
 		resp, httpRes, err := apiClient.SiteAPI.GetUnplacedSitePositions(context.Background(), omadacId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test SiteAPIService ModifySiteWirelessFeaturePingPangEnable", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var omadacId string
-		var siteId string
-
-		resp, httpRes, err := apiClient.SiteAPI.ModifySiteWirelessFeaturePingPangEnable(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

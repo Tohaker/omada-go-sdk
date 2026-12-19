@@ -19,6 +19,7 @@ var _ MappedNullable = &OsgConfigServicesOpenApiVO{}
 
 // OsgConfigServicesOpenApiVO struct for OsgConfigServicesOpenApiVO
 type OsgConfigServicesOpenApiVO struct {
+	// Snmp setting
 	Snmp *OsgSnmpOpenApiVO `json:"snmp,omitempty"`
 }
 

@@ -25,7 +25,7 @@ type WebhookSettingAPI interface {
 	/*
 	CreateWebhookForGlobal Create global webhook setting
 
-	Create global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44200  -  The number of webhooks has reached the limit.<br/>-44201  -  This webhook name already exists.<br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
+	Create global webhook setting. This interface is not idempotent. Duplicate requests may create multiple resources.The template of webhook message is display at OpenAPI Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhooks Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44200  -  The number of webhooks has reached the limit.<br/>-44201  -  This webhook name already exists.<br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -40,11 +40,11 @@ type WebhookSettingAPI interface {
 	/*
 	DeleteWebhookForGlobal Delete global webhook setting
 
-	Delete global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44202  -  This webhook entry does not exist.
+	Delete global webhook setting.The template of webhook message is display at OpenAPI Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhooks Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44202  -  This webhook entry does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
-	@param webhookId webhook ID
+	@param webhookId Webhook ID
 	@return WebhookSettingAPIDeleteWebhookForGlobalRequest
 	*/
 	DeleteWebhookForGlobal(ctx context.Context, omadacId string, webhookId string) WebhookSettingAPIDeleteWebhookForGlobalRequest
@@ -54,9 +54,9 @@ type WebhookSettingAPI interface {
 	DeleteWebhookForGlobalExecute(r WebhookSettingAPIDeleteWebhookForGlobalRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	GetWebhookForGlobal Get global webhook setting list.
+	GetWebhookForGlobal Get global webhook setting list
 
-	Get all global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhook Manager View Only
+	Get all global webhook setting.The template of webhook message is display at OpenAPI Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhooks Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -71,7 +71,7 @@ type WebhookSettingAPI interface {
 	/*
 	GetWebhookLogsForGlobal Get global webhook dispatch log list
 
-	Get global webhook dispatch log list.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhook Manager View Only
+	Get global webhook dispatch log list.The template of webhook message is display at OpenAPI Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhooks Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -86,11 +86,11 @@ type WebhookSettingAPI interface {
 	/*
 	ModifyWebhookForGlobal Modify global webhook setting
 
-	Modify global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44202  -  This webhook entry does not exist.<br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
+	Modify global webhook setting.The template of webhook message is display at OpenAPI Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhooks Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44202  -  This webhook entry does not exist.<br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
-	@param webhookId webhook ID
+	@param webhookId Webhook ID
 	@return WebhookSettingAPIModifyWebhookForGlobalRequest
 	*/
 	ModifyWebhookForGlobal(ctx context.Context, omadacId string, webhookId string) WebhookSettingAPIModifyWebhookForGlobalRequest
@@ -102,11 +102,11 @@ type WebhookSettingAPI interface {
 	/*
 	TestWebhookForGlobal Test global webhook setting
 
-	Test global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
+	Test global webhook setting.The template of webhook message is display at OpenAPI Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhooks Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
-	@param webhookId webhook ID
+	@param webhookId Webhook ID
 	@return WebhookSettingAPITestWebhookForGlobalRequest
 	*/
 	TestWebhookForGlobal(ctx context.Context, omadacId string, webhookId string) WebhookSettingAPITestWebhookForGlobalRequest
@@ -138,7 +138,7 @@ func (r WebhookSettingAPICreateWebhookForGlobalRequest) Execute() (*OperationRes
 /*
 CreateWebhookForGlobal Create global webhook setting
 
-Create global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44200  -  The number of webhooks has reached the limit.<br/>-44201  -  This webhook name already exists.<br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
+Create global webhook setting. This interface is not idempotent. Duplicate requests may create multiple resources.The template of webhook message is display at OpenAPI Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhooks Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44200  -  The number of webhooks has reached the limit.<br/>-44201  -  This webhook name already exists.<br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -261,11 +261,11 @@ func (r WebhookSettingAPIDeleteWebhookForGlobalRequest) Execute() (*OperationRes
 /*
 DeleteWebhookForGlobal Delete global webhook setting
 
-Delete global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44202  -  This webhook entry does not exist.
+Delete global webhook setting.The template of webhook message is display at OpenAPI Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhooks Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44202  -  This webhook entry does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
- @param webhookId webhook ID
+ @param webhookId Webhook ID
  @return WebhookSettingAPIDeleteWebhookForGlobalRequest
 */
 func (a *WebhookSettingAPIService) DeleteWebhookForGlobal(ctx context.Context, omadacId string, webhookId string) WebhookSettingAPIDeleteWebhookForGlobalRequest {
@@ -379,9 +379,9 @@ func (r WebhookSettingAPIGetWebhookForGlobalRequest) Execute() (*OperationRespon
 }
 
 /*
-GetWebhookForGlobal Get global webhook setting list.
+GetWebhookForGlobal Get global webhook setting list
 
-Get all global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhook Manager View Only
+Get all global webhook setting.The template of webhook message is display at OpenAPI Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhooks Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -496,31 +496,31 @@ type WebhookSettingAPIGetWebhookLogsForGlobalRequest struct {
 	filtersTimeEnd *int64
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r WebhookSettingAPIGetWebhookLogsForGlobalRequest) Page(page int32) WebhookSettingAPIGetWebhookLogsForGlobalRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
 func (r WebhookSettingAPIGetWebhookLogsForGlobalRequest) PageSize(pageSize int32) WebhookSettingAPIGetWebhookLogsForGlobalRequest {
 	r.pageSize = &pageSize
 	return r
 }
 
-// Filter query parameters, support field d66aed17ea7238154ba610710d9a2890
+// Filter query parameters, support field webhookId, example: d66aed17ea7238154ba610710d9a2890
 func (r WebhookSettingAPIGetWebhookLogsForGlobalRequest) FiltersWebhookId(filtersWebhookId string) WebhookSettingAPIGetWebhookLogsForGlobalRequest {
 	r.filtersWebhookId = &filtersWebhookId
 	return r
 }
 
-// Filter query parameters, support field 1679297710438
+// Filter query parameters, support field time range: start timestamp (ms).
 func (r WebhookSettingAPIGetWebhookLogsForGlobalRequest) FiltersTimeStart(filtersTimeStart int64) WebhookSettingAPIGetWebhookLogsForGlobalRequest {
 	r.filtersTimeStart = &filtersTimeStart
 	return r
 }
 
-// Filter query parameters, support field 1681889710438
+// Filter query parameters, support field time range: end timestamp (ms).
 func (r WebhookSettingAPIGetWebhookLogsForGlobalRequest) FiltersTimeEnd(filtersTimeEnd int64) WebhookSettingAPIGetWebhookLogsForGlobalRequest {
 	r.filtersTimeEnd = &filtersTimeEnd
 	return r
@@ -533,7 +533,7 @@ func (r WebhookSettingAPIGetWebhookLogsForGlobalRequest) Execute() (*OperationRe
 /*
 GetWebhookLogsForGlobal Get global webhook dispatch log list
 
-Get global webhook dispatch log list.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhook Manager View Only
+Get global webhook dispatch log list.The template of webhook message is display at OpenAPI Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhooks Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -568,27 +568,30 @@ func (a *WebhookSettingAPIService) GetWebhookLogsForGlobalExecute(r WebhookSetti
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
-	if r.filtersWebhookId == nil {
-		return localVarReturnValue, nil, reportError("filtersWebhookId is required and must be specified")
-	}
-	if r.filtersTimeStart == nil {
-		return localVarReturnValue, nil, reportError("filtersTimeStart is required and must be specified")
-	}
-	if r.filtersTimeEnd == nil {
-		return localVarReturnValue, nil, reportError("filtersTimeEnd is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "filters.webhookId", r.filtersWebhookId, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "filters.timeStart", r.filtersTimeStart, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "filters.timeEnd", r.filtersTimeEnd, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	if r.filtersWebhookId != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "filters.webhookId", r.filtersWebhookId, "form", "")
+	}
+	if r.filtersTimeStart != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "filters.timeStart", r.filtersTimeStart, "form", "")
+	}
+	if r.filtersTimeEnd != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "filters.timeEnd", r.filtersTimeEnd, "form", "")
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -677,11 +680,11 @@ func (r WebhookSettingAPIModifyWebhookForGlobalRequest) Execute() (*OperationRes
 /*
 ModifyWebhookForGlobal Modify global webhook setting
 
-Modify global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44202  -  This webhook entry does not exist.<br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
+Modify global webhook setting.The template of webhook message is display at OpenAPI Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhooks Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44202  -  This webhook entry does not exist.<br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
- @param webhookId webhook ID
+ @param webhookId Webhook ID
  @return WebhookSettingAPIModifyWebhookForGlobalRequest
 */
 func (a *WebhookSettingAPIService) ModifyWebhookForGlobal(ctx context.Context, omadacId string, webhookId string) WebhookSettingAPIModifyWebhookForGlobalRequest {
@@ -809,11 +812,11 @@ func (r WebhookSettingAPITestWebhookForGlobalRequest) Execute() (*OperationRespo
 /*
 TestWebhookForGlobal Test global webhook setting
 
-Test global webhook setting.The template of webhook message is display at Open API Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhook Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
+Test global webhook setting.The template of webhook message is display at OpenAPI Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhooks Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
- @param webhookId webhook ID
+ @param webhookId Webhook ID
  @return WebhookSettingAPITestWebhookForGlobalRequest
 */
 func (a *WebhookSettingAPIService) TestWebhookForGlobal(ctx context.Context, omadacId string, webhookId string) WebhookSettingAPITestWebhookForGlobalRequest {

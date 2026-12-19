@@ -19,7 +19,7 @@ var _ MappedNullable = &CheckMacTypeOpenApiVO{}
 
 // CheckMacTypeOpenApiVO struct for CheckMacTypeOpenApiVO
 type CheckMacTypeOpenApiVO struct {
-	// Whether the mac is device
+	// Whether the mac is device. true: The MAC address belongs to a device; false: The MAC address does not belong to a device.
 	Device *bool `json:"device,omitempty"`
 	// Device type:ap、switch、gateway、olt、IPC、NVR.
 	DeviceType *string `json:"deviceType,omitempty"`

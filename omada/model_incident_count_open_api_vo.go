@@ -17,7 +17,7 @@ import (
 // checks if the IncidentCountOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &IncidentCountOpenApiVO{}
 
-// IncidentCountOpenApiVO List of incident count items grouped by severity level (critical/error/warning/info) and by function type (category)
+// IncidentCountOpenApiVO struct for IncidentCountOpenApiVO
 type IncidentCountOpenApiVO struct {
 	// Number of access incidents in this time bucket
 	Access *int32 `json:"access,omitempty"`

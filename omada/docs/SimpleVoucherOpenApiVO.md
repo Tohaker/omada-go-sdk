@@ -6,8 +6,9 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Code** | Pointer to **string** | Voucher code | [optional] 
 **DownLimit** | Pointer to **int64** | Downlink speed limit in Kbps. The value of limit should be within the range of 0–10485760. | [optional] 
+**EndTime** | Pointer to **int64** | The expiration date of the voucher, unit: MS | [optional] 
 **Id** | Pointer to **string** | Voucher ID | [optional] 
-**StartTime** | Pointer to **int64** | The expiration date of the voucher, unit: MS | [optional] 
+**StartTime** | Pointer to **int64** | The time when the voucher was first used, 0 represents it hasn&#39;t started using yet. unit: millisecond | [optional] 
 **Status** | Pointer to **int32** | Voucher status. It should be a value as follows: 0: unused, 1: in use, 2: expired | [optional] 
 **TimeLeftSec** | Pointer to **int64** | Left duration of voucher, unit: Second | [optional] 
 **TimeUsedSec** | Pointer to **int64** | Used duration of voucher, unit: Second | [optional] 
@@ -86,6 +87,31 @@ SetDownLimit sets DownLimit field to given value.
 `func (o *SimpleVoucherOpenApiVO) HasDownLimit() bool`
 
 HasDownLimit returns a boolean if a field has been set.
+
+### GetEndTime
+
+`func (o *SimpleVoucherOpenApiVO) GetEndTime() int64`
+
+GetEndTime returns the EndTime field if non-nil, zero value otherwise.
+
+### GetEndTimeOk
+
+`func (o *SimpleVoucherOpenApiVO) GetEndTimeOk() (*int64, bool)`
+
+GetEndTimeOk returns a tuple with the EndTime field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEndTime
+
+`func (o *SimpleVoucherOpenApiVO) SetEndTime(v int64)`
+
+SetEndTime sets EndTime field to given value.
+
+### HasEndTime
+
+`func (o *SimpleVoucherOpenApiVO) HasEndTime() bool`
+
+HasEndTime returns a boolean if a field has been set.
 
 ### GetId
 

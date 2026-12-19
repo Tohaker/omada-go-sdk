@@ -17,7 +17,7 @@ import (
 // checks if the EventLogStatOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &EventLogStatOpenApiVO{}
 
-// EventLogStatOpenApiVO Event log statistic.
+// EventLogStatOpenApiVO struct for EventLogStatOpenApiVO
 type EventLogStatOpenApiVO struct {
 	// Client event log number.
 	ClientLogNum *int64 `json:"clientLogNum,omitempty"`

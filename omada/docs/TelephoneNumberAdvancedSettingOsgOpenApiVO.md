@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **InterfaceId** | Pointer to **string** | Interface ID, for example: if interfaceType is LAN network, interfaceId should be LAN network ID. LAN Network can be created using &#39;Create LAN network&#39; interface, and LAN Network ID can be obtained from &#39;Get LAN network list&#39; interface. When parameter [interfaceType] is 0 or 1, parameter [interfaceId] should not be empty. | [optional] 
 **InterfaceType** | **int32** | InterfaceType should be a value as follows: 0: WAN; 1: LAN; 2: Virtual WAN. | 
 **Locale** | Pointer to **string** | The country code of telephone number. | [optional] 
-**NoAnswerTime** | Pointer to **int32** | The no answer time of telephone number. | [optional] 
+**NoAnswerTime** | Pointer to **int32** | The no answer time of telephone number. Unit: second. | [optional] 
 **T38Support** | Pointer to **bool** | Whether to enable t38 Support. | [optional] 
 **VirtualWanId** | Pointer to **string** | Virtual WAN ID, can be obtained from &#39;Query virtual WAN list&#39; interface. When parameter [interfaceType] is 2, parameter [virtualWanId] should not be empty. | [optional] 
 

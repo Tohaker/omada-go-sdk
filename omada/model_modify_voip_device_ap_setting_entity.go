@@ -23,8 +23,10 @@ var _ MappedNullable = &ModifyVoipDeviceApSettingEntity{}
 type ModifyVoipDeviceApSettingEntity struct {
 	// skipConfirm indicates whether to skip the query of \"#'s conflict\" of voip device settings. false: Not to skip the query. true: Skip the query and the device will give priority to the \"end with #\" configuration. 
 	SkipConfirm bool `json:"skipConfirm"`
+	// Advanced settings.
 	TelephoneNumberAdvancedSetting *TelephoneNumberAdvancedSettingApOpenApiVO `json:"telephoneNumberAdvancedSetting,omitempty"`
-	VoipDeviceApConfiguration *VoipDeviceApConfigurationOpenApiVO `json:"voipDeviceApConfiguration,omitempty"`
+	// Telephony settings.
+	VoipDeviceConfiguration *VoipDeviceApConfigurationOpenApiVO `json:"voipDeviceConfiguration,omitempty"`
 }
 
 type _ModifyVoipDeviceApSettingEntity ModifyVoipDeviceApSettingEntity
@@ -103,36 +105,36 @@ func (o *ModifyVoipDeviceApSettingEntity) SetTelephoneNumberAdvancedSetting(v Te
 	o.TelephoneNumberAdvancedSetting = &v
 }
 
-// GetVoipDeviceApConfiguration returns the VoipDeviceApConfiguration field value if set, zero value otherwise.
-func (o *ModifyVoipDeviceApSettingEntity) GetVoipDeviceApConfiguration() VoipDeviceApConfigurationOpenApiVO {
-	if o == nil || IsNil(o.VoipDeviceApConfiguration) {
+// GetVoipDeviceConfiguration returns the VoipDeviceConfiguration field value if set, zero value otherwise.
+func (o *ModifyVoipDeviceApSettingEntity) GetVoipDeviceConfiguration() VoipDeviceApConfigurationOpenApiVO {
+	if o == nil || IsNil(o.VoipDeviceConfiguration) {
 		var ret VoipDeviceApConfigurationOpenApiVO
 		return ret
 	}
-	return *o.VoipDeviceApConfiguration
+	return *o.VoipDeviceConfiguration
 }
 
-// GetVoipDeviceApConfigurationOk returns a tuple with the VoipDeviceApConfiguration field value if set, nil otherwise
+// GetVoipDeviceConfigurationOk returns a tuple with the VoipDeviceConfiguration field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ModifyVoipDeviceApSettingEntity) GetVoipDeviceApConfigurationOk() (*VoipDeviceApConfigurationOpenApiVO, bool) {
-	if o == nil || IsNil(o.VoipDeviceApConfiguration) {
+func (o *ModifyVoipDeviceApSettingEntity) GetVoipDeviceConfigurationOk() (*VoipDeviceApConfigurationOpenApiVO, bool) {
+	if o == nil || IsNil(o.VoipDeviceConfiguration) {
 		return nil, false
 	}
-	return o.VoipDeviceApConfiguration, true
+	return o.VoipDeviceConfiguration, true
 }
 
-// HasVoipDeviceApConfiguration returns a boolean if a field has been set.
-func (o *ModifyVoipDeviceApSettingEntity) HasVoipDeviceApConfiguration() bool {
-	if o != nil && !IsNil(o.VoipDeviceApConfiguration) {
+// HasVoipDeviceConfiguration returns a boolean if a field has been set.
+func (o *ModifyVoipDeviceApSettingEntity) HasVoipDeviceConfiguration() bool {
+	if o != nil && !IsNil(o.VoipDeviceConfiguration) {
 		return true
 	}
 
 	return false
 }
 
-// SetVoipDeviceApConfiguration gets a reference to the given VoipDeviceApConfigurationOpenApiVO and assigns it to the VoipDeviceApConfiguration field.
-func (o *ModifyVoipDeviceApSettingEntity) SetVoipDeviceApConfiguration(v VoipDeviceApConfigurationOpenApiVO) {
-	o.VoipDeviceApConfiguration = &v
+// SetVoipDeviceConfiguration gets a reference to the given VoipDeviceApConfigurationOpenApiVO and assigns it to the VoipDeviceConfiguration field.
+func (o *ModifyVoipDeviceApSettingEntity) SetVoipDeviceConfiguration(v VoipDeviceApConfigurationOpenApiVO) {
+	o.VoipDeviceConfiguration = &v
 }
 
 func (o ModifyVoipDeviceApSettingEntity) MarshalJSON() ([]byte, error) {
@@ -149,8 +151,8 @@ func (o ModifyVoipDeviceApSettingEntity) ToMap() (map[string]interface{}, error)
 	if !IsNil(o.TelephoneNumberAdvancedSetting) {
 		toSerialize["telephoneNumberAdvancedSetting"] = o.TelephoneNumberAdvancedSetting
 	}
-	if !IsNil(o.VoipDeviceApConfiguration) {
-		toSerialize["voipDeviceApConfiguration"] = o.VoipDeviceApConfiguration
+	if !IsNil(o.VoipDeviceConfiguration) {
+		toSerialize["voipDeviceConfiguration"] = o.VoipDeviceConfiguration
 	}
 	return toSerialize, nil
 }

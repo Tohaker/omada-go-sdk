@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CustomConfig** | Pointer to [**IptvCustomOpenApiVO**](IptvCustomOpenApiVO.md) |  | [optional] 
-**DslConfig** | Pointer to [**IptvDslOpenApiVO**](IptvDslOpenApiVO.md) |  | [optional] 
-**Enable** | **bool** |  | 
+**CustomConfig** | Pointer to [**IptvCustomOpenApiVO**](IptvCustomOpenApiVO.md) | Required when parameter[mode] is 1 | [optional] 
+**DslConfig** | Pointer to [**IptvDslOpenApiVO**](IptvDslOpenApiVO.md) | Configurations that appear only when DSL WAN port is selected. | [optional] 
+**Enable** | **bool** | Whether IPTV is enabled. | 
 **Mode** | **int32** | Mode should be a value as follows: 0:Bridge; 1:Custom | 
 **PortConfig** | [**[]IptvPortConfigOpenApiVO**](IptvPortConfigOpenApiVO.md) | All available ports need to be configured. The list of port ID is the same as that returned by \&quot;Get IPTV setting\&quot; | 
 **WanPortId** | **string** | WAN port ID can be obtained from &#39;Get internet basic info&#39; interface. | 

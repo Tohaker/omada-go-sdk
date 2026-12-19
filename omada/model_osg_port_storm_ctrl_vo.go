@@ -21,13 +21,25 @@ var _ MappedNullable = &OsgPortStormCtrlVO{}
 
 // OsgPortStormCtrlVO struct for OsgPortStormCtrlVO
 type OsgPortStormCtrlVO struct {
+	// Action should be a value as follows: 0: drop(default), 1: shutdown
 	Action *int32 `json:"action,omitempty"`
+	// Broadcast storm control rate
 	Broadcast *int32 `json:"broadcast,omitempty"`
+	// Broadcast enable status.
 	BroadcastEnable bool `json:"broadcastEnable"`
+	// Storm control rate limits
+	LimitRange *OsgStormCtrlLimitRangeVO `json:"limitRange,omitempty"`
+	// Multicast.
 	Multicast *int32 `json:"multicast,omitempty"`
+	// Multicast enable status.
 	MulticastEnable bool `json:"multicastEnable"`
+	// Storm control rate mode, 1: ratio, 2: Mbps.
+	RateMode *int32 `json:"rateMode,omitempty"`
+	// Recover Time should be within the range of 1-3600, default 3600. Unit: second.
 	RecoverTime *int32 `json:"recoverTime,omitempty"`
+	// Unknown-Unicast.
 	UnknownUnicast *int32 `json:"unknownUnicast,omitempty"`
+	// Unknown-Unicast enable status.
 	UnknownUnicastEnable bool `json:"unknownUnicastEnable"`
 }
 
@@ -141,6 +153,38 @@ func (o *OsgPortStormCtrlVO) SetBroadcastEnable(v bool) {
 	o.BroadcastEnable = v
 }
 
+// GetLimitRange returns the LimitRange field value if set, zero value otherwise.
+func (o *OsgPortStormCtrlVO) GetLimitRange() OsgStormCtrlLimitRangeVO {
+	if o == nil || IsNil(o.LimitRange) {
+		var ret OsgStormCtrlLimitRangeVO
+		return ret
+	}
+	return *o.LimitRange
+}
+
+// GetLimitRangeOk returns a tuple with the LimitRange field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OsgPortStormCtrlVO) GetLimitRangeOk() (*OsgStormCtrlLimitRangeVO, bool) {
+	if o == nil || IsNil(o.LimitRange) {
+		return nil, false
+	}
+	return o.LimitRange, true
+}
+
+// HasLimitRange returns a boolean if a field has been set.
+func (o *OsgPortStormCtrlVO) HasLimitRange() bool {
+	if o != nil && !IsNil(o.LimitRange) {
+		return true
+	}
+
+	return false
+}
+
+// SetLimitRange gets a reference to the given OsgStormCtrlLimitRangeVO and assigns it to the LimitRange field.
+func (o *OsgPortStormCtrlVO) SetLimitRange(v OsgStormCtrlLimitRangeVO) {
+	o.LimitRange = &v
+}
+
 // GetMulticast returns the Multicast field value if set, zero value otherwise.
 func (o *OsgPortStormCtrlVO) GetMulticast() int32 {
 	if o == nil || IsNil(o.Multicast) {
@@ -195,6 +239,38 @@ func (o *OsgPortStormCtrlVO) GetMulticastEnableOk() (*bool, bool) {
 // SetMulticastEnable sets field value
 func (o *OsgPortStormCtrlVO) SetMulticastEnable(v bool) {
 	o.MulticastEnable = v
+}
+
+// GetRateMode returns the RateMode field value if set, zero value otherwise.
+func (o *OsgPortStormCtrlVO) GetRateMode() int32 {
+	if o == nil || IsNil(o.RateMode) {
+		var ret int32
+		return ret
+	}
+	return *o.RateMode
+}
+
+// GetRateModeOk returns a tuple with the RateMode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OsgPortStormCtrlVO) GetRateModeOk() (*int32, bool) {
+	if o == nil || IsNil(o.RateMode) {
+		return nil, false
+	}
+	return o.RateMode, true
+}
+
+// HasRateMode returns a boolean if a field has been set.
+func (o *OsgPortStormCtrlVO) HasRateMode() bool {
+	if o != nil && !IsNil(o.RateMode) {
+		return true
+	}
+
+	return false
+}
+
+// SetRateMode gets a reference to the given int32 and assigns it to the RateMode field.
+func (o *OsgPortStormCtrlVO) SetRateMode(v int32) {
+	o.RateMode = &v
 }
 
 // GetRecoverTime returns the RecoverTime field value if set, zero value otherwise.
@@ -302,10 +378,16 @@ func (o OsgPortStormCtrlVO) ToMap() (map[string]interface{}, error) {
 		toSerialize["broadcast"] = o.Broadcast
 	}
 	toSerialize["broadcastEnable"] = o.BroadcastEnable
+	if !IsNil(o.LimitRange) {
+		toSerialize["limitRange"] = o.LimitRange
+	}
 	if !IsNil(o.Multicast) {
 		toSerialize["multicast"] = o.Multicast
 	}
 	toSerialize["multicastEnable"] = o.MulticastEnable
+	if !IsNil(o.RateMode) {
+		toSerialize["rateMode"] = o.RateMode
+	}
 	if !IsNil(o.RecoverTime) {
 		toSerialize["recoverTime"] = o.RecoverTime
 	}

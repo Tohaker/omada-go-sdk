@@ -17,12 +17,13 @@ import (
 // checks if the OswMlagPortVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswMlagPortVO{}
 
-// OswMlagPortVO M-LAG group device ports.
+// OswMlagPortVO struct for OswMlagPortVO
 type OswMlagPortVO struct {
-	Port *int32 `json:"port,omitempty"`
+	// Port Status
 	PortStatus *OswPortStatusVO `json:"portStatus,omitempty"`
 	// whether the port can be selected to configure DAD Port or Peer Link Port.
 	Selectable *bool `json:"selectable,omitempty"`
+	// Standard Port
 	StandardPort *OswStandPortVO `json:"standardPort,omitempty"`
 }
 
@@ -41,38 +42,6 @@ func NewOswMlagPortVO() *OswMlagPortVO {
 func NewOswMlagPortVOWithDefaults() *OswMlagPortVO {
 	this := OswMlagPortVO{}
 	return &this
-}
-
-// GetPort returns the Port field value if set, zero value otherwise.
-func (o *OswMlagPortVO) GetPort() int32 {
-	if o == nil || IsNil(o.Port) {
-		var ret int32
-		return ret
-	}
-	return *o.Port
-}
-
-// GetPortOk returns a tuple with the Port field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *OswMlagPortVO) GetPortOk() (*int32, bool) {
-	if o == nil || IsNil(o.Port) {
-		return nil, false
-	}
-	return o.Port, true
-}
-
-// HasPort returns a boolean if a field has been set.
-func (o *OswMlagPortVO) HasPort() bool {
-	if o != nil && !IsNil(o.Port) {
-		return true
-	}
-
-	return false
-}
-
-// SetPort gets a reference to the given int32 and assigns it to the Port field.
-func (o *OswMlagPortVO) SetPort(v int32) {
-	o.Port = &v
 }
 
 // GetPortStatus returns the PortStatus field value if set, zero value otherwise.
@@ -181,9 +150,6 @@ func (o OswMlagPortVO) MarshalJSON() ([]byte, error) {
 
 func (o OswMlagPortVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Port) {
-		toSerialize["port"] = o.Port
-	}
 	if !IsNil(o.PortStatus) {
 		toSerialize["portStatus"] = o.PortStatus
 	}

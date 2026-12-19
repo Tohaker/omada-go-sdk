@@ -4,22 +4,22 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ExistAp** | Pointer to **bool** |  | [optional] 
-**ExistApClient** | Pointer to **bool** |  | [optional] 
-**From35To30** | Pointer to [**[]EapRssiChannelVO**](EapRssiChannelVO.md) |  | [optional] 
-**From40To35** | Pointer to [**[]EapRssiChannelVO**](EapRssiChannelVO.md) |  | [optional] 
-**From45To40** | Pointer to [**[]EapRssiChannelVO**](EapRssiChannelVO.md) |  | [optional] 
-**From50To45** | Pointer to [**[]EapRssiChannelVO**](EapRssiChannelVO.md) |  | [optional] 
-**From55To50** | Pointer to [**[]EapRssiChannelVO**](EapRssiChannelVO.md) |  | [optional] 
-**From60To55** | Pointer to [**[]EapRssiChannelVO**](EapRssiChannelVO.md) |  | [optional] 
-**From65To60** | Pointer to [**[]EapRssiChannelVO**](EapRssiChannelVO.md) |  | [optional] 
-**From70To65** | Pointer to [**[]EapRssiChannelVO**](EapRssiChannelVO.md) |  | [optional] 
-**From75To70** | Pointer to [**[]EapRssiChannelVO**](EapRssiChannelVO.md) |  | [optional] 
-**From80To75** | Pointer to [**[]EapRssiChannelVO**](EapRssiChannelVO.md) |  | [optional] 
-**From85To80** | Pointer to [**[]EapRssiChannelVO**](EapRssiChannelVO.md) |  | [optional] 
-**From90To85** | Pointer to [**[]EapRssiChannelVO**](EapRssiChannelVO.md) |  | [optional] 
-**LessThan90** | Pointer to [**[]EapRssiChannelVO**](EapRssiChannelVO.md) |  | [optional] 
-**MoreThan30** | Pointer to [**[]EapRssiChannelVO**](EapRssiChannelVO.md) |  | [optional] 
+**ExistAp** | Pointer to **bool** | Whether an AP exists in the current result. | [optional] 
+**ExistApClient** | Pointer to **bool** | Whether an AP client exists in the current result. | [optional] 
+**From35To30** | Pointer to [**[]EapRssiChannelVO**](EapRssiChannelVO.md) | List of EAPs with RSSI from -35 dBm inclusive to -30 dBm exclusive. | [optional] 
+**From40To35** | Pointer to [**[]EapRssiChannelVO**](EapRssiChannelVO.md) | List of EAPs with RSSI from -40 dBm inclusive to -35 dBm exclusive. | [optional] 
+**From45To40** | Pointer to [**[]EapRssiChannelVO**](EapRssiChannelVO.md) | List of EAPs with RSSI from -45 dBm inclusive to -40 dBm exclusive. | [optional] 
+**From50To45** | Pointer to [**[]EapRssiChannelVO**](EapRssiChannelVO.md) | List of EAPs with RSSI from -50 dBm inclusive to -45 dBm exclusive. | [optional] 
+**From55To50** | Pointer to [**[]EapRssiChannelVO**](EapRssiChannelVO.md) | List of EAPs with RSSI from -55 dBm inclusive to -50 dBm exclusive. | [optional] 
+**From60To55** | Pointer to [**[]EapRssiChannelVO**](EapRssiChannelVO.md) | List of EAPs with RSSI from -60 dBm inclusive to -55 dBm exclusive. | [optional] 
+**From65To60** | Pointer to [**[]EapRssiChannelVO**](EapRssiChannelVO.md) | List of EAPs with RSSI from -65 dBm inclusive to -60 dBm exclusive. | [optional] 
+**From70To65** | Pointer to [**[]EapRssiChannelVO**](EapRssiChannelVO.md) | List of EAPs with RSSI from -70 dBm inclusive to -65 dBm exclusive. | [optional] 
+**From75To70** | Pointer to [**[]EapRssiChannelVO**](EapRssiChannelVO.md) | List of EAPs with RSSI from -75 dBm inclusive to -70 dBm exclusive. | [optional] 
+**From80To75** | Pointer to [**[]EapRssiChannelVO**](EapRssiChannelVO.md) | List of EAPs with RSSI from -80 dBm inclusive to -75 dBm exclusive. | [optional] 
+**From85To80** | Pointer to [**[]EapRssiChannelVO**](EapRssiChannelVO.md) | List of EAPs with RSSI from -85 dBm inclusive to -80 dBm exclusive. | [optional] 
+**From90To85** | Pointer to [**[]EapRssiChannelVO**](EapRssiChannelVO.md) | List of EAPs with RSSI from -90 dBm inclusive to -85 dBm exclusive. | [optional] 
+**LessThan90** | Pointer to [**[]EapRssiChannelVO**](EapRssiChannelVO.md) | List of EAPs with RSSI below -90 dBm. | [optional] 
+**MoreThan30** | Pointer to [**[]EapRssiChannelVO**](EapRssiChannelVO.md) | List of EAPs with RSSI of -30 dBm or higher. | [optional] 
 
 ## Methods
 

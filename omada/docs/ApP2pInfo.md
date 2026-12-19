@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ChildAps** | Pointer to [**[]P2pInfoOpenApiVO**](P2pInfoOpenApiVO.md) | Child aps info | [optional] 
-**MainAp** | Pointer to [**P2pInfoOpenApiVO**](P2pInfoOpenApiVO.md) |  | [optional] 
+**MainAp** | Pointer to [**P2pInfoOpenApiVO**](P2pInfoOpenApiVO.md) | Main ap info. | [optional] 
 
 ## Methods
 

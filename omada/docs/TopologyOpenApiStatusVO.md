@@ -11,7 +11,7 @@ Name | Type | Description | Notes
 **DirectlyShowClientsDeviceMacs** | Pointer to [**[]ClientsQueryMacAndFilterType**](ClientsQueryMacAndFilterType.md) | Devices Macs That Show Clients Directly | [optional] 
 **Disconnected** | Pointer to **int32** | Disconnected Devices Count | [optional] 
 **ExistUMVmsDev** | Pointer to **bool** | Whether Unmanaged Vms Devices Exist | [optional] 
-**StpLoops** | Pointer to [**map[string][]TopologyOpenApiEdgeVO**](TopologyOpenApiEdgeVO.md) | Stp Loops | [optional] 
+**StpLoops** | Pointer to [**map[string][]TopologyOpenApiEdgeVO**](TopologyOpenApiEdgeVO.md) | STP loop information. The map key is the device MAC address, and the map value is the set of topology edges involved in the loop. | [optional] 
 **WiredClient** | Pointer to **int32** | Wired Client Count | [optional] 
 
 ## Methods

@@ -4,13 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ResourcesList** | Pointer to **[]string** | Resources ID list of the SSL VPN resource group. Resource can be created using &#39;Create SSL VPN resource&#39; interface, and resource ID can be obtained from &#39;Get resource list for SSL VPN server&#39; interface. | [optional] 
+**ResourcesList** | **[]string** | Resources ID list of the SSL VPN resource group. Resource can be created using &#39;Create SSL VPN resource&#39; interface, and resource ID can be obtained from &#39;Get resource list for SSL VPN server&#39; interface. | 
 
 ## Methods
 
 ### NewSslVpnResourceGroupModifyOpenApiVO
 
-`func NewSslVpnResourceGroupModifyOpenApiVO() *SslVpnResourceGroupModifyOpenApiVO`
+`func NewSslVpnResourceGroupModifyOpenApiVO(resourcesList []string, ) *SslVpnResourceGroupModifyOpenApiVO`
 
 NewSslVpnResourceGroupModifyOpenApiVO instantiates a new SslVpnResourceGroupModifyOpenApiVO object
 This constructor will assign default values to properties that have it defined,
@@ -44,11 +44,6 @@ and a boolean to check if the value has been set.
 
 SetResourcesList sets ResourcesList field to given value.
 
-### HasResourcesList
-
-`func (o *SslVpnResourceGroupModifyOpenApiVO) HasResourcesList() bool`
-
-HasResourcesList returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

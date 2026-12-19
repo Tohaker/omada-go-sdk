@@ -12,6 +12,8 @@ package omada
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the MoveToSiteVO type satisfies the MappedNullable interface at compile time
@@ -19,20 +21,23 @@ var _ MappedNullable = &MoveToSiteVO{}
 
 // MoveToSiteVO struct for MoveToSiteVO
 type MoveToSiteVO struct {
-	// Target site key
-	Site *string `json:"Site,omitempty"`
 	// Device macs.If only stacking is migrated, then it is empty.
 	DeviceMacs []string `json:"deviceMacs,omitempty"`
+	// Target site key
+	Site string `json:"site"`
 	// The stack to be migrated; all stack members are migrated together during the migration.
 	StackIds []string `json:"stackIds,omitempty"`
 }
+
+type _MoveToSiteVO MoveToSiteVO
 
 // NewMoveToSiteVO instantiates a new MoveToSiteVO object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewMoveToSiteVO() *MoveToSiteVO {
+func NewMoveToSiteVO(site string) *MoveToSiteVO {
 	this := MoveToSiteVO{}
+	this.Site = site
 	return &this
 }
 
@@ -42,38 +47,6 @@ func NewMoveToSiteVO() *MoveToSiteVO {
 func NewMoveToSiteVOWithDefaults() *MoveToSiteVO {
 	this := MoveToSiteVO{}
 	return &this
-}
-
-// GetSite returns the Site field value if set, zero value otherwise.
-func (o *MoveToSiteVO) GetSite() string {
-	if o == nil || IsNil(o.Site) {
-		var ret string
-		return ret
-	}
-	return *o.Site
-}
-
-// GetSiteOk returns a tuple with the Site field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *MoveToSiteVO) GetSiteOk() (*string, bool) {
-	if o == nil || IsNil(o.Site) {
-		return nil, false
-	}
-	return o.Site, true
-}
-
-// HasSite returns a boolean if a field has been set.
-func (o *MoveToSiteVO) HasSite() bool {
-	if o != nil && !IsNil(o.Site) {
-		return true
-	}
-
-	return false
-}
-
-// SetSite gets a reference to the given string and assigns it to the Site field.
-func (o *MoveToSiteVO) SetSite(v string) {
-	o.Site = &v
 }
 
 // GetDeviceMacs returns the DeviceMacs field value if set, zero value otherwise.
@@ -106,6 +79,30 @@ func (o *MoveToSiteVO) HasDeviceMacs() bool {
 // SetDeviceMacs gets a reference to the given []string and assigns it to the DeviceMacs field.
 func (o *MoveToSiteVO) SetDeviceMacs(v []string) {
 	o.DeviceMacs = v
+}
+
+// GetSite returns the Site field value
+func (o *MoveToSiteVO) GetSite() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Site
+}
+
+// GetSiteOk returns a tuple with the Site field value
+// and a boolean to check if the value has been set.
+func (o *MoveToSiteVO) GetSiteOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Site, true
+}
+
+// SetSite sets field value
+func (o *MoveToSiteVO) SetSite(v string) {
+	o.Site = v
 }
 
 // GetStackIds returns the StackIds field value if set, zero value otherwise.
@@ -150,16 +147,51 @@ func (o MoveToSiteVO) MarshalJSON() ([]byte, error) {
 
 func (o MoveToSiteVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Site) {
-		toSerialize["Site"] = o.Site
-	}
 	if !IsNil(o.DeviceMacs) {
 		toSerialize["deviceMacs"] = o.DeviceMacs
 	}
+	toSerialize["site"] = o.Site
 	if !IsNil(o.StackIds) {
 		toSerialize["stackIds"] = o.StackIds
 	}
 	return toSerialize, nil
+}
+
+func (o *MoveToSiteVO) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"site",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varMoveToSiteVO := _MoveToSiteVO{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varMoveToSiteVO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = MoveToSiteVO(varMoveToSiteVO)
+
+	return err
 }
 
 type NullableMoveToSiteVO struct {

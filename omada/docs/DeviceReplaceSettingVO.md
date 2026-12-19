@@ -4,7 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**DestinationDeviceKey** | **string** | Device Key of the device. | 
+**DestinationDeviceKey** | Pointer to **string** | Device Key of the device. Valid when [method] is empty or 0 | [optional] 
+**DestinationMac** | Pointer to **string** | MAC Address of the destination device. Valid when [method] is 1 | [optional] 
+**Method** | Pointer to **int32** | Replace method, empty or 0: replace by device key, 1: replace by pending device. | [optional] 
 **Password** | Pointer to **string** | password. | [optional] 
 **Username** | Pointer to **string** | User Name. | [optional] 
 
@@ -12,7 +14,7 @@ Name | Type | Description | Notes
 
 ### NewDeviceReplaceSettingVO
 
-`func NewDeviceReplaceSettingVO(destinationDeviceKey string, ) *DeviceReplaceSettingVO`
+`func NewDeviceReplaceSettingVO() *DeviceReplaceSettingVO`
 
 NewDeviceReplaceSettingVO instantiates a new DeviceReplaceSettingVO object
 This constructor will assign default values to properties that have it defined,
@@ -46,6 +48,61 @@ and a boolean to check if the value has been set.
 
 SetDestinationDeviceKey sets DestinationDeviceKey field to given value.
 
+### HasDestinationDeviceKey
+
+`func (o *DeviceReplaceSettingVO) HasDestinationDeviceKey() bool`
+
+HasDestinationDeviceKey returns a boolean if a field has been set.
+
+### GetDestinationMac
+
+`func (o *DeviceReplaceSettingVO) GetDestinationMac() string`
+
+GetDestinationMac returns the DestinationMac field if non-nil, zero value otherwise.
+
+### GetDestinationMacOk
+
+`func (o *DeviceReplaceSettingVO) GetDestinationMacOk() (*string, bool)`
+
+GetDestinationMacOk returns a tuple with the DestinationMac field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDestinationMac
+
+`func (o *DeviceReplaceSettingVO) SetDestinationMac(v string)`
+
+SetDestinationMac sets DestinationMac field to given value.
+
+### HasDestinationMac
+
+`func (o *DeviceReplaceSettingVO) HasDestinationMac() bool`
+
+HasDestinationMac returns a boolean if a field has been set.
+
+### GetMethod
+
+`func (o *DeviceReplaceSettingVO) GetMethod() int32`
+
+GetMethod returns the Method field if non-nil, zero value otherwise.
+
+### GetMethodOk
+
+`func (o *DeviceReplaceSettingVO) GetMethodOk() (*int32, bool)`
+
+GetMethodOk returns a tuple with the Method field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMethod
+
+`func (o *DeviceReplaceSettingVO) SetMethod(v int32)`
+
+SetMethod sets Method field to given value.
+
+### HasMethod
+
+`func (o *DeviceReplaceSettingVO) HasMethod() bool`
+
+HasMethod returns a boolean if a field has been set.
 
 ### GetPassword
 

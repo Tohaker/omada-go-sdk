@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Mac** | Pointer to **string** | Device mac | [optional] 
-**PortMap** | Pointer to [**map[string]PortStatVO**](PortStatVO.md) | Port total traffic map | [optional] 
+**PortMap** | Pointer to [**map[string]PortStatVO**](PortStatVO.md) | Traffic statistics of each port. The map key is the port ID, and the map value is the port statistics. | [optional] 
 **StatList** | Pointer to [**[]OswStatDTO**](OswStatDTO.md) | Detailed traffic information of ports | [optional] 
 **Unit** | Pointer to **int32** | Unit ID | [optional] 
 

@@ -10,7 +10,8 @@ Name | Type | Description | Notes
 **DstPort** | Pointer to **int32** | LDAP server listening port. When SSL is not enabled, it is generally 389, and when SSL is enabled, it is generally 636 | [optional] 
 **Filter** | Pointer to **string** | Additional filter, optional when parameter [type] is 1 or 2 | [optional] 
 **GroupDn** | Pointer to **string** | LDAP server group distinguish name, optional when parameter [type] is 1 or 2 | [optional] 
-**LdapProfileId** | Pointer to **string** | LDAP profile ID | [optional] 
+**Id** | Pointer to **string** | LDAP profile ID, unified primary ID | [optional] 
+**LdapProfileId** | Pointer to **string** | LDAP profile ID. kept for backward compatibility and equivalent to id. This field will be removed in a future release; use id instead | [optional] 
 **Name** | Pointer to **string** | LDAP profile name | [optional] 
 **RegularDn** | Pointer to **string** | Regular Dn, valid when parameter [type] is 2 | [optional] 
 **RegularPassword** | Pointer to **string** | Regular Password, valid when parameter [type] is 2 | [optional] 
@@ -186,6 +187,31 @@ SetGroupDn sets GroupDn field to given value.
 `func (o *LdapProfileOpenApiVO) HasGroupDn() bool`
 
 HasGroupDn returns a boolean if a field has been set.
+
+### GetId
+
+`func (o *LdapProfileOpenApiVO) GetId() string`
+
+GetId returns the Id field if non-nil, zero value otherwise.
+
+### GetIdOk
+
+`func (o *LdapProfileOpenApiVO) GetIdOk() (*string, bool)`
+
+GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetId
+
+`func (o *LdapProfileOpenApiVO) SetId(v string)`
+
+SetId sets Id field to given value.
+
+### HasId
+
+`func (o *LdapProfileOpenApiVO) HasId() bool`
+
+HasId returns a boolean if a field has been set.
 
 ### GetLdapProfileId
 

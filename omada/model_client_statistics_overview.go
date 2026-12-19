@@ -17,7 +17,7 @@ import (
 // checks if the ClientStatisticsOverview type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ClientStatisticsOverview{}
 
-// ClientStatisticsOverview Client statistics overview.
+// ClientStatisticsOverview struct for ClientStatisticsOverview
 type ClientStatisticsOverview struct {
 	// Average client number of each day.
 	AverageClientNum *int32 `json:"averageClientNum,omitempty"`
@@ -29,6 +29,7 @@ type ClientStatisticsOverview struct {
 	Clients5gNum *int32 `json:"clients5gNum,omitempty"`
 	// Total number of wireless clients in the 6G band.
 	Clients6gNum *int32 `json:"clients6gNum,omitempty"`
+	// Distribution of the number of clients on SSID.
 	ClientsSsidDistribution *SsidDistribution `json:"clientsSsidDistribution,omitempty"`
 	// Total number of all clients.
 	TotalClientsNum *int32 `json:"totalClientsNum,omitempty"`

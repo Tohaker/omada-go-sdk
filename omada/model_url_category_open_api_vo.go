@@ -19,7 +19,7 @@ var _ MappedNullable = &UrlCategoryOpenApiVO{}
 
 // UrlCategoryOpenApiVO struct for UrlCategoryOpenApiVO
 type UrlCategoryOpenApiVO struct {
-	// categories of the URL filtering 5.15
+	// All categories of the content filtering. The map key is the parent category, and the map value is the list of sub-categories.
 	Categories *map[string][]string `json:"categories,omitempty"`
 	// protocolVer of the categories.
 	ProtocolVer *string `json:"protocolVer,omitempty"`

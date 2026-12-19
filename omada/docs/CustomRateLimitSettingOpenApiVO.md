@@ -5,10 +5,10 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **DownLimit** | Pointer to **int32** | Downlink speed limit value. When the value of Parameter [downLimitType] is 0(Kbps), downLimit should be within the range of 1–10485760; when the value of Parameter [downLimitType] is 1(Mbps), downLimit should be within the range of 1-10240. | [optional] 
-**DownLimitEnable** | **bool** | Whether to limit downlink speed; This field is required when select custom setting. True: enable, false: disable. | 
+**DownLimitEnable** | **bool** | Whether to limit downlink speed; This field is required when select custom setting. true: enabled; false: disabled. Required. | 
 **DownLimitType** | Pointer to **int32** | Downlink speed limit unit config; DownLimitType should be a value as follows: 0: Kbps; 1: Mbps. | [optional] 
 **UpLimit** | Pointer to **int32** | Uplink speed limit value. When the value of Parameter [upLimitType] is 0(Kbps), upLimit should be within the range of 1–10485760; when the value of Parameter [upLimitType] is 1(Mbps), upLimit should be within the range of 1-10240. | [optional] 
-**UpLimitEnable** | **bool** | Whether to limit uplink speed; This field is required when select custom setting. True: enable, false: disable. | 
+**UpLimitEnable** | **bool** | Whether to limit uplink speed; This field is required when select custom setting. true: enabled; false: disabled. Required. | 
 **UpLimitType** | Pointer to **int32** | Uplink speed limit unit config; UpLimitType should be a value as follows: 0: Kbps; 1: Mbps. | [optional] 
 
 ## Methods

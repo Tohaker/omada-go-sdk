@@ -25,8 +25,12 @@ type ClientFilteringOptions struct {
 	DeviceDetail []ClientFilteringDeviceDetailOpenApiVO `json:"deviceDetail,omitempty"`
 	// Type list of clients.
 	DeviceType []ClientCategoryOptionsOpenApiVO `json:"deviceType,omitempty"`
+	// List of APs referenced by clients' Lock to AP settings on the site. Each item contains the AP MAC address and device name. Empty when no clients are locked to an AP or the site does not support Lock to AP.
+	LockToAps []LockToApDetailOpenApiVO `json:"lockToAps,omitempty"`
 	// Network list.
 	Network []string `json:"network,omitempty"`
+	// PPSK profile name list configured on the site. Empty when the account doesn't support PPSK profiles.
+	PpskProfile []string `json:"ppskProfile,omitempty"`
 	// Ssid list.
 	Ssid []string `json:"ssid,omitempty"`
 	// Vendor list of clients.
@@ -146,6 +150,38 @@ func (o *ClientFilteringOptions) SetDeviceType(v []ClientCategoryOptionsOpenApiV
 	o.DeviceType = v
 }
 
+// GetLockToAps returns the LockToAps field value if set, zero value otherwise.
+func (o *ClientFilteringOptions) GetLockToAps() []LockToApDetailOpenApiVO {
+	if o == nil || IsNil(o.LockToAps) {
+		var ret []LockToApDetailOpenApiVO
+		return ret
+	}
+	return o.LockToAps
+}
+
+// GetLockToApsOk returns a tuple with the LockToAps field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ClientFilteringOptions) GetLockToApsOk() ([]LockToApDetailOpenApiVO, bool) {
+	if o == nil || IsNil(o.LockToAps) {
+		return nil, false
+	}
+	return o.LockToAps, true
+}
+
+// HasLockToAps returns a boolean if a field has been set.
+func (o *ClientFilteringOptions) HasLockToAps() bool {
+	if o != nil && !IsNil(o.LockToAps) {
+		return true
+	}
+
+	return false
+}
+
+// SetLockToAps gets a reference to the given []LockToApDetailOpenApiVO and assigns it to the LockToAps field.
+func (o *ClientFilteringOptions) SetLockToAps(v []LockToApDetailOpenApiVO) {
+	o.LockToAps = v
+}
+
 // GetNetwork returns the Network field value if set, zero value otherwise.
 func (o *ClientFilteringOptions) GetNetwork() []string {
 	if o == nil || IsNil(o.Network) {
@@ -176,6 +212,38 @@ func (o *ClientFilteringOptions) HasNetwork() bool {
 // SetNetwork gets a reference to the given []string and assigns it to the Network field.
 func (o *ClientFilteringOptions) SetNetwork(v []string) {
 	o.Network = v
+}
+
+// GetPpskProfile returns the PpskProfile field value if set, zero value otherwise.
+func (o *ClientFilteringOptions) GetPpskProfile() []string {
+	if o == nil || IsNil(o.PpskProfile) {
+		var ret []string
+		return ret
+	}
+	return o.PpskProfile
+}
+
+// GetPpskProfileOk returns a tuple with the PpskProfile field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ClientFilteringOptions) GetPpskProfileOk() ([]string, bool) {
+	if o == nil || IsNil(o.PpskProfile) {
+		return nil, false
+	}
+	return o.PpskProfile, true
+}
+
+// HasPpskProfile returns a boolean if a field has been set.
+func (o *ClientFilteringOptions) HasPpskProfile() bool {
+	if o != nil && !IsNil(o.PpskProfile) {
+		return true
+	}
+
+	return false
+}
+
+// SetPpskProfile gets a reference to the given []string and assigns it to the PpskProfile field.
+func (o *ClientFilteringOptions) SetPpskProfile(v []string) {
+	o.PpskProfile = v
 }
 
 // GetSsid returns the Ssid field value if set, zero value otherwise.
@@ -261,8 +329,14 @@ func (o ClientFilteringOptions) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.DeviceType) {
 		toSerialize["deviceType"] = o.DeviceType
 	}
+	if !IsNil(o.LockToAps) {
+		toSerialize["lockToAps"] = o.LockToAps
+	}
 	if !IsNil(o.Network) {
 		toSerialize["network"] = o.Network
+	}
+	if !IsNil(o.PpskProfile) {
+		toSerialize["ppskProfile"] = o.PpskProfile
 	}
 	if !IsNil(o.Ssid) {
 		toSerialize["ssid"] = o.Ssid

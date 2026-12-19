@@ -23,7 +23,7 @@ var _ MappedNullable = &WifiDeviceAndClientQueryVO{}
 type WifiDeviceAndClientQueryVO struct {
 	// Fuzzy query parameters, support field name,mac
 	SearchKey *string `json:"searchKey,omitempty"`
-	// Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field.
+	// Sort rules in key/value form. The map key is a sortable field name, and the map value is the sort direction: asc or desc. Optional; if it is not carried, the result is not sorted by that field.
 	Sorts *map[string]string `json:"sorts,omitempty"`
 	// Time(unit:ms)
 	Time int64 `json:"time"`

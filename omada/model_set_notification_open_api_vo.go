@@ -21,7 +21,9 @@ var _ MappedNullable = &SetNotificationOpenApiVO{}
 
 // SetNotificationOpenApiVO struct for SetNotificationOpenApiVO
 type SetNotificationOpenApiVO struct {
+	// Abnormal Alert Email(This config applies to the Abnormal > Notification view).
 	AlertEmailSetting AlertEmailSettingVO `json:"alertEmailSetting"`
+	// Email Alerts List(This config applies to the Abnormal > Notification view).
 	Email NotificationConfigurationOpenApiVO `json:"email"`
 }
 

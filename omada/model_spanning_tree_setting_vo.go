@@ -19,7 +19,7 @@ import (
 // checks if the SpanningTreeSettingVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SpanningTreeSettingVO{}
 
-// SpanningTreeSettingVO SpanningTree Setting
+// SpanningTreeSettingVO struct for SpanningTreeSettingVO
 type SpanningTreeSettingVO struct {
 	// Indicates whether bpdu filter is enabled
 	BpduFilter *bool `json:"bpduFilter,omitempty"`
@@ -33,7 +33,7 @@ type SpanningTreeSettingVO struct {
 	ExtPathCost int32 `json:"extPathCost"`
 	// Indicates whether instance is enabled
 	InstanceEnable *bool `json:"instanceEnable,omitempty"`
-	// Instances
+	// Instances. Should not be empty when instanceEnable is true; should not contain duplicate MSTP id / RPVST vlan, and should not mix MSTP (stp=0) and RPVST (stp=1) instances.
 	Instances []InstancesVO `json:"instances,omitempty"`
 	// IntPathCost should be within the range of 0–2000000
 	IntPathCost int32 `json:"intPathCost"`
@@ -43,7 +43,7 @@ type SpanningTreeSettingVO struct {
 	Mcheck *bool `json:"mcheck,omitempty"`
 	// P2pLink should be within the range of 0-2
 	P2pLink int32 `json:"p2pLink"`
-	// Priority should be within the range of 0–240
+	// Priority should be within the range of 0–240 and divisible by 16
 	Priority int32 `json:"priority"`
 	// Indicates whether root protect is enabled
 	RootProtect *bool `json:"rootProtect,omitempty"`

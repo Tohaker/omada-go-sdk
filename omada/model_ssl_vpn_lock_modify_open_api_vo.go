@@ -23,11 +23,11 @@ var _ MappedNullable = &SslVpnLockModifyOpenApiVO{}
 type SslVpnLockModifyOpenApiVO struct {
 	// IP of the SSL VPN lock. It is required when parameter [type] is 1.
 	Ip *string `json:"ip,omitempty"`
-	// Total lock time of the SSL VPN lock should be within the range of 1–1080(min).
+	// Total lock time of the SSL VPN lock should be within the range of 1–1080. Required. Unit: minute. Unit: millisecond.
 	TotalLockTime int32 `json:"totalLockTime"`
-	// Type of the SSL VPN lock should be a value as follows: 0:username, 1:IP. It can not be modified.
+	// Type of the SSL VPN lock should be a value as follows: 0: username; 1: IP. It cannot be modified. Required.
 	Type int32 `json:"type"`
-	// Username of the SSL VPN lock. It is required when parameter [type] is 0.
+	// Username of the SSL VPN lock. 1-20 characters, using a combination of letters, digits and underscores. It is required when parameter [type] is 0.
 	Username *string `json:"username,omitempty"`
 }
 

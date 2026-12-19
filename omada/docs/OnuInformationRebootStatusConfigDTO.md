@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Key** | Pointer to **string** | Identifier of ONU | [optional] 
-**OnlineStatus** | Pointer to **string** | Online status should be a value as follows:ONLINE,OFFLINE,UPGRADING | [optional] 
+**OnlineStatus** | Pointer to **string** | Online status should be a value as follows:ONLINE,OFFLINE,UPGRADING. | [optional] 
 
 ## Methods
 

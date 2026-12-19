@@ -19,12 +19,13 @@ import (
 // checks if the Ipv6DynamicOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &Ipv6DynamicOpenApiVO{}
 
-// Ipv6DynamicOpenApiVO It is required when protoType is dynamic
+// Ipv6DynamicOpenApiVO struct for Ipv6DynamicOpenApiVO
 type Ipv6DynamicOpenApiVO struct {
 	// DNS Address Type, 0: dynamic, 1: static.
 	DnsType int32 `json:"dnsType"`
 	// It should be a value as follows: 0: SLAAC; 1: DHCPv6; 2: specified; 3: auto; 4:non-address.
 	GetIpv6Type int32 `json:"getIpv6Type"`
+	// Prefix Delegation: 0=Disable, 1=Enable (Default)
 	PrefixEnable bool `json:"prefixEnable"`
 	// It is required when [prefixEnable] is true, which ranges from 48 ~ 64.
 	PrefixSize *int32 `json:"prefixSize,omitempty"`

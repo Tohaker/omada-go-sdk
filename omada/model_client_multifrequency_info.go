@@ -17,10 +17,12 @@ import (
 // checks if the ClientMultifrequencyInfo type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ClientMultifrequencyInfo{}
 
-// ClientMultifrequencyInfo (Wireless) Client multifrequency info list.
+// ClientMultifrequencyInfo struct for ClientMultifrequencyInfo
 type ClientMultifrequencyInfo struct {
 	// Real-time downlink rate (Byte/s).
 	Activity *int64 `json:"activity,omitempty"`
+	// (Wireless) Bandwidth should be a value as follows: 0: 20M, 1: 40M, 2: 80M, 3: 160M, 4: 240M, 5: 320M.
+	BandWidth *int32 `json:"bandWidth,omitempty"`
 	// (Wireless)  Actual channel.
 	Channel *int32 `json:"channel,omitempty"`
 	// Number of downstream packets.
@@ -35,7 +37,6 @@ type ClientMultifrequencyInfo struct {
 	RxRate *int64 `json:"rxRate,omitempty"`
 	// (Wireless) Signal strength percentage should be within the range of 0-100.
 	SignalLevel *int32 `json:"signalLevel,omitempty"`
-	SignalLevelAndRank *int32 `json:"signalLevelAndRank,omitempty"`
 	// (Wireless) Signal strength level should be within the range of 0-5.
 	SignalRank *int32 `json:"signalRank,omitempty"`
 	// (Wireless) Signal Noise Ratio.
@@ -46,8 +47,12 @@ type ClientMultifrequencyInfo struct {
 	TrafficUp *int64 `json:"trafficUp,omitempty"`
 	// (Wireless) Downlink negotiation rate (Kbit/s).
 	TxRate *int64 `json:"txRate,omitempty"`
+	// (Wireless) Downlink retry packets number.
+	TxRetries *int64 `json:"txRetries,omitempty"`
 	// Number of upstream packets.
 	UpPacket *int64 `json:"upPacket,omitempty"`
+	// Real-time uplink rate (Byte/s).
+	UploadActivity *int64 `json:"uploadActivity,omitempty"`
 	// Wi-Fi mode should be a value as follows: 0: 11a; 1: 11b; 2: 11g; 3: 11na; 4: 11ng; 5: 11ac; 6: 11axa; 7: 11axg.
 	WifiMode *int32 `json:"wifiMode,omitempty"`
 }
@@ -99,6 +104,38 @@ func (o *ClientMultifrequencyInfo) HasActivity() bool {
 // SetActivity gets a reference to the given int64 and assigns it to the Activity field.
 func (o *ClientMultifrequencyInfo) SetActivity(v int64) {
 	o.Activity = &v
+}
+
+// GetBandWidth returns the BandWidth field value if set, zero value otherwise.
+func (o *ClientMultifrequencyInfo) GetBandWidth() int32 {
+	if o == nil || IsNil(o.BandWidth) {
+		var ret int32
+		return ret
+	}
+	return *o.BandWidth
+}
+
+// GetBandWidthOk returns a tuple with the BandWidth field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ClientMultifrequencyInfo) GetBandWidthOk() (*int32, bool) {
+	if o == nil || IsNil(o.BandWidth) {
+		return nil, false
+	}
+	return o.BandWidth, true
+}
+
+// HasBandWidth returns a boolean if a field has been set.
+func (o *ClientMultifrequencyInfo) HasBandWidth() bool {
+	if o != nil && !IsNil(o.BandWidth) {
+		return true
+	}
+
+	return false
+}
+
+// SetBandWidth gets a reference to the given int32 and assigns it to the BandWidth field.
+func (o *ClientMultifrequencyInfo) SetBandWidth(v int32) {
+	o.BandWidth = &v
 }
 
 // GetChannel returns the Channel field value if set, zero value otherwise.
@@ -325,38 +362,6 @@ func (o *ClientMultifrequencyInfo) SetSignalLevel(v int32) {
 	o.SignalLevel = &v
 }
 
-// GetSignalLevelAndRank returns the SignalLevelAndRank field value if set, zero value otherwise.
-func (o *ClientMultifrequencyInfo) GetSignalLevelAndRank() int32 {
-	if o == nil || IsNil(o.SignalLevelAndRank) {
-		var ret int32
-		return ret
-	}
-	return *o.SignalLevelAndRank
-}
-
-// GetSignalLevelAndRankOk returns a tuple with the SignalLevelAndRank field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ClientMultifrequencyInfo) GetSignalLevelAndRankOk() (*int32, bool) {
-	if o == nil || IsNil(o.SignalLevelAndRank) {
-		return nil, false
-	}
-	return o.SignalLevelAndRank, true
-}
-
-// HasSignalLevelAndRank returns a boolean if a field has been set.
-func (o *ClientMultifrequencyInfo) HasSignalLevelAndRank() bool {
-	if o != nil && !IsNil(o.SignalLevelAndRank) {
-		return true
-	}
-
-	return false
-}
-
-// SetSignalLevelAndRank gets a reference to the given int32 and assigns it to the SignalLevelAndRank field.
-func (o *ClientMultifrequencyInfo) SetSignalLevelAndRank(v int32) {
-	o.SignalLevelAndRank = &v
-}
-
 // GetSignalRank returns the SignalRank field value if set, zero value otherwise.
 func (o *ClientMultifrequencyInfo) GetSignalRank() int32 {
 	if o == nil || IsNil(o.SignalRank) {
@@ -517,6 +522,38 @@ func (o *ClientMultifrequencyInfo) SetTxRate(v int64) {
 	o.TxRate = &v
 }
 
+// GetTxRetries returns the TxRetries field value if set, zero value otherwise.
+func (o *ClientMultifrequencyInfo) GetTxRetries() int64 {
+	if o == nil || IsNil(o.TxRetries) {
+		var ret int64
+		return ret
+	}
+	return *o.TxRetries
+}
+
+// GetTxRetriesOk returns a tuple with the TxRetries field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ClientMultifrequencyInfo) GetTxRetriesOk() (*int64, bool) {
+	if o == nil || IsNil(o.TxRetries) {
+		return nil, false
+	}
+	return o.TxRetries, true
+}
+
+// HasTxRetries returns a boolean if a field has been set.
+func (o *ClientMultifrequencyInfo) HasTxRetries() bool {
+	if o != nil && !IsNil(o.TxRetries) {
+		return true
+	}
+
+	return false
+}
+
+// SetTxRetries gets a reference to the given int64 and assigns it to the TxRetries field.
+func (o *ClientMultifrequencyInfo) SetTxRetries(v int64) {
+	o.TxRetries = &v
+}
+
 // GetUpPacket returns the UpPacket field value if set, zero value otherwise.
 func (o *ClientMultifrequencyInfo) GetUpPacket() int64 {
 	if o == nil || IsNil(o.UpPacket) {
@@ -547,6 +584,38 @@ func (o *ClientMultifrequencyInfo) HasUpPacket() bool {
 // SetUpPacket gets a reference to the given int64 and assigns it to the UpPacket field.
 func (o *ClientMultifrequencyInfo) SetUpPacket(v int64) {
 	o.UpPacket = &v
+}
+
+// GetUploadActivity returns the UploadActivity field value if set, zero value otherwise.
+func (o *ClientMultifrequencyInfo) GetUploadActivity() int64 {
+	if o == nil || IsNil(o.UploadActivity) {
+		var ret int64
+		return ret
+	}
+	return *o.UploadActivity
+}
+
+// GetUploadActivityOk returns a tuple with the UploadActivity field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ClientMultifrequencyInfo) GetUploadActivityOk() (*int64, bool) {
+	if o == nil || IsNil(o.UploadActivity) {
+		return nil, false
+	}
+	return o.UploadActivity, true
+}
+
+// HasUploadActivity returns a boolean if a field has been set.
+func (o *ClientMultifrequencyInfo) HasUploadActivity() bool {
+	if o != nil && !IsNil(o.UploadActivity) {
+		return true
+	}
+
+	return false
+}
+
+// SetUploadActivity gets a reference to the given int64 and assigns it to the UploadActivity field.
+func (o *ClientMultifrequencyInfo) SetUploadActivity(v int64) {
+	o.UploadActivity = &v
 }
 
 // GetWifiMode returns the WifiMode field value if set, zero value otherwise.
@@ -594,6 +663,9 @@ func (o ClientMultifrequencyInfo) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Activity) {
 		toSerialize["activity"] = o.Activity
 	}
+	if !IsNil(o.BandWidth) {
+		toSerialize["bandWidth"] = o.BandWidth
+	}
 	if !IsNil(o.Channel) {
 		toSerialize["channel"] = o.Channel
 	}
@@ -615,9 +687,6 @@ func (o ClientMultifrequencyInfo) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.SignalLevel) {
 		toSerialize["signalLevel"] = o.SignalLevel
 	}
-	if !IsNil(o.SignalLevelAndRank) {
-		toSerialize["signalLevelAndRank"] = o.SignalLevelAndRank
-	}
 	if !IsNil(o.SignalRank) {
 		toSerialize["signalRank"] = o.SignalRank
 	}
@@ -633,8 +702,14 @@ func (o ClientMultifrequencyInfo) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.TxRate) {
 		toSerialize["txRate"] = o.TxRate
 	}
+	if !IsNil(o.TxRetries) {
+		toSerialize["txRetries"] = o.TxRetries
+	}
 	if !IsNil(o.UpPacket) {
 		toSerialize["upPacket"] = o.UpPacket
+	}
+	if !IsNil(o.UploadActivity) {
+		toSerialize["uploadActivity"] = o.UploadActivity
 	}
 	if !IsNil(o.WifiMode) {
 		toSerialize["wifiMode"] = o.WifiMode

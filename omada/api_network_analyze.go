@@ -25,7 +25,7 @@ type NetworkAnalyzeAPI interface {
 	/*
 	DownloadCaptureFile Download package capture file
 
-	Download package capture file.<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Download package capture file. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -43,24 +43,44 @@ type NetworkAnalyzeAPI interface {
 	/*
 	GetAllCaptureDevices Get devices that can capture packages
 
-	Get the grid of devices that can capture packages.<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Get the grid of devices that can capture packages.<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param deviceType Device type, and should be a value in [ap, switch, gateway].
 	@return NetworkAnalyzeAPIGetAllCaptureDevicesRequest
+
+	Deprecated
 	*/
 	GetAllCaptureDevices(ctx context.Context, omadacId string, siteId string, deviceType string) NetworkAnalyzeAPIGetAllCaptureDevicesRequest
 
 	// GetAllCaptureDevicesExecute executes the request
 	//  @return OperationResponseGridVODeviceCaptureInfo
+	// Deprecated
 	GetAllCaptureDevicesExecute(r NetworkAnalyzeAPIGetAllCaptureDevicesRequest) (*OperationResponseGridVODeviceCaptureInfo, *http.Response, error)
+
+	/*
+	GetCaptureDevices Get devices that can capture packages
+
+	Get the grid of devices that can capture packages.<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param deviceType Device type, and should be a value in [ap, switch, gateway].
+	@return NetworkAnalyzeAPIGetCaptureDevicesRequest
+	*/
+	GetCaptureDevices(ctx context.Context, omadacId string, siteId string, deviceType string) NetworkAnalyzeAPIGetCaptureDevicesRequest
+
+	// GetCaptureDevicesExecute executes the request
+	//  @return OperationResponseGridVODeviceCaptureInfo
+	GetCaptureDevicesExecute(r NetworkAnalyzeAPIGetCaptureDevicesRequest) (*OperationResponseGridVODeviceCaptureInfo, *http.Response, error)
 
 	/*
 	GetDeviceInterfaces Get device interfaces
 
-	Get device interfaces.<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Get device interfaces.<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -78,23 +98,42 @@ type NetworkAnalyzeAPI interface {
 	/*
 	GetLastCaptureDevice Get last capture device
 
-	Get last capture device.<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Get last capture device.<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return NetworkAnalyzeAPIGetLastCaptureDeviceRequest
+
+	Deprecated
 	*/
 	GetLastCaptureDevice(ctx context.Context, omadacId string, siteId string) NetworkAnalyzeAPIGetLastCaptureDeviceRequest
 
 	// GetLastCaptureDeviceExecute executes the request
 	//  @return OperationResponseDeviceInterfaces
+	// Deprecated
 	GetLastCaptureDeviceExecute(r NetworkAnalyzeAPIGetLastCaptureDeviceRequest) (*OperationResponseDeviceInterfaces, *http.Response, error)
+
+	/*
+	GetLastCaptureDeviceInfo Get last capture device
+
+	Get last capture device.<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return NetworkAnalyzeAPIGetLastCaptureDeviceInfoRequest
+	*/
+	GetLastCaptureDeviceInfo(ctx context.Context, omadacId string, siteId string) NetworkAnalyzeAPIGetLastCaptureDeviceInfoRequest
+
+	// GetLastCaptureDeviceInfoExecute executes the request
+	//  @return OperationResponseDeviceCaptureInfo
+	GetLastCaptureDeviceInfoExecute(r NetworkAnalyzeAPIGetLastCaptureDeviceInfoRequest) (*OperationResponseDeviceCaptureInfo, *http.Response, error)
 
 	/*
 	QueryPackageCaptureStatus Query package capture status
 
-	Query package capture status.<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Query package capture status.<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -113,7 +152,7 @@ type NetworkAnalyzeAPI interface {
 	/*
 	StartPackageCapture Start package capturing
 
-	Start package capturing.<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Start package capturing.<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -131,7 +170,7 @@ type NetworkAnalyzeAPI interface {
 	/*
 	StopPackageCapture Stop package capturing
 
-	Stop package capturing.<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Stop package capturing.<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -172,7 +211,7 @@ func (r NetworkAnalyzeAPIDownloadCaptureFileRequest) Execute() (*OperationRespon
 /*
 DownloadCaptureFile Download package capture file
 
-Download package capture file.<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Download package capture file. Returns the file stream on success (without errorCode/msg), or a JSON body with errorCode and msg if the request fails before the file is sent.<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -300,13 +339,13 @@ type NetworkAnalyzeAPIGetAllCaptureDevicesRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r NetworkAnalyzeAPIGetAllCaptureDevicesRequest) Page(page int32) NetworkAnalyzeAPIGetAllCaptureDevicesRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r NetworkAnalyzeAPIGetAllCaptureDevicesRequest) PageSize(pageSize int32) NetworkAnalyzeAPIGetAllCaptureDevicesRequest {
 	r.pageSize = &pageSize
 	return r
@@ -319,13 +358,15 @@ func (r NetworkAnalyzeAPIGetAllCaptureDevicesRequest) Execute() (*OperationRespo
 /*
 GetAllCaptureDevices Get devices that can capture packages
 
-Get the grid of devices that can capture packages.<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Get the grid of devices that can capture packages.<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param deviceType Device type, and should be a value in [ap, switch, gateway].
  @return NetworkAnalyzeAPIGetAllCaptureDevicesRequest
+
+Deprecated
 */
 func (a *NetworkAnalyzeAPIService) GetAllCaptureDevices(ctx context.Context, omadacId string, siteId string, deviceType string) NetworkAnalyzeAPIGetAllCaptureDevicesRequest {
 	return NetworkAnalyzeAPIGetAllCaptureDevicesRequest{
@@ -339,6 +380,7 @@ func (a *NetworkAnalyzeAPIService) GetAllCaptureDevices(ctx context.Context, oma
 
 // Execute executes the request
 //  @return OperationResponseGridVODeviceCaptureInfo
+// Deprecated
 func (a *NetworkAnalyzeAPIService) GetAllCaptureDevicesExecute(r NetworkAnalyzeAPIGetAllCaptureDevicesRequest) (*OperationResponseGridVODeviceCaptureInfo, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -360,15 +402,174 @@ func (a *NetworkAnalyzeAPIService) GetAllCaptureDevicesExecute(r NetworkAnalyzeA
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
+
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
 	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
 	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type NetworkAnalyzeAPIGetCaptureDevicesRequest struct {
+	ctx context.Context
+	ApiService NetworkAnalyzeAPI
+	omadacId string
+	siteId string
+	deviceType string
+	page *int32
+	pageSize *int32
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r NetworkAnalyzeAPIGetCaptureDevicesRequest) Page(page int32) NetworkAnalyzeAPIGetCaptureDevicesRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
+func (r NetworkAnalyzeAPIGetCaptureDevicesRequest) PageSize(pageSize int32) NetworkAnalyzeAPIGetCaptureDevicesRequest {
+	r.pageSize = &pageSize
+	return r
+}
+
+func (r NetworkAnalyzeAPIGetCaptureDevicesRequest) Execute() (*OperationResponseGridVODeviceCaptureInfo, *http.Response, error) {
+	return r.ApiService.GetCaptureDevicesExecute(r)
+}
+
+/*
+GetCaptureDevices Get devices that can capture packages
+
+Get the grid of devices that can capture packages.<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param deviceType Device type, and should be a value in [ap, switch, gateway].
+ @return NetworkAnalyzeAPIGetCaptureDevicesRequest
+*/
+func (a *NetworkAnalyzeAPIService) GetCaptureDevices(ctx context.Context, omadacId string, siteId string, deviceType string) NetworkAnalyzeAPIGetCaptureDevicesRequest {
+	return NetworkAnalyzeAPIGetCaptureDevicesRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		deviceType: deviceType,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseGridVODeviceCaptureInfo
+func (a *NetworkAnalyzeAPIService) GetCaptureDevicesExecute(r NetworkAnalyzeAPIGetCaptureDevicesRequest) (*OperationResponseGridVODeviceCaptureInfo, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseGridVODeviceCaptureInfo
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "NetworkAnalyzeAPIService.GetCaptureDevices")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/capture/devices/device-type/{deviceType}"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"deviceType"+"}", url.PathEscape(parameterValueToString(r.deviceType, "deviceType")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -453,7 +654,7 @@ func (r NetworkAnalyzeAPIGetDeviceInterfacesRequest) Execute() (*OperationRespon
 /*
 GetDeviceInterfaces Get device interfaces
 
-Get device interfaces.<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Get device interfaces.<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -580,12 +781,14 @@ func (r NetworkAnalyzeAPIGetLastCaptureDeviceRequest) Execute() (*OperationRespo
 /*
 GetLastCaptureDevice Get last capture device
 
-Get last capture device.<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Get last capture device.<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return NetworkAnalyzeAPIGetLastCaptureDeviceRequest
+
+Deprecated
 */
 func (a *NetworkAnalyzeAPIService) GetLastCaptureDevice(ctx context.Context, omadacId string, siteId string) NetworkAnalyzeAPIGetLastCaptureDeviceRequest {
 	return NetworkAnalyzeAPIGetLastCaptureDeviceRequest{
@@ -598,6 +801,7 @@ func (a *NetworkAnalyzeAPIService) GetLastCaptureDevice(ctx context.Context, oma
 
 // Execute executes the request
 //  @return OperationResponseDeviceInterfaces
+// Deprecated
 func (a *NetworkAnalyzeAPIService) GetLastCaptureDeviceExecute(r NetworkAnalyzeAPIGetLastCaptureDeviceRequest) (*OperationResponseDeviceInterfaces, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -612,6 +816,127 @@ func (a *NetworkAnalyzeAPIService) GetLastCaptureDeviceExecute(r NetworkAnalyzeA
 	}
 
 	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/capture/lastDevice"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type NetworkAnalyzeAPIGetLastCaptureDeviceInfoRequest struct {
+	ctx context.Context
+	ApiService NetworkAnalyzeAPI
+	omadacId string
+	siteId string
+}
+
+func (r NetworkAnalyzeAPIGetLastCaptureDeviceInfoRequest) Execute() (*OperationResponseDeviceCaptureInfo, *http.Response, error) {
+	return r.ApiService.GetLastCaptureDeviceInfoExecute(r)
+}
+
+/*
+GetLastCaptureDeviceInfo Get last capture device
+
+Get last capture device.<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return NetworkAnalyzeAPIGetLastCaptureDeviceInfoRequest
+*/
+func (a *NetworkAnalyzeAPIService) GetLastCaptureDeviceInfo(ctx context.Context, omadacId string, siteId string) NetworkAnalyzeAPIGetLastCaptureDeviceInfoRequest {
+	return NetworkAnalyzeAPIGetLastCaptureDeviceInfoRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseDeviceCaptureInfo
+func (a *NetworkAnalyzeAPIService) GetLastCaptureDeviceInfoExecute(r NetworkAnalyzeAPIGetLastCaptureDeviceInfoRequest) (*OperationResponseDeviceCaptureInfo, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseDeviceCaptureInfo
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "NetworkAnalyzeAPIService.GetLastCaptureDeviceInfo")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/capture/last-device"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 
@@ -704,7 +1029,7 @@ func (r NetworkAnalyzeAPIQueryPackageCaptureStatusRequest) Execute() (*Operation
 /*
 QueryPackageCaptureStatus Query package capture status
 
-Query package capture status.<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Query package capture status.<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -842,7 +1167,7 @@ func (r NetworkAnalyzeAPIStartPackageCaptureRequest) Execute() (*OperationRespon
 /*
 StartPackageCapture Start package capturing
 
-Start package capturing.<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Start package capturing.<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -976,7 +1301,7 @@ func (r NetworkAnalyzeAPIStopPackageCaptureRequest) Execute() (*OperationRespons
 /*
 StopPackageCapture Stop package capturing
 
-Stop package capturing.<br/><br/>The interface requires one of the permissions: <br/>Site Tools Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Stop package capturing.<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID

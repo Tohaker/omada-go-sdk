@@ -17,7 +17,7 @@ import (
 // checks if the ApRssiThresholdOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ApRssiThresholdOpenApiVO{}
 
-// ApRssiThresholdOpenApiVO Rssi Threshold setting of 6 GHz.
+// ApRssiThresholdOpenApiVO struct for ApRssiThresholdOpenApiVO
 type ApRssiThresholdOpenApiVO struct {
 	// Rssi Threshold enabled or not.
 	RssiEnable *bool `json:"rssiEnable,omitempty"`

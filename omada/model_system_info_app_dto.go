@@ -41,7 +41,7 @@ type SystemInfoAppDTO struct {
 	JumboFrameStatus *int32 `json:"jumboFrameStatus,omitempty"`
 	// Mac address
 	Mac *string `json:"mac,omitempty"`
-	// Uptime, unit (s).
+	// Uptime, unit (s). Unit: second.
 	RunningTime *int64 `json:"runningTime,omitempty"`
 	// SerialNumber of ONU should contain 12, 13, or 16 characters, in the format <XXXXXXXXXXXX> ,<XXXX-XXXXXXXX>,<XXXXXXXXXXXXXXXX>
 	SerialNumber *string `json:"serialNumber,omitempty"`

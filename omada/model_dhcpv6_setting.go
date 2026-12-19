@@ -17,7 +17,7 @@ import (
 // checks if the Dhcpv6Setting type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &Dhcpv6Setting{}
 
-// Dhcpv6Setting Dhcpv6 Setting
+// Dhcpv6Setting struct for Dhcpv6Setting
 type Dhcpv6Setting struct {
 	// DHCP Name Server, should be a value as follows: 0: \"auto\"; 1: \"manual\"
 	Dnsv6 *int32 `json:"dnsv6,omitempty"`

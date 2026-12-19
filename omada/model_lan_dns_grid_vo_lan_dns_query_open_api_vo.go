@@ -23,6 +23,7 @@ type LanDnsGridVOLanDnsQueryOpenApiVO struct {
 	CurrentPage *int32 `json:"currentPage,omitempty"`
 	// Number of entries per page.
 	CurrentSize *int32 `json:"currentSize,omitempty"`
+	// Items on the current page.
 	Data []LanDnsQueryOpenApiVO `json:"data,omitempty"`
 	// Whether the current gateway support custom TTL config.
 	SupportTtl *bool `json:"supportTtl,omitempty"`

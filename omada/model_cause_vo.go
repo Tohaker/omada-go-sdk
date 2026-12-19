@@ -17,13 +17,13 @@ import (
 // checks if the CauseVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &CauseVO{}
 
-// CauseVO Root causes and advices for this anomaly.
+// CauseVO struct for CauseVO
 type CauseVO struct {
-	// Advices for this root cause. Key is advice code, value is advice detail.
+	// Advices for this root cause. The map key is the advice code, and the map value is the advice detail.
 	Advices *map[string]AnomalyAdviceVO `json:"advices,omitempty"`
 	// Root cause code.
 	CauseCode *string `json:"causeCode,omitempty"`
-	// Title parameter map for rendering the root cause title template.
+	// Title parameters for rendering the root cause title template. The map key is the parameter name, and the map value is the parameter value.
 	CauseTitleParams *map[string]string `json:"causeTitleParams,omitempty"`
 }
 

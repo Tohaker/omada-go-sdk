@@ -8,9 +8,9 @@ Name | Type | Description | Notes
 **DscpForSip** | Pointer to **int32** | The dscp For Sip of telephone number. | [optional] 
 **DtmfRelaySetting** | Pointer to **int32** | The dtmf relay setting of telephone number. | [optional] 
 **EndWithNumberSign** | Pointer to **bool** | Whether the telephone number setting end with number sign. | [optional] 
-**ExpirationTime** | Pointer to **int32** | The expiration time of telephone number. | [optional] 
+**ExpirationTime** | Pointer to **int32** | The expiration time of telephone number. Unit: second. | [optional] 
 **Locale** | Pointer to **int32** | The country code of telephone number. | [optional] 
-**RetryInterval** | Pointer to **int32** | The retry interval of telephone number. | [optional] 
+**RetryInterval** | Pointer to **int32** | The retry interval of telephone number. Unit: second. | [optional] 
 **T38Support** | Pointer to **bool** | Whether to enable t38 Support. | [optional] 
 
 ## Methods

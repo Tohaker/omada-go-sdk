@@ -20,7 +20,7 @@ var _ MappedNullable = &CreateFailedDeviceUpgradePlan{}
 // CreateFailedDeviceUpgradePlan struct for CreateFailedDeviceUpgradePlan
 type CreateFailedDeviceUpgradePlan struct {
 	// Upgrade ID list
-	UpgradeIdList []string `json:"upgradeIdList,omitempty"`
+	UpgradeIds []string `json:"upgradeIds,omitempty"`
 }
 
 // NewCreateFailedDeviceUpgradePlan instantiates a new CreateFailedDeviceUpgradePlan object
@@ -40,36 +40,36 @@ func NewCreateFailedDeviceUpgradePlanWithDefaults() *CreateFailedDeviceUpgradePl
 	return &this
 }
 
-// GetUpgradeIdList returns the UpgradeIdList field value if set, zero value otherwise.
-func (o *CreateFailedDeviceUpgradePlan) GetUpgradeIdList() []string {
-	if o == nil || IsNil(o.UpgradeIdList) {
+// GetUpgradeIds returns the UpgradeIds field value if set, zero value otherwise.
+func (o *CreateFailedDeviceUpgradePlan) GetUpgradeIds() []string {
+	if o == nil || IsNil(o.UpgradeIds) {
 		var ret []string
 		return ret
 	}
-	return o.UpgradeIdList
+	return o.UpgradeIds
 }
 
-// GetUpgradeIdListOk returns a tuple with the UpgradeIdList field value if set, nil otherwise
+// GetUpgradeIdsOk returns a tuple with the UpgradeIds field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *CreateFailedDeviceUpgradePlan) GetUpgradeIdListOk() ([]string, bool) {
-	if o == nil || IsNil(o.UpgradeIdList) {
+func (o *CreateFailedDeviceUpgradePlan) GetUpgradeIdsOk() ([]string, bool) {
+	if o == nil || IsNil(o.UpgradeIds) {
 		return nil, false
 	}
-	return o.UpgradeIdList, true
+	return o.UpgradeIds, true
 }
 
-// HasUpgradeIdList returns a boolean if a field has been set.
-func (o *CreateFailedDeviceUpgradePlan) HasUpgradeIdList() bool {
-	if o != nil && !IsNil(o.UpgradeIdList) {
+// HasUpgradeIds returns a boolean if a field has been set.
+func (o *CreateFailedDeviceUpgradePlan) HasUpgradeIds() bool {
+	if o != nil && !IsNil(o.UpgradeIds) {
 		return true
 	}
 
 	return false
 }
 
-// SetUpgradeIdList gets a reference to the given []string and assigns it to the UpgradeIdList field.
-func (o *CreateFailedDeviceUpgradePlan) SetUpgradeIdList(v []string) {
-	o.UpgradeIdList = v
+// SetUpgradeIds gets a reference to the given []string and assigns it to the UpgradeIds field.
+func (o *CreateFailedDeviceUpgradePlan) SetUpgradeIds(v []string) {
+	o.UpgradeIds = v
 }
 
 func (o CreateFailedDeviceUpgradePlan) MarshalJSON() ([]byte, error) {
@@ -82,8 +82,8 @@ func (o CreateFailedDeviceUpgradePlan) MarshalJSON() ([]byte, error) {
 
 func (o CreateFailedDeviceUpgradePlan) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.UpgradeIdList) {
-		toSerialize["upgradeIdList"] = o.UpgradeIdList
+	if !IsNil(o.UpgradeIds) {
+		toSerialize["upgradeIds"] = o.UpgradeIds
 	}
 	return toSerialize, nil
 }

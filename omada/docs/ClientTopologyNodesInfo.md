@@ -5,8 +5,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Client** | Pointer to **bool** |  | [optional] 
-**ClientNode** | Pointer to [**ClientNodeInfo**](ClientNodeInfo.md) |  | [optional] 
-**DeviceNode** | Pointer to [**DeviceNodeInfo**](DeviceNodeInfo.md) |  | [optional] 
+**ClientNode** | Pointer to [**ClientNodeInfo**](ClientNodeInfo.md) | Client node info. | [optional] 
+**DeviceNode** | Pointer to [**DeviceNodeInfo**](DeviceNodeInfo.md) | Device Node info. | [optional] 
 **NodeType** | Pointer to **int32** | Node type, 0: device; 1: client. | [optional] 
 
 ## Methods

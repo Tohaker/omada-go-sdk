@@ -22,50 +22,6 @@ func Test_omada_DeviceAPIService(t *testing.T) {
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
 
-	t.Run("Test DeviceAPIService ActiveDevice", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var omadacId string
-		var siteId string
-
-		resp, httpRes, err := apiClient.DeviceAPI.ActiveDevice(context.Background(), omadacId, siteId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test DeviceAPIService ActiveDeviceBySn", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var omadacId string
-		var siteId string
-
-		resp, httpRes, err := apiClient.DeviceAPI.ActiveDeviceBySn(context.Background(), omadacId, siteId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test DeviceAPIService ActiveDeviceWithMultiSite", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var omadacId string
-
-		resp, httpRes, err := apiClient.DeviceAPI.ActiveDeviceWithMultiSite(context.Background(), omadacId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
 	t.Run("Test DeviceAPIService AddDevices", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -96,6 +52,21 @@ func Test_omada_DeviceAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test DeviceAPIService AddDevicesByDeviceKeyNew", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.DeviceAPI.AddDevicesByDeviceKeyNew(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test DeviceAPIService AddDevicesBySn", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -118,22 +89,6 @@ func Test_omada_DeviceAPIService(t *testing.T) {
 		var omadacId string
 
 		resp, httpRes, err := apiClient.DeviceAPI.AddDevicesBySnWithMultiSite(context.Background(), omadacId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test DeviceAPIService AddDevicesForMsp", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var mspId string
-		var customerId string
-		var siteId string
-
-		resp, httpRes, err := apiClient.DeviceAPI.AddDevicesForMsp(context.Background(), mspId, customerId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -180,6 +135,66 @@ func Test_omada_DeviceAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.DeviceAPI.BatchAdopt(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test DeviceAPIService BatchDownloadDeviceInfo", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.DeviceAPI.BatchDownloadDeviceInfo(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test DeviceAPIService BatchForgetDevice", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.DeviceAPI.BatchForgetDevice(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test DeviceAPIService BatchMoveSite", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.DeviceAPI.BatchMoveSite(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test DeviceAPIService BatchOnlineUpgrade", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.DeviceAPI.BatchOnlineUpgrade(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -266,6 +281,22 @@ func Test_omada_DeviceAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test DeviceAPIService CreateRetry", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var deviceMac string
+
+		resp, httpRes, err := apiClient.DeviceAPI.CreateRetry(context.Background(), omadacId, siteId, deviceMac).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test DeviceAPIService DeleteReplaceRecord", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -297,6 +328,22 @@ func Test_omada_DeviceAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test DeviceAPIService DeleteTagByPathVar", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var tagId string
+
+		resp, httpRes, err := apiClient.DeviceAPI.DeleteTagByPathVar(context.Background(), omadacId, siteId, tagId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test DeviceAPIService DownloadDeviceInfo", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -307,6 +354,23 @@ func Test_omada_DeviceAPIService(t *testing.T) {
 		var type_ string
 
 		resp, httpRes, err := apiClient.DeviceAPI.DownloadDeviceInfo(context.Background(), omadacId, siteId, deviceMac, type_).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test DeviceAPIService DownloadDeviceInfoNew", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var deviceMac string
+		var type_ string
+
+		resp, httpRes, err := apiClient.DeviceAPI.DownloadDeviceInfoNew(context.Background(), omadacId, siteId, deviceMac, type_).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -358,22 +422,6 @@ func Test_omada_DeviceAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test DeviceAPIService ExportMspAddFailDevices", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var mspId string
-		var customerId string
-		var operateId string
-
-		resp, httpRes, err := apiClient.DeviceAPI.ExportMspAddFailDevices(context.Background(), mspId, customerId, operateId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
 	t.Run("Test DeviceAPIService ExportPreConfigDevices", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -396,6 +444,35 @@ func Test_omada_DeviceAPIService(t *testing.T) {
 		var omadacId string
 
 		resp, httpRes, err := apiClient.DeviceAPI.ExportPreConfigDevicesGlobal(context.Background(), omadacId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test DeviceAPIService ExportPreConfigDevicesGlobalNew", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+
+		resp, httpRes, err := apiClient.DeviceAPI.ExportPreConfigDevicesGlobalNew(context.Background(), omadacId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test DeviceAPIService ExportPreConfigDevicesNew", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.DeviceAPI.ExportPreConfigDevicesNew(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -450,23 +527,6 @@ func Test_omada_DeviceAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test DeviceAPIService ForgetDeviceForMsp", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var mspId string
-		var customerId string
-		var siteId string
-		var deviceMac string
-
-		resp, httpRes, err := apiClient.DeviceAPI.ForgetDeviceForMsp(context.Background(), mspId, customerId, siteId, deviceMac).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
 	t.Run("Test DeviceAPIService GetAddDevicesStatus", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -498,6 +558,37 @@ func Test_omada_DeviceAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test DeviceAPIService GetAddDevicesStatusMultiSiteNew", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var operateId string
+
+		resp, httpRes, err := apiClient.DeviceAPI.GetAddDevicesStatusMultiSiteNew(context.Background(), omadacId, operateId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test DeviceAPIService GetAddDevicesStatusNew", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var operateId string
+
+		resp, httpRes, err := apiClient.DeviceAPI.GetAddDevicesStatusNew(context.Background(), omadacId, siteId, operateId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test DeviceAPIService GetAdoptAbleDevicesForGlobalBatchAdopt", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -512,20 +603,6 @@ func Test_omada_DeviceAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test DeviceAPIService GetAdoptAbleDevicesForMspBatchAdopt", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var mspId string
-
-		resp, httpRes, err := apiClient.DeviceAPI.GetAdoptAbleDevicesForMspBatchAdopt(context.Background(), mspId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
 	t.Run("Test DeviceAPIService GetAdoptTip", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -533,6 +610,20 @@ func Test_omada_DeviceAPIService(t *testing.T) {
 		var omadacId string
 
 		resp, httpRes, err := apiClient.DeviceAPI.GetAdoptTip(context.Background(), omadacId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test DeviceAPIService GetAdoptedDeviceNumForFilter", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+
+		resp, httpRes, err := apiClient.DeviceAPI.GetAdoptedDeviceNumForFilter(context.Background(), omadacId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -563,6 +654,36 @@ func Test_omada_DeviceAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.DeviceAPI.GetAutoSelectDevices(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test DeviceAPIService GetBatchDeviceAdoptIds", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.DeviceAPI.GetBatchDeviceAdoptIds(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test DeviceAPIService GetBatchDeviceAdoptResult", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.DeviceAPI.GetBatchDeviceAdoptResult(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -663,6 +784,37 @@ func Test_omada_DeviceAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test DeviceAPIService GetDownloadDeviceInfoStatus", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var downloadId string
+
+		resp, httpRes, err := apiClient.DeviceAPI.GetDownloadDeviceInfoStatus(context.Background(), omadacId, siteId, downloadId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test DeviceAPIService GetExport", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var operateId string
+
+		resp, httpRes, err := apiClient.DeviceAPI.GetExport(context.Background(), omadacId, operateId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test DeviceAPIService GetFirmwareInfo", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -688,6 +840,20 @@ func Test_omada_DeviceAPIService(t *testing.T) {
 		var forgetId string
 
 		resp, httpRes, err := apiClient.DeviceAPI.GetForgetProcess(context.Background(), omadacId, siteId, forgetId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test DeviceAPIService GetGlobalDeviceAdoptionStat", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+
+		resp, httpRes, err := apiClient.DeviceAPI.GetGlobalDeviceAdoptionStat(context.Background(), omadacId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -796,6 +962,36 @@ func Test_omada_DeviceAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test DeviceAPIService GetGridPendingDevicesBySiteWithVms", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.DeviceAPI.GetGridPendingDevicesBySiteWithVms(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test DeviceAPIService GetGridRebootScheduleDevicesBySite", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.DeviceAPI.GetGridRebootScheduleDevicesBySite(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test DeviceAPIService GetManuallyUpgradeRes", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -828,20 +1024,6 @@ func Test_omada_DeviceAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test DeviceAPIService GetMspAdoptTip", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var mspId string
-
-		resp, httpRes, err := apiClient.DeviceAPI.GetMspAdoptTip(context.Background(), mspId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
 	t.Run("Test DeviceAPIService GetOnlineTimeline", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -867,6 +1049,38 @@ func Test_omada_DeviceAPIService(t *testing.T) {
 		var deviceMac string
 
 		resp, httpRes, err := apiClient.DeviceAPI.GetOnlineUpgradeRes(context.Background(), omadacId, siteId, deviceMac).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test DeviceAPIService GetPendingDeviceForReplace", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var deviceMac string
+
+		resp, httpRes, err := apiClient.DeviceAPI.GetPendingDeviceForReplace(context.Background(), omadacId, siteId, deviceMac).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test DeviceAPIService GetReplaceRecord", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var deviceMac string
+
+		resp, httpRes, err := apiClient.DeviceAPI.GetReplaceRecord(context.Background(), omadacId, siteId, deviceMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -917,6 +1131,21 @@ func Test_omada_DeviceAPIService(t *testing.T) {
 		var moveSiteId string
 
 		resp, httpRes, err := apiClient.DeviceAPI.GetSingleMoveSiteProcess(context.Background(), omadacId, siteId, deviceMac, moveSiteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test DeviceAPIService GetSiteDeviceStatForFilter", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.DeviceAPI.GetSiteDeviceStatForFilter(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -993,6 +1222,21 @@ func Test_omada_DeviceAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.DeviceAPI.ManuallyUpgrade(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test DeviceAPIService ManuallyUpgradeNew", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.DeviceAPI.ManuallyUpgradeNew(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -1093,6 +1337,21 @@ func Test_omada_DeviceAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test DeviceAPIService OnlineCheckUpgradeNew", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.DeviceAPI.OnlineCheckUpgradeNew(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test DeviceAPIService OnlineRollingUpgrade", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -1116,6 +1375,36 @@ func Test_omada_DeviceAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.DeviceAPI.OnlineRollingUpgradeByQuery(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test DeviceAPIService OnlineRollingUpgradeByQueryNew", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.DeviceAPI.OnlineRollingUpgradeByQueryNew(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test DeviceAPIService OnlineRollingUpgradeNew", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.DeviceAPI.OnlineRollingUpgradeNew(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -1171,23 +1460,6 @@ func Test_omada_DeviceAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test DeviceAPIService RetryAddDeviceByMsp", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var mspId string
-		var customerId string
-		var siteId string
-		var deviceMac string
-
-		resp, httpRes, err := apiClient.DeviceAPI.RetryAddDeviceByMsp(context.Background(), mspId, customerId, siteId, deviceMac).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
 	t.Run("Test DeviceAPIService SearchGlobalDevice", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -1195,51 +1467,6 @@ func Test_omada_DeviceAPIService(t *testing.T) {
 		var omadacId string
 
 		resp, httpRes, err := apiClient.DeviceAPI.SearchGlobalDevice(context.Background(), omadacId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test DeviceAPIService UnbindActiveDeviceBySn", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var omadacId string
-		var siteId string
-
-		resp, httpRes, err := apiClient.DeviceAPI.UnbindActiveDeviceBySn(context.Background(), omadacId, siteId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test DeviceAPIService UnbindDevice", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var omadacId string
-		var siteId string
-
-		resp, httpRes, err := apiClient.DeviceAPI.UnbindDevice(context.Background(), omadacId, siteId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test DeviceAPIService UnbindDeviceBySn", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var omadacId string
-		var siteId string
-
-		resp, httpRes, err := apiClient.DeviceAPI.UnbindDeviceBySn(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -1262,6 +1489,21 @@ func Test_omada_DeviceAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test DeviceAPIService UpdateDeviceTagNew", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.DeviceAPI.UpdateDeviceTagNew(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test DeviceAPIService UploadUpgradeFile", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -1270,6 +1512,21 @@ func Test_omada_DeviceAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.DeviceAPI.UploadUpgradeFile(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test DeviceAPIService UploadUpgradeFileNew", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.DeviceAPI.UploadUpgradeFileNew(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

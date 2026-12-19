@@ -23,6 +23,7 @@ type LocalUserOpenApiVO struct {
 	ApplyToAllPortals *bool `json:"applyToAllPortals,omitempty"`
 	// MAC binding type should be a value as follows: 0: no binding; 1: static binding; 2: dynamic binding.
 	BindingType *int32 `json:"bindingType,omitempty"`
+	// Daily time limit setting, required when parameter [dailyLimitEnable] is true
 	DailyLimit *AuthTimeOpenApiVO `json:"dailyLimit,omitempty"`
 	// Whether to enable localuser daily time limit
 	DailyLimitEnable *bool `json:"dailyLimitEnable,omitempty"`
@@ -32,7 +33,7 @@ type LocalUserOpenApiVO struct {
 	DailyLimitMs *int64 `json:"dailyLimitMs,omitempty"`
 	// Local user enable status
 	Enable *bool `json:"enable,omitempty"`
-	// Expiration time, unit: ms
+	// Expiration time. unit: millisecond
 	ExpirationTime *int64 `json:"expirationTime,omitempty"`
 	// Local user ID
 	Id *string `json:"id,omitempty"`
@@ -51,7 +52,10 @@ type LocalUserOpenApiVO struct {
 	// Phone number should contain 1 to 20 characters.
 	Phone *string `json:"phone,omitempty"`
 	// Bound portal names.
+	PortalNames []string `json:"portalNames,omitempty"`
+	// Bound portal IDs.
 	Portals []string `json:"portals,omitempty"`
+	// Rate limit configuring.
 	RateLimit *RateLimitOpenApiVO `json:"rateLimit,omitempty"`
 	// Is there any remaining traffic.
 	TrafficLeft *bool `json:"trafficLeft,omitempty"`
@@ -598,6 +602,38 @@ func (o *LocalUserOpenApiVO) SetPhone(v string) {
 	o.Phone = &v
 }
 
+// GetPortalNames returns the PortalNames field value if set, zero value otherwise.
+func (o *LocalUserOpenApiVO) GetPortalNames() []string {
+	if o == nil || IsNil(o.PortalNames) {
+		var ret []string
+		return ret
+	}
+	return o.PortalNames
+}
+
+// GetPortalNamesOk returns a tuple with the PortalNames field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *LocalUserOpenApiVO) GetPortalNamesOk() ([]string, bool) {
+	if o == nil || IsNil(o.PortalNames) {
+		return nil, false
+	}
+	return o.PortalNames, true
+}
+
+// HasPortalNames returns a boolean if a field has been set.
+func (o *LocalUserOpenApiVO) HasPortalNames() bool {
+	if o != nil && !IsNil(o.PortalNames) {
+		return true
+	}
+
+	return false
+}
+
+// SetPortalNames gets a reference to the given []string and assigns it to the PortalNames field.
+func (o *LocalUserOpenApiVO) SetPortalNames(v []string) {
+	o.PortalNames = v
+}
+
 // GetPortals returns the Portals field value if set, zero value otherwise.
 func (o *LocalUserOpenApiVO) GetPortals() []string {
 	if o == nil || IsNil(o.Portals) {
@@ -943,6 +979,9 @@ func (o LocalUserOpenApiVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Phone) {
 		toSerialize["phone"] = o.Phone
+	}
+	if !IsNil(o.PortalNames) {
+		toSerialize["portalNames"] = o.PortalNames
 	}
 	if !IsNil(o.Portals) {
 		toSerialize["portals"] = o.Portals

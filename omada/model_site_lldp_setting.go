@@ -19,6 +19,7 @@ var _ MappedNullable = &SiteLldpSetting{}
 
 // SiteLldpSetting Site LLDP setting.
 type SiteLldpSetting struct {
+	// Site LLDP.
 	Lldp *SiteApLldpSettingVO `json:"lldp,omitempty"`
 }
 

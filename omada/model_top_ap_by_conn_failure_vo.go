@@ -17,7 +17,7 @@ import (
 // checks if the TopApByConnFailureVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &TopApByConnFailureVO{}
 
-// TopApByConnFailureVO Top AP by connection failure
+// TopApByConnFailureVO struct for TopApByConnFailureVO
 type TopApByConnFailureVO struct {
 	// Not supported by the firmware on some devices
 	NeedTip *bool `json:"needTip,omitempty"`

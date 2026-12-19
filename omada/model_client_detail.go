@@ -39,6 +39,7 @@ type ClientDetail struct {
 	Capabilities []string `json:"capabilities,omitempty"`
 	// (Wireless)  Actual channel.
 	Channel *int32 `json:"channel,omitempty"`
+	// Client lock to ap setting.
 	ClientLockToApSetting *ClientLockToApDetailSetting `json:"clientLockToApSetting,omitempty"`
 	// Whether client support NAT traversal
 	ClientSupportNatTraversal *bool `json:"clientSupportNatTraversal,omitempty"`
@@ -62,6 +63,8 @@ type ClientDetail struct {
 	Dot1xVlan *int32 `json:"dot1xVlan,omitempty"`
 	// Number of downstream packets.
 	DownPacket *int64 `json:"downPacket,omitempty"`
+	// (Wired) Duplex mode: 1:Half, 2:Full
+	Duplex *int32 `json:"duplex,omitempty"`
 	// (Wired, connectDevType=gateway)  Gateway MAC Address.
 	GatewayMac *string `json:"gatewayMac,omitempty"`
 	// (Wired, connectDevType=gateway)  Gateway name.
@@ -74,6 +77,7 @@ type ClientDetail struct {
 	Id *string `json:"id,omitempty"`
 	// IP Address.
 	Ip *string `json:"ip,omitempty"`
+	// Client IP setting.
 	IpSetting *ClientIpSetting `json:"ipSetting,omitempty"`
 	// IPv6 Address.
 	Ipv6List []string `json:"ipv6List,omitempty"`
@@ -81,6 +85,8 @@ type ClientDetail struct {
 	LagId *int32 `json:"lagId,omitempty"`
 	// Last found time, timestamp (ms).
 	LastSeen *int64 `json:"lastSeen,omitempty"`
+	// (Wired) Negotiated link speed: 1:10Mbps, 2:100Mbps, 3:1000Mbps, 4:2.5Gbps, 5:10Gbps
+	LinkSpeed *int32 `json:"linkSpeed,omitempty"`
 	// Whether locate function is enabled
 	LocateEnable *bool `json:"locateEnable,omitempty"`
 	// Client MAC Address.
@@ -103,6 +109,7 @@ type ClientDetail struct {
 	PowerSave *bool `json:"powerSave,omitempty"`
 	// (Wireless) Radio ID should be a value as follows: 0: 2.4GHz; 1: 5GHz-1; 2:5GHz-2; 3: 6GHz.
 	RadioId *int32 `json:"radioId,omitempty"`
+	// RateLimit setting.
 	RateLimit *RateLimitSettingOfClient `json:"rateLimit,omitempty"`
 	// (Wireless) Signal strength, unit: dBm.
 	Rssi *int32 `json:"rssi,omitempty"`
@@ -877,6 +884,38 @@ func (o *ClientDetail) SetDownPacket(v int64) {
 	o.DownPacket = &v
 }
 
+// GetDuplex returns the Duplex field value if set, zero value otherwise.
+func (o *ClientDetail) GetDuplex() int32 {
+	if o == nil || IsNil(o.Duplex) {
+		var ret int32
+		return ret
+	}
+	return *o.Duplex
+}
+
+// GetDuplexOk returns a tuple with the Duplex field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ClientDetail) GetDuplexOk() (*int32, bool) {
+	if o == nil || IsNil(o.Duplex) {
+		return nil, false
+	}
+	return o.Duplex, true
+}
+
+// HasDuplex returns a boolean if a field has been set.
+func (o *ClientDetail) HasDuplex() bool {
+	if o != nil && !IsNil(o.Duplex) {
+		return true
+	}
+
+	return false
+}
+
+// SetDuplex gets a reference to the given int32 and assigns it to the Duplex field.
+func (o *ClientDetail) SetDuplex(v int32) {
+	o.Duplex = &v
+}
+
 // GetGatewayMac returns the GatewayMac field value if set, zero value otherwise.
 func (o *ClientDetail) GetGatewayMac() string {
 	if o == nil || IsNil(o.GatewayMac) {
@@ -1195,6 +1234,38 @@ func (o *ClientDetail) HasLastSeen() bool {
 // SetLastSeen gets a reference to the given int64 and assigns it to the LastSeen field.
 func (o *ClientDetail) SetLastSeen(v int64) {
 	o.LastSeen = &v
+}
+
+// GetLinkSpeed returns the LinkSpeed field value if set, zero value otherwise.
+func (o *ClientDetail) GetLinkSpeed() int32 {
+	if o == nil || IsNil(o.LinkSpeed) {
+		var ret int32
+		return ret
+	}
+	return *o.LinkSpeed
+}
+
+// GetLinkSpeedOk returns a tuple with the LinkSpeed field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ClientDetail) GetLinkSpeedOk() (*int32, bool) {
+	if o == nil || IsNil(o.LinkSpeed) {
+		return nil, false
+	}
+	return o.LinkSpeed, true
+}
+
+// HasLinkSpeed returns a boolean if a field has been set.
+func (o *ClientDetail) HasLinkSpeed() bool {
+	if o != nil && !IsNil(o.LinkSpeed) {
+		return true
+	}
+
+	return false
+}
+
+// SetLinkSpeed gets a reference to the given int32 and assigns it to the LinkSpeed field.
+func (o *ClientDetail) SetLinkSpeed(v int32) {
+	o.LinkSpeed = &v
 }
 
 // GetLocateEnable returns the LocateEnable field value if set, zero value otherwise.
@@ -2457,6 +2528,9 @@ func (o ClientDetail) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.DownPacket) {
 		toSerialize["downPacket"] = o.DownPacket
 	}
+	if !IsNil(o.Duplex) {
+		toSerialize["duplex"] = o.Duplex
+	}
 	if !IsNil(o.GatewayMac) {
 		toSerialize["gatewayMac"] = o.GatewayMac
 	}
@@ -2486,6 +2560,9 @@ func (o ClientDetail) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.LastSeen) {
 		toSerialize["lastSeen"] = o.LastSeen
+	}
+	if !IsNil(o.LinkSpeed) {
+		toSerialize["linkSpeed"] = o.LinkSpeed
 	}
 	if !IsNil(o.LocateEnable) {
 		toSerialize["locateEnable"] = o.LocateEnable

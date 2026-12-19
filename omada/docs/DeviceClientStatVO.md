@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Clients** | Pointer to **int32** |  | [optional] 
-**Time** | Pointer to **int64** |  | [optional] 
+**Clients** | Pointer to **int32** | Number of clients on this device. The default value is 0. | [optional] 
+**Time** | Pointer to **int64** | Statistics timestamp. | [optional] 
 
 ## Methods
 

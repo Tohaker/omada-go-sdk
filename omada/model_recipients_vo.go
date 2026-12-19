@@ -17,7 +17,7 @@ import (
 // checks if the RecipientsVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &RecipientsVO{}
 
-// RecipientsVO Recipients of the incident notifiction
+// RecipientsVO struct for RecipientsVO
 type RecipientsVO struct {
 	// The email address of the recipient.
 	Email *string `json:"email,omitempty"`

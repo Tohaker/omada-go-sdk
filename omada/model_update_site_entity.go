@@ -23,6 +23,7 @@ var _ MappedNullable = &UpdateSiteEntity{}
 type UpdateSiteEntity struct {
 	// Address of the site
 	Address *string `json:"address,omitempty"`
+	// Daylight Saving Time config of the site
 	Dst *ModifyDstDTO `json:"dst,omitempty"`
 	// Latitude of the site should be within the range of -90 - 90.
 	Latitude *float64 `json:"latitude,omitempty"`
@@ -30,21 +31,21 @@ type UpdateSiteEntity struct {
 	Longitude *float64 `json:"longitude,omitempty"`
 	// Site name should contain 1 to 64 characters.
 	Name *string `json:"name,omitempty"`
-	// NTP server status of the site
+	// NTP server status of the site. true: enabled; false: disabled.
 	NtpEnable *bool `json:"ntpEnable,omitempty"`
 	// NTP server address; Up to 5 entries are allowed for the NTP server address list.
 	NtpServers []NtpServer `json:"ntpServers,omitempty"`
-	// Country/Region of the site; For the values of region, refer to the abbreviation of the ISO country code; For example, you need to input \"United States\" for the United States of America.
+	// Country/Region of the site; For the values of region, refer to the abbreviation of the ISO country code; For example, you need to input \"United States\" for the United States of America. Required.
 	Region string `json:"region"`
-	// For the values of the scenario of the site, refer to result of the interface for Get scenario list.
+	// For the values of the scenario of the site, refer to result of the interface for Get scenario list. Required.
 	Scenario string `json:"scenario"`
-	// Whether the site supports adopting Agile Series Switches
+	// Whether the site supports adopting Agile Series Switches. true: supported; false: not supported.
 	SupportES *bool `json:"supportES,omitempty"`
-	// Whether the site supports adopting Non-Agile Series Switches
+	// Whether the site supports adopting Non-Agile Series Switches. true: supported; false: not supported.
 	SupportL2 *bool `json:"supportL2,omitempty"`
 	// Site tag ID, Site tag ID can be created using \"Create new site tag\" interface, and site tag ID can be obtained from \"Get site tag list\" interface
 	TagIds []string `json:"tagIds,omitempty"`
-	// For the values of the timezone of the site, refer to section 5.1 of the Open API Access Guide.
+	// For the values of the timezone of the site, refer to section 7.1 of the OpenAPI Access Guide. Required.
 	TimeZone string `json:"timeZone"`
 }
 

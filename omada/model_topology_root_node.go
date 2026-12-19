@@ -12,6 +12,8 @@ package omada
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the TopologyRootNode type satisfies the MappedNullable interface at compile time
@@ -19,24 +21,27 @@ var _ MappedNullable = &TopologyRootNode{}
 
 // TopologyRootNode Root Node Mac In Topology.
 type TopologyRootNode struct {
-	// Discovery Mode, which can only be one of the following two types: 0:Manual and 1:Auto.
+	// Discovery mode, which can only be one of the following two types: 0:Manual and 1:Auto.
 	DiscoveryMode *int32 `json:"discoveryMode,omitempty"`
-	// Root Node MAC address, like AA-BB-CC-DD-EE-FF.
+	// Root node MAC address, like AA-BB-CC-DD-EE-FF.
 	Mac *string `json:"mac,omitempty"`
-	// MultiSwitch Node MAC list.
+	// MultiSwitch node MAC list.
 	MacList []string `json:"macList,omitempty"`
-	// MultiSwitch Node SpecificType, which can only be one of the following two types: 0:Mlag and 1:Vrrp.
+	// MultiSwitch node specificType, which can only be one of the following two types: 0:Mlag and 1:Vrrp.
 	SpecificType *int32 `json:"specificType,omitempty"`
-	// Root Node Type, which can only be one of the following three types: switch, olt and other.
-	Type *string `json:"type,omitempty"`
+	// Root node type, which can only be one of the following three types: mlag/vrrp, switch, olt, ap and other.
+	Type string `json:"type"`
 }
+
+type _TopologyRootNode TopologyRootNode
 
 // NewTopologyRootNode instantiates a new TopologyRootNode object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewTopologyRootNode() *TopologyRootNode {
+func NewTopologyRootNode(type_ string) *TopologyRootNode {
 	this := TopologyRootNode{}
+	this.Type = type_
 	return &this
 }
 
@@ -176,36 +181,28 @@ func (o *TopologyRootNode) SetSpecificType(v int32) {
 	o.SpecificType = &v
 }
 
-// GetType returns the Type field value if set, zero value otherwise.
+// GetType returns the Type field value
 func (o *TopologyRootNode) GetType() string {
-	if o == nil || IsNil(o.Type) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.Type
+
+	return o.Type
 }
 
-// GetTypeOk returns a tuple with the Type field value if set, nil otherwise
+// GetTypeOk returns a tuple with the Type field value
 // and a boolean to check if the value has been set.
 func (o *TopologyRootNode) GetTypeOk() (*string, bool) {
-	if o == nil || IsNil(o.Type) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Type, true
+	return &o.Type, true
 }
 
-// HasType returns a boolean if a field has been set.
-func (o *TopologyRootNode) HasType() bool {
-	if o != nil && !IsNil(o.Type) {
-		return true
-	}
-
-	return false
-}
-
-// SetType gets a reference to the given string and assigns it to the Type field.
+// SetType sets field value
 func (o *TopologyRootNode) SetType(v string) {
-	o.Type = &v
+	o.Type = v
 }
 
 func (o TopologyRootNode) MarshalJSON() ([]byte, error) {
@@ -230,10 +227,45 @@ func (o TopologyRootNode) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.SpecificType) {
 		toSerialize["specificType"] = o.SpecificType
 	}
-	if !IsNil(o.Type) {
-		toSerialize["type"] = o.Type
-	}
+	toSerialize["type"] = o.Type
 	return toSerialize, nil
+}
+
+func (o *TopologyRootNode) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"type",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varTopologyRootNode := _TopologyRootNode{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varTopologyRootNode)
+
+	if err != nil {
+		return err
+	}
+
+	*o = TopologyRootNode(varTopologyRootNode)
+
+	return err
 }
 
 type NullableTopologyRootNode struct {

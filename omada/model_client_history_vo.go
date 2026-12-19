@@ -19,24 +19,43 @@ var _ MappedNullable = &ClientHistoryVO{}
 
 // ClientHistoryVO struct for ClientHistoryVO
 type ClientHistoryVO struct {
+	// Timestamp when the client association occurred.
 	Associated *int64 `json:"associated,omitempty"`
+	// The duration of the client association. unit: millisecond
 	AssociationTime *int32 `json:"associationTime,omitempty"`
+	// List of client authentication information. Each item contains the authentication type and detailed authentication information.
 	AuthInfo []AuthInfoVO `json:"authInfo,omitempty"`
+	// Name of the device to which the client is connected.
 	DeviceName *string `json:"deviceName,omitempty"`
+	// Cumulative client download traffic, in bytes.
 	Download *int64 `json:"download,omitempty"`
+	// Client online duration, in seconds.
 	Duration *int64 `json:"duration,omitempty"`
+	// Whether the client is a guest client under a Guest SSID.
 	Guest *bool `json:"guest,omitempty"`
+	// Client history record identifier.
 	Id *string `json:"id,omitempty"`
+	// Client IPv4 address.
 	Ip *string `json:"ip,omitempty"`
+	// List of client IPv6 addresses.
 	Ipv6List []string `json:"ipv6List,omitempty"`
+	// Timestamp when the client was last online, in milliseconds.
 	LastSeen *int64 `json:"lastSeen,omitempty"`
+	// Client MAC address, returned in the MAC display format configured for the system.
 	Mac *string `json:"mac,omitempty"`
+	// Client name.
 	Name *string `json:"name,omitempty"`
+	// Switch port number used by the client connection.
 	Port *int32 `json:"port,omitempty"`
+	// Text describing the connection failure reason.
 	Reason *string `json:"reason,omitempty"`
+	// Connection failure reason type: 0 means association timeout, 1 means WPA authentication timeout or failure, and 2 means blocked by an ACL; may be null.
 	ReasonType *int32 `json:"reasonType,omitempty"`
+	// SSID name to which the client is connected.
 	Ssid *string `json:"ssid,omitempty"`
+	// Cumulative client upload traffic, in bytes.
 	Upload *int64 `json:"upload,omitempty"`
+	// Client VLAN ID.
 	Vid *int32 `json:"vid,omitempty"`
 }
 

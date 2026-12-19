@@ -5,9 +5,10 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **DeviceMac** | Pointer to **string** | Device MAC. | [optional] 
+**Id** | Pointer to **string** | ID of phoneNumberId,unified primary ID | [optional] 
 **Number** | Pointer to **string** | The telephone number. | [optional] 
 **Password** | Pointer to **string** | Password. | [optional] 
-**PhoneNumberId** | Pointer to **string** | The phoneNumber ID of telephone number. | [optional] 
+**PhoneNumberId** | Pointer to **string** | The phoneNumber ID of telephone number. This field will be removed in a future release; use id instead. | [optional] 
 **Prefix** | Pointer to **string** | The prefix of telephone number. | [optional] 
 **ProfileId** | Pointer to **string** | The profile ID of telephone number. | [optional] 
 **ProfileName** | Pointer to **string** | The profile name of telephone number. | [optional] 
@@ -57,6 +58,31 @@ SetDeviceMac sets DeviceMac field to given value.
 `func (o *TelephoneNumberWithStatusOpenApiVO) HasDeviceMac() bool`
 
 HasDeviceMac returns a boolean if a field has been set.
+
+### GetId
+
+`func (o *TelephoneNumberWithStatusOpenApiVO) GetId() string`
+
+GetId returns the Id field if non-nil, zero value otherwise.
+
+### GetIdOk
+
+`func (o *TelephoneNumberWithStatusOpenApiVO) GetIdOk() (*string, bool)`
+
+GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetId
+
+`func (o *TelephoneNumberWithStatusOpenApiVO) SetId(v string)`
+
+SetId sets Id field to given value.
+
+### HasId
+
+`func (o *TelephoneNumberWithStatusOpenApiVO) HasId() bool`
+
+HasId returns a boolean if a field has been set.
 
 ### GetNumber
 

@@ -17,7 +17,7 @@ import (
 // checks if the OswStackMemberCableTestResultVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswStackMemberCableTestResultVO{}
 
-// OswStackMemberCableTestResultVO Stack Test results
+// OswStackMemberCableTestResultVO struct for OswStackMemberCableTestResultVO
 type OswStackMemberCableTestResultVO struct {
 	// Test results.
 	Data []OswCableTestResultVO `json:"data,omitempty"`

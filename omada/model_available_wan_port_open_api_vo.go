@@ -17,7 +17,7 @@ import (
 // checks if the AvailableWanPortOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &AvailableWanPortOpenApiVO{}
 
-// AvailableWanPortOpenApiVO available wan ports
+// AvailableWanPortOpenApiVO struct for AvailableWanPortOpenApiVO
 type AvailableWanPortOpenApiVO struct {
 	// qos configured
 	Configured *bool `json:"configured,omitempty"`

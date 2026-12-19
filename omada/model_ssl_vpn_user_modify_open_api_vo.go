@@ -21,15 +21,15 @@ var _ MappedNullable = &SslVpnUserModifyOpenApiVO{}
 
 // SslVpnUserModifyOpenApiVO struct for SslVpnUserModifyOpenApiVO
 type SslVpnUserModifyOpenApiVO struct {
-	// Concurrent number of the SSL VPN user. It should be within the range of 1–100.
+	// Concurrent number of the SSL VPN user. It should be within the range of 1–100. Required.
 	ConcurrentNumber int32 `json:"concurrentNumber"`
 	// Group ID of the SSL VPN user. User group can be created using 'Create SSL VPN user group' interface, and User Group ID can be obtained from 'Get user group list for SSL VPN server' interface.
 	GroupId *string `json:"groupId,omitempty"`
-	// Password of the SSL VPN user should contain 1 to 64 characters.
+	// Password of the SSL VPN user should contain 1 to 64 characters. Required.
 	Password string `json:"password"`
-	// Status of the SSL VPN user
+	// Status of the SSL VPN user. true: enabled; false: disabled. Required.
 	Status bool `json:"status"`
-	// Validity of the SSL VPN user. The format is Month/Day/Year, for example 08/20/2022
+	// Validity of the SSL VPN user. The format is Month/Day/Year, for example 08/20/2022. Required.
 	Validity string `json:"validity"`
 }
 

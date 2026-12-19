@@ -23,7 +23,7 @@ var _ MappedNullable = &OntPotsPortDTO{}
 type OntPotsPortDTO struct {
 	// Config item list
 	ConfigItemList []OntPortVlanConfigItemDTO `json:"configItemList,omitempty"`
-	// Vlan config mode.VlanConfigMode should be a value as follows:TRANSPARENT,OTHERS
+	// VLAN config mode should be a value as follows: TRANSPARENT; OTHERS.
 	VlanConfigMode string `json:"vlanConfigMode"`
 }
 

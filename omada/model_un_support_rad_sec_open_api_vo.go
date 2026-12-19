@@ -19,7 +19,7 @@ var _ MappedNullable = &UnSupportRadSecOpenApiVO{}
 
 // UnSupportRadSecOpenApiVO struct for UnSupportRadSecOpenApiVO
 type UnSupportRadSecOpenApiVO struct {
-	// Whether there exists devices that do not support the RadSec feature.
+	// Whether there exists devices that do not support the RadSec feature. true: Devices exist that do not support RadSec; false: No such devices exist.
 	Exist *bool `json:"exist,omitempty"`
 }
 

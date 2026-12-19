@@ -4,15 +4,16 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Enable** | Pointer to **int32** |  | [optional] 
-**LanId** | Pointer to **string** |  | [optional] 
-**PdEnable** | Pointer to **int32** |  | [optional] 
-**PdSize** | Pointer to **int32** |  | [optional] 
-**PortName** | Pointer to **string** |  | [optional] 
-**PortUuid** | Pointer to **string** |  | [optional] 
-**Prefix** | Pointer to **string** |  | [optional] 
-**Proto** | Pointer to **string** |  | [optional] 
-**Type** | Pointer to **int32** |  | [optional] 
+**Enable** | Pointer to **int32** | IPv6 enabled status, 0: disabled, 1: enabled. | [optional] 
+**LanId** | Pointer to **string** | LAN network identifier using this WAN port. | [optional] 
+**PdEnable** | Pointer to **int32** | Prefix delegation enabled status, 0: disabled, 1: enabled. | [optional] 
+**PdSize** | Pointer to **int32** | Prefix size. | [optional] 
+**PhysicalType** | Pointer to **int32** | Physical port type, 0: Ethernet, 1: SFP, 2: SFP+. | [optional] 
+**PortName** | Pointer to **string** | WAN port name. | [optional] 
+**PortUuid** | Pointer to **string** | WAN port UUID. | [optional] 
+**Prefix** | Pointer to **string** | True prefix of wan port. | [optional] 
+**Proto** | Pointer to **string** | WAN IPv6 connection protocol. | [optional] 
+**Type** | Pointer to **int32** | WAN port type. | [optional] 
 
 ## Methods
 
@@ -132,6 +133,31 @@ SetPdSize sets PdSize field to given value.
 `func (o *OsgWanStatusVO) HasPdSize() bool`
 
 HasPdSize returns a boolean if a field has been set.
+
+### GetPhysicalType
+
+`func (o *OsgWanStatusVO) GetPhysicalType() int32`
+
+GetPhysicalType returns the PhysicalType field if non-nil, zero value otherwise.
+
+### GetPhysicalTypeOk
+
+`func (o *OsgWanStatusVO) GetPhysicalTypeOk() (*int32, bool)`
+
+GetPhysicalTypeOk returns a tuple with the PhysicalType field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPhysicalType
+
+`func (o *OsgWanStatusVO) SetPhysicalType(v int32)`
+
+SetPhysicalType sets PhysicalType field to given value.
+
+### HasPhysicalType
+
+`func (o *OsgWanStatusVO) HasPhysicalType() bool`
+
+HasPhysicalType returns a boolean if a field has been set.
 
 ### GetPortName
 

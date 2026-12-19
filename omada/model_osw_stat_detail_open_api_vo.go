@@ -17,7 +17,7 @@ import (
 // checks if the OswStatDetailOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswStatDetailOpenApiVO{}
 
-// OswStatDetailOpenApiVO Detailed traffic information of ports
+// OswStatDetailOpenApiVO struct for OswStatDetailOpenApiVO
 type OswStatDetailOpenApiVO struct {
 	// Utilization of cpu
 	Cpu *int32 `json:"cpu,omitempty"`

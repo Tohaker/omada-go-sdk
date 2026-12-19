@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Eaps** | Pointer to [**[]EapClientVO**](EapClientVO.md) |  | [optional] 
-**Others** | Pointer to [**EapClientVO**](EapClientVO.md) |  | [optional] 
-**TotalEapClients** | Pointer to **int32** |  | [optional] 
-**TotalEapDistribution** | Pointer to **float64** |  | [optional] 
+**Eaps** | Pointer to [**[]EapClientVO**](EapClientVO.md) | EAP client distribution list. Each item contains the client count and percentage for an EAP. | [optional] 
+**Others** | Pointer to [**EapClientVO**](EapClientVO.md) | Summary of EAP clients outside the top three. | [optional] 
+**TotalEapClients** | Pointer to **int32** | Total number of clients on all EAPs. | [optional] 
+**TotalEapDistribution** | Pointer to **float64** | Percentage of clients on all EAPs among all EAP clients. | [optional] 
 
 ## Methods
 

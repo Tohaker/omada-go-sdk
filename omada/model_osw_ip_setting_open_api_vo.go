@@ -19,33 +19,33 @@ import (
 // checks if the OswIpSettingOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswIpSettingOpenApiVO{}
 
-// OswIpSettingOpenApiVO Network IP setting.
+// OswIpSettingOpenApiVO struct for OswIpSettingOpenApiVO
 type OswIpSettingOpenApiVO struct {
 	// Enable IP-MAC Conflict Detection or not.
 	ConfirmConflict *bool `json:"confirmConflict,omitempty"`
-	// The IP for Address reservation when useFixedAddr is enabled.
+	// The IP for Address reservation when useFixedAddr is enabled. Required when mode is 1, mvlan is true and useFixedAddr is true.
 	DhcpIp *string `json:"dhcpIp,omitempty"`
 	// The switch of fallback ip for mode 1.
 	Fallback *bool `json:"fallback,omitempty"`
 	// Fallback gateway for dhcp mode when fallback is enabled.
 	FallbackGate *string `json:"fallbackGate,omitempty"`
-	// Fallback ip for dhcp mode when fallback is enabled.
+	// Fallback ip for dhcp mode when fallback is enabled. Required when mode is 1, mvlan is true and fallback is true.
 	FallbackIp *string `json:"fallbackIp,omitempty"`
-	// Fallback mask for dhcp mode when fallback is enabled.
+	// Fallback mask for dhcp mode when fallback is enabled. Required when mode is 1, mvlan is true and fallback is true.
 	FallbackMask *string `json:"fallbackMask,omitempty"`
 	// Gateway, like 192.168.137.1
 	Gateway *string `json:"gateway,omitempty"`
-	// Static IP for mode 0, like 192.168.0.1
+	// Static IP for mode 0, like 192.168.0.1. Required when mode is 0, and it should not be the network address or broadcast address of the subnet specified by netmask.
 	Ip *string `json:"ip,omitempty"`
 	// IP Setting mode. Static:0, DHCP:1
 	Mode int32 `json:"mode"`
-	// The LAN Network for Address reservation when useFixedAddr is enabled. Obtain the id from \"Get LAN network list\"
+	// The LAN Network for Address reservation when useFixedAddr is enabled. Obtain the id from \"Get LAN network list\". Required when mode is 1, mvlan is true and useFixedAddr is true.
 	NetId *string `json:"netId,omitempty"`
-	// IP Mask, like 255.255.255.0
+	// IP Mask, like 255.255.255.0. Required when mode is 0.
 	Netmask *string `json:"netmask,omitempty"`
-	// option12
+	// option12. It may contain 0 to 64 characters, including digits (0-9), uppercase and lowercase letters (A-Z, a-z), spaces, and -_@:/. .
 	Option12 *string `json:"option12,omitempty"`
-	// Primary DNS Server, like 127.0.0.1
+	// Primary DNS Server, like 127.0.0.1. Required when mode is 0 and mvlan is true, and it should be different from secDns.
 	PreDns *string `json:"preDns,omitempty"`
 	// Second DNS Server, link 127.0.0.1
 	SecDns *string `json:"secDns,omitempty"`

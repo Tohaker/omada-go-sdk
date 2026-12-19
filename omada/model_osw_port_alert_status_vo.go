@@ -19,8 +19,11 @@ var _ MappedNullable = &OswPortAlertStatusVO{}
 
 // OswPortAlertStatusVO struct for OswPortAlertStatusVO
 type OswPortAlertStatusVO struct {
+	// Power supply name.
 	Power *string `json:"power,omitempty"`
+	// Power supply status should be a value as follows: 0: Powering; 1: Standby; 2: Disconnect.
 	Status *int32 `json:"status,omitempty"`
+	// Power supply voltage.
 	Voltage *float64 `json:"voltage,omitempty"`
 }
 

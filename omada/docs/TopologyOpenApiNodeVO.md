@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **Channel5g2** | Pointer to **int32** | channel5g2 | [optional] 
 **Channel6g** | Pointer to **int32** | channel6g | [optional] 
 **ClientCount** | Pointer to **int32** | Client Count | [optional] 
-**ClientHealth** | Pointer to [**ClientAggHealthDTO**](ClientAggHealthDTO.md) |  | [optional] 
+**ClientHealth** | Pointer to [**ClientAggHealthDTO**](ClientAggHealthDTO.md) | Client Health | [optional] 
 **DeviceSeriesType** | Pointer to **int32** | Device Series Type | [optional] 
 **HealthScore** | Pointer to **int32** | Health Score | [optional] 
 **LanPorts** | Pointer to [**[]LanPort**](LanPort.md) | Lan Port List | [optional] 
@@ -25,10 +25,10 @@ Name | Type | Description | Notes
 **StackId** | Pointer to **string** | Stack Id | [optional] 
 **Support5g2** | Pointer to **bool** | support5g2 | [optional] 
 **Type** | Pointer to **string** | Device Type | [optional] 
-**UpperPort** | Pointer to [**OswUpInfo**](OswUpInfo.md) |  | [optional] 
+**UpperInfo** | Pointer to [**OswUpInfo**](OswUpInfo.md) | Upper Info of Switch | [optional] 
 **WanPorts** | Pointer to [**[]WanPort**](WanPort.md) | Wan Port List | [optional] 
-**WiredUpLink** | Pointer to [**WireUpLink**](WireUpLink.md) |  | [optional] 
-**WirelessUpLink** | Pointer to [**WirelessUpLink**](WirelessUpLink.md) |  | [optional] 
+**WiredUpLink** | Pointer to [**WireUpLink**](WireUpLink.md) | Wired UpLink Info | [optional] 
+**WirelessUpLink** | Pointer to [**WirelessUpLink**](WirelessUpLink.md) | Wireless UpLink Info | [optional] 
 
 ## Methods
 
@@ -574,30 +574,30 @@ SetType sets Type field to given value.
 
 HasType returns a boolean if a field has been set.
 
-### GetUpperPort
+### GetUpperInfo
 
-`func (o *TopologyOpenApiNodeVO) GetUpperPort() OswUpInfo`
+`func (o *TopologyOpenApiNodeVO) GetUpperInfo() OswUpInfo`
 
-GetUpperPort returns the UpperPort field if non-nil, zero value otherwise.
+GetUpperInfo returns the UpperInfo field if non-nil, zero value otherwise.
 
-### GetUpperPortOk
+### GetUpperInfoOk
 
-`func (o *TopologyOpenApiNodeVO) GetUpperPortOk() (*OswUpInfo, bool)`
+`func (o *TopologyOpenApiNodeVO) GetUpperInfoOk() (*OswUpInfo, bool)`
 
-GetUpperPortOk returns a tuple with the UpperPort field if it's non-nil, zero value otherwise
+GetUpperInfoOk returns a tuple with the UpperInfo field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetUpperPort
+### SetUpperInfo
 
-`func (o *TopologyOpenApiNodeVO) SetUpperPort(v OswUpInfo)`
+`func (o *TopologyOpenApiNodeVO) SetUpperInfo(v OswUpInfo)`
 
-SetUpperPort sets UpperPort field to given value.
+SetUpperInfo sets UpperInfo field to given value.
 
-### HasUpperPort
+### HasUpperInfo
 
-`func (o *TopologyOpenApiNodeVO) HasUpperPort() bool`
+`func (o *TopologyOpenApiNodeVO) HasUpperInfo() bool`
 
-HasUpperPort returns a boolean if a field has been set.
+HasUpperInfo returns a boolean if a field has been set.
 
 ### GetWanPorts
 

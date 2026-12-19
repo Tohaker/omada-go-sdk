@@ -17,7 +17,7 @@ import (
 // checks if the PrivilegeOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &PrivilegeOpenApiVO{}
 
-// PrivilegeOpenApiVO The site's privilege of this user.
+// PrivilegeOpenApiVO struct for PrivilegeOpenApiVO
 type PrivilegeOpenApiVO struct {
 	// Whether having all site privilege.
 	All *bool `json:"all,omitempty"`

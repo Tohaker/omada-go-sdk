@@ -23,7 +23,9 @@ type EventLogGridVOEventLogOpenApiVO struct {
 	CurrentPage *int32 `json:"currentPage,omitempty"`
 	// Number of entries per page.
 	CurrentSize *int32 `json:"currentSize,omitempty"`
+	// Items on the current page.
 	Data []EventLogOpenApiVO `json:"data,omitempty"`
+	// Event log statistic.
 	EventLogStat *EventLogStatOpenApiVO `json:"eventLogStat,omitempty"`
 	// Total rows of all items.
 	TotalRows *int64 `json:"totalRows,omitempty"`

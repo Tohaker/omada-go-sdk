@@ -19,6 +19,7 @@ var _ MappedNullable = &PlanningHistoryListVO{}
 
 // PlanningHistoryListVO struct for PlanningHistoryListVO
 type PlanningHistoryListVO struct {
+	// List of WLAN Optimization history entries.
 	HistoryList []map[string]interface{} `json:"historyList,omitempty"`
 }
 

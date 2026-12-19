@@ -21,19 +21,19 @@ var _ MappedNullable = &ServicePortProfileDetailDTO{}
 
 // ServicePortProfileDetailDTO struct for ServicePortProfileDetailDTO
 type ServicePortProfileDetailDTO struct {
-	// Whether to enable traffic flow 
+	// Admin status should be a value as follows: DISABLE; ENABLE.
 	AdminStatus string `json:"adminStatus"`
-	// The creation mode 
+	// Creation mode should be a value as follows: MANUAL; AUTO.
 	CreationMode string `json:"creationMode"`
 	// Service port description. Description should contain 1-32 characters, including uppercase and lowercase letters, numbers, and symbols(-@_:/.).
 	Description *string `json:"description,omitempty"`
 	// Service port amount. The entriesNumber should be within the range of 0 to 127.
 	EntriesNumber int32 `json:"entriesNumber"`
-	// Message type 
+	// Ether type should be a value as follows: NONE; IPV4OE; IPV6OE; PPPOE.
 	EtherType string `json:"etherType"`
 	// Gem Port ID for automatic flow creation. The gemPort should be within the range of 1-1023.
 	GemId int32 `json:"gemId"`
-	// Indicate whether the profile has been used 
+	// In use should be a value as follows: DISABLE; ENABLE.
 	InUse string `json:"inUse"`
 	// Inbound traffic profile ID. The inboundTrafficProfileId should be within the range of 1-1023, -1 indicating not configuring the item.
 	InboundTrafficProfileId int32 `json:"inboundTrafficProfileId"`
@@ -47,11 +47,11 @@ type ServicePortProfileDetailDTO struct {
 	ServicePortId string `json:"servicePortId"`
 	// Service template ID. The servicePortProfileId should be within the range of 1 to 127. It can be obtained from \"Get service port profile list\"
 	ServicePortProfileId string `json:"servicePortProfileId"`
-	// Whether to enable traffic flow statistics 
+	// Statistic performance should be a value as follows: DISABLE; ENABLE.
 	StatisticPerformance string `json:"statisticPerformance"`
 	// Bound network VLAN ID after automatic flow creation. The svlan should be within the range of 1-4094.
 	Svlan int32 `json:"svlan"`
-	// VLAN TAG operation after automatic flow creation  
+	// Tag action should be a value as follows: DEFAULT; TRANSPARENT; TRANSLATE; TRANSLATE_AND_ADD; ADD_DOUBLE.
 	TagAction string `json:"tagAction"`
 	// User VLAN ID for automatic flow creation. The userVlan should be within the range of 0-4094.
 	UserVlan int32 `json:"userVlan"`

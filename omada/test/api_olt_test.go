@@ -38,23 +38,6 @@ func Test_omada_OLTAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test OLTAPIService EditConfigForMsp", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var siteId string
-		var deviceMac string
-		var mspId string
-		var customerId string
-
-		resp, httpRes, err := apiClient.OLTAPI.EditConfigForMsp(context.Background(), siteId, deviceMac, mspId, customerId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
 	t.Run("Test OLTAPIService EditLagsConfigList", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -119,23 +102,6 @@ func Test_omada_OLTAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test OLTAPIService GetConfigForMsp", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var siteId string
-		var deviceMac string
-		var mspId string
-		var customerId string
-
-		resp, httpRes, err := apiClient.OLTAPI.GetConfigForMsp(context.Background(), siteId, deviceMac, mspId, customerId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
 	t.Run("Test OLTAPIService GetDetail", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -168,22 +134,6 @@ func Test_omada_OLTAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test OLTAPIService GetEthAndPonListForMsp", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var mspId string
-		var customerId string
-		var siteId string
-
-		resp, httpRes, err := apiClient.OLTAPI.GetEthAndPonListForMsp(context.Background(), mspId, customerId, siteId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
 	t.Run("Test OLTAPIService GetLagsConfigList", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -200,6 +150,22 @@ func Test_omada_OLTAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test OLTAPIService GetManagementSystemInterface", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var deviceMac string
+
+		resp, httpRes, err := apiClient.OLTAPI.GetManagementSystemInterface(context.Background(), omadacId, siteId, deviceMac).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test OLTAPIService GetManagementSystemInterfaces", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -209,23 +175,6 @@ func Test_omada_OLTAPIService(t *testing.T) {
 		var deviceMac string
 
 		resp, httpRes, err := apiClient.OLTAPI.GetManagementSystemInterfaces(context.Background(), omadacId, siteId, deviceMac).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test OLTAPIService GetOltDetailForMsp", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var siteId string
-		var deviceMac string
-		var mspId string
-		var customerId string
-
-		resp, httpRes, err := apiClient.OLTAPI.GetOltDetailForMsp(context.Background(), siteId, deviceMac, mspId, customerId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -265,23 +214,6 @@ func Test_omada_OLTAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test OLTAPIService GetPortsConfigListForMsp", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var siteId string
-		var deviceMac string
-		var mspId string
-		var customerId string
-
-		resp, httpRes, err := apiClient.OLTAPI.GetPortsConfigListForMsp(context.Background(), siteId, deviceMac, mspId, customerId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
 	t.Run("Test OLTAPIService ModifyOltConfig", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -298,23 +230,6 @@ func Test_omada_OLTAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test OLTAPIService ModifyOltConfigForMsp", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var mspId string
-		var customerId string
-		var siteId string
-		var deviceMac string
-
-		resp, httpRes, err := apiClient.OLTAPI.ModifyOltConfigForMsp(context.Background(), mspId, customerId, siteId, deviceMac).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
 	t.Run("Test OLTAPIService MoveToSite", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -323,22 +238,6 @@ func Test_omada_OLTAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.OLTAPI.MoveToSite(context.Background(), omadacId, siteId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test OLTAPIService MspMoveToCustomer1", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var siteId string
-		var mspId string
-		var customerId string
-
-		resp, httpRes, err := apiClient.OLTAPI.MspMoveToCustomer1(context.Background(), siteId, mspId, customerId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

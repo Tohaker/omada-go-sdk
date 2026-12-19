@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 **EditEnable** | Pointer to **bool** | Whether the port is selectable. | [optional] 
 **Id** | Pointer to **int32** | port number, for example: 1 | [optional] 
 **LagId** | Pointer to **int32** | Lag ID. It indicates the lag id of the port when the port is in a lag. | [optional] 
-**MadEnable** | Pointer to **bool** |  | [optional] 
+**MadEnable** | Pointer to **bool** | Whether MAD is enabled on the port of the stack device. | [optional] 
 **Name** | Pointer to **string** | Name. | [optional] 
 **NativeIsDefault** | Pointer to **bool** | It indicates whether the native network of the port is default. | [optional] 
 **NativeNetworkName** | Pointer to **string** | The native network name of the port. | [optional] 
@@ -27,7 +27,7 @@ Name | Type | Description | Notes
 **SelectByUser** | Pointer to **bool** | Whether the port is selected by user. | [optional] 
 **Type** | Pointer to **int32** | Type. 1: Copper, 2: Combo, 3: SFP | [optional] 
 **UnSelectByUser** | Pointer to **bool** | Whether the auto-select port is unselected by user. | [optional] 
-**UpperDevice** | Pointer to [**DeviceBriefVO**](DeviceBriefVO.md) |  | [optional] 
+**UpperDevice** | Pointer to [**DeviceBriefVO**](DeviceBriefVO.md) | The upper device of the port | [optional] 
 
 ## Methods
 

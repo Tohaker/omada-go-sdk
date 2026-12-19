@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**OnuIsolation** | Pointer to **string** | Whether to enable ONU isolation,onuIsolation should be a value as follows:ENABLE,DISABLE | [optional] 
-**SupportOnuIsolation** | Pointer to **string** | Whether the ONU support isolation.SupportOnuIsolation should be a value as follows:ENABLE,DISABLE | [optional] 
+**OnuIsolation** | Pointer to **string** | Whether to enable ONU isolation,onuIsolation should be a value as follows:ENABLE,DISABLE. | [optional] 
+**SupportOnuIsolation** | Pointer to **string** | Whether the ONU support isolation.SupportOnuIsolation should be a value as follows:ENABLE,DISABLE. | [optional] 
 
 ## Methods
 

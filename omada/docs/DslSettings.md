@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AnnexType** | Pointer to **int32** | Enter a value as follows: 0-Annex Auto, 1-Annex A, 2-Annex B, 3-Annex I, 4-Annex J, 5-Annex M, 6-Annex A/L, 7-Annex B/J, 8-Annex A/I/J/L/M | [optional] 
-**BitSwap** | Pointer to **int32** | Enter a value as follows: 0-off, 1-on. | [optional] 
-**ModulationType** | Pointer to **int32** | Enter a value as follows: 0-Auto Sync-up, 2-ADSL2, 3-ADSL2+, 4-G.dmt, 5-T1.423, 6-VDSL2, 7-G.Lte. | [optional] 
-**Sra** | Pointer to **int32** | Enter a value as follows: 0-off, 1-on. | [optional] 
+**Annex** | Pointer to **int32** | annex should be a value as follows: 0: Annex Auto; 1: Annex A; 2: Annex B; 3: Annex I; 4: Annex J; 5: Annex M; 6: Annex A/L; 7: Annex B/J; 8: Annex A/I/J/L/M. | [optional] 
+**BitSwap** | Pointer to **int32** | bitSwap should be a value as follows: 0: Off; 1: On. | [optional] 
+**Modulation** | Pointer to **int32** | modulation should be a value as follows: 0: Auto Sync-up; 2: ADSL2; 3: ADSL2+; 4: G.dmt; 5: T1.423; 6: VDSL2; 7: G.Lite. | [optional] 
+**Sra** | Pointer to **int32** | sra should be a value as follows: 0: Off; 1: On. | [optional] 
 
 ## Methods
 
@@ -28,30 +28,30 @@ NewDslSettingsWithDefaults instantiates a new DslSettings object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
 
-### GetAnnexType
+### GetAnnex
 
-`func (o *DslSettings) GetAnnexType() int32`
+`func (o *DslSettings) GetAnnex() int32`
 
-GetAnnexType returns the AnnexType field if non-nil, zero value otherwise.
+GetAnnex returns the Annex field if non-nil, zero value otherwise.
 
-### GetAnnexTypeOk
+### GetAnnexOk
 
-`func (o *DslSettings) GetAnnexTypeOk() (*int32, bool)`
+`func (o *DslSettings) GetAnnexOk() (*int32, bool)`
 
-GetAnnexTypeOk returns a tuple with the AnnexType field if it's non-nil, zero value otherwise
+GetAnnexOk returns a tuple with the Annex field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetAnnexType
+### SetAnnex
 
-`func (o *DslSettings) SetAnnexType(v int32)`
+`func (o *DslSettings) SetAnnex(v int32)`
 
-SetAnnexType sets AnnexType field to given value.
+SetAnnex sets Annex field to given value.
 
-### HasAnnexType
+### HasAnnex
 
-`func (o *DslSettings) HasAnnexType() bool`
+`func (o *DslSettings) HasAnnex() bool`
 
-HasAnnexType returns a boolean if a field has been set.
+HasAnnex returns a boolean if a field has been set.
 
 ### GetBitSwap
 
@@ -78,30 +78,30 @@ SetBitSwap sets BitSwap field to given value.
 
 HasBitSwap returns a boolean if a field has been set.
 
-### GetModulationType
+### GetModulation
 
-`func (o *DslSettings) GetModulationType() int32`
+`func (o *DslSettings) GetModulation() int32`
 
-GetModulationType returns the ModulationType field if non-nil, zero value otherwise.
+GetModulation returns the Modulation field if non-nil, zero value otherwise.
 
-### GetModulationTypeOk
+### GetModulationOk
 
-`func (o *DslSettings) GetModulationTypeOk() (*int32, bool)`
+`func (o *DslSettings) GetModulationOk() (*int32, bool)`
 
-GetModulationTypeOk returns a tuple with the ModulationType field if it's non-nil, zero value otherwise
+GetModulationOk returns a tuple with the Modulation field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetModulationType
+### SetModulation
 
-`func (o *DslSettings) SetModulationType(v int32)`
+`func (o *DslSettings) SetModulation(v int32)`
 
-SetModulationType sets ModulationType field to given value.
+SetModulation sets Modulation field to given value.
 
-### HasModulationType
+### HasModulation
 
-`func (o *DslSettings) HasModulationType() bool`
+`func (o *DslSettings) HasModulation() bool`
 
-HasModulationType returns a boolean if a field has been set.
+HasModulation returns a boolean if a field has been set.
 
 ### GetSra
 

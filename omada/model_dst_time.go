@@ -16,31 +16,31 @@ import (
 	"fmt"
 )
 
-// checks if the DSTTime type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &DSTTime{}
+// checks if the DstTime type satisfies the MappedNullable interface at compile time
+var _ MappedNullable = &DstTime{}
 
-// DSTTime DST end time config
-type DSTTime struct {
-	// Day of the DST config should be a value as follows: 1: Monday; 2: Tuesday; 3: Wednesday; 4: Thursday; 5: Friday; 6: Saturday; 7: Sunday.
+// DstTime struct for DstTime
+type DstTime struct {
+	// Day of the DST config should be a value as follows: 1: Monday; 2: Tuesday; 3: Wednesday; 4: Thursday; 5: Friday; 6: Saturday; 7: Sunday. Required.
 	Day int32 `json:"day"`
-	// Hour of the DST config should be within the range of 0–23.
+	// Hour of the DST config should be within the range of 0–23. Required.
 	Hour int32 `json:"hour"`
-	// Minute of the DST config should be within the range of 0–59.
+	// Minute of the DST config should be within the range of 0–59. Required.
 	Minute int32 `json:"minute"`
-	// Month of the DST config should be a value as follows: 1: January; 2: February; 3: March; 4: April; 5: May; 6: June; 7: July; 8: August; 9: September; 10: October; 11: November; 12: December.
+	// Month of the DST config should be a value as follows: 1: January; 2: February; 3: March; 4: April; 5: May; 6: June; 7: July; 8: August; 9: September; 10: October; 11: November; 12: December. Required.
 	Month int32 `json:"month"`
-	// Week of the DST config should be a value as follows: 1: 1st; 2: 2nd; 3: 3rd; 4: 4th; 5: Last.
+	// Week of the DST config should be a value as follows: 1: 1st; 2: 2nd; 3: 3rd; 4: 4th; 5: Last. Required.
 	Serial int32 `json:"serial"`
 }
 
-type _DSTTime DSTTime
+type _DstTime DstTime
 
-// NewDSTTime instantiates a new DSTTime object
+// NewDstTime instantiates a new DstTime object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewDSTTime(day int32, hour int32, minute int32, month int32, serial int32) *DSTTime {
-	this := DSTTime{}
+func NewDstTime(day int32, hour int32, minute int32, month int32, serial int32) *DstTime {
+	this := DstTime{}
 	this.Day = day
 	this.Hour = hour
 	this.Minute = minute
@@ -49,16 +49,16 @@ func NewDSTTime(day int32, hour int32, minute int32, month int32, serial int32) 
 	return &this
 }
 
-// NewDSTTimeWithDefaults instantiates a new DSTTime object
+// NewDstTimeWithDefaults instantiates a new DstTime object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewDSTTimeWithDefaults() *DSTTime {
-	this := DSTTime{}
+func NewDstTimeWithDefaults() *DstTime {
+	this := DstTime{}
 	return &this
 }
 
 // GetDay returns the Day field value
-func (o *DSTTime) GetDay() int32 {
+func (o *DstTime) GetDay() int32 {
 	if o == nil {
 		var ret int32
 		return ret
@@ -69,7 +69,7 @@ func (o *DSTTime) GetDay() int32 {
 
 // GetDayOk returns a tuple with the Day field value
 // and a boolean to check if the value has been set.
-func (o *DSTTime) GetDayOk() (*int32, bool) {
+func (o *DstTime) GetDayOk() (*int32, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -77,12 +77,12 @@ func (o *DSTTime) GetDayOk() (*int32, bool) {
 }
 
 // SetDay sets field value
-func (o *DSTTime) SetDay(v int32) {
+func (o *DstTime) SetDay(v int32) {
 	o.Day = v
 }
 
 // GetHour returns the Hour field value
-func (o *DSTTime) GetHour() int32 {
+func (o *DstTime) GetHour() int32 {
 	if o == nil {
 		var ret int32
 		return ret
@@ -93,7 +93,7 @@ func (o *DSTTime) GetHour() int32 {
 
 // GetHourOk returns a tuple with the Hour field value
 // and a boolean to check if the value has been set.
-func (o *DSTTime) GetHourOk() (*int32, bool) {
+func (o *DstTime) GetHourOk() (*int32, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -101,12 +101,12 @@ func (o *DSTTime) GetHourOk() (*int32, bool) {
 }
 
 // SetHour sets field value
-func (o *DSTTime) SetHour(v int32) {
+func (o *DstTime) SetHour(v int32) {
 	o.Hour = v
 }
 
 // GetMinute returns the Minute field value
-func (o *DSTTime) GetMinute() int32 {
+func (o *DstTime) GetMinute() int32 {
 	if o == nil {
 		var ret int32
 		return ret
@@ -117,7 +117,7 @@ func (o *DSTTime) GetMinute() int32 {
 
 // GetMinuteOk returns a tuple with the Minute field value
 // and a boolean to check if the value has been set.
-func (o *DSTTime) GetMinuteOk() (*int32, bool) {
+func (o *DstTime) GetMinuteOk() (*int32, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -125,12 +125,12 @@ func (o *DSTTime) GetMinuteOk() (*int32, bool) {
 }
 
 // SetMinute sets field value
-func (o *DSTTime) SetMinute(v int32) {
+func (o *DstTime) SetMinute(v int32) {
 	o.Minute = v
 }
 
 // GetMonth returns the Month field value
-func (o *DSTTime) GetMonth() int32 {
+func (o *DstTime) GetMonth() int32 {
 	if o == nil {
 		var ret int32
 		return ret
@@ -141,7 +141,7 @@ func (o *DSTTime) GetMonth() int32 {
 
 // GetMonthOk returns a tuple with the Month field value
 // and a boolean to check if the value has been set.
-func (o *DSTTime) GetMonthOk() (*int32, bool) {
+func (o *DstTime) GetMonthOk() (*int32, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -149,12 +149,12 @@ func (o *DSTTime) GetMonthOk() (*int32, bool) {
 }
 
 // SetMonth sets field value
-func (o *DSTTime) SetMonth(v int32) {
+func (o *DstTime) SetMonth(v int32) {
 	o.Month = v
 }
 
 // GetSerial returns the Serial field value
-func (o *DSTTime) GetSerial() int32 {
+func (o *DstTime) GetSerial() int32 {
 	if o == nil {
 		var ret int32
 		return ret
@@ -165,7 +165,7 @@ func (o *DSTTime) GetSerial() int32 {
 
 // GetSerialOk returns a tuple with the Serial field value
 // and a boolean to check if the value has been set.
-func (o *DSTTime) GetSerialOk() (*int32, bool) {
+func (o *DstTime) GetSerialOk() (*int32, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -173,11 +173,11 @@ func (o *DSTTime) GetSerialOk() (*int32, bool) {
 }
 
 // SetSerial sets field value
-func (o *DSTTime) SetSerial(v int32) {
+func (o *DstTime) SetSerial(v int32) {
 	o.Serial = v
 }
 
-func (o DSTTime) MarshalJSON() ([]byte, error) {
+func (o DstTime) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
@@ -185,7 +185,7 @@ func (o DSTTime) MarshalJSON() ([]byte, error) {
 	return json.Marshal(toSerialize)
 }
 
-func (o DSTTime) ToMap() (map[string]interface{}, error) {
+func (o DstTime) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["day"] = o.Day
 	toSerialize["hour"] = o.Hour
@@ -195,7 +195,7 @@ func (o DSTTime) ToMap() (map[string]interface{}, error) {
 	return toSerialize, nil
 }
 
-func (o *DSTTime) UnmarshalJSON(data []byte) (err error) {
+func (o *DstTime) UnmarshalJSON(data []byte) (err error) {
 	// This validates that all required properties are included in the JSON object
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
@@ -221,53 +221,53 @@ func (o *DSTTime) UnmarshalJSON(data []byte) (err error) {
 		}
 	}
 
-	varDSTTime := _DSTTime{}
+	varDstTime := _DstTime{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
 	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varDSTTime)
+	err = decoder.Decode(&varDstTime)
 
 	if err != nil {
 		return err
 	}
 
-	*o = DSTTime(varDSTTime)
+	*o = DstTime(varDstTime)
 
 	return err
 }
 
-type NullableDSTTime struct {
-	value *DSTTime
+type NullableDstTime struct {
+	value *DstTime
 	isSet bool
 }
 
-func (v NullableDSTTime) Get() *DSTTime {
+func (v NullableDstTime) Get() *DstTime {
 	return v.value
 }
 
-func (v *NullableDSTTime) Set(val *DSTTime) {
+func (v *NullableDstTime) Set(val *DstTime) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableDSTTime) IsSet() bool {
+func (v NullableDstTime) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableDSTTime) Unset() {
+func (v *NullableDstTime) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableDSTTime(val *DSTTime) *NullableDSTTime {
-	return &NullableDSTTime{value: val, isSet: true}
+func NewNullableDstTime(val *DstTime) *NullableDstTime {
+	return &NullableDstTime{value: val, isSet: true}
 }
 
-func (v NullableDSTTime) MarshalJSON() ([]byte, error) {
+func (v NullableDstTime) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableDSTTime) UnmarshalJSON(src []byte) error {
+func (v *NullableDstTime) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

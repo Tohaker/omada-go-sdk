@@ -4,10 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**OuiProfileId** | **string** |  | 
-**OuiProfileName** | Pointer to **string** |  | [optional] 
-**Priority** | **int32** |  | 
-**VlanId** | **int32** |  | 
+**NetworkName** | Pointer to **string** | The name of the network. | [optional] 
+**OuiProfileId** | **string** | The ID of the OUI profile used by the rule. | 
+**OuiProfileName** | Pointer to **string** | The name of the OUI profile used by the rule. | [optional] 
+**Priority** | **int32** | The priority of the OUI-based VLAN. It should be within the range of 0-7. | 
+**VlanId** | **int32** | The VLAN ID of the rule. It should be within the range of 1-4094. | 
 
 ## Methods
 
@@ -27,6 +28,31 @@ will change when the set of required properties is changed
 NewVlanOuiModeVOWithDefaults instantiates a new VlanOuiModeVO object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetNetworkName
+
+`func (o *VlanOuiModeVO) GetNetworkName() string`
+
+GetNetworkName returns the NetworkName field if non-nil, zero value otherwise.
+
+### GetNetworkNameOk
+
+`func (o *VlanOuiModeVO) GetNetworkNameOk() (*string, bool)`
+
+GetNetworkNameOk returns a tuple with the NetworkName field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetNetworkName
+
+`func (o *VlanOuiModeVO) SetNetworkName(v string)`
+
+SetNetworkName sets NetworkName field to given value.
+
+### HasNetworkName
+
+`func (o *VlanOuiModeVO) HasNetworkName() bool`
+
+HasNetworkName returns a boolean if a field has been set.
 
 ### GetOuiProfileId
 

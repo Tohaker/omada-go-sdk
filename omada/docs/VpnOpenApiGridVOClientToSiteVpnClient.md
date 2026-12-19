@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **CurrentPage** | Pointer to **int32** | Current page number. | [optional] 
 **CurrentSize** | Pointer to **int32** | Number of entries per page. | [optional] 
-**Data** | Pointer to [**[]ClientToSiteVpnClient**](ClientToSiteVpnClient.md) |  | [optional] 
+**Data** | Pointer to [**[]ClientToSiteVpnClient**](ClientToSiteVpnClient.md) | Items on the current page. | [optional] 
 **PfsCap** | Pointer to **[]int32** | All PFS configuration types supported by the device, 1:dh1; 2:dh2; 3:dh3; 14:dh14; 15:dh15. Default: dh1、dh2、dh5 | [optional] 
 **Phase1Proposal1Cap** | Pointer to **[]int32** | Proposal options for IKE negotiation phase-1. 0: MD5, 1: SHA1, 2:SHA256, 3:SHA384, 4:SHA512. Default: MD5, SHA1 and SHA256 | [optional] 
 **Phase2Proposal2Cap** | Pointer to **[]int32** | Proposal options for IKE negotiation phase-2. 0: MD5, 1: SHA1, 2:SHA256, 3:SHA384, 4:SHA512.+ Default: MD5, SHA1 and SHA256 | [optional] 
@@ -19,6 +19,7 @@ Name | Type | Description | Notes
 **SupportIpRange** | Pointer to **bool** | Whether ip range configuration is supported of the VPN | [optional] 
 **SupportL2TP** | Pointer to **bool** | Whether L2TP VPN is supported. | [optional] 
 **SupportLdap** | Pointer to **bool** | Whether LDAP authentication mode is supported of the VPN server | [optional] 
+**SupportNegotiationMode** | Pointer to **bool** | Whether this feature is supported by APP. | [optional] 
 **SupportOpenVpnDomain** | Pointer to **bool** | Whether OpenVPN supports inputting domain | [optional] 
 **SupportTunnelMode** | Pointer to **bool** | Whether tunnel mode configuration is supported of the VPN | [optional] 
 **SupportVpnUserTab** | Pointer to **bool** | Whether user tab configuration is supported of the VPN | [optional] 
@@ -417,6 +418,31 @@ SetSupportLdap sets SupportLdap field to given value.
 `func (o *VpnOpenApiGridVOClientToSiteVpnClient) HasSupportLdap() bool`
 
 HasSupportLdap returns a boolean if a field has been set.
+
+### GetSupportNegotiationMode
+
+`func (o *VpnOpenApiGridVOClientToSiteVpnClient) GetSupportNegotiationMode() bool`
+
+GetSupportNegotiationMode returns the SupportNegotiationMode field if non-nil, zero value otherwise.
+
+### GetSupportNegotiationModeOk
+
+`func (o *VpnOpenApiGridVOClientToSiteVpnClient) GetSupportNegotiationModeOk() (*bool, bool)`
+
+GetSupportNegotiationModeOk returns a tuple with the SupportNegotiationMode field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSupportNegotiationMode
+
+`func (o *VpnOpenApiGridVOClientToSiteVpnClient) SetSupportNegotiationMode(v bool)`
+
+SetSupportNegotiationMode sets SupportNegotiationMode field to given value.
+
+### HasSupportNegotiationMode
+
+`func (o *VpnOpenApiGridVOClientToSiteVpnClient) HasSupportNegotiationMode() bool`
+
+HasSupportNegotiationMode returns a boolean if a field has been set.
 
 ### GetSupportOpenVpnDomain
 

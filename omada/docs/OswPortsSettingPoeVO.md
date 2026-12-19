@@ -4,7 +4,6 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Site** | Pointer to **string** | Site to which the port belongs | [optional] 
 **ConfigMlagDad** | Pointer to **bool** | Indicates whether the current port is configured as M-LAG dad Link | [optional] 
 **ConfigMlagPeerLink** | Pointer to **bool** | Indicates whether the current port is configured as M-LAG peer Link | [optional] 
 **ConfigStack** | Pointer to **bool** | Indicates whether the current port is configured as a stack port (joined a stack aggregation group) | [optional] 
@@ -12,7 +11,7 @@ Name | Type | Description | Notes
 **Current** | Pointer to **float64** | Poe Current | [optional] 
 **Disable** | Pointer to **bool** | Indicates whether to disable the port | [optional] 
 **Duplex** | Pointer to **int32** | Duplex should be a value as follows: 0: Auto; 1: Half; 2: Full | [optional] 
-**LagSetting** | Pointer to [**OswStackLagVO**](OswStackLagVO.md) |  | [optional] 
+**LagSetting** | Pointer to [**OswStackLagVO**](OswStackLagVO.md) | Lag Setting | [optional] 
 **LinkSpeed** | Pointer to **int32** | Link Speed should be a value as follows: 0: auto; 1: 10M; 2: 100M; 3: 1000M; 4: 10G | [optional] 
 **MadUsed** | Pointer to **bool** | Mad Used | [optional] 
 **Operation** | Pointer to **string** | Operation should be a value as follows: SWITCHING; MIRRORING; AGGREGATING | [optional] 
@@ -22,12 +21,13 @@ Name | Type | Description | Notes
 **PoeStatus** | Pointer to **float64** | Poe Status | [optional] 
 **Port** | Pointer to **int32** | Port | [optional] 
 **PortName** | Pointer to **string** | Port Name | [optional] 
-**PortStatus** | Pointer to [**OswPortStatusVO**](OswPortStatusVO.md) |  | [optional] 
+**PortStatus** | Pointer to [**OswPortStatusVO**](OswPortStatusVO.md) | Port Status | [optional] 
 **Power** | Pointer to **float64** | Poe Power | [optional] 
+**Site** | Pointer to **string** | Site to which the port belongs | [optional] 
 **StackId** | Pointer to **string** | Stack ID to which the port belongs | [optional] 
 **StackName** | Pointer to **string** | Stack Name to which the port belongs | [optional] 
 **StackPortsGroupIndex** | Pointer to **int32** | Number of the stacking port aggregation group to join | [optional] 
-**StandardPort** | Pointer to [**OswStandPortVO**](OswStandPortVO.md) |  | [optional] 
+**StandardPort** | Pointer to [**OswStandPortVO**](OswStandPortVO.md) | Standard Port | [optional] 
 **SupportPoe** | Pointer to **bool** | Indicates whether PoE is supported | [optional] 
 **SwitchMac** | Pointer to **string** | Switch Mac to which the port belongs | [optional] 
 **SwitchName** | Pointer to **string** | Switch Name to which the port belongs | [optional] 
@@ -58,31 +58,6 @@ will change when the set of required properties is changed
 NewOswPortsSettingPoeVOWithDefaults instantiates a new OswPortsSettingPoeVO object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
-
-### GetSite
-
-`func (o *OswPortsSettingPoeVO) GetSite() string`
-
-GetSite returns the Site field if non-nil, zero value otherwise.
-
-### GetSiteOk
-
-`func (o *OswPortsSettingPoeVO) GetSiteOk() (*string, bool)`
-
-GetSiteOk returns a tuple with the Site field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetSite
-
-`func (o *OswPortsSettingPoeVO) SetSite(v string)`
-
-SetSite sets Site field to given value.
-
-### HasSite
-
-`func (o *OswPortsSettingPoeVO) HasSite() bool`
-
-HasSite returns a boolean if a field has been set.
 
 ### GetConfigMlagDad
 
@@ -558,6 +533,31 @@ SetPower sets Power field to given value.
 `func (o *OswPortsSettingPoeVO) HasPower() bool`
 
 HasPower returns a boolean if a field has been set.
+
+### GetSite
+
+`func (o *OswPortsSettingPoeVO) GetSite() string`
+
+GetSite returns the Site field if non-nil, zero value otherwise.
+
+### GetSiteOk
+
+`func (o *OswPortsSettingPoeVO) GetSiteOk() (*string, bool)`
+
+GetSiteOk returns a tuple with the Site field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSite
+
+`func (o *OswPortsSettingPoeVO) SetSite(v string)`
+
+SetSite sets Site field to given value.
+
+### HasSite
+
+`func (o *OswPortsSettingPoeVO) HasSite() bool`
+
+HasSite returns a boolean if a field has been set.
 
 ### GetStackId
 

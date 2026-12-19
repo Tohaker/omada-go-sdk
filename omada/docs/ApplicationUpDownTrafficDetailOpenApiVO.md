@@ -4,10 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ApplicationId** | Pointer to **int32** | Application ID. | [optional] 
+**ApplicationId** | Pointer to **int32** | The id of the application. This field will be removed in a future release; use id instead. | [optional] 
 **ApplicationName** | Pointer to **string** | Application name, such as: Microsoft Bing, Baidu and Microsoft Services. | [optional] 
 **Down** | Pointer to **int64** | Down traffic. | [optional] 
 **DownPacket** | Pointer to **int64** | Number of downstream packets | [optional] 
+**Id** | Pointer to **int32** | The id of the application, unified primary ID. | [optional] 
 **Up** | Pointer to **int64** | Up traffic. | [optional] 
 **UpPacket** | Pointer to **int64** | Number of upstream packets | [optional] 
 
@@ -129,6 +130,31 @@ SetDownPacket sets DownPacket field to given value.
 `func (o *ApplicationUpDownTrafficDetailOpenApiVO) HasDownPacket() bool`
 
 HasDownPacket returns a boolean if a field has been set.
+
+### GetId
+
+`func (o *ApplicationUpDownTrafficDetailOpenApiVO) GetId() int32`
+
+GetId returns the Id field if non-nil, zero value otherwise.
+
+### GetIdOk
+
+`func (o *ApplicationUpDownTrafficDetailOpenApiVO) GetIdOk() (*int32, bool)`
+
+GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetId
+
+`func (o *ApplicationUpDownTrafficDetailOpenApiVO) SetId(v int32)`
+
+SetId sets Id field to given value.
+
+### HasId
+
+`func (o *ApplicationUpDownTrafficDetailOpenApiVO) HasId() bool`
+
+HasId returns a boolean if a field has been set.
 
 ### GetUp
 

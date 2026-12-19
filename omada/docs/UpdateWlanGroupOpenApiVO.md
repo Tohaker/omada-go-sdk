@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Name** | **string** | WLAN group name should contain 1 to 128 characters. | 
+**Name** | **string** | WLAN group name should contain 1 to 128 characters. Required. | 
 
 ## Methods
 

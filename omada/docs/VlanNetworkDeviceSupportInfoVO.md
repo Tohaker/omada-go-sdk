@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**DevicePortSupportVlan** | Pointer to [**map[string]VlanNetworkDeviceSupportVO**](VlanNetworkDeviceSupportVO.md) | The map key is device mac. The map value is the device info | [optional] 
+**DevicePortSupportVlan** | Pointer to [**map[string]VlanNetworkDeviceSupportVO**](VlanNetworkDeviceSupportVO.md) | Device port VLAN support map. The map key is the device MAC address, and the map value is the device info. | [optional] 
 
 ## Methods
 

@@ -17,7 +17,7 @@ import (
 // checks if the PortSpeedCapVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &PortSpeedCapVO{}
 
-// PortSpeedCapVO Duplex
+// PortSpeedCapVO struct for PortSpeedCapVO
 type PortSpeedCapVO struct {
 	// Name
 	Name *string `json:"name,omitempty"`

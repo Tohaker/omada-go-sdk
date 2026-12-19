@@ -21,8 +21,9 @@ var _ MappedNullable = &MacFilteringGeneralSetting{}
 
 // MacFilteringGeneralSetting struct for MacFilteringGeneralSetting
 type MacFilteringGeneralSetting struct {
+	// Direction of the MAC filtering general setting.
 	Direction *GatewayDirectionEntity `json:"direction,omitempty"`
-	// Enable of the MAC filtering general setting.
+	// Whether MAC filtering is enabled. true: enabled; false: disabled. Required.
 	Enable bool `json:"enable"`
 	// Filter mode should be a value as follows: 0: allow; 1: deny.
 	FilterMode *int32 `json:"filterMode,omitempty"`

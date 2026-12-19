@@ -17,11 +17,11 @@ import (
 // checks if the OnuInformationConfigDTO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OnuInformationConfigDTO{}
 
-// OnuInformationConfigDTO Content
+// OnuInformationConfigDTO struct for OnuInformationConfigDTO
 type OnuInformationConfigDTO struct {
 	// Active status should be a value as follows:ACTIVE: ONU is in an active state, capable of data communication and carrying services. INACTIVE: ONU is in an inactive state, possibly due to unactivated configuration, being offline, configuration failure, or mismatched configuration.
 	ActiveStatus *string `json:"activeStatus,omitempty"`
-	// Admin status should be a value as follows:ACTIVATE,DEACTIVATE
+	// Admin status should be a value as follows:ACTIVATE,DEACTIVATE.
 	AdminStatus *string `json:"adminStatus,omitempty"`
 	// Config status should be a value as follows:SUCCESS: Configuration successfully delivered and recognized by the ONU.FAILED: Configuration not successfully delivered or not recognized by the ONU.
 	ConfigStatus *string `json:"configStatus,omitempty"`
@@ -37,7 +37,7 @@ type OnuInformationConfigDTO struct {
 	MacAddress *string `json:"macAddress,omitempty"`
 	// Match status should be a value as follows:MATCH: ONU hardware capabilities are consistent with the bound service template.MISMATCH: ONU hardware capabilities are inconsistent with the bound service template.
 	MatchStatus *string `json:"matchStatus,omitempty"`
-	// Online status should be a value as follows:ONLINE,OFFLINE
+	// Online status should be a value as follows:ONLINE,OFFLINE.
 	OnlineStatus *string `json:"onlineStatus,omitempty"`
 	// Description of ONU.OnuDescription should be 1-32 characters, including letters, numbers, and symbols (-@_:/.).
 	OnuDescription *string `json:"onuDescription,omitempty"`
@@ -56,6 +56,7 @@ type OnuInformationConfigDTO struct {
 	// Service profile.Display in the format: Service_Profile_Name + Service_Profile_ID.
 	ServiceProfile *string `json:"serviceProfile,omitempty"`
 	SoftWareVersion *string `json:"softWareVersion,omitempty"`
+	// Software version should contain 1 to 14 ASCII characters.
 	SoftwareVersion *OnuInformationConfigDTO `json:"softwareVersion,omitempty"`
 	// ONU's transmission power, in dBm.
 	TransmittedOpticalPower *string `json:"transmittedOpticalPower,omitempty"`

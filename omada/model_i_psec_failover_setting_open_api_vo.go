@@ -17,13 +17,13 @@ import (
 // checks if the IPsecFailoverSettingOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &IPsecFailoverSettingOpenApiVO{}
 
-// IPsecFailoverSettingOpenApiVO Setting of the IPSec failover.
+// IPsecFailoverSettingOpenApiVO struct for IPsecFailoverSettingOpenApiVO
 type IPsecFailoverSettingOpenApiVO struct {
 	// Backup WAN of the IPSec failover.
 	BackupWan *string `json:"backupWan,omitempty"`
 	// Failback of the IPSec failover.
 	Failback *bool `json:"failback,omitempty"`
-	// Failback time should be within the range of 10–3600s.
+	// Failback time should be within the range of 10–3600s. Unit: second.
 	FailbackTime *int32 `json:"failbackTime,omitempty"`
 	// Indicates whether to use the IPSec failover.
 	Failover *bool `json:"failover,omitempty"`

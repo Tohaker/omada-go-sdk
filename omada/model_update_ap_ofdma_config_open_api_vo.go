@@ -21,8 +21,10 @@ var _ MappedNullable = &UpdateApOfdmaConfigOpenApiVO{}
 type UpdateApOfdmaConfigOpenApiVO struct {
 	// Advanced feature OFDMA 2G config status. True: enable, false: disable.
 	OfdmaEnable2g *bool `json:"ofdmaEnable2g,omitempty"`
-	// Advanced feature OFDMA 5G1 config status. True: enable, false: disable.
+	// Advanced feature OFDMA 5G config status. True: enable, false: disable.
 	OfdmaEnable5g *bool `json:"ofdmaEnable5g,omitempty"`
+	// Advanced feature OFDMA 5G1 config status. True: enable, false: disable.
+	OfdmaEnable5g1 *bool `json:"ofdmaEnable5g1,omitempty"`
 	// Advanced feature OFDMA 5G2 config status. True: enable, false: disable.
 	OfdmaEnable5g2 *bool `json:"ofdmaEnable5g2,omitempty"`
 	// Advanced feature OFDMA 6G config status. True: enable, false: disable.
@@ -110,6 +112,38 @@ func (o *UpdateApOfdmaConfigOpenApiVO) SetOfdmaEnable5g(v bool) {
 	o.OfdmaEnable5g = &v
 }
 
+// GetOfdmaEnable5g1 returns the OfdmaEnable5g1 field value if set, zero value otherwise.
+func (o *UpdateApOfdmaConfigOpenApiVO) GetOfdmaEnable5g1() bool {
+	if o == nil || IsNil(o.OfdmaEnable5g1) {
+		var ret bool
+		return ret
+	}
+	return *o.OfdmaEnable5g1
+}
+
+// GetOfdmaEnable5g1Ok returns a tuple with the OfdmaEnable5g1 field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateApOfdmaConfigOpenApiVO) GetOfdmaEnable5g1Ok() (*bool, bool) {
+	if o == nil || IsNil(o.OfdmaEnable5g1) {
+		return nil, false
+	}
+	return o.OfdmaEnable5g1, true
+}
+
+// HasOfdmaEnable5g1 returns a boolean if a field has been set.
+func (o *UpdateApOfdmaConfigOpenApiVO) HasOfdmaEnable5g1() bool {
+	if o != nil && !IsNil(o.OfdmaEnable5g1) {
+		return true
+	}
+
+	return false
+}
+
+// SetOfdmaEnable5g1 gets a reference to the given bool and assigns it to the OfdmaEnable5g1 field.
+func (o *UpdateApOfdmaConfigOpenApiVO) SetOfdmaEnable5g1(v bool) {
+	o.OfdmaEnable5g1 = &v
+}
+
 // GetOfdmaEnable5g2 returns the OfdmaEnable5g2 field value if set, zero value otherwise.
 func (o *UpdateApOfdmaConfigOpenApiVO) GetOfdmaEnable5g2() bool {
 	if o == nil || IsNil(o.OfdmaEnable5g2) {
@@ -189,6 +223,9 @@ func (o UpdateApOfdmaConfigOpenApiVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.OfdmaEnable5g) {
 		toSerialize["ofdmaEnable5g"] = o.OfdmaEnable5g
+	}
+	if !IsNil(o.OfdmaEnable5g1) {
+		toSerialize["ofdmaEnable5g1"] = o.OfdmaEnable5g1
 	}
 	if !IsNil(o.OfdmaEnable5g2) {
 		toSerialize["ofdmaEnable5g2"] = o.OfdmaEnable5g2

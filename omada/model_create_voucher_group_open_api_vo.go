@@ -29,7 +29,7 @@ type CreateVoucherGroupOpenApiVO struct {
 	CodeForm []int32 `json:"codeForm"`
 	// The length of voucher code. It should be within the range of 6–10.
 	CodeLength int32 `json:"codeLength"`
-	// Currency Short Code of voucher. For the values of Currency Short Code, refer to section 5.4.2 of the Open API Access Guide.
+	// Currency Short Code of voucher. For the values of Currency Short Code, refer to section 7.4.1 of the OpenAPI Access Guide.
 	Currency *string `json:"currency,omitempty"`
 	// Description of the voucher group
 	Description *string `json:"description,omitempty"`
@@ -53,7 +53,9 @@ type CreateVoucherGroupOpenApiVO struct {
 	Portals []string `json:"portals,omitempty"`
 	// Print comments of the voucher group
 	PrintComments *string `json:"printComments,omitempty"`
+	// When configuring rate limit, can only configure one of rateLimitProfileId or customRateLimit
 	RateLimit RateLimitOpenApiVO `json:"rateLimit"`
+	// Specified time period that voucher can be used. When parameter [validityType] is 2, parameter [schedule] is required
 	Schedule *VoucherScheduleOpenApiVO `json:"schedule,omitempty"`
 	// The timing type of the voucher. It should be a value as follows: 0: Timing by time, clients can use vouchers for specified time duration. 1: Timing by usage, clients can use vouchers for the duration of actual usage
 	TimingType int32 `json:"timingType"`

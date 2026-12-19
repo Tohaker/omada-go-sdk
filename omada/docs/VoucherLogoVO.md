@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**FileName** | Pointer to **string** |  | [optional] 
-**Id** | Pointer to **string** |  | [optional] 
-**Url** | Pointer to **string** |  | [optional] 
+**FileName** | Pointer to **string** | Original file name | [optional] 
+**Id** | Pointer to **string** | Logo ID | [optional] 
+**Url** | Pointer to **string** | Logo URL | [optional] 
 
 ## Methods
 

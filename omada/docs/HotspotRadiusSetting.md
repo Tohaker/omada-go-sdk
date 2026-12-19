@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AuthMode** | **int32** | RADIUS auth mode, should be a value as follows: 1: PAP; 2: CHAP | 
-**AuthTimeout** | [**AuthTimeoutSetting**](AuthTimeoutSetting.md) |  | 
+**AuthTimeout** | [**AuthTimeoutSetting**](AuthTimeoutSetting.md) | RADIUS auth timeout setting. | 
 **DisconnectReq** | Pointer to **bool** | Whether to support disconnect messages. | [optional] 
 **NasId** | **string** | RADIUS Attribute: NasID, should contain 1 to 64 characters. | 
 **RadiusProfileId** | **string** | RADIUS profile ID. | 

@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Macs** | **[]string** | The device MAC address list. | 
+**Macs** | **[]string** | The device MAC address list. Required. | 
 
 ## Methods
 

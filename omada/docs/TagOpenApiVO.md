@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Name** | **string** | Tag name should contain 1 to 128 ASCII characters. | 
+**Name** | **string** | Tag name should contain 1 to 128 ASCII characters. Required. | 
 
 ## Methods
 

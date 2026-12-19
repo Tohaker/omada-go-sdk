@@ -19,6 +19,7 @@ var _ MappedNullable = &BatchModifyIbeaconV2OpenApiVO{}
 
 // BatchModifyIbeaconV2OpenApiVO struct for BatchModifyIbeaconV2OpenApiVO
 type BatchModifyIbeaconV2OpenApiVO struct {
+	// Ibeacon config.
 	Config *BatchConfigIotBtIbeaconV2OpenApiVO `json:"config,omitempty"`
 	// A set of Bluetooth Advertising entry ids to be modified.
 	Ids []string `json:"ids,omitempty"`

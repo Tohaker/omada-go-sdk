@@ -17,7 +17,7 @@ import (
 // checks if the OswNormalPortListVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswNormalPortListVO{}
 
-// OswNormalPortListVO List of Switch MAC and ports.
+// OswNormalPortListVO struct for OswNormalPortListVO
 type OswNormalPortListVO struct {
 	// Switch MAC Address
 	Mac *string `json:"mac,omitempty"`

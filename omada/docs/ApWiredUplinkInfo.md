@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **DownPackets** | Pointer to **int64** | Uplink Device downPackets | [optional] 
 **Duplex** | Pointer to **int32** | Duplex should be a value as follows: 0: LAN disconnected; 1: half; 2: full | [optional] 
 **Ip** | Pointer to **string** | Uplink device ip. | [optional] 
+**Ipv6List** | Pointer to **[]string** | Ipv6 address List | [optional] 
 **LinkSpeed** | Pointer to **int32** | Uplink port link speed | [optional] 
 **LinkStatus** | Pointer to **int32** | Uplink port link status | [optional] 
 **Model** | Pointer to **string** | Uplink device model | [optional] 
@@ -22,7 +23,7 @@ Name | Type | Description | Notes
 **PortType** | Pointer to **int32** | Port Type, 0:ETH, 1:POTS, 2:SFP | [optional] 
 **Rate** | Pointer to **string** | Negotiation rate, LAN(connected): 10,100,1000,2500,10000, LAN(disconnected):0, Unit:Mbps | [optional] 
 **RxPower** | Pointer to **float64** | Rx Power, only supported by some devices. | [optional] 
-**StackId** | Pointer to **string** |  | [optional] 
+**StackId** | Pointer to **string** | Only valid when the uplink device is stack. | [optional] 
 **Temp** | Pointer to **float64** | Temperature, only supported by some devices. | [optional] 
 **TxPower** | Pointer to **float64** | Tx power, only supported by some devices. | [optional] 
 **Type** | Pointer to **string** | Uplink device type | [optional] 
@@ -253,6 +254,31 @@ SetIp sets Ip field to given value.
 `func (o *ApWiredUplinkInfo) HasIp() bool`
 
 HasIp returns a boolean if a field has been set.
+
+### GetIpv6List
+
+`func (o *ApWiredUplinkInfo) GetIpv6List() []string`
+
+GetIpv6List returns the Ipv6List field if non-nil, zero value otherwise.
+
+### GetIpv6ListOk
+
+`func (o *ApWiredUplinkInfo) GetIpv6ListOk() (*[]string, bool)`
+
+GetIpv6ListOk returns a tuple with the Ipv6List field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIpv6List
+
+`func (o *ApWiredUplinkInfo) SetIpv6List(v []string)`
+
+SetIpv6List sets Ipv6List field to given value.
+
+### HasIpv6List
+
+`func (o *ApWiredUplinkInfo) HasIpv6List() bool`
+
+HasIpv6List returns a boolean if a field has been set.
 
 ### GetLinkSpeed
 

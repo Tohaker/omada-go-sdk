@@ -17,9 +17,12 @@ import (
 // checks if the MirroredLag type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &MirroredLag{}
 
-// MirroredLag Monitored LAG
+// MirroredLag struct for MirroredLag
 type MirroredLag struct {
-	// Lag ID
+	// Lag ID.
+	Id *int32 `json:"id,omitempty"`
+	// Lag ID.  The field will be removed in a future release; use id instead.
+	// Deprecated
 	LagId *int32 `json:"lagId,omitempty"`
 	// Lag Name
 	LagName *string `json:"lagName,omitempty"`
@@ -42,7 +45,40 @@ func NewMirroredLagWithDefaults() *MirroredLag {
 	return &this
 }
 
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *MirroredLag) GetId() int32 {
+	if o == nil || IsNil(o.Id) {
+		var ret int32
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *MirroredLag) GetIdOk() (*int32, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *MirroredLag) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given int32 and assigns it to the Id field.
+func (o *MirroredLag) SetId(v int32) {
+	o.Id = &v
+}
+
 // GetLagId returns the LagId field value if set, zero value otherwise.
+// Deprecated
 func (o *MirroredLag) GetLagId() int32 {
 	if o == nil || IsNil(o.LagId) {
 		var ret int32
@@ -53,6 +89,7 @@ func (o *MirroredLag) GetLagId() int32 {
 
 // GetLagIdOk returns a tuple with the LagId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *MirroredLag) GetLagIdOk() (*int32, bool) {
 	if o == nil || IsNil(o.LagId) {
 		return nil, false
@@ -70,6 +107,7 @@ func (o *MirroredLag) HasLagId() bool {
 }
 
 // SetLagId gets a reference to the given int32 and assigns it to the LagId field.
+// Deprecated
 func (o *MirroredLag) SetLagId(v int32) {
 	o.LagId = &v
 }
@@ -116,6 +154,9 @@ func (o MirroredLag) MarshalJSON() ([]byte, error) {
 
 func (o MirroredLag) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
+	}
 	if !IsNil(o.LagId) {
 		toSerialize["lagId"] = o.LagId
 	}

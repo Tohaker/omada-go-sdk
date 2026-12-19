@@ -1,19 +1,19 @@
 # WireguardVPNAPI
 
-All URIs are relative to *https://use1-omada-northbound.tplinkcloud.com*
+All URIs are relative to *http://localhost:8088*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**CreatePeer**](WireguardVPNAPI.md#createpeer) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/vpn/wireguard-peers | Create new wireguard peer
 [**CreateWireguard**](WireguardVPNAPI.md#createwireguard) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/vpn/wireguards | Create new wireguard
-[**DeletePeer**](WireguardVPNAPI.md#deletepeer) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/vpn/wireguard-peers/{id} | Delete an existing wireguard peer
-[**DeleteWireguard**](WireguardVPNAPI.md#deletewireguard) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/vpn/wireguards/{id} | Delete an existing wireguard
+[**DeletePeer**](WireguardVPNAPI.md#deletepeer) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/vpn/wireguard-peers/{peerId} | Delete an existing wireguard peer
+[**DeleteWireguard**](WireguardVPNAPI.md#deletewireguard) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/vpn/wireguards/{wireguardId} | Delete an existing wireguard
 [**GetWireguardKey**](WireguardVPNAPI.md#getwireguardkey) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/vpn/wireguard-key | Get new private key and public key
 [**GetWireguardSummary**](WireguardVPNAPI.md#getwireguardsummary) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/vpn/wireguard-summarys | Get all wireguard&#39;s id and name info
 [**ListPeer**](WireguardVPNAPI.md#listpeer) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/vpn/wireguard-peers | Get wireguard peer list
 [**ListWireguard**](WireguardVPNAPI.md#listwireguard) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/vpn/wireguards | Get wireguard list
-[**ModifyPeer**](WireguardVPNAPI.md#modifypeer) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/vpn/wireguard-peers/{id} | Modify an existing wireguard peer
-[**ModifyWireguard**](WireguardVPNAPI.md#modifywireguard) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/vpn/wireguards/{id} | Modify an existing wireguard
+[**ModifyPeer**](WireguardVPNAPI.md#modifypeer) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/vpn/wireguard-peers/{peerId} | Modify an existing wireguard peer
+[**ModifyWireguard**](WireguardVPNAPI.md#modifywireguard) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/vpn/wireguards/{wireguardId} | Modify an existing wireguard
 
 
 
@@ -169,7 +169,7 @@ Name | Type | Description  | Notes
 
 ## DeletePeer
 
-> OperationResponseWithoutResult DeletePeer(ctx, omadacId, siteId, id).Execute()
+> OperationResponseWithoutResult DeletePeer(ctx, omadacId, siteId, peerId).Execute()
 
 Delete an existing wireguard peer
 
@@ -190,11 +190,11 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	id := "id_example" // string | Peer ID
+	peerId := "peerId_example" // string | Peer ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.WireguardVPNAPI.DeletePeer(context.Background(), omadacId, siteId, id).Execute()
+	resp, r, err := apiClient.WireguardVPNAPI.DeletePeer(context.Background(), omadacId, siteId, peerId).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `WireguardVPNAPI.DeletePeer``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -212,7 +212,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**id** | **string** | Peer ID | 
+**peerId** | **string** | Peer ID | 
 
 ### Other Parameters
 
@@ -245,7 +245,7 @@ Name | Type | Description  | Notes
 
 ## DeleteWireguard
 
-> OperationResponseWithoutResult DeleteWireguard(ctx, omadacId, siteId, id).Execute()
+> OperationResponseWithoutResult DeleteWireguard(ctx, omadacId, siteId, wireguardId).Execute()
 
 Delete an existing wireguard
 
@@ -266,11 +266,11 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	id := "id_example" // string | WireGuard VPN ID
+	wireguardId := "wireguardId_example" // string | WireGuard VPN ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.WireguardVPNAPI.DeleteWireguard(context.Background(), omadacId, siteId, id).Execute()
+	resp, r, err := apiClient.WireguardVPNAPI.DeleteWireguard(context.Background(), omadacId, siteId, wireguardId).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `WireguardVPNAPI.DeleteWireguard``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -288,7 +288,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**id** | **string** | WireGuard VPN ID | 
+**wireguardId** | **string** | WireGuard VPN ID | 
 
 ### Other Parameters
 
@@ -321,7 +321,7 @@ Name | Type | Description  | Notes
 
 ## GetWireguardKey
 
-> OperationResponseWireguardKeyOpenApiVO GetWireguardKey(ctx, omadacId, siteId).Execute()
+> OperationResponseWireguardKeyOpenApiVO GetWireguardKey(ctx, omadacId, siteId).PrivateKey(privateKey).Execute()
 
 Get new private key and public key
 
@@ -342,10 +342,11 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
+	privateKey := "privateKey_example" // string | Get the public key corresponding to the privateKey (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.WireguardVPNAPI.GetWireguardKey(context.Background(), omadacId, siteId).Execute()
+	resp, r, err := apiClient.WireguardVPNAPI.GetWireguardKey(context.Background(), omadacId, siteId).PrivateKey(privateKey).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `WireguardVPNAPI.GetWireguardKey``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -373,6 +374,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **privateKey** | **string** | Get the public key corresponding to the privateKey | 
 
 ### Return type
 
@@ -488,8 +490,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 	searchKey := "searchKey_example" // string | searchKey (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -522,8 +524,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
  **searchKey** | **string** | searchKey | 
 
 ### Return type
@@ -567,8 +569,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 	searchKey := "searchKey_example" // string | searchKey (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -601,8 +603,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
  **searchKey** | **string** | searchKey | 
 
 ### Return type
@@ -625,7 +627,7 @@ Name | Type | Description  | Notes
 
 ## ModifyPeer
 
-> OperationResponseWithoutResult ModifyPeer(ctx, omadacId, siteId, id).WireguardPeerOpenApiVO(wireguardPeerOpenApiVO).Execute()
+> OperationResponseWithoutResult ModifyPeer(ctx, omadacId, siteId, peerId).WireguardPeerOpenApiVO(wireguardPeerOpenApiVO).Execute()
 
 Modify an existing wireguard peer
 
@@ -646,12 +648,12 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	id := "id_example" // string | Peer ID
+	peerId := "peerId_example" // string | Peer ID
 	wireguardPeerOpenApiVO := *openapiclient.NewWireguardPeerOpenApiVO([]string{"AllowAddress_example"}, "InterfaceId_example", int32(123), "Name_example", "PublicKey_example", false) // WireguardPeerOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.WireguardVPNAPI.ModifyPeer(context.Background(), omadacId, siteId, id).WireguardPeerOpenApiVO(wireguardPeerOpenApiVO).Execute()
+	resp, r, err := apiClient.WireguardVPNAPI.ModifyPeer(context.Background(), omadacId, siteId, peerId).WireguardPeerOpenApiVO(wireguardPeerOpenApiVO).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `WireguardVPNAPI.ModifyPeer``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -669,7 +671,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**id** | **string** | Peer ID | 
+**peerId** | **string** | Peer ID | 
 
 ### Other Parameters
 
@@ -703,7 +705,7 @@ Name | Type | Description  | Notes
 
 ## ModifyWireguard
 
-> OperationResponseWithoutResult ModifyWireguard(ctx, omadacId, siteId, id).WireguardOpenApiVO(wireguardOpenApiVO).Execute()
+> OperationResponseWithoutResult ModifyWireguard(ctx, omadacId, siteId, wireguardId).WireguardOpenApiVO(wireguardOpenApiVO).Execute()
 
 Modify an existing wireguard
 
@@ -724,12 +726,12 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	id := "id_example" // string | Wireguard ID
+	wireguardId := "wireguardId_example" // string | WireGuard VPN ID
 	wireguardOpenApiVO := *openapiclient.NewWireguardOpenApiVO(int32(123), "LocalIp_example", int32(123), "Name_example", "PrivateKey_example", false) // WireguardOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.WireguardVPNAPI.ModifyWireguard(context.Background(), omadacId, siteId, id).WireguardOpenApiVO(wireguardOpenApiVO).Execute()
+	resp, r, err := apiClient.WireguardVPNAPI.ModifyWireguard(context.Background(), omadacId, siteId, wireguardId).WireguardOpenApiVO(wireguardOpenApiVO).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `WireguardVPNAPI.ModifyWireguard``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -747,7 +749,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**id** | **string** | Wireguard ID | 
+**wireguardId** | **string** | WireGuard VPN ID | 
 
 ### Other Parameters
 

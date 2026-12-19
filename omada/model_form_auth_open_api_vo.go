@@ -21,10 +21,11 @@ var _ MappedNullable = &FormAuthOpenApiVO{}
 type FormAuthOpenApiVO struct {
 	// The number of form's answers.
 	AnswerNum *int64 `json:"answerNum,omitempty"`
+	// Authentication timeout time. Display when enabled, otherwise no display.
 	AuthTimeout *AuthTimeOpenApiVO `json:"authTimeout,omitempty"`
 	// Form card list.
 	CardList []FormAuthCardOpenApiVO `json:"cardList,omitempty"`
-	// Created time of the form.
+	// Created time of the form. unit: millisecond
 	CreateTime *int64 `json:"createTime,omitempty"`
 	// Auth form ID
 	Id *string `json:"id,omitempty"`
@@ -35,6 +36,8 @@ type FormAuthOpenApiVO struct {
 	// Note should contain 1-2000 characters.
 	Note *string `json:"note,omitempty"`
 	// Portal names corresponding to the bound portal.
+	PortalNames []string `json:"portalNames,omitempty"`
+	// Portal ids corresponding to the bound portal.
 	Portals []string `json:"portals,omitempty"`
 	// Form title (display for the authentication user). It should contain 1-2000 characters.
 	Title *string `json:"title,omitempty"`
@@ -313,6 +316,38 @@ func (o *FormAuthOpenApiVO) SetNote(v string) {
 	o.Note = &v
 }
 
+// GetPortalNames returns the PortalNames field value if set, zero value otherwise.
+func (o *FormAuthOpenApiVO) GetPortalNames() []string {
+	if o == nil || IsNil(o.PortalNames) {
+		var ret []string
+		return ret
+	}
+	return o.PortalNames
+}
+
+// GetPortalNamesOk returns a tuple with the PortalNames field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *FormAuthOpenApiVO) GetPortalNamesOk() ([]string, bool) {
+	if o == nil || IsNil(o.PortalNames) {
+		return nil, false
+	}
+	return o.PortalNames, true
+}
+
+// HasPortalNames returns a boolean if a field has been set.
+func (o *FormAuthOpenApiVO) HasPortalNames() bool {
+	if o != nil && !IsNil(o.PortalNames) {
+		return true
+	}
+
+	return false
+}
+
+// SetPortalNames gets a reference to the given []string and assigns it to the PortalNames field.
+func (o *FormAuthOpenApiVO) SetPortalNames(v []string) {
+	o.PortalNames = v
+}
+
 // GetPortals returns the Portals field value if set, zero value otherwise.
 func (o *FormAuthOpenApiVO) GetPortals() []string {
 	if o == nil || IsNil(o.Portals) {
@@ -410,6 +445,9 @@ func (o FormAuthOpenApiVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Note) {
 		toSerialize["note"] = o.Note
+	}
+	if !IsNil(o.PortalNames) {
+		toSerialize["portalNames"] = o.PortalNames
 	}
 	if !IsNil(o.Portals) {
 		toSerialize["portals"] = o.Portals

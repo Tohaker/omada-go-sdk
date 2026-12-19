@@ -25,9 +25,9 @@ type QosBwcDetailOpenApiVO struct {
 	Direction *int32 `json:"direction,omitempty"`
 	// The ID of Bandwidth Control rule.
 	Id *string `json:"id,omitempty"`
-	// The Inbound Bandwidth of Bandwidth Control rule should be within the range of 100-1000000.
+	// The Inbound Bandwidth of Bandwidth Control rule should be within the range of 100-1000000(kbps).
 	InBandwidth *int32 `json:"inBandwidth,omitempty"`
-	// The Outbound Bandwidth of Bandwidth Control rule should be within the range of 100-1000000.
+	// The Outbound Bandwidth of Bandwidth Control rule should be within the range of 100-1000000(kbps).
 	OutBandwidth *int32 `json:"outBandwidth,omitempty"`
 	// The Outbound TCP ACK Prioritize of Bandwidth Control rule, valid values are true or false.
 	OutPrioritization *bool `json:"outPrioritization,omitempty"`

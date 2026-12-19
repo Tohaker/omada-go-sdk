@@ -19,7 +19,7 @@ var _ MappedNullable = &VlanNetworkDeviceSupportInfoVO{}
 
 // VlanNetworkDeviceSupportInfoVO struct for VlanNetworkDeviceSupportInfoVO
 type VlanNetworkDeviceSupportInfoVO struct {
-	// The map key is device mac. The map value is the device info
+	// Device port VLAN support map. The map key is the device MAC address, and the map value is the device info.
 	DevicePortSupportVlan *map[string]VlanNetworkDeviceSupportVO `json:"devicePortSupportVlan,omitempty"`
 }
 

@@ -19,7 +19,7 @@ import (
 // checks if the ClientIpSetting type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ClientIpSetting{}
 
-// ClientIpSetting Client IP setting.
+// ClientIpSetting struct for ClientIpSetting
 type ClientIpSetting struct {
 	// Client IP.
 	Ip *string `json:"ip,omitempty"`

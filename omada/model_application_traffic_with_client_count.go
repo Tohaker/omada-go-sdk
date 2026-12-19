@@ -17,24 +17,33 @@ import (
 // checks if the ApplicationTrafficWithClientCount type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ApplicationTrafficWithClientCount{}
 
-// ApplicationTrafficWithClientCount The applications info using by the client.
+// ApplicationTrafficWithClientCount struct for ApplicationTrafficWithClientCount
 type ApplicationTrafficWithClientCount struct {
 	// The description of the application.
 	ApplicationDescription *string `json:"applicationDescription,omitempty"`
-	// The id of the application.
+	// The id of the application. This field will be removed in a future release; use id instead.
+	// Deprecated
 	ApplicationId *int32 `json:"applicationId,omitempty"`
 	// The name of the application.
 	ApplicationName *string `json:"applicationName,omitempty"`
 	// The number of clients using the app.
 	ClientsCount *int32 `json:"clientsCount,omitempty"`
+	// The total amount of down traffic used by the app.
+	Down *int64 `json:"down,omitempty"`
 	// The id of the category.
 	FamilyId *int32 `json:"familyId,omitempty"`
 	// The name of the category.
 	FamilyName *string `json:"familyName,omitempty"`
+	// The id of the application, unified primary ID.
+	Id *int32 `json:"id,omitempty"`
+	// The total amount of traffic used by all apps.
+	TotalTraffic *int64 `json:"totalTraffic,omitempty"`
 	// The total amount of traffic used by the app.
 	Traffic *int64 `json:"traffic,omitempty"`
 	// The percentage of traffic used by the app.
 	TrafficPercent *float64 `json:"trafficPercent,omitempty"`
+	// The total amount of up traffic used by the app.
+	Up *int64 `json:"up,omitempty"`
 }
 
 // NewApplicationTrafficWithClientCount instantiates a new ApplicationTrafficWithClientCount object
@@ -87,6 +96,7 @@ func (o *ApplicationTrafficWithClientCount) SetApplicationDescription(v string) 
 }
 
 // GetApplicationId returns the ApplicationId field value if set, zero value otherwise.
+// Deprecated
 func (o *ApplicationTrafficWithClientCount) GetApplicationId() int32 {
 	if o == nil || IsNil(o.ApplicationId) {
 		var ret int32
@@ -97,6 +107,7 @@ func (o *ApplicationTrafficWithClientCount) GetApplicationId() int32 {
 
 // GetApplicationIdOk returns a tuple with the ApplicationId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *ApplicationTrafficWithClientCount) GetApplicationIdOk() (*int32, bool) {
 	if o == nil || IsNil(o.ApplicationId) {
 		return nil, false
@@ -114,6 +125,7 @@ func (o *ApplicationTrafficWithClientCount) HasApplicationId() bool {
 }
 
 // SetApplicationId gets a reference to the given int32 and assigns it to the ApplicationId field.
+// Deprecated
 func (o *ApplicationTrafficWithClientCount) SetApplicationId(v int32) {
 	o.ApplicationId = &v
 }
@@ -182,6 +194,38 @@ func (o *ApplicationTrafficWithClientCount) SetClientsCount(v int32) {
 	o.ClientsCount = &v
 }
 
+// GetDown returns the Down field value if set, zero value otherwise.
+func (o *ApplicationTrafficWithClientCount) GetDown() int64 {
+	if o == nil || IsNil(o.Down) {
+		var ret int64
+		return ret
+	}
+	return *o.Down
+}
+
+// GetDownOk returns a tuple with the Down field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ApplicationTrafficWithClientCount) GetDownOk() (*int64, bool) {
+	if o == nil || IsNil(o.Down) {
+		return nil, false
+	}
+	return o.Down, true
+}
+
+// HasDown returns a boolean if a field has been set.
+func (o *ApplicationTrafficWithClientCount) HasDown() bool {
+	if o != nil && !IsNil(o.Down) {
+		return true
+	}
+
+	return false
+}
+
+// SetDown gets a reference to the given int64 and assigns it to the Down field.
+func (o *ApplicationTrafficWithClientCount) SetDown(v int64) {
+	o.Down = &v
+}
+
 // GetFamilyId returns the FamilyId field value if set, zero value otherwise.
 func (o *ApplicationTrafficWithClientCount) GetFamilyId() int32 {
 	if o == nil || IsNil(o.FamilyId) {
@@ -244,6 +288,70 @@ func (o *ApplicationTrafficWithClientCount) HasFamilyName() bool {
 // SetFamilyName gets a reference to the given string and assigns it to the FamilyName field.
 func (o *ApplicationTrafficWithClientCount) SetFamilyName(v string) {
 	o.FamilyName = &v
+}
+
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *ApplicationTrafficWithClientCount) GetId() int32 {
+	if o == nil || IsNil(o.Id) {
+		var ret int32
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ApplicationTrafficWithClientCount) GetIdOk() (*int32, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *ApplicationTrafficWithClientCount) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given int32 and assigns it to the Id field.
+func (o *ApplicationTrafficWithClientCount) SetId(v int32) {
+	o.Id = &v
+}
+
+// GetTotalTraffic returns the TotalTraffic field value if set, zero value otherwise.
+func (o *ApplicationTrafficWithClientCount) GetTotalTraffic() int64 {
+	if o == nil || IsNil(o.TotalTraffic) {
+		var ret int64
+		return ret
+	}
+	return *o.TotalTraffic
+}
+
+// GetTotalTrafficOk returns a tuple with the TotalTraffic field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ApplicationTrafficWithClientCount) GetTotalTrafficOk() (*int64, bool) {
+	if o == nil || IsNil(o.TotalTraffic) {
+		return nil, false
+	}
+	return o.TotalTraffic, true
+}
+
+// HasTotalTraffic returns a boolean if a field has been set.
+func (o *ApplicationTrafficWithClientCount) HasTotalTraffic() bool {
+	if o != nil && !IsNil(o.TotalTraffic) {
+		return true
+	}
+
+	return false
+}
+
+// SetTotalTraffic gets a reference to the given int64 and assigns it to the TotalTraffic field.
+func (o *ApplicationTrafficWithClientCount) SetTotalTraffic(v int64) {
+	o.TotalTraffic = &v
 }
 
 // GetTraffic returns the Traffic field value if set, zero value otherwise.
@@ -310,6 +418,38 @@ func (o *ApplicationTrafficWithClientCount) SetTrafficPercent(v float64) {
 	o.TrafficPercent = &v
 }
 
+// GetUp returns the Up field value if set, zero value otherwise.
+func (o *ApplicationTrafficWithClientCount) GetUp() int64 {
+	if o == nil || IsNil(o.Up) {
+		var ret int64
+		return ret
+	}
+	return *o.Up
+}
+
+// GetUpOk returns a tuple with the Up field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ApplicationTrafficWithClientCount) GetUpOk() (*int64, bool) {
+	if o == nil || IsNil(o.Up) {
+		return nil, false
+	}
+	return o.Up, true
+}
+
+// HasUp returns a boolean if a field has been set.
+func (o *ApplicationTrafficWithClientCount) HasUp() bool {
+	if o != nil && !IsNil(o.Up) {
+		return true
+	}
+
+	return false
+}
+
+// SetUp gets a reference to the given int64 and assigns it to the Up field.
+func (o *ApplicationTrafficWithClientCount) SetUp(v int64) {
+	o.Up = &v
+}
+
 func (o ApplicationTrafficWithClientCount) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -332,17 +472,29 @@ func (o ApplicationTrafficWithClientCount) ToMap() (map[string]interface{}, erro
 	if !IsNil(o.ClientsCount) {
 		toSerialize["clientsCount"] = o.ClientsCount
 	}
+	if !IsNil(o.Down) {
+		toSerialize["down"] = o.Down
+	}
 	if !IsNil(o.FamilyId) {
 		toSerialize["familyId"] = o.FamilyId
 	}
 	if !IsNil(o.FamilyName) {
 		toSerialize["familyName"] = o.FamilyName
 	}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
+	}
+	if !IsNil(o.TotalTraffic) {
+		toSerialize["totalTraffic"] = o.TotalTraffic
+	}
 	if !IsNil(o.Traffic) {
 		toSerialize["traffic"] = o.Traffic
 	}
 	if !IsNil(o.TrafficPercent) {
 		toSerialize["trafficPercent"] = o.TrafficPercent
+	}
+	if !IsNil(o.Up) {
+		toSerialize["up"] = o.Up
 	}
 	return toSerialize, nil
 }

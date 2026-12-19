@@ -21,9 +21,11 @@ var _ MappedNullable = &OswStackMemberLagOpenApiVO{}
 
 // OswStackMemberLagOpenApiVO struct for OswStackMemberLagOpenApiVO
 type OswStackMemberLagOpenApiVO struct {
+	// Speed Limit. Required when bandWidthCtrlType is 1 (Rate Limit).
 	BandCtrl *OswBandCtrlVO `json:"bandCtrl,omitempty"`
-	// BandWidthCtrlType should be a value as follows: 0: Off; 1: Rate Limit; 2: Storming Control
+	// BandWidthCtrlType should be a value as follows: 0: Off; 1: Rate Limit; 2: Storming Control. Unless profileOverrideEnable is false: 1 requires bandCtrl with at least one of ingressEnable/egressEnable true; 2 requires stormCtrl with at least one of broadcastEnable/multicastEnable/unknownUnicastEnable true.
 	BandWidthCtrlType *int32 `json:"bandWidthCtrlType,omitempty"`
+	// Dhcp L2 Relay Setting
 	DhcpL2RelaySettings *OswPortDhcpL2RelayVO `json:"dhcpL2RelaySettings,omitempty"`
 	// Dot1p Priority
 	Dot1pPriority *int32 `json:"dot1pPriority,omitempty"`
@@ -45,7 +47,7 @@ type OswStackMemberLagOpenApiVO struct {
 	LoopbackDetectVlanBasedEnable *bool `json:"loopbackDetectVlanBasedEnable,omitempty"`
 	// Indicates whether mld fast leave is enabled
 	MldFastLeaveEnable *bool `json:"mldFastLeaveEnable,omitempty"`
-	// Lag Name
+	// Lag Name, should be 1 to 128 characters without leading or trailing spaces, should not contain ? or \", should not start with +, @, = or -, and should not contain emoji characters.
 	Name *string `json:"name,omitempty"`
 	// Indicates whether port isolation is enabled
 	PortIsolationEnable *bool `json:"portIsolationEnable,omitempty"`
@@ -55,9 +57,11 @@ type OswStackMemberLagOpenApiVO struct {
 	ProfileOverrideEnable bool `json:"profileOverrideEnable"`
 	// Indicates whether SpanningTree is enabled
 	SpanningTreeEnable *bool `json:"spanningTreeEnable,omitempty"`
+	// SpanningTree Setting
 	SpanningTreeSetting *SpanningTreeSettingVO `json:"spanningTreeSetting,omitempty"`
-	// LAG Standard ports
+	// LAG Standard ports, each port must contain unit, slot and port.
 	StandardPorts []OswStandPortVO `json:"standardPorts,omitempty"`
+	// Storm Control. Required when bandWidthCtrlType is 2 (Storming Control).
 	StormCtrl *OswStormCtrlVO `json:"stormCtrl,omitempty"`
 	// TrustMode should be a value as follows: 0: Untrusted; 1: Trust 802.1p; 2: Trust DSCP
 	TrustMode *int32 `json:"trustMode,omitempty"`

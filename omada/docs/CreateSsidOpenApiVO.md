@@ -4,30 +4,31 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CondBroadcastCtrl** | Pointer to [**CondBroadcastCtrlVO**](CondBroadcastCtrlVO.md) |  | [optional] 
-**ApGroupIds** | Pointer to **[]string** | AP Group ID list that the SSID is associated with. Supports binding to multiple AP groups. | [optional] 
-**Band** | **int32** | SSID band. The lowest bit indicates whether 2.4G is included; the second lowest bit indicates whether 5G is included; the third lowest bit indicates whether 6G is included; 1 means included while 0 means not included. For example, 7(111) means that 2G/5G/6G are enabled; 1(001) means that 2G is enabled. (When 5G is included，it means 5G/5G1/5G2 are enabled.) | 
-**Broadcast** | **bool** | SSID broadcast config status. True: enable, false: disable. | 
-**ChooseDevices** | Pointer to **int32** | description &#x3D; select all devices or not. 0 means select all devices, 1 means not select all devices. | [optional] 
-**DeviceType** | **int32** | SSID device type, identify which devices this SSID will take effect; The lowest bit indicates whether [EAP] is included, the second low bit indicates whether [Gateway] is included, 1 means included while 0 means not included; For example, 3(11) means that EAP/Gateway is enabled, 1(01) means that EAP is enabled. | 
-**Enable11r** | **bool** | SSID 802.11r config status. True: enable, false: disable. | 
+**ApGroupIds** | Pointer to **[]string** | AP Group ID list that the SSID is associated with. Supports binding to multiple AP groups. At least one of [chooseDevices] and [apGroupIds] must be provided. | [optional] 
+**Band** | **int32** | SSID band. The lowest bit indicates whether 2.4G is included; the second lowest bit indicates whether 5G is included; the third lowest bit indicates whether 6G is included; 1 means included while 0 means not included. For example, 7(111) means that 2G/5G/6G are enabled; 1(001) means that 2G is enabled. (When 5G is included，it means 5G/5G1/5G2 are enabled.) Required. | 
+**Broadcast** | **bool** | SSID broadcast config status. true: enabled; false: disabled. Required. | 
+**ChooseDevices** | Pointer to **int32** | Choose devices should be a value as follows: 0: Select all devices; 1: Select devices individually.At least one of [chooseDevices] and [apGroupIds] must be provided. | [optional] 
+**CondBroadcastCtrl** | Pointer to [**CondBroadcastCtrlVO**](CondBroadcastCtrlVO.md) | Condition Broadcast Control config. | [optional] 
+**DeviceType** | **int32** | SSID device type, identify which devices this SSID will take effect; The lowest bit indicates whether [EAP] is included, the second low bit indicates whether [Gateway] is included, 1 means included while 0 means not included; For example, 3(11) means that EAP/Gateway is enabled, 1(01) means that EAP is enabled. Required. | 
+**Enable11r** | **bool** | SSID 802.11r config status. true: enabled; false: disabled. Required. | 
 **EnhancedIotConnectivity** | Pointer to **bool** | SSID Enhanced IoT Connectivity config status. True: enable, false: disable. This configuration can be enabled only when the 5GHz and 6GHz bands are disabled, the parameters [versionEnt] and [versionPsk] are not set to 4, and the following configurations are disabled: [hotspotV2Enable], [bandSteer], [arpCastEnable], [loadBalance], [enable11r], [gikRekeyPskEnable], [pmfMode], [mloEnable]. | [optional] 
-**EntSetting** | Pointer to [**SsidEnterpriseSettingOpenApiVO**](SsidEnterpriseSettingOpenApiVO.md) |  | [optional] 
-**GreEnable** | Pointer to **bool** | SSID EoGre Tunnel config status. True: enable, false: disable. This configuration can be enabled only when the [VPN - EoGre Tunnel] global config is enabled;(This configuration applies to the Pro Site of the Omada Pro Controller only). | [optional] 
-**GuestNetEnable** | **bool** | SSID guest network config status. True: enable, false: disable. | 
-**HidePwd** | **bool** | If this field is true, the SSID password will be hidden. | 
-**MloEnable** | **bool** | SSID MLO config status. True: enable, false: disable. | 
-**Name** | **string** | SSID name. It should contain 1 to 32 UTF-8 characters. | 
-**PmfMode** | **int32** | SSID PMF mode. It should be a value as follows: 1: Mandatory; 2: Capable; 3: Disable. | 
-**PpskSetting** | Pointer to [**SsidPpskSettingOpenApiVO**](SsidPpskSettingOpenApiVO.md) |  | [optional] 
+**EntSetting** | Pointer to [**SsidEnterpriseSettingOpenApiVO**](SsidEnterpriseSettingOpenApiVO.md) | WPA-Enterprise SSID config. This is necessary when the value of security is 2(WPA-Enterprise). | [optional] 
+**GreEnable** | Pointer to **bool** | SSID EoGre Tunnel config status. True: enable, false: disable. This configuration can be enabled only when the [VPN - EoGre Tunnel] global config is enabled; | [optional] 
+**GuestNetEnable** | **bool** | SSID guest network config status. true: enabled; false: disabled. Required. | 
+**HidePwd** | **bool** | SSID password visibility. true: hidden; false: visible. Required. | 
+**MloEnable** | **bool** | SSID MLO config status. true: enabled; false: disabled. Required. | 
+**Name** | **string** | SSID name. It should contain 1 to 32 UTF-8 characters. Required. | 
+**OweEnable** | Pointer to **bool** | Opportunistic Wireless Encryption, also known as Enhanced Open, is a certification provided by the Wi-Fi Alliance as part of the WPA3 wireless security standard. OWE will enable two wireless VAPs per radio, one for access of OWE-supported stations, and one for access of other stations. An SSID with OWE enabled will be counted as two SSID entries for 2G and 5G. true: enabled; false: disabled. This field can be set to true only when [security] is 0 (None). | [optional] 
+**PmfMode** | **int32** | SSID PMF mode. It should be a value as follows: 1: Mandatory; 2: Capable; 3: Disable. Required. | 
+**PpskSetting** | Pointer to [**SsidPpskSettingOpenApiVO**](SsidPpskSettingOpenApiVO.md) | PPSK without RADIUS/PPSK without RADIUS SSID config. This is necessary when the value of security is 4(PPSK without RADIUS), 5(PPSK with RADIUS). | [optional] 
 **ProhibitWifiShare** | Pointer to **bool** | SSID prohibitWifiShare config status. True: enable, false: disable. | [optional] 
-**PskSetting** | Pointer to [**SsidPskSettingOpenApiVO**](SsidPskSettingOpenApiVO.md) |  | [optional] 
-**Security** | **int32** | SSID security mode; Security should be a value as follows: 0: None; 2: WPA-Enterprise; 3: WPA-Personal; 4: PPSK without RADIUS; 5: PPSK with RADIUS. | 
-**SsidEnable** | Pointer to **bool** | SSID enable status. True: enable, false: disable. | [optional] 
-**VlanEnable** | **bool** | SSID VLAN config status. True: enable, false: disable. | 
+**PskSetting** | Pointer to [**SsidPskSettingOpenApiVO**](SsidPskSettingOpenApiVO.md) | WPA-Personal SSID config. This is necessary when the value of security is 3(WPA-Personal), 4(PPSK without RADIUS), 5(PPSK with RADIUS). | [optional] 
+**Security** | **int32** | SSID security mode; Security should be a value as follows: 0: None; 2: WPA-Enterprise; 3: WPA-Personal; 4: PPSK without RADIUS; 5: PPSK with RADIUS. Required. | 
+**SsidEnable** | Pointer to **bool** | SSID enable status. true: enabled; false: disabled. | [optional] 
+**VlanEnable** | **bool** | SSID VLAN config status. true: enabled; false: disabled. Required. | 
 **VlanId** | Pointer to **int32** | SSID VLAN ID. This field is required when Parameter [vlanEnable] is true; It should be within the range of 1–4094. If the field vlanSetting is entered, this field must be null. | [optional] 
-**VlanSetting** | Pointer to [**SsidVlanSettingOpenApiVO**](SsidVlanSettingOpenApiVO.md) |  | [optional] 
-**WifiCallingEnable** | Pointer to **bool** | SSID Wifi Calling config status. True: enable, false: disable. | [optional] 
+**VlanSetting** | Pointer to [**SsidVlanSettingOpenApiVO**](SsidVlanSettingOpenApiVO.md) | This field is required when Parameter [vlanEnable] is true. A newly added field is added to set the SSID VLAN configuration. If the field vlanId is entered, this field must be null. | [optional] 
+**WifiCallingEnable** | Pointer to **bool** | SSID Wifi Calling config status. true: enabled; false: disabled. | [optional] 
 **WifiCallingId** | Pointer to **string** | The ID of the Wi-Fi calling profile bound to the SSID. When parameter [wifiCallingEnable] is true, it should not be null. | [optional] 
 
 ## Methods
@@ -48,31 +49,6 @@ will change when the set of required properties is changed
 NewCreateSsidOpenApiVOWithDefaults instantiates a new CreateSsidOpenApiVO object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
-
-### GetCondBroadcastCtrl
-
-`func (o *CreateSsidOpenApiVO) GetCondBroadcastCtrl() CondBroadcastCtrlVO`
-
-GetCondBroadcastCtrl returns the CondBroadcastCtrl field if non-nil, zero value otherwise.
-
-### GetCondBroadcastCtrlOk
-
-`func (o *CreateSsidOpenApiVO) GetCondBroadcastCtrlOk() (*CondBroadcastCtrlVO, bool)`
-
-GetCondBroadcastCtrlOk returns a tuple with the CondBroadcastCtrl field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetCondBroadcastCtrl
-
-`func (o *CreateSsidOpenApiVO) SetCondBroadcastCtrl(v CondBroadcastCtrlVO)`
-
-SetCondBroadcastCtrl sets CondBroadcastCtrl field to given value.
-
-### HasCondBroadcastCtrl
-
-`func (o *CreateSsidOpenApiVO) HasCondBroadcastCtrl() bool`
-
-HasCondBroadcastCtrl returns a boolean if a field has been set.
 
 ### GetApGroupIds
 
@@ -163,6 +139,31 @@ SetChooseDevices sets ChooseDevices field to given value.
 `func (o *CreateSsidOpenApiVO) HasChooseDevices() bool`
 
 HasChooseDevices returns a boolean if a field has been set.
+
+### GetCondBroadcastCtrl
+
+`func (o *CreateSsidOpenApiVO) GetCondBroadcastCtrl() CondBroadcastCtrlVO`
+
+GetCondBroadcastCtrl returns the CondBroadcastCtrl field if non-nil, zero value otherwise.
+
+### GetCondBroadcastCtrlOk
+
+`func (o *CreateSsidOpenApiVO) GetCondBroadcastCtrlOk() (*CondBroadcastCtrlVO, bool)`
+
+GetCondBroadcastCtrlOk returns a tuple with the CondBroadcastCtrl field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCondBroadcastCtrl
+
+`func (o *CreateSsidOpenApiVO) SetCondBroadcastCtrl(v CondBroadcastCtrlVO)`
+
+SetCondBroadcastCtrl sets CondBroadcastCtrl field to given value.
+
+### HasCondBroadcastCtrl
+
+`func (o *CreateSsidOpenApiVO) HasCondBroadcastCtrl() bool`
+
+HasCondBroadcastCtrl returns a boolean if a field has been set.
 
 ### GetDeviceType
 
@@ -358,6 +359,31 @@ and a boolean to check if the value has been set.
 
 SetName sets Name field to given value.
 
+
+### GetOweEnable
+
+`func (o *CreateSsidOpenApiVO) GetOweEnable() bool`
+
+GetOweEnable returns the OweEnable field if non-nil, zero value otherwise.
+
+### GetOweEnableOk
+
+`func (o *CreateSsidOpenApiVO) GetOweEnableOk() (*bool, bool)`
+
+GetOweEnableOk returns a tuple with the OweEnable field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOweEnable
+
+`func (o *CreateSsidOpenApiVO) SetOweEnable(v bool)`
+
+SetOweEnable sets OweEnable field to given value.
+
+### HasOweEnable
+
+`func (o *CreateSsidOpenApiVO) HasOweEnable() bool`
+
+HasOweEnable returns a boolean if a field has been set.
 
 ### GetPmfMode
 

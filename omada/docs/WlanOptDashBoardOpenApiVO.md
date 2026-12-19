@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**WlanOptDashBoardDetail2g** | Pointer to [**WlanOptDashBoardDetailOpenApiVO**](WlanOptDashBoardDetailOpenApiVO.md) |  | [optional] 
-**WlanOptDashBoardDetail5g** | Pointer to [**WlanOptDashBoardDetailOpenApiVO**](WlanOptDashBoardDetailOpenApiVO.md) |  | [optional] 
-**WlanOptDashBoardDetail6g** | Pointer to [**WlanOptDashBoardDetailOpenApiVO**](WlanOptDashBoardDetailOpenApiVO.md) |  | [optional] 
+**WlanOptDashBoardDetail2g** | Pointer to [**WlanOptDashBoardDetailOpenApiVO**](WlanOptDashBoardDetailOpenApiVO.md) | The RRM 2G radio metrics displayed on the WIFI Dashboard page. | [optional] 
+**WlanOptDashBoardDetail5g** | Pointer to [**WlanOptDashBoardDetailOpenApiVO**](WlanOptDashBoardDetailOpenApiVO.md) | The RRM 5G radio metrics displayed on the WIFI Dashboard page. | [optional] 
+**WlanOptDashBoardDetail6g** | Pointer to [**WlanOptDashBoardDetailOpenApiVO**](WlanOptDashBoardDetailOpenApiVO.md) | The RRM 6G radio metrics displayed on the WIFI Dashboard page. | [optional] 
 
 ## Methods
 

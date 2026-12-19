@@ -19,12 +19,12 @@ import (
 // checks if the LdapSettingOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &LdapSettingOpenApiVO{}
 
-// LdapSettingOpenApiVO It is required when parameter [authType] is 2.
+// LdapSettingOpenApiVO struct for LdapSettingOpenApiVO
 type LdapSettingOpenApiVO struct {
-	// LDAP profile ID. LDAP profile can be created using 'Create a new LDAP profile' interface, and LDAP profile ID can be obtained from 'Get LDAP profile list' interface.
-	LDAPProfile string `json:"LDAPProfile"`
-	// Default user group ID for the user on the LDAP server. User group can be created using 'Create SSL VPN user group' interface, and user group ID can be obtained from 'Get user group list for SSL VPN server' interface.
+	// Default user group ID for the user on the LDAP server. User group can be created using 'Create SSL VPN user group' interface, and user group ID can be obtained from 'Get user group list for SSL VPN server' interface. Required.
 	DefaultGroup string `json:"defaultGroup"`
+	// LDAP profile ID. LDAP profile can be created using 'Create a new LDAP profile' interface, and LDAP profile ID can be obtained from 'Get LDAP profile list' interface. Required.
+	ProfileId string `json:"profileId"`
 }
 
 type _LdapSettingOpenApiVO LdapSettingOpenApiVO
@@ -33,10 +33,10 @@ type _LdapSettingOpenApiVO LdapSettingOpenApiVO
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewLdapSettingOpenApiVO(lDAPProfile string, defaultGroup string) *LdapSettingOpenApiVO {
+func NewLdapSettingOpenApiVO(defaultGroup string, profileId string) *LdapSettingOpenApiVO {
 	this := LdapSettingOpenApiVO{}
-	this.LDAPProfile = lDAPProfile
 	this.DefaultGroup = defaultGroup
+	this.ProfileId = profileId
 	return &this
 }
 
@@ -46,30 +46,6 @@ func NewLdapSettingOpenApiVO(lDAPProfile string, defaultGroup string) *LdapSetti
 func NewLdapSettingOpenApiVOWithDefaults() *LdapSettingOpenApiVO {
 	this := LdapSettingOpenApiVO{}
 	return &this
-}
-
-// GetLDAPProfile returns the LDAPProfile field value
-func (o *LdapSettingOpenApiVO) GetLDAPProfile() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-
-	return o.LDAPProfile
-}
-
-// GetLDAPProfileOk returns a tuple with the LDAPProfile field value
-// and a boolean to check if the value has been set.
-func (o *LdapSettingOpenApiVO) GetLDAPProfileOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.LDAPProfile, true
-}
-
-// SetLDAPProfile sets field value
-func (o *LdapSettingOpenApiVO) SetLDAPProfile(v string) {
-	o.LDAPProfile = v
 }
 
 // GetDefaultGroup returns the DefaultGroup field value
@@ -96,6 +72,30 @@ func (o *LdapSettingOpenApiVO) SetDefaultGroup(v string) {
 	o.DefaultGroup = v
 }
 
+// GetProfileId returns the ProfileId field value
+func (o *LdapSettingOpenApiVO) GetProfileId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ProfileId
+}
+
+// GetProfileIdOk returns a tuple with the ProfileId field value
+// and a boolean to check if the value has been set.
+func (o *LdapSettingOpenApiVO) GetProfileIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.ProfileId, true
+}
+
+// SetProfileId sets field value
+func (o *LdapSettingOpenApiVO) SetProfileId(v string) {
+	o.ProfileId = v
+}
+
 func (o LdapSettingOpenApiVO) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -106,8 +106,8 @@ func (o LdapSettingOpenApiVO) MarshalJSON() ([]byte, error) {
 
 func (o LdapSettingOpenApiVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["LDAPProfile"] = o.LDAPProfile
 	toSerialize["defaultGroup"] = o.DefaultGroup
+	toSerialize["profileId"] = o.ProfileId
 	return toSerialize, nil
 }
 
@@ -116,8 +116,8 @@ func (o *LdapSettingOpenApiVO) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
-		"LDAPProfile",
 		"defaultGroup",
+		"profileId",
 	}
 
 	allProperties := make(map[string]interface{})

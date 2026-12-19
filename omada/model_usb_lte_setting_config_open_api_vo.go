@@ -19,19 +19,23 @@ import (
 // checks if the UsbLteSettingConfigOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &UsbLteSettingConfigOpenApiVO{}
 
-// UsbLteSettingConfigOpenApiVO USB LTE ports config
+// UsbLteSettingConfigOpenApiVO struct for UsbLteSettingConfigOpenApiVO
 type UsbLteSettingConfigOpenApiVO struct {
 	// 0:Auto; 1:PAP; 2:CHAP.
 	AuthType int32 `json:"authType"`
+	// It is required when [configType] is 0.
 	AutoConfig *AutoConfigOpenApiVO `json:"autoConfig,omitempty"`
 	// 0: Auto; 1：Manually
 	ConfigType int32 `json:"configType"`
 	// 1: Connect Automatically, 2: Connect Manually.
 	ConnectionMode int32 `json:"connectionMode"`
+	// DHCP options for the USB LTE WAN connection.
 	DhcpOptions []WanDhcpOptionOpenApiVO `json:"dhcpOptions,omitempty"`
+	// It is required when [dnsEnable] is true.
 	DnsConfig *DnsConfigOpenApiVO `json:"dnsConfig,omitempty"`
 	// 0:off,1:on.
 	DnsEnable bool `json:"dnsEnable"`
+	// It is required when [configType] is 1.
 	ManuallyConfig *ManuallyConfigOpenApiVO `json:"manuallyConfig,omitempty"`
 	// MTU ranges from 576 ~ 1500.
 	MtuSize int32 `json:"mtuSize"`

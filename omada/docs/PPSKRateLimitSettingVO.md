@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **DownLimit** | Pointer to **int32** | Downlink speed limit value. When the value of Parameter [downLimitType] is 0(Kbps), downLimit should be within the range of 1–10485760; when the value of Parameter [downLimitType] is 1(Mbps), downLimit should be within the range of 1-10240. | [optional] 
 **DownLimitEnable** | Pointer to **bool** | Whether to limit downlink speed; This field is required when select custom setting. True: enable, false: disable. | [optional] 
 **DownLimitType** | Pointer to **int32** | Downlink speed limit unit config; DownLimitType should be a value as follows: 0: Kbps; 1: Mbps. | [optional] 
-**RateLimitProfileId** | Pointer to **string** | This field represents Rate limit profile ID. Rate limit profile can be created using &#39;Create rate limit profile&#39; interface, and Rate limit profile ID can be obtained from &#39;Get rate limit profile list&#39; interface | [optional] 
+**RateLimitId** | Pointer to **string** | This field represents Rate limit profile ID. Rate limit profile can be created using &#39;Create rate limit profile&#39; interface, and Rate limit profile ID can be obtained from &#39;Get rate limit profile list&#39; interface | [optional] 
 **UpLimit** | Pointer to **int32** | Uplink speed limit value. When the value of Parameter [upLimitType] is 0(Kbps), upLimit should be within the range of 1–10485760; when the value of Parameter [upLimitType] is 1(Mbps), upLimit should be within the range of 1-10240. | [optional] 
 **UpLimitEnable** | Pointer to **bool** | Whether to limit uplink speed; This field is required when select custom setting. True: enable, false: disable. | [optional] 
 **UpLimitType** | Pointer to **int32** | Uplink speed limit unit config; UpLimitType should be a value as follows: 0: Kbps; 1: Mbps. | [optional] 
@@ -106,30 +106,30 @@ SetDownLimitType sets DownLimitType field to given value.
 
 HasDownLimitType returns a boolean if a field has been set.
 
-### GetRateLimitProfileId
+### GetRateLimitId
 
-`func (o *PPSKRateLimitSettingVO) GetRateLimitProfileId() string`
+`func (o *PPSKRateLimitSettingVO) GetRateLimitId() string`
 
-GetRateLimitProfileId returns the RateLimitProfileId field if non-nil, zero value otherwise.
+GetRateLimitId returns the RateLimitId field if non-nil, zero value otherwise.
 
-### GetRateLimitProfileIdOk
+### GetRateLimitIdOk
 
-`func (o *PPSKRateLimitSettingVO) GetRateLimitProfileIdOk() (*string, bool)`
+`func (o *PPSKRateLimitSettingVO) GetRateLimitIdOk() (*string, bool)`
 
-GetRateLimitProfileIdOk returns a tuple with the RateLimitProfileId field if it's non-nil, zero value otherwise
+GetRateLimitIdOk returns a tuple with the RateLimitId field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetRateLimitProfileId
+### SetRateLimitId
 
-`func (o *PPSKRateLimitSettingVO) SetRateLimitProfileId(v string)`
+`func (o *PPSKRateLimitSettingVO) SetRateLimitId(v string)`
 
-SetRateLimitProfileId sets RateLimitProfileId field to given value.
+SetRateLimitId sets RateLimitId field to given value.
 
-### HasRateLimitProfileId
+### HasRateLimitId
 
-`func (o *PPSKRateLimitSettingVO) HasRateLimitProfileId() bool`
+`func (o *PPSKRateLimitSettingVO) HasRateLimitId() bool`
 
-HasRateLimitProfileId returns a boolean if a field has been set.
+HasRateLimitId returns a boolean if a field has been set.
 
 ### GetUpLimit
 

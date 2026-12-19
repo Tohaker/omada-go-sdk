@@ -5,11 +5,11 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ActiveStatus** | Pointer to **string** | Active status should be a value as follows:ACTIVE: ONU is in an active state, capable of data communication and supporting services.INACTIVE: ONU is in an inactive state, which may be due to reasons such as unactivated configuration, being offline, configuration failure, or configuration mismatch. | [optional] 
-**AdminStatus** | Pointer to **string** | Admin status should be a value as follows:ACTIVATE,DEACTIVATE | [optional] 
-**AuthenticationMethod** | Pointer to **string** | Authentication mode used by the automatically discovered ONU.AuthenticationMethod should be a value as follows:PASSWORD_AUTH,SN_AUTH,LOID_AUTH,SN_AND_PASSWORD_AUTH,LOID_AND_PASSWORD_AUTH | [optional] 
+**AdminStatus** | Pointer to **string** | Admin status should be a value as follows:ACTIVATE,DEACTIVATE. | [optional] 
+**AuthenticationMethod** | Pointer to **string** | Authentication method should be a value as follows: PASSWORD_AUTH; SN_AUTH; LOID_AUTH; SN_AND_PASSWORD_AUTH; LOID_AND_PASSWORD_AUTH. | [optional] 
 **ConfigStatus** | Pointer to **string** | Config status should be a value as follows:SUCCESS: Configuration successfully delivered and recognized by the ONU.FAILED: Configuration not successfully delivered or not recognized by the ONU. | [optional] 
 **Description** | Pointer to **string** | Description of ONU.Only 1-32 bits numbers, Upper and lower letters, -@_:/. are allowed. | [optional] 
-**DiscoveryMode** | Pointer to **string** | ONU auto discovery mode.DiscoveryMode should be a value as follows:ALWAYS_ON,ONCE_ON  | [optional] 
+**DiscoveryMode** | Pointer to **string** | ONU auto discovery mode.DiscoveryMode should be a value as follows:ALWAYS_ON,ONCE_ON. | [optional] 
 **Key** | Pointer to **string** | Identifier of entry | [optional] 
 **LineProfile** | Pointer to **string** | Line profile bound to the ONU, lineProfile is displayed in the format id(name) | [optional] 
 **Loid** | Pointer to **string** | Loid set by automatic discovery of the ONT, loid should be 1-32 characters, including letters, numbers, and symbols (-@_:/.). | [optional] 
@@ -19,7 +19,7 @@ Name | Type | Description | Notes
 **OnlineStatus** | Pointer to **string** | Online status should be a value as follows:ONLINE: ONU is online.OFFLINE: ONU is offline; it does not support version information queries or any service operations. | [optional] 
 **OnuId** | Pointer to **int32** | ONU ID,This parameter is optional. If not specified, the system will automatically allocate the smallest available ONU number under the current port.OnuId should be within the range of 0 to 127 | [optional] 
 **Password** | Pointer to **string** | Authentication password set by automatic discovery of the ONT, password should be ASCII characters from \\x21 to \\x7e and 1 to 20 hexadecimal digits | [optional] 
-**PasswordType** | Pointer to **string** | Indicates the password type reported by the automatic discovery of the ONT.PasswordType should be a value as follows：ASCII,HEX | [optional] 
+**PasswordType** | Pointer to **string** | Password type should be a value as follows: ASCII; HEX. | [optional] 
 **PortId** | Pointer to **string** | Pon port ID,e.g.,PON 1/0/1 | [optional] 
 **ReRegisterAuthentication** | Pointer to **string** | Re-Register-Authentication | [optional] 
 **SerialNumber** | Pointer to **string** | SerialNumber of ONU should contain 12, 13, or 16 characters, in the format XXXXXXXXXXXX ,XXXX-XXXXXXXX,XXXXXXXXXXXXXXXX | [optional] 

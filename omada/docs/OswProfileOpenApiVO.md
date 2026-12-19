@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Mac** | Pointer to **string** | Switch MAC | [optional] 
 **Name** | Pointer to **string** | Switch name | [optional] 
-**Profiles** | Pointer to **map[string]string** | Switch port profiles | [optional] 
+**Profiles** | Pointer to **map[string]string** | Port profiles of the switch. The map key is the LAN profile name, and the map value is the comma-separated port names that use this profile. | [optional] 
 
 ## Methods
 

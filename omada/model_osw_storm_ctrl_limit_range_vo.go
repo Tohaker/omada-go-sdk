@@ -17,7 +17,7 @@ import (
 // checks if the OswStormCtrlLimitRangeVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswStormCtrlLimitRangeVO{}
 
-// OswStormCtrlLimitRangeVO The maximum rate limits for Broadcast/Multicast/Unknown Unicast.
+// OswStormCtrlLimitRangeVO struct for OswStormCtrlLimitRangeVO
 type OswStormCtrlLimitRangeVO struct {
 	// The maximum rate limits for Broadcast(kbps).
 	BroadcastLimitKbps *int32 `json:"broadcastLimitKbps,omitempty"`

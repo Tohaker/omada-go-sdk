@@ -21,19 +21,19 @@ var _ MappedNullable = &QueryUrlFilteringOpenApiVO{}
 
 // QueryUrlFilteringOpenApiVO struct for QueryUrlFilteringOpenApiVO
 type QueryUrlFilteringOpenApiVO struct {
-	// categories of the URL filtering, TreeMap<String, List<String>> categories
+	// Categories of the URL filtering. The map key is the parent category, and the map value is the list of selected sub-categories.
 	Categories *map[string][]string `json:"categories,omitempty"`
-	// Whether this URL filtering is category mode.
+	// Whether this Content filtering is category mode.
 	ExistCategory *bool `json:"existCategory,omitempty"`
-	// Whether this URL filtering is keyword mode.
+	// Whether this Content filtering is keyword mode.
 	ExistKeyword *bool `json:"existKeyword,omitempty"`
-	// Whether this URL filtering contains time schedule setting.
+	// Whether this Content filtering contains time schedule setting.
 	ExistTimeSchedule *bool `json:"existTimeSchedule,omitempty"`
 	// filterMode should be a value as follows: 0: URL; 1: category.
 	FilterMode int32 `json:"filterMode"`
-	// ID of the URL filtering.
+	// ID of the Content filtering.
 	Id *string `json:"id,omitempty"`
-	// Index of the URL filtering.
+	// Index of the Content filtering.
 	Index *int32 `json:"index,omitempty"`
 	// Keywords of the URL filtering.
 	Keywords []string `json:"keywords,omitempty"`
@@ -45,14 +45,14 @@ type QueryUrlFilteringOpenApiVO struct {
 	Policy int32 `json:"policy"`
 	// scenarioMode should be a value as follows:0: Custom  1: Family 2：Work 3：Education 4：Guest.
 	ScenarioMode *int32 `json:"scenarioMode,omitempty"`
-	// Source IDs of the URL filtering. Network can be created using 'Create LAN network' interface, and network ID can be obtained from 'Get LAN network list' interface. IP group can be created using 'Create a new group profile' interface, and IP group ID can be obtained from 'Get group profile list' interface. SSID can be created using 'Create new SSID' interface, and SSID ID can be obtained from 'Get SSID list' interface.
+	// Source IDs of the Content filtering. Network can be created using 'Create LAN network' interface, and network ID can be obtained from 'Get LAN network list' interface. IP group can be created using 'Create a new group profile' interface, and IP group ID can be obtained from 'Get group profile list' interface. SSID can be created using 'Create new SSID' interface, and SSID ID can be obtained from 'Get SSID list' interface.
 	SourceIds []string `json:"sourceIds"`
 	// Source type should be a value as follows: 0: network; 1: IP group; 2: SSID.
 	SourceType int32 `json:"sourceType"`
-	// Status of the URL filtering.
+	// Status of the Content filtering.
 	Status bool `json:"status"`
 	// timeRange of the URL filtering, TimeSchedule
-	TimeRange *string `json:"timeRange,omitempty"`
+	TimeRangeId *string `json:"timeRangeId,omitempty"`
 	// Type should be a value as follows: \"gateway\"; \"ap\".
 	Type string `json:"type"`
 	// URLs of the URL filtering, eg: www.google.com.
@@ -517,36 +517,36 @@ func (o *QueryUrlFilteringOpenApiVO) SetStatus(v bool) {
 	o.Status = v
 }
 
-// GetTimeRange returns the TimeRange field value if set, zero value otherwise.
-func (o *QueryUrlFilteringOpenApiVO) GetTimeRange() string {
-	if o == nil || IsNil(o.TimeRange) {
+// GetTimeRangeId returns the TimeRangeId field value if set, zero value otherwise.
+func (o *QueryUrlFilteringOpenApiVO) GetTimeRangeId() string {
+	if o == nil || IsNil(o.TimeRangeId) {
 		var ret string
 		return ret
 	}
-	return *o.TimeRange
+	return *o.TimeRangeId
 }
 
-// GetTimeRangeOk returns a tuple with the TimeRange field value if set, nil otherwise
+// GetTimeRangeIdOk returns a tuple with the TimeRangeId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *QueryUrlFilteringOpenApiVO) GetTimeRangeOk() (*string, bool) {
-	if o == nil || IsNil(o.TimeRange) {
+func (o *QueryUrlFilteringOpenApiVO) GetTimeRangeIdOk() (*string, bool) {
+	if o == nil || IsNil(o.TimeRangeId) {
 		return nil, false
 	}
-	return o.TimeRange, true
+	return o.TimeRangeId, true
 }
 
-// HasTimeRange returns a boolean if a field has been set.
-func (o *QueryUrlFilteringOpenApiVO) HasTimeRange() bool {
-	if o != nil && !IsNil(o.TimeRange) {
+// HasTimeRangeId returns a boolean if a field has been set.
+func (o *QueryUrlFilteringOpenApiVO) HasTimeRangeId() bool {
+	if o != nil && !IsNil(o.TimeRangeId) {
 		return true
 	}
 
 	return false
 }
 
-// SetTimeRange gets a reference to the given string and assigns it to the TimeRange field.
-func (o *QueryUrlFilteringOpenApiVO) SetTimeRange(v string) {
-	o.TimeRange = &v
+// SetTimeRangeId gets a reference to the given string and assigns it to the TimeRangeId field.
+func (o *QueryUrlFilteringOpenApiVO) SetTimeRangeId(v string) {
+	o.TimeRangeId = &v
 }
 
 // GetType returns the Type field value
@@ -648,8 +648,8 @@ func (o QueryUrlFilteringOpenApiVO) ToMap() (map[string]interface{}, error) {
 	toSerialize["sourceIds"] = o.SourceIds
 	toSerialize["sourceType"] = o.SourceType
 	toSerialize["status"] = o.Status
-	if !IsNil(o.TimeRange) {
-		toSerialize["timeRange"] = o.TimeRange
+	if !IsNil(o.TimeRangeId) {
+		toSerialize["timeRangeId"] = o.TimeRangeId
 	}
 	toSerialize["type"] = o.Type
 	if !IsNil(o.Urls) {

@@ -19,7 +19,7 @@ var _ MappedNullable = &SiteRememberDeviceSetting{}
 
 // SiteRememberDeviceSetting Site remember device setting
 type SiteRememberDeviceSetting struct {
-	// Site remember device.
+	// Site remember device. true: the site remembers devices; false: the site does not remember devices.
 	Remember *bool `json:"remember,omitempty"`
 }
 

@@ -5,17 +5,17 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Es** | Pointer to **bool** | It indicates whether the device is easy managed switch. | [optional] 
-**EsInfo** | Pointer to [**VlanNetworkAffectingEsDetailVO**](VlanNetworkAffectingEsDetailVO.md) |  | [optional] 
-**GatewayInfo** | Pointer to [**VlanNetworkAffectingOsgDetailVO**](VlanNetworkAffectingOsgDetailVO.md) |  | [optional] 
-**InternetInfo** | Pointer to [**VlanNetworkAffectingInternetDetailVO**](VlanNetworkAffectingInternetDetailVO.md) |  | [optional] 
+**EsInfo** | Pointer to [**VlanNetworkAffectingEsDetailVO**](VlanNetworkAffectingEsDetailVO.md) | Agile Series Switch detail info, only valid when type is switch and es is true. | [optional] 
+**GatewayInfo** | Pointer to [**VlanNetworkAffectingOsgDetailVO**](VlanNetworkAffectingOsgDetailVO.md) | Gateway Info, only valid when type is gateway. | [optional] 
+**InternetInfo** | Pointer to [**VlanNetworkAffectingInternetDetailVO**](VlanNetworkAffectingInternetDetailVO.md) | Internet Info, only valid when enable WAN Settings Overrides. | [optional] 
 **Mac** | Pointer to **string** | Device mac | [optional] 
 **Model** | Pointer to **string** | Model of device,for example:EAP225 | [optional] 
 **ModelVersion** | Pointer to **string** | Model version of device,for example:3.0 | [optional] 
 **Name** | Pointer to **string** | Device name,default value is the mac address of device | [optional] 
 **StackId** | Pointer to **string** | Only valid when the device is stack. | [optional] 
-**StackInfo** | Pointer to [**VlanNetworkAffectingStackDetailVO**](VlanNetworkAffectingStackDetailVO.md) |  | [optional] 
+**StackInfo** | Pointer to [**VlanNetworkAffectingStackDetailVO**](VlanNetworkAffectingStackDetailVO.md) | Stack info, only valid when type is switch and stackId is not empty. | [optional] 
 **StatusCategory** | Pointer to **int32** | Category of device status,statusCategory should be a value as follows: 0:Disconnected;1:Connected;2:Pending;3:Heartbeat Missed;4:Isolated | [optional] 
-**SwitchInfo** | Pointer to [**VlanNetworkAffectingSwitchDetailVO**](VlanNetworkAffectingSwitchDetailVO.md) |  | [optional] 
+**SwitchInfo** | Pointer to [**VlanNetworkAffectingSwitchDetailVO**](VlanNetworkAffectingSwitchDetailVO.md) | Switch Info, only valid when type is switch and es is false and stackId is empty. | [optional] 
 **Type** | Pointer to **string** | Device type:ap、gateway、switch、olt | [optional] 
 
 ## Methods

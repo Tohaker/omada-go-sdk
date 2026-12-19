@@ -4,12 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Ap** | Pointer to **bool** |  | [optional] 
-**ApInfo** | Pointer to [**APInfo**](APInfo.md) |  | [optional] 
+**ApInfo** | Pointer to [**APInfo**](APInfo.md) | AP info, exists when deviceType is 0. | [optional] 
 **DevRxRate** | Pointer to **int64** | Device real-time downloadRate | [optional] 
 **DevTxRate** | Pointer to **int64** | Device real-time uploadRate | [optional] 
 **DeviceType** | Pointer to **int32** | Device type, 0: AP; 1: Switch; 2: Gateway. | [optional] 
-**GatewayInfo** | Pointer to [**GatewayInfoEntity**](GatewayInfoEntity.md) |  | [optional] 
+**GatewayInfo** | Pointer to [**GatewayInfo**](GatewayInfo.md) | Gateway info, exists when deviceType is 2. | [optional] 
 **HealthScore** | Pointer to **int32** | 1~3: poor; 4~7: fair; 0: no data; 8~10 good. | [optional] 
 **Ip** | Pointer to **string** | Device IP | [optional] 
 **Ipv6List** | Pointer to **[]string** | Device IPv6 list | [optional] 
@@ -17,14 +16,12 @@ Name | Type | Description | Notes
 **Model** | Pointer to **string** | Device model name | [optional] 
 **ModelVersion** | Pointer to **string** | Model version of device,for example:3.0 | [optional] 
 **Name** | Pointer to **string** | Device name | [optional] 
-**Osg** | Pointer to **bool** |  | [optional] 
-**Osw** | Pointer to **bool** |  | [optional] 
 **ShowModel** | Pointer to **string** | Device model name with version | [optional] 
 **StackGroup** | Pointer to **bool** | Stack Group | [optional] 
 **StackId** | Pointer to **string** | Stack Id | [optional] 
-**Status** | Pointer to **int32** | Status of device,status should be a value as follows: 0:Disconnected;1:Disconnected(Migrating);10:Provisioning;11:Configuring;12:Upgrading;13:Rebooting;14:Connected;15:Connected(Wireless);16:Connected(Migrating);17:Connected(Wireless,Migrating);20:Pending;21:Pending(Wireless);22:Adopting;23:Adopting(Wireless);24:Adopt Failed;25:Adopt Failed(Wireless);26:Managed By Others;27:Managed By Others(Wireless);30:Heartbeat Missed;31:Heartbeat Missed(Wireless);32:Heartbeat Missed(Migrating);33:Heartbeat Missed(Wireless,Migrating);40:Isolated;41:Isolated(Migrating);50:Slice Configuring | [optional] 
-**StatusCategory** | Pointer to **int32** | Device status should be a value as follows: 0: Disconnected; 1: Connected; 2: Pending; 3: Heartbeat Missed; 4: Isolated | [optional] 
-**SwitchInfo** | Pointer to [**SwitchInfo**](SwitchInfo.md) |  | [optional] 
+**Status** | Pointer to **int32** | Status of device,status should be a value as follows: 0:Disconnected;1:Disconnected(Migrating);10:Provisioning;11:Configuring;12:Upgrading;13:Rebooting;14:Connected;15:Connected(Wireless);16:Connected(Migrating);17:Connected(Wireless,Migrating);20:Pending;21:Pending(Wireless);22:Adopting;23:Adopting(Wireless);24:Adopt Failed;25:Adopt Failed(Wireless);26:Managed By Others;27:Managed By Others(Wireless);30:Heartbeat Missed;31:Heartbeat Missed(Wireless);32:Heartbeat Missed(Migrating);33:Heartbeat Missed(Wireless,Migrating);40:Isolated;41:Isolated(Migrating);50:Slice Configuring;100:Repeated;101:Not Initialized;102:Unsupport Firmware | [optional] 
+**StatusCategory** | Pointer to **int32** | Category of device status,statusCategory should be a value as follows: 0:Disconnected;1:Connected;2:Pending;3:Heartbeat Missed;4:Isolated | [optional] 
+**SwitchInfo** | Pointer to [**SwitchInfo**](SwitchInfo.md) | Switch info, exists when deviceType is 1. | [optional] 
 
 ## Methods
 
@@ -44,31 +41,6 @@ will change when the set of required properties is changed
 NewDeviceNodeInfoWithDefaults instantiates a new DeviceNodeInfo object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
-
-### GetAp
-
-`func (o *DeviceNodeInfo) GetAp() bool`
-
-GetAp returns the Ap field if non-nil, zero value otherwise.
-
-### GetApOk
-
-`func (o *DeviceNodeInfo) GetApOk() (*bool, bool)`
-
-GetApOk returns a tuple with the Ap field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetAp
-
-`func (o *DeviceNodeInfo) SetAp(v bool)`
-
-SetAp sets Ap field to given value.
-
-### HasAp
-
-`func (o *DeviceNodeInfo) HasAp() bool`
-
-HasAp returns a boolean if a field has been set.
 
 ### GetApInfo
 
@@ -172,20 +144,20 @@ HasDeviceType returns a boolean if a field has been set.
 
 ### GetGatewayInfo
 
-`func (o *DeviceNodeInfo) GetGatewayInfo() GatewayInfoEntity`
+`func (o *DeviceNodeInfo) GetGatewayInfo() GatewayInfo`
 
 GetGatewayInfo returns the GatewayInfo field if non-nil, zero value otherwise.
 
 ### GetGatewayInfoOk
 
-`func (o *DeviceNodeInfo) GetGatewayInfoOk() (*GatewayInfoEntity, bool)`
+`func (o *DeviceNodeInfo) GetGatewayInfoOk() (*GatewayInfo, bool)`
 
 GetGatewayInfoOk returns a tuple with the GatewayInfo field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetGatewayInfo
 
-`func (o *DeviceNodeInfo) SetGatewayInfo(v GatewayInfoEntity)`
+`func (o *DeviceNodeInfo) SetGatewayInfo(v GatewayInfo)`
 
 SetGatewayInfo sets GatewayInfo field to given value.
 
@@ -369,56 +341,6 @@ SetName sets Name field to given value.
 `func (o *DeviceNodeInfo) HasName() bool`
 
 HasName returns a boolean if a field has been set.
-
-### GetOsg
-
-`func (o *DeviceNodeInfo) GetOsg() bool`
-
-GetOsg returns the Osg field if non-nil, zero value otherwise.
-
-### GetOsgOk
-
-`func (o *DeviceNodeInfo) GetOsgOk() (*bool, bool)`
-
-GetOsgOk returns a tuple with the Osg field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetOsg
-
-`func (o *DeviceNodeInfo) SetOsg(v bool)`
-
-SetOsg sets Osg field to given value.
-
-### HasOsg
-
-`func (o *DeviceNodeInfo) HasOsg() bool`
-
-HasOsg returns a boolean if a field has been set.
-
-### GetOsw
-
-`func (o *DeviceNodeInfo) GetOsw() bool`
-
-GetOsw returns the Osw field if non-nil, zero value otherwise.
-
-### GetOswOk
-
-`func (o *DeviceNodeInfo) GetOswOk() (*bool, bool)`
-
-GetOswOk returns a tuple with the Osw field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetOsw
-
-`func (o *DeviceNodeInfo) SetOsw(v bool)`
-
-SetOsw sets Osw field to given value.
-
-### HasOsw
-
-`func (o *DeviceNodeInfo) HasOsw() bool`
-
-HasOsw returns a boolean if a field has been set.
 
 ### GetShowModel
 

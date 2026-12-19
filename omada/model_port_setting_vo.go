@@ -17,7 +17,7 @@ import (
 // checks if the PortSettingVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &PortSettingVO{}
 
-// PortSettingVO Parameter [portSettings] should not be null when parameter [provider] is 6.
+// PortSettingVO struct for PortSettingVO
 type PortSettingVO struct {
 	// When parameter [provider] is 0, parameter [outboundProxy] has a default value of [0.0.0.0]. In other cases, parameter [outboundProxy] is always [0.0.0.0].
 	OutboundProxy *string `json:"outboundProxy,omitempty"`

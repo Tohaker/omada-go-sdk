@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Enable2g** | **bool** | Whether to enable 2G airtime fairness | 
-**Enable5g** | **bool** | Whether to enable 5G airtime fairness | 
-**Enable6g** | **bool** | Whether to enable 6G airtime fairness | 
+**Enable2g** | **bool** | Whether to enable 2G airtime fairness. true: 2G airtime fairness is enabled; false: 2G airtime fairness is disabled. Required. | 
+**Enable5g** | **bool** | Whether to enable 5G airtime fairness. true: 5G airtime fairness is enabled; false: 5G airtime fairness is disabled. Required. | 
+**Enable6g** | **bool** | Whether to enable 6G airtime fairness. true: 6G airtime fairness is enabled; false: 6G airtime fairness is disabled. Required. | 
 
 ## Methods
 

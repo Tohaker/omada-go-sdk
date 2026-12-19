@@ -17,7 +17,7 @@ import (
 // checks if the ImpbVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ImpbVO{}
 
-// ImpbVO The impbs selected.
+// ImpbVO struct for ImpbVO
 type ImpbVO struct {
 	// clientName
 	ClientName *string `json:"clientName,omitempty"`
@@ -27,6 +27,7 @@ type ImpbVO struct {
 	Ip *string `json:"ip,omitempty"`
 	// mac
 	Mac *string `json:"mac,omitempty"`
+	// port
 	Port *PortVO `json:"port,omitempty"`
 	// vlan
 	Vlan *int32 `json:"vlan,omitempty"`

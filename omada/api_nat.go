@@ -23,25 +23,44 @@ import (
 type NATAPI interface {
 
 	/*
+	CreateOneToOneNat Create new One-to-One NAT
+
+	Create new One-to-One NAT. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return NATAPICreateOneToOneNatRequest
+	*/
+	CreateOneToOneNat(ctx context.Context, omadacId string, siteId string) NATAPICreateOneToOneNatRequest
+
+	// CreateOneToOneNatExecute executes the request
+	//  @return OperationResponseWithoutResult
+	CreateOneToOneNatExecute(r NATAPICreateOneToOneNatRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
 	CreateOtoNat Create new One-to-One NAT
 
-	Create new One-to-One NAT.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+	Create new One-to-One NAT.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return NATAPICreateOtoNatRequest
+
+	Deprecated
 	*/
 	CreateOtoNat(ctx context.Context, omadacId string, siteId string) NATAPICreateOtoNatRequest
 
 	// CreateOtoNatExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	CreateOtoNatExecute(r NATAPICreateOtoNatRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	CreatePortForwarding Create new port forwarding
 
-	Create new port forwarding.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34201  -  Only one DMZ rule is allowed for one WAN port.<br/>-34209  -  Cannot create a port forwarding rule with the same Interface, Source Port, and WAN IP as an existing one. Please modify.<br/>-34245  -  The limited IP address range conflict.<br/>-34259  -  The Gateway does not support WAN IP in Portforwarding<br/>-34260  -  The Gateway does not support select Virtual WAN in Portforwarding<br/>-34261  -  The source port already exists for the chosen interface(s). Please change the source port.
+	Create new port forwarding. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34201  -  Only one DMZ rule is allowed for one WAN port.<br/>-34209  -  The source port already exists for the chosen interface(s). Please change the source port.<br/>-34245  -  The limited IP address range conflict.<br/>-34259  -  The Gateway does not support WAN IP in Portforwarding.<br/>-34260  -  The Gateway does not support select Virtual WAN in Portforwarding.<br/>-34261  -  The source port already exists for the chosen interface(s). Please change the source port.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -55,26 +74,46 @@ type NATAPI interface {
 	CreatePortForwardingExecute(r NATAPICreatePortForwardingRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
+	DeleteOneToOneNat Delete One-to-One NAT
+
+	Delete One-to-One NAT.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param otonatId Otonat ID
+	@return NATAPIDeleteOneToOneNatRequest
+	*/
+	DeleteOneToOneNat(ctx context.Context, omadacId string, siteId string, otonatId string) NATAPIDeleteOneToOneNatRequest
+
+	// DeleteOneToOneNatExecute executes the request
+	//  @return OperationResponseWithoutResult
+	DeleteOneToOneNatExecute(r NATAPIDeleteOneToOneNatRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
 	DeleteOtoNat Delete One-to-One NAT
 
-	Delete One-to-One NAT.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+	Delete One-to-One NAT.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param otonatId Otonat ID
 	@return NATAPIDeleteOtoNatRequest
+
+	Deprecated
 	*/
 	DeleteOtoNat(ctx context.Context, omadacId string, siteId string, otonatId string) NATAPIDeleteOtoNatRequest
 
 	// DeleteOtoNatExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	DeleteOtoNatExecute(r NATAPIDeleteOtoNatRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	DeletePortForwarding Delete port forwarding
 
-	Delete port forwarding.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+	Delete port forwarding.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -89,9 +128,9 @@ type NATAPI interface {
 	DeletePortForwardingExecute(r NATAPIDeletePortForwardingRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	GetAlg Get ALG Info
+	GetAlg Get alg info
 
-	Get ALG Info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
+	Get ALG Info.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -107,23 +146,26 @@ type NATAPI interface {
 	/*
 	GetGridOtoNats Get One-to-One NAT list
 
-	Get One-to-One NAT list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
+	Get One-to-One NAT list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return NATAPIGetGridOtoNatsRequest
+
+	Deprecated
 	*/
 	GetGridOtoNats(ctx context.Context, omadacId string, siteId string) NATAPIGetGridOtoNatsRequest
 
 	// GetGridOtoNatsExecute executes the request
 	//  @return OperationResponseOtoNatOpenApiGridVO
+	// Deprecated
 	GetGridOtoNatsExecute(r NATAPIGetGridOtoNatsRequest) (*OperationResponseOtoNatOpenApiGridVO, *http.Response, error)
 
 	/*
 	GetPortForwardingList Get port forwarding list
 
-	Get port forwarding list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
+	Get port forwarding list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -137,9 +179,25 @@ type NATAPI interface {
 	GetPortForwardingListExecute(r NATAPIGetPortForwardingListRequest) (*OperationResponsePortForwardingGridVOPortForwardingInfo, *http.Response, error)
 
 	/*
-	ModifyAlg Modify ALG setting
+	ListOneToOneNats Get One-to-One NAT list
 
-	Modify ALG setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+	Get One-to-One NAT list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return NATAPIListOneToOneNatsRequest
+	*/
+	ListOneToOneNats(ctx context.Context, omadacId string, siteId string) NATAPIListOneToOneNatsRequest
+
+	// ListOneToOneNatsExecute executes the request
+	//  @return OperationResponseOtoNatOpenApiGridVO
+	ListOneToOneNatsExecute(r NATAPIListOneToOneNatsRequest) (*OperationResponseOtoNatOpenApiGridVO, *http.Response, error)
+
+	/*
+	ModifyAlg Modify alg setting
+
+	Modify ALG setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -153,26 +211,46 @@ type NATAPI interface {
 	ModifyAlgExecute(r NATAPIModifyAlgRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
+	ModifyOneToOneNat Modify One-to-One NAT
+
+	Modify One-to-One NAT.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param otonatId Otonat ID
+	@return NATAPIModifyOneToOneNatRequest
+	*/
+	ModifyOneToOneNat(ctx context.Context, omadacId string, siteId string, otonatId string) NATAPIModifyOneToOneNatRequest
+
+	// ModifyOneToOneNatExecute executes the request
+	//  @return OperationResponseWithoutResult
+	ModifyOneToOneNatExecute(r NATAPIModifyOneToOneNatRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
 	ModifyOtoNat Modify One-to-One NAT
 
-	Modify One-to-One NAT.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+	Modify One-to-One NAT.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param otonatId Otonat ID
 	@return NATAPIModifyOtoNatRequest
+
+	Deprecated
 	*/
 	ModifyOtoNat(ctx context.Context, omadacId string, siteId string, otonatId string) NATAPIModifyOtoNatRequest
 
 	// ModifyOtoNatExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	ModifyOtoNatExecute(r NATAPIModifyOtoNatRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	ModifyPortForwarding Modify port forwarding
 
-	Modify port forwarding.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34201  -  Only one DMZ rule is allowed for one WAN port.<br/>-34209  -  Cannot create a port forwarding rule with the same Interface, Source Port, and WAN IP as an existing one. Please modify.<br/>-34245  -  The limited IP address range conflict.<br/>-34259  -  The Gateway does not support WAN IP in Portforwarding<br/>-34260  -  The Gateway does not support select Virtual WAN in Portforwarding<br/>-34261  -  The source port already exists for the chosen interface(s). Please change the source port.
+	Modify port forwarding.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34201  -  Only one DMZ rule is allowed for one WAN port.<br/>-34209  -  The source port already exists for the chosen interface(s). Please change the source port.<br/>-34245  -  The limited IP address range conflict.<br/>-34259  -  The Gateway does not support WAN IP in Portforwarding.<br/>-34260  -  The Gateway does not support select Virtual WAN in Portforwarding.<br/>-34261  -  The source port already exists for the chosen interface(s). Please change the source port.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -189,6 +267,138 @@ type NATAPI interface {
 
 // NATAPIService NATAPI service
 type NATAPIService service
+
+type NATAPICreateOneToOneNatRequest struct {
+	ctx context.Context
+	ApiService NATAPI
+	omadacId string
+	siteId string
+	otoNatOpenApiVO *OtoNatOpenApiVO
+}
+
+func (r NATAPICreateOneToOneNatRequest) OtoNatOpenApiVO(otoNatOpenApiVO OtoNatOpenApiVO) NATAPICreateOneToOneNatRequest {
+	r.otoNatOpenApiVO = &otoNatOpenApiVO
+	return r
+}
+
+func (r NATAPICreateOneToOneNatRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.CreateOneToOneNatExecute(r)
+}
+
+/*
+CreateOneToOneNat Create new One-to-One NAT
+
+Create new One-to-One NAT. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return NATAPICreateOneToOneNatRequest
+*/
+func (a *NATAPIService) CreateOneToOneNat(ctx context.Context, omadacId string, siteId string) NATAPICreateOneToOneNatRequest {
+	return NATAPICreateOneToOneNatRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *NATAPIService) CreateOneToOneNatExecute(r NATAPICreateOneToOneNatRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "NATAPIService.CreateOneToOneNat")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/nat/one-to-one-nats"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.otoNatOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("otoNatOpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.otoNatOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
 
 type NATAPICreateOtoNatRequest struct {
 	ctx context.Context
@@ -210,12 +420,14 @@ func (r NATAPICreateOtoNatRequest) Execute() (*OperationResponseWithoutResult, *
 /*
 CreateOtoNat Create new One-to-One NAT
 
-Create new One-to-One NAT.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+Create new One-to-One NAT.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return NATAPICreateOtoNatRequest
+
+Deprecated
 */
 func (a *NATAPIService) CreateOtoNat(ctx context.Context, omadacId string, siteId string) NATAPICreateOtoNatRequest {
 	return NATAPICreateOtoNatRequest{
@@ -228,6 +440,7 @@ func (a *NATAPIService) CreateOtoNat(ctx context.Context, omadacId string, siteI
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *NATAPIService) CreateOtoNatExecute(r NATAPICreateOtoNatRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -342,7 +555,7 @@ func (r NATAPICreatePortForwardingRequest) Execute() (*OperationResponseWithoutR
 /*
 CreatePortForwarding Create new port forwarding
 
-Create new port forwarding.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34201  -  Only one DMZ rule is allowed for one WAN port.<br/>-34209  -  Cannot create a port forwarding rule with the same Interface, Source Port, and WAN IP as an existing one. Please modify.<br/>-34245  -  The limited IP address range conflict.<br/>-34259  -  The Gateway does not support WAN IP in Portforwarding<br/>-34260  -  The Gateway does not support select Virtual WAN in Portforwarding<br/>-34261  -  The source port already exists for the chosen interface(s). Please change the source port.
+Create new port forwarding. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34201  -  Only one DMZ rule is allowed for one WAN port.<br/>-34209  -  The source port already exists for the chosen interface(s). Please change the source port.<br/>-34245  -  The limited IP address range conflict.<br/>-34259  -  The Gateway does not support WAN IP in Portforwarding.<br/>-34260  -  The Gateway does not support select Virtual WAN in Portforwarding.<br/>-34261  -  The source port already exists for the chosen interface(s). Please change the source port.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -454,6 +667,131 @@ func (a *NATAPIService) CreatePortForwardingExecute(r NATAPICreatePortForwarding
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type NATAPIDeleteOneToOneNatRequest struct {
+	ctx context.Context
+	ApiService NATAPI
+	omadacId string
+	siteId string
+	otonatId string
+}
+
+func (r NATAPIDeleteOneToOneNatRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.DeleteOneToOneNatExecute(r)
+}
+
+/*
+DeleteOneToOneNat Delete One-to-One NAT
+
+Delete One-to-One NAT.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param otonatId Otonat ID
+ @return NATAPIDeleteOneToOneNatRequest
+*/
+func (a *NATAPIService) DeleteOneToOneNat(ctx context.Context, omadacId string, siteId string, otonatId string) NATAPIDeleteOneToOneNatRequest {
+	return NATAPIDeleteOneToOneNatRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		otonatId: otonatId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *NATAPIService) DeleteOneToOneNatExecute(r NATAPIDeleteOneToOneNatRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodDelete
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "NATAPIService.DeleteOneToOneNat")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/nat/one-to-one-nats/{otonatId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"otonatId"+"}", url.PathEscape(parameterValueToString(r.otonatId, "otonatId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type NATAPIDeleteOtoNatRequest struct {
 	ctx context.Context
 	ApiService NATAPI
@@ -469,13 +807,15 @@ func (r NATAPIDeleteOtoNatRequest) Execute() (*OperationResponseWithoutResult, *
 /*
 DeleteOtoNat Delete One-to-One NAT
 
-Delete One-to-One NAT.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+Delete One-to-One NAT.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param otonatId Otonat ID
  @return NATAPIDeleteOtoNatRequest
+
+Deprecated
 */
 func (a *NATAPIService) DeleteOtoNat(ctx context.Context, omadacId string, siteId string, otonatId string) NATAPIDeleteOtoNatRequest {
 	return NATAPIDeleteOtoNatRequest{
@@ -489,6 +829,7 @@ func (a *NATAPIService) DeleteOtoNat(ctx context.Context, omadacId string, siteI
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *NATAPIService) DeleteOtoNatExecute(r NATAPIDeleteOtoNatRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
@@ -594,7 +935,7 @@ func (r NATAPIDeletePortForwardingRequest) Execute() (*OperationResponseWithoutR
 /*
 DeletePortForwarding Delete port forwarding
 
-Delete port forwarding.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+Delete port forwarding.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -716,9 +1057,9 @@ func (r NATAPIGetAlgRequest) Execute() (*OperationResponseGetAlgOpenApiVO, *http
 }
 
 /*
-GetAlg Get ALG Info
+GetAlg Get alg info
 
-Get ALG Info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
+Get ALG Info.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -828,19 +1169,19 @@ func (a *NATAPIService) GetAlgExecute(r NATAPIGetAlgRequest) (*OperationResponse
 type NATAPIGetGridOtoNatsRequest struct {
 	ctx context.Context
 	ApiService NATAPI
-	page *int32
-	pageSize *int32
 	omadacId string
 	siteId string
+	page *int32
+	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r NATAPIGetGridOtoNatsRequest) Page(page int32) NATAPIGetGridOtoNatsRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r NATAPIGetGridOtoNatsRequest) PageSize(pageSize int32) NATAPIGetGridOtoNatsRequest {
 	r.pageSize = &pageSize
 	return r
@@ -853,12 +1194,14 @@ func (r NATAPIGetGridOtoNatsRequest) Execute() (*OperationResponseOtoNatOpenApiG
 /*
 GetGridOtoNats Get One-to-One NAT list
 
-Get One-to-One NAT list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
+Get One-to-One NAT list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return NATAPIGetGridOtoNatsRequest
+
+Deprecated
 */
 func (a *NATAPIService) GetGridOtoNats(ctx context.Context, omadacId string, siteId string) NATAPIGetGridOtoNatsRequest {
 	return NATAPIGetGridOtoNatsRequest{
@@ -871,6 +1214,7 @@ func (a *NATAPIService) GetGridOtoNats(ctx context.Context, omadacId string, sit
 
 // Execute executes the request
 //  @return OperationResponseOtoNatOpenApiGridVO
+// Deprecated
 func (a *NATAPIService) GetGridOtoNatsExecute(r NATAPIGetGridOtoNatsRequest) (*OperationResponseOtoNatOpenApiGridVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -891,15 +1235,21 @@ func (a *NATAPIService) GetGridOtoNatsExecute(r NATAPIGetGridOtoNatsRequest) (*O
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -971,19 +1321,19 @@ func (a *NATAPIService) GetGridOtoNatsExecute(r NATAPIGetGridOtoNatsRequest) (*O
 type NATAPIGetPortForwardingListRequest struct {
 	ctx context.Context
 	ApiService NATAPI
-	page *int32
-	pageSize *int32
 	omadacId string
 	siteId string
+	page *int32
+	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r NATAPIGetPortForwardingListRequest) Page(page int32) NATAPIGetPortForwardingListRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r NATAPIGetPortForwardingListRequest) PageSize(pageSize int32) NATAPIGetPortForwardingListRequest {
 	r.pageSize = &pageSize
 	return r
@@ -996,7 +1346,7 @@ func (r NATAPIGetPortForwardingListRequest) Execute() (*OperationResponsePortFor
 /*
 GetPortForwardingList Get port forwarding list
 
-Get port forwarding list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
+Get port forwarding list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1034,15 +1384,170 @@ func (a *NATAPIService) GetPortForwardingListExecute(r NATAPIGetPortForwardingLi
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
+
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
 	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
 	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type NATAPIListOneToOneNatsRequest struct {
+	ctx context.Context
+	ApiService NATAPI
+	omadacId string
+	siteId string
+	page *int32
+	pageSize *int32
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r NATAPIListOneToOneNatsRequest) Page(page int32) NATAPIListOneToOneNatsRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
+func (r NATAPIListOneToOneNatsRequest) PageSize(pageSize int32) NATAPIListOneToOneNatsRequest {
+	r.pageSize = &pageSize
+	return r
+}
+
+func (r NATAPIListOneToOneNatsRequest) Execute() (*OperationResponseOtoNatOpenApiGridVO, *http.Response, error) {
+	return r.ApiService.ListOneToOneNatsExecute(r)
+}
+
+/*
+ListOneToOneNats Get One-to-One NAT list
+
+Get One-to-One NAT list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return NATAPIListOneToOneNatsRequest
+*/
+func (a *NATAPIService) ListOneToOneNats(ctx context.Context, omadacId string, siteId string) NATAPIListOneToOneNatsRequest {
+	return NATAPIListOneToOneNatsRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseOtoNatOpenApiGridVO
+func (a *NATAPIService) ListOneToOneNatsExecute(r NATAPIListOneToOneNatsRequest) (*OperationResponseOtoNatOpenApiGridVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseOtoNatOpenApiGridVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "NATAPIService.ListOneToOneNats")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/nat/one-to-one-nats"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -1129,9 +1634,9 @@ func (r NATAPIModifyAlgRequest) Execute() (*OperationResponseWithoutResult, *htt
 }
 
 /*
-ModifyAlg Modify ALG setting
+ModifyAlg Modify alg setting
 
-Modify ALG setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+Modify ALG setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1243,6 +1748,142 @@ func (a *NATAPIService) ModifyAlgExecute(r NATAPIModifyAlgRequest) (*OperationRe
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type NATAPIModifyOneToOneNatRequest struct {
+	ctx context.Context
+	ApiService NATAPI
+	omadacId string
+	siteId string
+	otonatId string
+	otoNatOpenApiVO *OtoNatOpenApiVO
+}
+
+func (r NATAPIModifyOneToOneNatRequest) OtoNatOpenApiVO(otoNatOpenApiVO OtoNatOpenApiVO) NATAPIModifyOneToOneNatRequest {
+	r.otoNatOpenApiVO = &otoNatOpenApiVO
+	return r
+}
+
+func (r NATAPIModifyOneToOneNatRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.ModifyOneToOneNatExecute(r)
+}
+
+/*
+ModifyOneToOneNat Modify One-to-One NAT
+
+Modify One-to-One NAT.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param otonatId Otonat ID
+ @return NATAPIModifyOneToOneNatRequest
+*/
+func (a *NATAPIService) ModifyOneToOneNat(ctx context.Context, omadacId string, siteId string, otonatId string) NATAPIModifyOneToOneNatRequest {
+	return NATAPIModifyOneToOneNatRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		otonatId: otonatId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *NATAPIService) ModifyOneToOneNatExecute(r NATAPIModifyOneToOneNatRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPut
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "NATAPIService.ModifyOneToOneNat")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/nat/one-to-one-nats/{otonatId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"otonatId"+"}", url.PathEscape(parameterValueToString(r.otonatId, "otonatId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.otoNatOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("otoNatOpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.otoNatOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type NATAPIModifyOtoNatRequest struct {
 	ctx context.Context
 	ApiService NATAPI
@@ -1264,13 +1905,15 @@ func (r NATAPIModifyOtoNatRequest) Execute() (*OperationResponseWithoutResult, *
 /*
 ModifyOtoNat Modify One-to-One NAT
 
-Modify One-to-One NAT.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+Modify One-to-One NAT.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param otonatId Otonat ID
  @return NATAPIModifyOtoNatRequest
+
+Deprecated
 */
 func (a *NATAPIService) ModifyOtoNat(ctx context.Context, omadacId string, siteId string, otonatId string) NATAPIModifyOtoNatRequest {
 	return NATAPIModifyOtoNatRequest{
@@ -1284,6 +1927,7 @@ func (a *NATAPIService) ModifyOtoNat(ctx context.Context, omadacId string, siteI
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *NATAPIService) ModifyOtoNatExecute(r NATAPIModifyOtoNatRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
@@ -1400,7 +2044,7 @@ func (r NATAPIModifyPortForwardingRequest) Execute() (*OperationResponseWithoutR
 /*
 ModifyPortForwarding Modify port forwarding
 
-Modify port forwarding.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34201  -  Only one DMZ rule is allowed for one WAN port.<br/>-34209  -  Cannot create a port forwarding rule with the same Interface, Source Port, and WAN IP as an existing one. Please modify.<br/>-34245  -  The limited IP address range conflict.<br/>-34259  -  The Gateway does not support WAN IP in Portforwarding<br/>-34260  -  The Gateway does not support select Virtual WAN in Portforwarding<br/>-34261  -  The source port already exists for the chosen interface(s). Please change the source port.
+Modify port forwarding.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34201  -  Only one DMZ rule is allowed for one WAN port.<br/>-34209  -  The source port already exists for the chosen interface(s). Please change the source port.<br/>-34245  -  The limited IP address range conflict.<br/>-34259  -  The Gateway does not support WAN IP in Portforwarding.<br/>-34260  -  The Gateway does not support select Virtual WAN in Portforwarding.<br/>-34261  -  The source port already exists for the chosen interface(s). Please change the source port.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID

@@ -17,7 +17,7 @@ import (
 // checks if the OswStackDetailLongPropertyDTO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswStackDetailLongPropertyDTO{}
 
-// OswStackDetailLongPropertyDTO Receive error packets information
+// OswStackDetailLongPropertyDTO struct for OswStackDetailLongPropertyDTO
 type OswStackDetailLongPropertyDTO struct {
 	// Unit ID
 	Unit *int32 `json:"unit,omitempty"`

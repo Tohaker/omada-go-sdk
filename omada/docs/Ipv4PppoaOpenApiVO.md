@@ -11,13 +11,13 @@ Name | Type | Description | Notes
 **MssClampingType** | **int32** | It should be a value as follows: 0: Disable, 1: Auto, 2: Custom | 
 **MssClampingValue** | Pointer to **int32** | (Optional) It is required when [mssClampingType] is 2, which ranges from 532 ~ 1452. | [optional] 
 **Mtu** | **int32** | 576-1500, default:1492 | 
-**Password** | **string** |  | 
+**Password** | **string** | The password for PPPoA connection. | 
 **PrimaryDns** | Pointer to **string** | Primary DNS | [optional] 
-**RedialInterval** | Pointer to **int32** | It is required when [linkType] is 0. Unit: Second. | [optional] 
+**RedialInterval** | Pointer to **int32** | It is required when [linkType] is 0. Unit: second. | [optional] 
 **SecondaryDns** | Pointer to **string** | Secondary DNS | [optional] 
 **ServiceName** | Pointer to **string** | Service Name. Keep it blank unless your ISP requires you to configure it. | [optional] 
 **StartTime** | Pointer to **string** | It is required when [linkType] is 2. For example, 12:30. | [optional] 
-**UserName** | **string** |  | 
+**UserName** | **string** | The username for PPPoA connection. | 
 
 ## Methods
 

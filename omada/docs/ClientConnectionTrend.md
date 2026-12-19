@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ClientConnectionSummary** | Pointer to [**ClientConnectionSummary**](ClientConnectionSummary.md) |  | [optional] 
+**ClientConnectionSummary** | Pointer to [**ClientConnectionSummary**](ClientConnectionSummary.md) | Summary of client count statistics. | [optional] 
 **ClientConnectionTrend** | Pointer to [**[]ClientCountStatisticsWithTime**](ClientCountStatisticsWithTime.md) | Client connection trend with time. | [optional] 
 
 ## Methods

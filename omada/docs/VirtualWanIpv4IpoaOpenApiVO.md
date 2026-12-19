@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **Ipaddr** | **string** | IP address. | 
 **Mtu** | **int32** | Parameter [mtu] should be a value between 576 and 1500. | 
 **Netmask** | **string** | Subnet mask. | 
-**WanMultipleIps** | Pointer to [**[]VirtualWanMultipleIpVO**](VirtualWanMultipleIpVO.md) |  | [optional] 
+**WanMultipleIps** | Pointer to [**[]VirtualWanMultipleIpVO**](VirtualWanMultipleIpVO.md) | Multiple IPs for the virtual WAN. | [optional] 
 
 ## Methods
 

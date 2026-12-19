@@ -17,7 +17,7 @@ import (
 // checks if the WiredUpLinkInfo type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &WiredUpLinkInfo{}
 
-// WiredUpLinkInfo Exists when connected to upper level device via wired connection
+// WiredUpLinkInfo struct for WiredUpLinkInfo
 type WiredUpLinkInfo struct {
 	// Duplex mode, should be a value as follows: 0: Auto; 1: Half; 2: Full.
 	Duplex *int32 `json:"duplex,omitempty"`
@@ -31,7 +31,9 @@ type WiredUpLinkInfo struct {
 	TxDropPkts *int64 `json:"txDropPkts,omitempty"`
 	// Tx Error Packets
 	TxErrPkts *int64 `json:"txErrPkts,omitempty"`
+	// Uplink port.
 	UpLinkPort *WiredPortV3DTO `json:"upLinkPort,omitempty"`
+	// port info.
 	UpPort *WiredPortV3DTO `json:"upPort,omitempty"`
 }
 

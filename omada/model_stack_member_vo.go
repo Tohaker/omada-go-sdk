@@ -17,7 +17,7 @@ import (
 // checks if the StackMemberVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &StackMemberVO{}
 
-// StackMemberVO The members of the stack device.
+// StackMemberVO struct for StackMemberVO
 type StackMemberVO struct {
 	// Model of device,for example:EAP225
 	DeviceModel *string `json:"deviceModel,omitempty"`

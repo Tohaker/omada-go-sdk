@@ -19,35 +19,65 @@ var _ MappedNullable = &SiteStatisticInfo{}
 
 // SiteStatisticInfo struct for SiteStatisticInfo
 type SiteStatisticInfo struct {
+	// Device account settings of the site
 	DeviceAccount *DeviceAccountSettingVO `json:"deviceAccount,omitempty"`
+	// Health status of the EAPs
 	EapHealth *HealthStatVO `json:"eapHealth,omitempty"`
+	// Gateway health score
 	GatewayHealth *int32 `json:"gatewayHealth,omitempty"`
+	// Gateway connection status. 0: no gateway exists; 1: gateway exists but is not connected; 2: gateway exists and is connected
 	GatewayStatus *int32 `json:"gatewayStatus,omitempty"`
+	// Site ID
 	Id *string `json:"id,omitempty"`
+	// Statistics of device-related anomaly events
 	IssueEvent *SiteSettingAnomalyStatVO `json:"issueEvent,omitempty"`
+	// Whether the site has any switch device connected
 	Lan *bool `json:"lan,omitempty"`
+	// Number of connected switch devices
 	LanDeviceConnectedNum *int64 `json:"lanDeviceConnectedNum,omitempty"`
+	// Number of disconnected switch devices
 	LanDeviceDisconnectedNum *int64 `json:"lanDeviceDisconnectedNum,omitempty"`
+	// Number of LAN guests
 	LanGuestNum *int64 `json:"lanGuestNum,omitempty"`
+	// Number of LAN users
 	LanUserNum *int64 `json:"lanUserNum,omitempty"`
+	// Number of connected OLT devices
 	OltDeviceConnectedNum *int64 `json:"oltDeviceConnectedNum,omitempty"`
+	// Number of disconnected OLT devices
 	OltDeviceDisconnectedNum *int64 `json:"oltDeviceDisconnectedNum,omitempty"`
+	// Number of pre-configured EAPs in the site
 	PreConfigApNum *int64 `json:"preConfigApNum,omitempty"`
+	// Number of pre-configured OLT devices in the site
 	PreConfigOltNum *int64 `json:"preConfigOltNum,omitempty"`
+	// Number of pre-configured gateways in the site
 	PreConfigOsgNum *int64 `json:"preConfigOsgNum,omitempty"`
+	// Number of pre-configured switches in the site
 	PreConfigOswNum *int64 `json:"preConfigOswNum,omitempty"`
+	// Health status of the switches
 	SwitchHealth *HealthStatVO `json:"switchHealth,omitempty"`
+	// Health status of the WAN ports
 	WanHealth *WanHealthStatVO `json:"wanHealth,omitempty"`
+	// Health status of the wired clients
 	WiredClientHealth *HealthStatVO `json:"wiredClientHealth,omitempty"`
+	// Whether the site has any wired device that can be upgraded
 	WiredUpgrade *bool `json:"wiredUpgrade,omitempty"`
+	// Health status of the wireless clients
 	WirelessClientHealth *HealthStatVO `json:"wirelessClientHealth,omitempty"`
+	// Whether the site has any wireless device that can be upgraded
 	WirelessUpgrade *bool `json:"wirelessUpgrade,omitempty"`
+	// Whether the site has any EAP device connected
 	Wlan *bool `json:"wlan,omitempty"`
+	// Number of connected EAP devices
 	WlanDeviceConnectedNum *int64 `json:"wlanDeviceConnectedNum,omitempty"`
+	// Number of disconnected EAP devices
 	WlanDeviceDisconnectedNum *int64 `json:"wlanDeviceDisconnectedNum,omitempty"`
+	// Number of isolated EAP devices
 	WlanDeviceIsolatedNum *int64 `json:"wlanDeviceIsolatedNum,omitempty"`
+	// Number of WLAN guests
 	WlanGuestNum *int64 `json:"wlanGuestNum,omitempty"`
+	// Success rate (percentage) of all Wi-Fi connections. Display color: green 90%-100%; yellow 60%-89%; orange 25%-59%; red 0%-24%
 	WlanHealth *int32 `json:"wlanHealth,omitempty"`
+	// Number of WLAN users
 	WlanUserNum *int64 `json:"wlanUserNum,omitempty"`
 }
 

@@ -17,11 +17,11 @@ import (
 // checks if the ApRadioSettingopenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ApRadioSettingopenApiVO{}
 
-// ApRadioSettingopenApiVO Radio setting of 6 GHz.
+// ApRadioSettingopenApiVO struct for ApRadioSettingopenApiVO
 type ApRadioSettingopenApiVO struct {
 	// Whether enable to auto switch off wifi
 	AutoSwitchOffWifi *bool `json:"autoSwitchOffWifi,omitempty"`
-	// The interval of auto switch off wifi
+	// The interval of auto switch off wifi. Unit: second.
 	AutoSwitchOffWifiInterval *int32 `json:"autoSwitchOffWifiInterval,omitempty"`
 	// Channel Index; The channel index list supported by device can be obtained from interface : Get available channel list of ap; If select auto configuration need to enter 0.
 	Channel *string `json:"channel,omitempty"`

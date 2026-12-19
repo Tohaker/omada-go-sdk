@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**DeviceResult** | Pointer to [**PoeRecoverDeviceOpenApiVO**](PoeRecoverDeviceOpenApiVO.md) |  | [optional] 
+**DeviceResult** | Pointer to [**PoeRecoverDeviceOpenApiVO**](PoeRecoverDeviceOpenApiVO.md) | PoE recovery result returned by devices. | [optional] 
 **Process** | Pointer to **int32** | PoE recovery progress. | [optional] 
 
 ## Methods

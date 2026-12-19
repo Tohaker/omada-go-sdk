@@ -19,7 +19,7 @@ import (
 // checks if the OntPortVlanConfigAddItemDTO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OntPortVlanConfigAddItemDTO{}
 
-// OntPortVlanConfigAddItemDTO Config item add list
+// OntPortVlanConfigAddItemDTO struct for OntPortVlanConfigAddItemDTO
 type OntPortVlanConfigAddItemDTO struct {
 	// CVlan priority should be within the range of -1 to 7
 	Cpriority *int32 `json:"cpriority,omitempty"`
@@ -29,7 +29,7 @@ type OntPortVlanConfigAddItemDTO struct {
 	Spriority *int32 `json:"spriority,omitempty"`
 	// SVlan ID should be within the range of 1 to 4095 and should not be null
 	Svlan int32 `json:"svlan"`
-	// Vlan mode should not be null,vlanMode should be a value as follows:TRANSLATION,QINQ,TRUNK
+	// VLAN mode should be a value as follows: TRANSLATION; QINQ; TRUNK.
 	VlanMode string `json:"vlanMode"`
 }
 

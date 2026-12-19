@@ -23,25 +23,44 @@ import (
 type ThreatManagementAPI interface {
 
 	/*
-	DeleteThreatList Delete archived ips threat
+	BatchDeleteThreatList Batch delete archived IPS threats
 
-	Delete archived ips threat.<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager Modify<br/>Global Threat Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
+	Batch delete archived IPS threats by request body.<br/><br/>The interface requires one of the permissions: <br/>Device Config Page Modify<br/>Site Devices Page Modify<br/>Network Config Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return ThreatManagementAPIBatchDeleteThreatListRequest
+	*/
+	BatchDeleteThreatList(ctx context.Context, omadacId string, siteId string) ThreatManagementAPIBatchDeleteThreatListRequest
+
+	// BatchDeleteThreatListExecute executes the request
+	//  @return OperationResponse
+	BatchDeleteThreatListExecute(r ThreatManagementAPIBatchDeleteThreatListRequest) (*OperationResponse, *http.Response, error)
+
+	/*
+	DeleteThreatList Delete archived IPS threat
+
+	Deprecated delete path; use the batch-delete endpoint.<br/><br/>The interface requires one of the permissions: <br/>Device Config Page Modify<br/>Site Devices Page Modify<br/>Network Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return ThreatManagementAPIDeleteThreatListRequest
+
+	Deprecated
 	*/
 	DeleteThreatList(ctx context.Context, omadacId string, siteId string) ThreatManagementAPIDeleteThreatListRequest
 
 	// DeleteThreatListExecute executes the request
 	//  @return OperationResponse
+	// Deprecated
 	DeleteThreatListExecute(r ThreatManagementAPIDeleteThreatListRequest) (*OperationResponse, *http.Response, error)
 
 	/*
 	GetThreatDetail Get threat entry detail
 
-	Get threat entry detail.<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Global Threat Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
+	Get threat entry detail.<br/><br/>The interface requires one of the permissions: <br/>Device Config Page View Only<br/>Site Devices Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -58,7 +77,7 @@ type ThreatManagementAPI interface {
 	/*
 	GetThreatList Get grid threat list
 
-	Get grid threat list.<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Global Threat Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
+	Get grid threat list.<br/><br/>The interface requires one of the permissions: <br/>Device Config Page View Only<br/>Site Devices Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -72,9 +91,9 @@ type ThreatManagementAPI interface {
 	GetThreatListExecute(r ThreatManagementAPIGetThreatListRequest) (*OperationResponseGridVOGetGridIpsThreat, *http.Response, error)
 
 	/*
-	OperateThreats Block/Isolate Device/Signature Suppression/Allow ips threat
+	OperateThreats Block/Isolate Device/Signature Suppression/Allow IPS threat
 
-	Block/Isolate Device/Signature Suppression/Allow ips threat.<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager Modify<br/>Global Threat Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35202  -  The number of allow list entries has reached the limit.<br/>-35203  -  The number of block list entries has reached the limit.<br/>-35204  -  The number of signature suppression entries has reached the limit.
+	Block/Isolate Device/Signature Suppression/Allow ips threat.<br/><br/>The interface requires one of the permissions: <br/>Device Config Page Modify<br/>Site Devices Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35202  -  The number of allow list entries has reached the limit.<br/>-35203  -  The number of block list entries has reached the limit.<br/>-35204  -  The number of signature suppression entries has reached the limit.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -90,6 +109,138 @@ type ThreatManagementAPI interface {
 
 // ThreatManagementAPIService ThreatManagementAPI service
 type ThreatManagementAPIService service
+
+type ThreatManagementAPIBatchDeleteThreatListRequest struct {
+	ctx context.Context
+	ApiService ThreatManagementAPI
+	omadacId string
+	siteId string
+	deleteIpsThreat *DeleteIpsThreat
+}
+
+func (r ThreatManagementAPIBatchDeleteThreatListRequest) DeleteIpsThreat(deleteIpsThreat DeleteIpsThreat) ThreatManagementAPIBatchDeleteThreatListRequest {
+	r.deleteIpsThreat = &deleteIpsThreat
+	return r
+}
+
+func (r ThreatManagementAPIBatchDeleteThreatListRequest) Execute() (*OperationResponse, *http.Response, error) {
+	return r.ApiService.BatchDeleteThreatListExecute(r)
+}
+
+/*
+BatchDeleteThreatList Batch delete archived IPS threats
+
+Batch delete archived IPS threats by request body.<br/><br/>The interface requires one of the permissions: <br/>Device Config Page Modify<br/>Site Devices Page Modify<br/>Network Config Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return ThreatManagementAPIBatchDeleteThreatListRequest
+*/
+func (a *ThreatManagementAPIService) BatchDeleteThreatList(ctx context.Context, omadacId string, siteId string) ThreatManagementAPIBatchDeleteThreatListRequest {
+	return ThreatManagementAPIBatchDeleteThreatListRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponse
+func (a *ThreatManagementAPIService) BatchDeleteThreatListExecute(r ThreatManagementAPIBatchDeleteThreatListRequest) (*OperationResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ThreatManagementAPIService.BatchDeleteThreatList")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/ips/threat/batch-delete"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.deleteIpsThreat == nil {
+		return localVarReturnValue, nil, reportError("deleteIpsThreat is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.deleteIpsThreat
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
 
 type ThreatManagementAPIDeleteThreatListRequest struct {
 	ctx context.Context
@@ -109,14 +260,16 @@ func (r ThreatManagementAPIDeleteThreatListRequest) Execute() (*OperationRespons
 }
 
 /*
-DeleteThreatList Delete archived ips threat
+DeleteThreatList Delete archived IPS threat
 
-Delete archived ips threat.<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager Modify<br/>Global Threat Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
+Deprecated delete path; use the batch-delete endpoint.<br/><br/>The interface requires one of the permissions: <br/>Device Config Page Modify<br/>Site Devices Page Modify<br/>Network Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return ThreatManagementAPIDeleteThreatListRequest
+
+Deprecated
 */
 func (a *ThreatManagementAPIService) DeleteThreatList(ctx context.Context, omadacId string, siteId string) ThreatManagementAPIDeleteThreatListRequest {
 	return ThreatManagementAPIDeleteThreatListRequest{
@@ -129,6 +282,7 @@ func (a *ThreatManagementAPIService) DeleteThreatList(ctx context.Context, omada
 
 // Execute executes the request
 //  @return OperationResponse
+// Deprecated
 func (a *ThreatManagementAPIService) DeleteThreatListExecute(r ThreatManagementAPIDeleteThreatListRequest) (*OperationResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -245,7 +399,7 @@ func (r ThreatManagementAPIGetThreatDetailRequest) Execute() (*OperationResponse
 /*
 GetThreatDetail Get threat entry detail
 
-Get threat entry detail.<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Global Threat Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
+Get threat entry detail.<br/><br/>The interface requires one of the permissions: <br/>Device Config Page View Only<br/>Site Devices Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -365,10 +519,10 @@ type ThreatManagementAPIGetThreatListRequest struct {
 	omadacId string
 	siteId string
 	archived *bool
-	page *int32
-	pageSize *int32
 	filtersStartTime *int64
 	filtersEndTime *int64
+	page *int32
+	pageSize *int32
 	filtersSeverity *int32
 	sortsTime *string
 	searchKey *string
@@ -380,27 +534,27 @@ func (r ThreatManagementAPIGetThreatListRequest) Archived(archived bool) ThreatM
 	return r
 }
 
-// Start page number. Start from 1.
-func (r ThreatManagementAPIGetThreatListRequest) Page(page int32) ThreatManagementAPIGetThreatListRequest {
-	r.page = &page
-	return r
-}
-
-// Number of entries per page. It should be within the range of 1–1000.
-func (r ThreatManagementAPIGetThreatListRequest) PageSize(pageSize int32) ThreatManagementAPIGetThreatListRequest {
-	r.pageSize = &pageSize
-	return r
-}
-
-// Start timestamp, in seconds, such as 1682000000
+// Start time in milliseconds
 func (r ThreatManagementAPIGetThreatListRequest) FiltersStartTime(filtersStartTime int64) ThreatManagementAPIGetThreatListRequest {
 	r.filtersStartTime = &filtersStartTime
 	return r
 }
 
-// End timestamp, in seconds, such as 1682000000
+// End time in milliseconds
 func (r ThreatManagementAPIGetThreatListRequest) FiltersEndTime(filtersEndTime int64) ThreatManagementAPIGetThreatListRequest {
 	r.filtersEndTime = &filtersEndTime
+	return r
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r ThreatManagementAPIGetThreatListRequest) Page(page int32) ThreatManagementAPIGetThreatListRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
+func (r ThreatManagementAPIGetThreatListRequest) PageSize(pageSize int32) ThreatManagementAPIGetThreatListRequest {
+	r.pageSize = &pageSize
 	return r
 }
 
@@ -429,7 +583,7 @@ func (r ThreatManagementAPIGetThreatListRequest) Execute() (*OperationResponseGr
 /*
 GetThreatList Get grid threat list
 
-Get grid threat list.<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Global Threat Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
+Get grid threat list.<br/><br/>The interface requires one of the permissions: <br/>Device Config Page View Only<br/>Site Devices Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -470,12 +624,6 @@ func (a *ThreatManagementAPIService) GetThreatListExecute(r ThreatManagementAPIG
 	if r.archived == nil {
 		return localVarReturnValue, nil, reportError("archived is required and must be specified")
 	}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 	if r.filtersStartTime == nil {
 		return localVarReturnValue, nil, reportError("filtersStartTime is required and must be specified")
 	}
@@ -484,8 +632,20 @@ func (a *ThreatManagementAPIService) GetThreatListExecute(r ThreatManagementAPIG
 	}
 
 	parameterAddToHeaderOrQuery(localVarQueryParams, "archived", r.archived, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	parameterAddToHeaderOrQuery(localVarQueryParams, "filters.startTime", r.filtersStartTime, "form", "")
 	parameterAddToHeaderOrQuery(localVarQueryParams, "filters.endTime", r.filtersEndTime, "form", "")
 	if r.filtersSeverity != nil {
@@ -583,9 +743,9 @@ func (r ThreatManagementAPIOperateThreatsRequest) Execute() (*OperationResponse,
 }
 
 /*
-OperateThreats Block/Isolate Device/Signature Suppression/Allow ips threat
+OperateThreats Block/Isolate Device/Signature Suppression/Allow IPS threat
 
-Block/Isolate Device/Signature Suppression/Allow ips threat.<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager Modify<br/>Global Threat Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35202  -  The number of allow list entries has reached the limit.<br/>-35203  -  The number of block list entries has reached the limit.<br/>-35204  -  The number of signature suppression entries has reached the limit.
+Block/Isolate Device/Signature Suppression/Allow ips threat.<br/><br/>The interface requires one of the permissions: <br/>Device Config Page Modify<br/>Site Devices Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35202  -  The number of allow list entries has reached the limit.<br/>-35203  -  The number of block list entries has reached the limit.<br/>-35204  -  The number of signature suppression entries has reached the limit.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID

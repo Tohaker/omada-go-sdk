@@ -4,14 +4,16 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Action** | Pointer to **int32** |  | [optional] 
-**Broadcast** | Pointer to **int32** |  | [optional] 
-**BroadcastEnable** | **bool** |  | 
-**Multicast** | Pointer to **int32** |  | [optional] 
-**MulticastEnable** | **bool** |  | 
-**RecoverTime** | Pointer to **int32** |  | [optional] 
-**UnknownUnicast** | Pointer to **int32** |  | [optional] 
-**UnknownUnicastEnable** | **bool** |  | 
+**Action** | Pointer to **int32** | Action should be a value as follows: 0: drop(default), 1: shutdown | [optional] 
+**Broadcast** | Pointer to **int32** | Broadcast storm control rate | [optional] 
+**BroadcastEnable** | **bool** | Broadcast enable status. | 
+**LimitRange** | Pointer to [**OsgStormCtrlLimitRangeVO**](OsgStormCtrlLimitRangeVO.md) | Storm control rate limits | [optional] 
+**Multicast** | Pointer to **int32** | Multicast. | [optional] 
+**MulticastEnable** | **bool** | Multicast enable status. | 
+**RateMode** | Pointer to **int32** | Storm control rate mode, 1: ratio, 2: Mbps. | [optional] 
+**RecoverTime** | Pointer to **int32** | Recover Time should be within the range of 1-3600, default 3600. Unit: second. | [optional] 
+**UnknownUnicast** | Pointer to **int32** | Unknown-Unicast. | [optional] 
+**UnknownUnicastEnable** | **bool** | Unknown-Unicast enable status. | 
 
 ## Methods
 
@@ -102,6 +104,31 @@ and a boolean to check if the value has been set.
 SetBroadcastEnable sets BroadcastEnable field to given value.
 
 
+### GetLimitRange
+
+`func (o *OsgPortStormCtrlVO) GetLimitRange() OsgStormCtrlLimitRangeVO`
+
+GetLimitRange returns the LimitRange field if non-nil, zero value otherwise.
+
+### GetLimitRangeOk
+
+`func (o *OsgPortStormCtrlVO) GetLimitRangeOk() (*OsgStormCtrlLimitRangeVO, bool)`
+
+GetLimitRangeOk returns a tuple with the LimitRange field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLimitRange
+
+`func (o *OsgPortStormCtrlVO) SetLimitRange(v OsgStormCtrlLimitRangeVO)`
+
+SetLimitRange sets LimitRange field to given value.
+
+### HasLimitRange
+
+`func (o *OsgPortStormCtrlVO) HasLimitRange() bool`
+
+HasLimitRange returns a boolean if a field has been set.
+
 ### GetMulticast
 
 `func (o *OsgPortStormCtrlVO) GetMulticast() int32`
@@ -146,6 +173,31 @@ and a boolean to check if the value has been set.
 
 SetMulticastEnable sets MulticastEnable field to given value.
 
+
+### GetRateMode
+
+`func (o *OsgPortStormCtrlVO) GetRateMode() int32`
+
+GetRateMode returns the RateMode field if non-nil, zero value otherwise.
+
+### GetRateModeOk
+
+`func (o *OsgPortStormCtrlVO) GetRateModeOk() (*int32, bool)`
+
+GetRateModeOk returns a tuple with the RateMode field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRateMode
+
+`func (o *OsgPortStormCtrlVO) SetRateMode(v int32)`
+
+SetRateMode sets RateMode field to given value.
+
+### HasRateMode
+
+`func (o *OsgPortStormCtrlVO) HasRateMode() bool`
+
+HasRateMode returns a boolean if a field has been set.
 
 ### GetRecoverTime
 

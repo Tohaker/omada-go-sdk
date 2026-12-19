@@ -19,7 +19,7 @@ import (
 // checks if the Ipv4PppoaOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &Ipv4PppoaOpenApiVO{}
 
-// Ipv4PppoaOpenApiVO It is required when [protoType] is 7.
+// Ipv4PppoaOpenApiVO struct for Ipv4PppoaOpenApiVO
 type Ipv4PppoaOpenApiVO struct {
 	// 0: Connect Automatically; 1: Connect Manually; 2: Time-based.
 	ConnectionMode int32 `json:"connectionMode"`
@@ -35,10 +35,11 @@ type Ipv4PppoaOpenApiVO struct {
 	MssClampingValue *int32 `json:"mssClampingValue,omitempty"`
 	// 576-1500, default:1492
 	Mtu int32 `json:"mtu"`
+	// The password for PPPoA connection.
 	Password string `json:"password"`
 	// Primary DNS
 	PrimaryDns *string `json:"primaryDns,omitempty"`
-	// It is required when [linkType] is 0. Unit: Second.
+	// It is required when [linkType] is 0. Unit: second.
 	RedialInterval *int32 `json:"redialInterval,omitempty"`
 	// Secondary DNS
 	SecondaryDns *string `json:"secondaryDns,omitempty"`
@@ -46,6 +47,7 @@ type Ipv4PppoaOpenApiVO struct {
 	ServiceName *string `json:"serviceName,omitempty"`
 	// It is required when [linkType] is 2. For example, 12:30.
 	StartTime *string `json:"startTime,omitempty"`
+	// The username for PPPoA connection.
 	UserName string `json:"userName"`
 }
 

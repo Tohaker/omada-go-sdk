@@ -17,7 +17,7 @@ import (
 // checks if the TimeValueItemVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &TimeValueItemVO{}
 
-// TimeValueItemVO List of common dimension value , such as cpu、memory
+// TimeValueItemVO struct for TimeValueItemVO
 type TimeValueItemVO struct {
 	// Value corresponding to time
 	PastNum *int32 `json:"pastNum,omitempty"`

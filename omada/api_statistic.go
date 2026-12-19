@@ -25,63 +25,123 @@ type StatisticAPI interface {
 	/*
 	GetDevice5MinStatistic Get device statistic data 5 min
 
-	Get device statistic data 5 min. The supported attrs and response fields depend on the type parameter. For details, refer to section 5.9.1 Device Statistics of the Open API Access Guide.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Statics Manager View Only
+	Get device statistic data 5 min. The supported attrs and response fields depend on the type parameter. For details, refer to section 7.9.1 Device Statistics of the OpenAPI Access Guide.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Site Statics Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
 	@return StatisticAPIGetDevice5MinStatisticRequest
+
+	Deprecated
 	*/
 	GetDevice5MinStatistic(ctx context.Context, omadacId string, siteId string, deviceMac string) StatisticAPIGetDevice5MinStatisticRequest
 
 	// GetDevice5MinStatisticExecute executes the request
-	//  @return OperationResponseBaseDeviceStatDTO
-	GetDevice5MinStatisticExecute(r StatisticAPIGetDevice5MinStatisticRequest) (*OperationResponseBaseDeviceStatDTO, *http.Response, error)
+	//  @return OperationResponseListBaseDeviceStatDTO
+	// Deprecated
+	GetDevice5MinStatisticExecute(r StatisticAPIGetDevice5MinStatisticRequest) (*OperationResponseListBaseDeviceStatDTO, *http.Response, error)
+
+	/*
+	GetDevice5MinStatisticByVersionHeader Query device statistic data 5 min V2
+
+	Query device statistic data 5 min. The request must carry the api-version header set to v2. The response contains fields common to all device types and fields specific to the requested device type. The returned fields depend on the type query parameter. See the Device Statistics appendix in the Open API Access Guide 7.9.1 for supported attrs and the response fields for each device type.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Site Statics Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+	@return StatisticAPIGetDevice5MinStatisticByVersionHeaderRequest
+	*/
+	GetDevice5MinStatisticByVersionHeader(ctx context.Context, omadacId string, siteId string, deviceMac string) StatisticAPIGetDevice5MinStatisticByVersionHeaderRequest
+
+	// GetDevice5MinStatisticByVersionHeaderExecute executes the request
+	//  @return OperationResponseListBaseDeviceStatDTO
+	GetDevice5MinStatisticByVersionHeaderExecute(r StatisticAPIGetDevice5MinStatisticByVersionHeaderRequest) (*OperationResponseListBaseDeviceStatDTO, *http.Response, error)
 
 	/*
 	GetDeviceDailyStatistic Get device statistic data daily
 
-	Get device statistic data daily. The supported attrs and response fields depend on the type parameter. For details, refer to section 5.9.1 Device Statistics of the Open API Access Guide.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Statics Manager View Only
+	Get device statistic data daily. The supported attrs and response fields depend on the type parameter. For details, refer to section 7.9.1 Device Statistics of the OpenAPI Access Guide.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Site Statics Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
 	@return StatisticAPIGetDeviceDailyStatisticRequest
+
+	Deprecated
 	*/
 	GetDeviceDailyStatistic(ctx context.Context, omadacId string, siteId string, deviceMac string) StatisticAPIGetDeviceDailyStatisticRequest
 
 	// GetDeviceDailyStatisticExecute executes the request
-	//  @return OperationResponseBaseDeviceStatDTO
-	GetDeviceDailyStatisticExecute(r StatisticAPIGetDeviceDailyStatisticRequest) (*OperationResponseBaseDeviceStatDTO, *http.Response, error)
+	//  @return OperationResponseListBaseDeviceStatDTO
+	// Deprecated
+	GetDeviceDailyStatisticExecute(r StatisticAPIGetDeviceDailyStatisticRequest) (*OperationResponseListBaseDeviceStatDTO, *http.Response, error)
+
+	/*
+	GetDeviceDailyStatisticByVersionHeader Query device statistic data daily V2
+
+	Query device statistic data daily. The request must carry the api-version header set to v2. The response contains fields common to all device types and fields specific to the requested device type. The returned fields depend on the type query parameter. See the Device Statistics appendix in the Open API Access Guide 7.9.1 for supported attrs and the response fields for each device type.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Site Statics Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+	@return StatisticAPIGetDeviceDailyStatisticByVersionHeaderRequest
+	*/
+	GetDeviceDailyStatisticByVersionHeader(ctx context.Context, omadacId string, siteId string, deviceMac string) StatisticAPIGetDeviceDailyStatisticByVersionHeaderRequest
+
+	// GetDeviceDailyStatisticByVersionHeaderExecute executes the request
+	//  @return OperationResponseListBaseDeviceStatDTO
+	GetDeviceDailyStatisticByVersionHeaderExecute(r StatisticAPIGetDeviceDailyStatisticByVersionHeaderRequest) (*OperationResponseListBaseDeviceStatDTO, *http.Response, error)
 
 	/*
 	GetDeviceHourlyStatistic Get device statistic data hourly
 
-	Get device statistic data hourly. The supported attrs and response fields depend on the type parameter. For details, refer to section 5.9.1 Device Statistics of the Open API Access Guide.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Statics Manager View Only
+	Get device statistic data hourly. The supported attrs and response fields depend on the type parameter. For details, refer to section 7.9.1 Device Statistics of the OpenAPI Access Guide.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Site Statics Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
 	@return StatisticAPIGetDeviceHourlyStatisticRequest
+
+	Deprecated
 	*/
 	GetDeviceHourlyStatistic(ctx context.Context, omadacId string, siteId string, deviceMac string) StatisticAPIGetDeviceHourlyStatisticRequest
 
 	// GetDeviceHourlyStatisticExecute executes the request
-	//  @return OperationResponseBaseDeviceStatDTO
-	GetDeviceHourlyStatisticExecute(r StatisticAPIGetDeviceHourlyStatisticRequest) (*OperationResponseBaseDeviceStatDTO, *http.Response, error)
+	//  @return OperationResponseListBaseDeviceStatDTO
+	// Deprecated
+	GetDeviceHourlyStatisticExecute(r StatisticAPIGetDeviceHourlyStatisticRequest) (*OperationResponseListBaseDeviceStatDTO, *http.Response, error)
 
 	/*
-	GetOltStatChart Get olt statistics chart
+	GetDeviceHourlyStatisticByVersionHeader Query device statistic data hourly V2
+
+	Query device statistic data hourly. The request must carry the api-version header set to v2. The response contains fields common to all device types and fields specific to the requested device type. The returned fields depend on the type query parameter. See the Device Statistics appendix in the Open API Access Guide 7.9.1 for supported attrs and the response fields for each device type.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Site Statics Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+	@return StatisticAPIGetDeviceHourlyStatisticByVersionHeaderRequest
+	*/
+	GetDeviceHourlyStatisticByVersionHeader(ctx context.Context, omadacId string, siteId string, deviceMac string) StatisticAPIGetDeviceHourlyStatisticByVersionHeaderRequest
+
+	// GetDeviceHourlyStatisticByVersionHeaderExecute executes the request
+	//  @return OperationResponseListBaseDeviceStatDTO
+	GetDeviceHourlyStatisticByVersionHeaderExecute(r StatisticAPIGetDeviceHourlyStatisticByVersionHeaderRequest) (*OperationResponseListBaseDeviceStatDTO, *http.Response, error)
+
+	/*
+	GetOltStatChart Query OLT statistics chart
 
 	Display statistics based on the time granularity calculated by start and end times:
 Within 26 hours, 5 minutes of data is displayed
 26 hours to 7 days 2 hours, showing hourly statistics
 7 days 2 hours to 120 days 2 hours, showing daily statistics
 120 days 2 hours or more, showing weekly statistics
-<br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+<br/><br/>The interface requires one of the permissions: <br/>Site Statics Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -104,17 +164,36 @@ Within 26 hours, 5 minutes of data is displayed
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return StatisticAPIGetOswRankingCardsRequest
+
+	Deprecated
 	*/
 	GetOswRankingCards(ctx context.Context, omadacId string, siteId string) StatisticAPIGetOswRankingCardsRequest
 
 	// GetOswRankingCardsExecute executes the request
 	//  @return OperationResponseOswRankingCardsOpenApiVO
+	// Deprecated
 	GetOswRankingCardsExecute(r StatisticAPIGetOswRankingCardsRequest) (*OperationResponseOswRankingCardsOpenApiVO, *http.Response, error)
 
 	/*
-	GetOswStackDetailStat Get switch stack statistics
+	GetOswRankingCardsList Fetch switch ranking cards
 
-	Get switch stack statistics<br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-40200  -  This switch stack is not existed.
+	Fetch switch ranking cards<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return StatisticAPIGetOswRankingCardsListRequest
+	*/
+	GetOswRankingCardsList(ctx context.Context, omadacId string, siteId string) StatisticAPIGetOswRankingCardsListRequest
+
+	// GetOswRankingCardsListExecute executes the request
+	//  @return OperationResponseOswRankingCardsOpenApiVO
+	GetOswRankingCardsListExecute(r StatisticAPIGetOswRankingCardsListRequest) (*OperationResponseOswRankingCardsOpenApiVO, *http.Response, error)
+
+	/*
+	GetOswStackDetailStat Query switch stack statistics
+
+	Get switch stack statistics<br/><br/>The interface requires one of the permissions: <br/>Site Statics Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-40200  -  This switch stack is not existed.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -129,14 +208,14 @@ Within 26 hours, 5 minutes of data is displayed
 	GetOswStackDetailStatExecute(r StatisticAPIGetOswStackDetailStatRequest) (*OperationResponseListOswStackDetailStatVO, *http.Response, error)
 
 	/*
-	GetStackStatChart Get stack statistics chart
+	GetStackStatChart Query stack statistics chart
 
 	Display statistics based on the time granularity calculated by start and end times:
 Within 26 hours, 5 minutes of data is displayed
 26 hours to 7 days 2 hours, showing hourly statistics
 7 days 2 hours to 120 days 2 hours, showing daily statistics
 120 days 2 hours or more, showing weekly statistics
-<br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+<br/><br/>The interface requires one of the permissions: <br/>Site Statics Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -153,7 +232,7 @@ Within 26 hours, 5 minutes of data is displayed
 	/*
 	GetSwitchStat Get switch statistics
 
-	Get switch statistics<br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39700  -  Switch does not exist
+	Get switch statistics<br/><br/>The interface requires one of the permissions: <br/>Site Statics Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39700  -  Switch does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -168,14 +247,14 @@ Within 26 hours, 5 minutes of data is displayed
 	GetSwitchStatExecute(r StatisticAPIGetSwitchStatRequest) (*OperationResponseStatisticsOswVO, *http.Response, error)
 
 	/*
-	GetSwitchStatChart Get switch statistics chart
+	GetSwitchStatChart Query switch statistics chart
 
 	Display statistics based on the time granularity calculated by start and end times:
 Within 26 hours, 5 minutes of data is displayed
 26 hours to 7 days 2 hours, showing hourly statistics
 7 days 2 hours to 120 days 2 hours, showing daily statistics
 120 days 2 hours or more, showing weekly statistics
-<br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+<br/><br/>The interface requires one of the permissions: <br/>Site Statics Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -214,20 +293,22 @@ func (r StatisticAPIGetDevice5MinStatisticRequest) StatQueryVO(statQueryVO StatQ
 	return r
 }
 
-func (r StatisticAPIGetDevice5MinStatisticRequest) Execute() (*OperationResponseBaseDeviceStatDTO, *http.Response, error) {
+func (r StatisticAPIGetDevice5MinStatisticRequest) Execute() (*OperationResponseListBaseDeviceStatDTO, *http.Response, error) {
 	return r.ApiService.GetDevice5MinStatisticExecute(r)
 }
 
 /*
 GetDevice5MinStatistic Get device statistic data 5 min
 
-Get device statistic data 5 min. The supported attrs and response fields depend on the type parameter. For details, refer to section 5.9.1 Device Statistics of the Open API Access Guide.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Statics Manager View Only
+Get device statistic data 5 min. The supported attrs and response fields depend on the type parameter. For details, refer to section 7.9.1 Device Statistics of the OpenAPI Access Guide.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Site Statics Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
  @return StatisticAPIGetDevice5MinStatisticRequest
+
+Deprecated
 */
 func (a *StatisticAPIService) GetDevice5MinStatistic(ctx context.Context, omadacId string, siteId string, deviceMac string) StatisticAPIGetDevice5MinStatisticRequest {
 	return StatisticAPIGetDevice5MinStatisticRequest{
@@ -240,13 +321,14 @@ func (a *StatisticAPIService) GetDevice5MinStatistic(ctx context.Context, omadac
 }
 
 // Execute executes the request
-//  @return OperationResponseBaseDeviceStatDTO
-func (a *StatisticAPIService) GetDevice5MinStatisticExecute(r StatisticAPIGetDevice5MinStatisticRequest) (*OperationResponseBaseDeviceStatDTO, *http.Response, error) {
+//  @return OperationResponseListBaseDeviceStatDTO
+// Deprecated
+func (a *StatisticAPIService) GetDevice5MinStatisticExecute(r StatisticAPIGetDevice5MinStatisticRequest) (*OperationResponseListBaseDeviceStatDTO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponseBaseDeviceStatDTO
+		localVarReturnValue  *OperationResponseListBaseDeviceStatDTO
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StatisticAPIService.GetDevice5MinStatistic")
@@ -340,6 +422,164 @@ func (a *StatisticAPIService) GetDevice5MinStatisticExecute(r StatisticAPIGetDev
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type StatisticAPIGetDevice5MinStatisticByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService StatisticAPI
+	omadacId string
+	siteId string
+	deviceMac string
+	type_ *string
+	apiVersion *string
+	statQueryVO *StatQueryVO
+}
+
+// Device Type. Supported type: ap, gateway, switch, olt.
+func (r StatisticAPIGetDevice5MinStatisticByVersionHeaderRequest) Type_(type_ string) StatisticAPIGetDevice5MinStatisticByVersionHeaderRequest {
+	r.type_ = &type_
+	return r
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r StatisticAPIGetDevice5MinStatisticByVersionHeaderRequest) ApiVersion(apiVersion string) StatisticAPIGetDevice5MinStatisticByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r StatisticAPIGetDevice5MinStatisticByVersionHeaderRequest) StatQueryVO(statQueryVO StatQueryVO) StatisticAPIGetDevice5MinStatisticByVersionHeaderRequest {
+	r.statQueryVO = &statQueryVO
+	return r
+}
+
+func (r StatisticAPIGetDevice5MinStatisticByVersionHeaderRequest) Execute() (*OperationResponseListBaseDeviceStatDTO, *http.Response, error) {
+	return r.ApiService.GetDevice5MinStatisticByVersionHeaderExecute(r)
+}
+
+/*
+GetDevice5MinStatisticByVersionHeader Query device statistic data 5 min V2
+
+Query device statistic data 5 min. The request must carry the api-version header set to v2. The response contains fields common to all device types and fields specific to the requested device type. The returned fields depend on the type query parameter. See the Device Statistics appendix in the Open API Access Guide 7.9.1 for supported attrs and the response fields for each device type.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Site Statics Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @return StatisticAPIGetDevice5MinStatisticByVersionHeaderRequest
+*/
+func (a *StatisticAPIService) GetDevice5MinStatisticByVersionHeader(ctx context.Context, omadacId string, siteId string, deviceMac string) StatisticAPIGetDevice5MinStatisticByVersionHeaderRequest {
+	return StatisticAPIGetDevice5MinStatisticByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		deviceMac: deviceMac,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseListBaseDeviceStatDTO
+func (a *StatisticAPIService) GetDevice5MinStatisticByVersionHeaderExecute(r StatisticAPIGetDevice5MinStatisticByVersionHeaderRequest) (*OperationResponseListBaseDeviceStatDTO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseListBaseDeviceStatDTO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StatisticAPIService.GetDevice5MinStatisticByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/stat/{deviceMac}/5min"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"deviceMac"+"}", url.PathEscape(parameterValueToString(r.deviceMac, "deviceMac")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.type_ == nil {
+		return localVarReturnValue, nil, reportError("type_ is required and must be specified")
+	}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+	if r.statQueryVO == nil {
+		return localVarReturnValue, nil, reportError("statQueryVO is required and must be specified")
+	}
+
+	parameterAddToHeaderOrQuery(localVarQueryParams, "type", r.type_, "form", "")
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	// body params
+	localVarPostBody = r.statQueryVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type StatisticAPIGetDeviceDailyStatisticRequest struct {
 	ctx context.Context
 	ApiService StatisticAPI
@@ -361,20 +601,22 @@ func (r StatisticAPIGetDeviceDailyStatisticRequest) StatQueryVO(statQueryVO Stat
 	return r
 }
 
-func (r StatisticAPIGetDeviceDailyStatisticRequest) Execute() (*OperationResponseBaseDeviceStatDTO, *http.Response, error) {
+func (r StatisticAPIGetDeviceDailyStatisticRequest) Execute() (*OperationResponseListBaseDeviceStatDTO, *http.Response, error) {
 	return r.ApiService.GetDeviceDailyStatisticExecute(r)
 }
 
 /*
 GetDeviceDailyStatistic Get device statistic data daily
 
-Get device statistic data daily. The supported attrs and response fields depend on the type parameter. For details, refer to section 5.9.1 Device Statistics of the Open API Access Guide.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Statics Manager View Only
+Get device statistic data daily. The supported attrs and response fields depend on the type parameter. For details, refer to section 7.9.1 Device Statistics of the OpenAPI Access Guide.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Site Statics Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
  @return StatisticAPIGetDeviceDailyStatisticRequest
+
+Deprecated
 */
 func (a *StatisticAPIService) GetDeviceDailyStatistic(ctx context.Context, omadacId string, siteId string, deviceMac string) StatisticAPIGetDeviceDailyStatisticRequest {
 	return StatisticAPIGetDeviceDailyStatisticRequest{
@@ -387,13 +629,14 @@ func (a *StatisticAPIService) GetDeviceDailyStatistic(ctx context.Context, omada
 }
 
 // Execute executes the request
-//  @return OperationResponseBaseDeviceStatDTO
-func (a *StatisticAPIService) GetDeviceDailyStatisticExecute(r StatisticAPIGetDeviceDailyStatisticRequest) (*OperationResponseBaseDeviceStatDTO, *http.Response, error) {
+//  @return OperationResponseListBaseDeviceStatDTO
+// Deprecated
+func (a *StatisticAPIService) GetDeviceDailyStatisticExecute(r StatisticAPIGetDeviceDailyStatisticRequest) (*OperationResponseListBaseDeviceStatDTO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponseBaseDeviceStatDTO
+		localVarReturnValue  *OperationResponseListBaseDeviceStatDTO
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StatisticAPIService.GetDeviceDailyStatistic")
@@ -487,6 +730,164 @@ func (a *StatisticAPIService) GetDeviceDailyStatisticExecute(r StatisticAPIGetDe
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type StatisticAPIGetDeviceDailyStatisticByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService StatisticAPI
+	omadacId string
+	siteId string
+	deviceMac string
+	type_ *string
+	apiVersion *string
+	statQueryVO *StatQueryVO
+}
+
+// Device Type. Supported type: ap, gateway, switch, olt.
+func (r StatisticAPIGetDeviceDailyStatisticByVersionHeaderRequest) Type_(type_ string) StatisticAPIGetDeviceDailyStatisticByVersionHeaderRequest {
+	r.type_ = &type_
+	return r
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r StatisticAPIGetDeviceDailyStatisticByVersionHeaderRequest) ApiVersion(apiVersion string) StatisticAPIGetDeviceDailyStatisticByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r StatisticAPIGetDeviceDailyStatisticByVersionHeaderRequest) StatQueryVO(statQueryVO StatQueryVO) StatisticAPIGetDeviceDailyStatisticByVersionHeaderRequest {
+	r.statQueryVO = &statQueryVO
+	return r
+}
+
+func (r StatisticAPIGetDeviceDailyStatisticByVersionHeaderRequest) Execute() (*OperationResponseListBaseDeviceStatDTO, *http.Response, error) {
+	return r.ApiService.GetDeviceDailyStatisticByVersionHeaderExecute(r)
+}
+
+/*
+GetDeviceDailyStatisticByVersionHeader Query device statistic data daily V2
+
+Query device statistic data daily. The request must carry the api-version header set to v2. The response contains fields common to all device types and fields specific to the requested device type. The returned fields depend on the type query parameter. See the Device Statistics appendix in the Open API Access Guide 7.9.1 for supported attrs and the response fields for each device type.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Site Statics Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @return StatisticAPIGetDeviceDailyStatisticByVersionHeaderRequest
+*/
+func (a *StatisticAPIService) GetDeviceDailyStatisticByVersionHeader(ctx context.Context, omadacId string, siteId string, deviceMac string) StatisticAPIGetDeviceDailyStatisticByVersionHeaderRequest {
+	return StatisticAPIGetDeviceDailyStatisticByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		deviceMac: deviceMac,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseListBaseDeviceStatDTO
+func (a *StatisticAPIService) GetDeviceDailyStatisticByVersionHeaderExecute(r StatisticAPIGetDeviceDailyStatisticByVersionHeaderRequest) (*OperationResponseListBaseDeviceStatDTO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseListBaseDeviceStatDTO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StatisticAPIService.GetDeviceDailyStatisticByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/stat/{deviceMac}/daily"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"deviceMac"+"}", url.PathEscape(parameterValueToString(r.deviceMac, "deviceMac")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.type_ == nil {
+		return localVarReturnValue, nil, reportError("type_ is required and must be specified")
+	}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+	if r.statQueryVO == nil {
+		return localVarReturnValue, nil, reportError("statQueryVO is required and must be specified")
+	}
+
+	parameterAddToHeaderOrQuery(localVarQueryParams, "type", r.type_, "form", "")
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	// body params
+	localVarPostBody = r.statQueryVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type StatisticAPIGetDeviceHourlyStatisticRequest struct {
 	ctx context.Context
 	ApiService StatisticAPI
@@ -508,20 +909,22 @@ func (r StatisticAPIGetDeviceHourlyStatisticRequest) StatQueryVO(statQueryVO Sta
 	return r
 }
 
-func (r StatisticAPIGetDeviceHourlyStatisticRequest) Execute() (*OperationResponseBaseDeviceStatDTO, *http.Response, error) {
+func (r StatisticAPIGetDeviceHourlyStatisticRequest) Execute() (*OperationResponseListBaseDeviceStatDTO, *http.Response, error) {
 	return r.ApiService.GetDeviceHourlyStatisticExecute(r)
 }
 
 /*
 GetDeviceHourlyStatistic Get device statistic data hourly
 
-Get device statistic data hourly. The supported attrs and response fields depend on the type parameter. For details, refer to section 5.9.1 Device Statistics of the Open API Access Guide.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Statics Manager View Only
+Get device statistic data hourly. The supported attrs and response fields depend on the type parameter. For details, refer to section 7.9.1 Device Statistics of the OpenAPI Access Guide.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Site Statics Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
  @return StatisticAPIGetDeviceHourlyStatisticRequest
+
+Deprecated
 */
 func (a *StatisticAPIService) GetDeviceHourlyStatistic(ctx context.Context, omadacId string, siteId string, deviceMac string) StatisticAPIGetDeviceHourlyStatisticRequest {
 	return StatisticAPIGetDeviceHourlyStatisticRequest{
@@ -534,13 +937,14 @@ func (a *StatisticAPIService) GetDeviceHourlyStatistic(ctx context.Context, omad
 }
 
 // Execute executes the request
-//  @return OperationResponseBaseDeviceStatDTO
-func (a *StatisticAPIService) GetDeviceHourlyStatisticExecute(r StatisticAPIGetDeviceHourlyStatisticRequest) (*OperationResponseBaseDeviceStatDTO, *http.Response, error) {
+//  @return OperationResponseListBaseDeviceStatDTO
+// Deprecated
+func (a *StatisticAPIService) GetDeviceHourlyStatisticExecute(r StatisticAPIGetDeviceHourlyStatisticRequest) (*OperationResponseListBaseDeviceStatDTO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponseBaseDeviceStatDTO
+		localVarReturnValue  *OperationResponseListBaseDeviceStatDTO
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StatisticAPIService.GetDeviceHourlyStatistic")
@@ -634,6 +1038,164 @@ func (a *StatisticAPIService) GetDeviceHourlyStatisticExecute(r StatisticAPIGetD
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type StatisticAPIGetDeviceHourlyStatisticByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService StatisticAPI
+	omadacId string
+	siteId string
+	deviceMac string
+	type_ *string
+	apiVersion *string
+	statQueryVO *StatQueryVO
+}
+
+// Device Type. Supported type: ap, gateway, switch, olt.
+func (r StatisticAPIGetDeviceHourlyStatisticByVersionHeaderRequest) Type_(type_ string) StatisticAPIGetDeviceHourlyStatisticByVersionHeaderRequest {
+	r.type_ = &type_
+	return r
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r StatisticAPIGetDeviceHourlyStatisticByVersionHeaderRequest) ApiVersion(apiVersion string) StatisticAPIGetDeviceHourlyStatisticByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r StatisticAPIGetDeviceHourlyStatisticByVersionHeaderRequest) StatQueryVO(statQueryVO StatQueryVO) StatisticAPIGetDeviceHourlyStatisticByVersionHeaderRequest {
+	r.statQueryVO = &statQueryVO
+	return r
+}
+
+func (r StatisticAPIGetDeviceHourlyStatisticByVersionHeaderRequest) Execute() (*OperationResponseListBaseDeviceStatDTO, *http.Response, error) {
+	return r.ApiService.GetDeviceHourlyStatisticByVersionHeaderExecute(r)
+}
+
+/*
+GetDeviceHourlyStatisticByVersionHeader Query device statistic data hourly V2
+
+Query device statistic data hourly. The request must carry the api-version header set to v2. The response contains fields common to all device types and fields specific to the requested device type. The returned fields depend on the type query parameter. See the Device Statistics appendix in the Open API Access Guide 7.9.1 for supported attrs and the response fields for each device type.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Site Statics Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @return StatisticAPIGetDeviceHourlyStatisticByVersionHeaderRequest
+*/
+func (a *StatisticAPIService) GetDeviceHourlyStatisticByVersionHeader(ctx context.Context, omadacId string, siteId string, deviceMac string) StatisticAPIGetDeviceHourlyStatisticByVersionHeaderRequest {
+	return StatisticAPIGetDeviceHourlyStatisticByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		deviceMac: deviceMac,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseListBaseDeviceStatDTO
+func (a *StatisticAPIService) GetDeviceHourlyStatisticByVersionHeaderExecute(r StatisticAPIGetDeviceHourlyStatisticByVersionHeaderRequest) (*OperationResponseListBaseDeviceStatDTO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseListBaseDeviceStatDTO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StatisticAPIService.GetDeviceHourlyStatisticByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/stat/{deviceMac}/hourly"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"deviceMac"+"}", url.PathEscape(parameterValueToString(r.deviceMac, "deviceMac")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.type_ == nil {
+		return localVarReturnValue, nil, reportError("type_ is required and must be specified")
+	}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+	if r.statQueryVO == nil {
+		return localVarReturnValue, nil, reportError("statQueryVO is required and must be specified")
+	}
+
+	parameterAddToHeaderOrQuery(localVarQueryParams, "type", r.type_, "form", "")
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	// body params
+	localVarPostBody = r.statQueryVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type StatisticAPIGetOltStatChartRequest struct {
 	ctx context.Context
 	ApiService StatisticAPI
@@ -653,14 +1215,14 @@ func (r StatisticAPIGetOltStatChartRequest) Execute() (*OperationResponseOltStat
 }
 
 /*
-GetOltStatChart Get olt statistics chart
+GetOltStatChart Query OLT statistics chart
 
 Display statistics based on the time granularity calculated by start and end times:
 Within 26 hours, 5 minutes of data is displayed
 26 hours to 7 days 2 hours, showing hourly statistics
 7 days 2 hours to 120 days 2 hours, showing daily statistics
 120 days 2 hours or more, showing weekly statistics
-<br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+<br/><br/>The interface requires one of the permissions: <br/>Site Statics Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -801,6 +1363,8 @@ Get switch ranking cards<br/><br/>The interface requires one of the permissions:
  @param omadacId Omada ID
  @param siteId Site ID
  @return StatisticAPIGetOswRankingCardsRequest
+
+Deprecated
 */
 func (a *StatisticAPIService) GetOswRankingCards(ctx context.Context, omadacId string, siteId string) StatisticAPIGetOswRankingCardsRequest {
 	return StatisticAPIGetOswRankingCardsRequest{
@@ -813,6 +1377,7 @@ func (a *StatisticAPIService) GetOswRankingCards(ctx context.Context, omadacId s
 
 // Execute executes the request
 //  @return OperationResponseOswRankingCardsOpenApiVO
+// Deprecated
 func (a *StatisticAPIService) GetOswRankingCardsExecute(r StatisticAPIGetOswRankingCardsRequest) (*OperationResponseOswRankingCardsOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -827,6 +1392,138 @@ func (a *StatisticAPIService) GetOswRankingCardsExecute(r StatisticAPIGetOswRank
 	}
 
 	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/health/switches/rankingCards"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.timeQueryOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("timeQueryOpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.timeQueryOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type StatisticAPIGetOswRankingCardsListRequest struct {
+	ctx context.Context
+	ApiService StatisticAPI
+	omadacId string
+	siteId string
+	timeQueryOpenApiVO *TimeQueryOpenApiVO
+}
+
+func (r StatisticAPIGetOswRankingCardsListRequest) TimeQueryOpenApiVO(timeQueryOpenApiVO TimeQueryOpenApiVO) StatisticAPIGetOswRankingCardsListRequest {
+	r.timeQueryOpenApiVO = &timeQueryOpenApiVO
+	return r
+}
+
+func (r StatisticAPIGetOswRankingCardsListRequest) Execute() (*OperationResponseOswRankingCardsOpenApiVO, *http.Response, error) {
+	return r.ApiService.GetOswRankingCardsListExecute(r)
+}
+
+/*
+GetOswRankingCardsList Fetch switch ranking cards
+
+Fetch switch ranking cards<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return StatisticAPIGetOswRankingCardsListRequest
+*/
+func (a *StatisticAPIService) GetOswRankingCardsList(ctx context.Context, omadacId string, siteId string) StatisticAPIGetOswRankingCardsListRequest {
+	return StatisticAPIGetOswRankingCardsListRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseOswRankingCardsOpenApiVO
+func (a *StatisticAPIService) GetOswRankingCardsListExecute(r StatisticAPIGetOswRankingCardsListRequest) (*OperationResponseOswRankingCardsOpenApiVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseOswRankingCardsOpenApiVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StatisticAPIService.GetOswRankingCardsList")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/health/switches/ranking-cards"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 
@@ -926,9 +1623,9 @@ func (r StatisticAPIGetOswStackDetailStatRequest) Execute() (*OperationResponseL
 }
 
 /*
-GetOswStackDetailStat Get switch stack statistics
+GetOswStackDetailStat Query switch stack statistics
 
-Get switch stack statistics<br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-40200  -  This switch stack is not existed.
+Get switch stack statistics<br/><br/>The interface requires one of the permissions: <br/>Site Statics Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-40200  -  This switch stack is not existed.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1062,14 +1759,14 @@ func (r StatisticAPIGetStackStatChartRequest) Execute() (*OperationResponseListO
 }
 
 /*
-GetStackStatChart Get stack statistics chart
+GetStackStatChart Query stack statistics chart
 
 Display statistics based on the time granularity calculated by start and end times:
 Within 26 hours, 5 minutes of data is displayed
 26 hours to 7 days 2 hours, showing hourly statistics
 7 days 2 hours to 120 days 2 hours, showing daily statistics
 120 days 2 hours or more, showing weekly statistics
-<br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+<br/><br/>The interface requires one of the permissions: <br/>Site Statics Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1199,7 +1896,7 @@ func (r StatisticAPIGetSwitchStatRequest) Execute() (*OperationResponseStatistic
 /*
 GetSwitchStat Get switch statistics
 
-Get switch statistics<br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39700  -  Switch does not exist
+Get switch statistics<br/><br/>The interface requires one of the permissions: <br/>Site Statics Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39700  -  Switch does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1328,14 +2025,14 @@ func (r StatisticAPIGetSwitchStatChartRequest) Execute() (*OperationResponseOswS
 }
 
 /*
-GetSwitchStatChart Get switch statistics chart
+GetSwitchStatChart Query switch statistics chart
 
 Display statistics based on the time granularity calculated by start and end times:
 Within 26 hours, 5 minutes of data is displayed
 26 hours to 7 days 2 hours, showing hourly statistics
 7 days 2 hours to 120 days 2 hours, showing daily statistics
 120 days 2 hours or more, showing weekly statistics
-<br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+<br/><br/>The interface requires one of the permissions: <br/>Site Statics Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID

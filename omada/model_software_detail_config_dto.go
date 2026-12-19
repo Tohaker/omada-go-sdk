@@ -19,19 +19,19 @@ var _ MappedNullable = &SoftwareDetailConfigDTO{}
 
 // SoftwareDetailConfigDTO struct for SoftwareDetailConfigDTO
 type SoftwareDetailConfigDTO struct {
-	// Status of ONU software 0.Software0Active should be a value as follows:ACTIVE,INACTIVE
+	// Status of ONU software 0.Software0Active should be a value as follows:ACTIVE,INACTIVE.
 	Software0Active *string `json:"software0Active,omitempty"`
-	// Commit status of ONU software 0.Software0Commited should be a value as follows:COMMITED,UNCOMMITED
+	// Commit status of ONU software 0.Software0Commited should be a value as follows:COMMITED,UNCOMMITED.
 	Software0Commited *string `json:"software0Commited,omitempty"`
-	// Validity of ONU software 0.Software0Valid should be a value as follows:VALID,INVALID
+	// Validity of ONU software 0.Software0Valid should be a value as follows:VALID,INVALID.
 	Software0Valid *string `json:"software0Valid,omitempty"`
 	// Software0 version should contain 1 to 14 ASCII characters.
 	Software0Version *string `json:"software0Version,omitempty"`
-	// Status of ONU software 1.software1Active should be a value as follows:ACTIVE,INACTIVE
+	// Status of ONU software 1.software1Active should be a value as follows:ACTIVE,INACTIVE.
 	Software1Active *string `json:"software1Active,omitempty"`
-	// Commit status of ONU software 1.Software1Commited should be a value as follows:COMMITED,UNCOMMITED
+	// Commit status of ONU software 1.Software1Commited should be a value as follows:COMMITED,UNCOMMITED.
 	Software1Commited *string `json:"software1Commited,omitempty"`
-	// Validity of ONU software 1.software1Valid should be a value as follows:VALID,INVALID
+	// Validity of ONU software 1.software1Valid should be a value as follows:VALID,INVALID.
 	Software1Valid *string `json:"software1Valid,omitempty"`
 	// Software1 version should contain 1 to 14 ASCII characters.
 	Software1Version *string `json:"software1Version,omitempty"`

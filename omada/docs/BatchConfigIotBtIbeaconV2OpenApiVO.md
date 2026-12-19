@@ -4,12 +4,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AdvInterval** | Pointer to **int32** | Advertising interval in milliseconds.(500 by default) | [optional] 
+**AdvInterval** | Pointer to **int32** | Advertising interval in milliseconds (500 by default). Unit: millisecond. It should be within the range of 100–10000. | [optional] 
 **Enable** | Pointer to **bool** | Whether to enable the Bluetooth Advertising setting.(Disable by default) | [optional] 
-**Major** | Pointer to **string** | The major value of adverting ibeacon packet, indicating a larger group. | [optional] 
-**MeasurePower** | Pointer to **int32** | RSSI Calibration Value. The parameter [measurePower] is used to input the RSSI measured at a 1-meter distance from the device, enabling positioning functionality.(-65 by default) | [optional] 
-**Minor** | Pointer to **string** | The minor value of adverting ibeacon packet, indicating a smaller group. | [optional] 
-**Uuid** | Pointer to **string** | The UUID (Universally Unique Identifier) of the advertising ibeacon packet. | [optional] 
+**Major** | Pointer to **string** | The major value of adverting ibeacon packet, indicating a larger group. It should be 4 hexadecimal digits. Omit this parameter to keep the existing value. | [optional] 
+**MeasurePower** | Pointer to **int32** | RSSI Calibration Value. The parameter [measurePower] is used to input the RSSI measured at a 1-meter distance from the device, enabling positioning functionality.(-65 by default). It should be within the range of -97–0. | [optional] 
+**Minor** | Pointer to **string** | The minor value of adverting ibeacon packet, indicating a smaller group. It should be 4 hexadecimal digits. Omit this parameter to keep the existing value. | [optional] 
+**Uuid** | Pointer to **string** | The UUID (Universally Unique Identifier) of the advertising ibeacon packet. It should be 32 hexadecimal digits. Omit this parameter to keep the existing value. | [optional] 
 
 ## Methods
 

@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 **LargePingThreshold** | Pointer to **int32** | Block large ping threshold of the attack defense setting, Value is between 28 and 65535. | [optional] 
 **PingDeathEnable** | **bool** | Block ping of death of the attack defense setting. | 
 **PingWanEnable** | **bool** | Block ping from WAN of the attack defense setting. | 
-**SpecifiedOption** | Pointer to [**SpecifiedOptionOpenApiVO**](SpecifiedOptionOpenApiVO.md) |  | [optional] 
+**SpecifiedOption** | Pointer to [**SpecifiedOptionOpenApiVO**](SpecifiedOptionOpenApiVO.md) | Specified option of the attack defense setting. | [optional] 
 **SpecifiedOptionEnable** | **bool** | Block packets with specified options of the attack defense setting. | 
 **TcpConnEnable** | **bool** | Multi-connections TCP SYN flood enable of the attack defense setting. | 
 **TcpConnLimit** | Pointer to **int32** | Multi-connections TCP SYN flood limit should be within the range of 100–99999. | [optional] 

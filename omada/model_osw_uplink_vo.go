@@ -17,7 +17,7 @@ import (
 // checks if the OswUplinkVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswUplinkVO{}
 
-// OswUplinkVO Uplink Omada device
+// OswUplinkVO struct for OswUplinkVO
 type OswUplinkVO struct {
 	// Blocked Type
 	BlockedType *int32 `json:"blockedType,omitempty"`
@@ -27,9 +27,13 @@ type OswUplinkVO struct {
 	Duplex *int32 `json:"duplex,omitempty"`
 	// HwVersion
 	HwVersion *string `json:"hwVersion,omitempty"`
+	// The IP address of uplink device
 	Ip *string `json:"ip,omitempty"`
+	// The list of ipv6 address of uplink device
+	Ipv6List []string `json:"ipv6List,omitempty"`
 	// LagId. If it is not null, it indicates that the port is a LAG port
 	LagId *int32 `json:"lagId,omitempty"`
+	// Uplink Port Info
 	LinkPeerPortInfo *OswPeerPortVO `json:"linkPeerPortInfo,omitempty"`
 	// Link Speed
 	LinkSpeed *int32 `json:"linkSpeed,omitempty"`
@@ -59,7 +63,7 @@ type OswUplinkVO struct {
 	Tx *int64 `json:"tx,omitempty"`
 	// Tx Rate
 	TxRate *int64 `json:"txRate,omitempty"`
-	// The type of uplink device, it should be a value as follows: ap, gateway, switch(stack)
+	// The type of uplink device, it should be a value as follows: ap, gateway, switch, stack, olt
 	Type *string `json:"type,omitempty"`
 }
 
@@ -238,6 +242,38 @@ func (o *OswUplinkVO) HasIp() bool {
 // SetIp gets a reference to the given string and assigns it to the Ip field.
 func (o *OswUplinkVO) SetIp(v string) {
 	o.Ip = &v
+}
+
+// GetIpv6List returns the Ipv6List field value if set, zero value otherwise.
+func (o *OswUplinkVO) GetIpv6List() []string {
+	if o == nil || IsNil(o.Ipv6List) {
+		var ret []string
+		return ret
+	}
+	return o.Ipv6List
+}
+
+// GetIpv6ListOk returns a tuple with the Ipv6List field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswUplinkVO) GetIpv6ListOk() ([]string, bool) {
+	if o == nil || IsNil(o.Ipv6List) {
+		return nil, false
+	}
+	return o.Ipv6List, true
+}
+
+// HasIpv6List returns a boolean if a field has been set.
+func (o *OswUplinkVO) HasIpv6List() bool {
+	if o != nil && !IsNil(o.Ipv6List) {
+		return true
+	}
+
+	return false
+}
+
+// SetIpv6List gets a reference to the given []string and assigns it to the Ipv6List field.
+func (o *OswUplinkVO) SetIpv6List(v []string) {
+	o.Ipv6List = v
 }
 
 // GetLagId returns the LagId field value if set, zero value otherwise.
@@ -808,6 +844,9 @@ func (o OswUplinkVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Ip) {
 		toSerialize["ip"] = o.Ip
+	}
+	if !IsNil(o.Ipv6List) {
+		toSerialize["ipv6List"] = o.Ipv6List
 	}
 	if !IsNil(o.LagId) {
 		toSerialize["lagId"] = o.LagId

@@ -17,7 +17,7 @@ import (
 // checks if the DevicePortVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &DevicePortVO{}
 
-// DevicePortVO The collection of related devices.
+// DevicePortVO struct for DevicePortVO
 type DevicePortVO struct {
 	// Model of device,for example:EAP225
 	DeviceModel *string `json:"deviceModel,omitempty"`
@@ -31,6 +31,7 @@ type DevicePortVO struct {
 	ForbiddenRouterPorts []PortVO `json:"forbiddenRouterPorts,omitempty"`
 	// The unique identification of one device.
 	Mac *string `json:"mac,omitempty"`
+	// The osw stack.
 	OswStack *OswStackInfoVO `json:"oswStack,omitempty"`
 	// The stack id of devices.
 	StackId *string `json:"stackId,omitempty"`

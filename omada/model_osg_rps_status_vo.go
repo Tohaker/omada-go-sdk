@@ -19,8 +19,11 @@ var _ MappedNullable = &OsgRpsStatusVO{}
 
 // OsgRpsStatusVO struct for OsgRpsStatusVO
 type OsgRpsStatusVO struct {
+	// Redundant power supply identifier.
 	Id *int32 `json:"id,omitempty"`
+	// Redundant power supply plugged-in status.
 	Pg *bool `json:"pg,omitempty"`
+	// Redundant power supply operating status.
 	Su *bool `json:"su,omitempty"`
 }
 

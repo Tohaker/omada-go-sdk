@@ -17,9 +17,11 @@ import (
 // checks if the CardGroupVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &CardGroupVO{}
 
-// CardGroupVO list of card group
+// CardGroupVO struct for CardGroupVO
 type CardGroupVO struct {
+	// Card group name
 	CardGroupName *string `json:"cardGroupName,omitempty"`
+	// Cards in the group
 	CardList []string `json:"cardList,omitempty"`
 }
 

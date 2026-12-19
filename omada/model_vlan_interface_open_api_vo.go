@@ -19,9 +19,12 @@ var _ MappedNullable = &VlanInterfaceOpenApiVO{}
 
 // VlanInterfaceOpenApiVO struct for VlanInterfaceOpenApiVO
 type VlanInterfaceOpenApiVO struct {
+	// Vlan Interface ID
+	Id *string `json:"id,omitempty"`
 	// Vlan ID
 	VlanId *int32 `json:"vlanId,omitempty"`
-	// Vlan Interface ID
+	// Vlan Interface ID. The field will be removed in a future release; use id instead.
+	// Deprecated
 	VlanInterfaceId *string `json:"vlanInterfaceId,omitempty"`
 	// Vlan Interface Name
 	VlanInterfaceName *string `json:"vlanInterfaceName,omitempty"`
@@ -42,6 +45,38 @@ func NewVlanInterfaceOpenApiVO() *VlanInterfaceOpenApiVO {
 func NewVlanInterfaceOpenApiVOWithDefaults() *VlanInterfaceOpenApiVO {
 	this := VlanInterfaceOpenApiVO{}
 	return &this
+}
+
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *VlanInterfaceOpenApiVO) GetId() string {
+	if o == nil || IsNil(o.Id) {
+		var ret string
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *VlanInterfaceOpenApiVO) GetIdOk() (*string, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *VlanInterfaceOpenApiVO) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given string and assigns it to the Id field.
+func (o *VlanInterfaceOpenApiVO) SetId(v string) {
+	o.Id = &v
 }
 
 // GetVlanId returns the VlanId field value if set, zero value otherwise.
@@ -77,6 +112,7 @@ func (o *VlanInterfaceOpenApiVO) SetVlanId(v int32) {
 }
 
 // GetVlanInterfaceId returns the VlanInterfaceId field value if set, zero value otherwise.
+// Deprecated
 func (o *VlanInterfaceOpenApiVO) GetVlanInterfaceId() string {
 	if o == nil || IsNil(o.VlanInterfaceId) {
 		var ret string
@@ -87,6 +123,7 @@ func (o *VlanInterfaceOpenApiVO) GetVlanInterfaceId() string {
 
 // GetVlanInterfaceIdOk returns a tuple with the VlanInterfaceId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *VlanInterfaceOpenApiVO) GetVlanInterfaceIdOk() (*string, bool) {
 	if o == nil || IsNil(o.VlanInterfaceId) {
 		return nil, false
@@ -104,6 +141,7 @@ func (o *VlanInterfaceOpenApiVO) HasVlanInterfaceId() bool {
 }
 
 // SetVlanInterfaceId gets a reference to the given string and assigns it to the VlanInterfaceId field.
+// Deprecated
 func (o *VlanInterfaceOpenApiVO) SetVlanInterfaceId(v string) {
 	o.VlanInterfaceId = &v
 }
@@ -150,6 +188,9 @@ func (o VlanInterfaceOpenApiVO) MarshalJSON() ([]byte, error) {
 
 func (o VlanInterfaceOpenApiVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
+	}
 	if !IsNil(o.VlanId) {
 		toSerialize["vlanId"] = o.VlanId
 	}

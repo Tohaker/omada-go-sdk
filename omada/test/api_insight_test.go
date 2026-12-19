@@ -225,6 +225,22 @@ func Test_omada_InsightAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test InsightAPIService GetFullChannelDetectStatusForWirelessRouter", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var gatewayMac string
+
+		resp, httpRes, err := apiClient.InsightAPI.GetFullChannelDetectStatusForWirelessRouter(context.Background(), omadacId, siteId, gatewayMac).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test InsightAPIService GetGridEnableFullChannelDetectApList", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -333,6 +349,21 @@ func Test_omada_InsightAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test InsightAPIService GetGridVpnClientStatusV2", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.InsightAPI.GetGridVpnClientStatusV2(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test InsightAPIService GetGridVpnIpSec", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -395,6 +426,22 @@ func Test_omada_InsightAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test InsightAPIService GetGridVpnServerClientsStatusV2", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var vpnId string
+
+		resp, httpRes, err := apiClient.InsightAPI.GetGridVpnServerClientsStatusV2(context.Background(), omadacId, siteId, vpnId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test InsightAPIService GetGridVpnServerStatus", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -403,6 +450,21 @@ func Test_omada_InsightAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.InsightAPI.GetGridVpnServerStatus(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test InsightAPIService GetGridVpnServerStatusV2", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.InsightAPI.GetGridVpnServerStatusV2(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -449,6 +511,22 @@ func Test_omada_InsightAPIService(t *testing.T) {
 		var apMac string
 
 		resp, httpRes, err := apiClient.InsightAPI.GetGridWifiInterfResult(context.Background(), omadacId, siteId, apMac).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test InsightAPIService GetGridWifiInterfResultForWirelessRouter", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var gatewayMac string
+
+		resp, httpRes, err := apiClient.InsightAPI.GetGridWifiInterfResultForWirelessRouter(context.Background(), omadacId, siteId, gatewayMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -528,6 +606,38 @@ func Test_omada_InsightAPIService(t *testing.T) {
 		var apMac string
 
 		resp, httpRes, err := apiClient.InsightAPI.GetSpectralScanResult(context.Background(), omadacId, siteId, apMac).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test InsightAPIService GetStackRoutingTable", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var stackId string
+
+		resp, httpRes, err := apiClient.InsightAPI.GetStackRoutingTable(context.Background(), omadacId, siteId, stackId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test InsightAPIService GetSwitchRoutingTable", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var switchMac string
+
+		resp, httpRes, err := apiClient.InsightAPI.GetSwitchRoutingTable(context.Background(), omadacId, siteId, switchMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -621,6 +731,22 @@ func Test_omada_InsightAPIService(t *testing.T) {
 		var apMac string
 
 		resp, httpRes, err := apiClient.InsightAPI.TriggerFullChannelDetect(context.Background(), omadacId, siteId, apMac).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test InsightAPIService TriggerFullChannelDetectForWirelessRouter", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var gatewayMac string
+
+		resp, httpRes, err := apiClient.InsightAPI.TriggerFullChannelDetectForWirelessRouter(context.Background(), omadacId, siteId, gatewayMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

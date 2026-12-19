@@ -12,12 +12,13 @@ Name | Type | Description | Notes
 **CoaPassword** | Pointer to **string** | Radius CoA password, valid when parameter [coaEnable] is true | [optional] 
 **CustomIp** | Pointer to **string** | Built-in RADIUS server custom IP, valid when parameter [builtInServer] is true and [ipType] is 1 | [optional] 
 **DomainEnable** | Pointer to **bool** | Domain enable status | [optional] 
+**Id** | Pointer to **string** | Radius profile ID, unified primary ID | [optional] 
 **InterimUpdateEnable** | Pointer to **bool** | When radius accounting enables, interval update enable status | [optional] 
-**InterimUpdateInterval** | Pointer to **int32** | When interval update enables, interval update duration | [optional] 
+**InterimUpdateInterval** | Pointer to **int32** | When interval update enables, interval update duration. Unit: second. | [optional] 
 **IpType** | Pointer to **int32** | Built-in RADIUS server IP type, 0: auto，1: custom, valid when parameter [builtInServer] is true | [optional] 
 **Name** | Pointer to **string** | Radius profile name | [optional] 
 **RadiusAccountingEnable** | Pointer to **bool** | Radius accounting enable status | [optional] 
-**RadiusProfileId** | Pointer to **string** | Radius profile ID | [optional] 
+**RadiusProfileId** | Pointer to **string** | Radius profile ID, kept for backward compatibility and equivalent to id. This field will be removed in a future release; use id instead. | [optional] 
 **RequireMessageAuthenticator** | Pointer to **bool** | Message-Authenticator enable status | [optional] 
 **ServerEnable** | Pointer to **bool** | Built-in RADIUS server enable status, valid when parameter [builtInServer] is true | [optional] 
 **TunnelReplyEnable** | Pointer to **bool** | Built-in RADIUS server tunneled reply enable status, valid when parameter [builtInServer] is true | [optional] 
@@ -241,6 +242,31 @@ SetDomainEnable sets DomainEnable field to given value.
 `func (o *RadiusProfileOpenApiVO) HasDomainEnable() bool`
 
 HasDomainEnable returns a boolean if a field has been set.
+
+### GetId
+
+`func (o *RadiusProfileOpenApiVO) GetId() string`
+
+GetId returns the Id field if non-nil, zero value otherwise.
+
+### GetIdOk
+
+`func (o *RadiusProfileOpenApiVO) GetIdOk() (*string, bool)`
+
+GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetId
+
+`func (o *RadiusProfileOpenApiVO) SetId(v string)`
+
+SetId sets Id field to given value.
+
+### HasId
+
+`func (o *RadiusProfileOpenApiVO) HasId() bool`
+
+HasId returns a boolean if a field has been set.
 
 ### GetInterimUpdateEnable
 

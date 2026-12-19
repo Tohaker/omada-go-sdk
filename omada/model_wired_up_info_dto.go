@@ -17,27 +17,29 @@ import (
 // checks if the WiredUpInfoDTO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &WiredUpInfoDTO{}
 
-// WiredUpInfoDTO Multi wiredUpInfo for mlag and vrrp member or downlink device
+// WiredUpInfoDTO struct for WiredUpInfoDTO
 type WiredUpInfoDTO struct {
-	// Blocked Connection Or Not
+	// Whether the uplink connection is blocked, for MLAG or VRRP scenarios.
 	Blocked *bool `json:"blocked,omitempty"`
-	// Blocked Vlans
-	BlockedVlans *string `json:"blocked_vlans,omitempty"`
-	// Duplex
+	// VLANs blocked on the uplink connection, for MLAG or VRRP scenarios.
+	BlockedVlans *string `json:"blockedVlans,omitempty"`
+	// Duplex mode: 1 for half duplex and 2 for full duplex.
 	Duplex *int32 `json:"duplex,omitempty"`
-	// Whether The Device Is FiberOptic Or Not
+	// Whether the device uses a fiber-optic connection.
 	FiberOptic *bool `json:"fiberOptic,omitempty"`
-	// LinkSpeed
+	// Negotiated link speed: 1 for 10 Mbps, 2 for 100 Mbps, 3 for 1000 Mbps, and 4 for 10 Gbps.
 	LinkSpeed *int32 `json:"linkSpeed,omitempty"`
+	// Port information for the device's uplink.
 	Port *WiredPortV3DTO `json:"port,omitempty"`
-	// Rx Dropped Packets
+	// Number of packets dropped on receive.
 	RxDropPkts *int64 `json:"rxDropPkts,omitempty"`
-	// Rx Error Packets
+	// Number of packets with receive errors.
 	RxErrPkts *int64 `json:"rxErrPkts,omitempty"`
-	// Tx Dropped Packets
+	// Number of packets dropped on transmit.
 	TxDropPkts *int64 `json:"txDropPkts,omitempty"`
-	// Tx Error Packets
+	// Number of packets with transmit errors.
 	TxErrPkts *int64 `json:"txErrPkts,omitempty"`
+	// Port information for the uplink device's downlink.
 	UpLinkPort *WiredPortV3DTO `json:"upLinkPort,omitempty"`
 }
 
@@ -424,7 +426,7 @@ func (o WiredUpInfoDTO) ToMap() (map[string]interface{}, error) {
 		toSerialize["blocked"] = o.Blocked
 	}
 	if !IsNil(o.BlockedVlans) {
-		toSerialize["blocked_vlans"] = o.BlockedVlans
+		toSerialize["blockedVlans"] = o.BlockedVlans
 	}
 	if !IsNil(o.Duplex) {
 		toSerialize["duplex"] = o.Duplex

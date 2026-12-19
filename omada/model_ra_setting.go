@@ -17,7 +17,7 @@ import (
 // checks if the RaSetting type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &RaSetting{}
 
-// RaSetting Ra Setting
+// RaSetting struct for RaSetting
 type RaSetting struct {
 	// The switch of Ra
 	Enable *bool `json:"enable,omitempty"`

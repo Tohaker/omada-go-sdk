@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Method** | **int32** | EAP authentication method supported by the NAI realm.&lt;br /&gt;Parameter method should be a value as follows:[0:None;1:Identity;2:Notification;5:One-Time Password (OTP);6:Generic Token Card (GTC);13:EAP-TLS;18:GSM Subscriber Identity Modules (EAP-SIM);21:EAP-TTLS;23:EAP-AKA Authentication;25:PEAP;28:CRYPTOCard;29:EAP-MSCHAP-V2] | 
-**Param** | [**[]AuthenticationParamOpenApiVO**](AuthenticationParamOpenApiVO.md) | Authentication Param list, configure the EAP authentication parameter identifier and authentication parameters.&lt;br /&gt;Note: Up to 4 entries are allowed for the Authentication Param list. | 
+**Method** | **int32** | EAP authentication method supported by the NAI realm. Parameter method should be a value as follows:[0:None;1:Identity;2:Notification;5:One-Time Password (OTP);6:Generic Token Card (GTC);13:EAP-TLS;18:GSM Subscriber Identity Modules (EAP-SIM);21:EAP-TTLS;23:EAP-AKA Authentication;25:PEAP;28:CRYPTOCard;29:EAP-MSCHAP-V2]. Required. | 
+**Param** | [**[]AuthenticationParamOpenApiVO**](AuthenticationParamOpenApiVO.md) | Authentication Param list, configure the EAP authentication parameter identifier and authentication parameters. Note: Up to 4 entries are allowed for the Authentication Param list. Required. | 
 
 ## Methods
 

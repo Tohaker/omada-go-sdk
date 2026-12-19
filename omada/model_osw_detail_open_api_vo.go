@@ -21,11 +21,11 @@ var _ MappedNullable = &OswDetailOpenApiVO{}
 
 // OswDetailOpenApiVO struct for OswDetailOpenApiVO
 type OswDetailOpenApiVO struct {
-	// The collection of macs of the general switches.
+	// The collection of macs of the general switches. Either macs or stackIds is required. However, device template APIs do not support stackIds. In device template scenarios, macs must be provided.
 	Macs []string `json:"macs,omitempty"`
 	// Network ID.
 	NetworkId string `json:"networkId"`
-	// The collection of stack ids of the stack switches.
+	// The collection of stack ids of the stack switches. Either macs or stackIds is required. However, device template APIs do not support stackIds. In device template scenarios, macs must be provided.
 	StackIds []string `json:"stackIds,omitempty"`
 	// VLAN ID.
 	Vlan int32 `json:"vlan"`

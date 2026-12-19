@@ -19,13 +19,13 @@ import (
 // checks if the RealmOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &RealmOpenApiVO{}
 
-// RealmOpenApiVO Add a profile to identify and describe a NAI (Network Access Identifier) realm accessible using the AP, and the method that this NAI realm uses for authentication.<br />Note: Up to 10 entries are allowed for the NAI Realm list.
+// RealmOpenApiVO struct for RealmOpenApiVO
 type RealmOpenApiVO struct {
-	// EAP Method list.<br />Note: Up to 4 entries are allowed for the EAP Method list.
+	// EAP Method list. Note: Up to 4 entries are allowed for the EAP Method list. Required.
 	Eap []EapMethodOpenApiVO `json:"eap"`
-	// Encoding format.<br />Parameter encoding should be a value as follows:[0:RFC4282;1:UTF-8].
+	// Encoding format. Parameter encoding should be a value as follows:[0:RFC4282;1:UTF-8]. Required.
 	Encoding int32 `json:"encoding"`
-	// The name of the NAI realm. Usually the domain name of the service provider.<br />Note: It should contain 1 to 64 UTF-8 characters.
+	// The name of the NAI realm. Usually the domain name of the service provider. Note: It should contain 1 to 64 UTF-8 characters. Required.
 	Name string `json:"name"`
 }
 

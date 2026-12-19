@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**DeviceMac** | Pointer to **string** | Current Device MAC | [optional] 
 **Duplex** | Pointer to **int32** | Device uplink port duplex mode, duplex should be a value as follows: 0: Auto; 1: Half; 2: Full. | [optional] 
 **LinkSpeed** | Pointer to **int32** | Device uplink port linkSpeed, linkSpeed should be a value as follows: 0: Auto; 1: 10M; 2: 100M; 3: 1000M; 4: 2500M; 5: 10G; 6: 5G; 7: 25G, 8: 100G. | [optional] 
-**Mac** | Pointer to **string** | Current Device MAC | [optional] 
 **UplinkDeviceMac** | Pointer to **string** | Uplink device mac | [optional] 
 **UplinkDeviceName** | Pointer to **string** | Uplink device name | [optional] 
 **UplinkDevicePort** | Pointer to **string** | Uplink device port | [optional] 
@@ -29,6 +29,31 @@ will change when the set of required properties is changed
 NewDeviceUplinkOpenApiVOWithDefaults instantiates a new DeviceUplinkOpenApiVO object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetDeviceMac
+
+`func (o *DeviceUplinkOpenApiVO) GetDeviceMac() string`
+
+GetDeviceMac returns the DeviceMac field if non-nil, zero value otherwise.
+
+### GetDeviceMacOk
+
+`func (o *DeviceUplinkOpenApiVO) GetDeviceMacOk() (*string, bool)`
+
+GetDeviceMacOk returns a tuple with the DeviceMac field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDeviceMac
+
+`func (o *DeviceUplinkOpenApiVO) SetDeviceMac(v string)`
+
+SetDeviceMac sets DeviceMac field to given value.
+
+### HasDeviceMac
+
+`func (o *DeviceUplinkOpenApiVO) HasDeviceMac() bool`
+
+HasDeviceMac returns a boolean if a field has been set.
 
 ### GetDuplex
 
@@ -79,31 +104,6 @@ SetLinkSpeed sets LinkSpeed field to given value.
 `func (o *DeviceUplinkOpenApiVO) HasLinkSpeed() bool`
 
 HasLinkSpeed returns a boolean if a field has been set.
-
-### GetMac
-
-`func (o *DeviceUplinkOpenApiVO) GetMac() string`
-
-GetMac returns the Mac field if non-nil, zero value otherwise.
-
-### GetMacOk
-
-`func (o *DeviceUplinkOpenApiVO) GetMacOk() (*string, bool)`
-
-GetMacOk returns a tuple with the Mac field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetMac
-
-`func (o *DeviceUplinkOpenApiVO) SetMac(v string)`
-
-SetMac sets Mac field to given value.
-
-### HasMac
-
-`func (o *DeviceUplinkOpenApiVO) HasMac() bool`
-
-HasMac returns a boolean if a field has been set.
 
 ### GetUplinkDeviceMac
 

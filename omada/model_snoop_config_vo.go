@@ -17,16 +17,17 @@ import (
 // checks if the SnoopConfigVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SnoopConfigVO{}
 
-// SnoopConfigVO The snoop config model.
+// SnoopConfigVO struct for SnoopConfigVO
 type SnoopConfigVO struct {
-	// The time it takes to remove the port from the group after receiving the outbound message (unit: s).
+	// The time it takes to remove the port from the group after receiving the outbound message. Unit: second. Unit: millisecond.
 	LeaveTime *int32 `json:"leaveTime,omitempty"`
-	// The aging time of member ports (unit: s).
+	// The aging time of member ports. Unit: second. Unit: millisecond.
 	MemberPortAgingTime *int32 `json:"memberPortAgingTime,omitempty"`
 	// Indicates whether to enable message suppression.
 	ReportSuppressionEnable *bool `json:"reportSuppressionEnable,omitempty"`
+	// reportSuppressionExceptDevice
 	ReportSuppressionExceptDevice *ReportSuppressionConfigVO `json:"reportSuppressionExceptDevice,omitempty"`
-	// The aging time of the routing port (unit: s).
+	// The aging time of the routing port. Unit: second. Unit: millisecond.
 	RouterPortAgingTime *int32 `json:"routerPortAgingTime,omitempty"`
 }
 

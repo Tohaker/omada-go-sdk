@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ApMacList** | Pointer to **[]string** | List of the ap MAC address with firmware updates. E.g. AA-BB-CC-DD-11-22 | [optional] 
-**Finished** | Pointer to **bool** | Whether the task is complete | [optional] 
+**Finished** | Pointer to **bool** | Whether the task is complete. true: The task is complete; false: The task is not complete. | [optional] 
 **GatewayMacList** | Pointer to **[]string** | List of gateway MAC address with firmware updates. E.g. AA-BB-CC-DD-11-22 | [optional] 
 **SwitchMacList** | Pointer to **[]string** | List of switch MAC address with firmware updates. E.g. AA-BB-CC-DD-11-22 | [optional] 
 

@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **StandardPort** | Pointer to **string** | Switch stack portId(unit/slot/port). | [optional] 
 **Temperature** | Pointer to **float64** | The temperature(Celsius) of the optical module. | [optional] 
 **TemperatureFah** | Pointer to **float64** | The temperature(Fahrenheit) of the optical module. | [optional] 
+**TransceiverModelInfo** | Pointer to [**TransceiverStatusVO**](TransceiverStatusVO.md) | The transceiver model information of the optical module. | [optional] 
 **TransmitFault** | Pointer to **int32** | Whether the optical module is in the Transmission Fault state(0:false, 1:true). | [optional] 
 **TxPower** | Pointer to **float64** | The transmitted optical power(mW) of the optical module. | [optional] 
 **TxPowerDbm** | Pointer to **float64** | The transmitted optical power(dbm) of the optical module. | [optional] 
@@ -261,6 +262,31 @@ SetTemperatureFah sets TemperatureFah field to given value.
 `func (o *OswDDMInfoOpenApiVO) HasTemperatureFah() bool`
 
 HasTemperatureFah returns a boolean if a field has been set.
+
+### GetTransceiverModelInfo
+
+`func (o *OswDDMInfoOpenApiVO) GetTransceiverModelInfo() TransceiverStatusVO`
+
+GetTransceiverModelInfo returns the TransceiverModelInfo field if non-nil, zero value otherwise.
+
+### GetTransceiverModelInfoOk
+
+`func (o *OswDDMInfoOpenApiVO) GetTransceiverModelInfoOk() (*TransceiverStatusVO, bool)`
+
+GetTransceiverModelInfoOk returns a tuple with the TransceiverModelInfo field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTransceiverModelInfo
+
+`func (o *OswDDMInfoOpenApiVO) SetTransceiverModelInfo(v TransceiverStatusVO)`
+
+SetTransceiverModelInfo sets TransceiverModelInfo field to given value.
+
+### HasTransceiverModelInfo
+
+`func (o *OswDDMInfoOpenApiVO) HasTransceiverModelInfo() bool`
+
+HasTransceiverModelInfo returns a boolean if a field has been set.
 
 ### GetTransmitFault
 

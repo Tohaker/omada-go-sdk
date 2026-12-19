@@ -17,7 +17,7 @@ import (
 // checks if the ServiceProfileDeleteResultDTO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ServiceProfileDeleteResultDTO{}
 
-// ServiceProfileDeleteResultDTO Device configuration information.If the type of data is 'Object',ignore this field
+// ServiceProfileDeleteResultDTO struct for ServiceProfileDeleteResultDTO
 type ServiceProfileDeleteResultDTO struct {
 	// List of Service Profile IDs that failed to delete due to being in use.
 	ProfilesInUse []int32 `json:"profilesInUse,omitempty"`

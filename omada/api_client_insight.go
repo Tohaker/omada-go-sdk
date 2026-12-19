@@ -23,9 +23,9 @@ import (
 type ClientInsightAPI interface {
 
 	/*
-	GetApDensity Get ap density.
+	GetApDensity Get AP density
 
-	Get ap density with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	Get AP density with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -41,7 +41,7 @@ type ClientInsightAPI interface {
 	/*
 	GetClientActivity Get client activity
 
-	Get client activity with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	Get client activity with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -55,24 +55,9 @@ type ClientInsightAPI interface {
 	GetClientActivityExecute(r ClientInsightAPIGetClientActivityRequest) (*OperationResponseListClientActivitiesVO, *http.Response, error)
 
 	/*
-	GetClientNumberForCustomerList Get the Msp customers' client count.
+	GetClientsAssociationActivities Get clients association activities
 
-	Get the Msp customers' client count.<br/><br/>The interface requires one of the permissions: <br/>MSP Dashboard View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param mspId MSP ID
-	@return ClientInsightAPIGetClientNumberForCustomerListRequest
-	*/
-	GetClientNumberForCustomerList(ctx context.Context, mspId string) ClientInsightAPIGetClientNumberForCustomerListRequest
-
-	// GetClientNumberForCustomerListExecute executes the request
-	//  @return OperationResponseListCustomerListClientNumVO
-	GetClientNumberForCustomerListExecute(r ClientInsightAPIGetClientNumberForCustomerListRequest) (*OperationResponseListCustomerListClientNumVO, *http.Response, error)
-
-	/*
-	GetClientsAssociationActivities Get clients association activities.
-
-	Get clients association activities with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	Get clients association activities with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -86,9 +71,9 @@ type ClientInsightAPI interface {
 	GetClientsAssociationActivitiesExecute(r ClientInsightAPIGetClientsAssociationActivitiesRequest) (*OperationResponseClientSummaryVO, *http.Response, error)
 
 	/*
-	GetClientsAssociationTimeDistribution Get clients association time distribution.
+	GetClientsAssociationTimeDistribution Get clients association time distribution
 
-	Get clients association time distribution with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	Get clients association time distribution with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -102,9 +87,9 @@ type ClientInsightAPI interface {
 	GetClientsAssociationTimeDistributionExecute(r ClientInsightAPIGetClientsAssociationTimeDistributionRequest) (*OperationResponseClientAssociationTimeDistributionVO, *http.Response, error)
 
 	/*
-	GetClientsBandDistribution Get clients signal distribution.
+	GetClientsBandDistribution Get clients signal distribution
 
-	Get clients signal distribution with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	Get clients signal distribution with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -118,9 +103,9 @@ type ClientInsightAPI interface {
 	GetClientsBandDistributionExecute(r ClientInsightAPIGetClientsBandDistributionRequest) (*OperationResponseClientSignalDistributionVO, *http.Response, error)
 
 	/*
-	GetClientsBubble Get clients bubble.
+	GetClientsBubble Get clients bubble
 
-	Get clients bubble with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	Get clients bubble with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -134,9 +119,9 @@ type ClientInsightAPI interface {
 	GetClientsBubbleExecute(r ClientInsightAPIGetClientsBubbleRequest) (*OperationResponseListActiveClientBubbleVO, *http.Response, error)
 
 	/*
-	GetClientsDistribution Get client distribution.
+	GetClientsDistribution Get client distribution
 
-	Get client distribution with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	Get client distribution with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -150,9 +135,9 @@ type ClientInsightAPI interface {
 	GetClientsDistributionExecute(r ClientInsightAPIGetClientsDistributionRequest) (*OperationResponseDashboardDistributionVO, *http.Response, error)
 
 	/*
-	GetClientsFreqDistribution Get clients freq distribution.
+	GetClientsFreqDistribution Get clients freq distribution
 
-	Get clients freq distribution with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	Get clients freq distribution with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -166,9 +151,9 @@ type ClientInsightAPI interface {
 	GetClientsFreqDistributionExecute(r ClientInsightAPIGetClientsFreqDistributionRequest) (*OperationResponseClientSummaryVO, *http.Response, error)
 
 	/*
-	GetClientsRssiDistribution Get clients rssi distribution.
+	GetClientsRssiDistribution Get clients RSSI distribution
 
-	Get clients rssi distribution with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	Get clients rssi distribution with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -182,9 +167,9 @@ type ClientInsightAPI interface {
 	GetClientsRssiDistributionExecute(r ClientInsightAPIGetClientsRssiDistributionRequest) (*OperationResponseClientRssiChannelDistributionVO, *http.Response, error)
 
 	/*
-	GetClientsSsidDistribution Get clients ssid distribution.
+	GetClientsSsidDistribution Get clients SSID distribution
 
-	Get clients ssid distribution with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	Get clients SSID distribution with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -198,9 +183,9 @@ type ClientInsightAPI interface {
 	GetClientsSsidDistributionExecute(r ClientInsightAPIGetClientsSsidDistributionRequest) (*OperationResponseClientSummaryVO, *http.Response, error)
 
 	/*
-	GetCurrentClientNum Get current client number.
+	GetCurrentClientNum Get current client number
 
-	Get current client number with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	Get current client number with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -214,9 +199,9 @@ type ClientInsightAPI interface {
 	GetCurrentClientNumExecute(r ClientInsightAPIGetCurrentClientNumRequest) (*OperationResponseClientSummaryVO, *http.Response, error)
 
 	/*
-	GetDeviceClient5MinStat Get device client 5 min stat.
+	GetDeviceClient5MinStat Query device client 5 min stat
 
-	Obtain the 5-minute sampling statistics of the clients.<br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	Obtain the 5-minute sampling statistics of the clients.<br/><br/>The interface requires one of the permissions: <br/>Site Statics Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -233,7 +218,7 @@ type ClientInsightAPI interface {
 	/*
 	GetGridKnownClients Get known clients list
 
-	Get known clients list.<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Site Clients Manager View Only
+	Get known clients list.<br/><br/>The interface requires one of the permissions: <br/>Site Insight Page View Only<br/>Site Clients Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -249,7 +234,7 @@ type ClientInsightAPI interface {
 	/*
 	GetGridPastConnections Get client past connection list
 
-	Get client past connection list.<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Site Clients Manager View Only
+	Get client past connection list.<br/><br/>The interface requires one of the permissions: <br/>Site Insight Page View Only<br/>Site Clients Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -263,9 +248,9 @@ type ClientInsightAPI interface {
 	GetGridPastConnectionsExecute(r ClientInsightAPIGetGridPastConnectionsRequest) (*OperationResponseGridVOClientHistoryInfo, *http.Response, error)
 
 	/*
-	GetLongestClientUptime Get longest client uptime.
+	GetLongestClientUptime Get longest client uptime
 
-	Get longest client uptime with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	Get longest client uptime with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -279,9 +264,9 @@ type ClientInsightAPI interface {
 	GetLongestClientUptimeExecute(r ClientInsightAPIGetLongestClientUptimeRequest) (*OperationResponseClientSummaryVO, *http.Response, error)
 
 	/*
-	GetMostActiveClients Get most active client.
+	GetMostActiveClients Get most active client
 
-	Get most active clients with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	Get most active clients with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -295,24 +280,9 @@ type ClientInsightAPI interface {
 	GetMostActiveClientsExecute(r ClientInsightAPIGetMostActiveClientsRequest) (*OperationResponseListActiveClientVO, *http.Response, error)
 
 	/*
-	GetMspDashboardOverall Get the msp overview diagram of client.
+	GetPastClientNum Get past client number
 
-	Get the msp overview diagram of client<br/><br/>The interface requires one of the permissions: <br/>MSP Dashboard View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param mspId MSP ID
-	@return ClientInsightAPIGetMspDashboardOverallRequest
-	*/
-	GetMspDashboardOverall(ctx context.Context, mspId string) ClientInsightAPIGetMspDashboardOverallRequest
-
-	// GetMspDashboardOverallExecute executes the request
-	//  @return OperationResponseMspClientOverallVO
-	GetMspDashboardOverallExecute(r ClientInsightAPIGetMspDashboardOverallRequest) (*OperationResponseMspClientOverallVO, *http.Response, error)
-
-	/*
-	GetPastClientNum Get past client number.
-
-	Get past client number with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	Get past client number with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -326,9 +296,9 @@ type ClientInsightAPI interface {
 	GetPastClientNumExecute(r ClientInsightAPIGetPastClientNumRequest) (*OperationResponseClientSummaryVO, *http.Response, error)
 
 	/*
-	GetRealTimeClientCards Get real-time client cards.
+	GetRealTimeClientCards Query real-time client cards
 
-	Get real-time client distribution cards (e.g. by RSSI, SNR) with customizable buckets.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	Get real-time client distribution cards (e.g. by RSSI, SNR) with customizable buckets.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -342,9 +312,9 @@ type ClientInsightAPI interface {
 	GetRealTimeClientCardsExecute(r ClientInsightAPIGetRealTimeClientCardsRequest) (*OperationResponseClientCardsResultOpenApiVO, *http.Response, error)
 
 	/*
-	GetStackClientStat Get stack client stat.
+	GetStackClientStat Query stack client stat
 
-	Obtain the sampling statistics of the clients.<br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	Obtain the sampling statistics of the clients.<br/><br/>The interface requires one of the permissions: <br/>Site Statics Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -357,6 +327,23 @@ type ClientInsightAPI interface {
 	// GetStackClientStatExecute executes the request
 	//  @return OperationResponseListDeviceClientStatVO
 	GetStackClientStatExecute(r ClientInsightAPIGetStackClientStatRequest) (*OperationResponseListDeviceClientStatVO, *http.Response, error)
+
+	/*
+	GetTopNActiveClients Get top N active client
+
+	Get top N active clients with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param topN Query the number of N most active clients
+	@return ClientInsightAPIGetTopNActiveClientsRequest
+	*/
+	GetTopNActiveClients(ctx context.Context, omadacId string, siteId string, topN int32) ClientInsightAPIGetTopNActiveClientsRequest
+
+	// GetTopNActiveClientsExecute executes the request
+	//  @return OperationResponseListActiveClientVO
+	GetTopNActiveClientsExecute(r ClientInsightAPIGetTopNActiveClientsRequest) (*OperationResponseListActiveClientVO, *http.Response, error)
 }
 
 // ClientInsightAPIService ClientInsightAPI service
@@ -374,9 +361,9 @@ func (r ClientInsightAPIGetApDensityRequest) Execute() (*OperationResponseEapRss
 }
 
 /*
-GetApDensity Get ap density.
+GetApDensity Get AP density
 
-Get ap density with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+Get AP density with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -511,7 +498,7 @@ func (r ClientInsightAPIGetClientActivityRequest) Execute() (*OperationResponseL
 /*
 GetClientActivity Get client activity
 
-Get client activity with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+Get client activity with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -624,134 +611,6 @@ func (a *ClientInsightAPIService) GetClientActivityExecute(r ClientInsightAPIGet
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ClientInsightAPIGetClientNumberForCustomerListRequest struct {
-	ctx context.Context
-	ApiService ClientInsightAPI
-	mspId string
-	customerQueryOpenApiVO *CustomerQueryOpenApiVO
-}
-
-func (r ClientInsightAPIGetClientNumberForCustomerListRequest) CustomerQueryOpenApiVO(customerQueryOpenApiVO CustomerQueryOpenApiVO) ClientInsightAPIGetClientNumberForCustomerListRequest {
-	r.customerQueryOpenApiVO = &customerQueryOpenApiVO
-	return r
-}
-
-func (r ClientInsightAPIGetClientNumberForCustomerListRequest) Execute() (*OperationResponseListCustomerListClientNumVO, *http.Response, error) {
-	return r.ApiService.GetClientNumberForCustomerListExecute(r)
-}
-
-/*
-GetClientNumberForCustomerList Get the Msp customers' client count.
-
-Get the Msp customers' client count.<br/><br/>The interface requires one of the permissions: <br/>MSP Dashboard View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param mspId MSP ID
- @return ClientInsightAPIGetClientNumberForCustomerListRequest
-*/
-func (a *ClientInsightAPIService) GetClientNumberForCustomerList(ctx context.Context, mspId string) ClientInsightAPIGetClientNumberForCustomerListRequest {
-	return ClientInsightAPIGetClientNumberForCustomerListRequest{
-		ApiService: a,
-		ctx: ctx,
-		mspId: mspId,
-	}
-}
-
-// Execute executes the request
-//  @return OperationResponseListCustomerListClientNumVO
-func (a *ClientInsightAPIService) GetClientNumberForCustomerListExecute(r ClientInsightAPIGetClientNumberForCustomerListRequest) (*OperationResponseListCustomerListClientNumVO, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OperationResponseListCustomerListClientNumVO
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ClientInsightAPIService.GetClientNumberForCustomerList")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/msp/{mspId}/customers/client-count"
-	localVarPath = strings.Replace(localVarPath, "{"+"mspId"+"}", url.PathEscape(parameterValueToString(r.mspId, "mspId")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.customerQueryOpenApiVO == nil {
-		return localVarReturnValue, nil, reportError("customerQueryOpenApiVO is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.customerQueryOpenApiVO
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
 type ClientInsightAPIGetClientsAssociationActivitiesRequest struct {
 	ctx context.Context
 	ApiService ClientInsightAPI
@@ -778,9 +637,9 @@ func (r ClientInsightAPIGetClientsAssociationActivitiesRequest) Execute() (*Oper
 }
 
 /*
-GetClientsAssociationActivities Get clients association activities.
+GetClientsAssociationActivities Get clients association activities
 
-Get clients association activities with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+Get clients association activities with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -921,9 +780,9 @@ func (r ClientInsightAPIGetClientsAssociationTimeDistributionRequest) Execute() 
 }
 
 /*
-GetClientsAssociationTimeDistribution Get clients association time distribution.
+GetClientsAssociationTimeDistribution Get clients association time distribution
 
-Get clients association time distribution with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+Get clients association time distribution with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1050,9 +909,9 @@ func (r ClientInsightAPIGetClientsBandDistributionRequest) Execute() (*Operation
 }
 
 /*
-GetClientsBandDistribution Get clients signal distribution.
+GetClientsBandDistribution Get clients signal distribution
 
-Get clients signal distribution with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+Get clients signal distribution with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1171,9 +1030,9 @@ func (r ClientInsightAPIGetClientsBubbleRequest) Execute() (*OperationResponseLi
 }
 
 /*
-GetClientsBubble Get clients bubble.
+GetClientsBubble Get clients bubble
 
-Get clients bubble with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+Get clients bubble with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1292,9 +1151,9 @@ func (r ClientInsightAPIGetClientsDistributionRequest) Execute() (*OperationResp
 }
 
 /*
-GetClientsDistribution Get client distribution.
+GetClientsDistribution Get client distribution
 
-Get client distribution with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+Get client distribution with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1413,9 +1272,9 @@ func (r ClientInsightAPIGetClientsFreqDistributionRequest) Execute() (*Operation
 }
 
 /*
-GetClientsFreqDistribution Get clients freq distribution.
+GetClientsFreqDistribution Get clients freq distribution
 
-Get clients freq distribution with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+Get clients freq distribution with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1534,9 +1393,9 @@ func (r ClientInsightAPIGetClientsRssiDistributionRequest) Execute() (*Operation
 }
 
 /*
-GetClientsRssiDistribution Get clients rssi distribution.
+GetClientsRssiDistribution Get clients RSSI distribution
 
-Get clients rssi distribution with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+Get clients rssi distribution with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1655,9 +1514,9 @@ func (r ClientInsightAPIGetClientsSsidDistributionRequest) Execute() (*Operation
 }
 
 /*
-GetClientsSsidDistribution Get clients ssid distribution.
+GetClientsSsidDistribution Get clients SSID distribution
 
-Get clients ssid distribution with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+Get clients SSID distribution with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1776,9 +1635,9 @@ func (r ClientInsightAPIGetCurrentClientNumRequest) Execute() (*OperationRespons
 }
 
 /*
-GetCurrentClientNum Get current client number.
+GetCurrentClientNum Get current client number
 
-Get current client number with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+Get current client number with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1891,14 +1750,7 @@ type ClientInsightAPIGetDeviceClient5MinStatRequest struct {
 	omadacId string
 	siteId string
 	deviceMac string
-	deviceType *string
 	deviceClientStatQueryOpenApiVO *DeviceClientStatQueryOpenApiVO
-}
-
-// Device type.
-func (r ClientInsightAPIGetDeviceClient5MinStatRequest) DeviceType(deviceType string) ClientInsightAPIGetDeviceClient5MinStatRequest {
-	r.deviceType = &deviceType
-	return r
 }
 
 func (r ClientInsightAPIGetDeviceClient5MinStatRequest) DeviceClientStatQueryOpenApiVO(deviceClientStatQueryOpenApiVO DeviceClientStatQueryOpenApiVO) ClientInsightAPIGetDeviceClient5MinStatRequest {
@@ -1911,9 +1763,9 @@ func (r ClientInsightAPIGetDeviceClient5MinStatRequest) Execute() (*OperationRes
 }
 
 /*
-GetDeviceClient5MinStat Get device client 5 min stat.
+GetDeviceClient5MinStat Query device client 5 min stat
 
-Obtain the 5-minute sampling statistics of the clients.<br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+Obtain the 5-minute sampling statistics of the clients.<br/><br/>The interface requires one of the permissions: <br/>Site Statics Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1954,14 +1806,10 @@ func (a *ClientInsightAPIService) GetDeviceClient5MinStatExecute(r ClientInsight
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.deviceType == nil {
-		return localVarReturnValue, nil, reportError("deviceType is required and must be specified")
-	}
 	if r.deviceClientStatQueryOpenApiVO == nil {
 		return localVarReturnValue, nil, reportError("deviceClientStatQueryOpenApiVO is required and must be specified")
 	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "deviceType", r.deviceType, "form", "")
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{"application/json"}
 
@@ -2046,13 +1894,13 @@ type ClientInsightAPIGetGridKnownClientsRequest struct {
 	searchKey *string
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r ClientInsightAPIGetGridKnownClientsRequest) Page(page int32) ClientInsightAPIGetGridKnownClientsRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r ClientInsightAPIGetGridKnownClientsRequest) PageSize(pageSize int32) ClientInsightAPIGetGridKnownClientsRequest {
 	r.pageSize = &pageSize
 	return r
@@ -2095,7 +1943,7 @@ func (r ClientInsightAPIGetGridKnownClientsRequest) Execute() (*OperationRespons
 /*
 GetGridKnownClients Get known clients list
 
-Get known clients list.<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Site Clients Manager View Only
+Get known clients list.<br/><br/>The interface requires one of the permissions: <br/>Site Insight Page View Only<br/>Site Clients Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2133,15 +1981,21 @@ func (a *ClientInsightAPIService) GetGridKnownClientsExecute(r ClientInsightAPIG
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.sortsLastSeen != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.lastSeen", r.sortsLastSeen, "form", "")
 	}
@@ -2239,13 +2093,13 @@ type ClientInsightAPIGetGridPastConnectionsRequest struct {
 	searchKey *string
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r ClientInsightAPIGetGridPastConnectionsRequest) Page(page int32) ClientInsightAPIGetGridPastConnectionsRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r ClientInsightAPIGetGridPastConnectionsRequest) PageSize(pageSize int32) ClientInsightAPIGetGridPastConnectionsRequest {
 	r.pageSize = &pageSize
 	return r
@@ -2288,7 +2142,7 @@ func (r ClientInsightAPIGetGridPastConnectionsRequest) Execute() (*OperationResp
 /*
 GetGridPastConnections Get client past connection list
 
-Get client past connection list.<br/><br/>The interface requires one of the permissions: <br/>Site Insight Manager View Only<br/>Site Clients Manager View Only
+Get client past connection list.<br/><br/>The interface requires one of the permissions: <br/>Site Insight Page View Only<br/>Site Clients Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2326,15 +2180,21 @@ func (a *ClientInsightAPIService) GetGridPastConnectionsExecute(r ClientInsightA
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.sortsLastSeen != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.lastSeen", r.sortsLastSeen, "form", "")
 	}
@@ -2430,9 +2290,9 @@ func (r ClientInsightAPIGetLongestClientUptimeRequest) Execute() (*OperationResp
 }
 
 /*
-GetLongestClientUptime Get longest client uptime.
+GetLongestClientUptime Get longest client uptime
 
-Get longest client uptime with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+Get longest client uptime with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2551,9 +2411,9 @@ func (r ClientInsightAPIGetMostActiveClientsRequest) Execute() (*OperationRespon
 }
 
 /*
-GetMostActiveClients Get most active client.
+GetMostActiveClients Get most active client
 
-Get most active clients with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+Get most active clients with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2660,123 +2520,6 @@ func (a *ClientInsightAPIService) GetMostActiveClientsExecute(r ClientInsightAPI
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ClientInsightAPIGetMspDashboardOverallRequest struct {
-	ctx context.Context
-	ApiService ClientInsightAPI
-	mspId string
-}
-
-func (r ClientInsightAPIGetMspDashboardOverallRequest) Execute() (*OperationResponseMspClientOverallVO, *http.Response, error) {
-	return r.ApiService.GetMspDashboardOverallExecute(r)
-}
-
-/*
-GetMspDashboardOverall Get the msp overview diagram of client.
-
-Get the msp overview diagram of client<br/><br/>The interface requires one of the permissions: <br/>MSP Dashboard View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param mspId MSP ID
- @return ClientInsightAPIGetMspDashboardOverallRequest
-*/
-func (a *ClientInsightAPIService) GetMspDashboardOverall(ctx context.Context, mspId string) ClientInsightAPIGetMspDashboardOverallRequest {
-	return ClientInsightAPIGetMspDashboardOverallRequest{
-		ApiService: a,
-		ctx: ctx,
-		mspId: mspId,
-	}
-}
-
-// Execute executes the request
-//  @return OperationResponseMspClientOverallVO
-func (a *ClientInsightAPIService) GetMspDashboardOverallExecute(r ClientInsightAPIGetMspDashboardOverallRequest) (*OperationResponseMspClientOverallVO, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OperationResponseMspClientOverallVO
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ClientInsightAPIService.GetMspDashboardOverall")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/msp/{mspId}/dashboard/client/overview-diagram"
-	localVarPath = strings.Replace(localVarPath, "{"+"mspId"+"}", url.PathEscape(parameterValueToString(r.mspId, "mspId")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
 type ClientInsightAPIGetPastClientNumRequest struct {
 	ctx context.Context
 	ApiService ClientInsightAPI
@@ -2803,9 +2546,9 @@ func (r ClientInsightAPIGetPastClientNumRequest) Execute() (*OperationResponseCl
 }
 
 /*
-GetPastClientNum Get past client number.
+GetPastClientNum Get past client number
 
-Get past client number with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+Get past client number with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2938,9 +2681,9 @@ func (r ClientInsightAPIGetRealTimeClientCardsRequest) Execute() (*OperationResp
 }
 
 /*
-GetRealTimeClientCards Get real-time client cards.
+GetRealTimeClientCards Query real-time client cards
 
-Get real-time client distribution cards (e.g. by RSSI, SNR) with customizable buckets.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+Get real-time client distribution cards (e.g. by RSSI, SNR) with customizable buckets.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3071,9 +2814,9 @@ func (r ClientInsightAPIGetStackClientStatRequest) Execute() (*OperationResponse
 }
 
 /*
-GetStackClientStat Get stack client stat.
+GetStackClientStat Query stack client stat
 
-Obtain the sampling statistics of the clients.<br/><br/>The interface requires one of the permissions: <br/>Site Statics Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+Obtain the sampling statistics of the clients.<br/><br/>The interface requires one of the permissions: <br/>Site Statics Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3137,6 +2880,131 @@ func (a *ClientInsightAPIService) GetStackClientStatExecute(r ClientInsightAPIGe
 	}
 	// body params
 	localVarPostBody = r.deviceClientStatQueryOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ClientInsightAPIGetTopNActiveClientsRequest struct {
+	ctx context.Context
+	ApiService ClientInsightAPI
+	omadacId string
+	siteId string
+	topN int32
+}
+
+func (r ClientInsightAPIGetTopNActiveClientsRequest) Execute() (*OperationResponseListActiveClientVO, *http.Response, error) {
+	return r.ApiService.GetTopNActiveClientsExecute(r)
+}
+
+/*
+GetTopNActiveClients Get top N active client
+
+Get top N active clients with the given omadacId and siteId.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param topN Query the number of N most active clients
+ @return ClientInsightAPIGetTopNActiveClientsRequest
+*/
+func (a *ClientInsightAPIService) GetTopNActiveClients(ctx context.Context, omadacId string, siteId string, topN int32) ClientInsightAPIGetTopNActiveClientsRequest {
+	return ClientInsightAPIGetTopNActiveClientsRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		topN: topN,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseListActiveClientVO
+func (a *ClientInsightAPIService) GetTopNActiveClientsExecute(r ClientInsightAPIGetTopNActiveClientsRequest) (*OperationResponseListActiveClientVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseListActiveClientVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ClientInsightAPIService.GetTopNActiveClients")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/dashboard/{topN}/active-clients"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"topN"+"}", url.PathEscape(parameterValueToString(r.topN, "topN")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {

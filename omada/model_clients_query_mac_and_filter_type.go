@@ -17,11 +17,11 @@ import (
 // checks if the ClientsQueryMacAndFilterType type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ClientsQueryMacAndFilterType{}
 
-// ClientsQueryMacAndFilterType Topology clients query mac and filter type.
+// ClientsQueryMacAndFilterType Topology client query MAC and filter type.
 type ClientsQueryMacAndFilterType struct {
-	// Filter type
+	// Filter query parameters, support field filter client group type. 0: except ipc; 1: just ipc; 0,1: all client.
 	FilterType *string `json:"filterType,omitempty"`
-	// Device mac
+	// Device MAC address.
 	Mac *string `json:"mac,omitempty"`
 }
 

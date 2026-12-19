@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**TelephonyDeviceId** | Pointer to **int32** | telephony device id | [optional] 
+**Id** | Pointer to **int32** | telephony device id | [optional] 
 
 ## Methods
 
@@ -25,30 +25,30 @@ NewDeviceOpenApiVOWithDefaults instantiates a new DeviceOpenApiVO object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
 
-### GetTelephonyDeviceId
+### GetId
 
-`func (o *DeviceOpenApiVO) GetTelephonyDeviceId() int32`
+`func (o *DeviceOpenApiVO) GetId() int32`
 
-GetTelephonyDeviceId returns the TelephonyDeviceId field if non-nil, zero value otherwise.
+GetId returns the Id field if non-nil, zero value otherwise.
 
-### GetTelephonyDeviceIdOk
+### GetIdOk
 
-`func (o *DeviceOpenApiVO) GetTelephonyDeviceIdOk() (*int32, bool)`
+`func (o *DeviceOpenApiVO) GetIdOk() (*int32, bool)`
 
-GetTelephonyDeviceIdOk returns a tuple with the TelephonyDeviceId field if it's non-nil, zero value otherwise
+GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetTelephonyDeviceId
+### SetId
 
-`func (o *DeviceOpenApiVO) SetTelephonyDeviceId(v int32)`
+`func (o *DeviceOpenApiVO) SetId(v int32)`
 
-SetTelephonyDeviceId sets TelephonyDeviceId field to given value.
+SetId sets Id field to given value.
 
-### HasTelephonyDeviceId
+### HasId
 
-`func (o *DeviceOpenApiVO) HasTelephonyDeviceId() bool`
+`func (o *DeviceOpenApiVO) HasId() bool`
 
-HasTelephonyDeviceId returns a boolean if a field has been set.
+HasId returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

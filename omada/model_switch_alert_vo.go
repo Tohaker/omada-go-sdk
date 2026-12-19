@@ -17,7 +17,7 @@ import (
 // checks if the SwitchAlertVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SwitchAlertVO{}
 
-// SwitchAlertVO Switch alert
+// SwitchAlertVO struct for SwitchAlertVO
 type SwitchAlertVO struct {
 	// Total number of critical alerts
 	CriticalAlerts *int64 `json:"criticalAlerts,omitempty"`

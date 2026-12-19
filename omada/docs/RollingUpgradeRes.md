@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Finished** | Pointer to **bool** | Whether the task is complete | [optional] 
+**Finished** | Pointer to **bool** | Whether the task is complete. true: The task is complete; false: The task is not complete. | [optional] 
 **UnfinishedCount** | Pointer to **int32** | Total number of devices that have not been upgraded | [optional] 
 
 ## Methods

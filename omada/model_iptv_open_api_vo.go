@@ -19,9 +19,11 @@ import (
 // checks if the IptvOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &IptvOpenApiVO{}
 
-// IptvOpenApiVO IPTV's configuration.
+// IptvOpenApiVO struct for IptvOpenApiVO
 type IptvOpenApiVO struct {
+	// Required when parameter[mode] is 1
 	CustomConfig *IptvCustomOpenApiVO `json:"customConfig,omitempty"`
+	// Configurations that appear only when DSL WAN port is selected.
 	DslConfig *IptvDslOpenApiVO `json:"dslConfig,omitempty"`
 	// Whether to enable iptv feature. Options: 'true' or 'false'.
 	Enable bool `json:"enable"`

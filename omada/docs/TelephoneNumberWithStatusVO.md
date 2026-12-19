@@ -4,17 +4,18 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**DeviceMac** | Pointer to **string** |  | [optional] 
-**FeatureDescription** | Pointer to [**[]FeatureInfoVO**](FeatureInfoVO.md) |  | [optional] 
-**Number** | Pointer to **string** |  | [optional] 
-**Password** | Pointer to **string** |  | [optional] 
-**PhoneNumberId** | Pointer to **string** |  | [optional] 
-**Port** | Pointer to **int32** |  | [optional] 
-**Prefix** | Pointer to **string** |  | [optional] 
-**ProfileId** | Pointer to **string** |  | [optional] 
-**ProfileName** | Pointer to **string** |  | [optional] 
-**Status** | Pointer to **int32** |  | [optional] 
-**Username** | Pointer to **string** |  | [optional] 
+**DeviceMac** | Pointer to **string** | Device MAC address. | [optional] 
+**FeatureDescription** | Pointer to [**[]FeatureInfoVO**](FeatureInfoVO.md) | Gateway feature description. | [optional] 
+**Id** | Pointer to **string** | Phone number Id | [optional] 
+**Number** | Pointer to **string** | Telephone number. | [optional] 
+**Password** | Pointer to **string** | Telephone number password. | [optional] 
+**PhoneNumberId** | Pointer to **string** | Phone number Id. kept for backward compatibility and equivalent to id. This field will be removed in a future release; use id instead. | [optional] 
+**Port** | Pointer to **int32** | Port to which the telephone number belongs. Gateway only. | [optional] 
+**Prefix** | Pointer to **string** | Telephone number prefix. | [optional] 
+**ProfileId** | Pointer to **string** | Provider profile ID. | [optional] 
+**ProfileName** | Pointer to **string** | Provider profile name. | [optional] 
+**Status** | Pointer to **int32** | Telephone number registration status. 0: unregistered, 1: registered, 2: registering, 3: unknown. | [optional] 
+**Username** | Pointer to **string** | Telephone number username. | [optional] 
 
 ## Methods
 
@@ -84,6 +85,31 @@ SetFeatureDescription sets FeatureDescription field to given value.
 `func (o *TelephoneNumberWithStatusVO) HasFeatureDescription() bool`
 
 HasFeatureDescription returns a boolean if a field has been set.
+
+### GetId
+
+`func (o *TelephoneNumberWithStatusVO) GetId() string`
+
+GetId returns the Id field if non-nil, zero value otherwise.
+
+### GetIdOk
+
+`func (o *TelephoneNumberWithStatusVO) GetIdOk() (*string, bool)`
+
+GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetId
+
+`func (o *TelephoneNumberWithStatusVO) SetId(v string)`
+
+SetId sets Id field to given value.
+
+### HasId
+
+`func (o *TelephoneNumberWithStatusVO) HasId() bool`
+
+HasId returns a boolean if a field has been set.
 
 ### GetNumber
 

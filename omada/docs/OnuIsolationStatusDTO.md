@@ -5,14 +5,14 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **IsolateAllVlan** | Pointer to **string** | Whether to isolate all ONUs within the VLANs.IsolateAllVlan should be a value as follows:DISABLE,ENABLE.Effective only when onuIsolation is set to ENABLE. | [optional] 
-**OnuIsolation** | Pointer to **string** |  | [optional] 
+**OnuIsolation** | **string** | OWhether to enable ONU isolation,onuIsolation should be a value as follows:ENABLE,DISABLE. | 
 **VlanList** | Pointer to **string** | vlanList should be a value as follows: \&quot;1,3-5,7\&quot;.Effective only when onuIsolation is ENABLE and isolateAllVlan is DISABLE. | [optional] 
 
 ## Methods
 
 ### NewOnuIsolationStatusDTO
 
-`func NewOnuIsolationStatusDTO() *OnuIsolationStatusDTO`
+`func NewOnuIsolationStatusDTO(onuIsolation string, ) *OnuIsolationStatusDTO`
 
 NewOnuIsolationStatusDTO instantiates a new OnuIsolationStatusDTO object
 This constructor will assign default values to properties that have it defined,
@@ -71,11 +71,6 @@ and a boolean to check if the value has been set.
 
 SetOnuIsolation sets OnuIsolation field to given value.
 
-### HasOnuIsolation
-
-`func (o *OnuIsolationStatusDTO) HasOnuIsolation() bool`
-
-HasOnuIsolation returns a boolean if a field has been set.
 
 ### GetVlanList
 

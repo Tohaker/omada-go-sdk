@@ -4,20 +4,20 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**LagId** | Pointer to **string** | Lag Id | [optional] 
-**LagPorts** | Pointer to **[]int32** | Lag Ports | [optional] 
-**MlagId** | Pointer to **string** | Mlag Id | [optional] 
-**MlagPorts** | Pointer to **[]int32** | Mlag Ports | [optional] 
-**MultiSwitchNum** | Pointer to **int32** | Multi Switch Num | [optional] 
-**MultiSwitchRole** | Pointer to **int32** | Multi Switch Role | [optional] 
-**Name** | Pointer to **string** | Name of the port | [optional] 
-**PoePower** | Pointer to **int64** | Poe Power | [optional] 
-**PoePowerDecimal** | Pointer to **float64** | Poe Power In Decimal | [optional] 
-**Port** | Pointer to **string** | Port Id | [optional] 
-**StandardLagPorts** | Pointer to **[]string** | Standard Lag Ports of Stack | [optional] 
-**StandardMlagPorts** | Pointer to **[]string** | Standard Mlag Ports of Stack | [optional] 
-**StandardPort** | Pointer to **string** | Standard Port of Stack | [optional] 
-**UplinkName** | Pointer to **string** | Uplink Name | [optional] 
+**LagId** | Pointer to **string** | LAG ID, or null when this is a physical port. | [optional] 
+**LagPorts** | Pointer to **[]int32** | Physical ports belonging to the LAG. | [optional] 
+**MlagId** | Pointer to **string** | MLAG ID used when the LAG has MLAG enabled. | [optional] 
+**MlagPorts** | Pointer to **[]int32** | Physical ports belonging to the MLAG. | [optional] 
+**MultiSwitchNum** | Pointer to **int32** | Member number on the port side for an MLAG or VRRP member or downlink device; starts at 1. | [optional] 
+**MultiSwitchRole** | Pointer to **int32** | Member role on the port side: 1 for MLAG primary, 2 for MLAG secondary, and 3 for VRRP master. | [optional] 
+**Name** | Pointer to **string** | Port name. | [optional] 
+**PoePower** | Pointer to **int64** | PoE power in watts. | [optional] 
+**PoePowerDecimal** | Pointer to **float64** | PoE power in watts, represented as a decimal. | [optional] 
+**Port** | Pointer to **string** | Port ID, which can be a physical port ID or a LAG port ID. | [optional] 
+**StandardLagPorts** | Pointer to **[]string** | Physical port identifiers belonging to a stack LAG. | [optional] 
+**StandardMlagPorts** | Pointer to **[]string** | Physical port identifiers belonging to a stack MLAG. | [optional] 
+**StandardPort** | Pointer to **string** | Standard port identifier for a stack. | [optional] 
+**UplinkName** | Pointer to **string** | Member name on the uplink port side for an MLAG or VRRP member or downlink device. | [optional] 
 
 ## Methods
 

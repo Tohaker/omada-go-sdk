@@ -7,10 +7,10 @@ Name | Type | Description | Notes
 **Cards** | Pointer to [**[]TabCardVO**](TabCardVO.md) | card info | [optional] 
 **End** | Pointer to **int64** | end time, unit: seconds | [optional] 
 **OmadacId** | Pointer to **string** | omadacId | [optional] 
-**RequestToken** | Pointer to **string** |  | [optional] 
+**RequestToken** | Pointer to **string** | Report token | [optional] 
 **SiteId** | Pointer to **string** | site id | [optional] 
 **Start** | Pointer to **int64** | start time, unit: seconds | [optional] 
-**Token** | Pointer to **string** |  | [optional] 
+**Token** | Pointer to **string** | Compatibility report token | [optional] 
 
 ## Methods
 

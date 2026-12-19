@@ -7,13 +7,13 @@ Name | Type | Description | Notes
 **CurrentVersion** | Pointer to **[]string** | Model firmware version list before upgrade ,such as \&quot;[2.5.0 Build 20190118 Rel. 64821, 2.4.8 Build 20190118 Rel. 64821]\&quot;. This field is the same as \&quot;PREVIOUS VERSION\&quot; in Controller Upgrade Logs | [optional] 
 **FailedDeviceNum** | Pointer to **int32** | The number of devices that failed to upgrade in this upgrade plan. | [optional] 
 **Id** | Pointer to **string** | Upgrade log ID. | [optional] 
-**ModelTypeInfo** | Pointer to [**ModelTypeInfoOpenApiVO**](ModelTypeInfoOpenApiVO.md) |  | [optional] 
+**ModelTypeInfo** | Pointer to [**ModelTypeInfoOpenApiVO**](ModelTypeInfoOpenApiVO.md) | Model type information. | [optional] 
 **Operator** | Pointer to **string** | Operator. | [optional] 
-**Rollbacked** | Pointer to **bool** | Whether the log is rolled back or not. The logs that are rolled back cannot be rolled back repeatedly. | [optional] 
+**Rollbacked** | Pointer to **bool** | Whether the log is rolled back or not. true: rolled back; false: not rolled back. The logs that are rolled back cannot be rolled back repeatedly. | [optional] 
 **SiteNames** | Pointer to **[]string** | The siteName lists where the model belongs. | [optional] 
 **SiteNum** | Pointer to **int32** | Number of sites where the model belongs. | [optional] 
 **TargetVersion** | Pointer to **string** | Model firmware version after device upgrade, such as \&quot;2.5.1 Build 20190118 Rel. 64821\&quot;. This field is the same as \&quot;CURRENT VERSION\&quot; in Controller Upgrade Logs | [optional] 
-**UpgradeTime** | Pointer to **string** | The time when the upgrade is complete. | [optional] 
+**UpgradeTime** | Pointer to **string** | The time when the upgrade is complete. Unit: millisecond. | [optional] 
 
 ## Methods
 

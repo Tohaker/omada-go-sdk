@@ -4,18 +4,18 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ConfigMlagDad** | Pointer to **bool** |  | [optional] 
-**ConfigMlagPeerLink** | Pointer to **bool** | Standard port information | [optional] 
+**ConfigMlagDad** | Pointer to **bool** | Whether the port is configured as an M-LAG DAD link. true: configured; false: not configured. | [optional] 
+**ConfigMlagPeerLink** | Pointer to **bool** | Whether the port is configured as an M-LAG peer link. true: configured; false: not configured. | [optional] 
 **ConfigStack** | Pointer to **bool** | Indicates whether the current port is configured as a stack port (joined a stack aggregation group) | [optional] 
 **Disable** | Pointer to **bool** | Whether the port is disabled | [optional] 
-**Downlink** | Pointer to [**OswStatDownLinkVO**](OswStatDownLinkVO.md) |  | [optional] 
-**MadUsed** | Pointer to **bool** |  | [optional] 
+**Downlink** | Pointer to [**OswStatDownLinkVO**](OswStatDownLinkVO.md) | Downlink device of the port. If multiple devices are connected, the first one is returned. | [optional] 
+**MadUsed** | Pointer to **bool** | Whether the port is configured as a stack MAD port. true: configured; false: not configured. | [optional] 
 **MaxSpeed** | Pointer to **int32** | Max speed supported by the port | [optional] 
 **Name** | Pointer to **string** | Port name | [optional] 
 **Operation** | Pointer to **string** | Operation should be a value as follows: SWITCHING; MIRRORING; AGGREGATING | [optional] 
-**OswStandPort** | Pointer to [**OswStandPortVO**](OswStandPortVO.md) |  | [optional] 
+**OswStandPort** | Pointer to [**OswStandPortVO**](OswStandPortVO.md) | Standard port information (unit/slot/port) of the port. | [optional] 
 **Port** | Pointer to **int32** | Port id | [optional] 
-**PortStatus** | Pointer to [**OswStatPortStatusVO**](OswStatPortStatusVO.md) |  | [optional] 
+**PortStatus** | Pointer to [**OswStatPortStatusVO**](OswStatPortStatusVO.md) | Port Status | [optional] 
 **StackPortsGroupIndex** | Pointer to **int32** | Number of the stacking port aggregation group to join | [optional] 
 **Type** | Pointer to **int32** | Type should be a value as follows: 1:Copper; 2:Combo; 3:SFP | [optional] 
 

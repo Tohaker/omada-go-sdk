@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**HistoryList** | Pointer to **[]map[string]interface{}** |  | [optional] 
+**HistoryList** | Pointer to **[]map[string]interface{}** | List of WLAN Optimization history entries. | [optional] 
 
 ## Methods
 

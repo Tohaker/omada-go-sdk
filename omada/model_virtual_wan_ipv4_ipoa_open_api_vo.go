@@ -33,6 +33,7 @@ type VirtualWanIpv4IpoaOpenApiVO struct {
 	Mtu int32 `json:"mtu"`
 	// Subnet mask.
 	Netmask string `json:"netmask"`
+	// Multiple IPs for the virtual WAN.
 	WanMultipleIps []VirtualWanMultipleIpVO `json:"wanMultipleIps,omitempty"`
 }
 

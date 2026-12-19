@@ -4,29 +4,29 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**BeaconInterval2g** | Pointer to **int32** | 2.4GHz beacon interval, parameter beaconInterval2g should be within the range of 40-500) | [optional] 
-**BeaconInterval5g** | Pointer to **int32** | 5GHz beacon interval, parameter beaconInterval5g should be within the range of 40-500) | [optional] 
-**BeaconInterval6g** | Pointer to **int32** | 6GHz beacon interval, parameter beaconInterval6g should be within the range of 40-500) | [optional] 
-**BeaconIntvMode2g** | Pointer to **int32** |  | [optional] 
-**BeaconIntvMode5g** | Pointer to **int32** |  | [optional] 
-**BeaconIntvMode6g** | Pointer to **int32** |  | [optional] 
-**DtimPeriod2g** | **int32** | 2.4GHz DTIM period, parameter dtimPeriod2g should be within the range of 1-255 | 
-**DtimPeriod5g** | **int32** | 5GHz DTIM period, parameter dtimPeriod5g should be within the range of 1-255 | 
-**DtimPeriod6g** | **int32** | 6GHz DTIM period, parameter dtimPeriod6g should be within the range of 1-255 | 
-**FragmentationThreshold2g** | Pointer to **int32** | 2.4GHz fragmentation threshold, parameter fragmentationThreshold2g should be within the range of 256-2346 | [optional] 
-**FragmentationThreshold5g** | Pointer to **int32** | 5GHz fragmentation threshold, parameter fragmentationThreshold5g should be within the range of 256-2346 | [optional] 
-**FragmentationThreshold6g** | Pointer to **int32** | 6GHz fragmentation threshold, parameter fragmentationThreshold6g should be within the range of 256-2346 | [optional] 
-**ProbeResponseMaxRetransNum2g** | Pointer to **int32** | 2.4GHz probe response maximum retransmission number, parameter probeResponseMaxRetransNum2g should be within the range of 0-3 | [optional] 
-**ProbeResponseMaxRetransNum5g** | Pointer to **int32** | 5GHz probe response maximum retransmission number, parameter probeResponseMaxRetransNum2g should be within the range of 0-3 | [optional] 
-**ProbeResponseReplyThreshold2g** | Pointer to **int32** | 2.4GHz probe response reply threshold, parameter probeResponseReplyThreshold2g should be within the range of -95-0 | [optional] 
-**ProbeResponseReplyThreshold5g** | Pointer to **int32** | 5GHz probe response reply threshold, parameter probeResponseReplyThreshold5g should be within the range of -95-0 | [optional] 
-**ProbeResponseReplyThresholdEnable2g** | Pointer to **bool** | Whether to enable 2G probe response reply threshold | [optional] 
-**ProbeResponseReplyThresholdEnable5g** | Pointer to **bool** | Whether to enable 5G probe response reply threshold | [optional] 
-**ProbeResponseReplyThresholdMode2g** | Pointer to **int32** |  | [optional] 
-**ProbeResponseReplyThresholdMode5g** | Pointer to **int32** |  | [optional] 
-**RtsThreshold2g** | **int32** | 2.4GHz RTS threshold, parameter rtsThreshold2g should be within the range of 1-2347 | 
-**RtsThreshold5g** | **int32** | 5GHz RTS threshold, parameter rtsThreshold5g should be within the range of 1-2347 | 
-**RtsThreshold6g** | **int32** | 6GHz RTS threshold, parameter rtsThreshold6g should be within the range of 1-2347 | 
+**BeaconInterval2g** | Pointer to **int32** | 2.4 GHz beacon interval. Value range: 40-500. | [optional] 
+**BeaconInterval5g** | Pointer to **int32** | 5 GHz beacon interval. Value range: 40-500. | [optional] 
+**BeaconInterval6g** | Pointer to **int32** | 6 GHz beacon interval. Value range: 40-500. | [optional] 
+**BeaconIntvMode2g** | Pointer to **int32** | 2.4 GHz beacon interval mode. Supported values: 0: Auto; 1: Custom. | [optional] 
+**BeaconIntvMode5g** | Pointer to **int32** | 5 GHz beacon interval mode. Supported values: 0: Auto; 1: Custom. | [optional] 
+**BeaconIntvMode6g** | Pointer to **int32** | 6 GHz beacon interval mode. Supported values: 0: Auto; 1: Custom. | [optional] 
+**DtimPeriod2g** | **int32** | 2.4 GHz DTIM period. Value range: 1-255. Required. | 
+**DtimPeriod5g** | **int32** | 5 GHz DTIM period. Value range: 1-255. Required. | 
+**DtimPeriod6g** | **int32** | 6 GHz DTIM period. Value range: 1-255. Required. | 
+**FragmentationThreshold2g** | Pointer to **int32** | Deprecated 2.4 GHz fragmentation threshold. Value range: 256-2346. | [optional] 
+**FragmentationThreshold5g** | Pointer to **int32** | Deprecated 5 GHz fragmentation threshold. Value range: 256-2346. | [optional] 
+**FragmentationThreshold6g** | Pointer to **int32** | Deprecated 6 GHz fragmentation threshold. Value range: 256-2346. | [optional] 
+**ProbeResponseMaxRetransNum2g** | Pointer to **int32** | 2.4 GHz probe response maximum retransmission number. Value range: 0-3. | [optional] 
+**ProbeResponseMaxRetransNum5g** | Pointer to **int32** | 5 GHz probe response maximum retransmission number. Value range: 0-3. | [optional] 
+**ProbeResponseReplyThreshold2g** | Pointer to **int32** | 2.4 GHz probe response reply threshold. Value range: -95-0. | [optional] 
+**ProbeResponseReplyThreshold5g** | Pointer to **int32** | 5 GHz probe response reply threshold. Value range: -95-0. | [optional] 
+**ProbeResponseReplyThresholdEnable2g** | Pointer to **bool** | true: The 2.4 GHz probe response reply threshold is enabled; false: The threshold is disabled. | [optional] 
+**ProbeResponseReplyThresholdEnable5g** | Pointer to **bool** | true: The 5 GHz probe response reply threshold is enabled; false: The threshold is disabled. | [optional] 
+**ProbeResponseReplyThresholdMode2g** | Pointer to **int32** | 2.4 GHz probe response reply threshold mode. Supported values: 0: Auto; 1: Custom. | [optional] 
+**ProbeResponseReplyThresholdMode5g** | Pointer to **int32** | 5 GHz probe response reply threshold mode. Supported values: 0: Auto; 1: Custom. | [optional] 
+**RtsThreshold2g** | **int32** | 2.4 GHz RTS threshold. Value range: 1-2347. Required. | 
+**RtsThreshold5g** | **int32** | 5 GHz RTS threshold. Value range: 1-2347. Required. | 
+**RtsThreshold6g** | **int32** | 6 GHz RTS threshold. Value range: 1-2347. Required. | 
 
 ## Methods
 

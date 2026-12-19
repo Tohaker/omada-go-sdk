@@ -19,13 +19,21 @@ var _ MappedNullable = &ApRadiosDetail{}
 
 // ApRadiosDetail struct for ApRadiosDetail
 type ApRadiosDetail struct {
+	// Radio traffic 2g
 	RadioTraffic2g *APRadioTrafficEntity `json:"radioTraffic2g,omitempty"`
+	// Radio traffic 5g
 	RadioTraffic5g *APRadioTrafficEntity `json:"radioTraffic5g,omitempty"`
+	// Radio traffic 5g2
 	RadioTraffic5g2 *APRadioTrafficEntity `json:"radioTraffic5g2,omitempty"`
+	// Radio traffic 6g
 	RadioTraffic6g *APRadioTrafficEntity `json:"radioTraffic6g,omitempty"`
+	// Radio channel 2g
 	Wp2g *ApRadioChannel `json:"wp2g,omitempty"`
+	// Radio channel 5g
 	Wp5g *ApRadioChannel `json:"wp5g,omitempty"`
+	// Radio channel 5g2
 	Wp5g2 *ApRadioChannel `json:"wp5g2,omitempty"`
+	// Radio channel 6g
 	Wp6g *ApRadioChannel `json:"wp6g,omitempty"`
 }
 

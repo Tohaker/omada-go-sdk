@@ -17,7 +17,7 @@ import (
 // checks if the TelephoneNumberAdvancedSettingApOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &TelephoneNumberAdvancedSettingApOpenApiVO{}
 
-// TelephoneNumberAdvancedSettingApOpenApiVO Advanced settings.
+// TelephoneNumberAdvancedSettingApOpenApiVO struct for TelephoneNumberAdvancedSettingApOpenApiVO
 type TelephoneNumberAdvancedSettingApOpenApiVO struct {
 	// The dscp For Rtp of telephone number.
 	DscpForRtp *int32 `json:"dscpForRtp,omitempty"`
@@ -27,11 +27,11 @@ type TelephoneNumberAdvancedSettingApOpenApiVO struct {
 	DtmfRelaySetting *int32 `json:"dtmfRelaySetting,omitempty"`
 	// Whether the telephone number setting end with number sign.
 	EndWithNumberSign *bool `json:"endWithNumberSign,omitempty"`
-	// The expiration time of telephone number.
+	// The expiration time of telephone number. Unit: second.
 	ExpirationTime *int32 `json:"expirationTime,omitempty"`
 	// The country code of telephone number.
 	Locale *int32 `json:"locale,omitempty"`
-	// The retry interval of telephone number.
+	// The retry interval of telephone number. Unit: second.
 	RetryInterval *int32 `json:"retryInterval,omitempty"`
 	// Whether to enable t38 Support.
 	T38Support *bool `json:"t38Support,omitempty"`

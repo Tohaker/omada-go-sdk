@@ -23,9 +23,11 @@ type VoucherGroupGridOpenApiVO struct {
 	ApplyToAllPortals *bool `json:"applyToAllPortals,omitempty"`
 	// Create timestamp for the voucher group, unit: millisecond
 	CreatedTime *int64 `json:"createdTime,omitempty"`
-	// Role of the creator of the voucher group
+	// Username of the creator of the voucher group
 	CreatorName *string `json:"creatorName,omitempty"`
-	// Currency Short Code of voucher. For the values of Currency Short Code, refer to section 5.4.2 of the Open API Access Guide.
+	// Role of the creator of the voucher group
+	CreatorRole *string `json:"creatorRole,omitempty"`
+	// Currency Short Code of voucher. For the values of Currency Short Code, refer to section 7.4.1 of the OpenAPI Access Guide.
 	Currency *string `json:"currency,omitempty"`
 	// Current page number
 	CurrentPage *int32 `json:"currentPage,omitempty"`
@@ -61,8 +63,11 @@ type VoucherGroupGridOpenApiVO struct {
 	PortalNames []string `json:"portalNames,omitempty"`
 	// Print comments of the voucher group
 	PrintComments *string `json:"printComments,omitempty"`
+	// Rate limit configuring.
 	RateLimit *RateLimitOpenApiVO `json:"rateLimit,omitempty"`
+	// Specified time period that voucher can be used. When parameter [validityType] is 2, parameter [schedule] is required
 	Schedule *VoucherScheduleOpenApiVO `json:"schedule,omitempty"`
+	// Represents the quantity of statistics for the voucher group, unaffected by search
 	StatisticsCount *StatisticsCountOpenApiVO `json:"statisticsCount,omitempty"`
 	// The timing type of the voucher. It should be a value as follows: 0: Timing by time, clients can use vouchers for specified time duration. 1: Timing by usage, clients can use vouchers for the duration of actual usage
 	TimingType *int32 `json:"timingType,omitempty"`
@@ -90,6 +95,7 @@ type VoucherGroupGridOpenApiVO struct {
 	UsedCount *int32 `json:"usedCount,omitempty"`
 	// The validity type of the voucher. It should be a value as follows: 0: Voucher can be used at any time, parameter [effectiveTime], [expirationTime] and [schedule] should be null. 1: Voucher can be used between the effective time and expiration time, parameter [effectiveTime] and [expirationTime] should not be null, parameter [schedule] should be null. 2: Voucher can be used within a specified time period by schedule, parameter [effectiveTime] and [expirationTime] should be null, parameter [schedule] should not be null
 	ValidityType *int32 `json:"validityType,omitempty"`
+	// Voucher pattern 
 	VoucherPattern *VoucherPatternOpenApiVO `json:"voucherPattern,omitempty"`
 }
 
@@ -204,6 +210,38 @@ func (o *VoucherGroupGridOpenApiVO) HasCreatorName() bool {
 // SetCreatorName gets a reference to the given string and assigns it to the CreatorName field.
 func (o *VoucherGroupGridOpenApiVO) SetCreatorName(v string) {
 	o.CreatorName = &v
+}
+
+// GetCreatorRole returns the CreatorRole field value if set, zero value otherwise.
+func (o *VoucherGroupGridOpenApiVO) GetCreatorRole() string {
+	if o == nil || IsNil(o.CreatorRole) {
+		var ret string
+		return ret
+	}
+	return *o.CreatorRole
+}
+
+// GetCreatorRoleOk returns a tuple with the CreatorRole field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *VoucherGroupGridOpenApiVO) GetCreatorRoleOk() (*string, bool) {
+	if o == nil || IsNil(o.CreatorRole) {
+		return nil, false
+	}
+	return o.CreatorRole, true
+}
+
+// HasCreatorRole returns a boolean if a field has been set.
+func (o *VoucherGroupGridOpenApiVO) HasCreatorRole() bool {
+	if o != nil && !IsNil(o.CreatorRole) {
+		return true
+	}
+
+	return false
+}
+
+// SetCreatorRole gets a reference to the given string and assigns it to the CreatorRole field.
+func (o *VoucherGroupGridOpenApiVO) SetCreatorRole(v string) {
+	o.CreatorRole = &v
 }
 
 // GetCurrency returns the Currency field value if set, zero value otherwise.
@@ -1344,6 +1382,9 @@ func (o VoucherGroupGridOpenApiVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.CreatorName) {
 		toSerialize["creatorName"] = o.CreatorName
+	}
+	if !IsNil(o.CreatorRole) {
+		toSerialize["creatorRole"] = o.CreatorRole
 	}
 	if !IsNil(o.Currency) {
 		toSerialize["currency"] = o.Currency

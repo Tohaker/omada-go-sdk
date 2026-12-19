@@ -19,7 +19,7 @@ import (
 // checks if the SdWanNatItemConfig type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SdWanNatItemConfig{}
 
-// SdWanNatItemConfig A list of the network map item
+// SdWanNatItemConfig struct for SdWanNatItemConfig
 type SdWanNatItemConfig struct {
 	// The IP range of the original network before mapping
 	GatewaySubnet string `json:"gatewaySubnet"`

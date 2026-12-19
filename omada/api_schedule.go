@@ -23,41 +23,44 @@ import (
 type ScheduleAPI interface {
 
 	/*
+	AddPortScheduleByVersionHeader Create new PoE or port status schedule V2
+
+	Create new PoE or Port Status Schedule. The request must carry the api-version header set to v2. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request.<br/>-33000  -  This site does not exist.<br/>-33006  -  This name already exists in this site.<br/>-33603  -  Source or Destination entry does not exist.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return ScheduleAPIAddPortScheduleByVersionHeaderRequest
+	*/
+	AddPortScheduleByVersionHeader(ctx context.Context, omadacId string, siteId string) ScheduleAPIAddPortScheduleByVersionHeaderRequest
+
+	// AddPortScheduleByVersionHeaderExecute executes the request
+	//  @return OperationResponseResponseIdVO
+	AddPortScheduleByVersionHeaderExecute(r ScheduleAPIAddPortScheduleByVersionHeaderRequest) (*OperationResponseResponseIdVO, *http.Response, error)
+
+	/*
 	CreatePoeSchedule Create new PoE Schedule
 
-	Create new Poe Schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33000  -  This site does not exist.<br/>-33006  -  This name already exists in this site.<br/>-33603  -  Source or Destination entry does not exist.
+	Create new Poe Schedule<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request.<br/>-33000  -  This site does not exist.<br/>-33006  -  This name already exists in this site.<br/>-33603  -  Source or Destination entry does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return ScheduleAPICreatePoeScheduleRequest
+
+	Deprecated
 	*/
 	CreatePoeSchedule(ctx context.Context, omadacId string, siteId string) ScheduleAPICreatePoeScheduleRequest
 
 	// CreatePoeScheduleExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	CreatePoeScheduleExecute(r ScheduleAPICreatePoeScheduleRequest) (*OperationResponseWithoutResult, *http.Response, error)
-
-	/*
-	CreatePortSchedule Create new Port Schedule
-
-	Create new Port Schedule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33006  -  This name already exists in this site.<br/>-33603  -  Source or Destination entry does not exist.<br/>-34554  -  The number of Port schedules has reached the limit.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param omadacId Omada ID
-	@param siteId Site ID
-	@return ScheduleAPICreatePortScheduleRequest
-	*/
-	CreatePortSchedule(ctx context.Context, omadacId string, siteId string) ScheduleAPICreatePortScheduleRequest
-
-	// CreatePortScheduleExecute executes the request
-	//  @return OperationResponseWithoutResult
-	CreatePortScheduleExecute(r ScheduleAPICreatePortScheduleRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	CreateRebootSchedule1 Create new reboot schedule
 
-	Create new reboot schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.<br/>-34501  -  The number of RebootSchedules has reached the limit.
+	Create new reboot schedule. This interface is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request.<br/>-33006  -  This name already exists in this site.<br/>-34501  -  The number of RebootSchedules has reached the limit.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -73,155 +76,193 @@ type ScheduleAPI interface {
 	/*
 	CreateUpgradeSchedule Create new upgrade schedule
 
-	Create new upgrade schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.<br/>-34547  -  Please select at least one device.<br/>-34550  -  The number of upgrade schedules has reached the limit.<br/>-34551  -  The execution time cannot be earlier than the current system time.
+	Create new upgrade schedule. This interface is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request.<br/>-33006  -  This name already exists in this site.<br/>-34547  -  Please select at least one device.<br/>-34550  -  The number of update schedules has reached the limit.<br/>-34551  -  The execution time cannot be earlier than the current system time.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return ScheduleAPICreateUpgradeScheduleRequest
+
+	Deprecated
 	*/
 	CreateUpgradeSchedule(ctx context.Context, omadacId string, siteId string) ScheduleAPICreateUpgradeScheduleRequest
 
 	// CreateUpgradeScheduleExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	CreateUpgradeScheduleExecute(r ScheduleAPICreateUpgradeScheduleRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	DeletePoeSchedule Delete PoE Schedule
 
-	Delete Poe Schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33000  -  This site does not exist.
+	Delete Poe Schedule<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request.<br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param poeScheduleId PoE Schedule ID
 	@return ScheduleAPIDeletePoeScheduleRequest
+
+	Deprecated
 	*/
 	DeletePoeSchedule(ctx context.Context, omadacId string, siteId string, poeScheduleId string) ScheduleAPIDeletePoeScheduleRequest
 
 	// DeletePoeScheduleExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	DeletePoeScheduleExecute(r ScheduleAPIDeletePoeScheduleRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	DeletePortSchedule Delete Port Schedule
 
-	Delete Port Schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+	Delete Port Schedule<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param portScheduleId Port Schedule ID
 	@return ScheduleAPIDeletePortScheduleRequest
+
+	Deprecated
 	*/
 	DeletePortSchedule(ctx context.Context, omadacId string, siteId string, portScheduleId string) ScheduleAPIDeletePortScheduleRequest
 
 	// DeletePortScheduleExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	DeletePortScheduleExecute(r ScheduleAPIDeletePortScheduleRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	DeleteRebootSchedule1 Delete reboot schedule
+	DeleteRebootSchedule Delete reboot schedule
 
-	Delete reboot schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33000  -  This site does not exist.
+	Delete reboot schedule<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request.<br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param id Reboot Schedule ID
-	@return ScheduleAPIDeleteRebootSchedule1Request
+	@param rebootScheduleId Reboot Schedule ID
+	@return ScheduleAPIDeleteRebootScheduleRequest
 	*/
-	DeleteRebootSchedule1(ctx context.Context, omadacId string, siteId string, id string) ScheduleAPIDeleteRebootSchedule1Request
+	DeleteRebootSchedule(ctx context.Context, omadacId string, siteId string, rebootScheduleId string) ScheduleAPIDeleteRebootScheduleRequest
 
-	// DeleteRebootSchedule1Execute executes the request
+	// DeleteRebootScheduleExecute executes the request
 	//  @return OperationResponseWithoutResult
-	DeleteRebootSchedule1Execute(r ScheduleAPIDeleteRebootSchedule1Request) (*OperationResponseWithoutResult, *http.Response, error)
+	DeleteRebootScheduleExecute(r ScheduleAPIDeleteRebootScheduleRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	DeleteUpgradeSchedule Delete upgrade schedule
 
-	Delete upgrade schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33000  -  This site does not exist.
+	Delete upgrade schedule<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request.<br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param id Upgrade Schedule ID
+	@param upgradeScheduleId Upgrade Schedule ID
 	@return ScheduleAPIDeleteUpgradeScheduleRequest
+
+	Deprecated
 	*/
-	DeleteUpgradeSchedule(ctx context.Context, omadacId string, siteId string, id string) ScheduleAPIDeleteUpgradeScheduleRequest
+	DeleteUpgradeSchedule(ctx context.Context, omadacId string, siteId string, upgradeScheduleId string) ScheduleAPIDeleteUpgradeScheduleRequest
 
 	// DeleteUpgradeScheduleExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	DeleteUpgradeScheduleExecute(r ScheduleAPIDeleteUpgradeScheduleRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	GetPoePortsList Get PoE ports list
 
-	Get PoE ports list<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get PoE ports list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return ScheduleAPIGetPoePortsListRequest
+
+	Deprecated
 	*/
 	GetPoePortsList(ctx context.Context, omadacId string, siteId string) ScheduleAPIGetPoePortsListRequest
 
 	// GetPoePortsListExecute executes the request
 	//  @return OperationResponseListPoeDeviceDetail
+	// Deprecated
 	GetPoePortsListExecute(r ScheduleAPIGetPoePortsListRequest) (*OperationResponseListPoeDeviceDetail, *http.Response, error)
 
 	/*
 	GetPoeScheduleList Get PoE schedule list
 
-	Get poe schedule list.(Pagination)<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get PoE schedule list.(Pagination).<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return ScheduleAPIGetPoeScheduleListRequest
+
+	Deprecated
 	*/
 	GetPoeScheduleList(ctx context.Context, omadacId string, siteId string) ScheduleAPIGetPoeScheduleListRequest
 
 	// GetPoeScheduleListExecute executes the request
 	//  @return OperationResponseGridVOPoeScheduleQueryOpenApiVO
+	// Deprecated
 	GetPoeScheduleListExecute(r ScheduleAPIGetPoeScheduleListRequest) (*OperationResponseGridVOPoeScheduleQueryOpenApiVO, *http.Response, error)
 
 	/*
-	GetPortScheduleList Get port schedule list
+	GetPortScheduleListV2ByVersionHeader Get port schedule list V2
 
-	Get port schedule list<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get Port Schedule list. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@return ScheduleAPIGetPortScheduleListRequest
+	@return ScheduleAPIGetPortScheduleListV2ByVersionHeaderRequest
 	*/
-	GetPortScheduleList(ctx context.Context, omadacId string, siteId string) ScheduleAPIGetPortScheduleListRequest
+	GetPortScheduleListV2ByVersionHeader(ctx context.Context, omadacId string, siteId string) ScheduleAPIGetPortScheduleListV2ByVersionHeaderRequest
 
-	// GetPortScheduleListExecute executes the request
-	//  @return OperationResponseGridVOPortScheduleQueryOpenApiVO
-	GetPortScheduleListExecute(r ScheduleAPIGetPortScheduleListRequest) (*OperationResponseGridVOPortScheduleQueryOpenApiVO, *http.Response, error)
+	// GetPortScheduleListV2ByVersionHeaderExecute executes the request
+	//  @return OperationResponseListPortOrPoeScheduleQueryOpenApiVO
+	GetPortScheduleListV2ByVersionHeaderExecute(r ScheduleAPIGetPortScheduleListV2ByVersionHeaderRequest) (*OperationResponseListPortOrPoeScheduleQueryOpenApiVO, *http.Response, error)
 
 	/*
 	GetPortSchedulePorts Get device ports list supporting port schedule
 
-	Get device ports list supporting port schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get device ports list supporting port schedule.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return ScheduleAPIGetPortSchedulePortsRequest
+
+	Deprecated
 	*/
 	GetPortSchedulePorts(ctx context.Context, omadacId string, siteId string) ScheduleAPIGetPortSchedulePortsRequest
 
 	// GetPortSchedulePortsExecute executes the request
 	//  @return OperationResponseListPortDeviceDetail
+	// Deprecated
 	GetPortSchedulePortsExecute(r ScheduleAPIGetPortSchedulePortsRequest) (*OperationResponseListPortDeviceDetail, *http.Response, error)
+
+	/*
+	GetPortSchedulePortsV2 Get PoE or port status ports list
+
+	Get PoE or Port Status ports list<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param portScheduleType Port Schedule Type. 0: poe; 1: port status
+	@return ScheduleAPIGetPortSchedulePortsV2Request
+	*/
+	GetPortSchedulePortsV2(ctx context.Context, omadacId string, siteId string, portScheduleType string) ScheduleAPIGetPortSchedulePortsV2Request
+
+	// GetPortSchedulePortsV2Execute executes the request
+	//  @return OperationResponseResponseDataVODevicePortToApplyTheSchedule
+	GetPortSchedulePortsV2Execute(r ScheduleAPIGetPortSchedulePortsV2Request) (*OperationResponseResponseDataVODevicePortToApplyTheSchedule, *http.Response, error)
 
 	/*
 	GetRebootScheduleList1 Get reboot schedule list
 
-	Get reboot schedule list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get reboot schedule list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -237,90 +278,281 @@ type ScheduleAPI interface {
 	/*
 	GetUpgradeScheduleList Get upgrade schedule list
 
-	Get upgrade schedule list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get upgrade schedule list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return ScheduleAPIGetUpgradeScheduleListRequest
+
+	Deprecated
 	*/
 	GetUpgradeScheduleList(ctx context.Context, omadacId string, siteId string) ScheduleAPIGetUpgradeScheduleListRequest
 
 	// GetUpgradeScheduleListExecute executes the request
 	//  @return OperationResponseListUpgradeScheduleQueryOpenApiVO
+	// Deprecated
 	GetUpgradeScheduleListExecute(r ScheduleAPIGetUpgradeScheduleListRequest) (*OperationResponseListUpgradeScheduleQueryOpenApiVO, *http.Response, error)
 
 	/*
 	ModifyPoeSchedule Modify PoE Schedule
 
-	Modify Poe Schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.<br/>-33603  -  Source or Destination entry does not exist.
+	Modify Poe Schedule<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request.<br/>-33006  -  This name already exists in this site.<br/>-33603  -  Source or Destination entry does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param poeScheduleId PoE Schedule ID
 	@return ScheduleAPIModifyPoeScheduleRequest
+
+	Deprecated
 	*/
 	ModifyPoeSchedule(ctx context.Context, omadacId string, siteId string, poeScheduleId string) ScheduleAPIModifyPoeScheduleRequest
 
 	// ModifyPoeScheduleExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	ModifyPoeScheduleExecute(r ScheduleAPIModifyPoeScheduleRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	ModifyPortSchedule Modify Port Schedule
 
-	Modify Port Schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33603  -  Source or Destination entry does not exist.
+	Modify Port Schedule<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33603  -  Source or Destination entry does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param portScheduleId Port Schedule ID
 	@return ScheduleAPIModifyPortScheduleRequest
+
+	Deprecated
 	*/
 	ModifyPortSchedule(ctx context.Context, omadacId string, siteId string, portScheduleId string) ScheduleAPIModifyPortScheduleRequest
 
 	// ModifyPortScheduleExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	ModifyPortScheduleExecute(r ScheduleAPIModifyPortScheduleRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	ModifyRebootSchedule1 Modify reboot schedule
+	ModifyPortScheduleV2 Modify PoE or port status schedule
 
-	Modify reboot schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.
+	Modify PoE or Port Status Schedule<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request.<br/>-33006  -  This name already exists in this site.<br/>-33603  -  Source or Destination entry does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param id Reboot Schedule ID
-	@return ScheduleAPIModifyRebootSchedule1Request
+	@param portScheduleType Port Schedule Type. 0: poe; 1: port status
+	@param portScheduleId Port Schedule ID
+	@return ScheduleAPIModifyPortScheduleV2Request
 	*/
-	ModifyRebootSchedule1(ctx context.Context, omadacId string, siteId string, id string) ScheduleAPIModifyRebootSchedule1Request
+	ModifyPortScheduleV2(ctx context.Context, omadacId string, siteId string, portScheduleType string, portScheduleId string) ScheduleAPIModifyPortScheduleV2Request
 
-	// ModifyRebootSchedule1Execute executes the request
+	// ModifyPortScheduleV2Execute executes the request
 	//  @return OperationResponseWithoutResult
-	ModifyRebootSchedule1Execute(r ScheduleAPIModifyRebootSchedule1Request) (*OperationResponseWithoutResult, *http.Response, error)
+	ModifyPortScheduleV2Execute(r ScheduleAPIModifyPortScheduleV2Request) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	ModifyRebootSchedule Modify reboot schedule
+
+	Modify reboot schedule<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request.<br/>-33006  -  This name already exists in this site.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param rebootScheduleId Reboot Schedule ID
+	@return ScheduleAPIModifyRebootScheduleRequest
+	*/
+	ModifyRebootSchedule(ctx context.Context, omadacId string, siteId string, rebootScheduleId string) ScheduleAPIModifyRebootScheduleRequest
+
+	// ModifyRebootScheduleExecute executes the request
+	//  @return OperationResponseWithoutResult
+	ModifyRebootScheduleExecute(r ScheduleAPIModifyRebootScheduleRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	ModifyUpgradeSchedule Modify upgrade schedule
 
-	Modify upgrade schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.<br/>-34547  -  Please select at least one device.<br/>-34551  -  The execution time cannot be earlier than the current system time.
+	Modify upgrade schedule<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request.<br/>-33006  -  This name already exists in this site.<br/>-34547  -  Please select at least one device.<br/>-34551  -  The execution time cannot be earlier than the current system time.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param id Upgrade Schedule ID
+	@param upgradeScheduleId Upgrade Schedule ID
 	@return ScheduleAPIModifyUpgradeScheduleRequest
+
+	Deprecated
 	*/
-	ModifyUpgradeSchedule(ctx context.Context, omadacId string, siteId string, id string) ScheduleAPIModifyUpgradeScheduleRequest
+	ModifyUpgradeSchedule(ctx context.Context, omadacId string, siteId string, upgradeScheduleId string) ScheduleAPIModifyUpgradeScheduleRequest
 
 	// ModifyUpgradeScheduleExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	ModifyUpgradeScheduleExecute(r ScheduleAPIModifyUpgradeScheduleRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	RemovePortSchedule Delete PoE or port status schedule
+
+	Delete PoE or Port Status Schedule<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request.<br/>-33000  -  This site does not exist.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param portScheduleType Port Schedule Type. 0: poe; 1: port status
+	@param portScheduleId Port Schedule ID
+	@return ScheduleAPIRemovePortScheduleRequest
+	*/
+	RemovePortSchedule(ctx context.Context, omadacId string, siteId string, portScheduleType string, portScheduleId string) ScheduleAPIRemovePortScheduleRequest
+
+	// RemovePortScheduleExecute executes the request
+	//  @return OperationResponseWithoutResult
+	RemovePortScheduleExecute(r ScheduleAPIRemovePortScheduleRequest) (*OperationResponseWithoutResult, *http.Response, error)
 }
 
 // ScheduleAPIService ScheduleAPI service
 type ScheduleAPIService service
+
+type ScheduleAPIAddPortScheduleByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService ScheduleAPI
+	omadacId string
+	siteId string
+	apiVersion *string
+	portOrPoeScheduleOpenApiVO *PortOrPoeScheduleOpenApiVO
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r ScheduleAPIAddPortScheduleByVersionHeaderRequest) ApiVersion(apiVersion string) ScheduleAPIAddPortScheduleByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r ScheduleAPIAddPortScheduleByVersionHeaderRequest) PortOrPoeScheduleOpenApiVO(portOrPoeScheduleOpenApiVO PortOrPoeScheduleOpenApiVO) ScheduleAPIAddPortScheduleByVersionHeaderRequest {
+	r.portOrPoeScheduleOpenApiVO = &portOrPoeScheduleOpenApiVO
+	return r
+}
+
+func (r ScheduleAPIAddPortScheduleByVersionHeaderRequest) Execute() (*OperationResponseResponseIdVO, *http.Response, error) {
+	return r.ApiService.AddPortScheduleByVersionHeaderExecute(r)
+}
+
+/*
+AddPortScheduleByVersionHeader Create new PoE or port status schedule V2
+
+Create new PoE or Port Status Schedule. The request must carry the api-version header set to v2. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request.<br/>-33000  -  This site does not exist.<br/>-33006  -  This name already exists in this site.<br/>-33603  -  Source or Destination entry does not exist.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return ScheduleAPIAddPortScheduleByVersionHeaderRequest
+*/
+func (a *ScheduleAPIService) AddPortScheduleByVersionHeader(ctx context.Context, omadacId string, siteId string) ScheduleAPIAddPortScheduleByVersionHeaderRequest {
+	return ScheduleAPIAddPortScheduleByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseResponseIdVO
+func (a *ScheduleAPIService) AddPortScheduleByVersionHeaderExecute(r ScheduleAPIAddPortScheduleByVersionHeaderRequest) (*OperationResponseResponseIdVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseResponseIdVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ScheduleAPIService.AddPortScheduleByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/port-schedules"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+	if r.portOrPoeScheduleOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("portOrPoeScheduleOpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	// body params
+	localVarPostBody = r.portOrPoeScheduleOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
 
 type ScheduleAPICreatePoeScheduleRequest struct {
 	ctx context.Context
@@ -342,12 +574,14 @@ func (r ScheduleAPICreatePoeScheduleRequest) Execute() (*OperationResponseWithou
 /*
 CreatePoeSchedule Create new PoE Schedule
 
-Create new Poe Schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33000  -  This site does not exist.<br/>-33006  -  This name already exists in this site.<br/>-33603  -  Source or Destination entry does not exist.
+Create new Poe Schedule<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request.<br/>-33000  -  This site does not exist.<br/>-33006  -  This name already exists in this site.<br/>-33603  -  Source or Destination entry does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return ScheduleAPICreatePoeScheduleRequest
+
+Deprecated
 */
 func (a *ScheduleAPIService) CreatePoeSchedule(ctx context.Context, omadacId string, siteId string) ScheduleAPICreatePoeScheduleRequest {
 	return ScheduleAPICreatePoeScheduleRequest{
@@ -360,6 +594,7 @@ func (a *ScheduleAPIService) CreatePoeSchedule(ctx context.Context, omadacId str
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *ScheduleAPIService) CreatePoeScheduleExecute(r ScheduleAPICreatePoeScheduleRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -454,138 +689,6 @@ func (a *ScheduleAPIService) CreatePoeScheduleExecute(r ScheduleAPICreatePoeSche
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ScheduleAPICreatePortScheduleRequest struct {
-	ctx context.Context
-	ApiService ScheduleAPI
-	omadacId string
-	siteId string
-	portScheduleOpenApiVO *PortScheduleOpenApiVO
-}
-
-func (r ScheduleAPICreatePortScheduleRequest) PortScheduleOpenApiVO(portScheduleOpenApiVO PortScheduleOpenApiVO) ScheduleAPICreatePortScheduleRequest {
-	r.portScheduleOpenApiVO = &portScheduleOpenApiVO
-	return r
-}
-
-func (r ScheduleAPICreatePortScheduleRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.CreatePortScheduleExecute(r)
-}
-
-/*
-CreatePortSchedule Create new Port Schedule
-
-Create new Port Schedule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.<br/>-33006  -  This name already exists in this site.<br/>-33603  -  Source or Destination entry does not exist.<br/>-34554  -  The number of Port schedules has reached the limit.
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param omadacId Omada ID
- @param siteId Site ID
- @return ScheduleAPICreatePortScheduleRequest
-*/
-func (a *ScheduleAPIService) CreatePortSchedule(ctx context.Context, omadacId string, siteId string) ScheduleAPICreatePortScheduleRequest {
-	return ScheduleAPICreatePortScheduleRequest{
-		ApiService: a,
-		ctx: ctx,
-		omadacId: omadacId,
-		siteId: siteId,
-	}
-}
-
-// Execute executes the request
-//  @return OperationResponseWithoutResult
-func (a *ScheduleAPIService) CreatePortScheduleExecute(r ScheduleAPICreatePortScheduleRequest) (*OperationResponseWithoutResult, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OperationResponseWithoutResult
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ScheduleAPIService.CreatePortSchedule")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/port-schedules"
-	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.portScheduleOpenApiVO == nil {
-		return localVarReturnValue, nil, reportError("portScheduleOpenApiVO is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.portScheduleOpenApiVO
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
 type ScheduleAPICreateRebootSchedule1Request struct {
 	ctx context.Context
 	ApiService ScheduleAPI
@@ -606,7 +709,7 @@ func (r ScheduleAPICreateRebootSchedule1Request) Execute() (*OperationResponseWi
 /*
 CreateRebootSchedule1 Create new reboot schedule
 
-Create new reboot schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.<br/>-34501  -  The number of RebootSchedules has reached the limit.
+Create new reboot schedule. This interface is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request.<br/>-33006  -  This name already exists in this site.<br/>-34501  -  The number of RebootSchedules has reached the limit.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -738,12 +841,14 @@ func (r ScheduleAPICreateUpgradeScheduleRequest) Execute() (*OperationResponseWi
 /*
 CreateUpgradeSchedule Create new upgrade schedule
 
-Create new upgrade schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.<br/>-34547  -  Please select at least one device.<br/>-34550  -  The number of upgrade schedules has reached the limit.<br/>-34551  -  The execution time cannot be earlier than the current system time.
+Create new upgrade schedule. This interface is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request.<br/>-33006  -  This name already exists in this site.<br/>-34547  -  Please select at least one device.<br/>-34550  -  The number of update schedules has reached the limit.<br/>-34551  -  The execution time cannot be earlier than the current system time.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return ScheduleAPICreateUpgradeScheduleRequest
+
+Deprecated
 */
 func (a *ScheduleAPIService) CreateUpgradeSchedule(ctx context.Context, omadacId string, siteId string) ScheduleAPICreateUpgradeScheduleRequest {
 	return ScheduleAPICreateUpgradeScheduleRequest{
@@ -756,6 +861,7 @@ func (a *ScheduleAPIService) CreateUpgradeSchedule(ctx context.Context, omadacId
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *ScheduleAPIService) CreateUpgradeScheduleExecute(r ScheduleAPICreateUpgradeScheduleRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -865,13 +971,15 @@ func (r ScheduleAPIDeletePoeScheduleRequest) Execute() (*OperationResponseWithou
 /*
 DeletePoeSchedule Delete PoE Schedule
 
-Delete Poe Schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33000  -  This site does not exist.
+Delete Poe Schedule<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request.<br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param poeScheduleId PoE Schedule ID
  @return ScheduleAPIDeletePoeScheduleRequest
+
+Deprecated
 */
 func (a *ScheduleAPIService) DeletePoeSchedule(ctx context.Context, omadacId string, siteId string, poeScheduleId string) ScheduleAPIDeletePoeScheduleRequest {
 	return ScheduleAPIDeletePoeScheduleRequest{
@@ -885,6 +993,7 @@ func (a *ScheduleAPIService) DeletePoeSchedule(ctx context.Context, omadacId str
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *ScheduleAPIService) DeletePoeScheduleExecute(r ScheduleAPIDeletePoeScheduleRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
@@ -990,13 +1099,15 @@ func (r ScheduleAPIDeletePortScheduleRequest) Execute() (*OperationResponseWitho
 /*
 DeletePortSchedule Delete Port Schedule
 
-Delete Port Schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+Delete Port Schedule<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param portScheduleId Port Schedule ID
  @return ScheduleAPIDeletePortScheduleRequest
+
+Deprecated
 */
 func (a *ScheduleAPIService) DeletePortSchedule(ctx context.Context, omadacId string, siteId string, portScheduleId string) ScheduleAPIDeletePortScheduleRequest {
 	return ScheduleAPIDeletePortScheduleRequest{
@@ -1010,6 +1121,7 @@ func (a *ScheduleAPIService) DeletePortSchedule(ctx context.Context, omadacId st
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *ScheduleAPIService) DeletePortScheduleExecute(r ScheduleAPIDeletePortScheduleRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
@@ -1100,42 +1212,42 @@ func (a *ScheduleAPIService) DeletePortScheduleExecute(r ScheduleAPIDeletePortSc
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ScheduleAPIDeleteRebootSchedule1Request struct {
+type ScheduleAPIDeleteRebootScheduleRequest struct {
 	ctx context.Context
 	ApiService ScheduleAPI
 	omadacId string
 	siteId string
-	id string
+	rebootScheduleId string
 }
 
-func (r ScheduleAPIDeleteRebootSchedule1Request) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.DeleteRebootSchedule1Execute(r)
+func (r ScheduleAPIDeleteRebootScheduleRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.DeleteRebootScheduleExecute(r)
 }
 
 /*
-DeleteRebootSchedule1 Delete reboot schedule
+DeleteRebootSchedule Delete reboot schedule
 
-Delete reboot schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33000  -  This site does not exist.
+Delete reboot schedule<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request.<br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param id Reboot Schedule ID
- @return ScheduleAPIDeleteRebootSchedule1Request
+ @param rebootScheduleId Reboot Schedule ID
+ @return ScheduleAPIDeleteRebootScheduleRequest
 */
-func (a *ScheduleAPIService) DeleteRebootSchedule1(ctx context.Context, omadacId string, siteId string, id string) ScheduleAPIDeleteRebootSchedule1Request {
-	return ScheduleAPIDeleteRebootSchedule1Request{
+func (a *ScheduleAPIService) DeleteRebootSchedule(ctx context.Context, omadacId string, siteId string, rebootScheduleId string) ScheduleAPIDeleteRebootScheduleRequest {
+	return ScheduleAPIDeleteRebootScheduleRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
 		siteId: siteId,
-		id: id,
+		rebootScheduleId: rebootScheduleId,
 	}
 }
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
-func (a *ScheduleAPIService) DeleteRebootSchedule1Execute(r ScheduleAPIDeleteRebootSchedule1Request) (*OperationResponseWithoutResult, *http.Response, error) {
+func (a *ScheduleAPIService) DeleteRebootScheduleExecute(r ScheduleAPIDeleteRebootScheduleRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
 		localVarPostBody     interface{}
@@ -1143,15 +1255,15 @@ func (a *ScheduleAPIService) DeleteRebootSchedule1Execute(r ScheduleAPIDeleteReb
 		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ScheduleAPIService.DeleteRebootSchedule1")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ScheduleAPIService.DeleteRebootSchedule")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/reboot-schedules/{id}"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/reboot-schedules/{rebootScheduleId}"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"rebootScheduleId"+"}", url.PathEscape(parameterValueToString(r.rebootScheduleId, "rebootScheduleId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -1230,7 +1342,7 @@ type ScheduleAPIDeleteUpgradeScheduleRequest struct {
 	ApiService ScheduleAPI
 	omadacId string
 	siteId string
-	id string
+	upgradeScheduleId string
 }
 
 func (r ScheduleAPIDeleteUpgradeScheduleRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
@@ -1240,26 +1352,29 @@ func (r ScheduleAPIDeleteUpgradeScheduleRequest) Execute() (*OperationResponseWi
 /*
 DeleteUpgradeSchedule Delete upgrade schedule
 
-Delete upgrade schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33000  -  This site does not exist.
+Delete upgrade schedule<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request.<br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param id Upgrade Schedule ID
+ @param upgradeScheduleId Upgrade Schedule ID
  @return ScheduleAPIDeleteUpgradeScheduleRequest
+
+Deprecated
 */
-func (a *ScheduleAPIService) DeleteUpgradeSchedule(ctx context.Context, omadacId string, siteId string, id string) ScheduleAPIDeleteUpgradeScheduleRequest {
+func (a *ScheduleAPIService) DeleteUpgradeSchedule(ctx context.Context, omadacId string, siteId string, upgradeScheduleId string) ScheduleAPIDeleteUpgradeScheduleRequest {
 	return ScheduleAPIDeleteUpgradeScheduleRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
 		siteId: siteId,
-		id: id,
+		upgradeScheduleId: upgradeScheduleId,
 	}
 }
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *ScheduleAPIService) DeleteUpgradeScheduleExecute(r ScheduleAPIDeleteUpgradeScheduleRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
@@ -1273,10 +1388,10 @@ func (a *ScheduleAPIService) DeleteUpgradeScheduleExecute(r ScheduleAPIDeleteUpg
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/upgrade-schedules/{id}"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/upgrade-schedules/{upgradeScheduleId}"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"upgradeScheduleId"+"}", url.PathEscape(parameterValueToString(r.upgradeScheduleId, "upgradeScheduleId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -1364,12 +1479,14 @@ func (r ScheduleAPIGetPoePortsListRequest) Execute() (*OperationResponseListPoeD
 /*
 GetPoePortsList Get PoE ports list
 
-Get PoE ports list<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get PoE ports list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return ScheduleAPIGetPoePortsListRequest
+
+Deprecated
 */
 func (a *ScheduleAPIService) GetPoePortsList(ctx context.Context, omadacId string, siteId string) ScheduleAPIGetPoePortsListRequest {
 	return ScheduleAPIGetPoePortsListRequest{
@@ -1382,6 +1499,7 @@ func (a *ScheduleAPIService) GetPoePortsList(ctx context.Context, omadacId strin
 
 // Execute executes the request
 //  @return OperationResponseListPoeDeviceDetail
+// Deprecated
 func (a *ScheduleAPIService) GetPoePortsListExecute(r ScheduleAPIGetPoePortsListRequest) (*OperationResponseListPoeDeviceDetail, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -1474,19 +1592,19 @@ func (a *ScheduleAPIService) GetPoePortsListExecute(r ScheduleAPIGetPoePortsList
 type ScheduleAPIGetPoeScheduleListRequest struct {
 	ctx context.Context
 	ApiService ScheduleAPI
-	page *int32
-	pageSize *int32
 	omadacId string
 	siteId string
+	page *int32
+	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r ScheduleAPIGetPoeScheduleListRequest) Page(page int32) ScheduleAPIGetPoeScheduleListRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
 func (r ScheduleAPIGetPoeScheduleListRequest) PageSize(pageSize int32) ScheduleAPIGetPoeScheduleListRequest {
 	r.pageSize = &pageSize
 	return r
@@ -1499,12 +1617,14 @@ func (r ScheduleAPIGetPoeScheduleListRequest) Execute() (*OperationResponseGridV
 /*
 GetPoeScheduleList Get PoE schedule list
 
-Get poe schedule list.(Pagination)<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get PoE schedule list.(Pagination).<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return ScheduleAPIGetPoeScheduleListRequest
+
+Deprecated
 */
 func (a *ScheduleAPIService) GetPoeScheduleList(ctx context.Context, omadacId string, siteId string) ScheduleAPIGetPoeScheduleListRequest {
 	return ScheduleAPIGetPoeScheduleListRequest{
@@ -1517,6 +1637,7 @@ func (a *ScheduleAPIService) GetPoeScheduleList(ctx context.Context, omadacId st
 
 // Execute executes the request
 //  @return OperationResponseGridVOPoeScheduleQueryOpenApiVO
+// Deprecated
 func (a *ScheduleAPIService) GetPoeScheduleListExecute(r ScheduleAPIGetPoeScheduleListRequest) (*OperationResponseGridVOPoeScheduleQueryOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -1537,15 +1658,21 @@ func (a *ScheduleAPIService) GetPoeScheduleListExecute(r ScheduleAPIGetPoeSchedu
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -1614,43 +1741,36 @@ func (a *ScheduleAPIService) GetPoeScheduleListExecute(r ScheduleAPIGetPoeSchedu
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ScheduleAPIGetPortScheduleListRequest struct {
+type ScheduleAPIGetPortScheduleListV2ByVersionHeaderRequest struct {
 	ctx context.Context
 	ApiService ScheduleAPI
-	page *int32
-	pageSize *int32
 	omadacId string
 	siteId string
+	apiVersion *string
 }
 
-// Start page number. Start from 1.
-func (r ScheduleAPIGetPortScheduleListRequest) Page(page int32) ScheduleAPIGetPortScheduleListRequest {
-	r.page = &page
+// API version. Must be set to v2 for this endpoint.
+func (r ScheduleAPIGetPortScheduleListV2ByVersionHeaderRequest) ApiVersion(apiVersion string) ScheduleAPIGetPortScheduleListV2ByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
-func (r ScheduleAPIGetPortScheduleListRequest) PageSize(pageSize int32) ScheduleAPIGetPortScheduleListRequest {
-	r.pageSize = &pageSize
-	return r
-}
-
-func (r ScheduleAPIGetPortScheduleListRequest) Execute() (*OperationResponseGridVOPortScheduleQueryOpenApiVO, *http.Response, error) {
-	return r.ApiService.GetPortScheduleListExecute(r)
+func (r ScheduleAPIGetPortScheduleListV2ByVersionHeaderRequest) Execute() (*OperationResponseListPortOrPoeScheduleQueryOpenApiVO, *http.Response, error) {
+	return r.ApiService.GetPortScheduleListV2ByVersionHeaderExecute(r)
 }
 
 /*
-GetPortScheduleList Get port schedule list
+GetPortScheduleListV2ByVersionHeader Get port schedule list V2
 
-Get port schedule list<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get Port Schedule list. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @return ScheduleAPIGetPortScheduleListRequest
+ @return ScheduleAPIGetPortScheduleListV2ByVersionHeaderRequest
 */
-func (a *ScheduleAPIService) GetPortScheduleList(ctx context.Context, omadacId string, siteId string) ScheduleAPIGetPortScheduleListRequest {
-	return ScheduleAPIGetPortScheduleListRequest{
+func (a *ScheduleAPIService) GetPortScheduleListV2ByVersionHeader(ctx context.Context, omadacId string, siteId string) ScheduleAPIGetPortScheduleListV2ByVersionHeaderRequest {
+	return ScheduleAPIGetPortScheduleListV2ByVersionHeaderRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -1659,16 +1779,16 @@ func (a *ScheduleAPIService) GetPortScheduleList(ctx context.Context, omadacId s
 }
 
 // Execute executes the request
-//  @return OperationResponseGridVOPortScheduleQueryOpenApiVO
-func (a *ScheduleAPIService) GetPortScheduleListExecute(r ScheduleAPIGetPortScheduleListRequest) (*OperationResponseGridVOPortScheduleQueryOpenApiVO, *http.Response, error) {
+//  @return OperationResponseListPortOrPoeScheduleQueryOpenApiVO
+func (a *ScheduleAPIService) GetPortScheduleListV2ByVersionHeaderExecute(r ScheduleAPIGetPortScheduleListV2ByVersionHeaderRequest) (*OperationResponseListPortOrPoeScheduleQueryOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponseGridVOPortScheduleQueryOpenApiVO
+		localVarReturnValue  *OperationResponseListPortOrPoeScheduleQueryOpenApiVO
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ScheduleAPIService.GetPortScheduleList")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ScheduleAPIService.GetPortScheduleListV2ByVersionHeader")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -1680,15 +1800,10 @@ func (a *ScheduleAPIService) GetPortScheduleListExecute(r ScheduleAPIGetPortSche
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
 	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -1706,6 +1821,7 @@ func (a *ScheduleAPIService) GetPortScheduleListExecute(r ScheduleAPIGetPortSche
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -1771,12 +1887,14 @@ func (r ScheduleAPIGetPortSchedulePortsRequest) Execute() (*OperationResponseLis
 /*
 GetPortSchedulePorts Get device ports list supporting port schedule
 
-Get device ports list supporting port schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get device ports list supporting port schedule.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return ScheduleAPIGetPortSchedulePortsRequest
+
+Deprecated
 */
 func (a *ScheduleAPIService) GetPortSchedulePorts(ctx context.Context, omadacId string, siteId string) ScheduleAPIGetPortSchedulePortsRequest {
 	return ScheduleAPIGetPortSchedulePortsRequest{
@@ -1789,6 +1907,7 @@ func (a *ScheduleAPIService) GetPortSchedulePorts(ctx context.Context, omadacId 
 
 // Execute executes the request
 //  @return OperationResponseListPortDeviceDetail
+// Deprecated
 func (a *ScheduleAPIService) GetPortSchedulePortsExecute(r ScheduleAPIGetPortSchedulePortsRequest) (*OperationResponseListPortDeviceDetail, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -1878,6 +1997,131 @@ func (a *ScheduleAPIService) GetPortSchedulePortsExecute(r ScheduleAPIGetPortSch
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ScheduleAPIGetPortSchedulePortsV2Request struct {
+	ctx context.Context
+	ApiService ScheduleAPI
+	omadacId string
+	siteId string
+	portScheduleType string
+}
+
+func (r ScheduleAPIGetPortSchedulePortsV2Request) Execute() (*OperationResponseResponseDataVODevicePortToApplyTheSchedule, *http.Response, error) {
+	return r.ApiService.GetPortSchedulePortsV2Execute(r)
+}
+
+/*
+GetPortSchedulePortsV2 Get PoE or port status ports list
+
+Get PoE or Port Status ports list<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param portScheduleType Port Schedule Type. 0: poe; 1: port status
+ @return ScheduleAPIGetPortSchedulePortsV2Request
+*/
+func (a *ScheduleAPIService) GetPortSchedulePortsV2(ctx context.Context, omadacId string, siteId string, portScheduleType string) ScheduleAPIGetPortSchedulePortsV2Request {
+	return ScheduleAPIGetPortSchedulePortsV2Request{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		portScheduleType: portScheduleType,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseResponseDataVODevicePortToApplyTheSchedule
+func (a *ScheduleAPIService) GetPortSchedulePortsV2Execute(r ScheduleAPIGetPortSchedulePortsV2Request) (*OperationResponseResponseDataVODevicePortToApplyTheSchedule, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseResponseDataVODevicePortToApplyTheSchedule
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ScheduleAPIService.GetPortSchedulePortsV2")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/port-schedules/type/{portScheduleType}/ports"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"portScheduleType"+"}", url.PathEscape(parameterValueToString(r.portScheduleType, "portScheduleType")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ScheduleAPIGetRebootScheduleList1Request struct {
 	ctx context.Context
 	ApiService ScheduleAPI
@@ -1892,7 +2136,7 @@ func (r ScheduleAPIGetRebootScheduleList1Request) Execute() (*OperationResponseL
 /*
 GetRebootScheduleList1 Get reboot schedule list
 
-Get reboot schedule list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get reboot schedule list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2013,12 +2257,14 @@ func (r ScheduleAPIGetUpgradeScheduleListRequest) Execute() (*OperationResponseL
 /*
 GetUpgradeScheduleList Get upgrade schedule list
 
-Get upgrade schedule list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get upgrade schedule list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return ScheduleAPIGetUpgradeScheduleListRequest
+
+Deprecated
 */
 func (a *ScheduleAPIService) GetUpgradeScheduleList(ctx context.Context, omadacId string, siteId string) ScheduleAPIGetUpgradeScheduleListRequest {
 	return ScheduleAPIGetUpgradeScheduleListRequest{
@@ -2031,6 +2277,7 @@ func (a *ScheduleAPIService) GetUpgradeScheduleList(ctx context.Context, omadacI
 
 // Execute executes the request
 //  @return OperationResponseListUpgradeScheduleQueryOpenApiVO
+// Deprecated
 func (a *ScheduleAPIService) GetUpgradeScheduleListExecute(r ScheduleAPIGetUpgradeScheduleListRequest) (*OperationResponseListUpgradeScheduleQueryOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -2141,13 +2388,15 @@ func (r ScheduleAPIModifyPoeScheduleRequest) Execute() (*OperationResponseWithou
 /*
 ModifyPoeSchedule Modify PoE Schedule
 
-Modify Poe Schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.<br/>-33603  -  Source or Destination entry does not exist.
+Modify Poe Schedule<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request.<br/>-33006  -  This name already exists in this site.<br/>-33603  -  Source or Destination entry does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param poeScheduleId PoE Schedule ID
  @return ScheduleAPIModifyPoeScheduleRequest
+
+Deprecated
 */
 func (a *ScheduleAPIService) ModifyPoeSchedule(ctx context.Context, omadacId string, siteId string, poeScheduleId string) ScheduleAPIModifyPoeScheduleRequest {
 	return ScheduleAPIModifyPoeScheduleRequest{
@@ -2161,6 +2410,7 @@ func (a *ScheduleAPIService) ModifyPoeSchedule(ctx context.Context, omadacId str
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *ScheduleAPIService) ModifyPoeScheduleExecute(r ScheduleAPIModifyPoeScheduleRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
@@ -2277,13 +2527,15 @@ func (r ScheduleAPIModifyPortScheduleRequest) Execute() (*OperationResponseWitho
 /*
 ModifyPortSchedule Modify Port Schedule
 
-Modify Port Schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33603  -  Source or Destination entry does not exist.
+Modify Port Schedule<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33603  -  Source or Destination entry does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param portScheduleId Port Schedule ID
  @return ScheduleAPIModifyPortScheduleRequest
+
+Deprecated
 */
 func (a *ScheduleAPIService) ModifyPortSchedule(ctx context.Context, omadacId string, siteId string, portScheduleId string) ScheduleAPIModifyPortScheduleRequest {
 	return ScheduleAPIModifyPortScheduleRequest{
@@ -2297,6 +2549,7 @@ func (a *ScheduleAPIService) ModifyPortSchedule(ctx context.Context, omadacId st
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *ScheduleAPIService) ModifyPortScheduleExecute(r ScheduleAPIModifyPortScheduleRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
@@ -2392,48 +2645,51 @@ func (a *ScheduleAPIService) ModifyPortScheduleExecute(r ScheduleAPIModifyPortSc
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ScheduleAPIModifyRebootSchedule1Request struct {
+type ScheduleAPIModifyPortScheduleV2Request struct {
 	ctx context.Context
 	ApiService ScheduleAPI
 	omadacId string
 	siteId string
-	id string
-	rebootScheduleOpenApiVO *RebootScheduleOpenApiVO
+	portScheduleType string
+	portScheduleId string
+	portOrPoeScheduleOpenApiVO *PortOrPoeScheduleOpenApiVO
 }
 
-func (r ScheduleAPIModifyRebootSchedule1Request) RebootScheduleOpenApiVO(rebootScheduleOpenApiVO RebootScheduleOpenApiVO) ScheduleAPIModifyRebootSchedule1Request {
-	r.rebootScheduleOpenApiVO = &rebootScheduleOpenApiVO
+func (r ScheduleAPIModifyPortScheduleV2Request) PortOrPoeScheduleOpenApiVO(portOrPoeScheduleOpenApiVO PortOrPoeScheduleOpenApiVO) ScheduleAPIModifyPortScheduleV2Request {
+	r.portOrPoeScheduleOpenApiVO = &portOrPoeScheduleOpenApiVO
 	return r
 }
 
-func (r ScheduleAPIModifyRebootSchedule1Request) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.ModifyRebootSchedule1Execute(r)
+func (r ScheduleAPIModifyPortScheduleV2Request) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.ModifyPortScheduleV2Execute(r)
 }
 
 /*
-ModifyRebootSchedule1 Modify reboot schedule
+ModifyPortScheduleV2 Modify PoE or port status schedule
 
-Modify reboot schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.
+Modify PoE or Port Status Schedule<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request.<br/>-33006  -  This name already exists in this site.<br/>-33603  -  Source or Destination entry does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param id Reboot Schedule ID
- @return ScheduleAPIModifyRebootSchedule1Request
+ @param portScheduleType Port Schedule Type. 0: poe; 1: port status
+ @param portScheduleId Port Schedule ID
+ @return ScheduleAPIModifyPortScheduleV2Request
 */
-func (a *ScheduleAPIService) ModifyRebootSchedule1(ctx context.Context, omadacId string, siteId string, id string) ScheduleAPIModifyRebootSchedule1Request {
-	return ScheduleAPIModifyRebootSchedule1Request{
+func (a *ScheduleAPIService) ModifyPortScheduleV2(ctx context.Context, omadacId string, siteId string, portScheduleType string, portScheduleId string) ScheduleAPIModifyPortScheduleV2Request {
+	return ScheduleAPIModifyPortScheduleV2Request{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
 		siteId: siteId,
-		id: id,
+		portScheduleType: portScheduleType,
+		portScheduleId: portScheduleId,
 	}
 }
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
-func (a *ScheduleAPIService) ModifyRebootSchedule1Execute(r ScheduleAPIModifyRebootSchedule1Request) (*OperationResponseWithoutResult, *http.Response, error) {
+func (a *ScheduleAPIService) ModifyPortScheduleV2Execute(r ScheduleAPIModifyPortScheduleV2Request) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
 		localVarPostBody     interface{}
@@ -2441,15 +2697,152 @@ func (a *ScheduleAPIService) ModifyRebootSchedule1Execute(r ScheduleAPIModifyReb
 		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ScheduleAPIService.ModifyRebootSchedule1")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ScheduleAPIService.ModifyPortScheduleV2")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/reboot-schedules/{id}"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/port-schedules/type/{portScheduleType}/{portScheduleId}"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"portScheduleType"+"}", url.PathEscape(parameterValueToString(r.portScheduleType, "portScheduleType")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"portScheduleId"+"}", url.PathEscape(parameterValueToString(r.portScheduleId, "portScheduleId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.portOrPoeScheduleOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("portOrPoeScheduleOpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.portOrPoeScheduleOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ScheduleAPIModifyRebootScheduleRequest struct {
+	ctx context.Context
+	ApiService ScheduleAPI
+	omadacId string
+	siteId string
+	rebootScheduleId string
+	rebootScheduleOpenApiVO *RebootScheduleOpenApiVO
+}
+
+func (r ScheduleAPIModifyRebootScheduleRequest) RebootScheduleOpenApiVO(rebootScheduleOpenApiVO RebootScheduleOpenApiVO) ScheduleAPIModifyRebootScheduleRequest {
+	r.rebootScheduleOpenApiVO = &rebootScheduleOpenApiVO
+	return r
+}
+
+func (r ScheduleAPIModifyRebootScheduleRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.ModifyRebootScheduleExecute(r)
+}
+
+/*
+ModifyRebootSchedule Modify reboot schedule
+
+Modify reboot schedule<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request.<br/>-33006  -  This name already exists in this site.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param rebootScheduleId Reboot Schedule ID
+ @return ScheduleAPIModifyRebootScheduleRequest
+*/
+func (a *ScheduleAPIService) ModifyRebootSchedule(ctx context.Context, omadacId string, siteId string, rebootScheduleId string) ScheduleAPIModifyRebootScheduleRequest {
+	return ScheduleAPIModifyRebootScheduleRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		rebootScheduleId: rebootScheduleId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *ScheduleAPIService) ModifyRebootScheduleExecute(r ScheduleAPIModifyRebootScheduleRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPut
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ScheduleAPIService.ModifyRebootSchedule")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/reboot-schedules/{rebootScheduleId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"rebootScheduleId"+"}", url.PathEscape(parameterValueToString(r.rebootScheduleId, "rebootScheduleId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -2533,7 +2926,7 @@ type ScheduleAPIModifyUpgradeScheduleRequest struct {
 	ApiService ScheduleAPI
 	omadacId string
 	siteId string
-	id string
+	upgradeScheduleId string
 	upgradeScheduleOpenApiVO *UpgradeScheduleOpenApiVO
 }
 
@@ -2549,26 +2942,29 @@ func (r ScheduleAPIModifyUpgradeScheduleRequest) Execute() (*OperationResponseWi
 /*
 ModifyUpgradeSchedule Modify upgrade schedule
 
-Modify upgrade schedule<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request type.<br/>-33006  -  This name already exists in this site.<br/>-34547  -  Please select at least one device.<br/>-34551  -  The execution time cannot be earlier than the current system time.
+Modify upgrade schedule<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request.<br/>-33006  -  This name already exists in this site.<br/>-34547  -  Please select at least one device.<br/>-34551  -  The execution time cannot be earlier than the current system time.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param id Upgrade Schedule ID
+ @param upgradeScheduleId Upgrade Schedule ID
  @return ScheduleAPIModifyUpgradeScheduleRequest
+
+Deprecated
 */
-func (a *ScheduleAPIService) ModifyUpgradeSchedule(ctx context.Context, omadacId string, siteId string, id string) ScheduleAPIModifyUpgradeScheduleRequest {
+func (a *ScheduleAPIService) ModifyUpgradeSchedule(ctx context.Context, omadacId string, siteId string, upgradeScheduleId string) ScheduleAPIModifyUpgradeScheduleRequest {
 	return ScheduleAPIModifyUpgradeScheduleRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
 		siteId: siteId,
-		id: id,
+		upgradeScheduleId: upgradeScheduleId,
 	}
 }
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *ScheduleAPIService) ModifyUpgradeScheduleExecute(r ScheduleAPIModifyUpgradeScheduleRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
@@ -2582,10 +2978,10 @@ func (a *ScheduleAPIService) ModifyUpgradeScheduleExecute(r ScheduleAPIModifyUpg
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/upgrade-schedules/{id}"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/upgrade-schedules/{upgradeScheduleId}"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"upgradeScheduleId"+"}", url.PathEscape(parameterValueToString(r.upgradeScheduleId, "upgradeScheduleId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -2613,6 +3009,135 @@ func (a *ScheduleAPIService) ModifyUpgradeScheduleExecute(r ScheduleAPIModifyUpg
 	}
 	// body params
 	localVarPostBody = r.upgradeScheduleOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ScheduleAPIRemovePortScheduleRequest struct {
+	ctx context.Context
+	ApiService ScheduleAPI
+	omadacId string
+	siteId string
+	portScheduleType string
+	portScheduleId string
+}
+
+func (r ScheduleAPIRemovePortScheduleRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.RemovePortScheduleExecute(r)
+}
+
+/*
+RemovePortSchedule Delete PoE or port status schedule
+
+Delete PoE or Port Status Schedule<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request.<br/>-33000  -  This site does not exist.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param portScheduleType Port Schedule Type. 0: poe; 1: port status
+ @param portScheduleId Port Schedule ID
+ @return ScheduleAPIRemovePortScheduleRequest
+*/
+func (a *ScheduleAPIService) RemovePortSchedule(ctx context.Context, omadacId string, siteId string, portScheduleType string, portScheduleId string) ScheduleAPIRemovePortScheduleRequest {
+	return ScheduleAPIRemovePortScheduleRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		portScheduleType: portScheduleType,
+		portScheduleId: portScheduleId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *ScheduleAPIService) RemovePortScheduleExecute(r ScheduleAPIRemovePortScheduleRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodDelete
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ScheduleAPIService.RemovePortSchedule")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/port-schedules/type/{portScheduleType}/{portScheduleId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"portScheduleType"+"}", url.PathEscape(parameterValueToString(r.portScheduleType, "portScheduleType")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"portScheduleId"+"}", url.PathEscape(parameterValueToString(r.portScheduleId, "portScheduleId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {

@@ -5,12 +5,15 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ArpTableSupport** | Pointer to **bool** | Arp Table Support | [optional] 
+**BpduGuardTimerSupport** | Pointer to **bool** | Whether the device supports BPDU guard timer | [optional] 
 **CableTestSupport** | Pointer to **bool** | Cable Test Support | [optional] 
 **CliSupport** | Pointer to **bool** | CLI Support | [optional] 
 **CustomDhcpOptionSupport** | Pointer to **bool** | Custom DHCP Option Support | [optional] 
 **DdmSupport** | Pointer to **bool** | DDM Support | [optional] 
 **DhcpL2RelaySupport** | Pointer to **bool** | Dhcp L2 Relay Support | [optional] 
 **DhcpManualBindNum** | Pointer to **int32** | DHCP Manual Bind Num | [optional] 
+**DhcpPresetOptions** | Pointer to [**[]DhcpOptionAppVO**](DhcpOptionAppVO.md) | The preset DHCP options available for the Switch. | [optional] 
+**DhcpRangePoolSize** | Pointer to **int32** | Maximum number of DHCP ranges per VLAN interface | [optional] 
 **DhcpRangeSupport** | Pointer to **bool** | Whether the device supports DHCP server address pool | [optional] 
 **DhcpRelayIfNum** | Pointer to **int32** | DHCP Relay Interface Num | [optional] 
 **DhcpReservationSupport** | Pointer to **bool** | Whether the device supports DHCP reservation | [optional] 
@@ -19,6 +22,7 @@ Name | Type | Description | Notes
 **DomainPingSupport** | Pointer to **bool** | Domain Ping Support | [optional] 
 **DomainTraceRouteSupport** | Pointer to **bool** | Domain Trace Route Support | [optional] 
 **EeeSupport** | Pointer to **bool** | eee Support | [optional] 
+**ErpsSupport** | Pointer to **bool** | ERPS Support | [optional] 
 **EsQosSupport** | Pointer to **bool** | Agile Series Switch QoS Support | [optional] 
 **EsStpExtendSupport** | Pointer to **bool** | ES STP Extend Support | [optional] 
 **FecSupport** | Pointer to **bool** | FEC Support | [optional] 
@@ -30,15 +34,21 @@ Name | Type | Description | Notes
 **Ipv6StaticRouteNum** | Pointer to **int32** | IPv6 Static Route Num | [optional] 
 **JumboOddSupport** | Pointer to **bool** | Jumbo Odd Support | [optional] 
 **JumboSupport** | Pointer to **bool** | Jumbo Support | [optional] 
-**LagCap** | Pointer to [**LagCapVO**](LagCapVO.md) |  | [optional] 
+**LagCap** | Pointer to [**LagCapVO**](LagCapVO.md) | Capability of lag | [optional] 
 **LocatePortSupport** | Pointer to **bool** | Locate port Support | [optional] 
-**LoopbackInterfaceCreateSupport** | Pointer to **bool** | Loopback Interface Create Support | [optional] 
+**LoopbackIfNum** | Pointer to **int32** | Loopback Interface Num | [optional] 
+**LoopbackInterfaceConfigSupport** | Pointer to **bool** | Loopback Interface Create Support | [optional] 
 **LoopbackInterfaceSupport** | Pointer to **bool** | Loopback Interface Support | [optional] 
 **LoopbackVlanBasedSupport** | Pointer to **bool** | Loopback Detect Vlan Based Support | [optional] 
-**MaxLagMember** | Pointer to **int32** | Max Lacp Member | [optional] 
+**MaxCustomDhcpOptionStringLength** | Pointer to **int32** | The maximum length of the Custom DHCP Option String supported by the device | [optional] 
+**MaxErpsRingNum** | Pointer to **int32** | Maximum number of ERPS rings supported by the device | [optional] 
+**MaxLacpMember** | Pointer to **int32** | Max Lacp Member | [optional] 
+**MaxLagMember** | Pointer to **int32** | Max Static Lag Member | [optional] 
 **MaxLagNum** | Pointer to **int32** | Max Lag Num | [optional] 
+**MaxMacLearningLimit** | Pointer to **int32** | The maximum mac learning limit supported by the device ports | [optional] 
 **MaxMirrorGroup** | Pointer to **int32** | Max Mirror Group | [optional] 
 **MaxMirroredPort** | Pointer to **int32** | Max Mirrored Port | [optional] 
+**MaxProtectionInstanceNum** | Pointer to **int32** | Maximum number of ERPS protection instances supported by the device | [optional] 
 **MaxRelayServerNum** | Pointer to **int32** | Max DHCP relay server num | [optional] 
 **MaxStackGroupNumber** | Pointer to **int32** | Max Stack Group Number | [optional] 
 **MaxStackUnitNumber** | Pointer to **int32** | Max Stack Unit Number | [optional] 
@@ -50,11 +60,13 @@ Name | Type | Description | Notes
 **MstpInsNum** | Pointer to **int32** | Mstp Instance Num | [optional] 
 **MstpPortSupport** | Pointer to **bool** | MSTP Port Support | [optional] 
 **MtuInVlanSupport** | Pointer to **bool** | MTU In VLAN Support | [optional] 
+**NativeNetworkIdNoneSupport** | Pointer to **bool** | Indicates whether the device supports configuring PVID as none | [optional] 
 **NeedFullSync** | Pointer to **bool** | Need full sync | [optional] 
 **NetworkCheckSupport** | Pointer to **bool** | Network Check Support | [optional] 
 **OspfAutoCostRefSupport** | Pointer to **bool** | OSPF Process Auto-Cost Reference Bandwidth Support | [optional] 
 **OspfDeadIntervalSupport** | Pointer to **bool** | OSPF Dead Interval Support  | [optional] 
 **OspfPassiveSupport** | Pointer to **bool** | OSPF Interface Passive Support | [optional] 
+**OspfProcessAreaNum** | Pointer to **int32** | The maximum number of OSPF areas supported in a single OSPF process | [optional] 
 **OspfSupport** | Pointer to **bool** | OSPF Support | [optional] 
 **OuiBasedVlanESSupport** | Pointer to **bool** | Oui Based Vlan Support | [optional] 
 **OuiBasedVlanSupport** | Pointer to **bool** | Oui Based Vlan Support | [optional] 
@@ -65,12 +77,13 @@ Name | Type | Description | Notes
 **PoeSupport** | Pointer to **bool** | Poe Support | [optional] 
 **QosForVlanSupport** | Pointer to **bool** | Qos for Vlan Support | [optional] 
 **QosSupport** | Pointer to **bool** | QoS Support | [optional] 
+**ResetButtonSupport** | Pointer to **bool** | Indicates whether the device supports reset button | [optional] 
 **RpvstExtendSupport** | Pointer to **bool** | RPVST Extend Support | [optional] 
 **RpvstInsNum** | Pointer to **int32** | Max Rpvst Instance Num | [optional] 
 **SfpBeginNum** | Pointer to **int32** | SFP Begin Num | [optional] 
 **SfpNum** | Pointer to **int32** | SFP Num | [optional] 
 **SnmpSupport** | Pointer to **bool** | SNMP Support | [optional] 
-**StackPortCap** | Pointer to **map[string][]string** | Stack Port Capability | [optional] 
+**StackPortCap** | Pointer to **map[string][]string** | Stack port capability. The map key is the device MAC address, and the map value is the list of standard stack ports of that device. | [optional] 
 **StaticRouteNum** | Pointer to **int32** | Static Route Num | [optional] 
 **StkVer** | Pointer to **string** | Stack Version | [optional] 
 **StkableGroupId** | Pointer to **int32** | Stackable Group ID | [optional] 
@@ -81,16 +94,24 @@ Name | Type | Description | Notes
 **SupportBt** | Pointer to **bool** | Support Poe Bt | [optional] 
 **SupportClearCounters** | Pointer to **bool** | Whether the device supports clear counters | [optional] 
 **SupportConfigSync** | Pointer to **bool** | Whether the device supports config sync | [optional] 
+**SupportDDMTransceiverModel** | Pointer to **bool** | Whether the device supports reporting DDM transceiver module information. If true, the transceiver module information can be displayed on the device details page. | [optional] 
 **SupportDhcpSnoop** | Pointer to **bool** | Whether support dhcp snoop | [optional] 
 **SupportEsHealth** | Pointer to **bool** | Whether the device supports ES health check | [optional] 
 **SupportEsMulticast** | Pointer to **bool** | Whether Agile Series Switch support multicast | [optional] 
 **SupportFan** | Pointer to **bool** | Support Fan | [optional] 
 **SupportGetDhcpClientTable** | Pointer to **bool** | Whether the device supports getting DHCP client table via get message | [optional] 
 **SupportGetDhcpServerInfo** | Pointer to **bool** | Whether the device supports getting DHCP server info via get message | [optional] 
+**SupportGetErpsInfo** | Pointer to **bool** | Whether the device supports getting ERPS info via get message | [optional] 
+**SupportGetInterfaceInfo** | Pointer to **bool** | Whether the device supports getting Interface info via get message | [optional] 
 **SupportGetOspfNeighborTable** | Pointer to **bool** | Whether the device supports getting OSPF neighbor table via get message | [optional] 
 **SupportGetVlanIfInfo** | Pointer to **bool** | Whether the device supports getting VLAN interface info via get message | [optional] 
 **SupportImpb** | Pointer to **bool** | Whether support impb | [optional] 
+**SupportIpSourceGuard** | Pointer to **bool** | Whether support ip source guard | [optional] 
+**SupportIpSourceGuardLag** | Pointer to **bool** | Whether support ip source guard lag | [optional] 
 **SupportLayout** | Pointer to **bool** | Whether the device supports reporting port layout information. | [optional] 
+**SupportLldpAuth** | Pointer to **bool** | Whether support LLDP Authentication | [optional] 
+**SupportMacLearning** | Pointer to **bool** | Whether the device supports maximum mac address learning protection | [optional] 
+**SupportMacLearningSticky** | Pointer to **bool** | Whether the device supports sticky mode of maximum mac address learning protection | [optional] 
 **SupportMad** | Pointer to **bool** | Whether the device supports MAD | [optional] 
 **SupportMlag** | Pointer to **bool** | Whether the device supports MLAG | [optional] 
 **SupportMulticast** | Pointer to **bool** | Whether support multicast | [optional] 
@@ -98,9 +119,13 @@ Name | Type | Description | Notes
 **SupportRunningConfig** | Pointer to **bool** | Whether the device supports showing running config | [optional] 
 **SupportSdm** | Pointer to **bool** | Whether the device supports SDM | [optional] 
 **SupportTpclResInfo** | Pointer to **bool** | Whether the device supports returning TPCL resource information | [optional] 
+**SupportVlanIfIpv6** | Pointer to **bool** | Whether the device supports IPv6 configuration on VLAN interfaces | [optional] 
 **SupportVrf** | Pointer to **bool** | Whether the device supports VRF | [optional] 
+**TapViewSupport** | Pointer to **bool** | Indicates whether the device supports Bluetooth button | [optional] 
 **TerminalSupport** | Pointer to **bool** | Terminal Support | [optional] 
 **TracerouteSupport** | Pointer to **bool** | Traceroute Support | [optional] 
+**UnSupportedVrfNameExpressions** | Pointer to **[]string** | List of unsupported VRF name expressions | [optional] 
+**UnSupportedVrfNames** | Pointer to **[]string** | List of unsupported VRF names | [optional] 
 **UplinkSupport** | Pointer to **bool** | Uplink Support | [optional] 
 **VlanIfNum** | Pointer to **int32** | Vlan Interface Num | [optional] 
 **VoiceDscpSupport** | Pointer to **bool** | Voice DSCP Support | [optional] 
@@ -151,6 +176,31 @@ SetArpTableSupport sets ArpTableSupport field to given value.
 `func (o *OswDevCapVO) HasArpTableSupport() bool`
 
 HasArpTableSupport returns a boolean if a field has been set.
+
+### GetBpduGuardTimerSupport
+
+`func (o *OswDevCapVO) GetBpduGuardTimerSupport() bool`
+
+GetBpduGuardTimerSupport returns the BpduGuardTimerSupport field if non-nil, zero value otherwise.
+
+### GetBpduGuardTimerSupportOk
+
+`func (o *OswDevCapVO) GetBpduGuardTimerSupportOk() (*bool, bool)`
+
+GetBpduGuardTimerSupportOk returns a tuple with the BpduGuardTimerSupport field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetBpduGuardTimerSupport
+
+`func (o *OswDevCapVO) SetBpduGuardTimerSupport(v bool)`
+
+SetBpduGuardTimerSupport sets BpduGuardTimerSupport field to given value.
+
+### HasBpduGuardTimerSupport
+
+`func (o *OswDevCapVO) HasBpduGuardTimerSupport() bool`
+
+HasBpduGuardTimerSupport returns a boolean if a field has been set.
 
 ### GetCableTestSupport
 
@@ -301,6 +351,56 @@ SetDhcpManualBindNum sets DhcpManualBindNum field to given value.
 `func (o *OswDevCapVO) HasDhcpManualBindNum() bool`
 
 HasDhcpManualBindNum returns a boolean if a field has been set.
+
+### GetDhcpPresetOptions
+
+`func (o *OswDevCapVO) GetDhcpPresetOptions() []DhcpOptionAppVO`
+
+GetDhcpPresetOptions returns the DhcpPresetOptions field if non-nil, zero value otherwise.
+
+### GetDhcpPresetOptionsOk
+
+`func (o *OswDevCapVO) GetDhcpPresetOptionsOk() (*[]DhcpOptionAppVO, bool)`
+
+GetDhcpPresetOptionsOk returns a tuple with the DhcpPresetOptions field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDhcpPresetOptions
+
+`func (o *OswDevCapVO) SetDhcpPresetOptions(v []DhcpOptionAppVO)`
+
+SetDhcpPresetOptions sets DhcpPresetOptions field to given value.
+
+### HasDhcpPresetOptions
+
+`func (o *OswDevCapVO) HasDhcpPresetOptions() bool`
+
+HasDhcpPresetOptions returns a boolean if a field has been set.
+
+### GetDhcpRangePoolSize
+
+`func (o *OswDevCapVO) GetDhcpRangePoolSize() int32`
+
+GetDhcpRangePoolSize returns the DhcpRangePoolSize field if non-nil, zero value otherwise.
+
+### GetDhcpRangePoolSizeOk
+
+`func (o *OswDevCapVO) GetDhcpRangePoolSizeOk() (*int32, bool)`
+
+GetDhcpRangePoolSizeOk returns a tuple with the DhcpRangePoolSize field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDhcpRangePoolSize
+
+`func (o *OswDevCapVO) SetDhcpRangePoolSize(v int32)`
+
+SetDhcpRangePoolSize sets DhcpRangePoolSize field to given value.
+
+### HasDhcpRangePoolSize
+
+`func (o *OswDevCapVO) HasDhcpRangePoolSize() bool`
+
+HasDhcpRangePoolSize returns a boolean if a field has been set.
 
 ### GetDhcpRangeSupport
 
@@ -501,6 +601,31 @@ SetEeeSupport sets EeeSupport field to given value.
 `func (o *OswDevCapVO) HasEeeSupport() bool`
 
 HasEeeSupport returns a boolean if a field has been set.
+
+### GetErpsSupport
+
+`func (o *OswDevCapVO) GetErpsSupport() bool`
+
+GetErpsSupport returns the ErpsSupport field if non-nil, zero value otherwise.
+
+### GetErpsSupportOk
+
+`func (o *OswDevCapVO) GetErpsSupportOk() (*bool, bool)`
+
+GetErpsSupportOk returns a tuple with the ErpsSupport field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetErpsSupport
+
+`func (o *OswDevCapVO) SetErpsSupport(v bool)`
+
+SetErpsSupport sets ErpsSupport field to given value.
+
+### HasErpsSupport
+
+`func (o *OswDevCapVO) HasErpsSupport() bool`
+
+HasErpsSupport returns a boolean if a field has been set.
 
 ### GetEsQosSupport
 
@@ -827,30 +952,55 @@ SetLocatePortSupport sets LocatePortSupport field to given value.
 
 HasLocatePortSupport returns a boolean if a field has been set.
 
-### GetLoopbackInterfaceCreateSupport
+### GetLoopbackIfNum
 
-`func (o *OswDevCapVO) GetLoopbackInterfaceCreateSupport() bool`
+`func (o *OswDevCapVO) GetLoopbackIfNum() int32`
 
-GetLoopbackInterfaceCreateSupport returns the LoopbackInterfaceCreateSupport field if non-nil, zero value otherwise.
+GetLoopbackIfNum returns the LoopbackIfNum field if non-nil, zero value otherwise.
 
-### GetLoopbackInterfaceCreateSupportOk
+### GetLoopbackIfNumOk
 
-`func (o *OswDevCapVO) GetLoopbackInterfaceCreateSupportOk() (*bool, bool)`
+`func (o *OswDevCapVO) GetLoopbackIfNumOk() (*int32, bool)`
 
-GetLoopbackInterfaceCreateSupportOk returns a tuple with the LoopbackInterfaceCreateSupport field if it's non-nil, zero value otherwise
+GetLoopbackIfNumOk returns a tuple with the LoopbackIfNum field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetLoopbackInterfaceCreateSupport
+### SetLoopbackIfNum
 
-`func (o *OswDevCapVO) SetLoopbackInterfaceCreateSupport(v bool)`
+`func (o *OswDevCapVO) SetLoopbackIfNum(v int32)`
 
-SetLoopbackInterfaceCreateSupport sets LoopbackInterfaceCreateSupport field to given value.
+SetLoopbackIfNum sets LoopbackIfNum field to given value.
 
-### HasLoopbackInterfaceCreateSupport
+### HasLoopbackIfNum
 
-`func (o *OswDevCapVO) HasLoopbackInterfaceCreateSupport() bool`
+`func (o *OswDevCapVO) HasLoopbackIfNum() bool`
 
-HasLoopbackInterfaceCreateSupport returns a boolean if a field has been set.
+HasLoopbackIfNum returns a boolean if a field has been set.
+
+### GetLoopbackInterfaceConfigSupport
+
+`func (o *OswDevCapVO) GetLoopbackInterfaceConfigSupport() bool`
+
+GetLoopbackInterfaceConfigSupport returns the LoopbackInterfaceConfigSupport field if non-nil, zero value otherwise.
+
+### GetLoopbackInterfaceConfigSupportOk
+
+`func (o *OswDevCapVO) GetLoopbackInterfaceConfigSupportOk() (*bool, bool)`
+
+GetLoopbackInterfaceConfigSupportOk returns a tuple with the LoopbackInterfaceConfigSupport field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLoopbackInterfaceConfigSupport
+
+`func (o *OswDevCapVO) SetLoopbackInterfaceConfigSupport(v bool)`
+
+SetLoopbackInterfaceConfigSupport sets LoopbackInterfaceConfigSupport field to given value.
+
+### HasLoopbackInterfaceConfigSupport
+
+`func (o *OswDevCapVO) HasLoopbackInterfaceConfigSupport() bool`
+
+HasLoopbackInterfaceConfigSupport returns a boolean if a field has been set.
 
 ### GetLoopbackInterfaceSupport
 
@@ -902,6 +1052,81 @@ SetLoopbackVlanBasedSupport sets LoopbackVlanBasedSupport field to given value.
 
 HasLoopbackVlanBasedSupport returns a boolean if a field has been set.
 
+### GetMaxCustomDhcpOptionStringLength
+
+`func (o *OswDevCapVO) GetMaxCustomDhcpOptionStringLength() int32`
+
+GetMaxCustomDhcpOptionStringLength returns the MaxCustomDhcpOptionStringLength field if non-nil, zero value otherwise.
+
+### GetMaxCustomDhcpOptionStringLengthOk
+
+`func (o *OswDevCapVO) GetMaxCustomDhcpOptionStringLengthOk() (*int32, bool)`
+
+GetMaxCustomDhcpOptionStringLengthOk returns a tuple with the MaxCustomDhcpOptionStringLength field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMaxCustomDhcpOptionStringLength
+
+`func (o *OswDevCapVO) SetMaxCustomDhcpOptionStringLength(v int32)`
+
+SetMaxCustomDhcpOptionStringLength sets MaxCustomDhcpOptionStringLength field to given value.
+
+### HasMaxCustomDhcpOptionStringLength
+
+`func (o *OswDevCapVO) HasMaxCustomDhcpOptionStringLength() bool`
+
+HasMaxCustomDhcpOptionStringLength returns a boolean if a field has been set.
+
+### GetMaxErpsRingNum
+
+`func (o *OswDevCapVO) GetMaxErpsRingNum() int32`
+
+GetMaxErpsRingNum returns the MaxErpsRingNum field if non-nil, zero value otherwise.
+
+### GetMaxErpsRingNumOk
+
+`func (o *OswDevCapVO) GetMaxErpsRingNumOk() (*int32, bool)`
+
+GetMaxErpsRingNumOk returns a tuple with the MaxErpsRingNum field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMaxErpsRingNum
+
+`func (o *OswDevCapVO) SetMaxErpsRingNum(v int32)`
+
+SetMaxErpsRingNum sets MaxErpsRingNum field to given value.
+
+### HasMaxErpsRingNum
+
+`func (o *OswDevCapVO) HasMaxErpsRingNum() bool`
+
+HasMaxErpsRingNum returns a boolean if a field has been set.
+
+### GetMaxLacpMember
+
+`func (o *OswDevCapVO) GetMaxLacpMember() int32`
+
+GetMaxLacpMember returns the MaxLacpMember field if non-nil, zero value otherwise.
+
+### GetMaxLacpMemberOk
+
+`func (o *OswDevCapVO) GetMaxLacpMemberOk() (*int32, bool)`
+
+GetMaxLacpMemberOk returns a tuple with the MaxLacpMember field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMaxLacpMember
+
+`func (o *OswDevCapVO) SetMaxLacpMember(v int32)`
+
+SetMaxLacpMember sets MaxLacpMember field to given value.
+
+### HasMaxLacpMember
+
+`func (o *OswDevCapVO) HasMaxLacpMember() bool`
+
+HasMaxLacpMember returns a boolean if a field has been set.
+
 ### GetMaxLagMember
 
 `func (o *OswDevCapVO) GetMaxLagMember() int32`
@@ -952,6 +1177,31 @@ SetMaxLagNum sets MaxLagNum field to given value.
 
 HasMaxLagNum returns a boolean if a field has been set.
 
+### GetMaxMacLearningLimit
+
+`func (o *OswDevCapVO) GetMaxMacLearningLimit() int32`
+
+GetMaxMacLearningLimit returns the MaxMacLearningLimit field if non-nil, zero value otherwise.
+
+### GetMaxMacLearningLimitOk
+
+`func (o *OswDevCapVO) GetMaxMacLearningLimitOk() (*int32, bool)`
+
+GetMaxMacLearningLimitOk returns a tuple with the MaxMacLearningLimit field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMaxMacLearningLimit
+
+`func (o *OswDevCapVO) SetMaxMacLearningLimit(v int32)`
+
+SetMaxMacLearningLimit sets MaxMacLearningLimit field to given value.
+
+### HasMaxMacLearningLimit
+
+`func (o *OswDevCapVO) HasMaxMacLearningLimit() bool`
+
+HasMaxMacLearningLimit returns a boolean if a field has been set.
+
 ### GetMaxMirrorGroup
 
 `func (o *OswDevCapVO) GetMaxMirrorGroup() int32`
@@ -1001,6 +1251,31 @@ SetMaxMirroredPort sets MaxMirroredPort field to given value.
 `func (o *OswDevCapVO) HasMaxMirroredPort() bool`
 
 HasMaxMirroredPort returns a boolean if a field has been set.
+
+### GetMaxProtectionInstanceNum
+
+`func (o *OswDevCapVO) GetMaxProtectionInstanceNum() int32`
+
+GetMaxProtectionInstanceNum returns the MaxProtectionInstanceNum field if non-nil, zero value otherwise.
+
+### GetMaxProtectionInstanceNumOk
+
+`func (o *OswDevCapVO) GetMaxProtectionInstanceNumOk() (*int32, bool)`
+
+GetMaxProtectionInstanceNumOk returns a tuple with the MaxProtectionInstanceNum field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMaxProtectionInstanceNum
+
+`func (o *OswDevCapVO) SetMaxProtectionInstanceNum(v int32)`
+
+SetMaxProtectionInstanceNum sets MaxProtectionInstanceNum field to given value.
+
+### HasMaxProtectionInstanceNum
+
+`func (o *OswDevCapVO) HasMaxProtectionInstanceNum() bool`
+
+HasMaxProtectionInstanceNum returns a boolean if a field has been set.
 
 ### GetMaxRelayServerNum
 
@@ -1277,6 +1552,31 @@ SetMtuInVlanSupport sets MtuInVlanSupport field to given value.
 
 HasMtuInVlanSupport returns a boolean if a field has been set.
 
+### GetNativeNetworkIdNoneSupport
+
+`func (o *OswDevCapVO) GetNativeNetworkIdNoneSupport() bool`
+
+GetNativeNetworkIdNoneSupport returns the NativeNetworkIdNoneSupport field if non-nil, zero value otherwise.
+
+### GetNativeNetworkIdNoneSupportOk
+
+`func (o *OswDevCapVO) GetNativeNetworkIdNoneSupportOk() (*bool, bool)`
+
+GetNativeNetworkIdNoneSupportOk returns a tuple with the NativeNetworkIdNoneSupport field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetNativeNetworkIdNoneSupport
+
+`func (o *OswDevCapVO) SetNativeNetworkIdNoneSupport(v bool)`
+
+SetNativeNetworkIdNoneSupport sets NativeNetworkIdNoneSupport field to given value.
+
+### HasNativeNetworkIdNoneSupport
+
+`func (o *OswDevCapVO) HasNativeNetworkIdNoneSupport() bool`
+
+HasNativeNetworkIdNoneSupport returns a boolean if a field has been set.
+
 ### GetNeedFullSync
 
 `func (o *OswDevCapVO) GetNeedFullSync() bool`
@@ -1401,6 +1701,31 @@ SetOspfPassiveSupport sets OspfPassiveSupport field to given value.
 `func (o *OswDevCapVO) HasOspfPassiveSupport() bool`
 
 HasOspfPassiveSupport returns a boolean if a field has been set.
+
+### GetOspfProcessAreaNum
+
+`func (o *OswDevCapVO) GetOspfProcessAreaNum() int32`
+
+GetOspfProcessAreaNum returns the OspfProcessAreaNum field if non-nil, zero value otherwise.
+
+### GetOspfProcessAreaNumOk
+
+`func (o *OswDevCapVO) GetOspfProcessAreaNumOk() (*int32, bool)`
+
+GetOspfProcessAreaNumOk returns a tuple with the OspfProcessAreaNum field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOspfProcessAreaNum
+
+`func (o *OswDevCapVO) SetOspfProcessAreaNum(v int32)`
+
+SetOspfProcessAreaNum sets OspfProcessAreaNum field to given value.
+
+### HasOspfProcessAreaNum
+
+`func (o *OswDevCapVO) HasOspfProcessAreaNum() bool`
+
+HasOspfProcessAreaNum returns a boolean if a field has been set.
 
 ### GetOspfSupport
 
@@ -1651,6 +1976,31 @@ SetQosSupport sets QosSupport field to given value.
 `func (o *OswDevCapVO) HasQosSupport() bool`
 
 HasQosSupport returns a boolean if a field has been set.
+
+### GetResetButtonSupport
+
+`func (o *OswDevCapVO) GetResetButtonSupport() bool`
+
+GetResetButtonSupport returns the ResetButtonSupport field if non-nil, zero value otherwise.
+
+### GetResetButtonSupportOk
+
+`func (o *OswDevCapVO) GetResetButtonSupportOk() (*bool, bool)`
+
+GetResetButtonSupportOk returns a tuple with the ResetButtonSupport field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetResetButtonSupport
+
+`func (o *OswDevCapVO) SetResetButtonSupport(v bool)`
+
+SetResetButtonSupport sets ResetButtonSupport field to given value.
+
+### HasResetButtonSupport
+
+`func (o *OswDevCapVO) HasResetButtonSupport() bool`
+
+HasResetButtonSupport returns a boolean if a field has been set.
 
 ### GetRpvstExtendSupport
 
@@ -2052,6 +2402,31 @@ SetSupportConfigSync sets SupportConfigSync field to given value.
 
 HasSupportConfigSync returns a boolean if a field has been set.
 
+### GetSupportDDMTransceiverModel
+
+`func (o *OswDevCapVO) GetSupportDDMTransceiverModel() bool`
+
+GetSupportDDMTransceiverModel returns the SupportDDMTransceiverModel field if non-nil, zero value otherwise.
+
+### GetSupportDDMTransceiverModelOk
+
+`func (o *OswDevCapVO) GetSupportDDMTransceiverModelOk() (*bool, bool)`
+
+GetSupportDDMTransceiverModelOk returns a tuple with the SupportDDMTransceiverModel field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSupportDDMTransceiverModel
+
+`func (o *OswDevCapVO) SetSupportDDMTransceiverModel(v bool)`
+
+SetSupportDDMTransceiverModel sets SupportDDMTransceiverModel field to given value.
+
+### HasSupportDDMTransceiverModel
+
+`func (o *OswDevCapVO) HasSupportDDMTransceiverModel() bool`
+
+HasSupportDDMTransceiverModel returns a boolean if a field has been set.
+
 ### GetSupportDhcpSnoop
 
 `func (o *OswDevCapVO) GetSupportDhcpSnoop() bool`
@@ -2202,6 +2577,56 @@ SetSupportGetDhcpServerInfo sets SupportGetDhcpServerInfo field to given value.
 
 HasSupportGetDhcpServerInfo returns a boolean if a field has been set.
 
+### GetSupportGetErpsInfo
+
+`func (o *OswDevCapVO) GetSupportGetErpsInfo() bool`
+
+GetSupportGetErpsInfo returns the SupportGetErpsInfo field if non-nil, zero value otherwise.
+
+### GetSupportGetErpsInfoOk
+
+`func (o *OswDevCapVO) GetSupportGetErpsInfoOk() (*bool, bool)`
+
+GetSupportGetErpsInfoOk returns a tuple with the SupportGetErpsInfo field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSupportGetErpsInfo
+
+`func (o *OswDevCapVO) SetSupportGetErpsInfo(v bool)`
+
+SetSupportGetErpsInfo sets SupportGetErpsInfo field to given value.
+
+### HasSupportGetErpsInfo
+
+`func (o *OswDevCapVO) HasSupportGetErpsInfo() bool`
+
+HasSupportGetErpsInfo returns a boolean if a field has been set.
+
+### GetSupportGetInterfaceInfo
+
+`func (o *OswDevCapVO) GetSupportGetInterfaceInfo() bool`
+
+GetSupportGetInterfaceInfo returns the SupportGetInterfaceInfo field if non-nil, zero value otherwise.
+
+### GetSupportGetInterfaceInfoOk
+
+`func (o *OswDevCapVO) GetSupportGetInterfaceInfoOk() (*bool, bool)`
+
+GetSupportGetInterfaceInfoOk returns a tuple with the SupportGetInterfaceInfo field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSupportGetInterfaceInfo
+
+`func (o *OswDevCapVO) SetSupportGetInterfaceInfo(v bool)`
+
+SetSupportGetInterfaceInfo sets SupportGetInterfaceInfo field to given value.
+
+### HasSupportGetInterfaceInfo
+
+`func (o *OswDevCapVO) HasSupportGetInterfaceInfo() bool`
+
+HasSupportGetInterfaceInfo returns a boolean if a field has been set.
+
 ### GetSupportGetOspfNeighborTable
 
 `func (o *OswDevCapVO) GetSupportGetOspfNeighborTable() bool`
@@ -2277,6 +2702,56 @@ SetSupportImpb sets SupportImpb field to given value.
 
 HasSupportImpb returns a boolean if a field has been set.
 
+### GetSupportIpSourceGuard
+
+`func (o *OswDevCapVO) GetSupportIpSourceGuard() bool`
+
+GetSupportIpSourceGuard returns the SupportIpSourceGuard field if non-nil, zero value otherwise.
+
+### GetSupportIpSourceGuardOk
+
+`func (o *OswDevCapVO) GetSupportIpSourceGuardOk() (*bool, bool)`
+
+GetSupportIpSourceGuardOk returns a tuple with the SupportIpSourceGuard field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSupportIpSourceGuard
+
+`func (o *OswDevCapVO) SetSupportIpSourceGuard(v bool)`
+
+SetSupportIpSourceGuard sets SupportIpSourceGuard field to given value.
+
+### HasSupportIpSourceGuard
+
+`func (o *OswDevCapVO) HasSupportIpSourceGuard() bool`
+
+HasSupportIpSourceGuard returns a boolean if a field has been set.
+
+### GetSupportIpSourceGuardLag
+
+`func (o *OswDevCapVO) GetSupportIpSourceGuardLag() bool`
+
+GetSupportIpSourceGuardLag returns the SupportIpSourceGuardLag field if non-nil, zero value otherwise.
+
+### GetSupportIpSourceGuardLagOk
+
+`func (o *OswDevCapVO) GetSupportIpSourceGuardLagOk() (*bool, bool)`
+
+GetSupportIpSourceGuardLagOk returns a tuple with the SupportIpSourceGuardLag field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSupportIpSourceGuardLag
+
+`func (o *OswDevCapVO) SetSupportIpSourceGuardLag(v bool)`
+
+SetSupportIpSourceGuardLag sets SupportIpSourceGuardLag field to given value.
+
+### HasSupportIpSourceGuardLag
+
+`func (o *OswDevCapVO) HasSupportIpSourceGuardLag() bool`
+
+HasSupportIpSourceGuardLag returns a boolean if a field has been set.
+
 ### GetSupportLayout
 
 `func (o *OswDevCapVO) GetSupportLayout() bool`
@@ -2301,6 +2776,81 @@ SetSupportLayout sets SupportLayout field to given value.
 `func (o *OswDevCapVO) HasSupportLayout() bool`
 
 HasSupportLayout returns a boolean if a field has been set.
+
+### GetSupportLldpAuth
+
+`func (o *OswDevCapVO) GetSupportLldpAuth() bool`
+
+GetSupportLldpAuth returns the SupportLldpAuth field if non-nil, zero value otherwise.
+
+### GetSupportLldpAuthOk
+
+`func (o *OswDevCapVO) GetSupportLldpAuthOk() (*bool, bool)`
+
+GetSupportLldpAuthOk returns a tuple with the SupportLldpAuth field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSupportLldpAuth
+
+`func (o *OswDevCapVO) SetSupportLldpAuth(v bool)`
+
+SetSupportLldpAuth sets SupportLldpAuth field to given value.
+
+### HasSupportLldpAuth
+
+`func (o *OswDevCapVO) HasSupportLldpAuth() bool`
+
+HasSupportLldpAuth returns a boolean if a field has been set.
+
+### GetSupportMacLearning
+
+`func (o *OswDevCapVO) GetSupportMacLearning() bool`
+
+GetSupportMacLearning returns the SupportMacLearning field if non-nil, zero value otherwise.
+
+### GetSupportMacLearningOk
+
+`func (o *OswDevCapVO) GetSupportMacLearningOk() (*bool, bool)`
+
+GetSupportMacLearningOk returns a tuple with the SupportMacLearning field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSupportMacLearning
+
+`func (o *OswDevCapVO) SetSupportMacLearning(v bool)`
+
+SetSupportMacLearning sets SupportMacLearning field to given value.
+
+### HasSupportMacLearning
+
+`func (o *OswDevCapVO) HasSupportMacLearning() bool`
+
+HasSupportMacLearning returns a boolean if a field has been set.
+
+### GetSupportMacLearningSticky
+
+`func (o *OswDevCapVO) GetSupportMacLearningSticky() bool`
+
+GetSupportMacLearningSticky returns the SupportMacLearningSticky field if non-nil, zero value otherwise.
+
+### GetSupportMacLearningStickyOk
+
+`func (o *OswDevCapVO) GetSupportMacLearningStickyOk() (*bool, bool)`
+
+GetSupportMacLearningStickyOk returns a tuple with the SupportMacLearningSticky field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSupportMacLearningSticky
+
+`func (o *OswDevCapVO) SetSupportMacLearningSticky(v bool)`
+
+SetSupportMacLearningSticky sets SupportMacLearningSticky field to given value.
+
+### HasSupportMacLearningSticky
+
+`func (o *OswDevCapVO) HasSupportMacLearningSticky() bool`
+
+HasSupportMacLearningSticky returns a boolean if a field has been set.
 
 ### GetSupportMad
 
@@ -2477,6 +3027,31 @@ SetSupportTpclResInfo sets SupportTpclResInfo field to given value.
 
 HasSupportTpclResInfo returns a boolean if a field has been set.
 
+### GetSupportVlanIfIpv6
+
+`func (o *OswDevCapVO) GetSupportVlanIfIpv6() bool`
+
+GetSupportVlanIfIpv6 returns the SupportVlanIfIpv6 field if non-nil, zero value otherwise.
+
+### GetSupportVlanIfIpv6Ok
+
+`func (o *OswDevCapVO) GetSupportVlanIfIpv6Ok() (*bool, bool)`
+
+GetSupportVlanIfIpv6Ok returns a tuple with the SupportVlanIfIpv6 field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSupportVlanIfIpv6
+
+`func (o *OswDevCapVO) SetSupportVlanIfIpv6(v bool)`
+
+SetSupportVlanIfIpv6 sets SupportVlanIfIpv6 field to given value.
+
+### HasSupportVlanIfIpv6
+
+`func (o *OswDevCapVO) HasSupportVlanIfIpv6() bool`
+
+HasSupportVlanIfIpv6 returns a boolean if a field has been set.
+
 ### GetSupportVrf
 
 `func (o *OswDevCapVO) GetSupportVrf() bool`
@@ -2501,6 +3076,31 @@ SetSupportVrf sets SupportVrf field to given value.
 `func (o *OswDevCapVO) HasSupportVrf() bool`
 
 HasSupportVrf returns a boolean if a field has been set.
+
+### GetTapViewSupport
+
+`func (o *OswDevCapVO) GetTapViewSupport() bool`
+
+GetTapViewSupport returns the TapViewSupport field if non-nil, zero value otherwise.
+
+### GetTapViewSupportOk
+
+`func (o *OswDevCapVO) GetTapViewSupportOk() (*bool, bool)`
+
+GetTapViewSupportOk returns a tuple with the TapViewSupport field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTapViewSupport
+
+`func (o *OswDevCapVO) SetTapViewSupport(v bool)`
+
+SetTapViewSupport sets TapViewSupport field to given value.
+
+### HasTapViewSupport
+
+`func (o *OswDevCapVO) HasTapViewSupport() bool`
+
+HasTapViewSupport returns a boolean if a field has been set.
 
 ### GetTerminalSupport
 
@@ -2551,6 +3151,56 @@ SetTracerouteSupport sets TracerouteSupport field to given value.
 `func (o *OswDevCapVO) HasTracerouteSupport() bool`
 
 HasTracerouteSupport returns a boolean if a field has been set.
+
+### GetUnSupportedVrfNameExpressions
+
+`func (o *OswDevCapVO) GetUnSupportedVrfNameExpressions() []string`
+
+GetUnSupportedVrfNameExpressions returns the UnSupportedVrfNameExpressions field if non-nil, zero value otherwise.
+
+### GetUnSupportedVrfNameExpressionsOk
+
+`func (o *OswDevCapVO) GetUnSupportedVrfNameExpressionsOk() (*[]string, bool)`
+
+GetUnSupportedVrfNameExpressionsOk returns a tuple with the UnSupportedVrfNameExpressions field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetUnSupportedVrfNameExpressions
+
+`func (o *OswDevCapVO) SetUnSupportedVrfNameExpressions(v []string)`
+
+SetUnSupportedVrfNameExpressions sets UnSupportedVrfNameExpressions field to given value.
+
+### HasUnSupportedVrfNameExpressions
+
+`func (o *OswDevCapVO) HasUnSupportedVrfNameExpressions() bool`
+
+HasUnSupportedVrfNameExpressions returns a boolean if a field has been set.
+
+### GetUnSupportedVrfNames
+
+`func (o *OswDevCapVO) GetUnSupportedVrfNames() []string`
+
+GetUnSupportedVrfNames returns the UnSupportedVrfNames field if non-nil, zero value otherwise.
+
+### GetUnSupportedVrfNamesOk
+
+`func (o *OswDevCapVO) GetUnSupportedVrfNamesOk() (*[]string, bool)`
+
+GetUnSupportedVrfNamesOk returns a tuple with the UnSupportedVrfNames field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetUnSupportedVrfNames
+
+`func (o *OswDevCapVO) SetUnSupportedVrfNames(v []string)`
+
+SetUnSupportedVrfNames sets UnSupportedVrfNames field to given value.
+
+### HasUnSupportedVrfNames
+
+`func (o *OswDevCapVO) HasUnSupportedVrfNames() bool`
+
+HasUnSupportedVrfNames returns a boolean if a field has been set.
 
 ### GetUplinkSupport
 

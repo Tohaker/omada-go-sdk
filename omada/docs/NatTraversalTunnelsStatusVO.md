@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**TunnelsStatus** | Pointer to [**[]NatTraversalSingleTunnelStatusVO**](NatTraversalSingleTunnelStatusVO.md) |  | [optional] 
+**TunnelsStatus** | Pointer to [**[]NatTraversalSingleTunnelStatusVO**](NatTraversalSingleTunnelStatusVO.md) | Status of the remote access tunnels. 0: Disconnected, 1: Connected, 2: Connecting, -1: Heartbeat Missed, -2: Expired. | [optional] 
 
 ## Methods
 

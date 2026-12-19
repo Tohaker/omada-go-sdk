@@ -6,9 +6,9 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **CurrentPage** | Pointer to **int32** | Current page number. | [optional] 
 **CurrentSize** | Pointer to **int32** | Number of entries per page. | [optional] 
-**Data** | Pointer to [**[]SslVpnUserGroupEntity**](SslVpnUserGroupEntity.md) |  | [optional] 
-**SupportLdap** | Pointer to **bool** |  | [optional] 
-**SupportRadius** | Pointer to **bool** |  | [optional] 
+**Data** | Pointer to [**[]SslVpnUserGroupEntity**](SslVpnUserGroupEntity.md) | Items on the current page. | [optional] 
+**SupportLdap** | Pointer to **bool** | Whether the adopted gateway supports LDAP. true: supported; false: not supported. | [optional] 
+**SupportRadius** | Pointer to **bool** | Whether the adopted gateway supports Radius. true: supported; false: not supported. | [optional] 
 **TotalRows** | Pointer to **int64** | Total rows of all items. | [optional] 
 
 ## Methods

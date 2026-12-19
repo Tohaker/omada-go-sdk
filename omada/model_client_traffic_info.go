@@ -17,7 +17,7 @@ import (
 // checks if the ClientTrafficInfo type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ClientTrafficInfo{}
 
-// ClientTrafficInfo Client traffic info.
+// ClientTrafficInfo struct for ClientTrafficInfo
 type ClientTrafficInfo struct {
 	// The number of wireless clients in the 2G band.
 	Clients2gNum *int32 `json:"clients2gNum,omitempty"`

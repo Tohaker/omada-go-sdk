@@ -19,15 +19,15 @@ import (
 // checks if the ApMgtSsidVlanCustomSettingOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ApMgtSsidVlanCustomSettingOpenApiVO{}
 
-// ApMgtSsidVlanCustomSettingOpenApiVO If mode=1, this field must be entered.
+// ApMgtSsidVlanCustomSettingOpenApiVO struct for ApMgtSsidVlanCustomSettingOpenApiVO
 type ApMgtSsidVlanCustomSettingOpenApiVO struct {
-	// bridgeVlan. If support vlan pool, use lanNetworkVlanIds instead.  If customMode=1, this filed must be null.
+	// bridgeVlan. If customMode=1, this field must be null.
 	BridgeVlan *int32 `json:"bridgeVlan,omitempty"`
 	// If mode=1, this field must be entered.If a device does not support multiple VLANs, the smallest VLAN you configured will be applied to the SSID. customMode should be a value as follows: 0:by Network; 1:by Vlan.
 	CustomMode int32 `json:"customMode"`
-	// lanNetworkId. If support vlan pool, use lanNetworkVlanIds instead. If customMode=1, this filed must be null. If both lanNetwork and lanNetworkVlanIds parameters exist, the vlanId will actually take effect with the lanNetwork with the smallest vlanId in the lanNetworkVlanIds parameter.
+	// lanNetworkId. If customMode=1, this field must be null.
 	LanNetworkId *string `json:"lanNetworkId,omitempty"`
-	// vlanId. If support vlanPool, use vlanPoolIds instead. If customMode=0, this filed must be null. If both the vlanId and vlanPoolIds parameters exist, the vlanId will actually take effect at the minimum value in the vlanPoolIds parameter.
+	// vlanId. If customMode=0, this field must be null. 
 	VlanId *int32 `json:"vlanId,omitempty"`
 }
 

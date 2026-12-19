@@ -21,8 +21,6 @@ var _ MappedNullable = &RateLimitProfileVO{}
 
 // RateLimitProfileVO struct for RateLimitProfileVO
 type RateLimitProfileVO struct {
-	// Site ID
-	Site *string `json:"Site,omitempty"`
 	// Down limit. Unit is Kbps, integer from 1 to 10485760.
 	DownLimit *int64 `json:"downLimit,omitempty"`
 	// Down limit enable.
@@ -33,7 +31,10 @@ type RateLimitProfileVO struct {
 	IsDefault *bool `json:"isDefault,omitempty"`
 	// Rate limit profile name.
 	Name string `json:"name"`
+	// Data source.Resource should be a value as follows: 0:new created;1:from template;2:override
 	Resource *int32 `json:"resource,omitempty"`
+	// Site ID
+	Site *string `json:"site,omitempty"`
 	// Up limit. Unit is Kbps, integer from 1 to 10485760.
 	UpLimit *int64 `json:"upLimit,omitempty"`
 	// Up limit enable.
@@ -60,38 +61,6 @@ func NewRateLimitProfileVO(downLimitEnable bool, name string, upLimitEnable bool
 func NewRateLimitProfileVOWithDefaults() *RateLimitProfileVO {
 	this := RateLimitProfileVO{}
 	return &this
-}
-
-// GetSite returns the Site field value if set, zero value otherwise.
-func (o *RateLimitProfileVO) GetSite() string {
-	if o == nil || IsNil(o.Site) {
-		var ret string
-		return ret
-	}
-	return *o.Site
-}
-
-// GetSiteOk returns a tuple with the Site field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *RateLimitProfileVO) GetSiteOk() (*string, bool) {
-	if o == nil || IsNil(o.Site) {
-		return nil, false
-	}
-	return o.Site, true
-}
-
-// HasSite returns a boolean if a field has been set.
-func (o *RateLimitProfileVO) HasSite() bool {
-	if o != nil && !IsNil(o.Site) {
-		return true
-	}
-
-	return false
-}
-
-// SetSite gets a reference to the given string and assigns it to the Site field.
-func (o *RateLimitProfileVO) SetSite(v string) {
-	o.Site = &v
 }
 
 // GetDownLimit returns the DownLimit field value if set, zero value otherwise.
@@ -270,6 +239,38 @@ func (o *RateLimitProfileVO) SetResource(v int32) {
 	o.Resource = &v
 }
 
+// GetSite returns the Site field value if set, zero value otherwise.
+func (o *RateLimitProfileVO) GetSite() string {
+	if o == nil || IsNil(o.Site) {
+		var ret string
+		return ret
+	}
+	return *o.Site
+}
+
+// GetSiteOk returns a tuple with the Site field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RateLimitProfileVO) GetSiteOk() (*string, bool) {
+	if o == nil || IsNil(o.Site) {
+		return nil, false
+	}
+	return o.Site, true
+}
+
+// HasSite returns a boolean if a field has been set.
+func (o *RateLimitProfileVO) HasSite() bool {
+	if o != nil && !IsNil(o.Site) {
+		return true
+	}
+
+	return false
+}
+
+// SetSite gets a reference to the given string and assigns it to the Site field.
+func (o *RateLimitProfileVO) SetSite(v string) {
+	o.Site = &v
+}
+
 // GetUpLimit returns the UpLimit field value if set, zero value otherwise.
 func (o *RateLimitProfileVO) GetUpLimit() int64 {
 	if o == nil || IsNil(o.UpLimit) {
@@ -336,9 +337,6 @@ func (o RateLimitProfileVO) MarshalJSON() ([]byte, error) {
 
 func (o RateLimitProfileVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Site) {
-		toSerialize["Site"] = o.Site
-	}
 	if !IsNil(o.DownLimit) {
 		toSerialize["downLimit"] = o.DownLimit
 	}
@@ -352,6 +350,9 @@ func (o RateLimitProfileVO) ToMap() (map[string]interface{}, error) {
 	toSerialize["name"] = o.Name
 	if !IsNil(o.Resource) {
 		toSerialize["resource"] = o.Resource
+	}
+	if !IsNil(o.Site) {
+		toSerialize["site"] = o.Site
 	}
 	if !IsNil(o.UpLimit) {
 		toSerialize["upLimit"] = o.UpLimit

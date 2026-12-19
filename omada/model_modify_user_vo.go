@@ -23,13 +23,13 @@ var _ MappedNullable = &ModifyUserVO{}
 type ModifyUserVO struct {
 	// Whether this user wants to receive alert, event, and incident emails. Make sure your email is not null.
 	Alert *bool `json:"alert,omitempty"`
-	// Whether user has all site permission, including new created site.
-	AllSite bool `json:"allSite"`
+	// Whether user has all site permission, including new created site. true: all sites; false: selected sites.
+	AllSite *bool `json:"allSite,omitempty"`
 	// Email of user
 	Email *string `json:"email,omitempty"`
-	// The end time of the user's validity period. time range: end timestamp (Millisecond).
+	// The end time of the user's validity period. Unit: millisecond.
 	EndTime *int64 `json:"endTime,omitempty"`
-	// Force modify
+	// Force modify. true: force modification; false: normal modification.
 	ForceModify *bool `json:"forceModify,omitempty"`
 	// Incident notification, this field is deprecated, please use alert field instead.
 	// Deprecated
@@ -38,15 +38,15 @@ type ModifyUserVO struct {
 	Name string `json:"name"`
 	// Password of local user should contain 8 to 128 characters. And password must be a combination of uppercase letters, lowercase letters, numbers, and special symbols. Symbols such as ! # $ % & * @ ^ are supported.
 	Password *string `json:"password,omitempty"`
-	// This field represents Role ID. Role can be created using 'Create new role' interface, and Role ID can be obtained from 'Get role list' interface.
+	// This field represents Role ID. Role can be created using 'Create new role' interface, and Role ID can be obtained from 'Get role list' interface. Required.
 	RoleId string `json:"roleId"`
 	// User site privileges
 	SitePrivileges []CreateSitePrivilegeVO `json:"sitePrivileges,omitempty"`
 	// User site privilege list
 	Sites []string `json:"sites,omitempty"`
-	// The start time of the user's validity period. time range: start timestamp (Millisecond).
+	// The start time of the user's validity period. Unit: millisecond.
 	StartTime *int64 `json:"startTime,omitempty"`
-	// Whether the user wants to enable the temporary worker permission
+	// Whether the user wants to enable the temporary worker permission. true: enabled; false: disabled.
 	TemporaryEnable *bool `json:"temporaryEnable,omitempty"`
 }
 
@@ -56,9 +56,8 @@ type _ModifyUserVO ModifyUserVO
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewModifyUserVO(allSite bool, name string, roleId string) *ModifyUserVO {
+func NewModifyUserVO(name string, roleId string) *ModifyUserVO {
 	this := ModifyUserVO{}
-	this.AllSite = allSite
 	this.Name = name
 	this.RoleId = roleId
 	return &this
@@ -104,28 +103,36 @@ func (o *ModifyUserVO) SetAlert(v bool) {
 	o.Alert = &v
 }
 
-// GetAllSite returns the AllSite field value
+// GetAllSite returns the AllSite field value if set, zero value otherwise.
 func (o *ModifyUserVO) GetAllSite() bool {
-	if o == nil {
+	if o == nil || IsNil(o.AllSite) {
 		var ret bool
 		return ret
 	}
-
-	return o.AllSite
+	return *o.AllSite
 }
 
-// GetAllSiteOk returns a tuple with the AllSite field value
+// GetAllSiteOk returns a tuple with the AllSite field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *ModifyUserVO) GetAllSiteOk() (*bool, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.AllSite) {
 		return nil, false
 	}
-	return &o.AllSite, true
+	return o.AllSite, true
 }
 
-// SetAllSite sets field value
+// HasAllSite returns a boolean if a field has been set.
+func (o *ModifyUserVO) HasAllSite() bool {
+	if o != nil && !IsNil(o.AllSite) {
+		return true
+	}
+
+	return false
+}
+
+// SetAllSite gets a reference to the given bool and assigns it to the AllSite field.
 func (o *ModifyUserVO) SetAllSite(v bool) {
-	o.AllSite = v
+	o.AllSite = &v
 }
 
 // GetEmail returns the Email field value if set, zero value otherwise.
@@ -480,7 +487,9 @@ func (o ModifyUserVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Alert) {
 		toSerialize["alert"] = o.Alert
 	}
-	toSerialize["allSite"] = o.AllSite
+	if !IsNil(o.AllSite) {
+		toSerialize["allSite"] = o.AllSite
+	}
 	if !IsNil(o.Email) {
 		toSerialize["email"] = o.Email
 	}
@@ -518,7 +527,6 @@ func (o *ModifyUserVO) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
-		"allSite",
 		"name",
 		"roleId",
 	}

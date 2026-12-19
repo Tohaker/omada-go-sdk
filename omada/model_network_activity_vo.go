@@ -19,20 +19,27 @@ var _ MappedNullable = &NetworkActivityVO{}
 
 // NetworkActivityVO struct for NetworkActivityVO
 type NetworkActivityVO struct {
+	// List of network activities
 	ActivityList []ActivityBaseVO `json:"activityList,omitempty"`
-	// mark whether the data exists
+	// Mark whether the data exists
 	ExistData *bool `json:"existData,omitempty"`
-	// total number of client
+	// ISP load
+	IspLoad []IspLoadVO `json:"ispLoad,omitempty"`
+	// Whether support collecting jitter data.
+	SupportJitter *bool `json:"supportJitter,omitempty"`
+	// Whether support collecting packet loss data.
+	SupportPktLossRate *bool `json:"supportPktLossRate,omitempty"`
+	// Total number of client
 	TotalClientCount *int32 `json:"totalClientCount,omitempty"`
-	// total rx traffic
+	// Total rx traffic
 	TotalDownload *int64 `json:"totalDownload,omitempty"`
-	// total traffic
+	// Total traffic
 	TotalTraffic *int64 `json:"totalTraffic,omitempty"`
-	// total tx traffic
+	// Total tx traffic
 	TotalUpload *int64 `json:"totalUpload,omitempty"`
-	// total number of wired client
+	// Total number of wired client
 	TotalWiredCount *int32 `json:"totalWiredCount,omitempty"`
-	// total number of wireless client
+	// Total number of wireless client
 	TotalWirelessCount *int32 `json:"totalWirelessCount,omitempty"`
 }
 
@@ -115,6 +122,102 @@ func (o *NetworkActivityVO) HasExistData() bool {
 // SetExistData gets a reference to the given bool and assigns it to the ExistData field.
 func (o *NetworkActivityVO) SetExistData(v bool) {
 	o.ExistData = &v
+}
+
+// GetIspLoad returns the IspLoad field value if set, zero value otherwise.
+func (o *NetworkActivityVO) GetIspLoad() []IspLoadVO {
+	if o == nil || IsNil(o.IspLoad) {
+		var ret []IspLoadVO
+		return ret
+	}
+	return o.IspLoad
+}
+
+// GetIspLoadOk returns a tuple with the IspLoad field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *NetworkActivityVO) GetIspLoadOk() ([]IspLoadVO, bool) {
+	if o == nil || IsNil(o.IspLoad) {
+		return nil, false
+	}
+	return o.IspLoad, true
+}
+
+// HasIspLoad returns a boolean if a field has been set.
+func (o *NetworkActivityVO) HasIspLoad() bool {
+	if o != nil && !IsNil(o.IspLoad) {
+		return true
+	}
+
+	return false
+}
+
+// SetIspLoad gets a reference to the given []IspLoadVO and assigns it to the IspLoad field.
+func (o *NetworkActivityVO) SetIspLoad(v []IspLoadVO) {
+	o.IspLoad = v
+}
+
+// GetSupportJitter returns the SupportJitter field value if set, zero value otherwise.
+func (o *NetworkActivityVO) GetSupportJitter() bool {
+	if o == nil || IsNil(o.SupportJitter) {
+		var ret bool
+		return ret
+	}
+	return *o.SupportJitter
+}
+
+// GetSupportJitterOk returns a tuple with the SupportJitter field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *NetworkActivityVO) GetSupportJitterOk() (*bool, bool) {
+	if o == nil || IsNil(o.SupportJitter) {
+		return nil, false
+	}
+	return o.SupportJitter, true
+}
+
+// HasSupportJitter returns a boolean if a field has been set.
+func (o *NetworkActivityVO) HasSupportJitter() bool {
+	if o != nil && !IsNil(o.SupportJitter) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportJitter gets a reference to the given bool and assigns it to the SupportJitter field.
+func (o *NetworkActivityVO) SetSupportJitter(v bool) {
+	o.SupportJitter = &v
+}
+
+// GetSupportPktLossRate returns the SupportPktLossRate field value if set, zero value otherwise.
+func (o *NetworkActivityVO) GetSupportPktLossRate() bool {
+	if o == nil || IsNil(o.SupportPktLossRate) {
+		var ret bool
+		return ret
+	}
+	return *o.SupportPktLossRate
+}
+
+// GetSupportPktLossRateOk returns a tuple with the SupportPktLossRate field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *NetworkActivityVO) GetSupportPktLossRateOk() (*bool, bool) {
+	if o == nil || IsNil(o.SupportPktLossRate) {
+		return nil, false
+	}
+	return o.SupportPktLossRate, true
+}
+
+// HasSupportPktLossRate returns a boolean if a field has been set.
+func (o *NetworkActivityVO) HasSupportPktLossRate() bool {
+	if o != nil && !IsNil(o.SupportPktLossRate) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportPktLossRate gets a reference to the given bool and assigns it to the SupportPktLossRate field.
+func (o *NetworkActivityVO) SetSupportPktLossRate(v bool) {
+	o.SupportPktLossRate = &v
 }
 
 // GetTotalClientCount returns the TotalClientCount field value if set, zero value otherwise.
@@ -324,6 +427,15 @@ func (o NetworkActivityVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.ExistData) {
 		toSerialize["existData"] = o.ExistData
+	}
+	if !IsNil(o.IspLoad) {
+		toSerialize["ispLoad"] = o.IspLoad
+	}
+	if !IsNil(o.SupportJitter) {
+		toSerialize["supportJitter"] = o.SupportJitter
+	}
+	if !IsNil(o.SupportPktLossRate) {
+		toSerialize["supportPktLossRate"] = o.SupportPktLossRate
 	}
 	if !IsNil(o.TotalClientCount) {
 		toSerialize["totalClientCount"] = o.TotalClientCount

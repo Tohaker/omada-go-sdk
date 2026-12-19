@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**BuiltInServer** | Pointer to **bool** | Is this RADIUS server a built-in server | [optional] 
-**Id** | **string** | radius server id. | 
-**Name** | **string** | radius server name. | 
-**OverNumLimit** | Pointer to **bool** | Is the number of authentication/accounting Servers greater than 2. | [optional] 
+**BuiltInServer** | Pointer to **bool** | Whether this RADIUS server is built in. true: built-in; false: external. | [optional] 
+**Id** | **string** | RADIUS server ID. Required. | 
+**Name** | **string** | RADIUS server name. Required. | 
+**OverNumLimit** | Pointer to **bool** | Whether the number of authentication/accounting servers is greater than 2. true: greater than 2; false: no greater than 2. | [optional] 
 
 ## Methods
 

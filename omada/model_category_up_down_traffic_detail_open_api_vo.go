@@ -17,7 +17,7 @@ import (
 // checks if the CategoryUpDownTrafficDetailOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &CategoryUpDownTrafficDetailOpenApiVO{}
 
-// CategoryUpDownTrafficDetailOpenApiVO Application uplink and downlink categories.
+// CategoryUpDownTrafficDetailOpenApiVO struct for CategoryUpDownTrafficDetailOpenApiVO
 type CategoryUpDownTrafficDetailOpenApiVO struct {
 	// Down traffic.
 	Down *int64 `json:"down,omitempty"`

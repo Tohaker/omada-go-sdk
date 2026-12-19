@@ -37,6 +37,51 @@ func Test_omada_IntelliRecoverDeviceAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test IntelliRecoverDeviceAPIService BatchDeleteMonitorDevices", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.IntelliRecoverDeviceAPI.BatchDeleteMonitorDevices(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test IntelliRecoverDeviceAPIService CreateAutoSetting", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.IntelliRecoverDeviceAPI.CreateAutoSetting(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test IntelliRecoverDeviceAPIService CreateMonitorDevice", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.IntelliRecoverDeviceAPI.CreateMonitorDevice(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test IntelliRecoverDeviceAPIService DeleteMonitorDevices", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test

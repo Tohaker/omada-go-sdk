@@ -25,41 +25,81 @@ type OLTLineProfileAPI interface {
 	/*
 	AddLineProfile Create new line profile
 
-	Create new line profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	Deprecated add path; use the line-profiles collection endpoint.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
 	@return OLTLineProfileAPIAddLineProfileRequest
+
+	Deprecated
 	*/
 	AddLineProfile(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTLineProfileAPIAddLineProfileRequest
 
 	// AddLineProfileExecute executes the request
 	//  @return OperationResponseDeviceResponseBodyLineProfileDTO
+	// Deprecated
 	AddLineProfileExecute(r OLTLineProfileAPIAddLineProfileRequest) (*OperationResponseDeviceResponseBodyLineProfileDTO, *http.Response, error)
 
 	/*
-	DeleteLineProfile Delete an existing line profile
+	BatchDeleteLineProfiles Batch delete existing line profiles
 
-	Delete an existing line profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	Delete an existing line profile<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+	@return OLTLineProfileAPIBatchDeleteLineProfilesRequest
+	*/
+	BatchDeleteLineProfiles(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTLineProfileAPIBatchDeleteLineProfilesRequest
+
+	// BatchDeleteLineProfilesExecute executes the request
+	//  @return OperationResponseDeviceResponseBodyLineProfileDeleteResultDTO
+	BatchDeleteLineProfilesExecute(r OLTLineProfileAPIBatchDeleteLineProfilesRequest) (*OperationResponseDeviceResponseBodyLineProfileDeleteResultDTO, *http.Response, error)
+
+	/*
+	CreateLineProfile Create new line profile
+
+	Create new line profile. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+	@return OLTLineProfileAPICreateLineProfileRequest
+	*/
+	CreateLineProfile(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTLineProfileAPICreateLineProfileRequest
+
+	// CreateLineProfileExecute executes the request
+	//  @return OperationResponseDeviceResponseBodyLineProfileDTO
+	CreateLineProfileExecute(r OLTLineProfileAPICreateLineProfileRequest) (*OperationResponseDeviceResponseBodyLineProfileDTO, *http.Response, error)
+
+	/*
+	DeleteLineProfile Delete an existing line profile
+
+	Deprecated delete path; use the batch-delete endpoint.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId
+	@param siteId
+	@param deviceMac
 	@return OLTLineProfileAPIDeleteLineProfileRequest
+
+	Deprecated
 	*/
 	DeleteLineProfile(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTLineProfileAPIDeleteLineProfileRequest
 
 	// DeleteLineProfileExecute executes the request
 	//  @return OperationResponseDeviceResponseBodyLineProfileDeleteResultDTO
+	// Deprecated
 	DeleteLineProfileExecute(r OLTLineProfileAPIDeleteLineProfileRequest) (*OperationResponseDeviceResponseBodyLineProfileDeleteResultDTO, *http.Response, error)
 
 	/*
 	EditLineProfile Modify an existing line profile
 
-	Modify an existing line profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	Modify an existing line profile<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -76,7 +116,7 @@ type OLTLineProfileAPI interface {
 	/*
 	GetLineProfileList Get line profile list
 
-	Get line profile list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	Get line profile list<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -93,7 +133,7 @@ type OLTLineProfileAPI interface {
 	/*
 	GetLineProfilePage Get line profile page
 
-	Get line profile page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+	Get line profile page<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -132,13 +172,15 @@ func (r OLTLineProfileAPIAddLineProfileRequest) Execute() (*OperationResponseDev
 /*
 AddLineProfile Create new line profile
 
-Create new line profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+Deprecated add path; use the line-profiles collection endpoint.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
  @return OLTLineProfileAPIAddLineProfileRequest
+
+Deprecated
 */
 func (a *OLTLineProfileAPIService) AddLineProfile(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTLineProfileAPIAddLineProfileRequest {
 	return OLTLineProfileAPIAddLineProfileRequest{
@@ -152,6 +194,7 @@ func (a *OLTLineProfileAPIService) AddLineProfile(ctx context.Context, omadacId 
 
 // Execute executes the request
 //  @return OperationResponseDeviceResponseBodyLineProfileDTO
+// Deprecated
 func (a *OLTLineProfileAPIService) AddLineProfileExecute(r OLTLineProfileAPIAddLineProfileRequest) (*OperationResponseDeviceResponseBodyLineProfileDTO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -166,6 +209,278 @@ func (a *OLTLineProfileAPIService) AddLineProfileExecute(r OLTLineProfileAPIAddL
 	}
 
 	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/profiles/add"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"deviceMac"+"}", url.PathEscape(parameterValueToString(r.deviceMac, "deviceMac")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.lineProfileDTO == nil {
+		return localVarReturnValue, nil, reportError("lineProfileDTO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.lineProfileDTO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type OLTLineProfileAPIBatchDeleteLineProfilesRequest struct {
+	ctx context.Context
+	ApiService OLTLineProfileAPI
+	omadacId string
+	siteId string
+	deviceMac string
+	intIdListRequest *IntIdListRequest
+}
+
+func (r OLTLineProfileAPIBatchDeleteLineProfilesRequest) IntIdListRequest(intIdListRequest IntIdListRequest) OLTLineProfileAPIBatchDeleteLineProfilesRequest {
+	r.intIdListRequest = &intIdListRequest
+	return r
+}
+
+func (r OLTLineProfileAPIBatchDeleteLineProfilesRequest) Execute() (*OperationResponseDeviceResponseBodyLineProfileDeleteResultDTO, *http.Response, error) {
+	return r.ApiService.BatchDeleteLineProfilesExecute(r)
+}
+
+/*
+BatchDeleteLineProfiles Batch delete existing line profiles
+
+Delete an existing line profile<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @return OLTLineProfileAPIBatchDeleteLineProfilesRequest
+*/
+func (a *OLTLineProfileAPIService) BatchDeleteLineProfiles(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTLineProfileAPIBatchDeleteLineProfilesRequest {
+	return OLTLineProfileAPIBatchDeleteLineProfilesRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		deviceMac: deviceMac,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseDeviceResponseBodyLineProfileDeleteResultDTO
+func (a *OLTLineProfileAPIService) BatchDeleteLineProfilesExecute(r OLTLineProfileAPIBatchDeleteLineProfilesRequest) (*OperationResponseDeviceResponseBodyLineProfileDeleteResultDTO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseDeviceResponseBodyLineProfileDeleteResultDTO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OLTLineProfileAPIService.BatchDeleteLineProfiles")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/profiles/batch-delete"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"deviceMac"+"}", url.PathEscape(parameterValueToString(r.deviceMac, "deviceMac")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.intIdListRequest == nil {
+		return localVarReturnValue, nil, reportError("intIdListRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.intIdListRequest
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type OLTLineProfileAPICreateLineProfileRequest struct {
+	ctx context.Context
+	ApiService OLTLineProfileAPI
+	omadacId string
+	siteId string
+	deviceMac string
+	lineProfileDTO *LineProfileDTO
+}
+
+func (r OLTLineProfileAPICreateLineProfileRequest) LineProfileDTO(lineProfileDTO LineProfileDTO) OLTLineProfileAPICreateLineProfileRequest {
+	r.lineProfileDTO = &lineProfileDTO
+	return r
+}
+
+func (r OLTLineProfileAPICreateLineProfileRequest) Execute() (*OperationResponseDeviceResponseBodyLineProfileDTO, *http.Response, error) {
+	return r.ApiService.CreateLineProfileExecute(r)
+}
+
+/*
+CreateLineProfile Create new line profile
+
+Create new line profile. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @return OLTLineProfileAPICreateLineProfileRequest
+*/
+func (a *OLTLineProfileAPIService) CreateLineProfile(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTLineProfileAPICreateLineProfileRequest {
+	return OLTLineProfileAPICreateLineProfileRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		deviceMac: deviceMac,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseDeviceResponseBodyLineProfileDTO
+func (a *OLTLineProfileAPIService) CreateLineProfileExecute(r OLTLineProfileAPICreateLineProfileRequest) (*OperationResponseDeviceResponseBodyLineProfileDTO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseDeviceResponseBodyLineProfileDTO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OLTLineProfileAPIService.CreateLineProfile")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/olts/{deviceMac}/pon/profile/line/profiles"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"deviceMac"+"}", url.PathEscape(parameterValueToString(r.deviceMac, "deviceMac")), -1)
@@ -268,13 +583,15 @@ func (r OLTLineProfileAPIDeleteLineProfileRequest) Execute() (*OperationResponse
 /*
 DeleteLineProfile Delete an existing line profile
 
-Delete an existing line profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+Deprecated delete path; use the batch-delete endpoint.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param omadacId Omada ID
- @param siteId Site ID
- @param deviceMac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @param omadacId
+ @param siteId
+ @param deviceMac
  @return OLTLineProfileAPIDeleteLineProfileRequest
+
+Deprecated
 */
 func (a *OLTLineProfileAPIService) DeleteLineProfile(ctx context.Context, omadacId string, siteId string, deviceMac string) OLTLineProfileAPIDeleteLineProfileRequest {
 	return OLTLineProfileAPIDeleteLineProfileRequest{
@@ -288,6 +605,7 @@ func (a *OLTLineProfileAPIService) DeleteLineProfile(ctx context.Context, omadac
 
 // Execute executes the request
 //  @return OperationResponseDeviceResponseBodyLineProfileDeleteResultDTO
+// Deprecated
 func (a *OLTLineProfileAPIService) DeleteLineProfileExecute(r OLTLineProfileAPIDeleteLineProfileRequest) (*OperationResponseDeviceResponseBodyLineProfileDeleteResultDTO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -404,7 +722,7 @@ func (r OLTLineProfileAPIEditLineProfileRequest) Execute() (*OperationResponseDe
 /*
 EditLineProfile Modify an existing line profile
 
-Modify an existing line profile<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+Modify an existing line profile<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -525,12 +843,6 @@ type OLTLineProfileAPIGetLineProfileListRequest struct {
 	omadacId string
 	siteId string
 	deviceMac string
-	queryParam *LineProfileListQueryDTO
-}
-
-func (r OLTLineProfileAPIGetLineProfileListRequest) QueryParam(queryParam LineProfileListQueryDTO) OLTLineProfileAPIGetLineProfileListRequest {
-	r.queryParam = &queryParam
-	return r
 }
 
 func (r OLTLineProfileAPIGetLineProfileListRequest) Execute() (*OperationResponseListLineProfileVO, *http.Response, error) {
@@ -540,7 +852,7 @@ func (r OLTLineProfileAPIGetLineProfileListRequest) Execute() (*OperationRespons
 /*
 GetLineProfileList Get line profile list
 
-Get line profile list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+Get line profile list<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -581,11 +893,7 @@ func (a *OLTLineProfileAPIService) GetLineProfileListExecute(r OLTLineProfileAPI
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.queryParam == nil {
-		return localVarReturnValue, nil, reportError("queryParam is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "queryParam", r.queryParam, "form", "")
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -660,12 +968,6 @@ type OLTLineProfileAPIGetLineProfilePageRequest struct {
 	omadacId string
 	siteId string
 	deviceMac string
-	queryParam *LineProfilePageQueryDTO
-}
-
-func (r OLTLineProfileAPIGetLineProfilePageRequest) QueryParam(queryParam LineProfilePageQueryDTO) OLTLineProfileAPIGetLineProfilePageRequest {
-	r.queryParam = &queryParam
-	return r
 }
 
 func (r OLTLineProfileAPIGetLineProfilePageRequest) Execute() (*OperationResponsePageResponseLineProfileVO, *http.Response, error) {
@@ -675,7 +977,7 @@ func (r OLTLineProfileAPIGetLineProfilePageRequest) Execute() (*OperationRespons
 /*
 GetLineProfilePage Get line profile page
 
-Get line profile page<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect<br/>-45002  -  OLT upgrading... Cannot manage the device now.<br/>-45003  -  OLT rebooting... Cannot manage the device now.
+Get line profile page<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -716,11 +1018,7 @@ func (a *OLTLineProfileAPIService) GetLineProfilePageExecute(r OLTLineProfileAPI
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.queryParam == nil {
-		return localVarReturnValue, nil, reportError("queryParam is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "queryParam", r.queryParam, "form", "")
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 

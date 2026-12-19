@@ -24,7 +24,7 @@ type ClientToSiteVpnClient struct {
 	// Client password should contain 1 to 64 characters.
 	ClientPassword *string `json:"clientPassword,omitempty"`
 	// Client username should contain 1 to 64 characters.
-	ClientUserName *string `json:"clientUserName,omitempty"`
+	ClientUsername *string `json:"clientUsername,omitempty"`
 	// Client Vpn type should be a value as follows: 0: L2TP; 1: PPTP; 2: IPSec; 3: OpenVPN.
 	ClientVpnType int32 `json:"clientVpnType"`
 	// Custom networks of the VPN.
@@ -59,6 +59,7 @@ type ClientToSiteVpnClient struct {
 	ServiceType *int32 `json:"serviceType,omitempty"`
 	// Status of the VPN.
 	Status *bool `json:"status,omitempty"`
+	// VPN configuration of the VPN
 	VpnConfiguration *VpnCertificateOpenApiVO `json:"vpnConfiguration,omitempty"`
 	// WAN list of the VPN. WAN port ID can be obtained from 'Get internet basic info' interface.
 	Wan []string `json:"wan"`
@@ -120,36 +121,36 @@ func (o *ClientToSiteVpnClient) SetClientPassword(v string) {
 	o.ClientPassword = &v
 }
 
-// GetClientUserName returns the ClientUserName field value if set, zero value otherwise.
-func (o *ClientToSiteVpnClient) GetClientUserName() string {
-	if o == nil || IsNil(o.ClientUserName) {
+// GetClientUsername returns the ClientUsername field value if set, zero value otherwise.
+func (o *ClientToSiteVpnClient) GetClientUsername() string {
+	if o == nil || IsNil(o.ClientUsername) {
 		var ret string
 		return ret
 	}
-	return *o.ClientUserName
+	return *o.ClientUsername
 }
 
-// GetClientUserNameOk returns a tuple with the ClientUserName field value if set, nil otherwise
+// GetClientUsernameOk returns a tuple with the ClientUsername field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ClientToSiteVpnClient) GetClientUserNameOk() (*string, bool) {
-	if o == nil || IsNil(o.ClientUserName) {
+func (o *ClientToSiteVpnClient) GetClientUsernameOk() (*string, bool) {
+	if o == nil || IsNil(o.ClientUsername) {
 		return nil, false
 	}
-	return o.ClientUserName, true
+	return o.ClientUsername, true
 }
 
-// HasClientUserName returns a boolean if a field has been set.
-func (o *ClientToSiteVpnClient) HasClientUserName() bool {
-	if o != nil && !IsNil(o.ClientUserName) {
+// HasClientUsername returns a boolean if a field has been set.
+func (o *ClientToSiteVpnClient) HasClientUsername() bool {
+	if o != nil && !IsNil(o.ClientUsername) {
 		return true
 	}
 
 	return false
 }
 
-// SetClientUserName gets a reference to the given string and assigns it to the ClientUserName field.
-func (o *ClientToSiteVpnClient) SetClientUserName(v string) {
-	o.ClientUserName = &v
+// SetClientUsername gets a reference to the given string and assigns it to the ClientUsername field.
+func (o *ClientToSiteVpnClient) SetClientUsername(v string) {
+	o.ClientUsername = &v
 }
 
 // GetClientVpnType returns the ClientVpnType field value
@@ -781,8 +782,8 @@ func (o ClientToSiteVpnClient) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ClientPassword) {
 		toSerialize["clientPassword"] = o.ClientPassword
 	}
-	if !IsNil(o.ClientUserName) {
-		toSerialize["clientUserName"] = o.ClientUserName
+	if !IsNil(o.ClientUsername) {
+		toSerialize["clientUsername"] = o.ClientUsername
 	}
 	toSerialize["clientVpnType"] = o.ClientVpnType
 	if !IsNil(o.CustomNetwork) {

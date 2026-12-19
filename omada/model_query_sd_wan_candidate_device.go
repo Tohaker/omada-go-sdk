@@ -23,18 +23,21 @@ var _ MappedNullable = &QuerySdWanCandidateDevice{}
 type QuerySdWanCandidateDevice struct {
 	// A list of exclude Device MAC for the candidate.
 	ExcludeDeviceMacs []string `json:"excludeDeviceMacs,omitempty"`
+	// Filter conditions in key/value form. The map key is a filterable field name; the map value is the required filter condition.
 	Filters map[string]map[string]interface{} `json:"filters,omitempty"`
 	// The ID of the SD-WAN group.
 	GroupId *string `json:"groupId,omitempty"`
-	// Start from 1.
-	Page int32 `json:"page"`
-	// It should be within the range of 1–1000.
-	PageSize int32 `json:"pageSize"`
+	// Start from 1. Defaults to 1.
+	Page *int32 `json:"page,omitempty"`
+	// It should be within the range of 1–1000. Defaults to 20.
+	PageSize *int32 `json:"pageSize,omitempty"`
 	// The role in SD-WAN Group. 0:Hub,1:Spoke
 	Role int32 `json:"role"`
+	// The search fields separated by commas, for example \"clientMac,clientName\". When null, the default search fields are used.
 	SearchField *string `json:"searchField,omitempty"`
 	// Look for a specific piece of data.
 	SearchKey *string `json:"searchKey,omitempty"`
+	// Sort rules in key/value form. The map key is a sortable field name; the map value is asc or desc.
 	Sorts *map[string]string `json:"sorts,omitempty"`
 	// The maximum number of VPN tunnels that can be created. Used to filter devices that meet the minimum supported tunnel count. Only those that support a tunnel count greater than the minimum will be listed.
 	TunnelLimit int32 `json:"tunnelLimit"`
@@ -46,10 +49,12 @@ type _QuerySdWanCandidateDevice QuerySdWanCandidateDevice
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewQuerySdWanCandidateDevice(page int32, pageSize int32, role int32, tunnelLimit int32) *QuerySdWanCandidateDevice {
+func NewQuerySdWanCandidateDevice(role int32, tunnelLimit int32) *QuerySdWanCandidateDevice {
 	this := QuerySdWanCandidateDevice{}
-	this.Page = page
-	this.PageSize = pageSize
+	var page int32 = 1
+	this.Page = &page
+	var pageSize int32 = 20
+	this.PageSize = &pageSize
 	this.Role = role
 	this.TunnelLimit = tunnelLimit
 	return &this
@@ -60,6 +65,10 @@ func NewQuerySdWanCandidateDevice(page int32, pageSize int32, role int32, tunnel
 // but it doesn't guarantee that properties required by API are set
 func NewQuerySdWanCandidateDeviceWithDefaults() *QuerySdWanCandidateDevice {
 	this := QuerySdWanCandidateDevice{}
+	var page int32 = 1
+	this.Page = &page
+	var pageSize int32 = 20
+	this.PageSize = &pageSize
 	return &this
 }
 
@@ -159,52 +168,68 @@ func (o *QuerySdWanCandidateDevice) SetGroupId(v string) {
 	o.GroupId = &v
 }
 
-// GetPage returns the Page field value
+// GetPage returns the Page field value if set, zero value otherwise.
 func (o *QuerySdWanCandidateDevice) GetPage() int32 {
-	if o == nil {
+	if o == nil || IsNil(o.Page) {
 		var ret int32
 		return ret
 	}
-
-	return o.Page
+	return *o.Page
 }
 
-// GetPageOk returns a tuple with the Page field value
+// GetPageOk returns a tuple with the Page field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *QuerySdWanCandidateDevice) GetPageOk() (*int32, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Page) {
 		return nil, false
 	}
-	return &o.Page, true
+	return o.Page, true
 }
 
-// SetPage sets field value
+// HasPage returns a boolean if a field has been set.
+func (o *QuerySdWanCandidateDevice) HasPage() bool {
+	if o != nil && !IsNil(o.Page) {
+		return true
+	}
+
+	return false
+}
+
+// SetPage gets a reference to the given int32 and assigns it to the Page field.
 func (o *QuerySdWanCandidateDevice) SetPage(v int32) {
-	o.Page = v
+	o.Page = &v
 }
 
-// GetPageSize returns the PageSize field value
+// GetPageSize returns the PageSize field value if set, zero value otherwise.
 func (o *QuerySdWanCandidateDevice) GetPageSize() int32 {
-	if o == nil {
+	if o == nil || IsNil(o.PageSize) {
 		var ret int32
 		return ret
 	}
-
-	return o.PageSize
+	return *o.PageSize
 }
 
-// GetPageSizeOk returns a tuple with the PageSize field value
+// GetPageSizeOk returns a tuple with the PageSize field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *QuerySdWanCandidateDevice) GetPageSizeOk() (*int32, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.PageSize) {
 		return nil, false
 	}
-	return &o.PageSize, true
+	return o.PageSize, true
 }
 
-// SetPageSize sets field value
+// HasPageSize returns a boolean if a field has been set.
+func (o *QuerySdWanCandidateDevice) HasPageSize() bool {
+	if o != nil && !IsNil(o.PageSize) {
+		return true
+	}
+
+	return false
+}
+
+// SetPageSize gets a reference to the given int32 and assigns it to the PageSize field.
 func (o *QuerySdWanCandidateDevice) SetPageSize(v int32) {
-	o.PageSize = v
+	o.PageSize = &v
 }
 
 // GetRole returns the Role field value
@@ -370,8 +395,12 @@ func (o QuerySdWanCandidateDevice) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.GroupId) {
 		toSerialize["groupId"] = o.GroupId
 	}
-	toSerialize["page"] = o.Page
-	toSerialize["pageSize"] = o.PageSize
+	if !IsNil(o.Page) {
+		toSerialize["page"] = o.Page
+	}
+	if !IsNil(o.PageSize) {
+		toSerialize["pageSize"] = o.PageSize
+	}
 	toSerialize["role"] = o.Role
 	if !IsNil(o.SearchField) {
 		toSerialize["searchField"] = o.SearchField
@@ -391,8 +420,6 @@ func (o *QuerySdWanCandidateDevice) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
-		"page",
-		"pageSize",
 		"role",
 		"tunnelLimit",
 	}

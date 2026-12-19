@@ -17,7 +17,7 @@ import (
 // checks if the StaticRoutingInterfaceInfo type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &StaticRoutingInterfaceInfo{}
 
-// StaticRoutingInterfaceInfo Interface information list.
+// StaticRoutingInterfaceInfo struct for StaticRoutingInterfaceInfo
 type StaticRoutingInterfaceInfo struct {
 	// Interface ID.
 	Id *string `json:"id,omitempty"`

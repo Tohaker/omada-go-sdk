@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **Channel** | Pointer to **int32** | Channel, only for wireless router. | [optional] 
 **Duplex** | Pointer to **int32** | Duplex, it should be a value as follows: 1:Half Duplex. | [optional] 
 **LinkSpeed** | Pointer to **int32** | Link Speed, it should be a value as follows: 1:10Mbps, 2:100Mbps, 3:1000Mbps, 4:2.5Gbps, 5:10Gbps, 6:5Gbps, 7:25Gbps. | [optional] 
-**Port** | Pointer to [**TopologyClientUplinkGatewayPortInfo**](TopologyClientUplinkGatewayPortInfo.md) |  | [optional] 
+**Port** | Pointer to [**TopologyClientUplinkGatewayPortInfo**](TopologyClientUplinkGatewayPortInfo.md) | Uplink Port. | [optional] 
 **Radio** | Pointer to **int32** | Radio, it should be a value as follows: 0:2G, 1:5G, 2:5G2, 3:6G, only for wireless router | [optional] 
 **Ssid** | Pointer to **string** | Ssid, only for wireless router | [optional] 
 **Support5g2** | Pointer to **bool** | Whether the device supports the 5G2 frequency band, only for wireless router. | [optional] 

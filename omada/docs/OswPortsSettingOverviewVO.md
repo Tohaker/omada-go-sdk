@@ -4,14 +4,15 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Site** | Pointer to **string** | Site to which the port belongs | [optional] 
 **ConfigMlagDad** | Pointer to **bool** | Indicates whether the current port is configured as M-LAG dad Link | [optional] 
 **ConfigMlagPeerLink** | Pointer to **bool** | Indicates whether the current port is configured as M-LAG peer Link | [optional] 
 **ConfigStack** | Pointer to **bool** | Indicates whether the current port is configured as a stack port (joined a stack aggregation group) | [optional] 
 **ConnectedStatus** | Pointer to **int32** | Port connected status should be a value as follows: 0: Connected; 1: Disconnected; 2: Disable | [optional] 
 **Disable** | Pointer to **bool** | Indicates whether to disable the port | [optional] 
 **Duplex** | Pointer to **int32** | Duplex should be a value as follows: 0: Auto; 1: Half; 2: Full | [optional] 
-**LagSetting** | Pointer to [**OswStackLagVO**](OswStackLagVO.md) |  | [optional] 
+**InPoeSchedule** | Pointer to **bool** | Indicates whether the port is selected by an enabled POE Schedule rule | [optional] 
+**InPortEnableSchedule** | Pointer to **bool** | Indicates whether the port is selected by an enabled Port Enable Schedule rule | [optional] 
+**LagSetting** | Pointer to [**OswStackLagVO**](OswStackLagVO.md) | Lag Setting | [optional] 
 **LinkSpeed** | Pointer to **int32** | Link Speed should be a value as follows: 0: auto; 1: 10M; 2: 100M; 3: 1000M; 4: 10G | [optional] 
 **MadUsed** | Pointer to **bool** | Mad Used | [optional] 
 **NativeBridgeVlan** | Pointer to **int32** | Native Network Bridge Vlan. | [optional] 
@@ -23,15 +24,16 @@ Name | Type | Description | Notes
 **PoeDisplayType** | Pointer to **int32** | PoeDisplayType should be a value as follows: -1: Not Support POE; 0: Support POE; 1: POE(4W); 2: POE(7W); 3: POE(15.4W); 4: POE+(30W); 5: POE++(45W); 6: POE++(60W); 7: POE++(75W); 8: POE++(90W); 9: POE++(100W). | [optional] 
 **Port** | Pointer to **int32** | Port | [optional] 
 **PortName** | Pointer to **string** | Port Name | [optional] 
-**PortStatus** | Pointer to [**OswPortStatusVO**](OswPortStatusVO.md) |  | [optional] 
+**PortStatus** | Pointer to [**OswPortStatusVO**](OswPortStatusVO.md) | Port Status | [optional] 
 **ProfileId** | Pointer to **string** | Lan Profile ID | [optional] 
 **ProfileName** | Pointer to **string** | Lan Profile Name | [optional] 
 **ProfileOverrideEnable** | Pointer to **bool** | Indicates whether to enable Profile Override | [optional] 
 **ProfileType** | Pointer to **int32** | Lan Profile Type | [optional] 
+**Site** | Pointer to **string** | Site to which the port belongs | [optional] 
 **StackId** | Pointer to **string** | Stack ID to which the port belongs | [optional] 
 **StackName** | Pointer to **string** | Stack Name to which the port belongs | [optional] 
 **StackPortsGroupIndex** | Pointer to **int32** | Number of the stacking port aggregation group to join | [optional] 
-**StandardPort** | Pointer to [**OswStandPortVO**](OswStandPortVO.md) |  | [optional] 
+**StandardPort** | Pointer to [**OswStandPortVO**](OswStandPortVO.md) | Standard Port | [optional] 
 **SupportPoe** | Pointer to **bool** | Indicates whether PoE is supported | [optional] 
 **SwitchMac** | Pointer to **string** | Switch Mac to which the port belongs | [optional] 
 **SwitchName** | Pointer to **string** | Switch Name to which the port belongs | [optional] 
@@ -61,31 +63,6 @@ will change when the set of required properties is changed
 NewOswPortsSettingOverviewVOWithDefaults instantiates a new OswPortsSettingOverviewVO object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
-
-### GetSite
-
-`func (o *OswPortsSettingOverviewVO) GetSite() string`
-
-GetSite returns the Site field if non-nil, zero value otherwise.
-
-### GetSiteOk
-
-`func (o *OswPortsSettingOverviewVO) GetSiteOk() (*string, bool)`
-
-GetSiteOk returns a tuple with the Site field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetSite
-
-`func (o *OswPortsSettingOverviewVO) SetSite(v string)`
-
-SetSite sets Site field to given value.
-
-### HasSite
-
-`func (o *OswPortsSettingOverviewVO) HasSite() bool`
-
-HasSite returns a boolean if a field has been set.
 
 ### GetConfigMlagDad
 
@@ -236,6 +213,56 @@ SetDuplex sets Duplex field to given value.
 `func (o *OswPortsSettingOverviewVO) HasDuplex() bool`
 
 HasDuplex returns a boolean if a field has been set.
+
+### GetInPoeSchedule
+
+`func (o *OswPortsSettingOverviewVO) GetInPoeSchedule() bool`
+
+GetInPoeSchedule returns the InPoeSchedule field if non-nil, zero value otherwise.
+
+### GetInPoeScheduleOk
+
+`func (o *OswPortsSettingOverviewVO) GetInPoeScheduleOk() (*bool, bool)`
+
+GetInPoeScheduleOk returns a tuple with the InPoeSchedule field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetInPoeSchedule
+
+`func (o *OswPortsSettingOverviewVO) SetInPoeSchedule(v bool)`
+
+SetInPoeSchedule sets InPoeSchedule field to given value.
+
+### HasInPoeSchedule
+
+`func (o *OswPortsSettingOverviewVO) HasInPoeSchedule() bool`
+
+HasInPoeSchedule returns a boolean if a field has been set.
+
+### GetInPortEnableSchedule
+
+`func (o *OswPortsSettingOverviewVO) GetInPortEnableSchedule() bool`
+
+GetInPortEnableSchedule returns the InPortEnableSchedule field if non-nil, zero value otherwise.
+
+### GetInPortEnableScheduleOk
+
+`func (o *OswPortsSettingOverviewVO) GetInPortEnableScheduleOk() (*bool, bool)`
+
+GetInPortEnableScheduleOk returns a tuple with the InPortEnableSchedule field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetInPortEnableSchedule
+
+`func (o *OswPortsSettingOverviewVO) SetInPortEnableSchedule(v bool)`
+
+SetInPortEnableSchedule sets InPortEnableSchedule field to given value.
+
+### HasInPortEnableSchedule
+
+`func (o *OswPortsSettingOverviewVO) HasInPortEnableSchedule() bool`
+
+HasInPortEnableSchedule returns a boolean if a field has been set.
 
 ### GetLagSetting
 
@@ -661,6 +688,31 @@ SetProfileType sets ProfileType field to given value.
 `func (o *OswPortsSettingOverviewVO) HasProfileType() bool`
 
 HasProfileType returns a boolean if a field has been set.
+
+### GetSite
+
+`func (o *OswPortsSettingOverviewVO) GetSite() string`
+
+GetSite returns the Site field if non-nil, zero value otherwise.
+
+### GetSiteOk
+
+`func (o *OswPortsSettingOverviewVO) GetSiteOk() (*string, bool)`
+
+GetSiteOk returns a tuple with the Site field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSite
+
+`func (o *OswPortsSettingOverviewVO) SetSite(v string)`
+
+SetSite sets Site field to given value.
+
+### HasSite
+
+`func (o *OswPortsSettingOverviewVO) HasSite() bool`
+
+HasSite returns a boolean if a field has been set.
 
 ### GetStackId
 

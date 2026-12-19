@@ -19,13 +19,19 @@ var _ MappedNullable = &WifiHealthDetailVO{}
 
 // WifiHealthDetailVO struct for WifiHealthDetailVO
 type WifiHealthDetailVO struct {
+	// Access capacity score detail info
 	AccessCapacityScoreDetail *SubSingleHealthInfoDetailVO `json:"accessCapacityScoreDetail,omitempty"`
+	// Access time score detail info
 	AccessTimeScoreDetail *SubSingleHealthInfoDetailVO `json:"accessTimeScoreDetail,omitempty"`
+	// Channel interference rate score detail info
 	ChannelInterUtilDetail *ChannelInterferenceSubHealthInfoVO `json:"channelInterUtilDetail,omitempty"`
+	// Channel utilization score detail info
 	ChannelUtilScoreDetail *SubSingleHealthInfoDetailVO `json:"channelUtilScoreDetail,omitempty"`
+	// Rssi score detail info
 	RssiScoreDetail *SubSingleHealthInfoDetailVO `json:"rssiScoreDetail,omitempty"`
 	// Wifi health score
 	WifiHealthScore *int32 `json:"wifiHealthScore,omitempty"`
+	// Wireless client access quality detail info
 	WirelessClientQualityDetail *OnBoardingTimeSubHealthDetailVO `json:"wirelessClientQualityDetail,omitempty"`
 }
 

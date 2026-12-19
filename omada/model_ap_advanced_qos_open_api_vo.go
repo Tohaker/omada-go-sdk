@@ -19,21 +19,21 @@ var _ MappedNullable = &ApAdvancedQosOpenApiVO{}
 
 // ApAdvancedQosOpenApiVO struct for ApAdvancedQosOpenApiVO
 type ApAdvancedQosOpenApiVO struct {
-	// Whether Unscheduled Automatic Power Save Delivery enabled in 2.4GHz.
+	// true: Unscheduled Automatic Power Save Delivery is enabled in 2.4GHz; false: Unscheduled Automatic Power Save Delivery is disabled in 2.4GHz.
 	DeliveryEnable2g *bool `json:"deliveryEnable2g,omitempty"`
-	// Whether Unscheduled Automatic Power Save Delivery enabled in 5GHz. The field [deliveryEnable5g] will be filled in when the device supports 5GHz. If the device supports frequency division, the field indicates 5GHZ-1.(5GHZ-1 is the second part of the 5GHz band) If the device does not support frequency division, the field indicates the entire band of 5GHz.
+	// true: Unscheduled Automatic Power Save Delivery is enabled in 5GHz; false: Unscheduled Automatic Power Save Delivery is disabled in 5GHz. The field [deliveryEnable5g] will be filled in when the device supports 5GHz. If the device supports frequency division, the field indicates 5GHZ-1.(5GHZ-1 is the second part of the 5GHz band) If the device does not support frequency division, the field indicates the entire band of 5GHz.
 	DeliveryEnable5g *bool `json:"deliveryEnable5g,omitempty"`
-	// Whether Unscheduled Automatic Power Save Delivery enabled in 5GHz-2.(5GHZ-2 is the second part of the 5GHz band) The field [deliveryEnable5g2] will be filled in when the device supports 5GHz and frequency splitting.
+	// true: Unscheduled Automatic Power Save Delivery is enabled in 5GHz-2; false: Unscheduled Automatic Power Save Delivery is disabled in 5GHz-2. (5GHZ-2 is the second part of the 5GHz band) The field [deliveryEnable5g2] will be filled in when the device supports 5GHz and frequency splitting.
 	DeliveryEnable5g2 *bool `json:"deliveryEnable5g2,omitempty"`
-	// Whether Unscheduled Automatic Power Save Delivery enabled in 6GHz.
+	// true: Unscheduled Automatic Power Save Delivery is enabled in 6GHz; false: Unscheduled Automatic Power Save Delivery is disabled in 6GHz.
 	DeliveryEnable6g *bool `json:"deliveryEnable6g,omitempty"`
-	// Whether the device supports 2.4GHz.
+	// true: The device supports 2.4GHz; false: The device does not support 2.4GHz.
 	Support2g *bool `json:"support2g,omitempty"`
-	// Whether the device supports 5GHz.
+	// true: The device supports 5GHz; false: The device does not support 5GHz.
 	Support5g *bool `json:"support5g,omitempty"`
-	// Whether the device supports 5GHz frequency splitting into two parts.
+	// true: The device supports 5GHz frequency splitting into two parts; false: The device does not support 5GHz frequency splitting into two parts.
 	Support5g2 *bool `json:"support5g2,omitempty"`
-	// Whether the device supports 6GHz.
+	// true: The device supports 6GHz; false: The device does not support 6GHz.
 	Support6g *bool `json:"support6g,omitempty"`
 }
 

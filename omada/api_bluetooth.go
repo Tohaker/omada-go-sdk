@@ -25,7 +25,7 @@ type BluetoothAPI interface {
 	/*
 	BatchDeleteBtIbeaconConfig Batch delete Bluetooth Advertising
 
-	Batch delete Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+	Batch delete Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -44,74 +44,112 @@ type BluetoothAPI interface {
 	/*
 	BatchDeleteBtIbeaconConfigV2 Batch delete Bluetooth Advertising v2
 
-	Batch delete Bluetooth Advertising v2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+	Batch delete Bluetooth Advertising v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return BluetoothAPIBatchDeleteBtIbeaconConfigV2Request
+
+	Deprecated
 	*/
 	BatchDeleteBtIbeaconConfigV2(ctx context.Context, omadacId string, siteId string) BluetoothAPIBatchDeleteBtIbeaconConfigV2Request
 
 	// BatchDeleteBtIbeaconConfigV2Execute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	BatchDeleteBtIbeaconConfigV2Execute(r BluetoothAPIBatchDeleteBtIbeaconConfigV2Request) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	BatchDeleteBtIbeaconConfigV2ByVersionHeader Batch delete Bluetooth Advertising V2
+
+	Batch delete Bluetooth Advertising. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return BluetoothAPIBatchDeleteBtIbeaconConfigV2ByVersionHeaderRequest
+	*/
+	BatchDeleteBtIbeaconConfigV2ByVersionHeader(ctx context.Context, omadacId string, siteId string) BluetoothAPIBatchDeleteBtIbeaconConfigV2ByVersionHeaderRequest
+
+	// BatchDeleteBtIbeaconConfigV2ByVersionHeaderExecute executes the request
+	//  @return OperationResponseWithoutResult
+	BatchDeleteBtIbeaconConfigV2ByVersionHeaderExecute(r BluetoothAPIBatchDeleteBtIbeaconConfigV2ByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	BatchDeleteIotServer Batch Delete IoT Transport Stream
 
-	Batch Delete IoT Transport Stream.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+	Batch Delete IoT Transport Stream.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return BluetoothAPIBatchDeleteIotServerRequest
+
+	Deprecated
 	*/
 	BatchDeleteIotServer(ctx context.Context, omadacId string, siteId string) BluetoothAPIBatchDeleteIotServerRequest
 
 	// BatchDeleteIotServerExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	BatchDeleteIotServerExecute(r BluetoothAPIBatchDeleteIotServerRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	BatchModifyBtIbeaconConfig Batch modify Bluetooth Advertising
+	BatchDeleteIotServerByPost Batch delete existing IoT servers
 
-	Batch modify Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+	Batch Delete IoT Transport Stream.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@return BluetoothAPIBatchModifyBtIbeaconConfigRequest
-
-	Deprecated
+	@return BluetoothAPIBatchDeleteIotServerByPostRequest
 	*/
-	BatchModifyBtIbeaconConfig(ctx context.Context, omadacId string, siteId string) BluetoothAPIBatchModifyBtIbeaconConfigRequest
+	BatchDeleteIotServerByPost(ctx context.Context, omadacId string, siteId string) BluetoothAPIBatchDeleteIotServerByPostRequest
 
-	// BatchModifyBtIbeaconConfigExecute executes the request
+	// BatchDeleteIotServerByPostExecute executes the request
 	//  @return OperationResponseWithoutResult
-	// Deprecated
-	BatchModifyBtIbeaconConfigExecute(r BluetoothAPIBatchModifyBtIbeaconConfigRequest) (*OperationResponseWithoutResult, *http.Response, error)
+	BatchDeleteIotServerByPostExecute(r BluetoothAPIBatchDeleteIotServerByPostRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	BatchModifyBtIbeaconConfigV2 Batch modify Bluetooth Advertising
 
-	Batch modify Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+	Batch modify Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return BluetoothAPIBatchModifyBtIbeaconConfigV2Request
+
+	Deprecated
 	*/
 	BatchModifyBtIbeaconConfigV2(ctx context.Context, omadacId string, siteId string) BluetoothAPIBatchModifyBtIbeaconConfigV2Request
 
 	// BatchModifyBtIbeaconConfigV2Execute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	BatchModifyBtIbeaconConfigV2Execute(r BluetoothAPIBatchModifyBtIbeaconConfigV2Request) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	BatchModifyIotDeviceTransmitPower Batch Modify transmit power of IoT devices.
+	BatchModifyBtIbeaconConfigV2ByVersionHeader Batch modify Bluetooth Advertising V2
 
-	Batch Modify transmit power of IoT devices.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+	Batch modify Bluetooth Advertising. The request must carry the api-version header set to v2. Note that the upper limit of the parameter [advInterval] has been changed from 10240 to 10000.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return BluetoothAPIBatchModifyBtIbeaconConfigV2ByVersionHeaderRequest
+	*/
+	BatchModifyBtIbeaconConfigV2ByVersionHeader(ctx context.Context, omadacId string, siteId string) BluetoothAPIBatchModifyBtIbeaconConfigV2ByVersionHeaderRequest
+
+	// BatchModifyBtIbeaconConfigV2ByVersionHeaderExecute executes the request
+	//  @return OperationResponseWithoutResult
+	BatchModifyBtIbeaconConfigV2ByVersionHeaderExecute(r BluetoothAPIBatchModifyBtIbeaconConfigV2ByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	BatchModifyIotDeviceTransmitPower Batch modify transmit power of IoT devices
+
+	Batch Modify transmit power of IoT devices.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -125,44 +163,44 @@ type BluetoothAPI interface {
 	BatchModifyIotDeviceTransmitPowerExecute(r BluetoothAPIBatchModifyIotDeviceTransmitPowerRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	CreateBtIbeaconConfig Create Bluetooth Advertising
-
-	Create Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param omadacId Omada ID
-	@param siteId Site ID
-	@return BluetoothAPICreateBtIbeaconConfigRequest
-
-	Deprecated
-	*/
-	CreateBtIbeaconConfig(ctx context.Context, omadacId string, siteId string) BluetoothAPICreateBtIbeaconConfigRequest
-
-	// CreateBtIbeaconConfigExecute executes the request
-	//  @return OperationResponseWithoutResult
-	// Deprecated
-	CreateBtIbeaconConfigExecute(r BluetoothAPICreateBtIbeaconConfigRequest) (*OperationResponseWithoutResult, *http.Response, error)
-
-	/*
 	CreateBtIbeaconConfigV2 Create Bluetooth Advertising v2
 
-	Create Bluetooth Advertising v2. Note:The parameter [transmitPower] is deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+	Create Bluetooth Advertising v2. Note:The parameter [transmitPower] is deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return BluetoothAPICreateBtIbeaconConfigV2Request
+
+	Deprecated
 	*/
 	CreateBtIbeaconConfigV2(ctx context.Context, omadacId string, siteId string) BluetoothAPICreateBtIbeaconConfigV2Request
 
 	// CreateBtIbeaconConfigV2Execute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	CreateBtIbeaconConfigV2Execute(r BluetoothAPICreateBtIbeaconConfigV2Request) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	CreateBtIbeaconConfigV2ByVersionHeader Create Bluetooth Advertising V2
+
+	Create Bluetooth Advertising. The request must carry the api-version header set to v2. This operation is not idempotent. Duplicate requests may create multiple resources. Note that the upper limit of the parameter [advInterval] has been changed from 10240 to 10000.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return BluetoothAPICreateBtIbeaconConfigV2ByVersionHeaderRequest
+	*/
+	CreateBtIbeaconConfigV2ByVersionHeader(ctx context.Context, omadacId string, siteId string) BluetoothAPICreateBtIbeaconConfigV2ByVersionHeaderRequest
+
+	// CreateBtIbeaconConfigV2ByVersionHeaderExecute executes the request
+	//  @return OperationResponseWithoutResult
+	CreateBtIbeaconConfigV2ByVersionHeaderExecute(r BluetoothAPICreateBtIbeaconConfigV2ByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	CreateIotServer Create IoT Transport Stream
 
-	Create IoT Transport Stream setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+	Create IoT Transport Stream setting. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -176,63 +214,63 @@ type BluetoothAPI interface {
 	CreateIotServerExecute(r BluetoothAPICreateIotServerRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	DeleteBtIbeaconConfig Delete Bluetooth Advertising
+	DeleteBtIbeaconConfigV2 Delete Bluetooth Advertising v2
 
-	Delete Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+	Delete Bluetooth Advertising v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param id Bluetooth Advertising entry ID
-	@return BluetoothAPIDeleteBtIbeaconConfigRequest
+	@param configId Bluetooth Advertising entry ID
+	@return BluetoothAPIDeleteBtIbeaconConfigV2Request
 
 	Deprecated
 	*/
-	DeleteBtIbeaconConfig(ctx context.Context, omadacId string, siteId string, id string) BluetoothAPIDeleteBtIbeaconConfigRequest
+	DeleteBtIbeaconConfigV2(ctx context.Context, omadacId string, siteId string, configId string) BluetoothAPIDeleteBtIbeaconConfigV2Request
 
-	// DeleteBtIbeaconConfigExecute executes the request
+	// DeleteBtIbeaconConfigV2Execute executes the request
 	//  @return OperationResponseWithoutResult
 	// Deprecated
-	DeleteBtIbeaconConfigExecute(r BluetoothAPIDeleteBtIbeaconConfigRequest) (*OperationResponseWithoutResult, *http.Response, error)
+	DeleteBtIbeaconConfigV2Execute(r BluetoothAPIDeleteBtIbeaconConfigV2Request) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	DeleteBtIbeaconConfigV2 Delete Bluetooth Advertising v2
+	DeleteBtIbeaconConfigV2ByVersionHeader Delete Bluetooth Advertising V2
 
-	Delete Bluetooth Advertising v2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+	Delete Bluetooth Advertising. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param id Bluetooth Advertising entry ID
-	@return BluetoothAPIDeleteBtIbeaconConfigV2Request
+	@param configId Bluetooth Advertising entry ID
+	@return BluetoothAPIDeleteBtIbeaconConfigV2ByVersionHeaderRequest
 	*/
-	DeleteBtIbeaconConfigV2(ctx context.Context, omadacId string, siteId string, id string) BluetoothAPIDeleteBtIbeaconConfigV2Request
+	DeleteBtIbeaconConfigV2ByVersionHeader(ctx context.Context, omadacId string, siteId string, configId string) BluetoothAPIDeleteBtIbeaconConfigV2ByVersionHeaderRequest
 
-	// DeleteBtIbeaconConfigV2Execute executes the request
+	// DeleteBtIbeaconConfigV2ByVersionHeaderExecute executes the request
 	//  @return OperationResponseWithoutResult
-	DeleteBtIbeaconConfigV2Execute(r BluetoothAPIDeleteBtIbeaconConfigV2Request) (*OperationResponseWithoutResult, *http.Response, error)
+	DeleteBtIbeaconConfigV2ByVersionHeaderExecute(r BluetoothAPIDeleteBtIbeaconConfigV2ByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	DeleteIotServer Delete IoT Transport Stream
 
-	Delete IoT Transport Stream setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+	Delete IoT Transport Stream setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param id IoT Transport Stream entry ID
+	@param serverId IoT Transport Stream entry ID
 	@return BluetoothAPIDeleteIotServerRequest
 	*/
-	DeleteIotServer(ctx context.Context, omadacId string, siteId string, id string) BluetoothAPIDeleteIotServerRequest
+	DeleteIotServer(ctx context.Context, omadacId string, siteId string, serverId string) BluetoothAPIDeleteIotServerRequest
 
 	// DeleteIotServerExecute executes the request
 	//  @return OperationResponseWithoutResult
 	DeleteIotServerExecute(r BluetoothAPIDeleteIotServerRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	GetGridBtIbeaconDevices Get Bluetooth Advertising Devices
+	GetGridBtIbeaconDevices Get Bluetooth Advertising devices
 
-	Gets a list of devices that can configure iBeacon.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+	Gets a list of devices that can configure iBeacon.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -242,48 +280,48 @@ type BluetoothAPI interface {
 	GetGridBtIbeaconDevices(ctx context.Context, omadacId string, siteId string) BluetoothAPIGetGridBtIbeaconDevicesRequest
 
 	// GetGridBtIbeaconDevicesExecute executes the request
-	//  @return GridVOApBtDetailOpenApiVO
-	GetGridBtIbeaconDevicesExecute(r BluetoothAPIGetGridBtIbeaconDevicesRequest) (*GridVOApBtDetailOpenApiVO, *http.Response, error)
-
-	/*
-	GetGridBtIbeaconList Get Bluetooth Advertising
-
-	Get Bluetooth Advertising.  Note:The parameter [transmitPower] is deprecated, if you want to configure the Transmit Power in Bluetooth -> Radio Setting, use the v2 interface to get the Bluetooth Advertising information.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param omadacId Omada ID
-	@param siteId Site ID
-	@return BluetoothAPIGetGridBtIbeaconListRequest
-
-	Deprecated
-	*/
-	GetGridBtIbeaconList(ctx context.Context, omadacId string, siteId string) BluetoothAPIGetGridBtIbeaconListRequest
-
-	// GetGridBtIbeaconListExecute executes the request
-	//  @return GridVOIotBtIbeaconOpenApiVO
-	// Deprecated
-	GetGridBtIbeaconListExecute(r BluetoothAPIGetGridBtIbeaconListRequest) (*GridVOIotBtIbeaconOpenApiVO, *http.Response, error)
+	//  @return OperationResponseGridVOApBtDetailOpenApiVO
+	GetGridBtIbeaconDevicesExecute(r BluetoothAPIGetGridBtIbeaconDevicesRequest) (*OperationResponseGridVOApBtDetailOpenApiVO, *http.Response, error)
 
 	/*
 	GetGridBtIbeaconListV2 Get Bluetooth Advertising v2
 
-	Get Bluetooth Advertising v2. Note:The parameter [transmitPower] is deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+	Get Bluetooth Advertising v2. Note:The parameter [transmitPower] is deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return BluetoothAPIGetGridBtIbeaconListV2Request
+
+	Deprecated
 	*/
 	GetGridBtIbeaconListV2(ctx context.Context, omadacId string, siteId string) BluetoothAPIGetGridBtIbeaconListV2Request
 
 	// GetGridBtIbeaconListV2Execute executes the request
 	//  @return GridVOIotBtIbeaconOpenApiVO
+	// Deprecated
 	GetGridBtIbeaconListV2Execute(r BluetoothAPIGetGridBtIbeaconListV2Request) (*GridVOIotBtIbeaconOpenApiVO, *http.Response, error)
+
+	/*
+	GetGridBtIbeaconListV2ByVersionHeader Get Bluetooth Advertising V2
+
+	Get Bluetooth Advertising. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return BluetoothAPIGetGridBtIbeaconListV2ByVersionHeaderRequest
+	*/
+	GetGridBtIbeaconListV2ByVersionHeader(ctx context.Context, omadacId string, siteId string) BluetoothAPIGetGridBtIbeaconListV2ByVersionHeaderRequest
+
+	// GetGridBtIbeaconListV2ByVersionHeaderExecute executes the request
+	//  @return OperationResponseGridVOIotBtIbeaconOpenApiVO
+	GetGridBtIbeaconListV2ByVersionHeaderExecute(r BluetoothAPIGetGridBtIbeaconListV2ByVersionHeaderRequest) (*OperationResponseGridVOIotBtIbeaconOpenApiVO, *http.Response, error)
 
 	/*
 	GetGridIotServer Get IoT Transport Steam
 
-	Get IoT Transport Steam.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+	Get IoT Transport Steam.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -293,13 +331,13 @@ type BluetoothAPI interface {
 	GetGridIotServer(ctx context.Context, omadacId string, siteId string) BluetoothAPIGetGridIotServerRequest
 
 	// GetGridIotServerExecute executes the request
-	//  @return GridVOIotServerOpenApiVO
-	GetGridIotServerExecute(r BluetoothAPIGetGridIotServerRequest) (*GridVOIotServerOpenApiVO, *http.Response, error)
+	//  @return OperationResponseGridVOIotServerOpenApiVO
+	GetGridIotServerExecute(r BluetoothAPIGetGridIotServerRequest) (*OperationResponseGridVOIotServerOpenApiVO, *http.Response, error)
 
 	/*
 	GetIotBlueToothAgingTime Get Aging Time
 
-	The system automatically removes a device's registry entry if no data reports are received within a predefined aging period.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+	The system automatically removes a device's registry entry if no data reports are received within a predefined aging period.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -318,7 +356,7 @@ type BluetoothAPI interface {
 	/*
 	GetIotDeviceTransmitPowerInfoList Get IoT devices with transmit power
 
-	Get the list of Iot devices with transmit power information.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+	Get the list of IoT devices with transmit power information.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -328,13 +366,13 @@ type BluetoothAPI interface {
 	GetIotDeviceTransmitPowerInfoList(ctx context.Context, omadacId string, siteId string) BluetoothAPIGetIotDeviceTransmitPowerInfoListRequest
 
 	// GetIotDeviceTransmitPowerInfoListExecute executes the request
-	//  @return GridVOIotDeviceRadioInfoOpenApiVO
-	GetIotDeviceTransmitPowerInfoListExecute(r BluetoothAPIGetIotDeviceTransmitPowerInfoListRequest) (*GridVOIotDeviceRadioInfoOpenApiVO, *http.Response, error)
+	//  @return OperationResponseGridVOIotDeviceRadioInfoOpenApiVO
+	GetIotDeviceTransmitPowerInfoListExecute(r BluetoothAPIGetIotDeviceTransmitPowerInfoListRequest) (*OperationResponseGridVOIotDeviceRadioInfoOpenApiVO, *http.Response, error)
 
 	/*
-	GetIotRadioSetting Get Iot Radio Setting
+	GetIotRadioSetting Get IoT radio setting
 
-	Get Iot Radio Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+	Get IoT Radio Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -344,50 +382,50 @@ type BluetoothAPI interface {
 	GetIotRadioSetting(ctx context.Context, omadacId string, siteId string) BluetoothAPIGetIotRadioSettingRequest
 
 	// GetIotRadioSettingExecute executes the request
-	//  @return IotRadioSettingOpenApiVO
-	GetIotRadioSettingExecute(r BluetoothAPIGetIotRadioSettingRequest) (*IotRadioSettingOpenApiVO, *http.Response, error)
-
-	/*
-	ModifyBtIbeaconConfig Modify Bluetooth Advertising
-
-	Modify Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param omadacId Omada ID
-	@param siteId Site ID
-	@param id Bluetooth Advertising entry ID
-	@return BluetoothAPIModifyBtIbeaconConfigRequest
-
-	Deprecated
-	*/
-	ModifyBtIbeaconConfig(ctx context.Context, omadacId string, siteId string, id string) BluetoothAPIModifyBtIbeaconConfigRequest
-
-	// ModifyBtIbeaconConfigExecute executes the request
-	//  @return OperationResponseWithoutResult
-	// Deprecated
-	ModifyBtIbeaconConfigExecute(r BluetoothAPIModifyBtIbeaconConfigRequest) (*OperationResponseWithoutResult, *http.Response, error)
+	//  @return OperationResponseIotRadioSettingOpenApiVO
+	GetIotRadioSettingExecute(r BluetoothAPIGetIotRadioSettingRequest) (*OperationResponseIotRadioSettingOpenApiVO, *http.Response, error)
 
 	/*
 	ModifyBtIbeaconConfigV2 Modify Bluetooth Advertising v2
 
-	Modify Bluetooth Advertising v2. Note:The parameter [transmitPower] is deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+	Modify Bluetooth Advertising v2. Note:The parameter [transmitPower] is deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param id Bluetooth Advertising entry ID
+	@param configId Bluetooth Advertising entry ID
 	@return BluetoothAPIModifyBtIbeaconConfigV2Request
+
+	Deprecated
 	*/
-	ModifyBtIbeaconConfigV2(ctx context.Context, omadacId string, siteId string, id string) BluetoothAPIModifyBtIbeaconConfigV2Request
+	ModifyBtIbeaconConfigV2(ctx context.Context, omadacId string, siteId string, configId string) BluetoothAPIModifyBtIbeaconConfigV2Request
 
 	// ModifyBtIbeaconConfigV2Execute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	ModifyBtIbeaconConfigV2Execute(r BluetoothAPIModifyBtIbeaconConfigV2Request) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	ModifyBtIbeaconConfigV2ByVersionHeader Modify Bluetooth Advertising V2
+
+	Modify Bluetooth Advertising. The request must carry the api-version header set to v2. Note that the upper limit of the parameter [advInterval] has been changed from 10240 to 10000.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param configId Bluetooth Advertising entry ID
+	@return BluetoothAPIModifyBtIbeaconConfigV2ByVersionHeaderRequest
+	*/
+	ModifyBtIbeaconConfigV2ByVersionHeader(ctx context.Context, omadacId string, siteId string, configId string) BluetoothAPIModifyBtIbeaconConfigV2ByVersionHeaderRequest
+
+	// ModifyBtIbeaconConfigV2ByVersionHeaderExecute executes the request
+	//  @return OperationResponseWithoutResult
+	ModifyBtIbeaconConfigV2ByVersionHeaderExecute(r BluetoothAPIModifyBtIbeaconConfigV2ByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	ModifyIotBlueToothAgingTime Modify Aging Time
 
-	Modify Aging Time. Note: The modification of AgingTime now follows Bluetooth -> Radio Setting, please use the Radio Setting interface to configure AgingTime.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+	Modify Aging Time. Note: The modification of AgingTime now follows Bluetooth -> Radio Setting, please use the Radio Setting interface to configure AgingTime.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -404,9 +442,9 @@ type BluetoothAPI interface {
 	ModifyIotBlueToothAgingTimeExecute(r BluetoothAPIModifyIotBlueToothAgingTimeRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	ModifyIotRadioSetting Modify Iot Radio Setting
+	ModifyIotRadioSetting Modify IoT radio setting
 
-	Modify Iot Radio Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+	Modify IoT Radio Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -422,15 +460,15 @@ type BluetoothAPI interface {
 	/*
 	ModifyIotServer Modify IoT Transport Steam
 
-	Modify IoT Transport Steam.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+	Modify IoT Transport Steam.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param id IoT Transport Stream entry ID
+	@param serverId IoT Transport Stream entry ID
 	@return BluetoothAPIModifyIotServerRequest
 	*/
-	ModifyIotServer(ctx context.Context, omadacId string, siteId string, id string) BluetoothAPIModifyIotServerRequest
+	ModifyIotServer(ctx context.Context, omadacId string, siteId string, serverId string) BluetoothAPIModifyIotServerRequest
 
 	// ModifyIotServerExecute executes the request
 	//  @return OperationResponseWithoutResult
@@ -460,7 +498,7 @@ func (r BluetoothAPIBatchDeleteBtIbeaconConfigRequest) Execute() (*OperationResp
 /*
 BatchDeleteBtIbeaconConfig Batch delete Bluetooth Advertising
 
-Batch delete Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+Batch delete Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -595,12 +633,14 @@ func (r BluetoothAPIBatchDeleteBtIbeaconConfigV2Request) Execute() (*OperationRe
 /*
 BatchDeleteBtIbeaconConfigV2 Batch delete Bluetooth Advertising v2
 
-Batch delete Bluetooth Advertising v2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+Batch delete Bluetooth Advertising v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return BluetoothAPIBatchDeleteBtIbeaconConfigV2Request
+
+Deprecated
 */
 func (a *BluetoothAPIService) BatchDeleteBtIbeaconConfigV2(ctx context.Context, omadacId string, siteId string) BluetoothAPIBatchDeleteBtIbeaconConfigV2Request {
 	return BluetoothAPIBatchDeleteBtIbeaconConfigV2Request{
@@ -613,6 +653,7 @@ func (a *BluetoothAPIService) BatchDeleteBtIbeaconConfigV2(ctx context.Context, 
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *BluetoothAPIService) BatchDeleteBtIbeaconConfigV2Execute(r BluetoothAPIBatchDeleteBtIbeaconConfigV2Request) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
@@ -707,6 +748,149 @@ func (a *BluetoothAPIService) BatchDeleteBtIbeaconConfigV2Execute(r BluetoothAPI
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type BluetoothAPIBatchDeleteBtIbeaconConfigV2ByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService BluetoothAPI
+	omadacId string
+	siteId string
+	apiVersion *string
+	batchDeleteCommonOpenApiVO *BatchDeleteCommonOpenApiVO
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r BluetoothAPIBatchDeleteBtIbeaconConfigV2ByVersionHeaderRequest) ApiVersion(apiVersion string) BluetoothAPIBatchDeleteBtIbeaconConfigV2ByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r BluetoothAPIBatchDeleteBtIbeaconConfigV2ByVersionHeaderRequest) BatchDeleteCommonOpenApiVO(batchDeleteCommonOpenApiVO BatchDeleteCommonOpenApiVO) BluetoothAPIBatchDeleteBtIbeaconConfigV2ByVersionHeaderRequest {
+	r.batchDeleteCommonOpenApiVO = &batchDeleteCommonOpenApiVO
+	return r
+}
+
+func (r BluetoothAPIBatchDeleteBtIbeaconConfigV2ByVersionHeaderRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.BatchDeleteBtIbeaconConfigV2ByVersionHeaderExecute(r)
+}
+
+/*
+BatchDeleteBtIbeaconConfigV2ByVersionHeader Batch delete Bluetooth Advertising V2
+
+Batch delete Bluetooth Advertising. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return BluetoothAPIBatchDeleteBtIbeaconConfigV2ByVersionHeaderRequest
+*/
+func (a *BluetoothAPIService) BatchDeleteBtIbeaconConfigV2ByVersionHeader(ctx context.Context, omadacId string, siteId string) BluetoothAPIBatchDeleteBtIbeaconConfigV2ByVersionHeaderRequest {
+	return BluetoothAPIBatchDeleteBtIbeaconConfigV2ByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *BluetoothAPIService) BatchDeleteBtIbeaconConfigV2ByVersionHeaderExecute(r BluetoothAPIBatchDeleteBtIbeaconConfigV2ByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BluetoothAPIService.BatchDeleteBtIbeaconConfigV2ByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/setting/iot/devices/config/batch-delete"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+	if r.batchDeleteCommonOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("batchDeleteCommonOpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	// body params
+	localVarPostBody = r.batchDeleteCommonOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type BluetoothAPIBatchDeleteIotServerRequest struct {
 	ctx context.Context
 	ApiService BluetoothAPI
@@ -727,12 +911,14 @@ func (r BluetoothAPIBatchDeleteIotServerRequest) Execute() (*OperationResponseWi
 /*
 BatchDeleteIotServer Batch Delete IoT Transport Stream
 
-Batch Delete IoT Transport Stream.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+Batch Delete IoT Transport Stream.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return BluetoothAPIBatchDeleteIotServerRequest
+
+Deprecated
 */
 func (a *BluetoothAPIService) BatchDeleteIotServer(ctx context.Context, omadacId string, siteId string) BluetoothAPIBatchDeleteIotServerRequest {
 	return BluetoothAPIBatchDeleteIotServerRequest{
@@ -745,6 +931,7 @@ func (a *BluetoothAPIService) BatchDeleteIotServer(ctx context.Context, omadacId
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *BluetoothAPIService) BatchDeleteIotServerExecute(r BluetoothAPIBatchDeleteIotServerRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
@@ -839,37 +1026,35 @@ func (a *BluetoothAPIService) BatchDeleteIotServerExecute(r BluetoothAPIBatchDel
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type BluetoothAPIBatchModifyBtIbeaconConfigRequest struct {
+type BluetoothAPIBatchDeleteIotServerByPostRequest struct {
 	ctx context.Context
 	ApiService BluetoothAPI
 	omadacId string
 	siteId string
-	batchModifyIbeaconOpenApiVO *BatchModifyIbeaconOpenApiVO
+	batchDeleteCommonOpenApiVO *BatchDeleteCommonOpenApiVO
 }
 
-func (r BluetoothAPIBatchModifyBtIbeaconConfigRequest) BatchModifyIbeaconOpenApiVO(batchModifyIbeaconOpenApiVO BatchModifyIbeaconOpenApiVO) BluetoothAPIBatchModifyBtIbeaconConfigRequest {
-	r.batchModifyIbeaconOpenApiVO = &batchModifyIbeaconOpenApiVO
+func (r BluetoothAPIBatchDeleteIotServerByPostRequest) BatchDeleteCommonOpenApiVO(batchDeleteCommonOpenApiVO BatchDeleteCommonOpenApiVO) BluetoothAPIBatchDeleteIotServerByPostRequest {
+	r.batchDeleteCommonOpenApiVO = &batchDeleteCommonOpenApiVO
 	return r
 }
 
-func (r BluetoothAPIBatchModifyBtIbeaconConfigRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.BatchModifyBtIbeaconConfigExecute(r)
+func (r BluetoothAPIBatchDeleteIotServerByPostRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.BatchDeleteIotServerByPostExecute(r)
 }
 
 /*
-BatchModifyBtIbeaconConfig Batch modify Bluetooth Advertising
+BatchDeleteIotServerByPost Batch delete existing IoT servers
 
-Batch modify Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+Batch Delete IoT Transport Stream.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @return BluetoothAPIBatchModifyBtIbeaconConfigRequest
-
-Deprecated
+ @return BluetoothAPIBatchDeleteIotServerByPostRequest
 */
-func (a *BluetoothAPIService) BatchModifyBtIbeaconConfig(ctx context.Context, omadacId string, siteId string) BluetoothAPIBatchModifyBtIbeaconConfigRequest {
-	return BluetoothAPIBatchModifyBtIbeaconConfigRequest{
+func (a *BluetoothAPIService) BatchDeleteIotServerByPost(ctx context.Context, omadacId string, siteId string) BluetoothAPIBatchDeleteIotServerByPostRequest {
+	return BluetoothAPIBatchDeleteIotServerByPostRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -879,8 +1064,7 @@ func (a *BluetoothAPIService) BatchModifyBtIbeaconConfig(ctx context.Context, om
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
-// Deprecated
-func (a *BluetoothAPIService) BatchModifyBtIbeaconConfigExecute(r BluetoothAPIBatchModifyBtIbeaconConfigRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+func (a *BluetoothAPIService) BatchDeleteIotServerByPostExecute(r BluetoothAPIBatchDeleteIotServerByPostRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
@@ -888,20 +1072,20 @@ func (a *BluetoothAPIService) BatchModifyBtIbeaconConfigExecute(r BluetoothAPIBa
 		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BluetoothAPIService.BatchModifyBtIbeaconConfig")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BluetoothAPIService.BatchDeleteIotServerByPost")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/setting/iot/devices/config/batch-config"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/setting/iot/servers/batch-delete"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.batchModifyIbeaconOpenApiVO == nil {
-		return localVarReturnValue, nil, reportError("batchModifyIbeaconOpenApiVO is required and must be specified")
+	if r.batchDeleteCommonOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("batchDeleteCommonOpenApiVO is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -922,7 +1106,7 @@ func (a *BluetoothAPIService) BatchModifyBtIbeaconConfigExecute(r BluetoothAPIBa
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.batchModifyIbeaconOpenApiVO
+	localVarPostBody = r.batchDeleteCommonOpenApiVO
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -994,12 +1178,14 @@ func (r BluetoothAPIBatchModifyBtIbeaconConfigV2Request) Execute() (*OperationRe
 /*
 BatchModifyBtIbeaconConfigV2 Batch modify Bluetooth Advertising
 
-Batch modify Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+Batch modify Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return BluetoothAPIBatchModifyBtIbeaconConfigV2Request
+
+Deprecated
 */
 func (a *BluetoothAPIService) BatchModifyBtIbeaconConfigV2(ctx context.Context, omadacId string, siteId string) BluetoothAPIBatchModifyBtIbeaconConfigV2Request {
 	return BluetoothAPIBatchModifyBtIbeaconConfigV2Request{
@@ -1012,6 +1198,7 @@ func (a *BluetoothAPIService) BatchModifyBtIbeaconConfigV2(ctx context.Context, 
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *BluetoothAPIService) BatchModifyBtIbeaconConfigV2Execute(r BluetoothAPIBatchModifyBtIbeaconConfigV2Request) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -1106,6 +1293,149 @@ func (a *BluetoothAPIService) BatchModifyBtIbeaconConfigV2Execute(r BluetoothAPI
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type BluetoothAPIBatchModifyBtIbeaconConfigV2ByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService BluetoothAPI
+	omadacId string
+	siteId string
+	apiVersion *string
+	batchModifyIbeaconV2OpenApiVO *BatchModifyIbeaconV2OpenApiVO
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r BluetoothAPIBatchModifyBtIbeaconConfigV2ByVersionHeaderRequest) ApiVersion(apiVersion string) BluetoothAPIBatchModifyBtIbeaconConfigV2ByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r BluetoothAPIBatchModifyBtIbeaconConfigV2ByVersionHeaderRequest) BatchModifyIbeaconV2OpenApiVO(batchModifyIbeaconV2OpenApiVO BatchModifyIbeaconV2OpenApiVO) BluetoothAPIBatchModifyBtIbeaconConfigV2ByVersionHeaderRequest {
+	r.batchModifyIbeaconV2OpenApiVO = &batchModifyIbeaconV2OpenApiVO
+	return r
+}
+
+func (r BluetoothAPIBatchModifyBtIbeaconConfigV2ByVersionHeaderRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.BatchModifyBtIbeaconConfigV2ByVersionHeaderExecute(r)
+}
+
+/*
+BatchModifyBtIbeaconConfigV2ByVersionHeader Batch modify Bluetooth Advertising V2
+
+Batch modify Bluetooth Advertising. The request must carry the api-version header set to v2. Note that the upper limit of the parameter [advInterval] has been changed from 10240 to 10000.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return BluetoothAPIBatchModifyBtIbeaconConfigV2ByVersionHeaderRequest
+*/
+func (a *BluetoothAPIService) BatchModifyBtIbeaconConfigV2ByVersionHeader(ctx context.Context, omadacId string, siteId string) BluetoothAPIBatchModifyBtIbeaconConfigV2ByVersionHeaderRequest {
+	return BluetoothAPIBatchModifyBtIbeaconConfigV2ByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *BluetoothAPIService) BatchModifyBtIbeaconConfigV2ByVersionHeaderExecute(r BluetoothAPIBatchModifyBtIbeaconConfigV2ByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BluetoothAPIService.BatchModifyBtIbeaconConfigV2ByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/setting/iot/devices/config/batch-config"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+	if r.batchModifyIbeaconV2OpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("batchModifyIbeaconV2OpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	// body params
+	localVarPostBody = r.batchModifyIbeaconV2OpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type BluetoothAPIBatchModifyIotDeviceTransmitPowerRequest struct {
 	ctx context.Context
 	ApiService BluetoothAPI
@@ -1124,9 +1454,9 @@ func (r BluetoothAPIBatchModifyIotDeviceTransmitPowerRequest) Execute() (*Operat
 }
 
 /*
-BatchModifyIotDeviceTransmitPower Batch Modify transmit power of IoT devices.
+BatchModifyIotDeviceTransmitPower Batch modify transmit power of IoT devices
 
-Batch Modify transmit power of IoT devices.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+Batch Modify transmit power of IoT devices.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1238,141 +1568,6 @@ func (a *BluetoothAPIService) BatchModifyIotDeviceTransmitPowerExecute(r Bluetoo
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type BluetoothAPICreateBtIbeaconConfigRequest struct {
-	ctx context.Context
-	ApiService BluetoothAPI
-	omadacId string
-	siteId string
-	configIotBtIbeaconOpenApiVO *ConfigIotBtIbeaconOpenApiVO
-}
-
-func (r BluetoothAPICreateBtIbeaconConfigRequest) ConfigIotBtIbeaconOpenApiVO(configIotBtIbeaconOpenApiVO ConfigIotBtIbeaconOpenApiVO) BluetoothAPICreateBtIbeaconConfigRequest {
-	r.configIotBtIbeaconOpenApiVO = &configIotBtIbeaconOpenApiVO
-	return r
-}
-
-func (r BluetoothAPICreateBtIbeaconConfigRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.CreateBtIbeaconConfigExecute(r)
-}
-
-/*
-CreateBtIbeaconConfig Create Bluetooth Advertising
-
-Create Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param omadacId Omada ID
- @param siteId Site ID
- @return BluetoothAPICreateBtIbeaconConfigRequest
-
-Deprecated
-*/
-func (a *BluetoothAPIService) CreateBtIbeaconConfig(ctx context.Context, omadacId string, siteId string) BluetoothAPICreateBtIbeaconConfigRequest {
-	return BluetoothAPICreateBtIbeaconConfigRequest{
-		ApiService: a,
-		ctx: ctx,
-		omadacId: omadacId,
-		siteId: siteId,
-	}
-}
-
-// Execute executes the request
-//  @return OperationResponseWithoutResult
-// Deprecated
-func (a *BluetoothAPIService) CreateBtIbeaconConfigExecute(r BluetoothAPICreateBtIbeaconConfigRequest) (*OperationResponseWithoutResult, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OperationResponseWithoutResult
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BluetoothAPIService.CreateBtIbeaconConfig")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/setting/iot/devices/config"
-	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.configIotBtIbeaconOpenApiVO == nil {
-		return localVarReturnValue, nil, reportError("configIotBtIbeaconOpenApiVO is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.configIotBtIbeaconOpenApiVO
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
 type BluetoothAPICreateBtIbeaconConfigV2Request struct {
 	ctx context.Context
 	ApiService BluetoothAPI
@@ -1393,12 +1588,14 @@ func (r BluetoothAPICreateBtIbeaconConfigV2Request) Execute() (*OperationRespons
 /*
 CreateBtIbeaconConfigV2 Create Bluetooth Advertising v2
 
-Create Bluetooth Advertising v2. Note:The parameter [transmitPower] is deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+Create Bluetooth Advertising v2. Note:The parameter [transmitPower] is deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return BluetoothAPICreateBtIbeaconConfigV2Request
+
+Deprecated
 */
 func (a *BluetoothAPIService) CreateBtIbeaconConfigV2(ctx context.Context, omadacId string, siteId string) BluetoothAPICreateBtIbeaconConfigV2Request {
 	return BluetoothAPICreateBtIbeaconConfigV2Request{
@@ -1411,6 +1608,7 @@ func (a *BluetoothAPIService) CreateBtIbeaconConfigV2(ctx context.Context, omada
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *BluetoothAPIService) CreateBtIbeaconConfigV2Execute(r BluetoothAPICreateBtIbeaconConfigV2Request) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -1505,6 +1703,149 @@ func (a *BluetoothAPIService) CreateBtIbeaconConfigV2Execute(r BluetoothAPICreat
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type BluetoothAPICreateBtIbeaconConfigV2ByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService BluetoothAPI
+	omadacId string
+	siteId string
+	apiVersion *string
+	configIotBtIbeaconV2OpenApiVO *ConfigIotBtIbeaconV2OpenApiVO
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r BluetoothAPICreateBtIbeaconConfigV2ByVersionHeaderRequest) ApiVersion(apiVersion string) BluetoothAPICreateBtIbeaconConfigV2ByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r BluetoothAPICreateBtIbeaconConfigV2ByVersionHeaderRequest) ConfigIotBtIbeaconV2OpenApiVO(configIotBtIbeaconV2OpenApiVO ConfigIotBtIbeaconV2OpenApiVO) BluetoothAPICreateBtIbeaconConfigV2ByVersionHeaderRequest {
+	r.configIotBtIbeaconV2OpenApiVO = &configIotBtIbeaconV2OpenApiVO
+	return r
+}
+
+func (r BluetoothAPICreateBtIbeaconConfigV2ByVersionHeaderRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.CreateBtIbeaconConfigV2ByVersionHeaderExecute(r)
+}
+
+/*
+CreateBtIbeaconConfigV2ByVersionHeader Create Bluetooth Advertising V2
+
+Create Bluetooth Advertising. The request must carry the api-version header set to v2. This operation is not idempotent. Duplicate requests may create multiple resources. Note that the upper limit of the parameter [advInterval] has been changed from 10240 to 10000.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return BluetoothAPICreateBtIbeaconConfigV2ByVersionHeaderRequest
+*/
+func (a *BluetoothAPIService) CreateBtIbeaconConfigV2ByVersionHeader(ctx context.Context, omadacId string, siteId string) BluetoothAPICreateBtIbeaconConfigV2ByVersionHeaderRequest {
+	return BluetoothAPICreateBtIbeaconConfigV2ByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *BluetoothAPIService) CreateBtIbeaconConfigV2ByVersionHeaderExecute(r BluetoothAPICreateBtIbeaconConfigV2ByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BluetoothAPIService.CreateBtIbeaconConfigV2ByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/setting/iot/devices/config"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+	if r.configIotBtIbeaconV2OpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("configIotBtIbeaconV2OpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	// body params
+	localVarPostBody = r.configIotBtIbeaconV2OpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type BluetoothAPICreateIotServerRequest struct {
 	ctx context.Context
 	ApiService BluetoothAPI
@@ -1525,7 +1866,7 @@ func (r BluetoothAPICreateIotServerRequest) Execute() (*OperationResponseWithout
 /*
 CreateIotServer Create IoT Transport Stream
 
-Create IoT Transport Stream setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+Create IoT Transport Stream setting. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1637,45 +1978,45 @@ func (a *BluetoothAPIService) CreateIotServerExecute(r BluetoothAPICreateIotServ
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type BluetoothAPIDeleteBtIbeaconConfigRequest struct {
+type BluetoothAPIDeleteBtIbeaconConfigV2Request struct {
 	ctx context.Context
 	ApiService BluetoothAPI
 	omadacId string
 	siteId string
-	id string
+	configId string
 }
 
-func (r BluetoothAPIDeleteBtIbeaconConfigRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.DeleteBtIbeaconConfigExecute(r)
+func (r BluetoothAPIDeleteBtIbeaconConfigV2Request) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.DeleteBtIbeaconConfigV2Execute(r)
 }
 
 /*
-DeleteBtIbeaconConfig Delete Bluetooth Advertising
+DeleteBtIbeaconConfigV2 Delete Bluetooth Advertising v2
 
-Delete Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+Delete Bluetooth Advertising v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param id Bluetooth Advertising entry ID
- @return BluetoothAPIDeleteBtIbeaconConfigRequest
+ @param configId Bluetooth Advertising entry ID
+ @return BluetoothAPIDeleteBtIbeaconConfigV2Request
 
 Deprecated
 */
-func (a *BluetoothAPIService) DeleteBtIbeaconConfig(ctx context.Context, omadacId string, siteId string, id string) BluetoothAPIDeleteBtIbeaconConfigRequest {
-	return BluetoothAPIDeleteBtIbeaconConfigRequest{
+func (a *BluetoothAPIService) DeleteBtIbeaconConfigV2(ctx context.Context, omadacId string, siteId string, configId string) BluetoothAPIDeleteBtIbeaconConfigV2Request {
+	return BluetoothAPIDeleteBtIbeaconConfigV2Request{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
 		siteId: siteId,
-		id: id,
+		configId: configId,
 	}
 }
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
 // Deprecated
-func (a *BluetoothAPIService) DeleteBtIbeaconConfigExecute(r BluetoothAPIDeleteBtIbeaconConfigRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+func (a *BluetoothAPIService) DeleteBtIbeaconConfigV2Execute(r BluetoothAPIDeleteBtIbeaconConfigV2Request) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
 		localVarPostBody     interface{}
@@ -1683,15 +2024,15 @@ func (a *BluetoothAPIService) DeleteBtIbeaconConfigExecute(r BluetoothAPIDeleteB
 		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BluetoothAPIService.DeleteBtIbeaconConfig")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BluetoothAPIService.DeleteBtIbeaconConfigV2")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/setting/iot/devices/config/{id}"
+	localVarPath := localBasePath + "/openapi/v2/{omadacId}/sites/{siteId}/setting/iot/devices/config/{configId}"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"configId"+"}", url.PathEscape(parameterValueToString(r.configId, "configId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -1765,42 +2106,49 @@ func (a *BluetoothAPIService) DeleteBtIbeaconConfigExecute(r BluetoothAPIDeleteB
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type BluetoothAPIDeleteBtIbeaconConfigV2Request struct {
+type BluetoothAPIDeleteBtIbeaconConfigV2ByVersionHeaderRequest struct {
 	ctx context.Context
 	ApiService BluetoothAPI
 	omadacId string
 	siteId string
-	id string
+	configId string
+	apiVersion *string
 }
 
-func (r BluetoothAPIDeleteBtIbeaconConfigV2Request) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.DeleteBtIbeaconConfigV2Execute(r)
+// API version. Must be set to v2 for this endpoint.
+func (r BluetoothAPIDeleteBtIbeaconConfigV2ByVersionHeaderRequest) ApiVersion(apiVersion string) BluetoothAPIDeleteBtIbeaconConfigV2ByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r BluetoothAPIDeleteBtIbeaconConfigV2ByVersionHeaderRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.DeleteBtIbeaconConfigV2ByVersionHeaderExecute(r)
 }
 
 /*
-DeleteBtIbeaconConfigV2 Delete Bluetooth Advertising v2
+DeleteBtIbeaconConfigV2ByVersionHeader Delete Bluetooth Advertising V2
 
-Delete Bluetooth Advertising v2.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+Delete Bluetooth Advertising. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param id Bluetooth Advertising entry ID
- @return BluetoothAPIDeleteBtIbeaconConfigV2Request
+ @param configId Bluetooth Advertising entry ID
+ @return BluetoothAPIDeleteBtIbeaconConfigV2ByVersionHeaderRequest
 */
-func (a *BluetoothAPIService) DeleteBtIbeaconConfigV2(ctx context.Context, omadacId string, siteId string, id string) BluetoothAPIDeleteBtIbeaconConfigV2Request {
-	return BluetoothAPIDeleteBtIbeaconConfigV2Request{
+func (a *BluetoothAPIService) DeleteBtIbeaconConfigV2ByVersionHeader(ctx context.Context, omadacId string, siteId string, configId string) BluetoothAPIDeleteBtIbeaconConfigV2ByVersionHeaderRequest {
+	return BluetoothAPIDeleteBtIbeaconConfigV2ByVersionHeaderRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
 		siteId: siteId,
-		id: id,
+		configId: configId,
 	}
 }
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
-func (a *BluetoothAPIService) DeleteBtIbeaconConfigV2Execute(r BluetoothAPIDeleteBtIbeaconConfigV2Request) (*OperationResponseWithoutResult, *http.Response, error) {
+func (a *BluetoothAPIService) DeleteBtIbeaconConfigV2ByVersionHeaderExecute(r BluetoothAPIDeleteBtIbeaconConfigV2ByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
 		localVarPostBody     interface{}
@@ -1808,19 +2156,22 @@ func (a *BluetoothAPIService) DeleteBtIbeaconConfigV2Execute(r BluetoothAPIDelet
 		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BluetoothAPIService.DeleteBtIbeaconConfigV2")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BluetoothAPIService.DeleteBtIbeaconConfigV2ByVersionHeader")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v2/{omadacId}/sites/{siteId}/setting/iot/devices/config/{id}"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/setting/iot/devices/config/{configId}"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"configId"+"}", url.PathEscape(parameterValueToString(r.configId, "configId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
 
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -1839,6 +2190,7 @@ func (a *BluetoothAPIService) DeleteBtIbeaconConfigV2Execute(r BluetoothAPIDelet
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -1895,7 +2247,7 @@ type BluetoothAPIDeleteIotServerRequest struct {
 	ApiService BluetoothAPI
 	omadacId string
 	siteId string
-	id string
+	serverId string
 }
 
 func (r BluetoothAPIDeleteIotServerRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
@@ -1905,21 +2257,21 @@ func (r BluetoothAPIDeleteIotServerRequest) Execute() (*OperationResponseWithout
 /*
 DeleteIotServer Delete IoT Transport Stream
 
-Delete IoT Transport Stream setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+Delete IoT Transport Stream setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param id IoT Transport Stream entry ID
+ @param serverId IoT Transport Stream entry ID
  @return BluetoothAPIDeleteIotServerRequest
 */
-func (a *BluetoothAPIService) DeleteIotServer(ctx context.Context, omadacId string, siteId string, id string) BluetoothAPIDeleteIotServerRequest {
+func (a *BluetoothAPIService) DeleteIotServer(ctx context.Context, omadacId string, siteId string, serverId string) BluetoothAPIDeleteIotServerRequest {
 	return BluetoothAPIDeleteIotServerRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
 		siteId: siteId,
-		id: id,
+		serverId: serverId,
 	}
 }
 
@@ -1938,10 +2290,10 @@ func (a *BluetoothAPIService) DeleteIotServerExecute(r BluetoothAPIDeleteIotServ
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/setting/iot/servers/{id}"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/setting/iot/servers/{serverId}"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"serverId"+"}", url.PathEscape(parameterValueToString(r.serverId, "serverId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -2024,26 +2376,26 @@ type BluetoothAPIGetGridBtIbeaconDevicesRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r BluetoothAPIGetGridBtIbeaconDevicesRequest) Page(page int32) BluetoothAPIGetGridBtIbeaconDevicesRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r BluetoothAPIGetGridBtIbeaconDevicesRequest) PageSize(pageSize int32) BluetoothAPIGetGridBtIbeaconDevicesRequest {
 	r.pageSize = &pageSize
 	return r
 }
 
-func (r BluetoothAPIGetGridBtIbeaconDevicesRequest) Execute() (*GridVOApBtDetailOpenApiVO, *http.Response, error) {
+func (r BluetoothAPIGetGridBtIbeaconDevicesRequest) Execute() (*OperationResponseGridVOApBtDetailOpenApiVO, *http.Response, error) {
 	return r.ApiService.GetGridBtIbeaconDevicesExecute(r)
 }
 
 /*
-GetGridBtIbeaconDevices Get Bluetooth Advertising Devices
+GetGridBtIbeaconDevices Get Bluetooth Advertising devices
 
-Gets a list of devices that can configure iBeacon.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+Gets a list of devices that can configure iBeacon.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2060,13 +2412,13 @@ func (a *BluetoothAPIService) GetGridBtIbeaconDevices(ctx context.Context, omada
 }
 
 // Execute executes the request
-//  @return GridVOApBtDetailOpenApiVO
-func (a *BluetoothAPIService) GetGridBtIbeaconDevicesExecute(r BluetoothAPIGetGridBtIbeaconDevicesRequest) (*GridVOApBtDetailOpenApiVO, *http.Response, error) {
+//  @return OperationResponseGridVOApBtDetailOpenApiVO
+func (a *BluetoothAPIService) GetGridBtIbeaconDevicesExecute(r BluetoothAPIGetGridBtIbeaconDevicesRequest) (*OperationResponseGridVOApBtDetailOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *GridVOApBtDetailOpenApiVO
+		localVarReturnValue  *OperationResponseGridVOApBtDetailOpenApiVO
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BluetoothAPIService.GetGridBtIbeaconDevices")
@@ -2081,161 +2433,21 @@ func (a *BluetoothAPIService) GetGridBtIbeaconDevicesExecute(r BluetoothAPIGetGr
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
+
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
 	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
 	}
-
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type BluetoothAPIGetGridBtIbeaconListRequest struct {
-	ctx context.Context
-	ApiService BluetoothAPI
-	omadacId string
-	siteId string
-	page *int32
-	pageSize *int32
-}
-
-// Start page number. Start from 1.
-func (r BluetoothAPIGetGridBtIbeaconListRequest) Page(page int32) BluetoothAPIGetGridBtIbeaconListRequest {
-	r.page = &page
-	return r
-}
-
-// Number of entries per page. It should be within the range of 1–1000.
-func (r BluetoothAPIGetGridBtIbeaconListRequest) PageSize(pageSize int32) BluetoothAPIGetGridBtIbeaconListRequest {
-	r.pageSize = &pageSize
-	return r
-}
-
-func (r BluetoothAPIGetGridBtIbeaconListRequest) Execute() (*GridVOIotBtIbeaconOpenApiVO, *http.Response, error) {
-	return r.ApiService.GetGridBtIbeaconListExecute(r)
-}
-
-/*
-GetGridBtIbeaconList Get Bluetooth Advertising
-
-Get Bluetooth Advertising.  Note:The parameter [transmitPower] is deprecated, if you want to configure the Transmit Power in Bluetooth -> Radio Setting, use the v2 interface to get the Bluetooth Advertising information.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param omadacId Omada ID
- @param siteId Site ID
- @return BluetoothAPIGetGridBtIbeaconListRequest
-
-Deprecated
-*/
-func (a *BluetoothAPIService) GetGridBtIbeaconList(ctx context.Context, omadacId string, siteId string) BluetoothAPIGetGridBtIbeaconListRequest {
-	return BluetoothAPIGetGridBtIbeaconListRequest{
-		ApiService: a,
-		ctx: ctx,
-		omadacId: omadacId,
-		siteId: siteId,
-	}
-}
-
-// Execute executes the request
-//  @return GridVOIotBtIbeaconOpenApiVO
-// Deprecated
-func (a *BluetoothAPIService) GetGridBtIbeaconListExecute(r BluetoothAPIGetGridBtIbeaconListRequest) (*GridVOIotBtIbeaconOpenApiVO, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *GridVOIotBtIbeaconOpenApiVO
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BluetoothAPIService.GetGridBtIbeaconList")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/setting/iot/devices/config"
-	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
-
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -2313,13 +2525,13 @@ type BluetoothAPIGetGridBtIbeaconListV2Request struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r BluetoothAPIGetGridBtIbeaconListV2Request) Page(page int32) BluetoothAPIGetGridBtIbeaconListV2Request {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r BluetoothAPIGetGridBtIbeaconListV2Request) PageSize(pageSize int32) BluetoothAPIGetGridBtIbeaconListV2Request {
 	r.pageSize = &pageSize
 	return r
@@ -2332,12 +2544,14 @@ func (r BluetoothAPIGetGridBtIbeaconListV2Request) Execute() (*GridVOIotBtIbeaco
 /*
 GetGridBtIbeaconListV2 Get Bluetooth Advertising v2
 
-Get Bluetooth Advertising v2. Note:The parameter [transmitPower] is deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+Get Bluetooth Advertising v2. Note:The parameter [transmitPower] is deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return BluetoothAPIGetGridBtIbeaconListV2Request
+
+Deprecated
 */
 func (a *BluetoothAPIService) GetGridBtIbeaconListV2(ctx context.Context, omadacId string, siteId string) BluetoothAPIGetGridBtIbeaconListV2Request {
 	return BluetoothAPIGetGridBtIbeaconListV2Request{
@@ -2350,6 +2564,7 @@ func (a *BluetoothAPIService) GetGridBtIbeaconListV2(ctx context.Context, omadac
 
 // Execute executes the request
 //  @return GridVOIotBtIbeaconOpenApiVO
+// Deprecated
 func (a *BluetoothAPIService) GetGridBtIbeaconListV2Execute(r BluetoothAPIGetGridBtIbeaconListV2Request) (*GridVOIotBtIbeaconOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -2370,15 +2585,21 @@ func (a *BluetoothAPIService) GetGridBtIbeaconListV2Execute(r BluetoothAPIGetGri
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -2447,6 +2668,166 @@ func (a *BluetoothAPIService) GetGridBtIbeaconListV2Execute(r BluetoothAPIGetGri
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type BluetoothAPIGetGridBtIbeaconListV2ByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService BluetoothAPI
+	omadacId string
+	siteId string
+	apiVersion *string
+	page *int32
+	pageSize *int32
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r BluetoothAPIGetGridBtIbeaconListV2ByVersionHeaderRequest) ApiVersion(apiVersion string) BluetoothAPIGetGridBtIbeaconListV2ByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r BluetoothAPIGetGridBtIbeaconListV2ByVersionHeaderRequest) Page(page int32) BluetoothAPIGetGridBtIbeaconListV2ByVersionHeaderRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
+func (r BluetoothAPIGetGridBtIbeaconListV2ByVersionHeaderRequest) PageSize(pageSize int32) BluetoothAPIGetGridBtIbeaconListV2ByVersionHeaderRequest {
+	r.pageSize = &pageSize
+	return r
+}
+
+func (r BluetoothAPIGetGridBtIbeaconListV2ByVersionHeaderRequest) Execute() (*OperationResponseGridVOIotBtIbeaconOpenApiVO, *http.Response, error) {
+	return r.ApiService.GetGridBtIbeaconListV2ByVersionHeaderExecute(r)
+}
+
+/*
+GetGridBtIbeaconListV2ByVersionHeader Get Bluetooth Advertising V2
+
+Get Bluetooth Advertising. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return BluetoothAPIGetGridBtIbeaconListV2ByVersionHeaderRequest
+*/
+func (a *BluetoothAPIService) GetGridBtIbeaconListV2ByVersionHeader(ctx context.Context, omadacId string, siteId string) BluetoothAPIGetGridBtIbeaconListV2ByVersionHeaderRequest {
+	return BluetoothAPIGetGridBtIbeaconListV2ByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseGridVOIotBtIbeaconOpenApiVO
+func (a *BluetoothAPIService) GetGridBtIbeaconListV2ByVersionHeaderExecute(r BluetoothAPIGetGridBtIbeaconListV2ByVersionHeaderRequest) (*OperationResponseGridVOIotBtIbeaconOpenApiVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseGridVOIotBtIbeaconOpenApiVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BluetoothAPIService.GetGridBtIbeaconListV2ByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/setting/iot/devices/config"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type BluetoothAPIGetGridIotServerRequest struct {
 	ctx context.Context
 	ApiService BluetoothAPI
@@ -2456,26 +2837,26 @@ type BluetoothAPIGetGridIotServerRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r BluetoothAPIGetGridIotServerRequest) Page(page int32) BluetoothAPIGetGridIotServerRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r BluetoothAPIGetGridIotServerRequest) PageSize(pageSize int32) BluetoothAPIGetGridIotServerRequest {
 	r.pageSize = &pageSize
 	return r
 }
 
-func (r BluetoothAPIGetGridIotServerRequest) Execute() (*GridVOIotServerOpenApiVO, *http.Response, error) {
+func (r BluetoothAPIGetGridIotServerRequest) Execute() (*OperationResponseGridVOIotServerOpenApiVO, *http.Response, error) {
 	return r.ApiService.GetGridIotServerExecute(r)
 }
 
 /*
 GetGridIotServer Get IoT Transport Steam
 
-Get IoT Transport Steam.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+Get IoT Transport Steam.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2492,13 +2873,13 @@ func (a *BluetoothAPIService) GetGridIotServer(ctx context.Context, omadacId str
 }
 
 // Execute executes the request
-//  @return GridVOIotServerOpenApiVO
-func (a *BluetoothAPIService) GetGridIotServerExecute(r BluetoothAPIGetGridIotServerRequest) (*GridVOIotServerOpenApiVO, *http.Response, error) {
+//  @return OperationResponseGridVOIotServerOpenApiVO
+func (a *BluetoothAPIService) GetGridIotServerExecute(r BluetoothAPIGetGridIotServerRequest) (*OperationResponseGridVOIotServerOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *GridVOIotServerOpenApiVO
+		localVarReturnValue  *OperationResponseGridVOIotServerOpenApiVO
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BluetoothAPIService.GetGridIotServer")
@@ -2513,15 +2894,21 @@ func (a *BluetoothAPIService) GetGridIotServerExecute(r BluetoothAPIGetGridIotSe
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -2604,7 +2991,7 @@ func (r BluetoothAPIGetIotBlueToothAgingTimeRequest) Execute() (*IotAgingTimeOpe
 /*
 GetIotBlueToothAgingTime Get Aging Time
 
-The system automatically removes a device's registry entry if no data reports are received within a predefined aging period.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+The system automatically removes a device's registry entry if no data reports are received within a predefined aging period.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2724,13 +3111,13 @@ type BluetoothAPIGetIotDeviceTransmitPowerInfoListRequest struct {
 	searchKey *string
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r BluetoothAPIGetIotDeviceTransmitPowerInfoListRequest) Page(page int32) BluetoothAPIGetIotDeviceTransmitPowerInfoListRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r BluetoothAPIGetIotDeviceTransmitPowerInfoListRequest) PageSize(pageSize int32) BluetoothAPIGetIotDeviceTransmitPowerInfoListRequest {
 	r.pageSize = &pageSize
 	return r
@@ -2742,14 +3129,14 @@ func (r BluetoothAPIGetIotDeviceTransmitPowerInfoListRequest) SearchKey(searchKe
 	return r
 }
 
-func (r BluetoothAPIGetIotDeviceTransmitPowerInfoListRequest) Execute() (*GridVOIotDeviceRadioInfoOpenApiVO, *http.Response, error) {
+func (r BluetoothAPIGetIotDeviceTransmitPowerInfoListRequest) Execute() (*OperationResponseGridVOIotDeviceRadioInfoOpenApiVO, *http.Response, error) {
 	return r.ApiService.GetIotDeviceTransmitPowerInfoListExecute(r)
 }
 
 /*
 GetIotDeviceTransmitPowerInfoList Get IoT devices with transmit power
 
-Get the list of Iot devices with transmit power information.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+Get the list of IoT devices with transmit power information.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2766,13 +3153,13 @@ func (a *BluetoothAPIService) GetIotDeviceTransmitPowerInfoList(ctx context.Cont
 }
 
 // Execute executes the request
-//  @return GridVOIotDeviceRadioInfoOpenApiVO
-func (a *BluetoothAPIService) GetIotDeviceTransmitPowerInfoListExecute(r BluetoothAPIGetIotDeviceTransmitPowerInfoListRequest) (*GridVOIotDeviceRadioInfoOpenApiVO, *http.Response, error) {
+//  @return OperationResponseGridVOIotDeviceRadioInfoOpenApiVO
+func (a *BluetoothAPIService) GetIotDeviceTransmitPowerInfoListExecute(r BluetoothAPIGetIotDeviceTransmitPowerInfoListRequest) (*OperationResponseGridVOIotDeviceRadioInfoOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *GridVOIotDeviceRadioInfoOpenApiVO
+		localVarReturnValue  *OperationResponseGridVOIotDeviceRadioInfoOpenApiVO
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BluetoothAPIService.GetIotDeviceTransmitPowerInfoList")
@@ -2787,15 +3174,21 @@ func (a *BluetoothAPIService) GetIotDeviceTransmitPowerInfoListExecute(r Bluetoo
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.searchKey != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "searchKey", r.searchKey, "form", "")
 	}
@@ -2874,14 +3267,14 @@ type BluetoothAPIGetIotRadioSettingRequest struct {
 	siteId string
 }
 
-func (r BluetoothAPIGetIotRadioSettingRequest) Execute() (*IotRadioSettingOpenApiVO, *http.Response, error) {
+func (r BluetoothAPIGetIotRadioSettingRequest) Execute() (*OperationResponseIotRadioSettingOpenApiVO, *http.Response, error) {
 	return r.ApiService.GetIotRadioSettingExecute(r)
 }
 
 /*
-GetIotRadioSetting Get Iot Radio Setting
+GetIotRadioSetting Get IoT radio setting
 
-Get Iot Radio Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+Get IoT Radio Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2898,13 +3291,13 @@ func (a *BluetoothAPIService) GetIotRadioSetting(ctx context.Context, omadacId s
 }
 
 // Execute executes the request
-//  @return IotRadioSettingOpenApiVO
-func (a *BluetoothAPIService) GetIotRadioSettingExecute(r BluetoothAPIGetIotRadioSettingRequest) (*IotRadioSettingOpenApiVO, *http.Response, error) {
+//  @return OperationResponseIotRadioSettingOpenApiVO
+func (a *BluetoothAPIService) GetIotRadioSettingExecute(r BluetoothAPIGetIotRadioSettingRequest) (*OperationResponseIotRadioSettingOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *IotRadioSettingOpenApiVO
+		localVarReturnValue  *OperationResponseIotRadioSettingOpenApiVO
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BluetoothAPIService.GetIotRadioSetting")
@@ -2988,151 +3381,12 @@ func (a *BluetoothAPIService) GetIotRadioSettingExecute(r BluetoothAPIGetIotRadi
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type BluetoothAPIModifyBtIbeaconConfigRequest struct {
-	ctx context.Context
-	ApiService BluetoothAPI
-	omadacId string
-	siteId string
-	id string
-	configIotBtIbeaconOpenApiVO *ConfigIotBtIbeaconOpenApiVO
-}
-
-func (r BluetoothAPIModifyBtIbeaconConfigRequest) ConfigIotBtIbeaconOpenApiVO(configIotBtIbeaconOpenApiVO ConfigIotBtIbeaconOpenApiVO) BluetoothAPIModifyBtIbeaconConfigRequest {
-	r.configIotBtIbeaconOpenApiVO = &configIotBtIbeaconOpenApiVO
-	return r
-}
-
-func (r BluetoothAPIModifyBtIbeaconConfigRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.ModifyBtIbeaconConfigExecute(r)
-}
-
-/*
-ModifyBtIbeaconConfig Modify Bluetooth Advertising
-
-Modify Bluetooth Advertising. Note:The parameter [transmitPower] is deprecated, all devices with transmit power configured via this v1 interface will have their transmit power configuration set to override on the new radio setting page. If you want to configure Transmit Power in Bluetooth -> Radio Setting, configure Bluetooth Advertising using v2 interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param omadacId Omada ID
- @param siteId Site ID
- @param id Bluetooth Advertising entry ID
- @return BluetoothAPIModifyBtIbeaconConfigRequest
-
-Deprecated
-*/
-func (a *BluetoothAPIService) ModifyBtIbeaconConfig(ctx context.Context, omadacId string, siteId string, id string) BluetoothAPIModifyBtIbeaconConfigRequest {
-	return BluetoothAPIModifyBtIbeaconConfigRequest{
-		ApiService: a,
-		ctx: ctx,
-		omadacId: omadacId,
-		siteId: siteId,
-		id: id,
-	}
-}
-
-// Execute executes the request
-//  @return OperationResponseWithoutResult
-// Deprecated
-func (a *BluetoothAPIService) ModifyBtIbeaconConfigExecute(r BluetoothAPIModifyBtIbeaconConfigRequest) (*OperationResponseWithoutResult, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OperationResponseWithoutResult
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BluetoothAPIService.ModifyBtIbeaconConfig")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/setting/iot/devices/config/{id}"
-	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.configIotBtIbeaconOpenApiVO == nil {
-		return localVarReturnValue, nil, reportError("configIotBtIbeaconOpenApiVO is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.configIotBtIbeaconOpenApiVO
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
 type BluetoothAPIModifyBtIbeaconConfigV2Request struct {
 	ctx context.Context
 	ApiService BluetoothAPI
 	omadacId string
 	siteId string
-	id string
+	configId string
 	configIotBtIbeaconV2OpenApiVO *ConfigIotBtIbeaconV2OpenApiVO
 }
 
@@ -3148,26 +3402,29 @@ func (r BluetoothAPIModifyBtIbeaconConfigV2Request) Execute() (*OperationRespons
 /*
 ModifyBtIbeaconConfigV2 Modify Bluetooth Advertising v2
 
-Modify Bluetooth Advertising v2. Note:The parameter [transmitPower] is deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+Modify Bluetooth Advertising v2. Note:The parameter [transmitPower] is deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param id Bluetooth Advertising entry ID
+ @param configId Bluetooth Advertising entry ID
  @return BluetoothAPIModifyBtIbeaconConfigV2Request
+
+Deprecated
 */
-func (a *BluetoothAPIService) ModifyBtIbeaconConfigV2(ctx context.Context, omadacId string, siteId string, id string) BluetoothAPIModifyBtIbeaconConfigV2Request {
+func (a *BluetoothAPIService) ModifyBtIbeaconConfigV2(ctx context.Context, omadacId string, siteId string, configId string) BluetoothAPIModifyBtIbeaconConfigV2Request {
 	return BluetoothAPIModifyBtIbeaconConfigV2Request{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
 		siteId: siteId,
-		id: id,
+		configId: configId,
 	}
 }
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *BluetoothAPIService) ModifyBtIbeaconConfigV2Execute(r BluetoothAPIModifyBtIbeaconConfigV2Request) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
@@ -3181,10 +3438,10 @@ func (a *BluetoothAPIService) ModifyBtIbeaconConfigV2Execute(r BluetoothAPIModif
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v2/{omadacId}/sites/{siteId}/setting/iot/devices/config/{id}"
+	localVarPath := localBasePath + "/openapi/v2/{omadacId}/sites/{siteId}/setting/iot/devices/config/{configId}"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"configId"+"}", url.PathEscape(parameterValueToString(r.configId, "configId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -3263,6 +3520,153 @@ func (a *BluetoothAPIService) ModifyBtIbeaconConfigV2Execute(r BluetoothAPIModif
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type BluetoothAPIModifyBtIbeaconConfigV2ByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService BluetoothAPI
+	omadacId string
+	siteId string
+	configId string
+	apiVersion *string
+	configIotBtIbeaconV2OpenApiVO *ConfigIotBtIbeaconV2OpenApiVO
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r BluetoothAPIModifyBtIbeaconConfigV2ByVersionHeaderRequest) ApiVersion(apiVersion string) BluetoothAPIModifyBtIbeaconConfigV2ByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r BluetoothAPIModifyBtIbeaconConfigV2ByVersionHeaderRequest) ConfigIotBtIbeaconV2OpenApiVO(configIotBtIbeaconV2OpenApiVO ConfigIotBtIbeaconV2OpenApiVO) BluetoothAPIModifyBtIbeaconConfigV2ByVersionHeaderRequest {
+	r.configIotBtIbeaconV2OpenApiVO = &configIotBtIbeaconV2OpenApiVO
+	return r
+}
+
+func (r BluetoothAPIModifyBtIbeaconConfigV2ByVersionHeaderRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.ModifyBtIbeaconConfigV2ByVersionHeaderExecute(r)
+}
+
+/*
+ModifyBtIbeaconConfigV2ByVersionHeader Modify Bluetooth Advertising V2
+
+Modify Bluetooth Advertising. The request must carry the api-version header set to v2. Note that the upper limit of the parameter [advInterval] has been changed from 10240 to 10000.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param configId Bluetooth Advertising entry ID
+ @return BluetoothAPIModifyBtIbeaconConfigV2ByVersionHeaderRequest
+*/
+func (a *BluetoothAPIService) ModifyBtIbeaconConfigV2ByVersionHeader(ctx context.Context, omadacId string, siteId string, configId string) BluetoothAPIModifyBtIbeaconConfigV2ByVersionHeaderRequest {
+	return BluetoothAPIModifyBtIbeaconConfigV2ByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		configId: configId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *BluetoothAPIService) ModifyBtIbeaconConfigV2ByVersionHeaderExecute(r BluetoothAPIModifyBtIbeaconConfigV2ByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPut
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BluetoothAPIService.ModifyBtIbeaconConfigV2ByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/setting/iot/devices/config/{configId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"configId"+"}", url.PathEscape(parameterValueToString(r.configId, "configId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+	if r.configIotBtIbeaconV2OpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("configIotBtIbeaconV2OpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	// body params
+	localVarPostBody = r.configIotBtIbeaconV2OpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type BluetoothAPIModifyIotBlueToothAgingTimeRequest struct {
 	ctx context.Context
 	ApiService BluetoothAPI
@@ -3283,7 +3687,7 @@ func (r BluetoothAPIModifyIotBlueToothAgingTimeRequest) Execute() (*OperationRes
 /*
 ModifyIotBlueToothAgingTime Modify Aging Time
 
-Modify Aging Time. Note: The modification of AgingTime now follows Bluetooth -> Radio Setting, please use the Radio Setting interface to configure AgingTime.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+Modify Aging Time. Note: The modification of AgingTime now follows Bluetooth -> Radio Setting, please use the Radio Setting interface to configure AgingTime.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3416,9 +3820,9 @@ func (r BluetoothAPIModifyIotRadioSettingRequest) Execute() (*OperationResponseW
 }
 
 /*
-ModifyIotRadioSetting Modify Iot Radio Setting
+ModifyIotRadioSetting Modify IoT radio setting
 
-Modify Iot Radio Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+Modify IoT Radio Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3535,7 +3939,7 @@ type BluetoothAPIModifyIotServerRequest struct {
 	ApiService BluetoothAPI
 	omadacId string
 	siteId string
-	id string
+	serverId string
 	configIotServerOpenApiVO *ConfigIotServerOpenApiVO
 }
 
@@ -3551,21 +3955,21 @@ func (r BluetoothAPIModifyIotServerRequest) Execute() (*OperationResponseWithout
 /*
 ModifyIotServer Modify IoT Transport Steam
 
-Modify IoT Transport Steam.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify
+Modify IoT Transport Steam.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param id IoT Transport Stream entry ID
+ @param serverId IoT Transport Stream entry ID
  @return BluetoothAPIModifyIotServerRequest
 */
-func (a *BluetoothAPIService) ModifyIotServer(ctx context.Context, omadacId string, siteId string, id string) BluetoothAPIModifyIotServerRequest {
+func (a *BluetoothAPIService) ModifyIotServer(ctx context.Context, omadacId string, siteId string, serverId string) BluetoothAPIModifyIotServerRequest {
 	return BluetoothAPIModifyIotServerRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
 		siteId: siteId,
-		id: id,
+		serverId: serverId,
 	}
 }
 
@@ -3584,10 +3988,10 @@ func (a *BluetoothAPIService) ModifyIotServerExecute(r BluetoothAPIModifyIotServ
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/setting/iot/servers/{id}"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/setting/iot/servers/{serverId}"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"serverId"+"}", url.PathEscape(parameterValueToString(r.serverId, "serverId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}

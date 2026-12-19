@@ -17,7 +17,7 @@ import (
 // checks if the ClientCountStatisticsWithTime type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ClientCountStatisticsWithTime{}
 
-// ClientCountStatisticsWithTime Client connection trend with time.
+// ClientCountStatisticsWithTime struct for ClientCountStatisticsWithTime
 type ClientCountStatisticsWithTime struct {
 	// Timestamp, unit is second.
 	Time *int64 `json:"time,omitempty"`

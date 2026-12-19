@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ActiveClients** | Pointer to **int64** | Active clients number of the VPN. | [optional] 
 **CustomNetwork** | Pointer to [**[]IPSubnetsVO**](IPSubnetsVO.md) | Custom networks of the VPN. | [optional] 
-**FailoverSetting** | Pointer to [**IPsecFailoverStatusOpenApiVO**](IPsecFailoverStatusOpenApiVO.md) |  | [optional] 
+**FailoverSetting** | Pointer to [**IPsecFailoverStatusOpenApiVO**](IPsecFailoverStatusOpenApiVO.md) | Setting of the IPSec failover. | [optional] 
 **FeatureDescription** | Pointer to [**[]FeatureInfoVO**](FeatureInfoVO.md) | Gateway Feature Description. | [optional] 
 **GroupId** | Pointer to **string** | Default group ID of SSL VPN server. | [optional] 
 **Id** | Pointer to **string** | ID of the VPN. | [optional] 

@@ -19,12 +19,13 @@ var _ MappedNullable = &OutboxMessageOpenApiGridVOOutboxMessage{}
 
 // OutboxMessageOpenApiGridVOOutboxMessage struct for OutboxMessageOpenApiGridVOOutboxMessage
 type OutboxMessageOpenApiGridVOOutboxMessage struct {
-	// Sim card status.
+	// Sim card status should be a value as follows: 0: NO SIM; 1: UNKNOWN; 2: PIN_LOCK; 3: PIN_VERIFIED; 4: READY; 5: PUK_LOCK; 6: BLOCKED.
 	CardStatus *int32 `json:"cardStatus,omitempty"`
 	// Current page number.
 	CurrentPage *int32 `json:"currentPage,omitempty"`
 	// Number of entries per page.
 	CurrentSize *int32 `json:"currentSize,omitempty"`
+	// Items on the current page.
 	Data []OutboxMessage `json:"data,omitempty"`
 	// Total rows of all items.
 	TotalRows *int64 `json:"totalRows,omitempty"`

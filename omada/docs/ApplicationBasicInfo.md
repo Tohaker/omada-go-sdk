@@ -4,8 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ApplicationId** | Pointer to **int32** | The id of the application. | [optional] 
+**ApplicationId** | Pointer to **int32** | The id of the application. This field will be removed in a future release; use id instead. | [optional] 
 **ApplicationName** | Pointer to **string** | The name of the application. | [optional] 
+**Id** | Pointer to **int32** | The id of the application, unified primary ID. | [optional] 
 
 ## Methods
 
@@ -75,6 +76,31 @@ SetApplicationName sets ApplicationName field to given value.
 `func (o *ApplicationBasicInfo) HasApplicationName() bool`
 
 HasApplicationName returns a boolean if a field has been set.
+
+### GetId
+
+`func (o *ApplicationBasicInfo) GetId() int32`
+
+GetId returns the Id field if non-nil, zero value otherwise.
+
+### GetIdOk
+
+`func (o *ApplicationBasicInfo) GetIdOk() (*int32, bool)`
+
+GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetId
+
+`func (o *ApplicationBasicInfo) SetId(v int32)`
+
+SetId sets Id field to given value.
+
+### HasId
+
+`func (o *ApplicationBasicInfo) HasId() bool`
+
+HasId returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

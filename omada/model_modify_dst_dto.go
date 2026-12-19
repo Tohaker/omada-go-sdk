@@ -17,16 +17,18 @@ import (
 // checks if the ModifyDstDTO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ModifyDstDTO{}
 
-// ModifyDstDTO Daylight Saving Time config of the site
+// ModifyDstDTO struct for ModifyDstDTO
 type ModifyDstDTO struct {
-	// DST config status; If false, other parameters are not required. Deprecated, use mode instead.
+	// DST config status; If false, other parameters are not required. true: enabled; false: disabled. Deprecated, use mode instead.
 	// Deprecated
 	Enable *bool `json:"enable,omitempty"`
+	// DST end time config
 	End *DstTimeOpenApiDTO `json:"end,omitempty"`
 	// DST config mode; If disable, other parameters are not required. 0: disable, 1: auto, 2: manually
 	Mode *int32 `json:"mode,omitempty"`
 	// DST offset config(Unit: ms); It should be a value as follows: [1800000, 3600000, 5400000, 7200000]. When DST mode is 2(manually), offset is required.
 	Offset *int64 `json:"offset,omitempty"`
+	// DST start time config
 	Start *DstTimeOpenApiDTO `json:"start,omitempty"`
 }
 

@@ -19,13 +19,13 @@ import (
 // checks if the OswStpInstanceConfigOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswStpInstanceConfigOpenApiVO{}
 
-// OswStpInstanceConfigOpenApiVO Instances
+// OswStpInstanceConfigOpenApiVO struct for OswStpInstanceConfigOpenApiVO
 type OswStpInstanceConfigOpenApiVO struct {
 	// ID
 	Id int32 `json:"id"`
-	// Priority
+	// Priority, should be an integer from 0 to 61440 and divisible by 4096.
 	Priority int32 `json:"priority"`
-	// Parameter [vlan] should be between 1 and 4094.
+	// VLAN IDs or ranges between 1 and 4094 separated by commas, such as 1-3,5.
 	Vlan string `json:"vlan"`
 }
 

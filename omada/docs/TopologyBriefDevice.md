@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **Model** | Pointer to **string** | Device model. | [optional] 
 **ModelVersion** | Pointer to **string** | Device modelVersion. | [optional] 
 **Name** | Pointer to **string** | Device name. | [optional] 
+**SupportHealth** | Pointer to **bool** | Whether the device support health | [optional] 
 **Type** | Pointer to **string** | Device type. | [optional] 
 
 ## Methods
@@ -180,6 +181,31 @@ SetName sets Name field to given value.
 `func (o *TopologyBriefDevice) HasName() bool`
 
 HasName returns a boolean if a field has been set.
+
+### GetSupportHealth
+
+`func (o *TopologyBriefDevice) GetSupportHealth() bool`
+
+GetSupportHealth returns the SupportHealth field if non-nil, zero value otherwise.
+
+### GetSupportHealthOk
+
+`func (o *TopologyBriefDevice) GetSupportHealthOk() (*bool, bool)`
+
+GetSupportHealthOk returns a tuple with the SupportHealth field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSupportHealth
+
+`func (o *TopologyBriefDevice) SetSupportHealth(v bool)`
+
+SetSupportHealth sets SupportHealth field to given value.
+
+### HasSupportHealth
+
+`func (o *TopologyBriefDevice) HasSupportHealth() bool`
+
+HasSupportHealth returns a boolean if a field has been set.
 
 ### GetType
 

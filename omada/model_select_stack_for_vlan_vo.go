@@ -17,8 +17,12 @@ import (
 // checks if the SelectStackForVlanVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SelectStackForVlanVO{}
 
-// SelectStackForVlanVO Affected stack list
+// SelectStackForVlanVO struct for SelectStackForVlanVO
 type SelectStackForVlanVO struct {
+	// LAGs affected by VLAN combinations. The map key is the affected VLAN combination on LAGs, and the map value is the LAGs corresponding to that combination. Only valid when the VLAN type is multiple.
+	ContainedAffectedVlansForLags *map[string][]int32 `json:"containedAffectedVlansForLags,omitempty"`
+	// Stack ID
+	Id *string `json:"id,omitempty"`
 	// Lags
 	Lags []SelectStackLagForVlanVO `json:"lags,omitempty"`
 	// Whether the stack is manually selected.
@@ -29,7 +33,8 @@ type SelectStackForVlanVO struct {
 	Members []SelectStackMemberForVlanVO `json:"members,omitempty"`
 	// It indicates whether the stack is the dhcp server device that is replaced in the first step
 	ReplacedDevice *bool `json:"replacedDevice,omitempty"`
-	// Stack ID
+	// Stack ID. The field will be removed in a future release; use id instead.
+	// Deprecated
 	StackId *string `json:"stackId,omitempty"`
 	// Stack Name
 	StackName *string `json:"stackName,omitempty"`
@@ -52,6 +57,70 @@ func NewSelectStackForVlanVO() *SelectStackForVlanVO {
 func NewSelectStackForVlanVOWithDefaults() *SelectStackForVlanVO {
 	this := SelectStackForVlanVO{}
 	return &this
+}
+
+// GetContainedAffectedVlansForLags returns the ContainedAffectedVlansForLags field value if set, zero value otherwise.
+func (o *SelectStackForVlanVO) GetContainedAffectedVlansForLags() map[string][]int32 {
+	if o == nil || IsNil(o.ContainedAffectedVlansForLags) {
+		var ret map[string][]int32
+		return ret
+	}
+	return *o.ContainedAffectedVlansForLags
+}
+
+// GetContainedAffectedVlansForLagsOk returns a tuple with the ContainedAffectedVlansForLags field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SelectStackForVlanVO) GetContainedAffectedVlansForLagsOk() (*map[string][]int32, bool) {
+	if o == nil || IsNil(o.ContainedAffectedVlansForLags) {
+		return nil, false
+	}
+	return o.ContainedAffectedVlansForLags, true
+}
+
+// HasContainedAffectedVlansForLags returns a boolean if a field has been set.
+func (o *SelectStackForVlanVO) HasContainedAffectedVlansForLags() bool {
+	if o != nil && !IsNil(o.ContainedAffectedVlansForLags) {
+		return true
+	}
+
+	return false
+}
+
+// SetContainedAffectedVlansForLags gets a reference to the given map[string][]int32 and assigns it to the ContainedAffectedVlansForLags field.
+func (o *SelectStackForVlanVO) SetContainedAffectedVlansForLags(v map[string][]int32) {
+	o.ContainedAffectedVlansForLags = &v
+}
+
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *SelectStackForVlanVO) GetId() string {
+	if o == nil || IsNil(o.Id) {
+		var ret string
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SelectStackForVlanVO) GetIdOk() (*string, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *SelectStackForVlanVO) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given string and assigns it to the Id field.
+func (o *SelectStackForVlanVO) SetId(v string) {
+	o.Id = &v
 }
 
 // GetLags returns the Lags field value if set, zero value otherwise.
@@ -215,6 +284,7 @@ func (o *SelectStackForVlanVO) SetReplacedDevice(v bool) {
 }
 
 // GetStackId returns the StackId field value if set, zero value otherwise.
+// Deprecated
 func (o *SelectStackForVlanVO) GetStackId() string {
 	if o == nil || IsNil(o.StackId) {
 		var ret string
@@ -225,6 +295,7 @@ func (o *SelectStackForVlanVO) GetStackId() string {
 
 // GetStackIdOk returns a tuple with the StackId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *SelectStackForVlanVO) GetStackIdOk() (*string, bool) {
 	if o == nil || IsNil(o.StackId) {
 		return nil, false
@@ -242,6 +313,7 @@ func (o *SelectStackForVlanVO) HasStackId() bool {
 }
 
 // SetStackId gets a reference to the given string and assigns it to the StackId field.
+// Deprecated
 func (o *SelectStackForVlanVO) SetStackId(v string) {
 	o.StackId = &v
 }
@@ -320,6 +392,12 @@ func (o SelectStackForVlanVO) MarshalJSON() ([]byte, error) {
 
 func (o SelectStackForVlanVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.ContainedAffectedVlansForLags) {
+		toSerialize["containedAffectedVlansForLags"] = o.ContainedAffectedVlansForLags
+	}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
+	}
 	if !IsNil(o.Lags) {
 		toSerialize["lags"] = o.Lags
 	}

@@ -21,48 +21,55 @@ var _ MappedNullable = &CreateSsidOpenApiVO{}
 
 // CreateSsidOpenApiVO struct for CreateSsidOpenApiVO
 type CreateSsidOpenApiVO struct {
-	CondBroadcastCtrl *CondBroadcastCtrlVO `json:"CondBroadcastCtrl,omitempty"`
-	// AP Group ID list that the SSID is associated with. Supports binding to multiple AP groups.
+	// AP Group ID list that the SSID is associated with. Supports binding to multiple AP groups. At least one of [chooseDevices] and [apGroupIds] must be provided.
 	ApGroupIds []string `json:"apGroupIds,omitempty"`
-	// SSID band. The lowest bit indicates whether 2.4G is included; the second lowest bit indicates whether 5G is included; the third lowest bit indicates whether 6G is included; 1 means included while 0 means not included. For example, 7(111) means that 2G/5G/6G are enabled; 1(001) means that 2G is enabled. (When 5G is included，it means 5G/5G1/5G2 are enabled.)
+	// SSID band. The lowest bit indicates whether 2.4G is included; the second lowest bit indicates whether 5G is included; the third lowest bit indicates whether 6G is included; 1 means included while 0 means not included. For example, 7(111) means that 2G/5G/6G are enabled; 1(001) means that 2G is enabled. (When 5G is included，it means 5G/5G1/5G2 are enabled.) Required.
 	Band int32 `json:"band"`
-	// SSID broadcast config status. True: enable, false: disable.
+	// SSID broadcast config status. true: enabled; false: disabled. Required.
 	Broadcast bool `json:"broadcast"`
-	// description = select all devices or not. 0 means select all devices, 1 means not select all devices.
+	// Choose devices should be a value as follows: 0: Select all devices; 1: Select devices individually.At least one of [chooseDevices] and [apGroupIds] must be provided.
 	ChooseDevices *int32 `json:"chooseDevices,omitempty"`
-	// SSID device type, identify which devices this SSID will take effect; The lowest bit indicates whether [EAP] is included, the second low bit indicates whether [Gateway] is included, 1 means included while 0 means not included; For example, 3(11) means that EAP/Gateway is enabled, 1(01) means that EAP is enabled.
+	// Condition Broadcast Control config.
+	CondBroadcastCtrl *CondBroadcastCtrlVO `json:"condBroadcastCtrl,omitempty"`
+	// SSID device type, identify which devices this SSID will take effect; The lowest bit indicates whether [EAP] is included, the second low bit indicates whether [Gateway] is included, 1 means included while 0 means not included; For example, 3(11) means that EAP/Gateway is enabled, 1(01) means that EAP is enabled. Required.
 	DeviceType int32 `json:"deviceType"`
-	// SSID 802.11r config status. True: enable, false: disable.
+	// SSID 802.11r config status. true: enabled; false: disabled. Required.
 	Enable11r bool `json:"enable11r"`
 	// SSID Enhanced IoT Connectivity config status. True: enable, false: disable. This configuration can be enabled only when the 5GHz and 6GHz bands are disabled, the parameters [versionEnt] and [versionPsk] are not set to 4, and the following configurations are disabled: [hotspotV2Enable], [bandSteer], [arpCastEnable], [loadBalance], [enable11r], [gikRekeyPskEnable], [pmfMode], [mloEnable].
 	EnhancedIotConnectivity *bool `json:"enhancedIotConnectivity,omitempty"`
+	// WPA-Enterprise SSID config. This is necessary when the value of security is 2(WPA-Enterprise).
 	EntSetting *SsidEnterpriseSettingOpenApiVO `json:"entSetting,omitempty"`
-	// SSID EoGre Tunnel config status. True: enable, false: disable. This configuration can be enabled only when the [VPN - EoGre Tunnel] global config is enabled;(This configuration applies to the Pro Site of the Omada Pro Controller only).
+	// SSID EoGre Tunnel config status. True: enable, false: disable. This configuration can be enabled only when the [VPN - EoGre Tunnel] global config is enabled;
 	GreEnable *bool `json:"greEnable,omitempty"`
-	// SSID guest network config status. True: enable, false: disable.
+	// SSID guest network config status. true: enabled; false: disabled. Required.
 	GuestNetEnable bool `json:"guestNetEnable"`
-	// If this field is true, the SSID password will be hidden.
+	// SSID password visibility. true: hidden; false: visible. Required.
 	HidePwd bool `json:"hidePwd"`
-	// SSID MLO config status. True: enable, false: disable.
+	// SSID MLO config status. true: enabled; false: disabled. Required.
 	MloEnable bool `json:"mloEnable"`
-	// SSID name. It should contain 1 to 32 UTF-8 characters.
+	// SSID name. It should contain 1 to 32 UTF-8 characters. Required.
 	Name string `json:"name"`
-	// SSID PMF mode. It should be a value as follows: 1: Mandatory; 2: Capable; 3: Disable.
+	// Opportunistic Wireless Encryption, also known as Enhanced Open, is a certification provided by the Wi-Fi Alliance as part of the WPA3 wireless security standard. OWE will enable two wireless VAPs per radio, one for access of OWE-supported stations, and one for access of other stations. An SSID with OWE enabled will be counted as two SSID entries for 2G and 5G. true: enabled; false: disabled. This field can be set to true only when [security] is 0 (None).
+	OweEnable *bool `json:"oweEnable,omitempty"`
+	// SSID PMF mode. It should be a value as follows: 1: Mandatory; 2: Capable; 3: Disable. Required.
 	PmfMode int32 `json:"pmfMode"`
+	// PPSK without RADIUS/PPSK without RADIUS SSID config. This is necessary when the value of security is 4(PPSK without RADIUS), 5(PPSK with RADIUS).
 	PpskSetting *SsidPpskSettingOpenApiVO `json:"ppskSetting,omitempty"`
 	// SSID prohibitWifiShare config status. True: enable, false: disable.
 	ProhibitWifiShare *bool `json:"prohibitWifiShare,omitempty"`
+	// WPA-Personal SSID config. This is necessary when the value of security is 3(WPA-Personal), 4(PPSK without RADIUS), 5(PPSK with RADIUS).
 	PskSetting *SsidPskSettingOpenApiVO `json:"pskSetting,omitempty"`
-	// SSID security mode; Security should be a value as follows: 0: None; 2: WPA-Enterprise; 3: WPA-Personal; 4: PPSK without RADIUS; 5: PPSK with RADIUS.
+	// SSID security mode; Security should be a value as follows: 0: None; 2: WPA-Enterprise; 3: WPA-Personal; 4: PPSK without RADIUS; 5: PPSK with RADIUS. Required.
 	Security int32 `json:"security"`
-	// SSID enable status. True: enable, false: disable.
+	// SSID enable status. true: enabled; false: disabled.
 	SsidEnable *bool `json:"ssidEnable,omitempty"`
-	// SSID VLAN config status. True: enable, false: disable.
+	// SSID VLAN config status. true: enabled; false: disabled. Required.
 	VlanEnable bool `json:"vlanEnable"`
 	// SSID VLAN ID. This field is required when Parameter [vlanEnable] is true; It should be within the range of 1–4094. If the field vlanSetting is entered, this field must be null.
 	VlanId *int32 `json:"vlanId,omitempty"`
+	// This field is required when Parameter [vlanEnable] is true. A newly added field is added to set the SSID VLAN configuration. If the field vlanId is entered, this field must be null.
 	VlanSetting *SsidVlanSettingOpenApiVO `json:"vlanSetting,omitempty"`
-	// SSID Wifi Calling config status. True: enable, false: disable.
+	// SSID Wifi Calling config status. true: enabled; false: disabled.
 	WifiCallingEnable *bool `json:"wifiCallingEnable,omitempty"`
 	// The ID of the Wi-Fi calling profile bound to the SSID. When parameter [wifiCallingEnable] is true, it should not be null.
 	WifiCallingId *string `json:"wifiCallingId,omitempty"`
@@ -96,38 +103,6 @@ func NewCreateSsidOpenApiVO(band int32, broadcast bool, deviceType int32, enable
 func NewCreateSsidOpenApiVOWithDefaults() *CreateSsidOpenApiVO {
 	this := CreateSsidOpenApiVO{}
 	return &this
-}
-
-// GetCondBroadcastCtrl returns the CondBroadcastCtrl field value if set, zero value otherwise.
-func (o *CreateSsidOpenApiVO) GetCondBroadcastCtrl() CondBroadcastCtrlVO {
-	if o == nil || IsNil(o.CondBroadcastCtrl) {
-		var ret CondBroadcastCtrlVO
-		return ret
-	}
-	return *o.CondBroadcastCtrl
-}
-
-// GetCondBroadcastCtrlOk returns a tuple with the CondBroadcastCtrl field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *CreateSsidOpenApiVO) GetCondBroadcastCtrlOk() (*CondBroadcastCtrlVO, bool) {
-	if o == nil || IsNil(o.CondBroadcastCtrl) {
-		return nil, false
-	}
-	return o.CondBroadcastCtrl, true
-}
-
-// HasCondBroadcastCtrl returns a boolean if a field has been set.
-func (o *CreateSsidOpenApiVO) HasCondBroadcastCtrl() bool {
-	if o != nil && !IsNil(o.CondBroadcastCtrl) {
-		return true
-	}
-
-	return false
-}
-
-// SetCondBroadcastCtrl gets a reference to the given CondBroadcastCtrlVO and assigns it to the CondBroadcastCtrl field.
-func (o *CreateSsidOpenApiVO) SetCondBroadcastCtrl(v CondBroadcastCtrlVO) {
-	o.CondBroadcastCtrl = &v
 }
 
 // GetApGroupIds returns the ApGroupIds field value if set, zero value otherwise.
@@ -240,6 +215,38 @@ func (o *CreateSsidOpenApiVO) HasChooseDevices() bool {
 // SetChooseDevices gets a reference to the given int32 and assigns it to the ChooseDevices field.
 func (o *CreateSsidOpenApiVO) SetChooseDevices(v int32) {
 	o.ChooseDevices = &v
+}
+
+// GetCondBroadcastCtrl returns the CondBroadcastCtrl field value if set, zero value otherwise.
+func (o *CreateSsidOpenApiVO) GetCondBroadcastCtrl() CondBroadcastCtrlVO {
+	if o == nil || IsNil(o.CondBroadcastCtrl) {
+		var ret CondBroadcastCtrlVO
+		return ret
+	}
+	return *o.CondBroadcastCtrl
+}
+
+// GetCondBroadcastCtrlOk returns a tuple with the CondBroadcastCtrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateSsidOpenApiVO) GetCondBroadcastCtrlOk() (*CondBroadcastCtrlVO, bool) {
+	if o == nil || IsNil(o.CondBroadcastCtrl) {
+		return nil, false
+	}
+	return o.CondBroadcastCtrl, true
+}
+
+// HasCondBroadcastCtrl returns a boolean if a field has been set.
+func (o *CreateSsidOpenApiVO) HasCondBroadcastCtrl() bool {
+	if o != nil && !IsNil(o.CondBroadcastCtrl) {
+		return true
+	}
+
+	return false
+}
+
+// SetCondBroadcastCtrl gets a reference to the given CondBroadcastCtrlVO and assigns it to the CondBroadcastCtrl field.
+func (o *CreateSsidOpenApiVO) SetCondBroadcastCtrl(v CondBroadcastCtrlVO) {
+	o.CondBroadcastCtrl = &v
 }
 
 // GetDeviceType returns the DeviceType field value
@@ -480,6 +487,38 @@ func (o *CreateSsidOpenApiVO) GetNameOk() (*string, bool) {
 // SetName sets field value
 func (o *CreateSsidOpenApiVO) SetName(v string) {
 	o.Name = v
+}
+
+// GetOweEnable returns the OweEnable field value if set, zero value otherwise.
+func (o *CreateSsidOpenApiVO) GetOweEnable() bool {
+	if o == nil || IsNil(o.OweEnable) {
+		var ret bool
+		return ret
+	}
+	return *o.OweEnable
+}
+
+// GetOweEnableOk returns a tuple with the OweEnable field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateSsidOpenApiVO) GetOweEnableOk() (*bool, bool) {
+	if o == nil || IsNil(o.OweEnable) {
+		return nil, false
+	}
+	return o.OweEnable, true
+}
+
+// HasOweEnable returns a boolean if a field has been set.
+func (o *CreateSsidOpenApiVO) HasOweEnable() bool {
+	if o != nil && !IsNil(o.OweEnable) {
+		return true
+	}
+
+	return false
+}
+
+// SetOweEnable gets a reference to the given bool and assigns it to the OweEnable field.
+func (o *CreateSsidOpenApiVO) SetOweEnable(v bool) {
+	o.OweEnable = &v
 }
 
 // GetPmfMode returns the PmfMode field value
@@ -820,9 +859,6 @@ func (o CreateSsidOpenApiVO) MarshalJSON() ([]byte, error) {
 
 func (o CreateSsidOpenApiVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.CondBroadcastCtrl) {
-		toSerialize["CondBroadcastCtrl"] = o.CondBroadcastCtrl
-	}
 	if !IsNil(o.ApGroupIds) {
 		toSerialize["apGroupIds"] = o.ApGroupIds
 	}
@@ -830,6 +866,9 @@ func (o CreateSsidOpenApiVO) ToMap() (map[string]interface{}, error) {
 	toSerialize["broadcast"] = o.Broadcast
 	if !IsNil(o.ChooseDevices) {
 		toSerialize["chooseDevices"] = o.ChooseDevices
+	}
+	if !IsNil(o.CondBroadcastCtrl) {
+		toSerialize["condBroadcastCtrl"] = o.CondBroadcastCtrl
 	}
 	toSerialize["deviceType"] = o.DeviceType
 	toSerialize["enable11r"] = o.Enable11r
@@ -846,6 +885,9 @@ func (o CreateSsidOpenApiVO) ToMap() (map[string]interface{}, error) {
 	toSerialize["hidePwd"] = o.HidePwd
 	toSerialize["mloEnable"] = o.MloEnable
 	toSerialize["name"] = o.Name
+	if !IsNil(o.OweEnable) {
+		toSerialize["oweEnable"] = o.OweEnable
+	}
 	toSerialize["pmfMode"] = o.PmfMode
 	if !IsNil(o.PpskSetting) {
 		toSerialize["ppskSetting"] = o.PpskSetting

@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Eaps** | Pointer to [**[]Dot1xEapSettingOpenApiVO**](Dot1xEapSettingOpenApiVO.md) | Enabled eap ports | [optional] 
 **Enable** | **bool** | EAP 802.1x function enable status | 
-**GuestVlanSetting** | Pointer to [**Dot1xGuestVlanSettingOpenApiVO**](Dot1xGuestVlanSettingOpenApiVO.md) |  | [optional] 
+**GuestVlanSetting** | Pointer to [**Dot1xGuestVlanSettingOpenApiVO**](Dot1xGuestVlanSettingOpenApiVO.md) | Guest VLAN configuration used for EAP 802.1x authentication. Supports three modes: 0 &#x3D; None, 1 &#x3D; By Network, 2 &#x3D; By VLAN ID. Parameter [guestVlanSetting] should not be null when [enable] is TRUE. | [optional] 
 **MacFormat** | Pointer to **int32** | Format of the MAC address. MacFormat should be a value as follows: 0: aabbccddeeff, 1: aa-bb-cc-dd-ee-ff, 2: aa:bb:cc:dd:ee:ff, 3: AABBCCDDEEFF, 4: AA-BB-CC-DD-EE-FF, 5: AA:BB:CC:DD:EE:FF | [optional] 
 **RadiusProfileId** | Pointer to **string** | This field represents radius profile ID. Radius profile can be created using &#39;Create a new RADIUS profile&#39; (&#39;Create a new RADIUS profile template&#39;) interface, and radius profile ID can be obtained from &#39;Get RADIUS profile list&#39; (&#39;Get RADIUS profile template list&#39;) interface | [optional] 
 

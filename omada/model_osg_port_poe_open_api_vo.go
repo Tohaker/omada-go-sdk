@@ -17,7 +17,7 @@ import (
 // checks if the OsgPortPoeOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OsgPortPoeOpenApiVO{}
 
-// OsgPortPoeOpenApiVO Port Poe setting list.
+// OsgPortPoeOpenApiVO struct for OsgPortPoeOpenApiVO
 type OsgPortPoeOpenApiVO struct {
 	// The port enabled or not.
 	Enable *bool `json:"enable,omitempty"`

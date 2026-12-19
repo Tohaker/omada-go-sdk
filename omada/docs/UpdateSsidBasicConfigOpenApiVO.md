@@ -4,27 +4,29 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CondBroadcastCtrl** | Pointer to [**CondBroadcastCtrlVO**](CondBroadcastCtrlVO.md) |  | [optional] 
-**AutoWanAccess** | Pointer to **bool** | Whether to enable auto wan access. True: enable, false: disable. | [optional] 
-**Band** | **int32** | SSID band. The lowest bit indicates whether 2.4G is included; the second lowest bit indicates whether 5G is included; the third lowest bit indicates whether 6G is included; 1 means included while 0 means not included. For example, 7(111) means that 2G/5G/6G are enabled; 1(001) means that 2G is enabled. (When 5G is included，it means 5G/5G1/5G2 are enabled.) | 
-**Broadcast** | **bool** | SSID broadcast config status. True: enable, false: disable. | 
-**Enable11r** | **bool** | SSID 802.11r config status. True: enable, false: disable. | 
+**AutoWanAccess** | Pointer to **bool** | Whether to enable auto wan access. true: enabled; false: disabled. | [optional] 
+**Band** | **int32** | SSID band. The lowest bit indicates whether 2.4G is included; the second lowest bit indicates whether 5G is included; the third lowest bit indicates whether 6G is included; 1 means included while 0 means not included. For example, 7(111) means that 2G/5G/6G are enabled; 1(001) means that 2G is enabled. (When 5G is included，it means 5G/5G1/5G2 are enabled.) Required. | 
+**Broadcast** | **bool** | SSID broadcast config status. true: enabled; false: disabled. Required. | 
+**CondBroadcastCtrl** | Pointer to [**CondBroadcastCtrlVO**](CondBroadcastCtrlVO.md) | Condition Broadcast Control config. | [optional] 
+**Enable11r** | **bool** | SSID 802.11r config status. true: enabled; false: disabled. Required. | 
 **EnhancedIotConnectivity** | Pointer to **bool** | SSID Enhanced IoT Connectivity config status. True: enable, false: disable. This configuration can be enabled only when the 5GHz and 6GHz bands are disabled, the parameters [versionEnt] and [versionPsk] are not set to 4, and the following configurations are disabled: [hotspotV2Enable], [bandSteer], [arpCastEnable], [loadBalance], [enable11r], [gikRekeyPskEnable], [pmfMode], [mloEnable]. | [optional] 
-**EntSetting** | Pointer to [**SsidEnterpriseSettingOpenApiVO**](SsidEnterpriseSettingOpenApiVO.md) |  | [optional] 
-**GreEnable** | Pointer to **bool** | SSID EoGre Tunnel config status. True: enable, false: disable; This configuration can be enabled only when the [VPN - EoGre Tunnel] global config is enabled. | [optional] 
-**GuestNetEnable** | **bool** | SSID guest network config status. True: enable, false: disable. | 
-**HidePwd** | Pointer to **bool** | If this field is true, the SSID password will be hidden. | [optional] 
-**MloEnable** | **bool** | SSID MLO config status. True: enable, false: disable. | 
+**EntSetting** | Pointer to [**SsidEnterpriseSettingOpenApiVO**](SsidEnterpriseSettingOpenApiVO.md) | WPA-Enterprise SSID config. This is necessary when the value of security is 2(WPA-Enterprise). | [optional] 
+**GreEnable** | Pointer to **bool** | SSID EoGre Tunnel config status. true: enabled; false: disabled; This configuration can be enabled only when the [VPN - EoGre Tunnel] global config is enabled. | [optional] 
+**GuestNetEnable** | **bool** | SSID guest network config status. true: enabled; false: disabled. Required. | 
+**HidePwd** | Pointer to **bool** | SSID password visibility. true: hidden; false: visible. | [optional] 
+**MloEnable** | **bool** | SSID MLO config status. true: enabled; false: disabled. Required. | 
 **Name** | **string** | SSID name. It should contain 1 to 32 UTF-8 characters. | 
-**OweEnable** | Pointer to **bool** | Opportunistic Wireless Encryption, also known as Enhanced Open, is a certification provided by the Wi-Fi Alliance as part of the WPA3 wireless security standard. OWE will enable two wireless VAPs per radio, one for access of OWE-supported stations, and one for access of other stations. An SSID with OWE enabled will be counted as two SSID entries for 2G and 5G. Only for security is None and band contains 2.4G or 5G. | [optional] 
-**PmfMode** | **int32** | SSID PMF mode. It should be a value as follows: 1: Mandatory; 2: Capable; 3: Disable. | 
-**PpskSetting** | Pointer to [**SsidPpskSettingOpenApiVO**](SsidPpskSettingOpenApiVO.md) |  | [optional] 
+**OweEnable** | Pointer to **bool** | Opportunistic Wireless Encryption, also known as Enhanced Open, is a certification provided by the Wi-Fi Alliance as part of the WPA3 wireless security standard. OWE will enable two wireless VAPs per radio, one for access of OWE-supported stations, and one for access of other stations. An SSID with OWE enabled will be counted as two SSID entries for 2G and 5G. Only for security is None and band contains 2.4G or 5G. true: enabled; false: disabled. | [optional] 
+**PmfMode** | **int32** | SSID PMF mode. It should be a value as follows: 1: Mandatory; 2: Capable; 3: Disable. Required. | 
+**PpskSetting** | Pointer to [**SsidPpskSettingOpenApiVO**](SsidPpskSettingOpenApiVO.md) | PPSK without RADIUS/PPSK without RADIUS SSID config. This is necessary when the value of security is 4(PPSK without RADIUS), 5(PPSK with RADIUS). | [optional] 
 **ProhibitWifiShare** | Pointer to **bool** | SSID prohibitWifiShare config status. True: enable, false: disable. | [optional] 
-**PskSetting** | Pointer to [**SsidPskSettingOpenApiVO**](SsidPskSettingOpenApiVO.md) |  | [optional] 
-**Security** | **int32** | SSID security mode; Security should be a value as follows: 0: None; 2: WPA-Enterprise; 3: WPA-Personal; 4: PPSK without RADIUS; 5: PPSK with RADIUS. | 
-**VlanEnable** | **bool** | SSID VLAN config status. True: enable, false: disable. | 
+**PskSetting** | Pointer to [**SsidPskSettingOpenApiVO**](SsidPskSettingOpenApiVO.md) | WPA-Personal SSID config. This is necessary when the value of security is 3(WPA-Personal), 4(PPSK without RADIUS), 5(PPSK with RADIUS). | [optional] 
+**Security** | **int32** | SSID security mode; Security should be a value as follows: 0: None; 2: WPA-Enterprise; 3: WPA-Personal; 4: PPSK without RADIUS; 5: PPSK with RADIUS. Required. | 
+**SharingNetwork** | Pointer to [**SharingNetworkOpenApiVO**](SharingNetworkOpenApiVO.md) | Share SSID. | [optional] 
+**ShowOnScreen** | Pointer to **bool** | SSID show on screen. True: enable, false: disable. Only SSIDs configured with either WPAP or NONE authentication support enabling this setting, and the maximum number of SSIDs allowed to enable this configuration within a single site is 8. | [optional] 
+**VlanEnable** | **bool** | SSID VLAN config status. true: enabled; false: disabled. Required. | 
 **VlanId** | Pointer to **int32** | SSID VLAN ID. This field is required when Parameter [vlanEnable] is true; It should be within the range of 1–4094.  | [optional] 
-**VlanSetting** | Pointer to [**SsidVlanSettingOpenApiVO**](SsidVlanSettingOpenApiVO.md) |  | [optional] 
+**VlanSetting** | Pointer to [**SsidVlanSettingOpenApiVO**](SsidVlanSettingOpenApiVO.md) | A newly added field is added to set the SSID VLAN configuration.  | [optional] 
 
 ## Methods
 
@@ -44,31 +46,6 @@ will change when the set of required properties is changed
 NewUpdateSsidBasicConfigOpenApiVOWithDefaults instantiates a new UpdateSsidBasicConfigOpenApiVO object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
-
-### GetCondBroadcastCtrl
-
-`func (o *UpdateSsidBasicConfigOpenApiVO) GetCondBroadcastCtrl() CondBroadcastCtrlVO`
-
-GetCondBroadcastCtrl returns the CondBroadcastCtrl field if non-nil, zero value otherwise.
-
-### GetCondBroadcastCtrlOk
-
-`func (o *UpdateSsidBasicConfigOpenApiVO) GetCondBroadcastCtrlOk() (*CondBroadcastCtrlVO, bool)`
-
-GetCondBroadcastCtrlOk returns a tuple with the CondBroadcastCtrl field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetCondBroadcastCtrl
-
-`func (o *UpdateSsidBasicConfigOpenApiVO) SetCondBroadcastCtrl(v CondBroadcastCtrlVO)`
-
-SetCondBroadcastCtrl sets CondBroadcastCtrl field to given value.
-
-### HasCondBroadcastCtrl
-
-`func (o *UpdateSsidBasicConfigOpenApiVO) HasCondBroadcastCtrl() bool`
-
-HasCondBroadcastCtrl returns a boolean if a field has been set.
 
 ### GetAutoWanAccess
 
@@ -134,6 +111,31 @@ and a boolean to check if the value has been set.
 
 SetBroadcast sets Broadcast field to given value.
 
+
+### GetCondBroadcastCtrl
+
+`func (o *UpdateSsidBasicConfigOpenApiVO) GetCondBroadcastCtrl() CondBroadcastCtrlVO`
+
+GetCondBroadcastCtrl returns the CondBroadcastCtrl field if non-nil, zero value otherwise.
+
+### GetCondBroadcastCtrlOk
+
+`func (o *UpdateSsidBasicConfigOpenApiVO) GetCondBroadcastCtrlOk() (*CondBroadcastCtrlVO, bool)`
+
+GetCondBroadcastCtrlOk returns a tuple with the CondBroadcastCtrl field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCondBroadcastCtrl
+
+`func (o *UpdateSsidBasicConfigOpenApiVO) SetCondBroadcastCtrl(v CondBroadcastCtrlVO)`
+
+SetCondBroadcastCtrl sets CondBroadcastCtrl field to given value.
+
+### HasCondBroadcastCtrl
+
+`func (o *UpdateSsidBasicConfigOpenApiVO) HasCondBroadcastCtrl() bool`
+
+HasCondBroadcastCtrl returns a boolean if a field has been set.
 
 ### GetEnable11r
 
@@ -454,6 +456,56 @@ and a boolean to check if the value has been set.
 
 SetSecurity sets Security field to given value.
 
+
+### GetSharingNetwork
+
+`func (o *UpdateSsidBasicConfigOpenApiVO) GetSharingNetwork() SharingNetworkOpenApiVO`
+
+GetSharingNetwork returns the SharingNetwork field if non-nil, zero value otherwise.
+
+### GetSharingNetworkOk
+
+`func (o *UpdateSsidBasicConfigOpenApiVO) GetSharingNetworkOk() (*SharingNetworkOpenApiVO, bool)`
+
+GetSharingNetworkOk returns a tuple with the SharingNetwork field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSharingNetwork
+
+`func (o *UpdateSsidBasicConfigOpenApiVO) SetSharingNetwork(v SharingNetworkOpenApiVO)`
+
+SetSharingNetwork sets SharingNetwork field to given value.
+
+### HasSharingNetwork
+
+`func (o *UpdateSsidBasicConfigOpenApiVO) HasSharingNetwork() bool`
+
+HasSharingNetwork returns a boolean if a field has been set.
+
+### GetShowOnScreen
+
+`func (o *UpdateSsidBasicConfigOpenApiVO) GetShowOnScreen() bool`
+
+GetShowOnScreen returns the ShowOnScreen field if non-nil, zero value otherwise.
+
+### GetShowOnScreenOk
+
+`func (o *UpdateSsidBasicConfigOpenApiVO) GetShowOnScreenOk() (*bool, bool)`
+
+GetShowOnScreenOk returns a tuple with the ShowOnScreen field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetShowOnScreen
+
+`func (o *UpdateSsidBasicConfigOpenApiVO) SetShowOnScreen(v bool)`
+
+SetShowOnScreen sets ShowOnScreen field to given value.
+
+### HasShowOnScreen
+
+`func (o *UpdateSsidBasicConfigOpenApiVO) HasShowOnScreen() bool`
+
+HasShowOnScreen returns a boolean if a field has been set.
 
 ### GetVlanEnable
 

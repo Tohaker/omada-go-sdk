@@ -25,7 +25,7 @@ type RoutingAPI interface {
 	/*
 	CreatePolicyRouting Create new policy routing
 
-	Create new policy routing.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-33600  -  Invalid Source Type.<br/>-33601  -  Invalid Destination Type.<br/>-33603  -  Source or Destination entry does not exist.<br/>-33608  -  Invalid protocols.<br/>-34204  -  The number of Policy Routing entries has reached the limit.<br/>-34267  -  Only one WAN interface can be configured for Policy Routing.<br/>-34268  -  Unable to select a virtual WAN as the WAN interface for Policy Routing.<br/>-34269  -  Unable to select Location Group as the Destination for Policy Routing.<br/>-34270  -  Unable to select Domain Group as the Destination for Policy Routing.<br/>-34602  -  This VPN policy does not exist.
+	Create new policy routing. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-33600  -  Invalid Source Type.<br/>-33601  -  Invalid Destination Type.<br/>-33603  -  Source or Destination entry does not exist.<br/>-33608  -  Invalid protocols.<br/>-34204  -  The number of Policy Routing entries has reached the limit.<br/>-34267  -  Only one WAN interface can be configured for Policy Routing.<br/>-34268  -  Unable to select a virtual WAN as the WAN interface for Policy Routing.<br/>-34269  -  Unable to select Location Group as the Destination for Policy Routing.<br/>-34270  -  Unable to select Domain Group as the Destination for Policy Routing.<br/>-34602  -  This VPN policy does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -39,25 +39,25 @@ type RoutingAPI interface {
 	CreatePolicyRoutingExecute(r RoutingAPICreatePolicyRoutingRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	CreateStaticRouting1 Create new static routing
+	CreateSiteStaticRouting Create new static routing
 
-	Create new static routing.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-33503  -  This network does not exist.<br/>-34203  -  The number of Static Route entries has reached the limit.<br/>-34256  -  The interface or next hop is duplicate and there are duplicate items in the destination.<br/>-34257  -  The Gateway does not support select VPN Client in Static Routing<br/>-34258  -  The Gateway does not support select Virtual WAN in Static Routing<br/>-34602  -  This VPN policy does not exist.
+	Create new static routing. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-33503  -  This network does not exist.<br/>-34203  -  The number of Static Route entries has reached the limit.<br/>-34256  -  The interface or next hop is duplicate and there are duplicate items in the destination.<br/>-34257  -  The Gateway does not support select VPN Client in Static Routing.<br/>-34258  -  The Gateway does not support select Virtual WAN in Static Routing.<br/>-34602  -  This VPN policy does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@return RoutingAPICreateStaticRouting1Request
+	@return RoutingAPICreateSiteStaticRoutingRequest
 	*/
-	CreateStaticRouting1(ctx context.Context, omadacId string, siteId string) RoutingAPICreateStaticRouting1Request
+	CreateSiteStaticRouting(ctx context.Context, omadacId string, siteId string) RoutingAPICreateSiteStaticRoutingRequest
 
-	// CreateStaticRouting1Execute executes the request
+	// CreateSiteStaticRoutingExecute executes the request
 	//  @return OperationResponseWithoutResult
-	CreateStaticRouting1Execute(r RoutingAPICreateStaticRouting1Request) (*OperationResponseWithoutResult, *http.Response, error)
+	CreateSiteStaticRoutingExecute(r RoutingAPICreateSiteStaticRoutingRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	DeletePolicyRouting Delete policy routing
 
-	Delete policy routing.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+	Delete policy routing.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -72,26 +72,26 @@ type RoutingAPI interface {
 	DeletePolicyRoutingExecute(r RoutingAPIDeletePolicyRoutingRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	DeleteStaticRouting1 Delete static routing
+	DeleteSiteStaticRouting Delete static routing
 
-	Delete static routing.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+	Delete static routing.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param staticRoutingId Static routing ID
-	@return RoutingAPIDeleteStaticRouting1Request
+	@return RoutingAPIDeleteSiteStaticRoutingRequest
 	*/
-	DeleteStaticRouting1(ctx context.Context, omadacId string, siteId string, staticRoutingId string) RoutingAPIDeleteStaticRouting1Request
+	DeleteSiteStaticRouting(ctx context.Context, omadacId string, siteId string, staticRoutingId string) RoutingAPIDeleteSiteStaticRoutingRequest
 
-	// DeleteStaticRouting1Execute executes the request
+	// DeleteSiteStaticRoutingExecute executes the request
 	//  @return OperationResponseWithoutResult
-	DeleteStaticRouting1Execute(r RoutingAPIDeleteStaticRouting1Request) (*OperationResponseWithoutResult, *http.Response, error)
+	DeleteSiteStaticRoutingExecute(r RoutingAPIDeleteSiteStaticRoutingRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	GetGridPolicyRouting Get policy routing list
 
-	Get policy routing list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
+	Get policy routing list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -105,25 +105,25 @@ type RoutingAPI interface {
 	GetGridPolicyRoutingExecute(r RoutingAPIGetGridPolicyRoutingRequest) (*OperationResponsePolicyRoutingOpenApiGridVOPolicyRoutingInfo, *http.Response, error)
 
 	/*
-	GetGridStaticRouting1 Get static routing list
+	GetGridSiteStaticRouting Get static routing list
 
-	Get static routing list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
+	Get static routing list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@return RoutingAPIGetGridStaticRouting1Request
+	@return RoutingAPIGetGridSiteStaticRoutingRequest
 	*/
-	GetGridStaticRouting1(ctx context.Context, omadacId string, siteId string) RoutingAPIGetGridStaticRouting1Request
+	GetGridSiteStaticRouting(ctx context.Context, omadacId string, siteId string) RoutingAPIGetGridSiteStaticRoutingRequest
 
-	// GetGridStaticRouting1Execute executes the request
+	// GetGridSiteStaticRoutingExecute executes the request
 	//  @return OperationResponseStaticRoutingOpenApiGridVOStaticRoutingInfo
-	GetGridStaticRouting1Execute(r RoutingAPIGetGridStaticRouting1Request) (*OperationResponseStaticRoutingOpenApiGridVOStaticRoutingInfo, *http.Response, error)
+	GetGridSiteStaticRoutingExecute(r RoutingAPIGetGridSiteStaticRoutingRequest) (*OperationResponseStaticRoutingOpenApiGridVOStaticRoutingInfo, *http.Response, error)
 
 	/*
 	GetStaticRoutingInterfaceList Get static routing interface list
 
-	Get static routing interface list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
+	Get static routing interface list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -139,7 +139,7 @@ type RoutingAPI interface {
 	/*
 	ModifyPolicyRouting Modify policy routing
 
-	Modify policy routing.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-33600  -  Invalid Source Type.<br/>-33601  -  Invalid Destination Type.<br/>-33603  -  Source or Destination entry does not exist.<br/>-33608  -  Invalid protocols.<br/>-34267  -  Only one WAN interface can be configured for Policy Routing.<br/>-34268  -  Unable to select a virtual WAN as the WAN interface for Policy Routing.<br/>-34269  -  Unable to select Location Group as the Destination for Policy Routing.<br/>-34270  -  Unable to select Domain Group as the Destination for Policy Routing.<br/>-34602  -  This VPN policy does not exist.
+	Modify policy routing.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-33600  -  Invalid Source Type.<br/>-33601  -  Invalid Destination Type.<br/>-33603  -  Source or Destination entry does not exist.<br/>-33608  -  Invalid protocols.<br/>-34267  -  Only one WAN interface can be configured for Policy Routing.<br/>-34268  -  Unable to select a virtual WAN as the WAN interface for Policy Routing.<br/>-34269  -  Unable to select Location Group as the Destination for Policy Routing.<br/>-34270  -  Unable to select Domain Group as the Destination for Policy Routing.<br/>-34602  -  This VPN policy does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -156,35 +156,54 @@ type RoutingAPI interface {
 	/*
 	ModifyPolicyRoutingIndex Modify policy routing Index
 
-	Modify policy routing  Index.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+	Modify policy routing  Index.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return RoutingAPIModifyPolicyRoutingIndexRequest
+
+	Deprecated
 	*/
 	ModifyPolicyRoutingIndex(ctx context.Context, omadacId string, siteId string) RoutingAPIModifyPolicyRoutingIndexRequest
 
 	// ModifyPolicyRoutingIndexExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	ModifyPolicyRoutingIndexExecute(r RoutingAPIModifyPolicyRoutingIndexRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	ModifyStaticRouting1 Modify static routing
+	ModifyPolicyRoutingOrder Modify policy routing index
 
-	Modify static routing.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-33503  -  This network does not exist.<br/>-34256  -  The interface or next hop is duplicate and there are duplicate items in the destination.<br/>-34257  -  The Gateway does not support select VPN Client in Static Routing<br/>-34258  -  The Gateway does not support select Virtual WAN in Static Routing<br/>-34602  -  This VPN policy does not exist.
+	Modify policy routing Index.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return RoutingAPIModifyPolicyRoutingOrderRequest
+	*/
+	ModifyPolicyRoutingOrder(ctx context.Context, omadacId string, siteId string) RoutingAPIModifyPolicyRoutingOrderRequest
+
+	// ModifyPolicyRoutingOrderExecute executes the request
+	//  @return OperationResponseWithoutResult
+	ModifyPolicyRoutingOrderExecute(r RoutingAPIModifyPolicyRoutingOrderRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	ModifySiteStaticRouting Modify static routing
+
+	Modify static routing.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-33503  -  This network does not exist.<br/>-34256  -  The interface or next hop is duplicate and there are duplicate items in the destination.<br/>-34257  -  The Gateway does not support select VPN Client in Static Routing.<br/>-34258  -  The Gateway does not support select Virtual WAN in Static Routing.<br/>-34602  -  This VPN policy does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param staticRoutingId Static routing ID
-	@return RoutingAPIModifyStaticRouting1Request
+	@return RoutingAPIModifySiteStaticRoutingRequest
 	*/
-	ModifyStaticRouting1(ctx context.Context, omadacId string, siteId string, staticRoutingId string) RoutingAPIModifyStaticRouting1Request
+	ModifySiteStaticRouting(ctx context.Context, omadacId string, siteId string, staticRoutingId string) RoutingAPIModifySiteStaticRoutingRequest
 
-	// ModifyStaticRouting1Execute executes the request
+	// ModifySiteStaticRoutingExecute executes the request
 	//  @return OperationResponseWithoutResult
-	ModifyStaticRouting1Execute(r RoutingAPIModifyStaticRouting1Request) (*OperationResponseWithoutResult, *http.Response, error)
+	ModifySiteStaticRoutingExecute(r RoutingAPIModifySiteStaticRoutingRequest) (*OperationResponseWithoutResult, *http.Response, error)
 }
 
 // RoutingAPIService RoutingAPI service
@@ -210,7 +229,7 @@ func (r RoutingAPICreatePolicyRoutingRequest) Execute() (*OperationResponseWitho
 /*
 CreatePolicyRouting Create new policy routing
 
-Create new policy routing.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-33600  -  Invalid Source Type.<br/>-33601  -  Invalid Destination Type.<br/>-33603  -  Source or Destination entry does not exist.<br/>-33608  -  Invalid protocols.<br/>-34204  -  The number of Policy Routing entries has reached the limit.<br/>-34267  -  Only one WAN interface can be configured for Policy Routing.<br/>-34268  -  Unable to select a virtual WAN as the WAN interface for Policy Routing.<br/>-34269  -  Unable to select Location Group as the Destination for Policy Routing.<br/>-34270  -  Unable to select Domain Group as the Destination for Policy Routing.<br/>-34602  -  This VPN policy does not exist.
+Create new policy routing. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-33600  -  Invalid Source Type.<br/>-33601  -  Invalid Destination Type.<br/>-33603  -  Source or Destination entry does not exist.<br/>-33608  -  Invalid protocols.<br/>-34204  -  The number of Policy Routing entries has reached the limit.<br/>-34267  -  Only one WAN interface can be configured for Policy Routing.<br/>-34268  -  Unable to select a virtual WAN as the WAN interface for Policy Routing.<br/>-34269  -  Unable to select Location Group as the Destination for Policy Routing.<br/>-34270  -  Unable to select Domain Group as the Destination for Policy Routing.<br/>-34602  -  This VPN policy does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -322,7 +341,7 @@ func (a *RoutingAPIService) CreatePolicyRoutingExecute(r RoutingAPICreatePolicyR
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type RoutingAPICreateStaticRouting1Request struct {
+type RoutingAPICreateSiteStaticRoutingRequest struct {
 	ctx context.Context
 	ApiService RoutingAPI
 	omadacId string
@@ -330,27 +349,27 @@ type RoutingAPICreateStaticRouting1Request struct {
 	staticRoutingConfig *StaticRoutingConfig
 }
 
-func (r RoutingAPICreateStaticRouting1Request) StaticRoutingConfig(staticRoutingConfig StaticRoutingConfig) RoutingAPICreateStaticRouting1Request {
+func (r RoutingAPICreateSiteStaticRoutingRequest) StaticRoutingConfig(staticRoutingConfig StaticRoutingConfig) RoutingAPICreateSiteStaticRoutingRequest {
 	r.staticRoutingConfig = &staticRoutingConfig
 	return r
 }
 
-func (r RoutingAPICreateStaticRouting1Request) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.CreateStaticRouting1Execute(r)
+func (r RoutingAPICreateSiteStaticRoutingRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.CreateSiteStaticRoutingExecute(r)
 }
 
 /*
-CreateStaticRouting1 Create new static routing
+CreateSiteStaticRouting Create new static routing
 
-Create new static routing.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-33503  -  This network does not exist.<br/>-34203  -  The number of Static Route entries has reached the limit.<br/>-34256  -  The interface or next hop is duplicate and there are duplicate items in the destination.<br/>-34257  -  The Gateway does not support select VPN Client in Static Routing<br/>-34258  -  The Gateway does not support select Virtual WAN in Static Routing<br/>-34602  -  This VPN policy does not exist.
+Create new static routing. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-33503  -  This network does not exist.<br/>-34203  -  The number of Static Route entries has reached the limit.<br/>-34256  -  The interface or next hop is duplicate and there are duplicate items in the destination.<br/>-34257  -  The Gateway does not support select VPN Client in Static Routing.<br/>-34258  -  The Gateway does not support select Virtual WAN in Static Routing.<br/>-34602  -  This VPN policy does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @return RoutingAPICreateStaticRouting1Request
+ @return RoutingAPICreateSiteStaticRoutingRequest
 */
-func (a *RoutingAPIService) CreateStaticRouting1(ctx context.Context, omadacId string, siteId string) RoutingAPICreateStaticRouting1Request {
-	return RoutingAPICreateStaticRouting1Request{
+func (a *RoutingAPIService) CreateSiteStaticRouting(ctx context.Context, omadacId string, siteId string) RoutingAPICreateSiteStaticRoutingRequest {
+	return RoutingAPICreateSiteStaticRoutingRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -360,7 +379,7 @@ func (a *RoutingAPIService) CreateStaticRouting1(ctx context.Context, omadacId s
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
-func (a *RoutingAPIService) CreateStaticRouting1Execute(r RoutingAPICreateStaticRouting1Request) (*OperationResponseWithoutResult, *http.Response, error) {
+func (a *RoutingAPIService) CreateSiteStaticRoutingExecute(r RoutingAPICreateSiteStaticRoutingRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
@@ -368,7 +387,7 @@ func (a *RoutingAPIService) CreateStaticRouting1Execute(r RoutingAPICreateStatic
 		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "RoutingAPIService.CreateStaticRouting1")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "RoutingAPIService.CreateSiteStaticRouting")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -469,7 +488,7 @@ func (r RoutingAPIDeletePolicyRoutingRequest) Execute() (*OperationResponseWitho
 /*
 DeletePolicyRouting Delete policy routing
 
-Delete policy routing.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+Delete policy routing.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -579,7 +598,7 @@ func (a *RoutingAPIService) DeletePolicyRoutingExecute(r RoutingAPIDeletePolicyR
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type RoutingAPIDeleteStaticRouting1Request struct {
+type RoutingAPIDeleteSiteStaticRoutingRequest struct {
 	ctx context.Context
 	ApiService RoutingAPI
 	omadacId string
@@ -587,23 +606,23 @@ type RoutingAPIDeleteStaticRouting1Request struct {
 	staticRoutingId string
 }
 
-func (r RoutingAPIDeleteStaticRouting1Request) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.DeleteStaticRouting1Execute(r)
+func (r RoutingAPIDeleteSiteStaticRoutingRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.DeleteSiteStaticRoutingExecute(r)
 }
 
 /*
-DeleteStaticRouting1 Delete static routing
+DeleteSiteStaticRouting Delete static routing
 
-Delete static routing.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+Delete static routing.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param staticRoutingId Static routing ID
- @return RoutingAPIDeleteStaticRouting1Request
+ @return RoutingAPIDeleteSiteStaticRoutingRequest
 */
-func (a *RoutingAPIService) DeleteStaticRouting1(ctx context.Context, omadacId string, siteId string, staticRoutingId string) RoutingAPIDeleteStaticRouting1Request {
-	return RoutingAPIDeleteStaticRouting1Request{
+func (a *RoutingAPIService) DeleteSiteStaticRouting(ctx context.Context, omadacId string, siteId string, staticRoutingId string) RoutingAPIDeleteSiteStaticRoutingRequest {
+	return RoutingAPIDeleteSiteStaticRoutingRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -614,7 +633,7 @@ func (a *RoutingAPIService) DeleteStaticRouting1(ctx context.Context, omadacId s
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
-func (a *RoutingAPIService) DeleteStaticRouting1Execute(r RoutingAPIDeleteStaticRouting1Request) (*OperationResponseWithoutResult, *http.Response, error) {
+func (a *RoutingAPIService) DeleteSiteStaticRoutingExecute(r RoutingAPIDeleteSiteStaticRoutingRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
 		localVarPostBody     interface{}
@@ -622,7 +641,7 @@ func (a *RoutingAPIService) DeleteStaticRouting1Execute(r RoutingAPIDeleteStatic
 		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "RoutingAPIService.DeleteStaticRouting1")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "RoutingAPIService.DeleteSiteStaticRouting")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -707,19 +726,19 @@ func (a *RoutingAPIService) DeleteStaticRouting1Execute(r RoutingAPIDeleteStatic
 type RoutingAPIGetGridPolicyRoutingRequest struct {
 	ctx context.Context
 	ApiService RoutingAPI
-	page *int32
-	pageSize *int32
 	omadacId string
 	siteId string
+	page *int32
+	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r RoutingAPIGetGridPolicyRoutingRequest) Page(page int32) RoutingAPIGetGridPolicyRoutingRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r RoutingAPIGetGridPolicyRoutingRequest) PageSize(pageSize int32) RoutingAPIGetGridPolicyRoutingRequest {
 	r.pageSize = &pageSize
 	return r
@@ -732,7 +751,7 @@ func (r RoutingAPIGetGridPolicyRoutingRequest) Execute() (*OperationResponsePoli
 /*
 GetGridPolicyRouting Get policy routing list
 
-Get policy routing list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
+Get policy routing list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -770,15 +789,21 @@ func (a *RoutingAPIService) GetGridPolicyRoutingExecute(r RoutingAPIGetGridPolic
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -847,43 +872,43 @@ func (a *RoutingAPIService) GetGridPolicyRoutingExecute(r RoutingAPIGetGridPolic
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type RoutingAPIGetGridStaticRouting1Request struct {
+type RoutingAPIGetGridSiteStaticRoutingRequest struct {
 	ctx context.Context
 	ApiService RoutingAPI
-	page *int32
-	pageSize *int32
 	omadacId string
 	siteId string
+	page *int32
+	pageSize *int32
 }
 
-// Start page number. Start from 1.
-func (r RoutingAPIGetGridStaticRouting1Request) Page(page int32) RoutingAPIGetGridStaticRouting1Request {
+// Start page number. Start from 1. Defaults to 1.
+func (r RoutingAPIGetGridSiteStaticRoutingRequest) Page(page int32) RoutingAPIGetGridSiteStaticRoutingRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
-func (r RoutingAPIGetGridStaticRouting1Request) PageSize(pageSize int32) RoutingAPIGetGridStaticRouting1Request {
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
+func (r RoutingAPIGetGridSiteStaticRoutingRequest) PageSize(pageSize int32) RoutingAPIGetGridSiteStaticRoutingRequest {
 	r.pageSize = &pageSize
 	return r
 }
 
-func (r RoutingAPIGetGridStaticRouting1Request) Execute() (*OperationResponseStaticRoutingOpenApiGridVOStaticRoutingInfo, *http.Response, error) {
-	return r.ApiService.GetGridStaticRouting1Execute(r)
+func (r RoutingAPIGetGridSiteStaticRoutingRequest) Execute() (*OperationResponseStaticRoutingOpenApiGridVOStaticRoutingInfo, *http.Response, error) {
+	return r.ApiService.GetGridSiteStaticRoutingExecute(r)
 }
 
 /*
-GetGridStaticRouting1 Get static routing list
+GetGridSiteStaticRouting Get static routing list
 
-Get static routing list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
+Get static routing list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @return RoutingAPIGetGridStaticRouting1Request
+ @return RoutingAPIGetGridSiteStaticRoutingRequest
 */
-func (a *RoutingAPIService) GetGridStaticRouting1(ctx context.Context, omadacId string, siteId string) RoutingAPIGetGridStaticRouting1Request {
-	return RoutingAPIGetGridStaticRouting1Request{
+func (a *RoutingAPIService) GetGridSiteStaticRouting(ctx context.Context, omadacId string, siteId string) RoutingAPIGetGridSiteStaticRoutingRequest {
+	return RoutingAPIGetGridSiteStaticRoutingRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -893,7 +918,7 @@ func (a *RoutingAPIService) GetGridStaticRouting1(ctx context.Context, omadacId 
 
 // Execute executes the request
 //  @return OperationResponseStaticRoutingOpenApiGridVOStaticRoutingInfo
-func (a *RoutingAPIService) GetGridStaticRouting1Execute(r RoutingAPIGetGridStaticRouting1Request) (*OperationResponseStaticRoutingOpenApiGridVOStaticRoutingInfo, *http.Response, error) {
+func (a *RoutingAPIService) GetGridSiteStaticRoutingExecute(r RoutingAPIGetGridSiteStaticRoutingRequest) (*OperationResponseStaticRoutingOpenApiGridVOStaticRoutingInfo, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -901,7 +926,7 @@ func (a *RoutingAPIService) GetGridStaticRouting1Execute(r RoutingAPIGetGridStat
 		localVarReturnValue  *OperationResponseStaticRoutingOpenApiGridVOStaticRoutingInfo
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "RoutingAPIService.GetGridStaticRouting1")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "RoutingAPIService.GetGridSiteStaticRouting")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -913,15 +938,21 @@ func (a *RoutingAPIService) GetGridStaticRouting1Execute(r RoutingAPIGetGridStat
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -1004,7 +1035,7 @@ func (r RoutingAPIGetStaticRoutingInterfaceListRequest) Execute() (*OperationRes
 /*
 GetStaticRoutingInterfaceList Get static routing interface list
 
-Get static routing interface list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
+Get static routing interface list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1132,7 +1163,7 @@ func (r RoutingAPIModifyPolicyRoutingRequest) Execute() (*OperationResponseWitho
 /*
 ModifyPolicyRouting Modify policy routing
 
-Modify policy routing.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-33600  -  Invalid Source Type.<br/>-33601  -  Invalid Destination Type.<br/>-33603  -  Source or Destination entry does not exist.<br/>-33608  -  Invalid protocols.<br/>-34267  -  Only one WAN interface can be configured for Policy Routing.<br/>-34268  -  Unable to select a virtual WAN as the WAN interface for Policy Routing.<br/>-34269  -  Unable to select Location Group as the Destination for Policy Routing.<br/>-34270  -  Unable to select Domain Group as the Destination for Policy Routing.<br/>-34602  -  This VPN policy does not exist.
+Modify policy routing.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-33600  -  Invalid Source Type.<br/>-33601  -  Invalid Destination Type.<br/>-33603  -  Source or Destination entry does not exist.<br/>-33608  -  Invalid protocols.<br/>-34267  -  Only one WAN interface can be configured for Policy Routing.<br/>-34268  -  Unable to select a virtual WAN as the WAN interface for Policy Routing.<br/>-34269  -  Unable to select Location Group as the Destination for Policy Routing.<br/>-34270  -  Unable to select Domain Group as the Destination for Policy Routing.<br/>-34602  -  This VPN policy does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1267,12 +1298,14 @@ func (r RoutingAPIModifyPolicyRoutingIndexRequest) Execute() (*OperationResponse
 /*
 ModifyPolicyRoutingIndex Modify policy routing Index
 
-Modify policy routing  Index.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+Modify policy routing  Index.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return RoutingAPIModifyPolicyRoutingIndexRequest
+
+Deprecated
 */
 func (a *RoutingAPIService) ModifyPolicyRoutingIndex(ctx context.Context, omadacId string, siteId string) RoutingAPIModifyPolicyRoutingIndexRequest {
 	return RoutingAPIModifyPolicyRoutingIndexRequest{
@@ -1285,6 +1318,7 @@ func (a *RoutingAPIService) ModifyPolicyRoutingIndex(ctx context.Context, omadac
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *RoutingAPIService) ModifyPolicyRoutingIndexExecute(r RoutingAPIModifyPolicyRoutingIndexRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -1379,7 +1413,139 @@ func (a *RoutingAPIService) ModifyPolicyRoutingIndexExecute(r RoutingAPIModifyPo
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type RoutingAPIModifyStaticRouting1Request struct {
+type RoutingAPIModifyPolicyRoutingOrderRequest struct {
+	ctx context.Context
+	ApiService RoutingAPI
+	omadacId string
+	siteId string
+	policyRoutingDragSortIndexOpenApiVO *PolicyRoutingDragSortIndexOpenApiVO
+}
+
+func (r RoutingAPIModifyPolicyRoutingOrderRequest) PolicyRoutingDragSortIndexOpenApiVO(policyRoutingDragSortIndexOpenApiVO PolicyRoutingDragSortIndexOpenApiVO) RoutingAPIModifyPolicyRoutingOrderRequest {
+	r.policyRoutingDragSortIndexOpenApiVO = &policyRoutingDragSortIndexOpenApiVO
+	return r
+}
+
+func (r RoutingAPIModifyPolicyRoutingOrderRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.ModifyPolicyRoutingOrderExecute(r)
+}
+
+/*
+ModifyPolicyRoutingOrder Modify policy routing index
+
+Modify policy routing Index.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return RoutingAPIModifyPolicyRoutingOrderRequest
+*/
+func (a *RoutingAPIService) ModifyPolicyRoutingOrder(ctx context.Context, omadacId string, siteId string) RoutingAPIModifyPolicyRoutingOrderRequest {
+	return RoutingAPIModifyPolicyRoutingOrderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *RoutingAPIService) ModifyPolicyRoutingOrderExecute(r RoutingAPIModifyPolicyRoutingOrderRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "RoutingAPIService.ModifyPolicyRoutingOrder")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/routing/policy-routings/index"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.policyRoutingDragSortIndexOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("policyRoutingDragSortIndexOpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.policyRoutingDragSortIndexOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type RoutingAPIModifySiteStaticRoutingRequest struct {
 	ctx context.Context
 	ApiService RoutingAPI
 	omadacId string
@@ -1388,28 +1554,28 @@ type RoutingAPIModifyStaticRouting1Request struct {
 	staticRoutingConfig *StaticRoutingConfig
 }
 
-func (r RoutingAPIModifyStaticRouting1Request) StaticRoutingConfig(staticRoutingConfig StaticRoutingConfig) RoutingAPIModifyStaticRouting1Request {
+func (r RoutingAPIModifySiteStaticRoutingRequest) StaticRoutingConfig(staticRoutingConfig StaticRoutingConfig) RoutingAPIModifySiteStaticRoutingRequest {
 	r.staticRoutingConfig = &staticRoutingConfig
 	return r
 }
 
-func (r RoutingAPIModifyStaticRouting1Request) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.ModifyStaticRouting1Execute(r)
+func (r RoutingAPIModifySiteStaticRoutingRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.ModifySiteStaticRoutingExecute(r)
 }
 
 /*
-ModifyStaticRouting1 Modify static routing
+ModifySiteStaticRouting Modify static routing
 
-Modify static routing.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-33503  -  This network does not exist.<br/>-34256  -  The interface or next hop is duplicate and there are duplicate items in the destination.<br/>-34257  -  The Gateway does not support select VPN Client in Static Routing<br/>-34258  -  The Gateway does not support select Virtual WAN in Static Routing<br/>-34602  -  This VPN policy does not exist.
+Modify static routing.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-33503  -  This network does not exist.<br/>-34256  -  The interface or next hop is duplicate and there are duplicate items in the destination.<br/>-34257  -  The Gateway does not support select VPN Client in Static Routing.<br/>-34258  -  The Gateway does not support select Virtual WAN in Static Routing.<br/>-34602  -  This VPN policy does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param staticRoutingId Static routing ID
- @return RoutingAPIModifyStaticRouting1Request
+ @return RoutingAPIModifySiteStaticRoutingRequest
 */
-func (a *RoutingAPIService) ModifyStaticRouting1(ctx context.Context, omadacId string, siteId string, staticRoutingId string) RoutingAPIModifyStaticRouting1Request {
-	return RoutingAPIModifyStaticRouting1Request{
+func (a *RoutingAPIService) ModifySiteStaticRouting(ctx context.Context, omadacId string, siteId string, staticRoutingId string) RoutingAPIModifySiteStaticRoutingRequest {
+	return RoutingAPIModifySiteStaticRoutingRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -1420,7 +1586,7 @@ func (a *RoutingAPIService) ModifyStaticRouting1(ctx context.Context, omadacId s
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
-func (a *RoutingAPIService) ModifyStaticRouting1Execute(r RoutingAPIModifyStaticRouting1Request) (*OperationResponseWithoutResult, *http.Response, error) {
+func (a *RoutingAPIService) ModifySiteStaticRoutingExecute(r RoutingAPIModifySiteStaticRoutingRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
 		localVarPostBody     interface{}
@@ -1428,7 +1594,7 @@ func (a *RoutingAPIService) ModifyStaticRouting1Execute(r RoutingAPIModifyStatic
 		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "RoutingAPIService.ModifyStaticRouting1")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "RoutingAPIService.ModifySiteStaticRouting")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}

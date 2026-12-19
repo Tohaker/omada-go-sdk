@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **Description** | Pointer to **string** | Description should contain 1 to 64 characters. | [optional] 
 **EnableExportToDhcpReservation** | Pointer to **bool** | Whether to enable export to the DhcpReservation table. | [optional] 
 **ExportToDhcpReservation** | Pointer to **bool** | Whether to export to the DhcpReservation table. This subsection is deprecated. | [optional] 
+**Id** | Pointer to **string** | ID of the IP MAC binding entity. Only for display purposes when querying the list, this parameter is not required when creating or modifying the IP MAC binding entry. | [optional] 
 **InterfaceId** | **string** | Interface ID. WAN port ID can be obtained from &#39;Get internet basic info&#39; interface. LAN Network can be created using &#39;Create LAN network&#39; interface, and LAN Network ID can be obtained from &#39;Get LAN network list&#39; interface. | 
 **InterfaceType** | **int32** | Interface type should be a value as follows: 0: WAN; 1: LAN interface. | 
 **Ip** | **string** | IP of the IP MAC binding entity. | 
@@ -107,6 +108,31 @@ SetExportToDhcpReservation sets ExportToDhcpReservation field to given value.
 `func (o *IPMacBinding) HasExportToDhcpReservation() bool`
 
 HasExportToDhcpReservation returns a boolean if a field has been set.
+
+### GetId
+
+`func (o *IPMacBinding) GetId() string`
+
+GetId returns the Id field if non-nil, zero value otherwise.
+
+### GetIdOk
+
+`func (o *IPMacBinding) GetIdOk() (*string, bool)`
+
+GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetId
+
+`func (o *IPMacBinding) SetId(v string)`
+
+SetId sets Id field to given value.
+
+### HasId
+
+`func (o *IPMacBinding) HasId() bool`
+
+HasId returns a boolean if a field has been set.
 
 ### GetInterfaceId
 

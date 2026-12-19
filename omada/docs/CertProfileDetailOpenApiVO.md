@@ -8,8 +8,10 @@ Name | Type | Description | Notes
 **CertType** | Pointer to **string** | Cert profile file type, such as: X.509. | [optional] 
 **ExpiresOn** | Pointer to **string** | Certificate authority profile file expired on, such as : Mon Oct 30 16:54:19 CST 2034 | [optional] 
 **FileName** | Pointer to **string** | Certificate authority profile file name | [optional] 
+**Format** | Pointer to **int32** | Certificate format should be a value as follows: 0: X509; 1: DER. | [optional] 
 **IssuedOn** | Pointer to **string** | Certificate authority profile file issued on, such as : Fri Nov 01 16:54:19 CST 2024 | [optional] 
 **Issuer** | Pointer to **string** | Certificate authority profile file issuer, such as : L&#x3D;$$$$, CN&#x3D;TLSGenSelfSignedRootCA 2024-11-01T16:54:19.242005 | [optional] 
+**Name** | Pointer to **string** | Certificate profile name defined by the user. | [optional] 
 **RsaKeySize** | Pointer to **string** | Certificate authority profile file rsa Key Size, such as : 3 | [optional] 
 **SerialNumber** | Pointer to **string** | Cert profile serial number, such as 1. | [optional] 
 **SignedUsing** | Pointer to **string** | Certificate authority profile file signed using such as : SHA256withRSA | [optional] 
@@ -136,6 +138,31 @@ SetFileName sets FileName field to given value.
 
 HasFileName returns a boolean if a field has been set.
 
+### GetFormat
+
+`func (o *CertProfileDetailOpenApiVO) GetFormat() int32`
+
+GetFormat returns the Format field if non-nil, zero value otherwise.
+
+### GetFormatOk
+
+`func (o *CertProfileDetailOpenApiVO) GetFormatOk() (*int32, bool)`
+
+GetFormatOk returns a tuple with the Format field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFormat
+
+`func (o *CertProfileDetailOpenApiVO) SetFormat(v int32)`
+
+SetFormat sets Format field to given value.
+
+### HasFormat
+
+`func (o *CertProfileDetailOpenApiVO) HasFormat() bool`
+
+HasFormat returns a boolean if a field has been set.
+
 ### GetIssuedOn
 
 `func (o *CertProfileDetailOpenApiVO) GetIssuedOn() string`
@@ -185,6 +212,31 @@ SetIssuer sets Issuer field to given value.
 `func (o *CertProfileDetailOpenApiVO) HasIssuer() bool`
 
 HasIssuer returns a boolean if a field has been set.
+
+### GetName
+
+`func (o *CertProfileDetailOpenApiVO) GetName() string`
+
+GetName returns the Name field if non-nil, zero value otherwise.
+
+### GetNameOk
+
+`func (o *CertProfileDetailOpenApiVO) GetNameOk() (*string, bool)`
+
+GetNameOk returns a tuple with the Name field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetName
+
+`func (o *CertProfileDetailOpenApiVO) SetName(v string)`
+
+SetName sets Name field to given value.
+
+### HasName
+
+`func (o *CertProfileDetailOpenApiVO) HasName() bool`
+
+HasName returns a boolean if a field has been set.
 
 ### GetRsaKeySize
 

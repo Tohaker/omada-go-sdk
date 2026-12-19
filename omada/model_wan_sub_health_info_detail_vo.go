@@ -17,7 +17,7 @@ import (
 // checks if the WanSubHealthInfoDetailVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &WanSubHealthInfoDetailVO{}
 
-// WanSubHealthInfoDetailVO WAN health info and score
+// WanSubHealthInfoDetailVO struct for WanSubHealthInfoDetailVO
 type WanSubHealthInfoDetailVO struct {
 	// Average jitter
 	AverageJitter *int32 `json:"averageJitter,omitempty"`
@@ -30,13 +30,13 @@ type WanSubHealthInfoDetailVO struct {
 	// Incident information for this health dimension, null if no incidents
 	Incidents []AnomalyBriefCountVO `json:"incidents,omitempty"`
 	// List of jitter
-	Jitter []TimeValueItemVO `json:"jitter,omitempty"`
+	PastJitter []TimeValueItemVO `json:"pastJitter,omitempty"`
 	// List of latency
-	Latency []TimeValueItemVO `json:"latency,omitempty"`
+	PastLatency []TimeValueItemVO `json:"pastLatency,omitempty"`
 	// List of mos
-	Mos []TimeFloatValueItemVO `json:"mos,omitempty"`
+	PastMos []TimeFloatValueItemVO `json:"pastMos,omitempty"`
 	// List of packet loss
-	PktLoss []TimeFloatValueItemVO `json:"pktLoss,omitempty"`
+	PastPktLoss []TimeFloatValueItemVO `json:"pastPktLoss,omitempty"`
 	// Sub dimension health score
 	SummaryScore *int32 `json:"summaryScore,omitempty"`
 	// Sub dimension support
@@ -220,132 +220,132 @@ func (o *WanSubHealthInfoDetailVO) SetIncidents(v []AnomalyBriefCountVO) {
 	o.Incidents = v
 }
 
-// GetJitter returns the Jitter field value if set, zero value otherwise.
-func (o *WanSubHealthInfoDetailVO) GetJitter() []TimeValueItemVO {
-	if o == nil || IsNil(o.Jitter) {
+// GetPastJitter returns the PastJitter field value if set, zero value otherwise.
+func (o *WanSubHealthInfoDetailVO) GetPastJitter() []TimeValueItemVO {
+	if o == nil || IsNil(o.PastJitter) {
 		var ret []TimeValueItemVO
 		return ret
 	}
-	return o.Jitter
+	return o.PastJitter
 }
 
-// GetJitterOk returns a tuple with the Jitter field value if set, nil otherwise
+// GetPastJitterOk returns a tuple with the PastJitter field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *WanSubHealthInfoDetailVO) GetJitterOk() ([]TimeValueItemVO, bool) {
-	if o == nil || IsNil(o.Jitter) {
+func (o *WanSubHealthInfoDetailVO) GetPastJitterOk() ([]TimeValueItemVO, bool) {
+	if o == nil || IsNil(o.PastJitter) {
 		return nil, false
 	}
-	return o.Jitter, true
+	return o.PastJitter, true
 }
 
-// HasJitter returns a boolean if a field has been set.
-func (o *WanSubHealthInfoDetailVO) HasJitter() bool {
-	if o != nil && !IsNil(o.Jitter) {
+// HasPastJitter returns a boolean if a field has been set.
+func (o *WanSubHealthInfoDetailVO) HasPastJitter() bool {
+	if o != nil && !IsNil(o.PastJitter) {
 		return true
 	}
 
 	return false
 }
 
-// SetJitter gets a reference to the given []TimeValueItemVO and assigns it to the Jitter field.
-func (o *WanSubHealthInfoDetailVO) SetJitter(v []TimeValueItemVO) {
-	o.Jitter = v
+// SetPastJitter gets a reference to the given []TimeValueItemVO and assigns it to the PastJitter field.
+func (o *WanSubHealthInfoDetailVO) SetPastJitter(v []TimeValueItemVO) {
+	o.PastJitter = v
 }
 
-// GetLatency returns the Latency field value if set, zero value otherwise.
-func (o *WanSubHealthInfoDetailVO) GetLatency() []TimeValueItemVO {
-	if o == nil || IsNil(o.Latency) {
+// GetPastLatency returns the PastLatency field value if set, zero value otherwise.
+func (o *WanSubHealthInfoDetailVO) GetPastLatency() []TimeValueItemVO {
+	if o == nil || IsNil(o.PastLatency) {
 		var ret []TimeValueItemVO
 		return ret
 	}
-	return o.Latency
+	return o.PastLatency
 }
 
-// GetLatencyOk returns a tuple with the Latency field value if set, nil otherwise
+// GetPastLatencyOk returns a tuple with the PastLatency field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *WanSubHealthInfoDetailVO) GetLatencyOk() ([]TimeValueItemVO, bool) {
-	if o == nil || IsNil(o.Latency) {
+func (o *WanSubHealthInfoDetailVO) GetPastLatencyOk() ([]TimeValueItemVO, bool) {
+	if o == nil || IsNil(o.PastLatency) {
 		return nil, false
 	}
-	return o.Latency, true
+	return o.PastLatency, true
 }
 
-// HasLatency returns a boolean if a field has been set.
-func (o *WanSubHealthInfoDetailVO) HasLatency() bool {
-	if o != nil && !IsNil(o.Latency) {
+// HasPastLatency returns a boolean if a field has been set.
+func (o *WanSubHealthInfoDetailVO) HasPastLatency() bool {
+	if o != nil && !IsNil(o.PastLatency) {
 		return true
 	}
 
 	return false
 }
 
-// SetLatency gets a reference to the given []TimeValueItemVO and assigns it to the Latency field.
-func (o *WanSubHealthInfoDetailVO) SetLatency(v []TimeValueItemVO) {
-	o.Latency = v
+// SetPastLatency gets a reference to the given []TimeValueItemVO and assigns it to the PastLatency field.
+func (o *WanSubHealthInfoDetailVO) SetPastLatency(v []TimeValueItemVO) {
+	o.PastLatency = v
 }
 
-// GetMos returns the Mos field value if set, zero value otherwise.
-func (o *WanSubHealthInfoDetailVO) GetMos() []TimeFloatValueItemVO {
-	if o == nil || IsNil(o.Mos) {
+// GetPastMos returns the PastMos field value if set, zero value otherwise.
+func (o *WanSubHealthInfoDetailVO) GetPastMos() []TimeFloatValueItemVO {
+	if o == nil || IsNil(o.PastMos) {
 		var ret []TimeFloatValueItemVO
 		return ret
 	}
-	return o.Mos
+	return o.PastMos
 }
 
-// GetMosOk returns a tuple with the Mos field value if set, nil otherwise
+// GetPastMosOk returns a tuple with the PastMos field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *WanSubHealthInfoDetailVO) GetMosOk() ([]TimeFloatValueItemVO, bool) {
-	if o == nil || IsNil(o.Mos) {
+func (o *WanSubHealthInfoDetailVO) GetPastMosOk() ([]TimeFloatValueItemVO, bool) {
+	if o == nil || IsNil(o.PastMos) {
 		return nil, false
 	}
-	return o.Mos, true
+	return o.PastMos, true
 }
 
-// HasMos returns a boolean if a field has been set.
-func (o *WanSubHealthInfoDetailVO) HasMos() bool {
-	if o != nil && !IsNil(o.Mos) {
+// HasPastMos returns a boolean if a field has been set.
+func (o *WanSubHealthInfoDetailVO) HasPastMos() bool {
+	if o != nil && !IsNil(o.PastMos) {
 		return true
 	}
 
 	return false
 }
 
-// SetMos gets a reference to the given []TimeFloatValueItemVO and assigns it to the Mos field.
-func (o *WanSubHealthInfoDetailVO) SetMos(v []TimeFloatValueItemVO) {
-	o.Mos = v
+// SetPastMos gets a reference to the given []TimeFloatValueItemVO and assigns it to the PastMos field.
+func (o *WanSubHealthInfoDetailVO) SetPastMos(v []TimeFloatValueItemVO) {
+	o.PastMos = v
 }
 
-// GetPktLoss returns the PktLoss field value if set, zero value otherwise.
-func (o *WanSubHealthInfoDetailVO) GetPktLoss() []TimeFloatValueItemVO {
-	if o == nil || IsNil(o.PktLoss) {
+// GetPastPktLoss returns the PastPktLoss field value if set, zero value otherwise.
+func (o *WanSubHealthInfoDetailVO) GetPastPktLoss() []TimeFloatValueItemVO {
+	if o == nil || IsNil(o.PastPktLoss) {
 		var ret []TimeFloatValueItemVO
 		return ret
 	}
-	return o.PktLoss
+	return o.PastPktLoss
 }
 
-// GetPktLossOk returns a tuple with the PktLoss field value if set, nil otherwise
+// GetPastPktLossOk returns a tuple with the PastPktLoss field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *WanSubHealthInfoDetailVO) GetPktLossOk() ([]TimeFloatValueItemVO, bool) {
-	if o == nil || IsNil(o.PktLoss) {
+func (o *WanSubHealthInfoDetailVO) GetPastPktLossOk() ([]TimeFloatValueItemVO, bool) {
+	if o == nil || IsNil(o.PastPktLoss) {
 		return nil, false
 	}
-	return o.PktLoss, true
+	return o.PastPktLoss, true
 }
 
-// HasPktLoss returns a boolean if a field has been set.
-func (o *WanSubHealthInfoDetailVO) HasPktLoss() bool {
-	if o != nil && !IsNil(o.PktLoss) {
+// HasPastPktLoss returns a boolean if a field has been set.
+func (o *WanSubHealthInfoDetailVO) HasPastPktLoss() bool {
+	if o != nil && !IsNil(o.PastPktLoss) {
 		return true
 	}
 
 	return false
 }
 
-// SetPktLoss gets a reference to the given []TimeFloatValueItemVO and assigns it to the PktLoss field.
-func (o *WanSubHealthInfoDetailVO) SetPktLoss(v []TimeFloatValueItemVO) {
-	o.PktLoss = v
+// SetPastPktLoss gets a reference to the given []TimeFloatValueItemVO and assigns it to the PastPktLoss field.
+func (o *WanSubHealthInfoDetailVO) SetPastPktLoss(v []TimeFloatValueItemVO) {
+	o.PastPktLoss = v
 }
 
 // GetSummaryScore returns the SummaryScore field value if set, zero value otherwise.
@@ -437,17 +437,17 @@ func (o WanSubHealthInfoDetailVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Incidents) {
 		toSerialize["incidents"] = o.Incidents
 	}
-	if !IsNil(o.Jitter) {
-		toSerialize["jitter"] = o.Jitter
+	if !IsNil(o.PastJitter) {
+		toSerialize["pastJitter"] = o.PastJitter
 	}
-	if !IsNil(o.Latency) {
-		toSerialize["latency"] = o.Latency
+	if !IsNil(o.PastLatency) {
+		toSerialize["pastLatency"] = o.PastLatency
 	}
-	if !IsNil(o.Mos) {
-		toSerialize["mos"] = o.Mos
+	if !IsNil(o.PastMos) {
+		toSerialize["pastMos"] = o.PastMos
 	}
-	if !IsNil(o.PktLoss) {
-		toSerialize["pktLoss"] = o.PktLoss
+	if !IsNil(o.PastPktLoss) {
+		toSerialize["pastPktLoss"] = o.PastPktLoss
 	}
 	if !IsNil(o.SummaryScore) {
 		toSerialize["summaryScore"] = o.SummaryScore

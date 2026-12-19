@@ -23,7 +23,8 @@ var _ MappedNullable = &VpnServerConfigOpenApiVO{}
 type VpnServerConfigOpenApiVO struct {
 	// Whether enable account password of the VPN, only for server OpenVPN.
 	AccountAuth *bool `json:"accountAuth,omitempty"`
-	AdvancedSetting VpnAdvancedSettingOpenApiVO `json:"advancedSetting"`
+	// Advanced setting list of the VPN, only for IPSec type.
+	AdvancedSetting *VpnAdvancedSettingOpenApiVO `json:"advancedSetting,omitempty"`
 	// Authentication mode should be a value as follows: 0: Local; 1: LDAP; 2:RADIUS.
 	AuthMode *int32 `json:"authMode,omitempty"`
 	// WireGuard clients.
@@ -42,11 +43,13 @@ type VpnServerConfigOpenApiVO struct {
 	DnsStatus *bool `json:"dnsStatus,omitempty"`
 	// Encryption should be a value as follows: 0: Encrypted; 1: Unencrypted; 2: Auto.
 	Encryption *int32 `json:"encryption,omitempty"`
-	// Whether to exit when idle.  It is required when parameter [status] is true.
-	ExitAtIdle bool `json:"exitAtIdle"`
-	// Exit time should be within the range of 5–3600(s). It is required when parameter [exitAtIdle] is true.
+	// Whether to exit when idle. Required when [vpnType] is 5 (SSL VPN).
+	ExitAtIdle *bool `json:"exitAtIdle,omitempty"`
+	// Exit time should be within the range of 5–3600(s). It is required when parameter [exitAtIdle] is true. Unit: millisecond.
 	ExitTime *int32 `json:"exitTime,omitempty"`
-	IpLockSetting LockSettingOpenApiVO `json:"ipLockSetting"`
+	// IP lock config. Required when [vpnType] is 5 (SSL VPN).
+	IpLockSetting *LockSettingOpenApiVO `json:"ipLockSetting,omitempty"`
+	// IP pool of the VPN.
 	IpPool *IPSubnetsVO `json:"ipPool,omitempty"`
 	// The end IP of the IP pool.
 	IpPoolEnd *string `json:"ipPoolEnd,omitempty"`
@@ -54,31 +57,36 @@ type VpnServerConfigOpenApiVO struct {
 	IpPoolStart *string `json:"ipPoolStart,omitempty"`
 	// IP pool type should be a value as follows: 0: Ip Address/Mask; 1: Ip Address Range.
 	IpPoolType *int32 `json:"ipPoolType,omitempty"`
-	// The keepalive second of WireGuard peer should be within the range of 0-65535.
-	KeepAlive int32 `json:"keepAlive"`
+	// The keepalive second of WireGuard peer should be within the range of 0-65535. Parameter [keepAlive] is required when [vpnType] is 4 (WireGuard).
+	KeepAlive *int32 `json:"keepAlive,omitempty"`
 	// It is required when parameter [authType] is 1.
 	LdapProfile *string `json:"ldapProfile,omitempty"`
+	// It is required for SSL VPN when parameter [authType] is 1.
 	LdapSetting *VpnBaseAuthSettingOpenApiVO `json:"ldapSetting,omitempty"`
-	// The MTU of WireGuard VPN should be within the range of 576-1440.
-	Mtu int32 `json:"mtu"`
+	// The MTU of WireGuard VPN should be within the range of 576-1440. Parameter [mtu] is required when [vpnType] is 4 (WireGuard).
+	Mtu *int32 `json:"mtu,omitempty"`
 	// Name should contain 1 to 63 characters.
 	Name string `json:"name"`
-	NameLockSetting LockSettingOpenApiVO `json:"nameLockSetting"`
+	// Name lock config. Required when [vpnType] is 5 (SSL VPN).
+	NameLockSetting *LockSettingOpenApiVO `json:"nameLockSetting,omitempty"`
 	// Network list of the VPN. Network can be created using 'Create LAN network' interface, and network ID can be obtained from 'Get LAN network list' interface.
 	NetworkList []string `json:"networkList,omitempty"`
 	// Network type should be a value as follows: 0: network list; 1: custom networks.
 	NetworkType *int32 `json:"networkType,omitempty"`
+	// Enable the OpenVPN High Performance Mode. The High Performance Mode only supports OpenVPN connections using DATA_V2 packets. Devices supporting only DATA_V1 packets cannot use this feature.
+	OpenVpnDco *bool `json:"openVpnDco,omitempty"`
 	// Pre-shared key of the VPN.
 	PreSharedKey string `json:"preSharedKey"`
-	// The private key of WireGuard VPN must have 44 character of base64 and end with '='.
-	PrivateKey string `json:"privateKey"`
+	// The private key of WireGuard VPN must have 44 character of base64 and end with '='. Parameter [privateKey] is required when [vpnType] is 4 (WireGuard).
+	PrivateKey *string `json:"privateKey,omitempty"`
+	// It is required for SSL VPN when parameter [authType] is 2.
 	RadiusSetting *RadiusAuthSettingOpenApiVO `json:"radiusSetting,omitempty"`
-	// Remote IP of the VPN.
-	RemoteIp string `json:"remoteIp"`
-	// Service port should be within the range of 1–65535.
-	ServicePort int32 `json:"servicePort"`
-	// Service type of the Open VPN should be a value as follows: 0: UDP; 1: TCP.
-	ServiceType int32 `json:"serviceType"`
+	// Remote IP of the VPN. Parameter [remoteIp] is required when [vpnType] is 2 (IPSec).
+	RemoteIp *string `json:"remoteIp,omitempty"`
+	// Service port should be within the range of 1–65535. Parameter [servicePort] is required when [vpnType] is 3 (OpenVPN), 4 (WireGuard), or 5 (SSL VPN).
+	ServicePort *int32 `json:"servicePort,omitempty"`
+	// Service type of the Open VPN should be a value as follows: 0: UDP; 1: TCP. Parameter [serviceType] is required when [vpnType] is 3 (OpenVPN).
+	ServiceType *int32 `json:"serviceType,omitempty"`
 	// Status of the VPN.
 	Status bool `json:"status"`
 	// Whether to proxy all traffic. It is required when parameter [status] is true.
@@ -88,7 +96,7 @@ type VpnServerConfigOpenApiVO struct {
 	// Vpn type should be a value as follows: 0: L2TP; 1: PPTP; 2: IPSec; 3: OpenVPN; 4: WireGuard; 5: SSL VPN.
 	VpnType int32 `json:"vpnType"`
 	// VPN user ID list.
-	VpnUserList []string `json:"vpnUserList"`
+	VpnUserList []string `json:"vpnUserList,omitempty"`
 	// WAN list of the VPN. WAN port ID can be obtained from 'Get internet basic info' interface.
 	Wans []string `json:"wans"`
 }
@@ -99,23 +107,12 @@ type _VpnServerConfigOpenApiVO VpnServerConfigOpenApiVO
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewVpnServerConfigOpenApiVO(advancedSetting VpnAdvancedSettingOpenApiVO, exitAtIdle bool, ipLockSetting LockSettingOpenApiVO, keepAlive int32, mtu int32, name string, nameLockSetting LockSettingOpenApiVO, preSharedKey string, privateKey string, remoteIp string, servicePort int32, serviceType int32, status bool, vpnType int32, vpnUserList []string, wans []string) *VpnServerConfigOpenApiVO {
+func NewVpnServerConfigOpenApiVO(name string, preSharedKey string, status bool, vpnType int32, wans []string) *VpnServerConfigOpenApiVO {
 	this := VpnServerConfigOpenApiVO{}
-	this.AdvancedSetting = advancedSetting
-	this.ExitAtIdle = exitAtIdle
-	this.IpLockSetting = ipLockSetting
-	this.KeepAlive = keepAlive
-	this.Mtu = mtu
 	this.Name = name
-	this.NameLockSetting = nameLockSetting
 	this.PreSharedKey = preSharedKey
-	this.PrivateKey = privateKey
-	this.RemoteIp = remoteIp
-	this.ServicePort = servicePort
-	this.ServiceType = serviceType
 	this.Status = status
 	this.VpnType = vpnType
-	this.VpnUserList = vpnUserList
 	this.Wans = wans
 	return &this
 }
@@ -160,28 +157,36 @@ func (o *VpnServerConfigOpenApiVO) SetAccountAuth(v bool) {
 	o.AccountAuth = &v
 }
 
-// GetAdvancedSetting returns the AdvancedSetting field value
+// GetAdvancedSetting returns the AdvancedSetting field value if set, zero value otherwise.
 func (o *VpnServerConfigOpenApiVO) GetAdvancedSetting() VpnAdvancedSettingOpenApiVO {
-	if o == nil {
+	if o == nil || IsNil(o.AdvancedSetting) {
 		var ret VpnAdvancedSettingOpenApiVO
 		return ret
 	}
-
-	return o.AdvancedSetting
+	return *o.AdvancedSetting
 }
 
-// GetAdvancedSettingOk returns a tuple with the AdvancedSetting field value
+// GetAdvancedSettingOk returns a tuple with the AdvancedSetting field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *VpnServerConfigOpenApiVO) GetAdvancedSettingOk() (*VpnAdvancedSettingOpenApiVO, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.AdvancedSetting) {
 		return nil, false
 	}
-	return &o.AdvancedSetting, true
+	return o.AdvancedSetting, true
 }
 
-// SetAdvancedSetting sets field value
+// HasAdvancedSetting returns a boolean if a field has been set.
+func (o *VpnServerConfigOpenApiVO) HasAdvancedSetting() bool {
+	if o != nil && !IsNil(o.AdvancedSetting) {
+		return true
+	}
+
+	return false
+}
+
+// SetAdvancedSetting gets a reference to the given VpnAdvancedSettingOpenApiVO and assigns it to the AdvancedSetting field.
 func (o *VpnServerConfigOpenApiVO) SetAdvancedSetting(v VpnAdvancedSettingOpenApiVO) {
-	o.AdvancedSetting = v
+	o.AdvancedSetting = &v
 }
 
 // GetAuthMode returns the AuthMode field value if set, zero value otherwise.
@@ -472,28 +477,36 @@ func (o *VpnServerConfigOpenApiVO) SetEncryption(v int32) {
 	o.Encryption = &v
 }
 
-// GetExitAtIdle returns the ExitAtIdle field value
+// GetExitAtIdle returns the ExitAtIdle field value if set, zero value otherwise.
 func (o *VpnServerConfigOpenApiVO) GetExitAtIdle() bool {
-	if o == nil {
+	if o == nil || IsNil(o.ExitAtIdle) {
 		var ret bool
 		return ret
 	}
-
-	return o.ExitAtIdle
+	return *o.ExitAtIdle
 }
 
-// GetExitAtIdleOk returns a tuple with the ExitAtIdle field value
+// GetExitAtIdleOk returns a tuple with the ExitAtIdle field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *VpnServerConfigOpenApiVO) GetExitAtIdleOk() (*bool, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.ExitAtIdle) {
 		return nil, false
 	}
-	return &o.ExitAtIdle, true
+	return o.ExitAtIdle, true
 }
 
-// SetExitAtIdle sets field value
+// HasExitAtIdle returns a boolean if a field has been set.
+func (o *VpnServerConfigOpenApiVO) HasExitAtIdle() bool {
+	if o != nil && !IsNil(o.ExitAtIdle) {
+		return true
+	}
+
+	return false
+}
+
+// SetExitAtIdle gets a reference to the given bool and assigns it to the ExitAtIdle field.
 func (o *VpnServerConfigOpenApiVO) SetExitAtIdle(v bool) {
-	o.ExitAtIdle = v
+	o.ExitAtIdle = &v
 }
 
 // GetExitTime returns the ExitTime field value if set, zero value otherwise.
@@ -528,28 +541,36 @@ func (o *VpnServerConfigOpenApiVO) SetExitTime(v int32) {
 	o.ExitTime = &v
 }
 
-// GetIpLockSetting returns the IpLockSetting field value
+// GetIpLockSetting returns the IpLockSetting field value if set, zero value otherwise.
 func (o *VpnServerConfigOpenApiVO) GetIpLockSetting() LockSettingOpenApiVO {
-	if o == nil {
+	if o == nil || IsNil(o.IpLockSetting) {
 		var ret LockSettingOpenApiVO
 		return ret
 	}
-
-	return o.IpLockSetting
+	return *o.IpLockSetting
 }
 
-// GetIpLockSettingOk returns a tuple with the IpLockSetting field value
+// GetIpLockSettingOk returns a tuple with the IpLockSetting field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *VpnServerConfigOpenApiVO) GetIpLockSettingOk() (*LockSettingOpenApiVO, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.IpLockSetting) {
 		return nil, false
 	}
-	return &o.IpLockSetting, true
+	return o.IpLockSetting, true
 }
 
-// SetIpLockSetting sets field value
+// HasIpLockSetting returns a boolean if a field has been set.
+func (o *VpnServerConfigOpenApiVO) HasIpLockSetting() bool {
+	if o != nil && !IsNil(o.IpLockSetting) {
+		return true
+	}
+
+	return false
+}
+
+// SetIpLockSetting gets a reference to the given LockSettingOpenApiVO and assigns it to the IpLockSetting field.
 func (o *VpnServerConfigOpenApiVO) SetIpLockSetting(v LockSettingOpenApiVO) {
-	o.IpLockSetting = v
+	o.IpLockSetting = &v
 }
 
 // GetIpPool returns the IpPool field value if set, zero value otherwise.
@@ -680,28 +701,36 @@ func (o *VpnServerConfigOpenApiVO) SetIpPoolType(v int32) {
 	o.IpPoolType = &v
 }
 
-// GetKeepAlive returns the KeepAlive field value
+// GetKeepAlive returns the KeepAlive field value if set, zero value otherwise.
 func (o *VpnServerConfigOpenApiVO) GetKeepAlive() int32 {
-	if o == nil {
+	if o == nil || IsNil(o.KeepAlive) {
 		var ret int32
 		return ret
 	}
-
-	return o.KeepAlive
+	return *o.KeepAlive
 }
 
-// GetKeepAliveOk returns a tuple with the KeepAlive field value
+// GetKeepAliveOk returns a tuple with the KeepAlive field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *VpnServerConfigOpenApiVO) GetKeepAliveOk() (*int32, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.KeepAlive) {
 		return nil, false
 	}
-	return &o.KeepAlive, true
+	return o.KeepAlive, true
 }
 
-// SetKeepAlive sets field value
+// HasKeepAlive returns a boolean if a field has been set.
+func (o *VpnServerConfigOpenApiVO) HasKeepAlive() bool {
+	if o != nil && !IsNil(o.KeepAlive) {
+		return true
+	}
+
+	return false
+}
+
+// SetKeepAlive gets a reference to the given int32 and assigns it to the KeepAlive field.
 func (o *VpnServerConfigOpenApiVO) SetKeepAlive(v int32) {
-	o.KeepAlive = v
+	o.KeepAlive = &v
 }
 
 // GetLdapProfile returns the LdapProfile field value if set, zero value otherwise.
@@ -768,28 +797,36 @@ func (o *VpnServerConfigOpenApiVO) SetLdapSetting(v VpnBaseAuthSettingOpenApiVO)
 	o.LdapSetting = &v
 }
 
-// GetMtu returns the Mtu field value
+// GetMtu returns the Mtu field value if set, zero value otherwise.
 func (o *VpnServerConfigOpenApiVO) GetMtu() int32 {
-	if o == nil {
+	if o == nil || IsNil(o.Mtu) {
 		var ret int32
 		return ret
 	}
-
-	return o.Mtu
+	return *o.Mtu
 }
 
-// GetMtuOk returns a tuple with the Mtu field value
+// GetMtuOk returns a tuple with the Mtu field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *VpnServerConfigOpenApiVO) GetMtuOk() (*int32, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Mtu) {
 		return nil, false
 	}
-	return &o.Mtu, true
+	return o.Mtu, true
 }
 
-// SetMtu sets field value
+// HasMtu returns a boolean if a field has been set.
+func (o *VpnServerConfigOpenApiVO) HasMtu() bool {
+	if o != nil && !IsNil(o.Mtu) {
+		return true
+	}
+
+	return false
+}
+
+// SetMtu gets a reference to the given int32 and assigns it to the Mtu field.
 func (o *VpnServerConfigOpenApiVO) SetMtu(v int32) {
-	o.Mtu = v
+	o.Mtu = &v
 }
 
 // GetName returns the Name field value
@@ -816,28 +853,36 @@ func (o *VpnServerConfigOpenApiVO) SetName(v string) {
 	o.Name = v
 }
 
-// GetNameLockSetting returns the NameLockSetting field value
+// GetNameLockSetting returns the NameLockSetting field value if set, zero value otherwise.
 func (o *VpnServerConfigOpenApiVO) GetNameLockSetting() LockSettingOpenApiVO {
-	if o == nil {
+	if o == nil || IsNil(o.NameLockSetting) {
 		var ret LockSettingOpenApiVO
 		return ret
 	}
-
-	return o.NameLockSetting
+	return *o.NameLockSetting
 }
 
-// GetNameLockSettingOk returns a tuple with the NameLockSetting field value
+// GetNameLockSettingOk returns a tuple with the NameLockSetting field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *VpnServerConfigOpenApiVO) GetNameLockSettingOk() (*LockSettingOpenApiVO, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.NameLockSetting) {
 		return nil, false
 	}
-	return &o.NameLockSetting, true
+	return o.NameLockSetting, true
 }
 
-// SetNameLockSetting sets field value
+// HasNameLockSetting returns a boolean if a field has been set.
+func (o *VpnServerConfigOpenApiVO) HasNameLockSetting() bool {
+	if o != nil && !IsNil(o.NameLockSetting) {
+		return true
+	}
+
+	return false
+}
+
+// SetNameLockSetting gets a reference to the given LockSettingOpenApiVO and assigns it to the NameLockSetting field.
 func (o *VpnServerConfigOpenApiVO) SetNameLockSetting(v LockSettingOpenApiVO) {
-	o.NameLockSetting = v
+	o.NameLockSetting = &v
 }
 
 // GetNetworkList returns the NetworkList field value if set, zero value otherwise.
@@ -904,6 +949,38 @@ func (o *VpnServerConfigOpenApiVO) SetNetworkType(v int32) {
 	o.NetworkType = &v
 }
 
+// GetOpenVpnDco returns the OpenVpnDco field value if set, zero value otherwise.
+func (o *VpnServerConfigOpenApiVO) GetOpenVpnDco() bool {
+	if o == nil || IsNil(o.OpenVpnDco) {
+		var ret bool
+		return ret
+	}
+	return *o.OpenVpnDco
+}
+
+// GetOpenVpnDcoOk returns a tuple with the OpenVpnDco field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *VpnServerConfigOpenApiVO) GetOpenVpnDcoOk() (*bool, bool) {
+	if o == nil || IsNil(o.OpenVpnDco) {
+		return nil, false
+	}
+	return o.OpenVpnDco, true
+}
+
+// HasOpenVpnDco returns a boolean if a field has been set.
+func (o *VpnServerConfigOpenApiVO) HasOpenVpnDco() bool {
+	if o != nil && !IsNil(o.OpenVpnDco) {
+		return true
+	}
+
+	return false
+}
+
+// SetOpenVpnDco gets a reference to the given bool and assigns it to the OpenVpnDco field.
+func (o *VpnServerConfigOpenApiVO) SetOpenVpnDco(v bool) {
+	o.OpenVpnDco = &v
+}
+
 // GetPreSharedKey returns the PreSharedKey field value
 func (o *VpnServerConfigOpenApiVO) GetPreSharedKey() string {
 	if o == nil {
@@ -928,28 +1005,36 @@ func (o *VpnServerConfigOpenApiVO) SetPreSharedKey(v string) {
 	o.PreSharedKey = v
 }
 
-// GetPrivateKey returns the PrivateKey field value
+// GetPrivateKey returns the PrivateKey field value if set, zero value otherwise.
 func (o *VpnServerConfigOpenApiVO) GetPrivateKey() string {
-	if o == nil {
+	if o == nil || IsNil(o.PrivateKey) {
 		var ret string
 		return ret
 	}
-
-	return o.PrivateKey
+	return *o.PrivateKey
 }
 
-// GetPrivateKeyOk returns a tuple with the PrivateKey field value
+// GetPrivateKeyOk returns a tuple with the PrivateKey field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *VpnServerConfigOpenApiVO) GetPrivateKeyOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.PrivateKey) {
 		return nil, false
 	}
-	return &o.PrivateKey, true
+	return o.PrivateKey, true
 }
 
-// SetPrivateKey sets field value
+// HasPrivateKey returns a boolean if a field has been set.
+func (o *VpnServerConfigOpenApiVO) HasPrivateKey() bool {
+	if o != nil && !IsNil(o.PrivateKey) {
+		return true
+	}
+
+	return false
+}
+
+// SetPrivateKey gets a reference to the given string and assigns it to the PrivateKey field.
 func (o *VpnServerConfigOpenApiVO) SetPrivateKey(v string) {
-	o.PrivateKey = v
+	o.PrivateKey = &v
 }
 
 // GetRadiusSetting returns the RadiusSetting field value if set, zero value otherwise.
@@ -984,76 +1069,100 @@ func (o *VpnServerConfigOpenApiVO) SetRadiusSetting(v RadiusAuthSettingOpenApiVO
 	o.RadiusSetting = &v
 }
 
-// GetRemoteIp returns the RemoteIp field value
+// GetRemoteIp returns the RemoteIp field value if set, zero value otherwise.
 func (o *VpnServerConfigOpenApiVO) GetRemoteIp() string {
-	if o == nil {
+	if o == nil || IsNil(o.RemoteIp) {
 		var ret string
 		return ret
 	}
-
-	return o.RemoteIp
+	return *o.RemoteIp
 }
 
-// GetRemoteIpOk returns a tuple with the RemoteIp field value
+// GetRemoteIpOk returns a tuple with the RemoteIp field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *VpnServerConfigOpenApiVO) GetRemoteIpOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.RemoteIp) {
 		return nil, false
 	}
-	return &o.RemoteIp, true
+	return o.RemoteIp, true
 }
 
-// SetRemoteIp sets field value
+// HasRemoteIp returns a boolean if a field has been set.
+func (o *VpnServerConfigOpenApiVO) HasRemoteIp() bool {
+	if o != nil && !IsNil(o.RemoteIp) {
+		return true
+	}
+
+	return false
+}
+
+// SetRemoteIp gets a reference to the given string and assigns it to the RemoteIp field.
 func (o *VpnServerConfigOpenApiVO) SetRemoteIp(v string) {
-	o.RemoteIp = v
+	o.RemoteIp = &v
 }
 
-// GetServicePort returns the ServicePort field value
+// GetServicePort returns the ServicePort field value if set, zero value otherwise.
 func (o *VpnServerConfigOpenApiVO) GetServicePort() int32 {
-	if o == nil {
+	if o == nil || IsNil(o.ServicePort) {
 		var ret int32
 		return ret
 	}
-
-	return o.ServicePort
+	return *o.ServicePort
 }
 
-// GetServicePortOk returns a tuple with the ServicePort field value
+// GetServicePortOk returns a tuple with the ServicePort field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *VpnServerConfigOpenApiVO) GetServicePortOk() (*int32, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.ServicePort) {
 		return nil, false
 	}
-	return &o.ServicePort, true
+	return o.ServicePort, true
 }
 
-// SetServicePort sets field value
+// HasServicePort returns a boolean if a field has been set.
+func (o *VpnServerConfigOpenApiVO) HasServicePort() bool {
+	if o != nil && !IsNil(o.ServicePort) {
+		return true
+	}
+
+	return false
+}
+
+// SetServicePort gets a reference to the given int32 and assigns it to the ServicePort field.
 func (o *VpnServerConfigOpenApiVO) SetServicePort(v int32) {
-	o.ServicePort = v
+	o.ServicePort = &v
 }
 
-// GetServiceType returns the ServiceType field value
+// GetServiceType returns the ServiceType field value if set, zero value otherwise.
 func (o *VpnServerConfigOpenApiVO) GetServiceType() int32 {
-	if o == nil {
+	if o == nil || IsNil(o.ServiceType) {
 		var ret int32
 		return ret
 	}
-
-	return o.ServiceType
+	return *o.ServiceType
 }
 
-// GetServiceTypeOk returns a tuple with the ServiceType field value
+// GetServiceTypeOk returns a tuple with the ServiceType field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *VpnServerConfigOpenApiVO) GetServiceTypeOk() (*int32, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.ServiceType) {
 		return nil, false
 	}
-	return &o.ServiceType, true
+	return o.ServiceType, true
 }
 
-// SetServiceType sets field value
+// HasServiceType returns a boolean if a field has been set.
+func (o *VpnServerConfigOpenApiVO) HasServiceType() bool {
+	if o != nil && !IsNil(o.ServiceType) {
+		return true
+	}
+
+	return false
+}
+
+// SetServiceType gets a reference to the given int32 and assigns it to the ServiceType field.
 func (o *VpnServerConfigOpenApiVO) SetServiceType(v int32) {
-	o.ServiceType = v
+	o.ServiceType = &v
 }
 
 // GetStatus returns the Status field value
@@ -1168,26 +1277,34 @@ func (o *VpnServerConfigOpenApiVO) SetVpnType(v int32) {
 	o.VpnType = v
 }
 
-// GetVpnUserList returns the VpnUserList field value
+// GetVpnUserList returns the VpnUserList field value if set, zero value otherwise.
 func (o *VpnServerConfigOpenApiVO) GetVpnUserList() []string {
-	if o == nil {
+	if o == nil || IsNil(o.VpnUserList) {
 		var ret []string
 		return ret
 	}
-
 	return o.VpnUserList
 }
 
-// GetVpnUserListOk returns a tuple with the VpnUserList field value
+// GetVpnUserListOk returns a tuple with the VpnUserList field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *VpnServerConfigOpenApiVO) GetVpnUserListOk() ([]string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.VpnUserList) {
 		return nil, false
 	}
 	return o.VpnUserList, true
 }
 
-// SetVpnUserList sets field value
+// HasVpnUserList returns a boolean if a field has been set.
+func (o *VpnServerConfigOpenApiVO) HasVpnUserList() bool {
+	if o != nil && !IsNil(o.VpnUserList) {
+		return true
+	}
+
+	return false
+}
+
+// SetVpnUserList gets a reference to the given []string and assigns it to the VpnUserList field.
 func (o *VpnServerConfigOpenApiVO) SetVpnUserList(v []string) {
 	o.VpnUserList = v
 }
@@ -1229,7 +1346,9 @@ func (o VpnServerConfigOpenApiVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.AccountAuth) {
 		toSerialize["accountAuth"] = o.AccountAuth
 	}
-	toSerialize["advancedSetting"] = o.AdvancedSetting
+	if !IsNil(o.AdvancedSetting) {
+		toSerialize["advancedSetting"] = o.AdvancedSetting
+	}
 	if !IsNil(o.AuthMode) {
 		toSerialize["authMode"] = o.AuthMode
 	}
@@ -1257,11 +1376,15 @@ func (o VpnServerConfigOpenApiVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Encryption) {
 		toSerialize["encryption"] = o.Encryption
 	}
-	toSerialize["exitAtIdle"] = o.ExitAtIdle
+	if !IsNil(o.ExitAtIdle) {
+		toSerialize["exitAtIdle"] = o.ExitAtIdle
+	}
 	if !IsNil(o.ExitTime) {
 		toSerialize["exitTime"] = o.ExitTime
 	}
-	toSerialize["ipLockSetting"] = o.IpLockSetting
+	if !IsNil(o.IpLockSetting) {
+		toSerialize["ipLockSetting"] = o.IpLockSetting
+	}
 	if !IsNil(o.IpPool) {
 		toSerialize["ipPool"] = o.IpPool
 	}
@@ -1274,30 +1397,47 @@ func (o VpnServerConfigOpenApiVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.IpPoolType) {
 		toSerialize["ipPoolType"] = o.IpPoolType
 	}
-	toSerialize["keepAlive"] = o.KeepAlive
+	if !IsNil(o.KeepAlive) {
+		toSerialize["keepAlive"] = o.KeepAlive
+	}
 	if !IsNil(o.LdapProfile) {
 		toSerialize["ldapProfile"] = o.LdapProfile
 	}
 	if !IsNil(o.LdapSetting) {
 		toSerialize["ldapSetting"] = o.LdapSetting
 	}
-	toSerialize["mtu"] = o.Mtu
+	if !IsNil(o.Mtu) {
+		toSerialize["mtu"] = o.Mtu
+	}
 	toSerialize["name"] = o.Name
-	toSerialize["nameLockSetting"] = o.NameLockSetting
+	if !IsNil(o.NameLockSetting) {
+		toSerialize["nameLockSetting"] = o.NameLockSetting
+	}
 	if !IsNil(o.NetworkList) {
 		toSerialize["networkList"] = o.NetworkList
 	}
 	if !IsNil(o.NetworkType) {
 		toSerialize["networkType"] = o.NetworkType
 	}
+	if !IsNil(o.OpenVpnDco) {
+		toSerialize["openVpnDco"] = o.OpenVpnDco
+	}
 	toSerialize["preSharedKey"] = o.PreSharedKey
-	toSerialize["privateKey"] = o.PrivateKey
+	if !IsNil(o.PrivateKey) {
+		toSerialize["privateKey"] = o.PrivateKey
+	}
 	if !IsNil(o.RadiusSetting) {
 		toSerialize["radiusSetting"] = o.RadiusSetting
 	}
-	toSerialize["remoteIp"] = o.RemoteIp
-	toSerialize["servicePort"] = o.ServicePort
-	toSerialize["serviceType"] = o.ServiceType
+	if !IsNil(o.RemoteIp) {
+		toSerialize["remoteIp"] = o.RemoteIp
+	}
+	if !IsNil(o.ServicePort) {
+		toSerialize["servicePort"] = o.ServicePort
+	}
+	if !IsNil(o.ServiceType) {
+		toSerialize["serviceType"] = o.ServiceType
+	}
 	toSerialize["status"] = o.Status
 	if !IsNil(o.TotalTraffic) {
 		toSerialize["totalTraffic"] = o.TotalTraffic
@@ -1306,7 +1446,9 @@ func (o VpnServerConfigOpenApiVO) ToMap() (map[string]interface{}, error) {
 		toSerialize["tunnelMode"] = o.TunnelMode
 	}
 	toSerialize["vpnType"] = o.VpnType
-	toSerialize["vpnUserList"] = o.VpnUserList
+	if !IsNil(o.VpnUserList) {
+		toSerialize["vpnUserList"] = o.VpnUserList
+	}
 	toSerialize["wans"] = o.Wans
 	return toSerialize, nil
 }
@@ -1316,21 +1458,10 @@ func (o *VpnServerConfigOpenApiVO) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
-		"advancedSetting",
-		"exitAtIdle",
-		"ipLockSetting",
-		"keepAlive",
-		"mtu",
 		"name",
-		"nameLockSetting",
 		"preSharedKey",
-		"privateKey",
-		"remoteIp",
-		"servicePort",
-		"serviceType",
 		"status",
 		"vpnType",
-		"vpnUserList",
 		"wans",
 	}
 

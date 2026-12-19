@@ -19,8 +19,13 @@ var _ MappedNullable = &DeviceHealthVO{}
 
 // DeviceHealthVO struct for DeviceHealthVO
 type DeviceHealthVO struct {
+	// Number of devices with calculating health status
+	Calculating *int32 `json:"calculating,omitempty"`
+	// Number of devices with disconnected health status
+	Disconnected *int32 `json:"disconnected,omitempty"`
 	// Number of devices with good health status
 	Good *int32 `json:"good,omitempty"`
+	// Incident statistics
 	IncidentDetail *IncidentVO `json:"incidentDetail,omitempty"`
 	// Number of devices with no health data
 	NoData *int32 `json:"noData,omitempty"`
@@ -47,6 +52,70 @@ func NewDeviceHealthVO() *DeviceHealthVO {
 func NewDeviceHealthVOWithDefaults() *DeviceHealthVO {
 	this := DeviceHealthVO{}
 	return &this
+}
+
+// GetCalculating returns the Calculating field value if set, zero value otherwise.
+func (o *DeviceHealthVO) GetCalculating() int32 {
+	if o == nil || IsNil(o.Calculating) {
+		var ret int32
+		return ret
+	}
+	return *o.Calculating
+}
+
+// GetCalculatingOk returns a tuple with the Calculating field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceHealthVO) GetCalculatingOk() (*int32, bool) {
+	if o == nil || IsNil(o.Calculating) {
+		return nil, false
+	}
+	return o.Calculating, true
+}
+
+// HasCalculating returns a boolean if a field has been set.
+func (o *DeviceHealthVO) HasCalculating() bool {
+	if o != nil && !IsNil(o.Calculating) {
+		return true
+	}
+
+	return false
+}
+
+// SetCalculating gets a reference to the given int32 and assigns it to the Calculating field.
+func (o *DeviceHealthVO) SetCalculating(v int32) {
+	o.Calculating = &v
+}
+
+// GetDisconnected returns the Disconnected field value if set, zero value otherwise.
+func (o *DeviceHealthVO) GetDisconnected() int32 {
+	if o == nil || IsNil(o.Disconnected) {
+		var ret int32
+		return ret
+	}
+	return *o.Disconnected
+}
+
+// GetDisconnectedOk returns a tuple with the Disconnected field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceHealthVO) GetDisconnectedOk() (*int32, bool) {
+	if o == nil || IsNil(o.Disconnected) {
+		return nil, false
+	}
+	return o.Disconnected, true
+}
+
+// HasDisconnected returns a boolean if a field has been set.
+func (o *DeviceHealthVO) HasDisconnected() bool {
+	if o != nil && !IsNil(o.Disconnected) {
+		return true
+	}
+
+	return false
+}
+
+// SetDisconnected gets a reference to the given int32 and assigns it to the Disconnected field.
+func (o *DeviceHealthVO) SetDisconnected(v int32) {
+	o.Disconnected = &v
 }
 
 // GetGood returns the Good field value if set, zero value otherwise.
@@ -251,6 +320,12 @@ func (o DeviceHealthVO) MarshalJSON() ([]byte, error) {
 
 func (o DeviceHealthVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Calculating) {
+		toSerialize["calculating"] = o.Calculating
+	}
+	if !IsNil(o.Disconnected) {
+		toSerialize["disconnected"] = o.Disconnected
+	}
 	if !IsNil(o.Good) {
 		toSerialize["good"] = o.Good
 	}

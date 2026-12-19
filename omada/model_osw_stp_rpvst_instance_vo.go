@@ -17,9 +17,9 @@ import (
 // checks if the OswStpRpvstInstanceVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswStpRpvstInstanceVO{}
 
-// OswStpRpvstInstanceVO Instances
+// OswStpRpvstInstanceVO struct for OswStpRpvstInstanceVO
 type OswStpRpvstInstanceVO struct {
-	// Enable
+	// Enable, should be a value as follows: 0: disable; 1: enable.
 	Enable *int32 `json:"enable,omitempty"`
 	// Priority
 	Priority *int32 `json:"priority,omitempty"`

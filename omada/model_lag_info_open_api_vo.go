@@ -17,7 +17,7 @@ import (
 // checks if the LagInfoOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &LagInfoOpenApiVO{}
 
-// LagInfoOpenApiVO Switch lag info.
+// LagInfoOpenApiVO struct for LagInfoOpenApiVO
 type LagInfoOpenApiVO struct {
 	// Lag number.
 	Lag *int32 `json:"lag,omitempty"`

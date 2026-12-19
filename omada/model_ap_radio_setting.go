@@ -33,9 +33,11 @@ type ApRadioSetting struct {
 	ChannelWidth *string `json:"channelWidth,omitempty"`
 	// Frequency;The frequency list supported by device can be obtained from interface : Get available channel list of ap.The freq and channel fields should be corresponding, otherwise the channel will be corrected based on the freq field.
 	Freq *int32 `json:"freq,omitempty"`
+	// The timestamp of the last inter-AP optimization of the radio.
 	InterTimeStamp *int64 `json:"interTimeStamp,omitempty"`
 	// Enable/Disable radio setting(if false, other params is not required)
 	RadioEnable *bool `json:"radioEnable,omitempty"`
+	// RRM (Radio Resource Management) type of the radio.
 	RrmType *int32 `json:"rrmType,omitempty"`
 	// TX Power
 	TxPower *int32 `json:"txPower,omitempty"`

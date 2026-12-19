@@ -19,105 +19,115 @@ var _ MappedNullable = &SiteSettingCapOpenApiVO{}
 
 // SiteSettingCapOpenApiVO struct for SiteSettingCapOpenApiVO
 type SiteSettingCapOpenApiVO struct {
-	// Whether support Network Isolation.
-	IsolationSettings *bool `json:"IsolationSettings,omitempty"`
+	// Whether ACL support aclTwoDirections. true: two-direction ACL is supported; false: two-direction ACL is not supported.
+	AclTwoDirections *bool `json:"aclTwoDirections,omitempty"`
 	// false: there is a wireless route device that does not support ClientRateLimit.true or null: all devices support ClientRateLimit
 	ClientRateLimit *bool `json:"clientRateLimit,omitempty"`
-	// Whether support cluster mode.
+	// Whether support cluster mode. true: cluster mode is supported; false: cluster mode is not supported.
 	Cluster *bool `json:"cluster,omitempty"`
-	// Whether the current software is running in cluster mode.
+	// Whether the current software is running in cluster mode. true: the software is running in cluster mode; false: it is not.
 	ClusterModeOn *bool `json:"clusterModeOn,omitempty"`
-	// Whether ACL support custom mode.
+	// Whether ACL support custom mode. true: custom ACL mode is supported; false: custom ACL mode is not supported.
 	CustomAcl *bool `json:"customAcl,omitempty"`
-	// Whether support disable NAT configuration.
+	// Whether support disable NAT configuration. true: disable NAT configuration is supported; false: disable NAT configuration is not supported.
 	DisableNat *bool `json:"disableNat,omitempty"`
-	// Whether support dnsProxy configuration.
+	// Whether to display ERPS in the UI. true: ERPS is displayed; false: ERPS is not displayed.
+	DisplayErps *bool `json:"displayErps,omitempty"`
+	// Whether support DNS Cache configuration. true: DNS Cache configuration is supported; false: DNS Cache configuration is not supported.
+	DnsCache *bool `json:"dnsCache,omitempty"`
+	// Whether support dnsProxy configuration. true: DNS proxy configuration is supported; false: DNS proxy configuration is not supported.
 	DnsProxy *bool `json:"dnsProxy,omitempty"`
-	// Whether support DPI configuration. Deprecated.
+	// Whether support DPI configuration. true: DPI configuration is supported; false: DPI configuration is not supported. Deprecated.
 	// Deprecated
 	Dpi *bool `json:"dpi,omitempty"`
-	// Whether support dpi stat.Deprecated, same as dpi. Deprecated.
+	// Whether support dpi stat. true: DPI statistics are supported; false: DPI statistics are not supported. Deprecated, same as dpi.
 	// Deprecated
 	DpiStat *bool `json:"dpiStat,omitempty"`
-	// Whether support DSL configuration.
+	// Whether support DSL configuration. true: DSL configuration is supported; false: DSL configuration is not supported.
 	Dsl *bool `json:"dsl,omitempty"`
-	// Whether support firewall configuration.
+	// Whether support firewall configuration. true: firewall configuration is supported; false: firewall configuration is not supported.
 	Firewall *bool `json:"firewall,omitempty"`
-	// Whether support Google LDAP configuration.
+	// Whether support Google LDAP configuration. true: Google LDAP configuration is supported; false: Google LDAP configuration is not supported.
 	GoogleLdap *bool `json:"googleLdap,omitempty"`
-	// Whether the current cluster prompts that it has not been restarted after configuration initialization.
+	// Whether the current cluster prompts that it has not been restarted after configuration initialization. true: restart is required; false: restart is not required.
 	InitClusterReminder *bool `json:"initClusterReminder,omitempty"`
-	// Whether support ipMacBinding configuration.
+	// Whether support ipMacBinding configuration. true: IP-MAC binding configuration is supported; false: IP-MAC binding configuration is not supported.
 	IpMacBinding *bool `json:"ipMacBinding,omitempty"`
-	// Whether support IP-Port Group configuration.
+	// Whether support IP-Port Group configuration. true: IP-Port Group configuration is supported; false: IP-Port Group configuration is not supported.
 	IpPortGroup *bool `json:"ipPortGroup,omitempty"`
-	// Whether support IPS configuration.
+	// Whether support IPS configuration. true: IPS configuration is supported; false: IPS configuration is not supported.
 	IpsIds *bool `json:"ipsIds,omitempty"`
-	// Whether support Ipsec VPN configuration.
+	// Whether support Ipsec VPN configuration. true: IPsec VPN configuration is supported; false: IPsec VPN configuration is not supported.
 	Ipsec *bool `json:"ipsec,omitempty"`
-	// Whether support IPsec failover configuration.
+	// Whether support IPsec failover configuration. true: IPsec failover configuration is supported; false: IPsec failover configuration is not supported.
 	IpsecFailover *bool `json:"ipsecFailover,omitempty"`
-	// Whether support L2TP VPN configuration.
+	// Whether support Network Isolation. true: Network Isolation is supported; false: Network Isolation is not supported.
+	IsolationSettings *bool `json:"isolationSettings,omitempty"`
+	// Whether support statistics on jitter and packet loss rate. true: jitter and packet loss statistics are supported; false: they are not supported.
+	JitterAndPktLoss *bool `json:"jitterAndPktLoss,omitempty"`
+	// Whether support L2TP VPN configuration. true: L2TP VPN configuration is supported; false: L2TP VPN configuration is not supported.
 	L2TP *bool `json:"l2TP,omitempty"`
-	// Whether support LAN DNS configuration.
+	// Whether support LAN DNS configuration. true: LAN DNS configuration is supported; false: LAN DNS configuration is not supported.
 	LanDns *bool `json:"lanDns,omitempty"`
-	// Whether SSL VPN support ldap.
+	// Whether SSL VPN support ldap. true: LDAP over SSL is supported; false: LDAP over SSL is not supported.
 	LdapSsl *bool `json:"ldapSsl,omitempty"`
-	// Whether support VPN configuration with LDAP.
+	// Whether support VPN configuration with LDAP. true: VPN configuration with LDAP is supported; false: VPN configuration with LDAP is not supported.
 	LdapVpn *bool `json:"ldapVpn,omitempty"`
 	// false: there is a wireless route device that does not support LockToAp.true or null: all devices support LockToAp
 	LockToAp *bool `json:"lockToAp,omitempty"`
-	// Whether support network security-mac filter configuration.
+	// Whether support network security-mac filter configuration. true: MAC filtering configuration is supported; false: MAC filtering configuration is not supported.
 	MacFilter *bool `json:"macFilter,omitempty"`
-	// Whether support natTraversal.
+	// Whether support natTraversal. true: NAT traversal is supported; false: NAT traversal is not supported.
 	NatTraversal *bool `json:"natTraversal,omitempty"`
-	// An OLT device exists.
+	// An OLT device exists. true: an OLT device exists; false: no OLT device exists.
 	OltVlan *bool `json:"oltVlan,omitempty"`
-	// Whether support one-to-one NAT configuration.
+	// Whether support one-to-one NAT configuration. true: one-to-one NAT configuration is supported; false: one-to-one NAT configuration is not supported.
 	OneToOneNat *bool `json:"oneToOneNat,omitempty"`
-	// An P2P device exists.
+	// An P2P device exists. true: a P2P device exists; false: no P2P device exists.
 	P2p *bool `json:"p2p,omitempty"`
-	// Whether the gateway can be selected in the packet capture page.
+	// Whether the gateway can be selected in the packet capture page. true: the gateway can be selected; false: the gateway cannot be selected.
 	PackageCaptureGateway *bool `json:"packageCaptureGateway,omitempty"`
-	// Whether peer-endpoint support entering domain names.
+	// Whether peer-endpoint support entering domain names. true: domain names are supported; false: domain names are not supported.
 	PeerEndpointDomain *bool `json:"peerEndpointDomain,omitempty"`
-	// Whether support policyRouting.
+	// Whether support policyRouting. true: policy routing is supported; false: policy routing is not supported.
 	PolicyRouting *bool `json:"policyRouting,omitempty"`
-	// Whether support QOS configuration.
+	// Whether support QoS configuration. true: QoS configuration is supported; false: QoS configuration is not supported.
 	Qos *bool `json:"qos,omitempty"`
-	// Whether server-openvpn support Google LDAP.
+	// Whether support QoS rule(new UI) configuration. true: QoS rule configuration is supported; false: QoS rule configuration is not supported.
+	QosScheduler *bool `json:"qosScheduler,omitempty"`
+	// Whether server-openvpn support Google LDAP. true: Google LDAP is supported; false: Google LDAP is not supported.
 	ServerOpenVpnGoogleLdap *bool `json:"serverOpenVpnGoogleLdap,omitempty"`
-	// Whether support IGMP or IPTV.
+	// Whether support IGMP or IPTV. true: IGMP or IPTV is supported; false: it is not supported.
 	ServiceIptv *bool `json:"serviceIptv,omitempty"`
-	// Whether support serviceType configuration.
+	// Whether support serviceType configuration. true: serviceType configuration is supported; false: serviceType configuration is not supported.
 	ServiceType *bool `json:"serviceType,omitempty"`
-	// Whether support SIM configuration.
+	// Whether support SIM configuration. true: SIM configuration is supported; false: SIM configuration is not supported.
 	Sim *bool `json:"sim,omitempty"`
-	// Whether support speedTest.
+	// Whether support speedTest. true: speed test is supported; false: speed test is not supported.
 	SpeedTest *bool `json:"speedTest,omitempty"`
-	// Whether support SSL VPN configuration.
+	// Whether support SSL VPN configuration. true: SSL VPN configuration is supported; false: SSL VPN configuration is not supported.
 	SslVpn *bool `json:"sslVpn,omitempty"`
-	// Whether support VPN menu in VPN module.
+	// Whether support VPN menu in VPN module. true: the VPN menu is supported; false: it is not supported.
 	SubVpn *bool `json:"subVpn,omitempty"`
-	// Whether support Dpi.
+	// Whether support Dpi. true: DPI is supported; false: DPI is not supported.
 	SupportDpi *bool `json:"supportDpi,omitempty"`
-	// Whether the site supports adopting Agile Series Switches
+	// Whether the site supports adopting Agile Series Switches. true: Agile Series Switches can be adopted; false: Agile Series Switches cannot be adopted.
 	SupportES *bool `json:"supportES,omitempty"`
-	// Whether the site supports adopting Non-Agile Series Switches
+	// Whether the site supports adopting Non-Agile Series Switches. true: Non-Agile Series Switches can be adopted; false: Non-Agile Series Switches cannot be adopted.
 	SupportL2 *bool `json:"supportL2,omitempty"`
-	// Whether support show server in DHCP Reservation.
+	// Whether support show server in DHCP Reservation. true: the server column is supported; false: it is not supported.
 	SupportShowServerInReservation *bool `json:"supportShowServerInReservation,omitempty"`
-	// Whether Url Filter support category mode.
+	// Whether Content Filter support category mode. true: category mode is supported; false: category mode is not supported.
 	UrlCategory *bool `json:"urlCategory,omitempty"`
-	// Whether support virtual WAN configuration.
+	// Whether support virtual WAN configuration. true: virtual WAN configuration is supported; false: virtual WAN configuration is not supported.
 	VirtualWan *bool `json:"virtualWan,omitempty"`
-	// Whether support voip configuration.
+	// Whether support voip configuration. true: VoIP configuration is supported; false: VoIP configuration is not supported.
 	Voip *bool `json:"voip,omitempty"`
-	// Whether support vpnStatus.
+	// Whether support vpnStatus. true: VPN status is supported; false: VPN status is not supported.
 	VpnStatus *bool `json:"vpnStatus,omitempty"`
-	// Whether support VPN User configuration.
+	// Whether support VPN User configuration. true: VPN User configuration is supported; false: VPN User configuration is not supported.
 	VpnUser *bool `json:"vpnUser,omitempty"`
-	// Whether support wireguard VPN configuration.
+	// Whether support wireguard VPN configuration. true: WireGuard VPN configuration is supported; false: WireGuard VPN configuration is not supported.
 	Wireguard *bool `json:"wireguard,omitempty"`
 }
 
@@ -138,36 +148,36 @@ func NewSiteSettingCapOpenApiVOWithDefaults() *SiteSettingCapOpenApiVO {
 	return &this
 }
 
-// GetIsolationSettings returns the IsolationSettings field value if set, zero value otherwise.
-func (o *SiteSettingCapOpenApiVO) GetIsolationSettings() bool {
-	if o == nil || IsNil(o.IsolationSettings) {
+// GetAclTwoDirections returns the AclTwoDirections field value if set, zero value otherwise.
+func (o *SiteSettingCapOpenApiVO) GetAclTwoDirections() bool {
+	if o == nil || IsNil(o.AclTwoDirections) {
 		var ret bool
 		return ret
 	}
-	return *o.IsolationSettings
+	return *o.AclTwoDirections
 }
 
-// GetIsolationSettingsOk returns a tuple with the IsolationSettings field value if set, nil otherwise
+// GetAclTwoDirectionsOk returns a tuple with the AclTwoDirections field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *SiteSettingCapOpenApiVO) GetIsolationSettingsOk() (*bool, bool) {
-	if o == nil || IsNil(o.IsolationSettings) {
+func (o *SiteSettingCapOpenApiVO) GetAclTwoDirectionsOk() (*bool, bool) {
+	if o == nil || IsNil(o.AclTwoDirections) {
 		return nil, false
 	}
-	return o.IsolationSettings, true
+	return o.AclTwoDirections, true
 }
 
-// HasIsolationSettings returns a boolean if a field has been set.
-func (o *SiteSettingCapOpenApiVO) HasIsolationSettings() bool {
-	if o != nil && !IsNil(o.IsolationSettings) {
+// HasAclTwoDirections returns a boolean if a field has been set.
+func (o *SiteSettingCapOpenApiVO) HasAclTwoDirections() bool {
+	if o != nil && !IsNil(o.AclTwoDirections) {
 		return true
 	}
 
 	return false
 }
 
-// SetIsolationSettings gets a reference to the given bool and assigns it to the IsolationSettings field.
-func (o *SiteSettingCapOpenApiVO) SetIsolationSettings(v bool) {
-	o.IsolationSettings = &v
+// SetAclTwoDirections gets a reference to the given bool and assigns it to the AclTwoDirections field.
+func (o *SiteSettingCapOpenApiVO) SetAclTwoDirections(v bool) {
+	o.AclTwoDirections = &v
 }
 
 // GetClientRateLimit returns the ClientRateLimit field value if set, zero value otherwise.
@@ -328,6 +338,70 @@ func (o *SiteSettingCapOpenApiVO) HasDisableNat() bool {
 // SetDisableNat gets a reference to the given bool and assigns it to the DisableNat field.
 func (o *SiteSettingCapOpenApiVO) SetDisableNat(v bool) {
 	o.DisableNat = &v
+}
+
+// GetDisplayErps returns the DisplayErps field value if set, zero value otherwise.
+func (o *SiteSettingCapOpenApiVO) GetDisplayErps() bool {
+	if o == nil || IsNil(o.DisplayErps) {
+		var ret bool
+		return ret
+	}
+	return *o.DisplayErps
+}
+
+// GetDisplayErpsOk returns a tuple with the DisplayErps field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SiteSettingCapOpenApiVO) GetDisplayErpsOk() (*bool, bool) {
+	if o == nil || IsNil(o.DisplayErps) {
+		return nil, false
+	}
+	return o.DisplayErps, true
+}
+
+// HasDisplayErps returns a boolean if a field has been set.
+func (o *SiteSettingCapOpenApiVO) HasDisplayErps() bool {
+	if o != nil && !IsNil(o.DisplayErps) {
+		return true
+	}
+
+	return false
+}
+
+// SetDisplayErps gets a reference to the given bool and assigns it to the DisplayErps field.
+func (o *SiteSettingCapOpenApiVO) SetDisplayErps(v bool) {
+	o.DisplayErps = &v
+}
+
+// GetDnsCache returns the DnsCache field value if set, zero value otherwise.
+func (o *SiteSettingCapOpenApiVO) GetDnsCache() bool {
+	if o == nil || IsNil(o.DnsCache) {
+		var ret bool
+		return ret
+	}
+	return *o.DnsCache
+}
+
+// GetDnsCacheOk returns a tuple with the DnsCache field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SiteSettingCapOpenApiVO) GetDnsCacheOk() (*bool, bool) {
+	if o == nil || IsNil(o.DnsCache) {
+		return nil, false
+	}
+	return o.DnsCache, true
+}
+
+// HasDnsCache returns a boolean if a field has been set.
+func (o *SiteSettingCapOpenApiVO) HasDnsCache() bool {
+	if o != nil && !IsNil(o.DnsCache) {
+		return true
+	}
+
+	return false
+}
+
+// SetDnsCache gets a reference to the given bool and assigns it to the DnsCache field.
+func (o *SiteSettingCapOpenApiVO) SetDnsCache(v bool) {
+	o.DnsCache = &v
 }
 
 // GetDnsProxy returns the DnsProxy field value if set, zero value otherwise.
@@ -718,6 +792,70 @@ func (o *SiteSettingCapOpenApiVO) HasIpsecFailover() bool {
 // SetIpsecFailover gets a reference to the given bool and assigns it to the IpsecFailover field.
 func (o *SiteSettingCapOpenApiVO) SetIpsecFailover(v bool) {
 	o.IpsecFailover = &v
+}
+
+// GetIsolationSettings returns the IsolationSettings field value if set, zero value otherwise.
+func (o *SiteSettingCapOpenApiVO) GetIsolationSettings() bool {
+	if o == nil || IsNil(o.IsolationSettings) {
+		var ret bool
+		return ret
+	}
+	return *o.IsolationSettings
+}
+
+// GetIsolationSettingsOk returns a tuple with the IsolationSettings field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SiteSettingCapOpenApiVO) GetIsolationSettingsOk() (*bool, bool) {
+	if o == nil || IsNil(o.IsolationSettings) {
+		return nil, false
+	}
+	return o.IsolationSettings, true
+}
+
+// HasIsolationSettings returns a boolean if a field has been set.
+func (o *SiteSettingCapOpenApiVO) HasIsolationSettings() bool {
+	if o != nil && !IsNil(o.IsolationSettings) {
+		return true
+	}
+
+	return false
+}
+
+// SetIsolationSettings gets a reference to the given bool and assigns it to the IsolationSettings field.
+func (o *SiteSettingCapOpenApiVO) SetIsolationSettings(v bool) {
+	o.IsolationSettings = &v
+}
+
+// GetJitterAndPktLoss returns the JitterAndPktLoss field value if set, zero value otherwise.
+func (o *SiteSettingCapOpenApiVO) GetJitterAndPktLoss() bool {
+	if o == nil || IsNil(o.JitterAndPktLoss) {
+		var ret bool
+		return ret
+	}
+	return *o.JitterAndPktLoss
+}
+
+// GetJitterAndPktLossOk returns a tuple with the JitterAndPktLoss field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SiteSettingCapOpenApiVO) GetJitterAndPktLossOk() (*bool, bool) {
+	if o == nil || IsNil(o.JitterAndPktLoss) {
+		return nil, false
+	}
+	return o.JitterAndPktLoss, true
+}
+
+// HasJitterAndPktLoss returns a boolean if a field has been set.
+func (o *SiteSettingCapOpenApiVO) HasJitterAndPktLoss() bool {
+	if o != nil && !IsNil(o.JitterAndPktLoss) {
+		return true
+	}
+
+	return false
+}
+
+// SetJitterAndPktLoss gets a reference to the given bool and assigns it to the JitterAndPktLoss field.
+func (o *SiteSettingCapOpenApiVO) SetJitterAndPktLoss(v bool) {
+	o.JitterAndPktLoss = &v
 }
 
 // GetL2TP returns the L2TP field value if set, zero value otherwise.
@@ -1166,6 +1304,38 @@ func (o *SiteSettingCapOpenApiVO) HasQos() bool {
 // SetQos gets a reference to the given bool and assigns it to the Qos field.
 func (o *SiteSettingCapOpenApiVO) SetQos(v bool) {
 	o.Qos = &v
+}
+
+// GetQosScheduler returns the QosScheduler field value if set, zero value otherwise.
+func (o *SiteSettingCapOpenApiVO) GetQosScheduler() bool {
+	if o == nil || IsNil(o.QosScheduler) {
+		var ret bool
+		return ret
+	}
+	return *o.QosScheduler
+}
+
+// GetQosSchedulerOk returns a tuple with the QosScheduler field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SiteSettingCapOpenApiVO) GetQosSchedulerOk() (*bool, bool) {
+	if o == nil || IsNil(o.QosScheduler) {
+		return nil, false
+	}
+	return o.QosScheduler, true
+}
+
+// HasQosScheduler returns a boolean if a field has been set.
+func (o *SiteSettingCapOpenApiVO) HasQosScheduler() bool {
+	if o != nil && !IsNil(o.QosScheduler) {
+		return true
+	}
+
+	return false
+}
+
+// SetQosScheduler gets a reference to the given bool and assigns it to the QosScheduler field.
+func (o *SiteSettingCapOpenApiVO) SetQosScheduler(v bool) {
+	o.QosScheduler = &v
 }
 
 // GetServerOpenVpnGoogleLdap returns the ServerOpenVpnGoogleLdap field value if set, zero value otherwise.
@@ -1722,8 +1892,8 @@ func (o SiteSettingCapOpenApiVO) MarshalJSON() ([]byte, error) {
 
 func (o SiteSettingCapOpenApiVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.IsolationSettings) {
-		toSerialize["IsolationSettings"] = o.IsolationSettings
+	if !IsNil(o.AclTwoDirections) {
+		toSerialize["aclTwoDirections"] = o.AclTwoDirections
 	}
 	if !IsNil(o.ClientRateLimit) {
 		toSerialize["clientRateLimit"] = o.ClientRateLimit
@@ -1739,6 +1909,12 @@ func (o SiteSettingCapOpenApiVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.DisableNat) {
 		toSerialize["disableNat"] = o.DisableNat
+	}
+	if !IsNil(o.DisplayErps) {
+		toSerialize["displayErps"] = o.DisplayErps
+	}
+	if !IsNil(o.DnsCache) {
+		toSerialize["dnsCache"] = o.DnsCache
 	}
 	if !IsNil(o.DnsProxy) {
 		toSerialize["dnsProxy"] = o.DnsProxy
@@ -1775,6 +1951,12 @@ func (o SiteSettingCapOpenApiVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.IpsecFailover) {
 		toSerialize["ipsecFailover"] = o.IpsecFailover
+	}
+	if !IsNil(o.IsolationSettings) {
+		toSerialize["isolationSettings"] = o.IsolationSettings
+	}
+	if !IsNil(o.JitterAndPktLoss) {
+		toSerialize["jitterAndPktLoss"] = o.JitterAndPktLoss
 	}
 	if !IsNil(o.L2TP) {
 		toSerialize["l2TP"] = o.L2TP
@@ -1817,6 +1999,9 @@ func (o SiteSettingCapOpenApiVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Qos) {
 		toSerialize["qos"] = o.Qos
+	}
+	if !IsNil(o.QosScheduler) {
+		toSerialize["qosScheduler"] = o.QosScheduler
 	}
 	if !IsNil(o.ServerOpenVpnGoogleLdap) {
 		toSerialize["serverOpenVpnGoogleLdap"] = o.ServerOpenVpnGoogleLdap

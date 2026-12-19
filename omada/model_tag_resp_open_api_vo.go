@@ -19,8 +19,16 @@ var _ MappedNullable = &TagRespOpenApiVO{}
 
 // TagRespOpenApiVO struct for TagRespOpenApiVO
 type TagRespOpenApiVO struct {
+	// Tag ID; the same value as tagId.
+	Id *string `json:"id,omitempty"`
+	// Set of member IDs
+	Member []string `json:"member,omitempty"`
 	// Tag name
 	Name *string `json:"name,omitempty"`
+	// Site ID
+	SiteId *string `json:"siteId,omitempty"`
+	// Set of stack member IDs
+	StackMember []string `json:"stackMember,omitempty"`
 	// Tag ID
 	TagId *string `json:"tagId,omitempty"`
 }
@@ -40,6 +48,70 @@ func NewTagRespOpenApiVO() *TagRespOpenApiVO {
 func NewTagRespOpenApiVOWithDefaults() *TagRespOpenApiVO {
 	this := TagRespOpenApiVO{}
 	return &this
+}
+
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *TagRespOpenApiVO) GetId() string {
+	if o == nil || IsNil(o.Id) {
+		var ret string
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *TagRespOpenApiVO) GetIdOk() (*string, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *TagRespOpenApiVO) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given string and assigns it to the Id field.
+func (o *TagRespOpenApiVO) SetId(v string) {
+	o.Id = &v
+}
+
+// GetMember returns the Member field value if set, zero value otherwise.
+func (o *TagRespOpenApiVO) GetMember() []string {
+	if o == nil || IsNil(o.Member) {
+		var ret []string
+		return ret
+	}
+	return o.Member
+}
+
+// GetMemberOk returns a tuple with the Member field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *TagRespOpenApiVO) GetMemberOk() ([]string, bool) {
+	if o == nil || IsNil(o.Member) {
+		return nil, false
+	}
+	return o.Member, true
+}
+
+// HasMember returns a boolean if a field has been set.
+func (o *TagRespOpenApiVO) HasMember() bool {
+	if o != nil && !IsNil(o.Member) {
+		return true
+	}
+
+	return false
+}
+
+// SetMember gets a reference to the given []string and assigns it to the Member field.
+func (o *TagRespOpenApiVO) SetMember(v []string) {
+	o.Member = v
 }
 
 // GetName returns the Name field value if set, zero value otherwise.
@@ -72,6 +144,70 @@ func (o *TagRespOpenApiVO) HasName() bool {
 // SetName gets a reference to the given string and assigns it to the Name field.
 func (o *TagRespOpenApiVO) SetName(v string) {
 	o.Name = &v
+}
+
+// GetSiteId returns the SiteId field value if set, zero value otherwise.
+func (o *TagRespOpenApiVO) GetSiteId() string {
+	if o == nil || IsNil(o.SiteId) {
+		var ret string
+		return ret
+	}
+	return *o.SiteId
+}
+
+// GetSiteIdOk returns a tuple with the SiteId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *TagRespOpenApiVO) GetSiteIdOk() (*string, bool) {
+	if o == nil || IsNil(o.SiteId) {
+		return nil, false
+	}
+	return o.SiteId, true
+}
+
+// HasSiteId returns a boolean if a field has been set.
+func (o *TagRespOpenApiVO) HasSiteId() bool {
+	if o != nil && !IsNil(o.SiteId) {
+		return true
+	}
+
+	return false
+}
+
+// SetSiteId gets a reference to the given string and assigns it to the SiteId field.
+func (o *TagRespOpenApiVO) SetSiteId(v string) {
+	o.SiteId = &v
+}
+
+// GetStackMember returns the StackMember field value if set, zero value otherwise.
+func (o *TagRespOpenApiVO) GetStackMember() []string {
+	if o == nil || IsNil(o.StackMember) {
+		var ret []string
+		return ret
+	}
+	return o.StackMember
+}
+
+// GetStackMemberOk returns a tuple with the StackMember field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *TagRespOpenApiVO) GetStackMemberOk() ([]string, bool) {
+	if o == nil || IsNil(o.StackMember) {
+		return nil, false
+	}
+	return o.StackMember, true
+}
+
+// HasStackMember returns a boolean if a field has been set.
+func (o *TagRespOpenApiVO) HasStackMember() bool {
+	if o != nil && !IsNil(o.StackMember) {
+		return true
+	}
+
+	return false
+}
+
+// SetStackMember gets a reference to the given []string and assigns it to the StackMember field.
+func (o *TagRespOpenApiVO) SetStackMember(v []string) {
+	o.StackMember = v
 }
 
 // GetTagId returns the TagId field value if set, zero value otherwise.
@@ -116,8 +252,20 @@ func (o TagRespOpenApiVO) MarshalJSON() ([]byte, error) {
 
 func (o TagRespOpenApiVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
+	}
+	if !IsNil(o.Member) {
+		toSerialize["member"] = o.Member
+	}
 	if !IsNil(o.Name) {
 		toSerialize["name"] = o.Name
+	}
+	if !IsNil(o.SiteId) {
+		toSerialize["siteId"] = o.SiteId
+	}
+	if !IsNil(o.StackMember) {
+		toSerialize["stackMember"] = o.StackMember
 	}
 	if !IsNil(o.TagId) {
 		toSerialize["tagId"] = o.TagId

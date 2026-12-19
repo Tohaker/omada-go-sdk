@@ -6,21 +6,21 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AdvertiseTimer** | **int32** | AdvertiseTimer should be within the range of 1-255, the default setting value is 100 and the unit is millimeter second. | 
 **Authentication** | **int32** | Authentication type should be a value as follows: 0: NONE, 1: Simple, 2: MD5 | 
-**DelayTime** | **int32** | DelayTime should be within the range of 0-255, default setting is 0 and the unit is second | 
-**DeviceList** | Pointer to [**[]OswVrrpDeviceConfigOpenApiVO**](OswVrrpDeviceConfigOpenApiVO.md) | Up to 8 entries are allowed for the deviceList, and it cannot be empty. | [optional] 
+**DelayTime** | **int32** | DelayTime should be within the range of 0-255, default setting is 0. Unit: second. and the unit is second | 
+**DeviceList** | [**[]OswVrrpDeviceConfigOpenApiVO**](OswVrrpDeviceConfigOpenApiVO.md) | Up to 8 entries are allowed for the deviceList, and it cannot be null or empty. | 
 **IpV6Global** | Pointer to **[]string** | Up to 15 entries are allowed for the ipV6Global. | [optional] 
 **IpV6LinkLocal** | Pointer to **string** | Virtual IpV6LinkLocal Address | [optional] 
-**Key** | Pointer to **string** | Key of VRRP | [optional] 
+**Key** | Pointer to **string** | Key of VRRP. It should contain 1 to 8 characters, consisting of letters, digits and the special characters \&quot;-./:_@\&quot;. It is required when authentication is not 0 and must be absent when authentication is 0. | [optional] 
 **Name** | **string** | VRRP name, it should be visible ASCII, and should contain 1 to 64 characters. | 
 **PreemptMode** | **bool** | Whether the preemption mode is enabled or not, it defaults to enabled. | 
-**VirtualIpv4s** | Pointer to **[]string** | Up to 32 entries are allowed for the virtualIpv4s. | [optional] 
+**VirtualIpv4s** | Pointer to **[]string** | Up to 32 entries are allowed for the virtualIpv4s. Each entry should be a valid, non-duplicate IPv4 address within the subnet of the VLAN interface. | [optional] 
 **VrId** | **int32** | Virtual Router ID, its value should be within the range of 1-255. | 
 
 ## Methods
 
 ### NewOswVrrpConfigOpenApiVO
 
-`func NewOswVrrpConfigOpenApiVO(advertiseTimer int32, authentication int32, delayTime int32, name string, preemptMode bool, vrId int32, ) *OswVrrpConfigOpenApiVO`
+`func NewOswVrrpConfigOpenApiVO(advertiseTimer int32, authentication int32, delayTime int32, deviceList []OswVrrpDeviceConfigOpenApiVO, name string, preemptMode bool, vrId int32, ) *OswVrrpConfigOpenApiVO`
 
 NewOswVrrpConfigOpenApiVO instantiates a new OswVrrpConfigOpenApiVO object
 This constructor will assign default values to properties that have it defined,
@@ -114,11 +114,6 @@ and a boolean to check if the value has been set.
 
 SetDeviceList sets DeviceList field to given value.
 
-### HasDeviceList
-
-`func (o *OswVrrpConfigOpenApiVO) HasDeviceList() bool`
-
-HasDeviceList returns a boolean if a field has been set.
 
 ### GetIpV6Global
 

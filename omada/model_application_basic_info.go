@@ -17,12 +17,15 @@ import (
 // checks if the ApplicationBasicInfo type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ApplicationBasicInfo{}
 
-// ApplicationBasicInfo The applications info using by the client.
+// ApplicationBasicInfo struct for ApplicationBasicInfo
 type ApplicationBasicInfo struct {
-	// The id of the application.
+	// The id of the application. This field will be removed in a future release; use id instead.
+	// Deprecated
 	ApplicationId *int32 `json:"applicationId,omitempty"`
 	// The name of the application.
 	ApplicationName *string `json:"applicationName,omitempty"`
+	// The id of the application, unified primary ID.
+	Id *int32 `json:"id,omitempty"`
 }
 
 // NewApplicationBasicInfo instantiates a new ApplicationBasicInfo object
@@ -43,6 +46,7 @@ func NewApplicationBasicInfoWithDefaults() *ApplicationBasicInfo {
 }
 
 // GetApplicationId returns the ApplicationId field value if set, zero value otherwise.
+// Deprecated
 func (o *ApplicationBasicInfo) GetApplicationId() int32 {
 	if o == nil || IsNil(o.ApplicationId) {
 		var ret int32
@@ -53,6 +57,7 @@ func (o *ApplicationBasicInfo) GetApplicationId() int32 {
 
 // GetApplicationIdOk returns a tuple with the ApplicationId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *ApplicationBasicInfo) GetApplicationIdOk() (*int32, bool) {
 	if o == nil || IsNil(o.ApplicationId) {
 		return nil, false
@@ -70,6 +75,7 @@ func (o *ApplicationBasicInfo) HasApplicationId() bool {
 }
 
 // SetApplicationId gets a reference to the given int32 and assigns it to the ApplicationId field.
+// Deprecated
 func (o *ApplicationBasicInfo) SetApplicationId(v int32) {
 	o.ApplicationId = &v
 }
@@ -106,6 +112,38 @@ func (o *ApplicationBasicInfo) SetApplicationName(v string) {
 	o.ApplicationName = &v
 }
 
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *ApplicationBasicInfo) GetId() int32 {
+	if o == nil || IsNil(o.Id) {
+		var ret int32
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ApplicationBasicInfo) GetIdOk() (*int32, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *ApplicationBasicInfo) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given int32 and assigns it to the Id field.
+func (o *ApplicationBasicInfo) SetId(v int32) {
+	o.Id = &v
+}
+
 func (o ApplicationBasicInfo) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -121,6 +159,9 @@ func (o ApplicationBasicInfo) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.ApplicationName) {
 		toSerialize["applicationName"] = o.ApplicationName
+	}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
 	}
 	return toSerialize, nil
 }

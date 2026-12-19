@@ -17,19 +17,27 @@ import (
 // checks if the OswDownlinkVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswDownlinkVO{}
 
-// OswDownlinkVO Downlink Omada device list
+// OswDownlinkVO struct for OswDownlinkVO
 type OswDownlinkVO struct {
 	// Blocked Type
 	BlockedType *int32 `json:"blockedType,omitempty"`
 	// Blocked Vlans
 	BlockedVlans *string `json:"blockedVlans,omitempty"`
+	// Indicates whether the data is from database.
+	DataFromDb *bool `json:"dataFromDb,omitempty"`
+	// The deviceId of downlink device.
+	DeviceId *int64 `json:"deviceId,omitempty"`
 	// Duplex
 	Duplex *int32 `json:"duplex,omitempty"`
 	// HwVersion
 	HwVersion *string `json:"hwVersion,omitempty"`
+	// IP Address
 	Ip *string `json:"ip,omitempty"`
+	// The list of ipv6 address of downlink device
+	Ipv6List []string `json:"ipv6List,omitempty"`
 	// LagId. If it is not null, it indicates that the port is a LAG port
 	LagId *int32 `json:"lagId,omitempty"`
+	// Downlink Port Info
 	LinkPeerPortInfo *OswPeerPortVO `json:"linkPeerPortInfo,omitempty"`
 	// Link Speed
 	LinkSpeed *int32 `json:"linkSpeed,omitempty"`
@@ -46,7 +54,7 @@ type OswDownlinkVO struct {
 	// Port total rx bytes
 	Rx *int64 `json:"rx,omitempty"`
 	// Port rx Rate
-	RxRate *int64 `json:"rx Rate,omitempty"`
+	RxRate *int64 `json:"rxRate,omitempty"`
 	// Standard Port, unit/slot/port
 	StPort *string `json:"stPort,omitempty"`
 	// The ID of uplink stack device
@@ -58,8 +66,8 @@ type OswDownlinkVO struct {
 	// Port total tx bytes
 	Tx *int64 `json:"tx,omitempty"`
 	// Port tx Rate
-	TxRate *int64 `json:"tx Rate,omitempty"`
-	// The type of downlink device, it should be a value as follows: ap, gateway, switch(stack)
+	TxRate *int64 `json:"txRate,omitempty"`
+	// The type of downlink device, it should be a value as follows: ap, gateway, switch, stack, olt, NVR, IPC
 	Type *string `json:"type,omitempty"`
 }
 
@@ -142,6 +150,70 @@ func (o *OswDownlinkVO) HasBlockedVlans() bool {
 // SetBlockedVlans gets a reference to the given string and assigns it to the BlockedVlans field.
 func (o *OswDownlinkVO) SetBlockedVlans(v string) {
 	o.BlockedVlans = &v
+}
+
+// GetDataFromDb returns the DataFromDb field value if set, zero value otherwise.
+func (o *OswDownlinkVO) GetDataFromDb() bool {
+	if o == nil || IsNil(o.DataFromDb) {
+		var ret bool
+		return ret
+	}
+	return *o.DataFromDb
+}
+
+// GetDataFromDbOk returns a tuple with the DataFromDb field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswDownlinkVO) GetDataFromDbOk() (*bool, bool) {
+	if o == nil || IsNil(o.DataFromDb) {
+		return nil, false
+	}
+	return o.DataFromDb, true
+}
+
+// HasDataFromDb returns a boolean if a field has been set.
+func (o *OswDownlinkVO) HasDataFromDb() bool {
+	if o != nil && !IsNil(o.DataFromDb) {
+		return true
+	}
+
+	return false
+}
+
+// SetDataFromDb gets a reference to the given bool and assigns it to the DataFromDb field.
+func (o *OswDownlinkVO) SetDataFromDb(v bool) {
+	o.DataFromDb = &v
+}
+
+// GetDeviceId returns the DeviceId field value if set, zero value otherwise.
+func (o *OswDownlinkVO) GetDeviceId() int64 {
+	if o == nil || IsNil(o.DeviceId) {
+		var ret int64
+		return ret
+	}
+	return *o.DeviceId
+}
+
+// GetDeviceIdOk returns a tuple with the DeviceId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswDownlinkVO) GetDeviceIdOk() (*int64, bool) {
+	if o == nil || IsNil(o.DeviceId) {
+		return nil, false
+	}
+	return o.DeviceId, true
+}
+
+// HasDeviceId returns a boolean if a field has been set.
+func (o *OswDownlinkVO) HasDeviceId() bool {
+	if o != nil && !IsNil(o.DeviceId) {
+		return true
+	}
+
+	return false
+}
+
+// SetDeviceId gets a reference to the given int64 and assigns it to the DeviceId field.
+func (o *OswDownlinkVO) SetDeviceId(v int64) {
+	o.DeviceId = &v
 }
 
 // GetDuplex returns the Duplex field value if set, zero value otherwise.
@@ -238,6 +310,38 @@ func (o *OswDownlinkVO) HasIp() bool {
 // SetIp gets a reference to the given string and assigns it to the Ip field.
 func (o *OswDownlinkVO) SetIp(v string) {
 	o.Ip = &v
+}
+
+// GetIpv6List returns the Ipv6List field value if set, zero value otherwise.
+func (o *OswDownlinkVO) GetIpv6List() []string {
+	if o == nil || IsNil(o.Ipv6List) {
+		var ret []string
+		return ret
+	}
+	return o.Ipv6List
+}
+
+// GetIpv6ListOk returns a tuple with the Ipv6List field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswDownlinkVO) GetIpv6ListOk() ([]string, bool) {
+	if o == nil || IsNil(o.Ipv6List) {
+		return nil, false
+	}
+	return o.Ipv6List, true
+}
+
+// HasIpv6List returns a boolean if a field has been set.
+func (o *OswDownlinkVO) HasIpv6List() bool {
+	if o != nil && !IsNil(o.Ipv6List) {
+		return true
+	}
+
+	return false
+}
+
+// SetIpv6List gets a reference to the given []string and assigns it to the Ipv6List field.
+func (o *OswDownlinkVO) SetIpv6List(v []string) {
+	o.Ipv6List = v
 }
 
 // GetLagId returns the LagId field value if set, zero value otherwise.
@@ -800,6 +904,12 @@ func (o OswDownlinkVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.BlockedVlans) {
 		toSerialize["blockedVlans"] = o.BlockedVlans
 	}
+	if !IsNil(o.DataFromDb) {
+		toSerialize["dataFromDb"] = o.DataFromDb
+	}
+	if !IsNil(o.DeviceId) {
+		toSerialize["deviceId"] = o.DeviceId
+	}
 	if !IsNil(o.Duplex) {
 		toSerialize["duplex"] = o.Duplex
 	}
@@ -808,6 +918,9 @@ func (o OswDownlinkVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Ip) {
 		toSerialize["ip"] = o.Ip
+	}
+	if !IsNil(o.Ipv6List) {
+		toSerialize["ipv6List"] = o.Ipv6List
 	}
 	if !IsNil(o.LagId) {
 		toSerialize["lagId"] = o.LagId
@@ -837,7 +950,7 @@ func (o OswDownlinkVO) ToMap() (map[string]interface{}, error) {
 		toSerialize["rx"] = o.Rx
 	}
 	if !IsNil(o.RxRate) {
-		toSerialize["rx Rate"] = o.RxRate
+		toSerialize["rxRate"] = o.RxRate
 	}
 	if !IsNil(o.StPort) {
 		toSerialize["stPort"] = o.StPort
@@ -855,7 +968,7 @@ func (o OswDownlinkVO) ToMap() (map[string]interface{}, error) {
 		toSerialize["tx"] = o.Tx
 	}
 	if !IsNil(o.TxRate) {
-		toSerialize["tx Rate"] = o.TxRate
+		toSerialize["txRate"] = o.TxRate
 	}
 	if !IsNil(o.Type) {
 		toSerialize["type"] = o.Type

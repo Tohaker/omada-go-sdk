@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**SsidEnable** | **bool** | Enable or disable the SSID | 
+**SsidEnable** | **bool** | Enable or disable the SSID. true: enabled; false: disabled. Required. | 
 
 ## Methods
 

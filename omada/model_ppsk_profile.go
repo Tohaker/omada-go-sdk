@@ -21,11 +21,13 @@ var _ MappedNullable = &PpskProfile{}
 
 // PpskProfile PPSK Profile Setting.
 type PpskProfile struct {
+	// PPSK Profile expiration time config.
 	Expiration *PPSKExpirationVO `json:"expiration,omitempty"`
 	// PPSK List In the PPSK Profile
 	Ppsk []PpskSetting `json:"ppsk"`
 	// PPSK Profile Name, should contain 1 to 64 characters.
 	ProfileName string `json:"profileName"`
+	// PPSK Profile Rate Limit config.
 	RateLimit *PPSKRateLimitSettingVO `json:"rateLimit,omitempty"`
 	// This field has been deprecated since version 6.1. PPSK Profile type: 0：PPSK Without RADIUS;Cloud Based Controller only support PPSK Without RADIUS.
 	Type *int32 `json:"type,omitempty"`

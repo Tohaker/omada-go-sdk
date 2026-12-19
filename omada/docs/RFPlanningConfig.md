@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AdvancedSetting** | Pointer to [**PlanningAdvancedSettingVO**](PlanningAdvancedSettingVO.md) |  | [optional] 
+**AdvancedSetting** | Pointer to [**PlanningAdvancedSettingVO**](PlanningAdvancedSettingVO.md) | RF Planning advanced setting. | [optional] 
 **BandDeployEnable** | Pointer to **bool** | Whether to enable band deployment. | [optional] 
 **ChannelDeployEnable** | Pointer to **bool** | Whether to enable channel deployment. | [optional] 
 **ChannelWidthDeployEnable** | Pointer to **bool** | Whether to enable channel width deployment. | [optional] 

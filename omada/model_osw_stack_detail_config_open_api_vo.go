@@ -19,9 +19,11 @@ var _ MappedNullable = &OswStackDetailConfigOpenApiVO{}
 
 // OswStackDetailConfigOpenApiVO struct for OswStackDetailConfigOpenApiVO
 type OswStackDetailConfigOpenApiVO struct {
-	// STP should be should be within the range of 4-30
+	// STP BPDU Guard Timer. 0:manual recovery,10-50000(seconds): auto recovery
+	BpduGuardTimer *int32 `json:"bpduGuardTimer,omitempty"`
+	// STP should be should be within the range of 4-30. Required when stp is not 0.
 	ForwardDelay *int32 `json:"forwardDelay,omitempty"`
-	// STP helloTime should be should be within the range of 1-10
+	// STP helloTime should be should be within the range of 1-10. Unit: second. Required when stp is not 0.
 	HelloTime *int32 `json:"helloTime,omitempty"`
 	// Jumbo should be should be within the range of 1518-9216
 	Jumbo *int32 `json:"jumbo,omitempty"`
@@ -29,31 +31,37 @@ type OswStackDetailConfigOpenApiVO struct {
 	LagHashAlg *int32 `json:"lagHashAlg,omitempty"`
 	// LED setting should be a value as follows: 0:off; 1:on; 2:Use Site Settings
 	LedSetting *int32 `json:"ledSetting,omitempty"`
+	// Device location. Longitude and latitude should be both set or both empty, with at most 13 decimal places.
 	Location *DeviceLocationDetailVO `json:"location,omitempty"`
 	// LoopbackDetect enable status
 	LoopbackDetectEnable *bool `json:"loopbackDetectEnable,omitempty"`
-	// STP maxAge should be should be within the range of 6-40
+	// STP maxAge should be should be within the range of 6-40. Required when stp is not 0.
 	MaxAge *int32 `json:"maxAge,omitempty"`
-	// STP maxHops should be should be within the range of 1-40
+	// STP maxHops should be should be within the range of 1-40. Required when stp is 3.
 	MaxHops *int32 `json:"maxHops,omitempty"`
-	Mstp *OswStpRpvstVO `json:"mstp,omitempty"`
+	// STP MSTP mode setting. Required when stp is 3. Instance vlan should be VLAN IDs or ranges between 1 and 4094 separated by commas, such as 1-3,5.
+	Mstp *OswStpMstpConfig `json:"mstp,omitempty"`
 	// Only valid when mvlanNetworkId is bridge vlan
 	MvlanBridgeVlan *int32 `json:"mvlanBridgeVlan,omitempty"`
 	// Management VLAN network ID
 	MvlanNetworkId *string `json:"mvlanNetworkId,omitempty"`
-	// Stack Name
+	// Stack Name, should contain 1 to 128 characters. It cannot start with +, -, @ or =, cannot start or end with spaces, cannot contain ? or \", and cannot contain emoji characters.
 	Name *string `json:"name,omitempty"`
-	// STP priority should be an integer from 0 to 61440 and divisible by 4096
+	// STP priority should be an integer from 0 to 61440 and divisible by 4096. Required when stp is 1, 2 or 3.
 	Priority *int32 `json:"priority,omitempty"`
+	// Switch qos config
 	QosConfig *OswQosConfigVO `json:"qosConfig,omitempty"`
 	// Whether to remember the device.RememberDevice should be a value as follows: 0:off, 1:on, 2: follow site
 	RememberDevice *int32 `json:"rememberDevice,omitempty"`
+	// STP RPVST mode setting
+	Rpvst *OswStpRpvstVO `json:"rpvst,omitempty"`
+	// Snmp setting
 	Snmp *OswSnmpVO `json:"snmp,omitempty"`
 	// Spanning Tree Protocol should be a value as follows: 1: STP; 2: RSTP; 3: MSTP; 4: RPVST 0: OFF
 	Stp *int32 `json:"stp,omitempty"`
 	// Tag ID List
 	TagIds []string `json:"tagIds,omitempty"`
-	// STP txHoldCount should be should be within the range of 1-20
+	// STP txHoldCount should be should be within the range of 1-20. Required when stp is not 0.
 	TxHoldCount *int32 `json:"txHoldCount,omitempty"`
 }
 
@@ -72,6 +80,38 @@ func NewOswStackDetailConfigOpenApiVO() *OswStackDetailConfigOpenApiVO {
 func NewOswStackDetailConfigOpenApiVOWithDefaults() *OswStackDetailConfigOpenApiVO {
 	this := OswStackDetailConfigOpenApiVO{}
 	return &this
+}
+
+// GetBpduGuardTimer returns the BpduGuardTimer field value if set, zero value otherwise.
+func (o *OswStackDetailConfigOpenApiVO) GetBpduGuardTimer() int32 {
+	if o == nil || IsNil(o.BpduGuardTimer) {
+		var ret int32
+		return ret
+	}
+	return *o.BpduGuardTimer
+}
+
+// GetBpduGuardTimerOk returns a tuple with the BpduGuardTimer field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswStackDetailConfigOpenApiVO) GetBpduGuardTimerOk() (*int32, bool) {
+	if o == nil || IsNil(o.BpduGuardTimer) {
+		return nil, false
+	}
+	return o.BpduGuardTimer, true
+}
+
+// HasBpduGuardTimer returns a boolean if a field has been set.
+func (o *OswStackDetailConfigOpenApiVO) HasBpduGuardTimer() bool {
+	if o != nil && !IsNil(o.BpduGuardTimer) {
+		return true
+	}
+
+	return false
+}
+
+// SetBpduGuardTimer gets a reference to the given int32 and assigns it to the BpduGuardTimer field.
+func (o *OswStackDetailConfigOpenApiVO) SetBpduGuardTimer(v int32) {
+	o.BpduGuardTimer = &v
 }
 
 // GetForwardDelay returns the ForwardDelay field value if set, zero value otherwise.
@@ -363,9 +403,9 @@ func (o *OswStackDetailConfigOpenApiVO) SetMaxHops(v int32) {
 }
 
 // GetMstp returns the Mstp field value if set, zero value otherwise.
-func (o *OswStackDetailConfigOpenApiVO) GetMstp() OswStpRpvstVO {
+func (o *OswStackDetailConfigOpenApiVO) GetMstp() OswStpMstpConfig {
 	if o == nil || IsNil(o.Mstp) {
-		var ret OswStpRpvstVO
+		var ret OswStpMstpConfig
 		return ret
 	}
 	return *o.Mstp
@@ -373,7 +413,7 @@ func (o *OswStackDetailConfigOpenApiVO) GetMstp() OswStpRpvstVO {
 
 // GetMstpOk returns a tuple with the Mstp field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *OswStackDetailConfigOpenApiVO) GetMstpOk() (*OswStpRpvstVO, bool) {
+func (o *OswStackDetailConfigOpenApiVO) GetMstpOk() (*OswStpMstpConfig, bool) {
 	if o == nil || IsNil(o.Mstp) {
 		return nil, false
 	}
@@ -389,8 +429,8 @@ func (o *OswStackDetailConfigOpenApiVO) HasMstp() bool {
 	return false
 }
 
-// SetMstp gets a reference to the given OswStpRpvstVO and assigns it to the Mstp field.
-func (o *OswStackDetailConfigOpenApiVO) SetMstp(v OswStpRpvstVO) {
+// SetMstp gets a reference to the given OswStpMstpConfig and assigns it to the Mstp field.
+func (o *OswStackDetailConfigOpenApiVO) SetMstp(v OswStpMstpConfig) {
 	o.Mstp = &v
 }
 
@@ -586,6 +626,38 @@ func (o *OswStackDetailConfigOpenApiVO) SetRememberDevice(v int32) {
 	o.RememberDevice = &v
 }
 
+// GetRpvst returns the Rpvst field value if set, zero value otherwise.
+func (o *OswStackDetailConfigOpenApiVO) GetRpvst() OswStpRpvstVO {
+	if o == nil || IsNil(o.Rpvst) {
+		var ret OswStpRpvstVO
+		return ret
+	}
+	return *o.Rpvst
+}
+
+// GetRpvstOk returns a tuple with the Rpvst field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswStackDetailConfigOpenApiVO) GetRpvstOk() (*OswStpRpvstVO, bool) {
+	if o == nil || IsNil(o.Rpvst) {
+		return nil, false
+	}
+	return o.Rpvst, true
+}
+
+// HasRpvst returns a boolean if a field has been set.
+func (o *OswStackDetailConfigOpenApiVO) HasRpvst() bool {
+	if o != nil && !IsNil(o.Rpvst) {
+		return true
+	}
+
+	return false
+}
+
+// SetRpvst gets a reference to the given OswStpRpvstVO and assigns it to the Rpvst field.
+func (o *OswStackDetailConfigOpenApiVO) SetRpvst(v OswStpRpvstVO) {
+	o.Rpvst = &v
+}
+
 // GetSnmp returns the Snmp field value if set, zero value otherwise.
 func (o *OswStackDetailConfigOpenApiVO) GetSnmp() OswSnmpVO {
 	if o == nil || IsNil(o.Snmp) {
@@ -724,6 +796,9 @@ func (o OswStackDetailConfigOpenApiVO) MarshalJSON() ([]byte, error) {
 
 func (o OswStackDetailConfigOpenApiVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.BpduGuardTimer) {
+		toSerialize["bpduGuardTimer"] = o.BpduGuardTimer
+	}
 	if !IsNil(o.ForwardDelay) {
 		toSerialize["forwardDelay"] = o.ForwardDelay
 	}
@@ -771,6 +846,9 @@ func (o OswStackDetailConfigOpenApiVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.RememberDevice) {
 		toSerialize["rememberDevice"] = o.RememberDevice
+	}
+	if !IsNil(o.Rpvst) {
+		toSerialize["rpvst"] = o.Rpvst
 	}
 	if !IsNil(o.Snmp) {
 		toSerialize["snmp"] = o.Snmp

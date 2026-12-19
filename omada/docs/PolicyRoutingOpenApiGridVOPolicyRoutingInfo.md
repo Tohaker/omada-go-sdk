@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **CurrentPage** | Pointer to **int32** | Current page number. | [optional] 
 **CurrentSize** | Pointer to **int32** | Number of entries per page. | [optional] 
-**Data** | Pointer to [**[]PolicyRoutingInfo**](PolicyRoutingInfo.md) |  | [optional] 
+**Data** | Pointer to [**[]PolicyRoutingInfo**](PolicyRoutingInfo.md) | Items on the current page. | [optional] 
 **SupportByDsLiteAndMapE** | Pointer to **bool** | Whether this feature is supported for the DS-Lite or Map-E WAN connection types. | [optional] 
 **SupportDomainGroupDest** | Pointer to **bool** | Whether Domain Group is supported as Interface in Policy Routing. | [optional] 
 **SupportLocationGroupDest** | Pointer to **bool** | Whether Location Group is supported as Destination in Policy Routing. | [optional] 

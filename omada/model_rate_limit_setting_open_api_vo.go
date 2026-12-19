@@ -17,8 +17,9 @@ import (
 // checks if the RateLimitSettingOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &RateLimitSettingOpenApiVO{}
 
-// RateLimitSettingOpenApiVO SSID rate limit config.
+// RateLimitSettingOpenApiVO struct for RateLimitSettingOpenApiVO
 type RateLimitSettingOpenApiVO struct {
+	// Rate limit custom setting
 	CustomSetting *CustomRateLimitSettingOpenApiVO `json:"customSetting,omitempty"`
 	// This field represents RateLimit Profile ID. RateLimit Profile can be created using Create rate limit profile interface, and RateLimit Profile ID can be obtained from Get rate limit profile list interface.(The validity priority is higher than the custom setting)
 	ProfileId *string `json:"profileId,omitempty"`

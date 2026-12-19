@@ -19,11 +19,24 @@ var _ MappedNullable = &ClientBatchSetting{}
 
 // ClientBatchSetting struct for ClientBatchSetting
 type ClientBatchSetting struct {
+	// Same filter set accepted by the client grid query (POST .../clients). Ignored when selectAll is not true.
+	Filters *ClientQueryFiltersOpenApiVO `json:"filters,omitempty"`
+	// Same meaning as the client grid query's field of the same name. Ignored when selectAll is not true.
+	HideHealthUnsupported *bool `json:"hideHealthUnsupported,omitempty"`
+	// Setting of ip.
 	IpSetting *ClientBatchIPSetting `json:"ipSetting,omitempty"`
+	// Setting of lock to ap.
 	LockToAp *ClientLockToApMacListSetting `json:"lockToAp,omitempty"`
-	// List of clients' mac.
+	// When selectAll is false (default): the target client MAC list (1..N). When selectAll is true: the MAC addresses to exclude from the matched set (may be empty).
 	MacList []string `json:"macList,omitempty"`
+	// Setting of rate limit.
 	RateLimit *ClientRateLimitSetting `json:"rateLimit,omitempty"`
+	// Client range selectAll resolves against, 0: all, 1: online(default), 2: offline, 3: blocked. Ignored when selectAll is not true.
+	Scope *int32 `json:"scope,omitempty"`
+	// Same fuzzy search applied by the client grid query (POST .../clients). Ignored when selectAll is not true.
+	SearchKey *string `json:"searchKey,omitempty"`
+	// false (default): macList is the target set. true: the target set is every client matching scope/filters/searchKey/hideHealthUnsupported, minus macList.
+	SelectAll *bool `json:"selectAll,omitempty"`
 }
 
 // NewClientBatchSetting instantiates a new ClientBatchSetting object
@@ -41,6 +54,70 @@ func NewClientBatchSetting() *ClientBatchSetting {
 func NewClientBatchSettingWithDefaults() *ClientBatchSetting {
 	this := ClientBatchSetting{}
 	return &this
+}
+
+// GetFilters returns the Filters field value if set, zero value otherwise.
+func (o *ClientBatchSetting) GetFilters() ClientQueryFiltersOpenApiVO {
+	if o == nil || IsNil(o.Filters) {
+		var ret ClientQueryFiltersOpenApiVO
+		return ret
+	}
+	return *o.Filters
+}
+
+// GetFiltersOk returns a tuple with the Filters field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ClientBatchSetting) GetFiltersOk() (*ClientQueryFiltersOpenApiVO, bool) {
+	if o == nil || IsNil(o.Filters) {
+		return nil, false
+	}
+	return o.Filters, true
+}
+
+// HasFilters returns a boolean if a field has been set.
+func (o *ClientBatchSetting) HasFilters() bool {
+	if o != nil && !IsNil(o.Filters) {
+		return true
+	}
+
+	return false
+}
+
+// SetFilters gets a reference to the given ClientQueryFiltersOpenApiVO and assigns it to the Filters field.
+func (o *ClientBatchSetting) SetFilters(v ClientQueryFiltersOpenApiVO) {
+	o.Filters = &v
+}
+
+// GetHideHealthUnsupported returns the HideHealthUnsupported field value if set, zero value otherwise.
+func (o *ClientBatchSetting) GetHideHealthUnsupported() bool {
+	if o == nil || IsNil(o.HideHealthUnsupported) {
+		var ret bool
+		return ret
+	}
+	return *o.HideHealthUnsupported
+}
+
+// GetHideHealthUnsupportedOk returns a tuple with the HideHealthUnsupported field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ClientBatchSetting) GetHideHealthUnsupportedOk() (*bool, bool) {
+	if o == nil || IsNil(o.HideHealthUnsupported) {
+		return nil, false
+	}
+	return o.HideHealthUnsupported, true
+}
+
+// HasHideHealthUnsupported returns a boolean if a field has been set.
+func (o *ClientBatchSetting) HasHideHealthUnsupported() bool {
+	if o != nil && !IsNil(o.HideHealthUnsupported) {
+		return true
+	}
+
+	return false
+}
+
+// SetHideHealthUnsupported gets a reference to the given bool and assigns it to the HideHealthUnsupported field.
+func (o *ClientBatchSetting) SetHideHealthUnsupported(v bool) {
+	o.HideHealthUnsupported = &v
 }
 
 // GetIpSetting returns the IpSetting field value if set, zero value otherwise.
@@ -171,6 +248,102 @@ func (o *ClientBatchSetting) SetRateLimit(v ClientRateLimitSetting) {
 	o.RateLimit = &v
 }
 
+// GetScope returns the Scope field value if set, zero value otherwise.
+func (o *ClientBatchSetting) GetScope() int32 {
+	if o == nil || IsNil(o.Scope) {
+		var ret int32
+		return ret
+	}
+	return *o.Scope
+}
+
+// GetScopeOk returns a tuple with the Scope field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ClientBatchSetting) GetScopeOk() (*int32, bool) {
+	if o == nil || IsNil(o.Scope) {
+		return nil, false
+	}
+	return o.Scope, true
+}
+
+// HasScope returns a boolean if a field has been set.
+func (o *ClientBatchSetting) HasScope() bool {
+	if o != nil && !IsNil(o.Scope) {
+		return true
+	}
+
+	return false
+}
+
+// SetScope gets a reference to the given int32 and assigns it to the Scope field.
+func (o *ClientBatchSetting) SetScope(v int32) {
+	o.Scope = &v
+}
+
+// GetSearchKey returns the SearchKey field value if set, zero value otherwise.
+func (o *ClientBatchSetting) GetSearchKey() string {
+	if o == nil || IsNil(o.SearchKey) {
+		var ret string
+		return ret
+	}
+	return *o.SearchKey
+}
+
+// GetSearchKeyOk returns a tuple with the SearchKey field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ClientBatchSetting) GetSearchKeyOk() (*string, bool) {
+	if o == nil || IsNil(o.SearchKey) {
+		return nil, false
+	}
+	return o.SearchKey, true
+}
+
+// HasSearchKey returns a boolean if a field has been set.
+func (o *ClientBatchSetting) HasSearchKey() bool {
+	if o != nil && !IsNil(o.SearchKey) {
+		return true
+	}
+
+	return false
+}
+
+// SetSearchKey gets a reference to the given string and assigns it to the SearchKey field.
+func (o *ClientBatchSetting) SetSearchKey(v string) {
+	o.SearchKey = &v
+}
+
+// GetSelectAll returns the SelectAll field value if set, zero value otherwise.
+func (o *ClientBatchSetting) GetSelectAll() bool {
+	if o == nil || IsNil(o.SelectAll) {
+		var ret bool
+		return ret
+	}
+	return *o.SelectAll
+}
+
+// GetSelectAllOk returns a tuple with the SelectAll field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ClientBatchSetting) GetSelectAllOk() (*bool, bool) {
+	if o == nil || IsNil(o.SelectAll) {
+		return nil, false
+	}
+	return o.SelectAll, true
+}
+
+// HasSelectAll returns a boolean if a field has been set.
+func (o *ClientBatchSetting) HasSelectAll() bool {
+	if o != nil && !IsNil(o.SelectAll) {
+		return true
+	}
+
+	return false
+}
+
+// SetSelectAll gets a reference to the given bool and assigns it to the SelectAll field.
+func (o *ClientBatchSetting) SetSelectAll(v bool) {
+	o.SelectAll = &v
+}
+
 func (o ClientBatchSetting) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -181,6 +354,12 @@ func (o ClientBatchSetting) MarshalJSON() ([]byte, error) {
 
 func (o ClientBatchSetting) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Filters) {
+		toSerialize["filters"] = o.Filters
+	}
+	if !IsNil(o.HideHealthUnsupported) {
+		toSerialize["hideHealthUnsupported"] = o.HideHealthUnsupported
+	}
 	if !IsNil(o.IpSetting) {
 		toSerialize["ipSetting"] = o.IpSetting
 	}
@@ -192,6 +371,15 @@ func (o ClientBatchSetting) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.RateLimit) {
 		toSerialize["rateLimit"] = o.RateLimit
+	}
+	if !IsNil(o.Scope) {
+		toSerialize["scope"] = o.Scope
+	}
+	if !IsNil(o.SearchKey) {
+		toSerialize["searchKey"] = o.SearchKey
+	}
+	if !IsNil(o.SelectAll) {
+		toSerialize["selectAll"] = o.SelectAll
 	}
 	return toSerialize, nil
 }

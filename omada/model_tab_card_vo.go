@@ -17,7 +17,7 @@ import (
 // checks if the TabCardVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &TabCardVO{}
 
-// TabCardVO card info
+// TabCardVO struct for TabCardVO
 type TabCardVO struct {
 	// topK: 5, 10, 20
 	TopK *int32 `json:"topK,omitempty"`

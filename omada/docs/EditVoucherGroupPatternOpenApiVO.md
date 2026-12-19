@@ -13,7 +13,7 @@ Name | Type | Description | Notes
 **Position** | Pointer to **int32** | 0: Left, 1: Right, 2: Middle | [optional] 
 **PrintComments** | Pointer to **string** | Comments to print on the voucher | [optional] 
 **SsidList** | Pointer to **[]string** | SSID list on the pattern of the voucher | [optional] 
-**SsidNetworkenable** | Pointer to **bool** | Whether to print SSIDs and networks on the pattern of the voucher | [optional] 
+**SsidNetworkEnable** | Pointer to **bool** | Whether to print SSIDs and networks on the pattern of the voucher | [optional] 
 **Title** | Pointer to **string** | Voucher title | [optional] 
 **TitleSize** | Pointer to **int32** | Voucher title size. It should be within the range of 12-18 | [optional] 
 
@@ -261,30 +261,30 @@ SetSsidList sets SsidList field to given value.
 
 HasSsidList returns a boolean if a field has been set.
 
-### GetSsidNetworkenable
+### GetSsidNetworkEnable
 
-`func (o *EditVoucherGroupPatternOpenApiVO) GetSsidNetworkenable() bool`
+`func (o *EditVoucherGroupPatternOpenApiVO) GetSsidNetworkEnable() bool`
 
-GetSsidNetworkenable returns the SsidNetworkenable field if non-nil, zero value otherwise.
+GetSsidNetworkEnable returns the SsidNetworkEnable field if non-nil, zero value otherwise.
 
-### GetSsidNetworkenableOk
+### GetSsidNetworkEnableOk
 
-`func (o *EditVoucherGroupPatternOpenApiVO) GetSsidNetworkenableOk() (*bool, bool)`
+`func (o *EditVoucherGroupPatternOpenApiVO) GetSsidNetworkEnableOk() (*bool, bool)`
 
-GetSsidNetworkenableOk returns a tuple with the SsidNetworkenable field if it's non-nil, zero value otherwise
+GetSsidNetworkEnableOk returns a tuple with the SsidNetworkEnable field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetSsidNetworkenable
+### SetSsidNetworkEnable
 
-`func (o *EditVoucherGroupPatternOpenApiVO) SetSsidNetworkenable(v bool)`
+`func (o *EditVoucherGroupPatternOpenApiVO) SetSsidNetworkEnable(v bool)`
 
-SetSsidNetworkenable sets SsidNetworkenable field to given value.
+SetSsidNetworkEnable sets SsidNetworkEnable field to given value.
 
-### HasSsidNetworkenable
+### HasSsidNetworkEnable
 
-`func (o *EditVoucherGroupPatternOpenApiVO) HasSsidNetworkenable() bool`
+`func (o *EditVoucherGroupPatternOpenApiVO) HasSsidNetworkEnable() bool`
 
-HasSsidNetworkenable returns a boolean if a field has been set.
+HasSsidNetworkEnable returns a boolean if a field has been set.
 
 ### GetTitle
 

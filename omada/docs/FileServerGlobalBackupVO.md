@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **RetainFirmwareLog** | Pointer to **bool** | Whether need retain firmware log. | [optional] 
 **RetainUser** | Pointer to **bool** | Whether need retain user info. | [optional] 
 **Retention** | Pointer to **int32** | Backup data retention, values are as follows: 0 :no limit others:7，30，60，90，180，365. | [optional] 
-**ServerConfig** | [**FileServerOpenApiVO**](FileServerOpenApiVO.md) |  | 
+**ServerConfig** | [**FileServerOpenApiVO**](FileServerOpenApiVO.md) | File server configuration. | 
 
 ## Methods
 

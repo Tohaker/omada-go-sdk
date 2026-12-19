@@ -23,6 +23,7 @@ var _ MappedNullable = &CreateProviderProfileEntity{}
 type CreateProviderProfileEntity struct {
 	// Provider profile name
 	ProfileName string `json:"profileName"`
+	// Telephony provider settings
 	ProviderSettings ProviderSettingVO `json:"providerSettings"`
 }
 

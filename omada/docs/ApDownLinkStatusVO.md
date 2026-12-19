@@ -4,34 +4,35 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Current** | Pointer to **float64** |  | [optional] 
-**DeviceName** | Pointer to **string** |  | [optional] 
-**Display** | Pointer to **bool** |  | [optional] 
-**DownLinkPort** | Pointer to **string** |  | [optional] 
-**Duplex** | Pointer to **int32** |  | [optional] 
-**Ip** | Pointer to **string** |  | [optional] 
-**Link** | Pointer to **int32** |  | [optional] 
-**Mac** | Pointer to **string** |  | [optional] 
-**Model** | Pointer to **string** |  | [optional] 
-**ModelVersion** | Pointer to **string** |  | [optional] 
-**PoeState** | Pointer to **int32** |  | [optional] 
-**Port** | Pointer to **string** |  | [optional] 
-**PortType** | Pointer to **int32** |  | [optional] 
-**Rx** | Pointer to **int64** |  | [optional] 
-**RxDropPkts** | Pointer to **int64** |  | [optional] 
-**RxErrPkts** | Pointer to **int64** |  | [optional] 
-**RxPkts** | Pointer to **int64** |  | [optional] 
-**RxPower** | Pointer to **float64** |  | [optional] 
-**Speed** | Pointer to **int32** |  | [optional] 
-**Temp** | Pointer to **float64** |  | [optional] 
-**Tx** | Pointer to **int64** |  | [optional] 
-**TxDropPkts** | Pointer to **int64** |  | [optional] 
-**TxErrPkts** | Pointer to **int64** |  | [optional] 
-**TxPkts** | Pointer to **int64** |  | [optional] 
-**TxPower** | Pointer to **float64** |  | [optional] 
-**Type** | Pointer to **string** |  | [optional] 
-**VoipState** | Pointer to **int32** |  | [optional] 
-**Voltage** | Pointer to **float64** |  | [optional] 
+**Current** | Pointer to **float64** | Current, only supported by some devices. | [optional] 
+**DeviceName** | Pointer to **string** | Downlink device name. | [optional] 
+**Display** | Pointer to **bool** | Whether the port name needs to be displayed in the port interface. | [optional] 
+**DownLinkPort** | Pointer to **string** | Downlink device port. | [optional] 
+**Duplex** | Pointer to **int32** | Duplex should be a value as follows: 1: half; 2: full. | [optional] 
+**Ip** | Pointer to **string** | Downlink device ip. | [optional] 
+**Ipv6List** | Pointer to **[]string** | Ipv6 address List. | [optional] 
+**Link** | Pointer to **int32** | Link status should be a value as follows: 0: disconnected; 1: connected. | [optional] 
+**Mac** | Pointer to **string** | Downlink device MAC address. | [optional] 
+**Model** | Pointer to **string** | Downlink device model. | [optional] 
+**ModelVersion** | Pointer to **string** | Downlink device modelVersion. | [optional] 
+**PoeState** | Pointer to **int32** | PoE state, 0: powering, 1: not powering. | [optional] 
+**Port** | Pointer to **string** | Downlink port name. | [optional] 
+**PortType** | Pointer to **int32** | Port Type, 0:ETH, 1:POTS, 2:SFP. | [optional] 
+**Rx** | Pointer to **int64** | Total RX bytes, Unit: Byte. | [optional] 
+**RxDropPkts** | Pointer to **int64** | RX dropped packets. | [optional] 
+**RxErrPkts** | Pointer to **int64** | RX error packets. | [optional] 
+**RxPkts** | Pointer to **int64** | Total RX packets. | [optional] 
+**RxPower** | Pointer to **float64** | Rx Power, only supported by some devices. | [optional] 
+**Speed** | Pointer to **int32** | Downlink port link speed. | [optional] 
+**Temp** | Pointer to **float64** | Temperature, only supported by some devices. | [optional] 
+**Tx** | Pointer to **int64** | Total TX bytes, Unit: Byte. | [optional] 
+**TxDropPkts** | Pointer to **int64** | TX dropped packets. | [optional] 
+**TxErrPkts** | Pointer to **int64** | TX error packets. | [optional] 
+**TxPkts** | Pointer to **int64** | Total TX packets. | [optional] 
+**TxPower** | Pointer to **float64** | Tx power, only supported by some devices. | [optional] 
+**Type** | Pointer to **string** | Downlink device type. | [optional] 
+**VoipState** | Pointer to **int32** | VoIP state, 0: off-hook, 1: on-hook. | [optional] 
+**Voltage** | Pointer to **float64** | Voltage, only supported by some devices. | [optional] 
 
 ## Methods
 
@@ -201,6 +202,31 @@ SetIp sets Ip field to given value.
 `func (o *ApDownLinkStatusVO) HasIp() bool`
 
 HasIp returns a boolean if a field has been set.
+
+### GetIpv6List
+
+`func (o *ApDownLinkStatusVO) GetIpv6List() []string`
+
+GetIpv6List returns the Ipv6List field if non-nil, zero value otherwise.
+
+### GetIpv6ListOk
+
+`func (o *ApDownLinkStatusVO) GetIpv6ListOk() (*[]string, bool)`
+
+GetIpv6ListOk returns a tuple with the Ipv6List field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIpv6List
+
+`func (o *ApDownLinkStatusVO) SetIpv6List(v []string)`
+
+SetIpv6List sets Ipv6List field to given value.
+
+### HasIpv6List
+
+`func (o *ApDownLinkStatusVO) HasIpv6List() bool`
+
+HasIpv6List returns a boolean if a field has been set.
 
 ### GetLink
 

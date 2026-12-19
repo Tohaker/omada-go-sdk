@@ -1,65 +1,69 @@
 # VoIPAPI
 
-All URIs are relative to *https://use1-omada-northbound.tplinkcloud.com*
+All URIs are relative to *http://localhost:8088*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**AddCallForwardingRule1**](VoIPAPI.md#addcallforwardingrule1) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/call-forwarding | Add call forwarding rules
-[**BatchDeleteVoipTelephoneBook**](VoIPAPI.md#batchdeletevoiptelephonebook) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/voip/telephone-book/batch-delete | Batch Delete Contact Person
-[**BatchModifyVoipDeviceSetting**](VoIPAPI.md#batchmodifyvoipdevicesetting) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voip-devices/batch-modify | Batch Modify Voip Device Setting
-[**BindTelephoneNumber**](VoIPAPI.md#bindtelephonenumber) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voip-devices/{deviceMac}/bind-telephone-number | Bind Telephone Number
+[**BatchDeleteCallBlockingProfiles**](VoIPAPI.md#batchdeletecallblockingprofiles) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/call-blocking/batch-delete | Batch delete call blocking profile
+[**BatchDeleteCallForwardingRules**](VoIPAPI.md#batchdeletecallforwardingrules) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/call-forwarding/batch-delete | Batch delete existing call forwarding rules
+[**BatchDeleteDigitMapProfiles**](VoIPAPI.md#batchdeletedigitmapprofiles) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/digit-map/batch-delete | Batch delete digit map profile
+[**BatchDeleteProviderProfiles**](VoIPAPI.md#batchdeleteproviderprofiles) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/provider-profiles/batch-delete | Batch delete provider profile(s)
+[**BatchDeleteVoipMails**](VoIPAPI.md#batchdeletevoipmails) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voice-mail/batch-delete | Batch delete existing voice mails
+[**BatchDeleteVoipTelephoneBookEntries**](VoIPAPI.md#batchdeletevoiptelephonebookentries) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/voip/telephone-book/batch-delete | Batch delete existing contact persons
+[**BatchModifyVoipDeviceSetting**](VoIPAPI.md#batchmodifyvoipdevicesetting) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voip-devices/batch-modify | Batch modify VoIP device setting
+[**BindTelephoneNumber**](VoIPAPI.md#bindtelephonenumber) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voip-devices/{deviceMac}/bind-telephone-number | Bind telephone number
 [**ClearVoipCallLog**](VoIPAPI.md#clearvoipcalllog) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/voip/call-log/delete-all | Delete Voip CallLog Data List
 [**CreateCallBlockingProfile1**](VoIPAPI.md#createcallblockingprofile1) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/call-blocking | Create new call blocking profile
 [**CreateDigitMapProfile**](VoIPAPI.md#createdigitmapprofile) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/digit-map | Create new digit map profile
-[**CreateDigitMapProfileTemplate**](VoIPAPI.md#createdigitmapprofiletemplate) | **Post** /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/voip/digit-map | Create new digit map profile template
 [**CreateProviderProfile1**](VoIPAPI.md#createproviderprofile1) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/provider-profiles | Create new provider profile
-[**CreateVoipTelephoneBook**](VoIPAPI.md#createvoiptelephonebook) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/voip/telephone-book | Create New Contact Person
+[**CreateVoipTelephoneBook**](VoIPAPI.md#createvoiptelephonebook) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/voip/telephone-book | Create new contact Person
 [**DeleteCallBlockingProfile**](VoIPAPI.md#deletecallblockingprofile) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/call-blocking/delete | Delete call blocking profile
 [**DeleteCallForwardingRule1**](VoIPAPI.md#deletecallforwardingrule1) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/call-forwarding | Delete call forwarding rules
 [**DeleteDigitMapProfile**](VoIPAPI.md#deletedigitmapprofile) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/digit-map/delete | Delete digit map profile
-[**DeleteDigitMapProfileTemplate**](VoIPAPI.md#deletedigitmapprofiletemplate) | **Post** /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/voip/digit-map/delete | Delete digit map profile template
 [**DeleteProviderProfiles**](VoIPAPI.md#deleteproviderprofiles) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/provider-profiles/delete | Delete provider profile(s)
-[**DeleteTelephoneNumber**](VoIPAPI.md#deletetelephonenumber) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voip-devices/{deviceMac}/telephone-number/{phoneNumberId} | Delete Telephone Number
+[**DeleteTelephoneNumber**](VoIPAPI.md#deletetelephonenumber) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voip-devices/{deviceMac}/telephone-number/{phoneNumberId} | Delete telephone number
 [**DeleteTelephoneNumber1**](VoIPAPI.md#deletetelephonenumber1) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voice-mail/all | Delete all voice mail
+[**DeleteTelephoneNumberV2**](VoIPAPI.md#deletetelephonenumberv2) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voip-devices/{deviceMac}/telephone-number/{phoneNumberId} | Delete telephone number
+[**DeleteVoipCallLog**](VoIPAPI.md#deletevoipcalllog) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/voip/call-log | Delete all VoIP call logs
 [**DeleteVoipMail**](VoIPAPI.md#deletevoipmail) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voice-mail/batch-delete | Batch delete voice mail
-[**DeleteVoipTelephoneBook**](VoIPAPI.md#deletevoiptelephonebook) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/voip/telephone-book/{contactId} | Delete Contact Person
+[**DeleteVoipTelephoneBook**](VoIPAPI.md#deletevoiptelephonebook) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/voip/telephone-book/{contactId} | Delete contact Person
 [**DownloadTelephoneNumberImportResult**](VoIPAPI.md#downloadtelephonenumberimportresult) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voip-devices/telephone-number/import-result | Download telephone number list import result
 [**DownloadVoiceMail**](VoIPAPI.md#downloadvoicemail) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voice-mail/{voiceId}/download | Get voice mail
 [**ExportTelephoneNumberListToFile**](VoIPAPI.md#exporttelephonenumberlisttofile) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voip-devices/telephone-number/export | Export telephone number list to file
-[**GetAllCallBlockingProfiles**](VoIPAPI.md#getallcallblockingprofiles) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voip-devices/call-blocking | Get All Call Blocking Profiles
-[**GetAllDigitMapProfiles**](VoIPAPI.md#getalldigitmapprofiles) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voip-devices/digit-map | Get All Digit Map Profiles
+[**GetAllCallBlockingProfiles**](VoIPAPI.md#getallcallblockingprofiles) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voip-devices/call-blocking | Get all call blocking profiles
+[**GetAllDigitMapProfiles**](VoIPAPI.md#getalldigitmapprofiles) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voip-devices/digit-map | Get all digit map profiles
 [**GetCallBlockingProfiles1**](VoIPAPI.md#getcallblockingprofiles1) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/call-blocking | Get call blocking profile list
 [**GetCallForwardingRulesGrid**](VoIPAPI.md#getcallforwardingrulesgrid) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/call-forwarding/grid | Get call forwarding rules
 [**GetDigitMapProfiles**](VoIPAPI.md#getdigitmapprofiles) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/digit-map | Get digit map profile list
-[**GetDigitMapProfilesTemplate**](VoIPAPI.md#getdigitmapprofilestemplate) | **Get** /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/voip/digit-map | Get digit map profile list template
 [**GetDndSettings1**](VoIPAPI.md#getdndsettings1) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/dnd/settings | Get DND settings
 [**GetGridProviderProfileList1**](VoIPAPI.md#getgridproviderprofilelist1) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/grid/provider-profiles | Get the grid of provider profile list
-[**GetGridSimplifiedVoipDevices**](VoIPAPI.md#getgridsimplifiedvoipdevices) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voip-devices/simplied-list | Get Grid of Simplified VoIP Devices
-[**GetGridTelephoneNumberRegistrationResults**](VoIPAPI.md#getgridtelephonenumberregistrationresults) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voip-devices/grid/telephone-number | Get Grid of Telephone Number Registration Results
-[**GetTelephoneNumberBatchConfigList**](VoIPAPI.md#gettelephonenumberbatchconfiglist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voip-devices/telephone-number/batch-config-list | Get Telephone Number Config List
-[**GetTelephoneNumberRegistrationResults**](VoIPAPI.md#gettelephonenumberregistrationresults) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voip-devices/{deviceMac}/registration-result | Get Telephone Number Registration Results
+[**GetGridSimplifiedVoipDevices**](VoIPAPI.md#getgridsimplifiedvoipdevices) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voip-devices/simplied-list | Get grid of Simplified VoIP devices
+[**GetGridTelephoneNumberRegistrationResults**](VoIPAPI.md#getgridtelephonenumberregistrationresults) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voip-devices/grid/telephone-number | Get grid of telephone number Registration results
+[**GetTelephoneNumberBatchConfigList**](VoIPAPI.md#gettelephonenumberbatchconfiglist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voip-devices/telephone-number/batch-config-list | Get telephone number config list
+[**GetTelephoneNumberRegistrationResults**](VoIPAPI.md#gettelephonenumberregistrationresults) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voip-devices/{deviceMac}/registration-result | Get telephone number Registration results
 [**GetUsbInfo**](VoIPAPI.md#getusbinfo) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voice-mail/settings/usbInfo | Get USB info
-[**GetVoipCallLog**](VoIPAPI.md#getvoipcalllog) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/voip/call-log | Get Voip CallLog Data List
-[**GetVoipCallLogEnable1**](VoIPAPI.md#getvoipcalllogenable1) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/voip/call-log-enable | Get Voip CallLog Setting
-[**GetVoipDeviceList**](VoIPAPI.md#getvoipdevicelist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voip-devices | Get Voip Device List
-[**GetVoipEmergency1**](VoIPAPI.md#getvoipemergency1) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/voip/emergency-number-settings | Get Voip Emergency Number Info
+[**GetUsbInfoV2**](VoIPAPI.md#getusbinfov2) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voice-mail/settings/usb-info | Get USB info
+[**GetVoipCallLog**](VoIPAPI.md#getvoipcalllog) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/voip/call-log | Get VoIP CallLog data list
+[**GetVoipCallLogEnable1**](VoIPAPI.md#getvoipcalllogenable1) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/voip/call-log-enable | Get VoIP CallLog setting
+[**GetVoipDeviceList**](VoIPAPI.md#getvoipdevicelist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voip-devices | Get VoIP device list
+[**GetVoipEmergency1**](VoIPAPI.md#getvoipemergency1) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/voip/emergency-number-settings | Get VoIP Emergency number info
 [**GetVoipMailGrid**](VoIPAPI.md#getvoipmailgrid) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voice-mail/grid | Get voice mail list
 [**GetVoipMailSettings**](VoIPAPI.md#getvoipmailsettings) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voice-mail/settings | Get voice mail settings
-[**GetVoipTelephoneBook**](VoIPAPI.md#getvoiptelephonebook) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/voip/telephone-book | Get Voip TelephoneBook List
+[**GetVoipTelephoneBook**](VoIPAPI.md#getvoiptelephonebook) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/voip/telephone-book | Get VoIP TelephoneBook list
 [**ImportTelephoneNumberListFromFile**](VoIPAPI.md#importtelephonenumberlistfromfile) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voip-devices/telephone-number/import | Import telephone number list from file
 [**ModifyCallBlockingProfile1**](VoIPAPI.md#modifycallblockingprofile1) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/call-blocking/{profileId} | Modify a call blocking profile
 [**ModifyCallForwardingRule1**](VoIPAPI.md#modifycallforwardingrule1) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/call-forwarding | Modify call forwarding rules
 [**ModifyDigitMapProfile**](VoIPAPI.md#modifydigitmapprofile) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/digit-map/{profileId} | Modify a digit map profile
-[**ModifyDigitMapProfileTemplate**](VoIPAPI.md#modifydigitmapprofiletemplate) | **Patch** /openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/voip/digit-map/{profileId} | Modify a digit map profile template
 [**ModifyDndSettings1**](VoIPAPI.md#modifydndsettings1) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/dnd/settings | Modify DND settings
 [**ModifyProviderProfile1**](VoIPAPI.md#modifyproviderprofile1) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/provider-profiles/{profileId} | Modify a provider profile
-[**ModifyVoipCallLogEnable1**](VoIPAPI.md#modifyvoipcalllogenable1) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/voip/call-log-enable | Modify Voip CallLog Setting
-[**ModifyVoipDeviceOsgSetting**](VoIPAPI.md#modifyvoipdeviceosgsetting) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voip-devices/osg/{deviceMac} | Modify Voip Device OSG Setting
-[**ModifyVoipDeviceSetting**](VoIPAPI.md#modifyvoipdevicesetting) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voip-devices/{deviceMac} | Modify Voip Device AP Setting
-[**ModifyVoipEmergency1**](VoIPAPI.md#modifyvoipemergency1) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/voip/emergency-number-settings | Modify Voip Emergency Number Setting
-[**ModifyVoipTelephoneBook**](VoIPAPI.md#modifyvoiptelephonebook) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/voip/telephone-book/{contactId} | Modify Contact Person
+[**ModifyVoipCallLogEnable1**](VoIPAPI.md#modifyvoipcalllogenable1) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/voip/call-log-enable | Modify VoIP CallLog setting
+[**ModifyVoipDeviceOsgSetting**](VoIPAPI.md#modifyvoipdeviceosgsetting) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voip-devices/osg/{deviceMac} | Modify VoIP device OSG setting
+[**ModifyVoipDeviceSetting**](VoIPAPI.md#modifyvoipdevicesetting) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voip-devices/{deviceMac} | Modify VoIP device AP setting
+[**ModifyVoipEmergency1**](VoIPAPI.md#modifyvoipemergency1) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/voip/emergency-number-settings | Modify VoIP Emergency number setting
+[**ModifyVoipTelephoneBook**](VoIPAPI.md#modifyvoiptelephonebook) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/voip/telephone-book/{contactId} | Modify contact Person
 [**SetVoipMailSettings**](VoIPAPI.md#setvoipmailsettings) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voice-mail/settings | Edit voice mail settings
-[**UpdateTelephoneNumberList**](VoIPAPI.md#updatetelephonenumberlist) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voip-devices/telephone-number/batch-config-list | Update Telephone Number List
+[**UpdateTelephoneNumberList**](VoIPAPI.md#updatetelephonenumberlist) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/setting/voip/voip-devices/telephone-number/batch-config-list | Update telephone number list
 
 
 
@@ -138,11 +142,386 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## BatchDeleteVoipTelephoneBook
+## BatchDeleteCallBlockingProfiles
 
-> OperationResponseWithoutResult BatchDeleteVoipTelephoneBook(ctx, omadacId, siteId).VoipTelephoneBookBatchSetting(voipTelephoneBookBatchSetting).Execute()
+> OperationResponseListProfilesBindedDeviceInfo BatchDeleteCallBlockingProfiles(ctx, omadacId, siteId).DeleteCallBlockingProfileEntity(deleteCallBlockingProfileEntity).Execute()
 
-Batch Delete Contact Person
+Batch delete call blocking profile
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	deleteCallBlockingProfileEntity := *openapiclient.NewDeleteCallBlockingProfileEntity("ProfileId_example", false) // DeleteCallBlockingProfileEntity | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.VoIPAPI.BatchDeleteCallBlockingProfiles(context.Background(), omadacId, siteId).DeleteCallBlockingProfileEntity(deleteCallBlockingProfileEntity).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `VoIPAPI.BatchDeleteCallBlockingProfiles``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `BatchDeleteCallBlockingProfiles`: OperationResponseListProfilesBindedDeviceInfo
+	fmt.Fprintf(os.Stdout, "Response from `VoIPAPI.BatchDeleteCallBlockingProfiles`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiBatchDeleteCallBlockingProfilesRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **deleteCallBlockingProfileEntity** | [**DeleteCallBlockingProfileEntity**](DeleteCallBlockingProfileEntity.md) |  | 
+
+### Return type
+
+[**OperationResponseListProfilesBindedDeviceInfo**](OperationResponseListProfilesBindedDeviceInfo.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## BatchDeleteCallForwardingRules
+
+> OperationResponseVoid BatchDeleteCallForwardingRules(ctx, omadacId, siteId).DeleteCallForwardingRules(deleteCallForwardingRules).Execute()
+
+Batch delete existing call forwarding rules
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	deleteCallForwardingRules := *openapiclient.NewDeleteCallForwardingRules() // DeleteCallForwardingRules | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.VoIPAPI.BatchDeleteCallForwardingRules(context.Background(), omadacId, siteId).DeleteCallForwardingRules(deleteCallForwardingRules).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `VoIPAPI.BatchDeleteCallForwardingRules``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `BatchDeleteCallForwardingRules`: OperationResponseVoid
+	fmt.Fprintf(os.Stdout, "Response from `VoIPAPI.BatchDeleteCallForwardingRules`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiBatchDeleteCallForwardingRulesRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **deleteCallForwardingRules** | [**DeleteCallForwardingRules**](DeleteCallForwardingRules.md) |  | 
+
+### Return type
+
+[**OperationResponseVoid**](OperationResponseVoid.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## BatchDeleteDigitMapProfiles
+
+> OperationResponseListProfilesBindedDeviceInfo BatchDeleteDigitMapProfiles(ctx, omadacId, siteId).DeleteDigitMapProfileEntity(deleteDigitMapProfileEntity).Execute()
+
+Batch delete digit map profile
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	deleteDigitMapProfileEntity := *openapiclient.NewDeleteDigitMapProfileEntity("ProfileId_example", false) // DeleteDigitMapProfileEntity | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.VoIPAPI.BatchDeleteDigitMapProfiles(context.Background(), omadacId, siteId).DeleteDigitMapProfileEntity(deleteDigitMapProfileEntity).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `VoIPAPI.BatchDeleteDigitMapProfiles``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `BatchDeleteDigitMapProfiles`: OperationResponseListProfilesBindedDeviceInfo
+	fmt.Fprintf(os.Stdout, "Response from `VoIPAPI.BatchDeleteDigitMapProfiles`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiBatchDeleteDigitMapProfilesRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **deleteDigitMapProfileEntity** | [**DeleteDigitMapProfileEntity**](DeleteDigitMapProfileEntity.md) |  | 
+
+### Return type
+
+[**OperationResponseListProfilesBindedDeviceInfo**](OperationResponseListProfilesBindedDeviceInfo.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## BatchDeleteProviderProfiles
+
+> OperationResponseListProfilesBindedDeviceInfo BatchDeleteProviderProfiles(ctx, omadacId, siteId).ConfirmBindedDevicesEntity(confirmBindedDevicesEntity).Execute()
+
+Batch delete provider profile(s)
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	confirmBindedDevicesEntity := *openapiclient.NewConfirmBindedDevicesEntity([]string{"ProfileIds_example"}, false) // ConfirmBindedDevicesEntity | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.VoIPAPI.BatchDeleteProviderProfiles(context.Background(), omadacId, siteId).ConfirmBindedDevicesEntity(confirmBindedDevicesEntity).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `VoIPAPI.BatchDeleteProviderProfiles``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `BatchDeleteProviderProfiles`: OperationResponseListProfilesBindedDeviceInfo
+	fmt.Fprintf(os.Stdout, "Response from `VoIPAPI.BatchDeleteProviderProfiles`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiBatchDeleteProviderProfilesRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **confirmBindedDevicesEntity** | [**ConfirmBindedDevicesEntity**](ConfirmBindedDevicesEntity.md) |  | 
+
+### Return type
+
+[**OperationResponseListProfilesBindedDeviceInfo**](OperationResponseListProfilesBindedDeviceInfo.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## BatchDeleteVoipMails
+
+> OperationResponseWithoutResult BatchDeleteVoipMails(ctx, omadacId, siteId).VoiceMailBatchDelete(voiceMailBatchDelete).Execute()
+
+Batch delete existing voice mails
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	voiceMailBatchDelete := *openapiclient.NewVoiceMailBatchDelete([]string{"VoiceMailList_example"}) // VoiceMailBatchDelete | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.VoIPAPI.BatchDeleteVoipMails(context.Background(), omadacId, siteId).VoiceMailBatchDelete(voiceMailBatchDelete).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `VoIPAPI.BatchDeleteVoipMails``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `BatchDeleteVoipMails`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `VoIPAPI.BatchDeleteVoipMails`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiBatchDeleteVoipMailsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **voiceMailBatchDelete** | [**VoiceMailBatchDelete**](VoiceMailBatchDelete.md) |  | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## BatchDeleteVoipTelephoneBookEntries
+
+> OperationResponseWithoutResult BatchDeleteVoipTelephoneBookEntries(ctx, omadacId, siteId).VoipTelephoneBookBatchSetting(voipTelephoneBookBatchSetting).Execute()
+
+Batch delete existing contact persons
 
 
 
@@ -165,13 +544,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VoIPAPI.BatchDeleteVoipTelephoneBook(context.Background(), omadacId, siteId).VoipTelephoneBookBatchSetting(voipTelephoneBookBatchSetting).Execute()
+	resp, r, err := apiClient.VoIPAPI.BatchDeleteVoipTelephoneBookEntries(context.Background(), omadacId, siteId).VoipTelephoneBookBatchSetting(voipTelephoneBookBatchSetting).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `VoIPAPI.BatchDeleteVoipTelephoneBook``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `VoIPAPI.BatchDeleteVoipTelephoneBookEntries``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `BatchDeleteVoipTelephoneBook`: OperationResponseWithoutResult
-	fmt.Fprintf(os.Stdout, "Response from `VoIPAPI.BatchDeleteVoipTelephoneBook`: %v\n", resp)
+	// response from `BatchDeleteVoipTelephoneBookEntries`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `VoIPAPI.BatchDeleteVoipTelephoneBookEntries`: %v\n", resp)
 }
 ```
 
@@ -186,7 +565,7 @@ Name | Type | Description  | Notes
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiBatchDeleteVoipTelephoneBookRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiBatchDeleteVoipTelephoneBookEntriesRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
@@ -217,7 +596,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseListProfilesBindedDeviceInfo BatchModifyVoipDeviceSetting(ctx, omadacId, siteId).BatchModifyVoipDeviceSettingEntity(batchModifyVoipDeviceSettingEntity).Execute()
 
-Batch Modify Voip Device Setting
+Batch modify VoIP device setting
 
 
 
@@ -292,7 +671,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult BindTelephoneNumber(ctx, omadacId, siteId, deviceMac).BindNumberList(bindNumberList).Execute()
 
-Bind Telephone Number
+Bind telephone number
 
 
 
@@ -589,81 +968,6 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## CreateDigitMapProfileTemplate
-
-> OperationResponseWithoutResult CreateDigitMapProfileTemplate(ctx, omadacId, siteTemplateId).CreateDigitMapProfileEntity(createDigitMapProfileEntity).Execute()
-
-Create new digit map profile template
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
-)
-
-func main() {
-	omadacId := "omadacId_example" // string | Omada ID
-	siteTemplateId := "siteTemplateId_example" // string | Site ID
-	createDigitMapProfileEntity := *openapiclient.NewCreateDigitMapProfileEntity("DigitMap_example", "ProfileName_example") // CreateDigitMapProfileEntity | 
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VoIPAPI.CreateDigitMapProfileTemplate(context.Background(), omadacId, siteTemplateId).CreateDigitMapProfileEntity(createDigitMapProfileEntity).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `VoIPAPI.CreateDigitMapProfileTemplate``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `CreateDigitMapProfileTemplate`: OperationResponseWithoutResult
-	fmt.Fprintf(os.Stdout, "Response from `VoIPAPI.CreateDigitMapProfileTemplate`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**omadacId** | **string** | Omada ID | 
-**siteTemplateId** | **string** | Site ID | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiCreateDigitMapProfileTemplateRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
-
- **createDigitMapProfileEntity** | [**CreateDigitMapProfileEntity**](CreateDigitMapProfileEntity.md) |  | 
-
-### Return type
-
-[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
-
-### Authorization
-
-[AccessToken](../README.md#accesstoken)
-
-### HTTP request headers
-
-- **Content-Type**: application/json
-- **Accept**: */*
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
 ## CreateProviderProfile1
 
 > OperationResponseWithoutResult CreateProviderProfile1(ctx, omadacId, siteId).CreateProviderProfileEntity(createProviderProfileEntity).Execute()
@@ -743,7 +1047,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult CreateVoipTelephoneBook(ctx, omadacId, siteId).VoipContactPersonSettings(voipContactPersonSettings).Execute()
 
-Create New Contact Person
+Create new contact Person
 
 
 
@@ -1039,81 +1343,6 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## DeleteDigitMapProfileTemplate
-
-> OperationResponseListProfilesBindedDeviceInfo DeleteDigitMapProfileTemplate(ctx, omadacId, siteTemplateId).DeleteDigitMapProfileEntity(deleteDigitMapProfileEntity).Execute()
-
-Delete digit map profile template
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
-)
-
-func main() {
-	omadacId := "omadacId_example" // string | Omada ID
-	siteTemplateId := "siteTemplateId_example" // string | Site ID
-	deleteDigitMapProfileEntity := *openapiclient.NewDeleteDigitMapProfileEntity("ProfileId_example", false) // DeleteDigitMapProfileEntity | 
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VoIPAPI.DeleteDigitMapProfileTemplate(context.Background(), omadacId, siteTemplateId).DeleteDigitMapProfileEntity(deleteDigitMapProfileEntity).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `VoIPAPI.DeleteDigitMapProfileTemplate``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `DeleteDigitMapProfileTemplate`: OperationResponseListProfilesBindedDeviceInfo
-	fmt.Fprintf(os.Stdout, "Response from `VoIPAPI.DeleteDigitMapProfileTemplate`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**omadacId** | **string** | Omada ID | 
-**siteTemplateId** | **string** | Site ID | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiDeleteDigitMapProfileTemplateRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
-
- **deleteDigitMapProfileEntity** | [**DeleteDigitMapProfileEntity**](DeleteDigitMapProfileEntity.md) |  | 
-
-### Return type
-
-[**OperationResponseListProfilesBindedDeviceInfo**](OperationResponseListProfilesBindedDeviceInfo.md)
-
-### Authorization
-
-[AccessToken](../README.md#accesstoken)
-
-### HTTP request headers
-
-- **Content-Type**: application/json
-- **Accept**: */*
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
 ## DeleteProviderProfiles
 
 > OperationResponseListProfilesBindedDeviceInfo DeleteProviderProfiles(ctx, omadacId, siteId).ConfirmBindedDevicesEntity(confirmBindedDevicesEntity).Execute()
@@ -1193,7 +1422,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult DeleteTelephoneNumber(ctx, omadacId, siteId, deviceMac, phoneNumberId).DeleteTelephoneNumber(deleteTelephoneNumber).Execute()
 
-Delete Telephone Number
+Delete telephone number
 
 
 
@@ -1343,6 +1572,160 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## DeleteTelephoneNumberV2
+
+> OperationResponseWithoutResult DeleteTelephoneNumberV2(ctx, omadacId, siteId, deviceMac, phoneNumberId).ForceDelete(forceDelete).Execute()
+
+Delete telephone number
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	deviceMac := "deviceMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
+	phoneNumberId := "phoneNumberId_example" // string | phone Number ID
+	forceDelete := true // bool | Force delete the telephone number and its dependent configurations when true. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.VoIPAPI.DeleteTelephoneNumberV2(context.Background(), omadacId, siteId, deviceMac, phoneNumberId).ForceDelete(forceDelete).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `VoIPAPI.DeleteTelephoneNumberV2``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `DeleteTelephoneNumberV2`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `VoIPAPI.DeleteTelephoneNumberV2`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**deviceMac** | **string** | Device MAC address, like AA-BB-CC-DD-EE-FF | 
+**phoneNumberId** | **string** | phone Number ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiDeleteTelephoneNumberV2Request struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+
+ **forceDelete** | **bool** | Force delete the telephone number and its dependent configurations when true. | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## DeleteVoipCallLog
+
+> OperationResponseWithoutResult DeleteVoipCallLog(ctx, omadacId, siteId).Execute()
+
+Delete all VoIP call logs
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.VoIPAPI.DeleteVoipCallLog(context.Background(), omadacId, siteId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `VoIPAPI.DeleteVoipCallLog``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `DeleteVoipCallLog`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `VoIPAPI.DeleteVoipCallLog`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiDeleteVoipCallLogRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## DeleteVoipMail
 
 > OperationResponseWithoutResult DeleteVoipMail(ctx, omadacId, siteId).VoiceMailBatchDelete(voiceMailBatchDelete).Execute()
@@ -1422,7 +1805,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult DeleteVoipTelephoneBook(ctx, omadacId, siteId, contactId).VoipDeleteTelephoneBook(voipDeleteTelephoneBook).Execute()
 
-Delete Contact Person
+Delete contact Person
 
 
 
@@ -1441,7 +1824,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	contactId := "contactId_example" // string | Voip Contact Person ID
+	contactId := "contactId_example" // string | VoIP Contact Person ID
 	voipDeleteTelephoneBook := *openapiclient.NewVoipDeleteTelephoneBook(false) // VoipDeleteTelephoneBook | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -1464,7 +1847,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**contactId** | **string** | Voip Contact Person ID | 
+**contactId** | **string** | VoIP Contact Person ID | 
 
 ### Other Parameters
 
@@ -1722,7 +2105,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseListSimplifiedCallBlockingProfile GetAllCallBlockingProfiles(ctx, omadacId, siteId).Execute()
 
-Get All Call Blocking Profiles
+Get all call blocking profiles
 
 
 
@@ -1795,7 +2178,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseListSimplifiedDigitMapProfile GetAllDigitMapProfiles(ctx, omadacId, siteId).Execute()
 
-Get All Digit Map Profiles
+Get all digit map profiles
 
 
 
@@ -1960,8 +2343,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 10)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1993,8 +2376,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 10]
 
 ### Return type
 
@@ -2062,79 +2445,6 @@ Name | Type | Description  | Notes
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiGetDigitMapProfilesRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
-
-
-### Return type
-
-[**OperationResponseListDigitMapProfileInfo**](OperationResponseListDigitMapProfileInfo.md)
-
-### Authorization
-
-[AccessToken](../README.md#accesstoken)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: */*
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## GetDigitMapProfilesTemplate
-
-> OperationResponseListDigitMapProfileInfo GetDigitMapProfilesTemplate(ctx, omadacId, siteTemplateId).Execute()
-
-Get digit map profile list template
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
-)
-
-func main() {
-	omadacId := "omadacId_example" // string | Omada ID
-	siteTemplateId := "siteTemplateId_example" // string | Site ID
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VoIPAPI.GetDigitMapProfilesTemplate(context.Background(), omadacId, siteTemplateId).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `VoIPAPI.GetDigitMapProfilesTemplate``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `GetDigitMapProfilesTemplate`: OperationResponseListDigitMapProfileInfo
-	fmt.Fprintf(os.Stdout, "Response from `VoIPAPI.GetDigitMapProfilesTemplate`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**omadacId** | **string** | Omada ID | 
-**siteTemplateId** | **string** | Site ID | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiGetDigitMapProfilesTemplateRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
@@ -2256,8 +2566,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 10)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -2289,8 +2599,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 10]
 
 ### Return type
 
@@ -2314,7 +2624,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseGridVOSimplifiedVoipDeviceOpenApiVO GetGridSimplifiedVoipDevices(ctx, omadacId, siteId).Page(page).PageSize(pageSize).Execute()
 
-Get Grid of Simplified VoIP Devices
+Get grid of Simplified VoIP devices
 
 
 
@@ -2331,10 +2641,10 @@ import (
 )
 
 func main() {
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 10)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -2364,10 +2674,10 @@ Other parameters are passed through a pointer to a apiGetGridSimplifiedVoipDevic
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
 
 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 10]
 
 ### Return type
 
@@ -2391,7 +2701,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseGridVODeviceTelephoneNumber GetGridTelephoneNumberRegistrationResults(ctx, omadacId, siteId).Page(page).PageSize(pageSize).Execute()
 
-Get Grid of Telephone Number Registration Results
+Get grid of telephone number Registration results
 
 
 
@@ -2408,10 +2718,10 @@ import (
 )
 
 func main() {
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 10)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -2441,10 +2751,10 @@ Other parameters are passed through a pointer to a apiGetGridTelephoneNumberRegi
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
 
 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 10]
 
 ### Return type
 
@@ -2468,7 +2778,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseTelephoneNumberWithStatusGridVOTelephoneNumberWithStatusOpenApiVO GetTelephoneNumberBatchConfigList(ctx, omadacId, siteId).Page(page).PageSize(pageSize).Execute()
 
-Get Telephone Number Config List
+Get telephone number config list
 
 
 
@@ -2485,10 +2795,10 @@ import (
 )
 
 func main() {
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 10)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -2518,10 +2828,10 @@ Other parameters are passed through a pointer to a apiGetTelephoneNumberBatchCon
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
 
 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 10]
 
 ### Return type
 
@@ -2545,7 +2855,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseNumberRegistrationResult GetTelephoneNumberRegistrationResults(ctx, omadacId, siteId, deviceMac).Execute()
 
-Get Telephone Number Registration Results
+Get telephone number Registration results
 
 
 
@@ -2690,11 +3000,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetVoipCallLog
+## GetUsbInfoV2
 
-> OperationResponseCallLogGridVOVoipCallLog GetVoipCallLog(ctx, omadacId, siteId).Page(page).PageSize(pageSize).SortsDateTime(sortsDateTime).FiltersStatus(filtersStatus).SearchKey(searchKey).Execute()
+> OperationResponseUsbInfoListResponse GetUsbInfoV2(ctx, omadacId, siteId).Execute()
 
-Get Voip CallLog Data List
+Get USB info
 
 
 
@@ -2711,12 +3021,85 @@ import (
 )
 
 func main() {
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.VoIPAPI.GetUsbInfoV2(context.Background(), omadacId, siteId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `VoIPAPI.GetUsbInfoV2``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetUsbInfoV2`: OperationResponseUsbInfoListResponse
+	fmt.Fprintf(os.Stdout, "Response from `VoIPAPI.GetUsbInfoV2`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetUsbInfoV2Request struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+### Return type
+
+[**OperationResponseUsbInfoListResponse**](OperationResponseUsbInfoListResponse.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetVoipCallLog
+
+> OperationResponseCallLogGridVOVoipCallLog GetVoipCallLog(ctx, omadacId, siteId).Page(page).PageSize(pageSize).SortsDateTime(sortsDateTime).FiltersStatus(filtersStatus).SearchKey(searchKey).Execute()
+
+Get VoIP CallLog data list
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 10)
 	sortsDateTime := "sortsDateTime_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
-	filtersStatus := "filtersStatus_example" // string | Filter query parameters, support field status: 0: incoming, 1: outgoing, 3: transfer, 4: miss，5: rejected (optional)
+	filtersStatus := "filtersStatus_example" // string | Filter query parameters, support field status: 0: incoming, 1: outgoing, 3: transfer, 4: missed, 5: rejected. (optional)
 	searchKey := "searchKey_example" // string | Fuzzy query parameters, support field deviceNumber/telephonyDevice (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -2747,12 +3130,12 @@ Other parameters are passed through a pointer to a apiGetVoipCallLogRequest stru
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
 
 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 10]
  **sortsDateTime** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
- **filtersStatus** | **string** | Filter query parameters, support field status: 0: incoming, 1: outgoing, 3: transfer, 4: miss，5: rejected | 
+ **filtersStatus** | **string** | Filter query parameters, support field status: 0: incoming, 1: outgoing, 3: transfer, 4: missed, 5: rejected. | 
  **searchKey** | **string** | Fuzzy query parameters, support field deviceNumber/telephonyDevice | 
 
 ### Return type
@@ -2777,7 +3160,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseVoipCallLogEnableSetting GetVoipCallLogEnable1(ctx, omadacId, siteId).Execute()
 
-Get Voip CallLog Setting
+Get VoIP CallLog setting
 
 
 
@@ -2850,7 +3233,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseGridVOVoipDevice GetVoipDeviceList(ctx, omadacId, siteId).Page(page).PageSize(pageSize).Execute()
 
-Get Voip Device List
+Get VoIP device list
 
 
 
@@ -2867,10 +3250,10 @@ import (
 )
 
 func main() {
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 10)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -2900,10 +3283,10 @@ Other parameters are passed through a pointer to a apiGetVoipDeviceListRequest s
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
 
 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 10]
 
 ### Return type
 
@@ -2927,7 +3310,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseVoipEmergencyNumberSetting GetVoipEmergency1(ctx, omadacId, siteId).Execute()
 
-Get Voip Emergency Number Info
+Get VoIP Emergency number info
 
 
 
@@ -2998,7 +3381,7 @@ Name | Type | Description  | Notes
 
 ## GetVoipMailGrid
 
-> OperationResponseGridVOVoiceMail GetVoipMailGrid(ctx, omadacId, siteId).Page(page).PageSize(pageSize).Execute()
+> OperationResponseGridVOVoiceMail GetVoipMailGrid(ctx, omadacId, siteId).Page(page).Execute()
 
 Get voice mail list
 
@@ -3017,14 +3400,13 @@ import (
 )
 
 func main() {
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VoIPAPI.GetVoipMailGrid(context.Background(), omadacId, siteId).Page(page).PageSize(pageSize).Execute()
+	resp, r, err := apiClient.VoIPAPI.GetVoipMailGrid(context.Background(), omadacId, siteId).Page(page).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `VoIPAPI.GetVoipMailGrid``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -3050,10 +3432,9 @@ Other parameters are passed through a pointer to a apiGetVoipMailGridRequest str
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
 
 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
 
 ### Return type
 
@@ -3150,7 +3531,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseGridVOVoipTelephoneBookSetting GetVoipTelephoneBook(ctx, omadacId, siteId).Page(page).PageSize(pageSize).Execute()
 
-Get Voip TelephoneBook List
+Get VoIP TelephoneBook list
 
 
 
@@ -3167,10 +3548,10 @@ import (
 )
 
 func main() {
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 10)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -3200,10 +3581,10 @@ Other parameters are passed through a pointer to a apiGetVoipTelephoneBookReques
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
 
 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 10]
 
 ### Return type
 
@@ -3225,7 +3606,7 @@ Name | Type | Description  | Notes
 
 ## ImportTelephoneNumberListFromFile
 
-> OperationResponseWithoutResult ImportTelephoneNumberListFromFile(ctx, omadacId, siteId).UploadSSLKeyRequest(uploadSSLKeyRequest).Execute()
+> OperationResponseWithoutResult ImportTelephoneNumberListFromFile(ctx, omadacId, siteId).ImportTelephoneNumberListFromFileRequest(importTelephoneNumberListFromFileRequest).Execute()
 
 Import telephone number list from file
 
@@ -3246,11 +3627,11 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	uploadSSLKeyRequest := *openapiclient.NewUploadSSLKeyRequest("TODO") // UploadSSLKeyRequest |  (optional)
+	importTelephoneNumberListFromFileRequest := *openapiclient.NewImportTelephoneNumberListFromFileRequest("TODO") // ImportTelephoneNumberListFromFileRequest |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VoIPAPI.ImportTelephoneNumberListFromFile(context.Background(), omadacId, siteId).UploadSSLKeyRequest(uploadSSLKeyRequest).Execute()
+	resp, r, err := apiClient.VoIPAPI.ImportTelephoneNumberListFromFile(context.Background(), omadacId, siteId).ImportTelephoneNumberListFromFileRequest(importTelephoneNumberListFromFileRequest).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `VoIPAPI.ImportTelephoneNumberListFromFile``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -3278,7 +3659,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **uploadSSLKeyRequest** | [**UploadSSLKeyRequest**](UploadSSLKeyRequest.md) |  | 
+ **importTelephoneNumberListFromFileRequest** | [**ImportTelephoneNumberListFromFileRequest**](ImportTelephoneNumberListFromFileRequest.md) |  | 
 
 ### Return type
 
@@ -3321,7 +3702,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	profileId := "profileId_example" // string | Profile ID
+	profileId := "profileId_example" // string | Call blocking profile ID
 	modifyCallBlockingProfileEntity := *openapiclient.NewModifyCallBlockingProfileEntity() // ModifyCallBlockingProfileEntity | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -3344,7 +3725,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**profileId** | **string** | Profile ID | 
+**profileId** | **string** | Call blocking profile ID | 
 
 ### Other Parameters
 
@@ -3474,7 +3855,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	profileId := "profileId_example" // string | Profile ID. Default digit map profile cannot be modified.
+	profileId := "profileId_example" // string | Digit map profile ID
 	modifyDigitMapProfileEntity := *openapiclient.NewModifyDigitMapProfileEntity() // ModifyDigitMapProfileEntity | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -3497,89 +3878,11 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**profileId** | **string** | Profile ID. Default digit map profile cannot be modified. | 
+**profileId** | **string** | Digit map profile ID | 
 
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiModifyDigitMapProfileRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
-
-
- **modifyDigitMapProfileEntity** | [**ModifyDigitMapProfileEntity**](ModifyDigitMapProfileEntity.md) |  | 
-
-### Return type
-
-[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
-
-### Authorization
-
-[AccessToken](../README.md#accesstoken)
-
-### HTTP request headers
-
-- **Content-Type**: application/json
-- **Accept**: */*
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## ModifyDigitMapProfileTemplate
-
-> OperationResponseWithoutResult ModifyDigitMapProfileTemplate(ctx, omadacId, siteTemplateId, profileId).ModifyDigitMapProfileEntity(modifyDigitMapProfileEntity).Execute()
-
-Modify a digit map profile template
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
-)
-
-func main() {
-	omadacId := "omadacId_example" // string | Omada ID
-	siteTemplateId := "siteTemplateId_example" // string | Site ID
-	profileId := "profileId_example" // string | Profile ID. Default digit map profile cannot be modified.
-	modifyDigitMapProfileEntity := *openapiclient.NewModifyDigitMapProfileEntity() // ModifyDigitMapProfileEntity | 
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VoIPAPI.ModifyDigitMapProfileTemplate(context.Background(), omadacId, siteTemplateId, profileId).ModifyDigitMapProfileEntity(modifyDigitMapProfileEntity).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `VoIPAPI.ModifyDigitMapProfileTemplate``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `ModifyDigitMapProfileTemplate`: OperationResponseWithoutResult
-	fmt.Fprintf(os.Stdout, "Response from `VoIPAPI.ModifyDigitMapProfileTemplate`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**omadacId** | **string** | Omada ID | 
-**siteTemplateId** | **string** | Site ID | 
-**profileId** | **string** | Profile ID. Default digit map profile cannot be modified. | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiModifyDigitMapProfileTemplateRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
@@ -3705,7 +4008,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	profileId := "profileId_example" // string | Profile ID
+	profileId := "profileId_example" // string | Provider profile ID
 	modifyProviderProfileEntity := *openapiclient.NewModifyProviderProfileEntity() // ModifyProviderProfileEntity | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -3728,7 +4031,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**profileId** | **string** | Profile ID | 
+**profileId** | **string** | Provider profile ID | 
 
 ### Other Parameters
 
@@ -3764,7 +4067,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult ModifyVoipCallLogEnable1(ctx, omadacId, siteId).VoipCallLogEnableSetting(voipCallLogEnableSetting).Execute()
 
-Modify Voip CallLog Setting
+Modify VoIP CallLog setting
 
 
 
@@ -3839,7 +4142,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseModifyConfirmResultOpenApiVO ModifyVoipDeviceOsgSetting(ctx, omadacId, siteId, deviceMac).ModifyVoipDeviceOsgSettingEntity(modifyVoipDeviceOsgSettingEntity).Execute()
 
-Modify Voip Device OSG Setting
+Modify VoIP device OSG setting
 
 
 
@@ -3917,7 +4220,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseModifyConfirmResultOpenApiVO ModifyVoipDeviceSetting(ctx, omadacId, siteId, deviceMac).ModifyVoipDeviceApSettingEntity(modifyVoipDeviceApSettingEntity).Execute()
 
-Modify Voip Device AP Setting
+Modify VoIP device AP setting
 
 
 
@@ -3995,7 +4298,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult ModifyVoipEmergency1(ctx, omadacId, siteId).VoipEmergencyNumberSetting(voipEmergencyNumberSetting).Execute()
 
-Modify Voip Emergency Number Setting
+Modify VoIP Emergency number setting
 
 
 
@@ -4070,7 +4373,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult ModifyVoipTelephoneBook(ctx, omadacId, siteId, contactId).VoipContactPersonSettings(voipContactPersonSettings).Execute()
 
-Modify Contact Person
+Modify contact Person
 
 
 
@@ -4089,7 +4392,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	contactId := "contactId_example" // string | Voip Contact Person ID
+	contactId := "contactId_example" // string | VoIP Contact Person ID
 	voipContactPersonSettings := *openapiclient.NewVoipContactPersonSettings() // VoipContactPersonSettings | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -4112,7 +4415,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**contactId** | **string** | Voip Contact Person ID | 
+**contactId** | **string** | VoIP Contact Person ID | 
 
 ### Other Parameters
 
@@ -4223,7 +4526,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult UpdateTelephoneNumberList(ctx, omadacId, siteId).TelephoneNumberListUpdateOpenApiVO(telephoneNumberListUpdateOpenApiVO).Execute()
 
-Update Telephone Number List
+Update telephone number list
 
 
 

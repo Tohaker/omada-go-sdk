@@ -4,14 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**GlobalSsid** | Pointer to **string** |  | [optional] 
-**NewSsidName** | Pointer to **string** |  | [optional] 
-**NewVlanId** | Pointer to **string** |  | [optional] 
-**OldSsidName** | Pointer to **string** |  | [optional] 
-**OldVlanId** | Pointer to **string** |  | [optional] 
-**PasswordModified** | Pointer to **bool** |  | [optional] 
-**SsidNameModified** | Pointer to **bool** |  | [optional] 
-**VlanIdModified** | Pointer to **bool** |  | [optional] 
+**GlobalSsid** | Pointer to **string** | Global SSID. | [optional] 
+**NewSsidName** | Pointer to **string** | SSID name after modification. | [optional] 
+**NewVlanId** | Pointer to **string** | VLAN ID after modification. | [optional] 
+**OldSsidName** | Pointer to **string** | SSID name before modification. | [optional] 
+**OldVlanId** | Pointer to **string** | VLAN ID before modification. | [optional] 
+**PasswordModified** | Pointer to **bool** | Whether the password was modified. | [optional] 
+**SsidNameModified** | Pointer to **bool** | Whether the SSID name was modified. | [optional] 
+**VlanIdModified** | Pointer to **bool** | Whether the VLAN ID was modified. | [optional] 
 
 ## Methods
 

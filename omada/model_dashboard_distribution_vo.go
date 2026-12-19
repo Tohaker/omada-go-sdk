@@ -19,7 +19,9 @@ var _ MappedNullable = &DashboardDistributionVO{}
 
 // DashboardDistributionVO struct for DashboardDistributionVO
 type DashboardDistributionVO struct {
+	// EAP client distribution statistics.
 	EapDistribution *EapDistributionVO `json:"eapDistribution,omitempty"`
+	// Switch client distribution statistics.
 	SwitchDistribution *SwitchDistributionVO `json:"switchDistribution,omitempty"`
 }
 

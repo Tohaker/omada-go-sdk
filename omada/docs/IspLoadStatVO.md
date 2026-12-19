@@ -5,8 +5,12 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **DownTraffic** | Pointer to **int64** | Downstream traffic | [optional] 
+**Jitter** | Pointer to **int32** | WAN jitter | [optional] 
 **Latency** | Pointer to **int32** | WAN latency, when mode is WAN and device is connected, Unit: ms | [optional] 
+**PktLossRate** | Pointer to **float64** | WAN packet loss rate | [optional] 
+**PortLossPackages** | Pointer to **int64** | Number of lost packets | [optional] 
 **Time** | Pointer to **int64** | Timestamp, in seconds, such as 1682000000 | [optional] 
+**TotalPackages** | Pointer to **int64** | Total number of packets | [optional] 
 **TotalRate** | Pointer to **int64** | WAN port rate (rxR+txR) | [optional] 
 **TotalTraffic** | Pointer to **int64** | Upstream and downstream traffic | [optional] 
 **UpTraffic** | Pointer to **int64** | Upstream traffic | [optional] 
@@ -55,6 +59,31 @@ SetDownTraffic sets DownTraffic field to given value.
 
 HasDownTraffic returns a boolean if a field has been set.
 
+### GetJitter
+
+`func (o *IspLoadStatVO) GetJitter() int32`
+
+GetJitter returns the Jitter field if non-nil, zero value otherwise.
+
+### GetJitterOk
+
+`func (o *IspLoadStatVO) GetJitterOk() (*int32, bool)`
+
+GetJitterOk returns a tuple with the Jitter field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetJitter
+
+`func (o *IspLoadStatVO) SetJitter(v int32)`
+
+SetJitter sets Jitter field to given value.
+
+### HasJitter
+
+`func (o *IspLoadStatVO) HasJitter() bool`
+
+HasJitter returns a boolean if a field has been set.
+
 ### GetLatency
 
 `func (o *IspLoadStatVO) GetLatency() int32`
@@ -80,6 +109,56 @@ SetLatency sets Latency field to given value.
 
 HasLatency returns a boolean if a field has been set.
 
+### GetPktLossRate
+
+`func (o *IspLoadStatVO) GetPktLossRate() float64`
+
+GetPktLossRate returns the PktLossRate field if non-nil, zero value otherwise.
+
+### GetPktLossRateOk
+
+`func (o *IspLoadStatVO) GetPktLossRateOk() (*float64, bool)`
+
+GetPktLossRateOk returns a tuple with the PktLossRate field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPktLossRate
+
+`func (o *IspLoadStatVO) SetPktLossRate(v float64)`
+
+SetPktLossRate sets PktLossRate field to given value.
+
+### HasPktLossRate
+
+`func (o *IspLoadStatVO) HasPktLossRate() bool`
+
+HasPktLossRate returns a boolean if a field has been set.
+
+### GetPortLossPackages
+
+`func (o *IspLoadStatVO) GetPortLossPackages() int64`
+
+GetPortLossPackages returns the PortLossPackages field if non-nil, zero value otherwise.
+
+### GetPortLossPackagesOk
+
+`func (o *IspLoadStatVO) GetPortLossPackagesOk() (*int64, bool)`
+
+GetPortLossPackagesOk returns a tuple with the PortLossPackages field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPortLossPackages
+
+`func (o *IspLoadStatVO) SetPortLossPackages(v int64)`
+
+SetPortLossPackages sets PortLossPackages field to given value.
+
+### HasPortLossPackages
+
+`func (o *IspLoadStatVO) HasPortLossPackages() bool`
+
+HasPortLossPackages returns a boolean if a field has been set.
+
 ### GetTime
 
 `func (o *IspLoadStatVO) GetTime() int64`
@@ -104,6 +183,31 @@ SetTime sets Time field to given value.
 `func (o *IspLoadStatVO) HasTime() bool`
 
 HasTime returns a boolean if a field has been set.
+
+### GetTotalPackages
+
+`func (o *IspLoadStatVO) GetTotalPackages() int64`
+
+GetTotalPackages returns the TotalPackages field if non-nil, zero value otherwise.
+
+### GetTotalPackagesOk
+
+`func (o *IspLoadStatVO) GetTotalPackagesOk() (*int64, bool)`
+
+GetTotalPackagesOk returns a tuple with the TotalPackages field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTotalPackages
+
+`func (o *IspLoadStatVO) SetTotalPackages(v int64)`
+
+SetTotalPackages sets TotalPackages field to given value.
+
+### HasTotalPackages
+
+`func (o *IspLoadStatVO) HasTotalPackages() bool`
+
+HasTotalPackages returns a boolean if a field has been set.
 
 ### GetTotalRate
 

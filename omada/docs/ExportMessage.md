@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**EndTime** | **int64** | The timeStamp of the message end time. | 
+**EndTime** | **int64** | The timeStamp of the message end time, unit:second. | 
 **Format** | **int32** | Message parameter [format] should be 0 or 1. 0:csv; 1:xlsx. | 
 **SimCard** | Pointer to **int32** | When the device supports Dual-SIM cardm parameter [simCard] should be 1 or 2. 1: SIM1; 2: SIM2. | [optional] 
-**StartTime** | **int64** | The timeStamp of the message start time. | 
+**StartTime** | **int64** | The timeStamp of the message start time, unit:second. | 
 **Type** | **int32** | Message parameter [type] should be 0 or 1. 0:inbox; 1:outbox. | 
 
 ## Methods

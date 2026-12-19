@@ -23,9 +23,12 @@ type DigitMapProfileInfo struct {
 	DefaultProfile *bool `json:"defaultProfile,omitempty"`
 	// Digit map
 	DigitMap *string `json:"digitMap,omitempty"`
+	// Digit map profile ID, unified primary ID
+	Id *string `json:"id,omitempty"`
 	// Omadac ID
 	OmadacId *string `json:"omadacId,omitempty"`
-	// Digit map profile ID
+	// Digit map profile ID, kept for backward compatibility and equivalent to id. This field will be removed in a future release; use id instead.
+	// Deprecated
 	ProfileId *string `json:"profileId,omitempty"`
 	// Digit map profile name
 	ProfileName *string `json:"profileName,omitempty"`
@@ -114,6 +117,38 @@ func (o *DigitMapProfileInfo) SetDigitMap(v string) {
 	o.DigitMap = &v
 }
 
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *DigitMapProfileInfo) GetId() string {
+	if o == nil || IsNil(o.Id) {
+		var ret string
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DigitMapProfileInfo) GetIdOk() (*string, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *DigitMapProfileInfo) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given string and assigns it to the Id field.
+func (o *DigitMapProfileInfo) SetId(v string) {
+	o.Id = &v
+}
+
 // GetOmadacId returns the OmadacId field value if set, zero value otherwise.
 func (o *DigitMapProfileInfo) GetOmadacId() string {
 	if o == nil || IsNil(o.OmadacId) {
@@ -147,6 +182,7 @@ func (o *DigitMapProfileInfo) SetOmadacId(v string) {
 }
 
 // GetProfileId returns the ProfileId field value if set, zero value otherwise.
+// Deprecated
 func (o *DigitMapProfileInfo) GetProfileId() string {
 	if o == nil || IsNil(o.ProfileId) {
 		var ret string
@@ -157,6 +193,7 @@ func (o *DigitMapProfileInfo) GetProfileId() string {
 
 // GetProfileIdOk returns a tuple with the ProfileId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *DigitMapProfileInfo) GetProfileIdOk() (*string, bool) {
 	if o == nil || IsNil(o.ProfileId) {
 		return nil, false
@@ -174,6 +211,7 @@ func (o *DigitMapProfileInfo) HasProfileId() bool {
 }
 
 // SetProfileId gets a reference to the given string and assigns it to the ProfileId field.
+// Deprecated
 func (o *DigitMapProfileInfo) SetProfileId(v string) {
 	o.ProfileId = &v
 }
@@ -257,6 +295,9 @@ func (o DigitMapProfileInfo) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.DigitMap) {
 		toSerialize["digitMap"] = o.DigitMap
+	}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
 	}
 	if !IsNil(o.OmadacId) {
 		toSerialize["omadacId"] = o.OmadacId

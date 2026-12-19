@@ -17,7 +17,7 @@ import (
 // checks if the OswStackMemberCableTestVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswStackMemberCableTestVO{}
 
-// OswStackMemberCableTestVO stack member list
+// OswStackMemberCableTestVO struct for OswStackMemberCableTestVO
 type OswStackMemberCableTestVO struct {
 	// MAC
 	Mac *string `json:"mac,omitempty"`
@@ -26,7 +26,7 @@ type OswStackMemberCableTestVO struct {
 	// Device Model Version.
 	ModelVersion *string `json:"modelVersion,omitempty"`
 	// Port list
-	PortList []OswCableTestPortVO `json:"portList,omitempty"`
+	Ports []OswCableTestPortVO `json:"ports,omitempty"`
 	// Unit
 	Unit *int32 `json:"unit,omitempty"`
 }
@@ -144,36 +144,36 @@ func (o *OswStackMemberCableTestVO) SetModelVersion(v string) {
 	o.ModelVersion = &v
 }
 
-// GetPortList returns the PortList field value if set, zero value otherwise.
-func (o *OswStackMemberCableTestVO) GetPortList() []OswCableTestPortVO {
-	if o == nil || IsNil(o.PortList) {
+// GetPorts returns the Ports field value if set, zero value otherwise.
+func (o *OswStackMemberCableTestVO) GetPorts() []OswCableTestPortVO {
+	if o == nil || IsNil(o.Ports) {
 		var ret []OswCableTestPortVO
 		return ret
 	}
-	return o.PortList
+	return o.Ports
 }
 
-// GetPortListOk returns a tuple with the PortList field value if set, nil otherwise
+// GetPortsOk returns a tuple with the Ports field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *OswStackMemberCableTestVO) GetPortListOk() ([]OswCableTestPortVO, bool) {
-	if o == nil || IsNil(o.PortList) {
+func (o *OswStackMemberCableTestVO) GetPortsOk() ([]OswCableTestPortVO, bool) {
+	if o == nil || IsNil(o.Ports) {
 		return nil, false
 	}
-	return o.PortList, true
+	return o.Ports, true
 }
 
-// HasPortList returns a boolean if a field has been set.
-func (o *OswStackMemberCableTestVO) HasPortList() bool {
-	if o != nil && !IsNil(o.PortList) {
+// HasPorts returns a boolean if a field has been set.
+func (o *OswStackMemberCableTestVO) HasPorts() bool {
+	if o != nil && !IsNil(o.Ports) {
 		return true
 	}
 
 	return false
 }
 
-// SetPortList gets a reference to the given []OswCableTestPortVO and assigns it to the PortList field.
-func (o *OswStackMemberCableTestVO) SetPortList(v []OswCableTestPortVO) {
-	o.PortList = v
+// SetPorts gets a reference to the given []OswCableTestPortVO and assigns it to the Ports field.
+func (o *OswStackMemberCableTestVO) SetPorts(v []OswCableTestPortVO) {
+	o.Ports = v
 }
 
 // GetUnit returns the Unit field value if set, zero value otherwise.
@@ -227,8 +227,8 @@ func (o OswStackMemberCableTestVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ModelVersion) {
 		toSerialize["modelVersion"] = o.ModelVersion
 	}
-	if !IsNil(o.PortList) {
-		toSerialize["portList"] = o.PortList
+	if !IsNil(o.Ports) {
+		toSerialize["ports"] = o.Ports
 	}
 	if !IsNil(o.Unit) {
 		toSerialize["unit"] = o.Unit

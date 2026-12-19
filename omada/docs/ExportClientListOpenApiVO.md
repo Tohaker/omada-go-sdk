@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **ClientsDisplay** | Pointer to **[]string** | The information of client list for export. | [optional] 
 **Format** | **int32** | Format of file exported.0: CSV 1: XLSX | 
 **Mode** | **int32** | Export columns mode. 0：All Columns  1: CurrentDisplayColumns. | 
-**QueryDataVO** | Pointer to [**OpenApiQueryDataVO**](OpenApiQueryDataVO.md) |  | [optional] 
+**QueryDataVO** | Pointer to [**OpenApiQueryDataVO**](OpenApiQueryDataVO.md) | Query data used to filter and sort the client list for export. | [optional] 
 **SiteIds** | **[]string** | IDs of the site of the data to be exported. | 
 
 ## Methods

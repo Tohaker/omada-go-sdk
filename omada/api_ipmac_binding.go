@@ -25,7 +25,7 @@ type IPMACBindingAPI interface {
 	/*
 	BatchDeleteIpMacBindings Batch delete IP-MAC bindings
 
-	Batch delete IP-MAC bindings.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
+	Batch delete IP-MAC bindings.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -41,7 +41,7 @@ type IPMACBindingAPI interface {
 	/*
 	CheckIpMacBindingExportToDhcpReservation Check IP-MAC binding export to DHCP reservation
 
-	Check IP-MAC binding export to DHCP reservation.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
+	Check IP-MAC binding export to DHCP reservation.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify<br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -57,7 +57,7 @@ type IPMACBindingAPI interface {
 	/*
 	CreateIpMacBinding Create IP-MAC binding
 
-	Create IP-MAC binding.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
+	Create IP-MAC binding. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -73,7 +73,7 @@ type IPMACBindingAPI interface {
 	/*
 	DeleteIpMacBinding Delete IP-MAC binding
 
-	Delete IP-MAC binding.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
+	Delete IP-MAC binding.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -90,7 +90,7 @@ type IPMACBindingAPI interface {
 	/*
 	GetGridIpMacBinding Get IP-MAC binding list
 
-	Get IP-MAC binding list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
+	Get IP-MAC binding list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -106,7 +106,7 @@ type IPMACBindingAPI interface {
 	/*
 	GetIpMacBindingGeneralSetting Get IP-MAC binding general setting
 
-	Get IP-MAC binding general setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
+	Get IP-MAC binding general setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -122,7 +122,7 @@ type IPMACBindingAPI interface {
 	/*
 	ImportIpMacBindingListFromFile Import IP-MAC bindings from file
 
-	Import IP-MAC bindings from file.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
+	Import IP-MAC bindings from file.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -138,7 +138,7 @@ type IPMACBindingAPI interface {
 	/*
 	ModifyIpMacBinding Modify IP-MAC binding
 
-	Modify IP-MAC binding.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
+	Modify IP-MAC binding.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -155,7 +155,7 @@ type IPMACBindingAPI interface {
 	/*
 	ModifyIpMacBindingGeneralSetting Modify IP-MAC binding general setting
 
-	Modify IP-MAC binding general setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
+	Modify IP-MAC binding general setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -192,7 +192,7 @@ func (r IPMACBindingAPIBatchDeleteIpMacBindingsRequest) Execute() (*OperationRes
 /*
 BatchDeleteIpMacBindings Batch delete IP-MAC bindings
 
-Batch delete IP-MAC bindings.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
+Batch delete IP-MAC bindings.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -324,7 +324,7 @@ func (r IPMACBindingAPICheckIpMacBindingExportToDhcpReservationRequest) Execute(
 /*
 CheckIpMacBindingExportToDhcpReservation Check IP-MAC binding export to DHCP reservation
 
-Check IP-MAC binding export to DHCP reservation.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
+Check IP-MAC binding export to DHCP reservation.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify<br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -456,7 +456,7 @@ func (r IPMACBindingAPICreateIpMacBindingRequest) Execute() (*OperationResponseW
 /*
 CreateIpMacBinding Create IP-MAC binding
 
-Create IP-MAC binding.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
+Create IP-MAC binding. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -583,7 +583,7 @@ func (r IPMACBindingAPIDeleteIpMacBindingRequest) Execute() (*OperationResponseW
 /*
 DeleteIpMacBinding Delete IP-MAC binding
 
-Delete IP-MAC binding.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
+Delete IP-MAC binding.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -702,13 +702,13 @@ type IPMACBindingAPIGetGridIpMacBindingRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r IPMACBindingAPIGetGridIpMacBindingRequest) Page(page int32) IPMACBindingAPIGetGridIpMacBindingRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r IPMACBindingAPIGetGridIpMacBindingRequest) PageSize(pageSize int32) IPMACBindingAPIGetGridIpMacBindingRequest {
 	r.pageSize = &pageSize
 	return r
@@ -721,7 +721,7 @@ func (r IPMACBindingAPIGetGridIpMacBindingRequest) Execute() (*OperationResponse
 /*
 GetGridIpMacBinding Get IP-MAC binding list
 
-Get IP-MAC binding list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
+Get IP-MAC binding list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -759,15 +759,21 @@ func (a *IPMACBindingAPIService) GetGridIpMacBindingExecute(r IPMACBindingAPIGet
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -850,7 +856,7 @@ func (r IPMACBindingAPIGetIpMacBindingGeneralSettingRequest) Execute() (*Operati
 /*
 GetIpMacBindingGeneralSetting Get IP-MAC binding general setting
 
-Get IP-MAC binding general setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
+Get IP-MAC binding general setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -962,11 +968,11 @@ type IPMACBindingAPIImportIpMacBindingListFromFileRequest struct {
 	ApiService IPMACBindingAPI
 	omadacId string
 	siteId string
-	uploadSSLKeyRequest *UploadSSLKeyRequest
+	uploadIspFileRequest *UploadIspFileRequest
 }
 
-func (r IPMACBindingAPIImportIpMacBindingListFromFileRequest) UploadSSLKeyRequest(uploadSSLKeyRequest UploadSSLKeyRequest) IPMACBindingAPIImportIpMacBindingListFromFileRequest {
-	r.uploadSSLKeyRequest = &uploadSSLKeyRequest
+func (r IPMACBindingAPIImportIpMacBindingListFromFileRequest) UploadIspFileRequest(uploadIspFileRequest UploadIspFileRequest) IPMACBindingAPIImportIpMacBindingListFromFileRequest {
+	r.uploadIspFileRequest = &uploadIspFileRequest
 	return r
 }
 
@@ -977,7 +983,7 @@ func (r IPMACBindingAPIImportIpMacBindingListFromFileRequest) Execute() (*Operat
 /*
 ImportIpMacBindingListFromFile Import IP-MAC bindings from file
 
-Import IP-MAC bindings from file.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
+Import IP-MAC bindings from file.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1034,7 +1040,7 @@ func (a *IPMACBindingAPIService) ImportIpMacBindingListFromFileExecute(r IPMACBi
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.uploadSSLKeyRequest
+	localVarPostBody = r.uploadIspFileRequest
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -1107,7 +1113,7 @@ func (r IPMACBindingAPIModifyIpMacBindingRequest) Execute() (*OperationResponseW
 /*
 ModifyIpMacBinding Modify IP-MAC binding
 
-Modify IP-MAC binding.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
+Modify IP-MAC binding.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1242,7 +1248,7 @@ func (r IPMACBindingAPIModifyIpMacBindingGeneralSettingRequest) Execute() (*Oper
 /*
 ModifyIpMacBindingGeneralSetting Modify IP-MAC binding general setting
 
-Modify IP-MAC binding general setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
+Modify IP-MAC binding general setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID

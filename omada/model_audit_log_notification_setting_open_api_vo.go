@@ -21,6 +21,7 @@ var _ MappedNullable = &AuditLogNotificationSettingOpenApiVO{}
 type AuditLogNotificationSettingOpenApiVO struct {
 	// Audit Log Notification List
 	AuditLogNotifications []AuditLogNotificationOpenApiVO `json:"auditLogNotifications,omitempty"`
+	// Audit Log Notification Webhook Config
 	WebhookConfig *WebhookConfigOpenApiVO `json:"webhookConfig,omitempty"`
 }
 

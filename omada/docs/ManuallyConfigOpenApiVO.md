@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Apn** | Pointer to **string** |  | [optional] 
-**DialNumber** | **string** |  | 
-**Password** | Pointer to **string** |  | [optional] 
-**Username** | Pointer to **string** |  | [optional] 
+**Apn** | Pointer to **string** | Access Point Name | [optional] 
+**DialNumber** | **string** | Dial number for manual configuration | 
+**Password** | Pointer to **string** | Password for authentication | [optional] 
+**Username** | Pointer to **string** | Username for authentication | [optional] 
 
 ## Methods
 

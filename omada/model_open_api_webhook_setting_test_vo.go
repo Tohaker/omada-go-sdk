@@ -21,13 +21,13 @@ var _ MappedNullable = &OpenApiWebhookSettingTestVO{}
 
 // OpenApiWebhookSettingTestVO struct for OpenApiWebhookSettingTestVO
 type OpenApiWebhookSettingTestVO struct {
-	// Webhook name. It should contain 1 to 128 characters.
+	// Webhook name. It should contain 1 to 128 characters. Required.
 	Name string `json:"name"`
 	// Webhook Sharded Secret. It should contain 0 to 128 characters.
 	ShardedSecret *string `json:"shardedSecret,omitempty"`
-	// Webhook template, it should be a value as follow: 0:Omada template, 1:Google chat template. Example: 0. 
+	// Webhook template, it should be a value as follow: 0:Omada template, 1:Google chat template. Example: 0. Required.
 	Template int32 `json:"template"`
-	// Webhook URL List. Up to 3 entries are allowed for the URL list
+	// Webhook URL List. Up to 3 entries are allowed for the URL list. Required.
 	UrlList []string `json:"urlList"`
 }
 

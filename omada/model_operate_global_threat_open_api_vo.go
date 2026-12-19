@@ -23,6 +23,7 @@ var _ MappedNullable = &OperateGlobalThreatOpenApiVO{}
 type OperateGlobalThreatOpenApiVO struct {
 	// Block Name.
 	BlockName *string `json:"blockName,omitempty"`
+	// Signature Suppression.
 	SignatureSuppression *SignatureSuppression `json:"signatureSuppression,omitempty"`
 	// The global view needs to pass in a siteId.
 	ThreatId []SiteTimeIdOpenApiVO `json:"threatId,omitempty"`

@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **Id** | **string** | ACL ID | 
 **Index** | **int32** | Index | 
 **Policy** | **int32** | Policy should be a value as follows: 0: drop; 1: allow; | 
-**Protocols** | **[]int32** | For the values of protocols, refer to section 5.5 of the Open API Access Guide. | 
+**Protocols** | **[]int32** | For the values of protocols, refer to section 7.5 of the OpenAPI Access Guide. | 
 **SourceIds** | **[]string** | Source IDs, which depends on sourceType, for example: if sourceType is network, sourceIds should be LAN network ID. LAN Network can be created using &#39;Create LAN network&#39; interface, and LAN Network ID can be obtained from &#39;Get LAN network list&#39; interface. | 
 **SourceType** | **int32** | SourceType should be a value as follows: 0: network; 1: IP Group; 2: IP-Port Group; 4: SSID; 6: IPv6 Group; 7: IPv6-Port Group. | 
 **Status** | **bool** | Status should be a value as follows: 0: disable; 1: enable | 

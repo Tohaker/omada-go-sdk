@@ -19,7 +19,7 @@ import (
 // checks if the Dot1xEapSettingOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &Dot1xEapSettingOpenApiVO{}
 
-// Dot1xEapSettingOpenApiVO Enabled eap ports
+// Dot1xEapSettingOpenApiVO struct for Dot1xEapSettingOpenApiVO
 type Dot1xEapSettingOpenApiVO struct {
 	// EAP 802.1x enabled ports. Parameter [dot1xPorts] should be a list of port names
 	Dot1xPorts []string `json:"dot1xPorts,omitempty"`

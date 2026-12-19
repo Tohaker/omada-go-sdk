@@ -4,18 +4,18 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Filters** | Pointer to **map[string]map[string]interface{}** |  | [optional] 
-**Page** | **int32** | Start from 1. | 
-**PageSize** | **int32** | It should be within the range of 1–1000. | 
-**SearchField** | Pointer to **string** |  | [optional] 
+**Filters** | Pointer to **map[string]map[string]interface{}** | Filter conditions in key/value form. The map key is a filterable field name; the map value is the required filter condition. | [optional] 
+**Page** | Pointer to **int32** | Start from 1. Defaults to 1. | [optional] [default to 1]
+**PageSize** | Pointer to **int32** | It should be within the range of 1–1000. Defaults to 20. | [optional] [default to 20]
+**SearchField** | Pointer to **string** | The search fields separated by commas, for example \&quot;clientMac,clientName\&quot;. When null, the default search fields are used. | [optional] 
 **SearchKey** | Pointer to **string** | Look for a specific piece of data. | [optional] 
-**Sorts** | Pointer to **map[string]string** |  | [optional] 
+**Sorts** | Pointer to **map[string]string** | Sort rules in key/value form. The map key is a sortable field name; the map value is asc or desc. | [optional] 
 
 ## Methods
 
 ### NewOpenApiQueryDataVO
 
-`func NewOpenApiQueryDataVO(page int32, pageSize int32, ) *OpenApiQueryDataVO`
+`func NewOpenApiQueryDataVO() *OpenApiQueryDataVO`
 
 NewOpenApiQueryDataVO instantiates a new OpenApiQueryDataVO object
 This constructor will assign default values to properties that have it defined,
@@ -74,6 +74,11 @@ and a boolean to check if the value has been set.
 
 SetPage sets Page field to given value.
 
+### HasPage
+
+`func (o *OpenApiQueryDataVO) HasPage() bool`
+
+HasPage returns a boolean if a field has been set.
 
 ### GetPageSize
 
@@ -94,6 +99,11 @@ and a boolean to check if the value has been set.
 
 SetPageSize sets PageSize field to given value.
 
+### HasPageSize
+
+`func (o *OpenApiQueryDataVO) HasPageSize() bool`
+
+HasPageSize returns a boolean if a field has been set.
 
 ### GetSearchField
 

@@ -23,6 +23,7 @@ type WirelessTrafficSingleVO struct {
 	RxTraffic *int64 `json:"rxTraffic,omitempty"`
 	// total traffic
 	TotalTraffic *int64 `json:"totalTraffic,omitempty"`
+	// Wireless traffic trend
 	TrafficTrend []WirelessTrafficTrendVO `json:"trafficTrend,omitempty"`
 	// client tx traffic
 	TxTraffic *int64 `json:"txTraffic,omitempty"`

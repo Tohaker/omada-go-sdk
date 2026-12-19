@@ -21,17 +21,23 @@ var _ MappedNullable = &OswNetworkOpenApi{}
 
 // OswNetworkOpenApi struct for OswNetworkOpenApi
 type OswNetworkOpenApi struct {
+	// Network DHCP relay settings. Required when mode is 2.
 	DhcpRelay *OswDhcpRelayOpenApiVO `json:"dhcpRelay,omitempty"`
+	// Network DHCP server settings. Required when mode is 1.
 	DhcpServer *OswDhcpServerOpenApiVO `json:"dhcpServer,omitempty"`
 	// Network ID
 	Id string `json:"id"`
+	// Interface information
+	InterfaceInfo *OswInterfaceInfoVO `json:"interfaceInfo,omitempty"`
+	// Network IP setting.
 	Ip *OswIpSettingOpenApiVO `json:"ip,omitempty"`
+	// Network IPV6 setting. Required when ipv6Enable is true.
 	Ipv6 *OswIpv6SettingOpenApiVO `json:"ipv6,omitempty"`
 	// Enable IPV6 or not.
 	Ipv6Enable *bool `json:"ipv6Enable,omitempty"`
 	// DHCP mode. 0: None, mode 1: DHCP Server, mode 2: DHCP Relay
 	Mode int32 `json:"mode"`
-	// MTU, MTU value should be less than or equal to the jumbo value
+	// MTU, MTU value should be within the range of 512-9216 and less than or equal to the jumbo value
 	Mtu *int32 `json:"mtu,omitempty"`
 	// Indicate the vlan is management vlan or not.
 	Mvlan bool `json:"mvlan"`
@@ -154,6 +160,38 @@ func (o *OswNetworkOpenApi) GetIdOk() (*string, bool) {
 // SetId sets field value
 func (o *OswNetworkOpenApi) SetId(v string) {
 	o.Id = v
+}
+
+// GetInterfaceInfo returns the InterfaceInfo field value if set, zero value otherwise.
+func (o *OswNetworkOpenApi) GetInterfaceInfo() OswInterfaceInfoVO {
+	if o == nil || IsNil(o.InterfaceInfo) {
+		var ret OswInterfaceInfoVO
+		return ret
+	}
+	return *o.InterfaceInfo
+}
+
+// GetInterfaceInfoOk returns a tuple with the InterfaceInfo field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswNetworkOpenApi) GetInterfaceInfoOk() (*OswInterfaceInfoVO, bool) {
+	if o == nil || IsNil(o.InterfaceInfo) {
+		return nil, false
+	}
+	return o.InterfaceInfo, true
+}
+
+// HasInterfaceInfo returns a boolean if a field has been set.
+func (o *OswNetworkOpenApi) HasInterfaceInfo() bool {
+	if o != nil && !IsNil(o.InterfaceInfo) {
+		return true
+	}
+
+	return false
+}
+
+// SetInterfaceInfo gets a reference to the given OswInterfaceInfoVO and assigns it to the InterfaceInfo field.
+func (o *OswNetworkOpenApi) SetInterfaceInfo(v OswInterfaceInfoVO) {
+	o.InterfaceInfo = &v
 }
 
 // GetIp returns the Ip field value if set, zero value otherwise.
@@ -469,6 +507,9 @@ func (o OswNetworkOpenApi) ToMap() (map[string]interface{}, error) {
 		toSerialize["dhcpServer"] = o.DhcpServer
 	}
 	toSerialize["id"] = o.Id
+	if !IsNil(o.InterfaceInfo) {
+		toSerialize["interfaceInfo"] = o.InterfaceInfo
+	}
 	if !IsNil(o.Ip) {
 		toSerialize["ip"] = o.Ip
 	}

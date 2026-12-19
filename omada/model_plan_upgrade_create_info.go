@@ -27,13 +27,13 @@ type PlanUpgradeCreateInfo struct {
 	Hour *int32 `json:"hour,omitempty"`
 	// The minute in the hour selected by the user, It should be within the range of 0-59
 	Minute *int32 `json:"minute,omitempty"`
-	// List of model selected for planned upgrade
+	// List of model selected for planned upgrade. Required.
 	ModelList []PlanUpgradeSelectedModel `json:"modelList"`
 	// The month of the year selected by the user, It should be within the range of 1-12
 	MonthOfYear *int32 `json:"monthOfYear,omitempty"`
-	// The type of upgrade execution time, where 0 represents now and 1 represents the specified time
+	// The type of upgrade execution time, where 0 represents now and 1 represents the specified time. Required.
 	ScheduleType int32 `json:"scheduleType"`
-	// List of site ID selected by the user
+	// List of site ID selected by the user. Required.
 	Sites []string `json:"sites"`
 	// The year selected by the user
 	Year *int32 `json:"year,omitempty"`

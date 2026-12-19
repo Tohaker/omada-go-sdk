@@ -273,6 +273,22 @@ func Test_omada_SwitchAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test SwitchAPIService CreateSwitchStaticRouting", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var switchMac string
+
+		resp, httpRes, err := apiClient.SwitchAPI.CreateSwitchStaticRouting(context.Background(), omadacId, siteId, switchMac).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test SwitchAPIService DeleteLoopbackInterface", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -349,6 +365,39 @@ func Test_omada_SwitchAPIService(t *testing.T) {
 		var lagId string
 
 		resp, httpRes, err := apiClient.SwitchAPI.DeleteSwitchLag(context.Background(), omadacId, siteId, switchMac, lagId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test SwitchAPIService DeleteSwitchPortTag", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var tagId string
+
+		resp, httpRes, err := apiClient.SwitchAPI.DeleteSwitchPortTag(context.Background(), omadacId, siteId, tagId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test SwitchAPIService DeleteSwitchStaticRouting", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var switchMac string
+		var staticRoutingId string
+
+		resp, httpRes, err := apiClient.SwitchAPI.DeleteSwitchStaticRouting(context.Background(), omadacId, siteId, switchMac, staticRoutingId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -625,6 +674,22 @@ func Test_omada_SwitchAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test SwitchAPIService GetGridSwitchStaticRouting", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var switchMac string
+
+		resp, httpRes, err := apiClient.SwitchAPI.GetGridSwitchStaticRouting(context.Background(), omadacId, siteId, switchMac).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test SwitchAPIService GetGridSwitchesPortsCounters", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -860,6 +925,36 @@ func Test_omada_SwitchAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test SwitchAPIService GetSupportArpDetect", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.SwitchAPI.GetSupportArpDetect(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test SwitchAPIService GetSupportDhcpSnoop", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.SwitchAPI.GetSupportDhcpSnoop(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test SwitchAPIService GetSwitchExistNetworks", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -892,6 +987,23 @@ func Test_omada_SwitchAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test SwitchAPIService GetSwitchLagUsedFunctions", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var switchMac string
+		var lagId string
+
+		resp, httpRes, err := apiClient.SwitchAPI.GetSwitchLagUsedFunctions(context.Background(), omadacId, siteId, switchMac, lagId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test SwitchAPIService GetSwitchUsedSdmNum", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -917,6 +1029,22 @@ func Test_omada_SwitchAPIService(t *testing.T) {
 		var switchMac string
 
 		resp, httpRes, err := apiClient.SwitchAPI.ListSwitchBriefInterfaces(context.Background(), omadacId, siteId, switchMac).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test SwitchAPIService ListSwitchInterfaceRuntime", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var switchMac string
+
+		resp, httpRes, err := apiClient.SwitchAPI.ListSwitchInterfaceRuntime(context.Background(), omadacId, siteId, switchMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -1153,15 +1281,16 @@ func Test_omada_SwitchAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test SwitchAPIService MspMoveToCustomer", func(t *testing.T) {
+	t.Run("Test SwitchAPIService ModifySwitchStaticRouting", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var mspId string
-		var customerId string
+		var omadacId string
 		var siteId string
+		var switchMac string
+		var staticRoutingId string
 
-		resp, httpRes, err := apiClient.SwitchAPI.MspMoveToCustomer(context.Background(), mspId, customerId, siteId).Execute()
+		resp, httpRes, err := apiClient.SwitchAPI.ModifySwitchStaticRouting(context.Background(), omadacId, siteId, switchMac, staticRoutingId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -1230,6 +1359,23 @@ func Test_omada_SwitchAPIService(t *testing.T) {
 		var port string
 
 		resp, httpRes, err := apiClient.SwitchAPI.SetProfileForGivenPort1(context.Background(), omadacId, siteId, switchMac, port).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test SwitchAPIService SetProfileForGivenPortV2", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var switchMac string
+		var port string
+
+		resp, httpRes, err := apiClient.SwitchAPI.SetProfileForGivenPortV2(context.Background(), omadacId, siteId, switchMac, port).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

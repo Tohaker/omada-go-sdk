@@ -21,13 +21,13 @@ var _ MappedNullable = &ExportMessage{}
 
 // ExportMessage struct for ExportMessage
 type ExportMessage struct {
-	// The timeStamp of the message end time.
+	// The timeStamp of the message end time, unit:second.
 	EndTime int64 `json:"endTime"`
 	// Message parameter [format] should be 0 or 1. 0:csv; 1:xlsx.
 	Format int32 `json:"format"`
 	// When the device supports Dual-SIM cardm parameter [simCard] should be 1 or 2. 1: SIM1; 2: SIM2.
 	SimCard *int32 `json:"simCard,omitempty"`
-	// The timeStamp of the message start time.
+	// The timeStamp of the message start time, unit:second.
 	StartTime int64 `json:"startTime"`
 	// Message parameter [type] should be 0 or 1. 0:inbox; 1:outbox.
 	Type int32 `json:"type"`

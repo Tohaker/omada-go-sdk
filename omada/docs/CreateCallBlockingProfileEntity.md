@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**IncomingCallsBlocking** | Pointer to [**IncomingCallsBlockingVO**](IncomingCallsBlockingVO.md) |  | [optional] 
+**IncomingCallsBlocking** | Pointer to [**IncomingCallsBlockingVO**](IncomingCallsBlockingVO.md) | Incoming calls blocking rules. Rules are valid if and only if parameter [incomingCallsBlockingEnable] equals true. | [optional] 
 **IncomingCallsBlockingEnable** | Pointer to **bool** | Enable incoming calls blocking or not. The default value is false. | [optional] 
-**OutgoingCallsBlocking** | Pointer to [**OutgoingCallsBlockingVO**](OutgoingCallsBlockingVO.md) |  | [optional] 
+**OutgoingCallsBlocking** | Pointer to [**OutgoingCallsBlockingVO**](OutgoingCallsBlockingVO.md) | Outgoing calls blocking rules. Rules are valid if and only if parameter [outgoingCallsBlockingEnable] equals true. | [optional] 
 **OutgoingCallsBlockingEnable** | Pointer to **bool** | Enable outgoing calls blocking or not. The default value is false. | [optional] 
 **ProfileName** | **string** | Call blocking profile name | 
 

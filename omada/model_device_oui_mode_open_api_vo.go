@@ -19,7 +19,7 @@ import (
 // checks if the DeviceOuiModeOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &DeviceOuiModeOpenApiVO{}
 
-// DeviceOuiModeOpenApiVO When mode is 1, should configure device info.
+// DeviceOuiModeOpenApiVO struct for DeviceOuiModeOpenApiVO
 type DeviceOuiModeOpenApiVO struct {
 	// Device MAC. E.g. AA-BB-CC-DD-11-22 . When \"oldFirmwareDevice\" is true, deivce should configure in only one OUI Based VLAN rule.
 	DeviceMac string `json:"deviceMac"`

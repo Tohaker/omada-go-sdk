@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **DeviceMac** | Pointer to **string** | Device MAC. | [optional] 
 **DeviceName** | Pointer to **string** | Device name. | [optional] 
-**Id** | Pointer to **string** |  | [optional] 
+**Id** | Pointer to **string** | Device ID. | [optional] 
 **Model** | Pointer to **string** | Device model name | [optional] 
 **ModelVersion** | Pointer to **string** | Device model version | [optional] 
 **ProfileNames** | Pointer to **[]string** | Profile names binded to the device. | [optional] 

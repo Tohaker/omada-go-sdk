@@ -21,12 +21,15 @@ var _ MappedNullable = &VirtualWanConfigOpenApiVO{}
 
 // VirtualWanConfigOpenApiVO VirtualWanConfig
 type VirtualWanConfigOpenApiVO struct {
+	// Virtual WAN DSL setting.
+	DslSetting *VirtualWanDslOpenApiVO `json:"dslSetting,omitempty"`
 	// Virtual WAN name should contain 1 to 128 characters. Only letters, digits and underscores are allowed.
 	Name string `json:"name"`
 	// Physical WAN ID. Physical WAN ID can be obtained from 'Get internet basic info' interface. Physical WAN ID. Physical WAN ID can be obtained from 'Get internet basic info' interface. Only DSL WAN, Ethernet WAN, and SFP WAN support virtual WAN configuration.
 	PhysicalWanId string `json:"physicalWanId"`
-	VirtualWanDsl *VirtualWanDslOpenApiVO `json:"virtualWanDsl,omitempty"`
-	VirtualWanIpv4Setting VirtualWanIpv4SettingConfigOpenApiVO `json:"virtualWanIpv4Setting"`
+	// Virtual WAN Ipv4 setting.
+	WanPortIpv4Setting VirtualWanIpv4SettingConfigOpenApiVO `json:"wanPortIpv4Setting"`
+	// Virtual WAN port MAC address settings.
 	WanPortMacSetting *VirtualWanMacSettingOpenApiVO `json:"wanPortMacSetting,omitempty"`
 }
 
@@ -36,11 +39,11 @@ type _VirtualWanConfigOpenApiVO VirtualWanConfigOpenApiVO
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewVirtualWanConfigOpenApiVO(name string, physicalWanId string, virtualWanIpv4Setting VirtualWanIpv4SettingConfigOpenApiVO) *VirtualWanConfigOpenApiVO {
+func NewVirtualWanConfigOpenApiVO(name string, physicalWanId string, wanPortIpv4Setting VirtualWanIpv4SettingConfigOpenApiVO) *VirtualWanConfigOpenApiVO {
 	this := VirtualWanConfigOpenApiVO{}
 	this.Name = name
 	this.PhysicalWanId = physicalWanId
-	this.VirtualWanIpv4Setting = virtualWanIpv4Setting
+	this.WanPortIpv4Setting = wanPortIpv4Setting
 	return &this
 }
 
@@ -50,6 +53,38 @@ func NewVirtualWanConfigOpenApiVO(name string, physicalWanId string, virtualWanI
 func NewVirtualWanConfigOpenApiVOWithDefaults() *VirtualWanConfigOpenApiVO {
 	this := VirtualWanConfigOpenApiVO{}
 	return &this
+}
+
+// GetDslSetting returns the DslSetting field value if set, zero value otherwise.
+func (o *VirtualWanConfigOpenApiVO) GetDslSetting() VirtualWanDslOpenApiVO {
+	if o == nil || IsNil(o.DslSetting) {
+		var ret VirtualWanDslOpenApiVO
+		return ret
+	}
+	return *o.DslSetting
+}
+
+// GetDslSettingOk returns a tuple with the DslSetting field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *VirtualWanConfigOpenApiVO) GetDslSettingOk() (*VirtualWanDslOpenApiVO, bool) {
+	if o == nil || IsNil(o.DslSetting) {
+		return nil, false
+	}
+	return o.DslSetting, true
+}
+
+// HasDslSetting returns a boolean if a field has been set.
+func (o *VirtualWanConfigOpenApiVO) HasDslSetting() bool {
+	if o != nil && !IsNil(o.DslSetting) {
+		return true
+	}
+
+	return false
+}
+
+// SetDslSetting gets a reference to the given VirtualWanDslOpenApiVO and assigns it to the DslSetting field.
+func (o *VirtualWanConfigOpenApiVO) SetDslSetting(v VirtualWanDslOpenApiVO) {
+	o.DslSetting = &v
 }
 
 // GetName returns the Name field value
@@ -100,60 +135,28 @@ func (o *VirtualWanConfigOpenApiVO) SetPhysicalWanId(v string) {
 	o.PhysicalWanId = v
 }
 
-// GetVirtualWanDsl returns the VirtualWanDsl field value if set, zero value otherwise.
-func (o *VirtualWanConfigOpenApiVO) GetVirtualWanDsl() VirtualWanDslOpenApiVO {
-	if o == nil || IsNil(o.VirtualWanDsl) {
-		var ret VirtualWanDslOpenApiVO
-		return ret
-	}
-	return *o.VirtualWanDsl
-}
-
-// GetVirtualWanDslOk returns a tuple with the VirtualWanDsl field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *VirtualWanConfigOpenApiVO) GetVirtualWanDslOk() (*VirtualWanDslOpenApiVO, bool) {
-	if o == nil || IsNil(o.VirtualWanDsl) {
-		return nil, false
-	}
-	return o.VirtualWanDsl, true
-}
-
-// HasVirtualWanDsl returns a boolean if a field has been set.
-func (o *VirtualWanConfigOpenApiVO) HasVirtualWanDsl() bool {
-	if o != nil && !IsNil(o.VirtualWanDsl) {
-		return true
-	}
-
-	return false
-}
-
-// SetVirtualWanDsl gets a reference to the given VirtualWanDslOpenApiVO and assigns it to the VirtualWanDsl field.
-func (o *VirtualWanConfigOpenApiVO) SetVirtualWanDsl(v VirtualWanDslOpenApiVO) {
-	o.VirtualWanDsl = &v
-}
-
-// GetVirtualWanIpv4Setting returns the VirtualWanIpv4Setting field value
-func (o *VirtualWanConfigOpenApiVO) GetVirtualWanIpv4Setting() VirtualWanIpv4SettingConfigOpenApiVO {
+// GetWanPortIpv4Setting returns the WanPortIpv4Setting field value
+func (o *VirtualWanConfigOpenApiVO) GetWanPortIpv4Setting() VirtualWanIpv4SettingConfigOpenApiVO {
 	if o == nil {
 		var ret VirtualWanIpv4SettingConfigOpenApiVO
 		return ret
 	}
 
-	return o.VirtualWanIpv4Setting
+	return o.WanPortIpv4Setting
 }
 
-// GetVirtualWanIpv4SettingOk returns a tuple with the VirtualWanIpv4Setting field value
+// GetWanPortIpv4SettingOk returns a tuple with the WanPortIpv4Setting field value
 // and a boolean to check if the value has been set.
-func (o *VirtualWanConfigOpenApiVO) GetVirtualWanIpv4SettingOk() (*VirtualWanIpv4SettingConfigOpenApiVO, bool) {
+func (o *VirtualWanConfigOpenApiVO) GetWanPortIpv4SettingOk() (*VirtualWanIpv4SettingConfigOpenApiVO, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.VirtualWanIpv4Setting, true
+	return &o.WanPortIpv4Setting, true
 }
 
-// SetVirtualWanIpv4Setting sets field value
-func (o *VirtualWanConfigOpenApiVO) SetVirtualWanIpv4Setting(v VirtualWanIpv4SettingConfigOpenApiVO) {
-	o.VirtualWanIpv4Setting = v
+// SetWanPortIpv4Setting sets field value
+func (o *VirtualWanConfigOpenApiVO) SetWanPortIpv4Setting(v VirtualWanIpv4SettingConfigOpenApiVO) {
+	o.WanPortIpv4Setting = v
 }
 
 // GetWanPortMacSetting returns the WanPortMacSetting field value if set, zero value otherwise.
@@ -198,12 +201,12 @@ func (o VirtualWanConfigOpenApiVO) MarshalJSON() ([]byte, error) {
 
 func (o VirtualWanConfigOpenApiVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.DslSetting) {
+		toSerialize["dslSetting"] = o.DslSetting
+	}
 	toSerialize["name"] = o.Name
 	toSerialize["physicalWanId"] = o.PhysicalWanId
-	if !IsNil(o.VirtualWanDsl) {
-		toSerialize["virtualWanDsl"] = o.VirtualWanDsl
-	}
-	toSerialize["virtualWanIpv4Setting"] = o.VirtualWanIpv4Setting
+	toSerialize["wanPortIpv4Setting"] = o.WanPortIpv4Setting
 	if !IsNil(o.WanPortMacSetting) {
 		toSerialize["wanPortMacSetting"] = o.WanPortMacSetting
 	}
@@ -217,7 +220,7 @@ func (o *VirtualWanConfigOpenApiVO) UnmarshalJSON(data []byte) (err error) {
 	requiredProperties := []string{
 		"name",
 		"physicalWanId",
-		"virtualWanIpv4Setting",
+		"wanPortIpv4Setting",
 	}
 
 	allProperties := make(map[string]interface{})

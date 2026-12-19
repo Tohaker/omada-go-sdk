@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Mode** | **int32** | Mode should be a value as follows: 0: Disable; 1: Prefer 5GHz/6GHz; 2: Balance | 
+**Mode** | **int32** | Mode should be a value as follows: 0: Disable; 1: Prefer 5 GHz/6 GHz; 2: Balance. Required. | 
 
 ## Methods
 

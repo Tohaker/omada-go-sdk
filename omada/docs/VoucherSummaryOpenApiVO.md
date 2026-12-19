@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Amount** | Pointer to **string** | Amount of single voucher | [optional] 
 **Count** | Pointer to **int64** | Count of vouchers | [optional] 
-**Currency** | Pointer to **string** | Currency Short Code of voucher. For the values of Currency Short Code, refer to section 5.4.2 of the Open API Access Guide. | [optional] 
+**Currency** | Pointer to **string** | Currency Short Code of voucher. For the values of Currency Short Code, refer to section 7.4.1 of the OpenAPI Access Guide. | [optional] 
 **Duration** | Pointer to **int64** | Duration of vouchers, unit: minutes | [optional] 
 
 ## Methods

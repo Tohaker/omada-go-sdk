@@ -21,11 +21,11 @@ var _ MappedNullable = &IncidentRankingQueryVO{}
 
 // IncidentRankingQueryVO struct for IncidentRankingQueryVO
 type IncidentRankingQueryVO struct {
-	// For the values of Anomaly event code, refer to section 5.7.2.1 of the Open API Access
+	// For the values of Anomaly event code, refer to section 7.7.2.1 of the OpenAPI Access Guide
 	AnomalyCode int32 `json:"anomalyCode"`
-	// End time in milliseconds
+	// End time in milliseconds. unit: millisecond
 	EndTime int64 `json:"endTime"`
-	// Start time in milliseconds
+	// Start time in milliseconds. unit: millisecond
 	StartTime int64 `json:"startTime"`
 	// Number of top items to return. Defaults to 5 if not provided, maximum to 20.
 	TopK *int32 `json:"topK,omitempty"`

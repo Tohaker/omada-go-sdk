@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Mesh** | Pointer to [**MeshSettingVO**](MeshSettingVO.md) |  | [optional] 
+**Mesh** | Pointer to [**MeshSettingVO**](MeshSettingVO.md) | Site mesh. | [optional] 
 
 ## Methods
 

@@ -10,8 +10,8 @@ Name | Type | Description | Notes
 **RxErrPkts** | Pointer to **int64** | Rx Error Packets | [optional] 
 **TxDropPkts** | Pointer to **int64** | Tx Dropped Packets | [optional] 
 **TxErrPkts** | Pointer to **int64** | Tx Error Packets | [optional] 
-**UpLinkPort** | Pointer to [**WiredPortV3DTO**](WiredPortV3DTO.md) |  | [optional] 
-**UpPort** | Pointer to [**WiredPortV3DTO**](WiredPortV3DTO.md) |  | [optional] 
+**UpLinkPort** | Pointer to [**WiredPortV3DTO**](WiredPortV3DTO.md) | Uplink port. | [optional] 
+**UpPort** | Pointer to [**WiredPortV3DTO**](WiredPortV3DTO.md) | port info. | [optional] 
 
 ## Methods
 

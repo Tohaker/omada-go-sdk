@@ -5,8 +5,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | **int32** | ID | 
-**Priority** | **int32** | Priority | 
-**Vlan** | **string** | Parameter [vlan] should be between 1 and 4094. | 
+**Priority** | **int32** | Priority, should be an integer from 0 to 61440 and divisible by 4096. | 
+**Vlan** | **string** | VLAN IDs or ranges between 1 and 4094 separated by commas, such as 1-3,5. | 
 
 ## Methods
 

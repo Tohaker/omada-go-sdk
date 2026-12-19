@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**TargetSite** | **string** | Target site ID | 
+**TargetSite** | **string** | Target site ID. Required. | 
 
 ## Methods
 

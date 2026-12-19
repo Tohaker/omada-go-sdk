@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Changeable** | Pointer to **bool** | If the current gateway does not support this feature, then the [changeable] is false. | [optional] 
 **Feature** | Pointer to **string** | Gateway feature name. | [optional] 
-**FeatureState** | Pointer to **int32** | Gateway feature status: 0: The current gateway supports this feature. 1: The current gateway does not support this feature, but it is pre-configured. 2: The current gateway does not support this feature. | [optional] 
+**FeatureState** | Pointer to **int32** | Feature state should be a value as follows: 0: The current gateway supports this feature; 1: The current gateway does not support this feature, but it is preconfigured; 2: The current gateway does not support this feature. | [optional] 
 
 ## Methods
 

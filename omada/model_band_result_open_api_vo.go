@@ -17,7 +17,7 @@ import (
 // checks if the BandResultOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &BandResultOpenApiVO{}
 
-// BandResultOpenApiVO The result of the band scan.
+// BandResultOpenApiVO struct for BandResultOpenApiVO
 type BandResultOpenApiVO struct {
 	// The name of the band.
 	Band *string `json:"band,omitempty"`

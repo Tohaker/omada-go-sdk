@@ -19,8 +19,10 @@ import (
 // checks if the FileServerOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &FileServerOpenApiVO{}
 
-// FileServerOpenApiVO File server configuration.
+// FileServerOpenApiVO struct for FileServerOpenApiVO
 type FileServerOpenApiVO struct {
+	// File server filePath, if needed when backup or restore.
+	FilePath *string `json:"filePath,omitempty"`
 	// File server host name or IP. Parameter [filePath] should be 1 - 128 ASCII characters.
 	Hostname string `json:"hostname"`
 	// File server access password, if needed in FTP/SFTP protocol. Parameter [password] should be 1 - 128 ASCII characters.
@@ -53,6 +55,38 @@ func NewFileServerOpenApiVO(hostname string, port int32, protocol string) *FileS
 func NewFileServerOpenApiVOWithDefaults() *FileServerOpenApiVO {
 	this := FileServerOpenApiVO{}
 	return &this
+}
+
+// GetFilePath returns the FilePath field value if set, zero value otherwise.
+func (o *FileServerOpenApiVO) GetFilePath() string {
+	if o == nil || IsNil(o.FilePath) {
+		var ret string
+		return ret
+	}
+	return *o.FilePath
+}
+
+// GetFilePathOk returns a tuple with the FilePath field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *FileServerOpenApiVO) GetFilePathOk() (*string, bool) {
+	if o == nil || IsNil(o.FilePath) {
+		return nil, false
+	}
+	return o.FilePath, true
+}
+
+// HasFilePath returns a boolean if a field has been set.
+func (o *FileServerOpenApiVO) HasFilePath() bool {
+	if o != nil && !IsNil(o.FilePath) {
+		return true
+	}
+
+	return false
+}
+
+// SetFilePath gets a reference to the given string and assigns it to the FilePath field.
+func (o *FileServerOpenApiVO) SetFilePath(v string) {
+	o.FilePath = &v
 }
 
 // GetHostname returns the Hostname field value
@@ -201,6 +235,9 @@ func (o FileServerOpenApiVO) MarshalJSON() ([]byte, error) {
 
 func (o FileServerOpenApiVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.FilePath) {
+		toSerialize["filePath"] = o.FilePath
+	}
 	toSerialize["hostname"] = o.Hostname
 	if !IsNil(o.Password) {
 		toSerialize["password"] = o.Password

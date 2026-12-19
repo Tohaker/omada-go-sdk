@@ -19,7 +19,7 @@ var _ MappedNullable = &CurrencyCandidatesOpenApiVO{}
 
 // CurrencyCandidatesOpenApiVO struct for CurrencyCandidatesOpenApiVO
 type CurrencyCandidatesOpenApiVO struct {
-	// All currency Short Code list. For the values of Currency Short Code, refer to section 5.4.2 of the Open API Access Guide.
+	// All currency Short Code list. For the values of Currency Short Code, refer to section 7.4.1 of the OpenAPI Access Guide.
 	CurrencyList []string `json:"currencyList,omitempty"`
 	// The currency selected for the site
 	SelectedCurrency *string `json:"selectedCurrency,omitempty"`

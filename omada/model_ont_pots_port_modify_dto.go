@@ -29,7 +29,7 @@ type OntPotsPortModifyDTO struct {
 	ConfigItemEditList []OntPortVlanConfigItemDTO `json:"configItemEditList,omitempty"`
 	// The associated Service Profile ID
 	ServiceId *int32 `json:"serviceId,omitempty"`
-	// Vlan config mode.VlanConfigMode should be a value as follows:TRANSPARENT,OTHERS
+	// VLAN config mode should be a value as follows: TRANSPARENT; OTHERS.
 	VlanConfigMode string `json:"vlanConfigMode"`
 }
 

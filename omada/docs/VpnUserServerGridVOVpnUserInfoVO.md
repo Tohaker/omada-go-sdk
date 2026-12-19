@@ -4,11 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Available** | Pointer to **int32** |  | [optional] 
+**Available** | Pointer to **int32** | Number of unexpired items. | [optional] 
 **CurrentPage** | Pointer to **int32** | Current page number. | [optional] 
 **CurrentSize** | Pointer to **int32** | Number of entries per page. | [optional] 
-**Data** | Pointer to [**[]VpnUserInfoVO**](VpnUserInfoVO.md) |  | [optional] 
-**Expired** | Pointer to **int32** |  | [optional] 
+**Data** | Pointer to [**[]VpnUserInfoVO**](VpnUserInfoVO.md) | Items on the current page. | [optional] 
+**Expired** | Pointer to **int32** | Number of expired items. | [optional] 
 **MaxConcurrentUser** | Pointer to **int32** | The maximum number of concurrent users supported by VPN. | [optional] 
 **SslVpnMaxConUserNum** | Pointer to **int32** | The maximum number of concurrent users supported by SSL VPN. | [optional] 
 **SubnetsLimitSize** | Pointer to **int32** | The maximum number of subnets allowed for a VPN user. | [optional] 
@@ -19,9 +19,9 @@ Name | Type | Description | Notes
 **SupportProtocol** | Pointer to **bool** | Whether protocol configuration is supported of the VPN user | [optional] 
 **SupportServerOptional** | Pointer to **bool** | Whether VPN server is optional. | [optional] 
 **SupportSslVpn** | Pointer to **bool** | Whether the SSLVPN configuration is supported by the VPN user. | [optional] 
-**Total** | Pointer to **int32** |  | [optional] 
+**Total** | Pointer to **int32** | Number of total items. | [optional] 
 **TotalRows** | Pointer to **int64** | Total rows of all items. | [optional] 
-**VpnInfo** | Pointer to [**VpnUserServerInfoVO**](VpnUserServerInfoVO.md) |  | [optional] 
+**VpnInfo** | Pointer to [**VpnUserServerInfoVO**](VpnUserServerInfoVO.md) | VPN server information associated with this user list. | [optional] 
 
 ## Methods
 

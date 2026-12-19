@@ -17,7 +17,7 @@ import (
 // checks if the ONUPortRateLimitVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ONUPortRateLimitVO{}
 
-// ONUPortRateLimitVO Optical ap egress Rate Limit.
+// ONUPortRateLimitVO struct for ONUPortRateLimitVO
 type ONUPortRateLimitVO struct {
 	// Rate should be within the range 1 - 10240
 	Rate *int32 `json:"rate,omitempty"`

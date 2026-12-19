@@ -6,12 +6,12 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ApplyToAllPortals** | Pointer to **bool** | Is the localuser effective for all portals, including all newly created portals | [optional] 
 **BindingType** | Pointer to **int32** | MAC binding type should be a value as follows: 0: no binding; 1: static binding; 2: dynamic binding. | [optional] 
-**DailyLimit** | Pointer to [**AuthTimeOpenApiVO**](AuthTimeOpenApiVO.md) |  | [optional] 
+**DailyLimit** | Pointer to [**AuthTimeOpenApiVO**](AuthTimeOpenApiVO.md) | Daily time limit setting, required when parameter [dailyLimitEnable] is true | [optional] 
 **DailyLimitEnable** | Pointer to **bool** | Whether to enable localuser daily time limit | [optional] 
 **DailyLimitLeftMs** | Pointer to **int64** | Daily time left, unit is ms, required when parameter [dailyLimitEnable] is true | [optional] 
 **DailyLimitMs** | Pointer to **int64** | Daily time limit, unit is ms, required when parameter [dailyLimitEnable] is true | [optional] 
 **Enable** | Pointer to **bool** | Local user enable status | [optional] 
-**ExpirationTime** | Pointer to **int64** | Expiration time, unit: ms | [optional] 
+**ExpirationTime** | Pointer to **int64** | Expiration time. unit: millisecond | [optional] 
 **Id** | Pointer to **string** | Local user ID | [optional] 
 **Logout** | Pointer to **bool** | local user logout. enable local user logout. | [optional] 
 **MacAddress** | Pointer to **string** | Mac address,the value is only available when the macType is static binding or dynamic binding. | [optional] 
@@ -20,8 +20,9 @@ Name | Type | Description | Notes
 **Overtime** | Pointer to **bool** | Whether the current time has exceeded the expirationTime | [optional] 
 **Password** | Pointer to **string** | Password should contain 1 to 128 characters | [optional] 
 **Phone** | Pointer to **string** | Phone number should contain 1 to 20 characters. | [optional] 
-**Portals** | Pointer to **[]string** | Bound portal names. | [optional] 
-**RateLimit** | Pointer to [**RateLimitOpenApiVO**](RateLimitOpenApiVO.md) |  | [optional] 
+**PortalNames** | Pointer to **[]string** | Bound portal names. | [optional] 
+**Portals** | Pointer to **[]string** | Bound portal IDs. | [optional] 
+**RateLimit** | Pointer to [**RateLimitOpenApiVO**](RateLimitOpenApiVO.md) | Rate limit configuring. | [optional] 
 **TrafficLeft** | Pointer to **bool** | Is there any remaining traffic. | [optional] 
 **TrafficLimit** | Pointer to **int64** | Traffic limit in MB. The value should be within the range of 1–10485760. | [optional] 
 **TrafficLimitEnable** | Pointer to **bool** | Whether to enable traffic limit. | [optional] 
@@ -448,6 +449,31 @@ SetPhone sets Phone field to given value.
 `func (o *LocalUserOpenApiVO) HasPhone() bool`
 
 HasPhone returns a boolean if a field has been set.
+
+### GetPortalNames
+
+`func (o *LocalUserOpenApiVO) GetPortalNames() []string`
+
+GetPortalNames returns the PortalNames field if non-nil, zero value otherwise.
+
+### GetPortalNamesOk
+
+`func (o *LocalUserOpenApiVO) GetPortalNamesOk() (*[]string, bool)`
+
+GetPortalNamesOk returns a tuple with the PortalNames field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPortalNames
+
+`func (o *LocalUserOpenApiVO) SetPortalNames(v []string)`
+
+SetPortalNames sets PortalNames field to given value.
+
+### HasPortalNames
+
+`func (o *LocalUserOpenApiVO) HasPortalNames() bool`
+
+HasPortalNames returns a boolean if a field has been set.
 
 ### GetPortals
 

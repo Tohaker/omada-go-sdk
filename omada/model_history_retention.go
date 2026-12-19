@@ -12,8 +12,6 @@ package omada
 
 import (
 	"encoding/json"
-	"bytes"
-	"fmt"
 )
 
 // checks if the HistoryRetention type satisfies the MappedNullable interface at compile time
@@ -27,7 +25,7 @@ type HistoryRetention struct {
 	ClientDataTrendEnable *bool `json:"clientDataTrendEnable,omitempty"`
 	// Whether client health is enabled. When enabled, client health data will be recorded, which may consume a significant amount of storage space.
 	ClientHealthEnable *bool `json:"clientHealthEnable,omitempty"`
-	// Retention configuration of client History(only effective in local controller), clientHistory should be a value as follows: -1: Disabled; 0: All Time(Windows, Linux Only); 7: 7days; 31: 31days; 90: 90days; 180: 180days; 365: 365days.
+	// Client Log retention in days. Valid values: 0: All Time (Windows/Linux only); 31: 31days; 90: 90days; 180: 180days; 365: 365days. -1 (Disabled) is no longer valid; Client Log is always recorded when individual event switches are enabled.
 	ClientHistory *int32 `json:"clientHistory,omitempty"`
 	// Provide optional clientHistory data Retention Configuration list.
 	ClientHistoryAvailableRetentionDays []int32 `json:"clientHistoryAvailableRetentionDays,omitempty"`
@@ -35,8 +33,9 @@ type HistoryRetention struct {
 	ClientRecognitionEnable *bool `json:"clientRecognitionEnable,omitempty"`
 	// Provide optional clientDataTrendDaily data Retention Configuration list.
 	ClientTrendAvailableRetentionDays []int32 `json:"clientTrendAvailableRetentionDays,omitempty"`
-	// Whether the clients' history data is recorded.
-	ClientsDataEnable bool `json:"clientsDataEnable"`
+	// Deprecated since 6.4. Previously controlled whether client history data was recorded. No longer gates Client Log recording. Accepted for backward compatibility.
+	// Deprecated
+	ClientsDataEnable *bool `json:"clientsDataEnable,omitempty"`
 	// Retention configuration of time series with daily granularity, daily should be a value as follows: 90: 90days; 180: 180days; 365: 365days(Fixed value in Cloud Based Controller as 365 days).
 	Daily *int32 `json:"daily,omitempty"`
 	// Provide optional daily data Retention Configuration list.
@@ -49,7 +48,7 @@ type HistoryRetention struct {
 	KnownClient *int32 `json:"knownClient,omitempty"`
 	// Provide optional knownClient data Retention Configuration list.
 	KnownClientAvailableRetentionDays []int32 `json:"knownClientAvailableRetentionDays,omitempty"`
-	// Retention Configuration of log data(only effective in local controller), log should be a value as follows: 0: All Time(Windows, Linux Only); 31: 31days; 90: 90days; 180: 180days; 365: 365days.
+	// Retention configuration of Log data excluding Client Log (only effective in local controller). Values: 0: All Time(Windows, Linux Only); 31: 31days; 90: 90days; 180: 180days; 365: 365days.
 	Log *int32 `json:"log,omitempty"`
 	// Provide optional log data Retention Configuration list.
 	LogAvailableRetentionDays []int32 `json:"logAvailableRetentionDays,omitempty"`
@@ -67,19 +66,16 @@ type HistoryRetention struct {
 	Weekly *int32 `json:"weekly,omitempty"`
 	// Provide optional weekly data Retention Configuration list.
 	WeeklyAvailableRetentionDays []int32 `json:"weeklyAvailableRetentionDays,omitempty"`
-	// Retention Configuration of wids data(only effective in local pro controller), widsData should be a value as follows: 0: All Time(Windows, Linux Only); 90: 90days; 180: 180days; 365: 365days.
+	// Retention Configuration of wids data, widsData should be a value as follows: 0: All Time(Windows, Linux Only); 90: 90days; 180: 180days; 365: 365days.
 	WidsData *int32 `json:"widsData,omitempty"`
 }
-
-type _HistoryRetention HistoryRetention
 
 // NewHistoryRetention instantiates a new HistoryRetention object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewHistoryRetention(clientsDataEnable bool) *HistoryRetention {
+func NewHistoryRetention() *HistoryRetention {
 	this := HistoryRetention{}
-	this.ClientsDataEnable = clientsDataEnable
 	return &this
 }
 
@@ -315,28 +311,39 @@ func (o *HistoryRetention) SetClientTrendAvailableRetentionDays(v []int32) {
 	o.ClientTrendAvailableRetentionDays = v
 }
 
-// GetClientsDataEnable returns the ClientsDataEnable field value
+// GetClientsDataEnable returns the ClientsDataEnable field value if set, zero value otherwise.
+// Deprecated
 func (o *HistoryRetention) GetClientsDataEnable() bool {
-	if o == nil {
+	if o == nil || IsNil(o.ClientsDataEnable) {
 		var ret bool
 		return ret
 	}
-
-	return o.ClientsDataEnable
+	return *o.ClientsDataEnable
 }
 
-// GetClientsDataEnableOk returns a tuple with the ClientsDataEnable field value
+// GetClientsDataEnableOk returns a tuple with the ClientsDataEnable field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *HistoryRetention) GetClientsDataEnableOk() (*bool, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.ClientsDataEnable) {
 		return nil, false
 	}
-	return &o.ClientsDataEnable, true
+	return o.ClientsDataEnable, true
 }
 
-// SetClientsDataEnable sets field value
+// HasClientsDataEnable returns a boolean if a field has been set.
+func (o *HistoryRetention) HasClientsDataEnable() bool {
+	if o != nil && !IsNil(o.ClientsDataEnable) {
+		return true
+	}
+
+	return false
+}
+
+// SetClientsDataEnable gets a reference to the given bool and assigns it to the ClientsDataEnable field.
+// Deprecated
 func (o *HistoryRetention) SetClientsDataEnable(v bool) {
-	o.ClientsDataEnable = v
+	o.ClientsDataEnable = &v
 }
 
 // GetDaily returns the Daily field value if set, zero value otherwise.
@@ -882,7 +889,9 @@ func (o HistoryRetention) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ClientTrendAvailableRetentionDays) {
 		toSerialize["clientTrendAvailableRetentionDays"] = o.ClientTrendAvailableRetentionDays
 	}
-	toSerialize["clientsDataEnable"] = o.ClientsDataEnable
+	if !IsNil(o.ClientsDataEnable) {
+		toSerialize["clientsDataEnable"] = o.ClientsDataEnable
+	}
 	if !IsNil(o.Daily) {
 		toSerialize["daily"] = o.Daily
 	}
@@ -932,43 +941,6 @@ func (o HistoryRetention) ToMap() (map[string]interface{}, error) {
 		toSerialize["widsData"] = o.WidsData
 	}
 	return toSerialize, nil
-}
-
-func (o *HistoryRetention) UnmarshalJSON(data []byte) (err error) {
-	// This validates that all required properties are included in the JSON object
-	// by unmarshalling the object into a generic map with string keys and checking
-	// that every required field exists as a key in the generic map.
-	requiredProperties := []string{
-		"clientsDataEnable",
-	}
-
-	allProperties := make(map[string]interface{})
-
-	err = json.Unmarshal(data, &allProperties)
-
-	if err != nil {
-		return err;
-	}
-
-	for _, requiredProperty := range(requiredProperties) {
-		if _, exists := allProperties[requiredProperty]; !exists {
-			return fmt.Errorf("no value given for required property %v", requiredProperty)
-		}
-	}
-
-	varHistoryRetention := _HistoryRetention{}
-
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varHistoryRetention)
-
-	if err != nil {
-		return err
-	}
-
-	*o = HistoryRetention(varHistoryRetention)
-
-	return err
 }
 
 type NullableHistoryRetention struct {

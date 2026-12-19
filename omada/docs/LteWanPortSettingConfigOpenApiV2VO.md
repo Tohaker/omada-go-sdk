@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**DialupSetting** | [**DialupSettingOpenApiV2VO**](DialupSettingOpenApiV2VO.md) |  | 
-**DialupSetting2** | Pointer to [**DialupSettingOpenApiV2VO**](DialupSettingOpenApiV2VO.md) |  | [optional] 
+**DialupSetting** | [**DialupSettingOpenApiV2VO**](DialupSettingOpenApiV2VO.md) | First SIM card&#39;s dial-up setting | 
+**DialupSetting2** | Pointer to [**DialupSettingOpenApiV2VO**](DialupSettingOpenApiV2VO.md) | Second SIM card&#39;s dial-up setting | [optional] 
 **MobileData** | **bool** | mobile data | 
 **PortDesc** | Pointer to **string** | Port description should contain 1 to 32 characters. | [optional] 
 **PortUuid** | **string** | Port Uuid | 

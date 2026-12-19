@@ -21,13 +21,13 @@ var _ MappedNullable = &AnomalyEventSettingEditOpenApiVO{}
 
 // AnomalyEventSettingEditOpenApiVO struct for AnomalyEventSettingEditOpenApiVO
 type AnomalyEventSettingEditOpenApiVO struct {
-	// For the values of Anomaly event code, refer to section 5.7.2.1 of the Open API Access
+	// For the values of Anomaly event code, refer to section 7.7.2.1 of the OpenAPI Access Guide
 	AnomalyCode string `json:"anomalyCode"`
 	// Whether to detect anomaly events
 	Enable *bool `json:"enable,omitempty"`
 	// Anomaly event level, it should be a value as follows: 0:Critical, 1:Error, 2:Warning, 3: Info
 	Level *int32 `json:"level,omitempty"`
-	// For the values of Anomaly event params, refer to section 5.7.2.1 of the Open API Access
+	// The map key is the anomaly event parameter name, and the map value is the parameter value. For the value range of each parameter, refer to section 7.7.2.1 of the OpenAPI Access Guide.
 	Params *map[string]int32 `json:"params,omitempty"`
 }
 

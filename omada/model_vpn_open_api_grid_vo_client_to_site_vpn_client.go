@@ -23,6 +23,7 @@ type VpnOpenApiGridVOClientToSiteVpnClient struct {
 	CurrentPage *int32 `json:"currentPage,omitempty"`
 	// Number of entries per page.
 	CurrentSize *int32 `json:"currentSize,omitempty"`
+	// Items on the current page.
 	Data []ClientToSiteVpnClient `json:"data,omitempty"`
 	// All PFS configuration types supported by the device, 1:dh1; 2:dh2; 3:dh3; 14:dh14; 15:dh15. Default: dh1、dh2、dh5
 	PfsCap []int32 `json:"pfsCap,omitempty"`
@@ -48,6 +49,8 @@ type VpnOpenApiGridVOClientToSiteVpnClient struct {
 	SupportL2TP *bool `json:"supportL2TP,omitempty"`
 	// Whether LDAP authentication mode is supported of the VPN server
 	SupportLdap *bool `json:"supportLdap,omitempty"`
+	// Whether this feature is supported by APP.
+	SupportNegotiationMode *bool `json:"supportNegotiationMode,omitempty"`
 	// Whether OpenVPN supports inputting domain
 	SupportOpenVpnDomain *bool `json:"supportOpenVpnDomain,omitempty"`
 	// Whether tunnel mode configuration is supported of the VPN
@@ -555,6 +558,38 @@ func (o *VpnOpenApiGridVOClientToSiteVpnClient) SetSupportLdap(v bool) {
 	o.SupportLdap = &v
 }
 
+// GetSupportNegotiationMode returns the SupportNegotiationMode field value if set, zero value otherwise.
+func (o *VpnOpenApiGridVOClientToSiteVpnClient) GetSupportNegotiationMode() bool {
+	if o == nil || IsNil(o.SupportNegotiationMode) {
+		var ret bool
+		return ret
+	}
+	return *o.SupportNegotiationMode
+}
+
+// GetSupportNegotiationModeOk returns a tuple with the SupportNegotiationMode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *VpnOpenApiGridVOClientToSiteVpnClient) GetSupportNegotiationModeOk() (*bool, bool) {
+	if o == nil || IsNil(o.SupportNegotiationMode) {
+		return nil, false
+	}
+	return o.SupportNegotiationMode, true
+}
+
+// HasSupportNegotiationMode returns a boolean if a field has been set.
+func (o *VpnOpenApiGridVOClientToSiteVpnClient) HasSupportNegotiationMode() bool {
+	if o != nil && !IsNil(o.SupportNegotiationMode) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportNegotiationMode gets a reference to the given bool and assigns it to the SupportNegotiationMode field.
+func (o *VpnOpenApiGridVOClientToSiteVpnClient) SetSupportNegotiationMode(v bool) {
+	o.SupportNegotiationMode = &v
+}
+
 // GetSupportOpenVpnDomain returns the SupportOpenVpnDomain field value if set, zero value otherwise.
 func (o *VpnOpenApiGridVOClientToSiteVpnClient) GetSupportOpenVpnDomain() bool {
 	if o == nil || IsNil(o.SupportOpenVpnDomain) {
@@ -737,6 +772,9 @@ func (o VpnOpenApiGridVOClientToSiteVpnClient) ToMap() (map[string]interface{}, 
 	}
 	if !IsNil(o.SupportLdap) {
 		toSerialize["supportLdap"] = o.SupportLdap
+	}
+	if !IsNil(o.SupportNegotiationMode) {
+		toSerialize["supportNegotiationMode"] = o.SupportNegotiationMode
 	}
 	if !IsNil(o.SupportOpenVpnDomain) {
 		toSerialize["supportOpenVpnDomain"] = o.SupportOpenVpnDomain

@@ -17,7 +17,7 @@ import (
 // checks if the RateLimitSettingOfClient type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &RateLimitSettingOfClient{}
 
-// RateLimitSettingOfClient RateLimit setting.
+// RateLimitSettingOfClient struct for RateLimitSettingOfClient
 type RateLimitSettingOfClient struct {
 	// Down limit enable.
 	DownEnable *bool `json:"downEnable,omitempty"`

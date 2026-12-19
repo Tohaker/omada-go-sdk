@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**WiredUplink** | Pointer to [**ApWiredUplinkInfo**](ApWiredUplinkInfo.md) |  | [optional] 
+**WiredUplink** | Pointer to [**ApWiredUplinkInfo**](ApWiredUplinkInfo.md) | Wired uplink info | [optional] 
 
 ## Methods
 

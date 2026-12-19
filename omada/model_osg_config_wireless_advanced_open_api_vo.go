@@ -19,25 +19,45 @@ var _ MappedNullable = &OsgConfigWirelessAdvancedOpenApiVO{}
 
 // OsgConfigWirelessAdvancedOpenApiVO struct for OsgConfigWirelessAdvancedOpenApiVO
 type OsgConfigWirelessAdvancedOpenApiVO struct {
+	// Load balance setting of 2.4 GHz.
 	LbSetting2g *ApLoadBalanceVO `json:"lbSetting2g,omitempty"`
+	// Load balance setting of 5 GHz.
 	LbSetting5g *ApLoadBalanceVO `json:"lbSetting5g,omitempty"`
+	// Load balance setting of 5 GHz-1.
 	LbSetting5g1 *ApLoadBalanceVO `json:"lbSetting5g1,omitempty"`
+	// Load balance setting of 5 GHz-2.
 	LbSetting5g2 *ApLoadBalanceVO `json:"lbSetting5g2,omitempty"`
+	// Load balance setting of 6 GHz.
 	LbSetting6g *ApLoadBalanceVO `json:"lbSetting6g,omitempty"`
+	// Enable or disable OFDMA of 2.4 GHz.
 	OfdmaEnable2g *bool `json:"ofdmaEnable2g,omitempty"`
+	// Enable or disable OFDMA of 5 GHz.
 	OfdmaEnable5g *bool `json:"ofdmaEnable5g,omitempty"`
+	// Enable or disable OFDMA of 5 GHz-1.
 	OfdmaEnable5g1 *bool `json:"ofdmaEnable5g1,omitempty"`
+	// Enable or disable OFDMA of 5 GHz-2.
 	OfdmaEnable5g2 *bool `json:"ofdmaEnable5g2,omitempty"`
+	// Enable or disable OFDMA of 6 GHz.
 	OfdmaEnable6g *bool `json:"ofdmaEnable6g,omitempty"`
+	// QoS setting of 2.4 GHz.
 	QosSetting2g *ApQosVO `json:"qosSetting2g,omitempty"`
+	// QoS setting of 5 GHz.
 	QosSetting5g *ApQosVO `json:"qosSetting5g,omitempty"`
+	// QoS setting of 5 GHz-1.
 	QosSetting5g1 *ApQosVO `json:"qosSetting5g1,omitempty"`
+	// QoS setting of 5 GHz-2.
 	QosSetting5g2 *ApQosVO `json:"qosSetting5g2,omitempty"`
+	// QoS setting of 6 GHz.
 	QosSetting6g *ApQosVO `json:"qosSetting6g,omitempty"`
+	// RSSI threshold setting of 2.4 GHz.
 	RssiSetting2g *ApRssiThresholdVO `json:"rssiSetting2g,omitempty"`
+	// RSSI threshold setting of 5 GHz.
 	RssiSetting5g *ApRssiThresholdVO `json:"rssiSetting5g,omitempty"`
+	// RSSI threshold setting of 5 GHz-1.
 	RssiSetting5g1 *ApRssiThresholdVO `json:"rssiSetting5g1,omitempty"`
+	// RSSI threshold setting of 5 GHz-2.
 	RssiSetting5g2 *ApRssiThresholdVO `json:"rssiSetting5g2,omitempty"`
+	// RSSI threshold setting of 6 GHz.
 	RssiSetting6g *ApRssiThresholdVO `json:"rssiSetting6g,omitempty"`
 }
 

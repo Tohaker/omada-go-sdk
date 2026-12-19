@@ -13,7 +13,8 @@ Name | Type | Description | Notes
 **Name** | Pointer to **string** | Port name. | [optional] 
 **Port** | Pointer to **int32** | Port Id | [optional] 
 **Reasons** | Pointer to **[]int32** | Only valid when editEnable is false.It indicates why the port can not run cable test. Each item should be a value as follows: -1:uplink port. -2:disabled port. -3:SFP port. -4:console port. -5:USB port. -5:Stack port | [optional] 
-**StandardPort** | Pointer to [**OswStandPortVO**](OswStandPortVO.md) |  | [optional] 
+**StandardPort** | Pointer to [**OswStandPortVO**](OswStandPortVO.md) | Standard port | [optional] 
+**Status** | Pointer to **int32** | Port link status, 0: disconnected; 1: connected. | [optional] 
 **Type** | Pointer to **int32** | Port type, it should be a value as follows: 1: Copper, 2: Combo, 3: SFP | [optional] 
 
 ## Methods
@@ -284,6 +285,31 @@ SetStandardPort sets StandardPort field to given value.
 `func (o *OswCableTestPortVO) HasStandardPort() bool`
 
 HasStandardPort returns a boolean if a field has been set.
+
+### GetStatus
+
+`func (o *OswCableTestPortVO) GetStatus() int32`
+
+GetStatus returns the Status field if non-nil, zero value otherwise.
+
+### GetStatusOk
+
+`func (o *OswCableTestPortVO) GetStatusOk() (*int32, bool)`
+
+GetStatusOk returns a tuple with the Status field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetStatus
+
+`func (o *OswCableTestPortVO) SetStatus(v int32)`
+
+SetStatus sets Status field to given value.
+
+### HasStatus
+
+`func (o *OswCableTestPortVO) HasStatus() bool`
+
+HasStatus returns a boolean if a field has been set.
 
 ### GetType
 

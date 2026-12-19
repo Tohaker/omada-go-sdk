@@ -19,7 +19,7 @@ import (
 // checks if the DohCustomizedServerOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &DohCustomizedServerOpenApiVO{}
 
-// DohCustomizedServerOpenApiVO Custom Service list. Up to 2 DoH default and custom Servers can be selected, setting the parameter [enable] to true indicates the selection of the custom server.
+// DohCustomizedServerOpenApiVO struct for DohCustomizedServerOpenApiVO
 type DohCustomizedServerOpenApiVO struct {
 	// Custom service enable status
 	Enable bool `json:"enable"`

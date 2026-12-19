@@ -17,7 +17,7 @@ import (
 // checks if the MldConfigVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &MldConfigVO{}
 
-// MldConfigVO The querier configs for MLD snooping(ipv6).
+// MldConfigVO struct for MldConfigVO
 type MldConfigVO struct {
 	// Model of device,for example:EAP225
 	DeviceModel *string `json:"deviceModel,omitempty"`
@@ -31,18 +31,19 @@ type MldConfigVO struct {
 	GeneralQuerySourceIp *string `json:"generalQuerySourceIp,omitempty"`
 	// The number of specific group query messages sent by the device.
 	LastMemberQueryCount *int32 `json:"lastMemberQueryCount,omitempty"`
-	// The time interval for the device to send a specific group of query messages (unit: s).
+	// The time interval for the device to send a specific group of query messages. Unit: second. Unit: millisecond.
 	LastMemberQueryInterval *int32 `json:"lastMemberQueryInterval,omitempty"`
 	// The unique identification of the device.
 	Mac *string `json:"mac,omitempty"`
-	// The maximum response time of the host to the general query message (unit: s).
+	// The maximum response time of the host to the general query message. Unit: second. Unit: millisecond.
 	MaximumResponseTime *int32 `json:"maximumResponseTime,omitempty"`
 	// The primary id of the network.
 	NetworkId *string `json:"networkId,omitempty"`
 	// The name of the network.Name should contain 1 to 128 characters.
 	NetworkName *string `json:"networkName,omitempty"`
+	// The osw stack.
 	OswStack *OswStackInfoVO `json:"oswStack,omitempty"`
-	// The time interval for the MLD query to send query messages (unit: s).
+	// The time interval for the MLD query to send query messages. Unit: second. Unit: millisecond.
 	QueryInterval *int32 `json:"queryInterval,omitempty"`
 	// The id of the stacking devices.
 	StackId *string `json:"stackId,omitempty"`

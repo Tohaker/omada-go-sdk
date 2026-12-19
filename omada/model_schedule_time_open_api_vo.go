@@ -19,17 +19,17 @@ import (
 // checks if the ScheduleTimeOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ScheduleTimeOpenApiVO{}
 
-// ScheduleTimeOpenApiVO Time range profile schedule time config
+// ScheduleTimeOpenApiVO struct for ScheduleTimeOpenApiVO
 type ScheduleTimeOpenApiVO struct {
 	// Time range schedule time day type, 1 to 7 indicates Monday to Sunday, if parameter [dayMode] is 0 to 2, the input value for this field should be 0.
 	DayType int32 `json:"dayType"`
-	// Time range schedule end time (unit: hour); It should be within the range of 0–24.
+	// Time range schedule end time (unit: hour); It should be within the range of 0–24. When the value is 24, parameter [endTimeM] can only be 0.
 	EndTimeH int32 `json:"endTimeH"`
-	// Time range schedule end time (unit: minute); It should be a value as follows: [0, 15, 30, 45].
+	// Time range schedule end time (unit: minute); It should be a value as follows: [0, 15, 30, 45]. It can only be 0 when parameter [endTimeH] is 24.
 	EndTimeM int32 `json:"endTimeM"`
-	// Time range schedule start time (unit: hour); It should be within the range of 0–24.
+	// Time range schedule start time (unit: hour); It should be within the range of 0–24. When the value is 24, parameter [startTimeM] can only be 0.
 	StartTimeH int32 `json:"startTimeH"`
-	// Time range schedule start time (unit: minute); It should be a value as follows: [0, 15, 30, 45].
+	// Time range schedule start time (unit: minute); It should be a value as follows: [0, 15, 30, 45]. It can only be 0 when parameter [startTimeH] is 24.
 	StartTimeM int32 `json:"startTimeM"`
 }
 

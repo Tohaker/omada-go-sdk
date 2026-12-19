@@ -27,9 +27,12 @@ type TopologyClient struct {
 	Name *string `json:"name,omitempty"`
 	// Client Type.
 	Type *string `json:"type,omitempty"`
-	UplinkApInfo *TopologyClientUplinkApInfo `json:"uplinkApInfo,omitempty"`
-	UplinkGatewayInfo *TopologyClientUplinkGatewayInfo `json:"uplinkGatewayInfo,omitempty"`
-	UplinkSwitchInfo *TopologyClientUplinkSwitchInfo `json:"uplinkSwitchInfo,omitempty"`
+	// Uplink Information while Uplink Device is Ap.
+	UpApInfo *TopologyClientUplinkApInfo `json:"upApInfo,omitempty"`
+	// Uplink Information while Uplink Device is Gateway.
+	UpGatewayInfo *TopologyClientUplinkGatewayInfo `json:"upGatewayInfo,omitempty"`
+	// Uplink Information while Uplink Device is Switch.
+	UpSwitchInfo *TopologyClientUplinkSwitchInfo `json:"upSwitchInfo,omitempty"`
 	// Whether the client is wireless.
 	Wireless *bool `json:"wireless,omitempty"`
 }
@@ -179,100 +182,100 @@ func (o *TopologyClient) SetType(v string) {
 	o.Type = &v
 }
 
-// GetUplinkApInfo returns the UplinkApInfo field value if set, zero value otherwise.
-func (o *TopologyClient) GetUplinkApInfo() TopologyClientUplinkApInfo {
-	if o == nil || IsNil(o.UplinkApInfo) {
+// GetUpApInfo returns the UpApInfo field value if set, zero value otherwise.
+func (o *TopologyClient) GetUpApInfo() TopologyClientUplinkApInfo {
+	if o == nil || IsNil(o.UpApInfo) {
 		var ret TopologyClientUplinkApInfo
 		return ret
 	}
-	return *o.UplinkApInfo
+	return *o.UpApInfo
 }
 
-// GetUplinkApInfoOk returns a tuple with the UplinkApInfo field value if set, nil otherwise
+// GetUpApInfoOk returns a tuple with the UpApInfo field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *TopologyClient) GetUplinkApInfoOk() (*TopologyClientUplinkApInfo, bool) {
-	if o == nil || IsNil(o.UplinkApInfo) {
+func (o *TopologyClient) GetUpApInfoOk() (*TopologyClientUplinkApInfo, bool) {
+	if o == nil || IsNil(o.UpApInfo) {
 		return nil, false
 	}
-	return o.UplinkApInfo, true
+	return o.UpApInfo, true
 }
 
-// HasUplinkApInfo returns a boolean if a field has been set.
-func (o *TopologyClient) HasUplinkApInfo() bool {
-	if o != nil && !IsNil(o.UplinkApInfo) {
+// HasUpApInfo returns a boolean if a field has been set.
+func (o *TopologyClient) HasUpApInfo() bool {
+	if o != nil && !IsNil(o.UpApInfo) {
 		return true
 	}
 
 	return false
 }
 
-// SetUplinkApInfo gets a reference to the given TopologyClientUplinkApInfo and assigns it to the UplinkApInfo field.
-func (o *TopologyClient) SetUplinkApInfo(v TopologyClientUplinkApInfo) {
-	o.UplinkApInfo = &v
+// SetUpApInfo gets a reference to the given TopologyClientUplinkApInfo and assigns it to the UpApInfo field.
+func (o *TopologyClient) SetUpApInfo(v TopologyClientUplinkApInfo) {
+	o.UpApInfo = &v
 }
 
-// GetUplinkGatewayInfo returns the UplinkGatewayInfo field value if set, zero value otherwise.
-func (o *TopologyClient) GetUplinkGatewayInfo() TopologyClientUplinkGatewayInfo {
-	if o == nil || IsNil(o.UplinkGatewayInfo) {
+// GetUpGatewayInfo returns the UpGatewayInfo field value if set, zero value otherwise.
+func (o *TopologyClient) GetUpGatewayInfo() TopologyClientUplinkGatewayInfo {
+	if o == nil || IsNil(o.UpGatewayInfo) {
 		var ret TopologyClientUplinkGatewayInfo
 		return ret
 	}
-	return *o.UplinkGatewayInfo
+	return *o.UpGatewayInfo
 }
 
-// GetUplinkGatewayInfoOk returns a tuple with the UplinkGatewayInfo field value if set, nil otherwise
+// GetUpGatewayInfoOk returns a tuple with the UpGatewayInfo field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *TopologyClient) GetUplinkGatewayInfoOk() (*TopologyClientUplinkGatewayInfo, bool) {
-	if o == nil || IsNil(o.UplinkGatewayInfo) {
+func (o *TopologyClient) GetUpGatewayInfoOk() (*TopologyClientUplinkGatewayInfo, bool) {
+	if o == nil || IsNil(o.UpGatewayInfo) {
 		return nil, false
 	}
-	return o.UplinkGatewayInfo, true
+	return o.UpGatewayInfo, true
 }
 
-// HasUplinkGatewayInfo returns a boolean if a field has been set.
-func (o *TopologyClient) HasUplinkGatewayInfo() bool {
-	if o != nil && !IsNil(o.UplinkGatewayInfo) {
+// HasUpGatewayInfo returns a boolean if a field has been set.
+func (o *TopologyClient) HasUpGatewayInfo() bool {
+	if o != nil && !IsNil(o.UpGatewayInfo) {
 		return true
 	}
 
 	return false
 }
 
-// SetUplinkGatewayInfo gets a reference to the given TopologyClientUplinkGatewayInfo and assigns it to the UplinkGatewayInfo field.
-func (o *TopologyClient) SetUplinkGatewayInfo(v TopologyClientUplinkGatewayInfo) {
-	o.UplinkGatewayInfo = &v
+// SetUpGatewayInfo gets a reference to the given TopologyClientUplinkGatewayInfo and assigns it to the UpGatewayInfo field.
+func (o *TopologyClient) SetUpGatewayInfo(v TopologyClientUplinkGatewayInfo) {
+	o.UpGatewayInfo = &v
 }
 
-// GetUplinkSwitchInfo returns the UplinkSwitchInfo field value if set, zero value otherwise.
-func (o *TopologyClient) GetUplinkSwitchInfo() TopologyClientUplinkSwitchInfo {
-	if o == nil || IsNil(o.UplinkSwitchInfo) {
+// GetUpSwitchInfo returns the UpSwitchInfo field value if set, zero value otherwise.
+func (o *TopologyClient) GetUpSwitchInfo() TopologyClientUplinkSwitchInfo {
+	if o == nil || IsNil(o.UpSwitchInfo) {
 		var ret TopologyClientUplinkSwitchInfo
 		return ret
 	}
-	return *o.UplinkSwitchInfo
+	return *o.UpSwitchInfo
 }
 
-// GetUplinkSwitchInfoOk returns a tuple with the UplinkSwitchInfo field value if set, nil otherwise
+// GetUpSwitchInfoOk returns a tuple with the UpSwitchInfo field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *TopologyClient) GetUplinkSwitchInfoOk() (*TopologyClientUplinkSwitchInfo, bool) {
-	if o == nil || IsNil(o.UplinkSwitchInfo) {
+func (o *TopologyClient) GetUpSwitchInfoOk() (*TopologyClientUplinkSwitchInfo, bool) {
+	if o == nil || IsNil(o.UpSwitchInfo) {
 		return nil, false
 	}
-	return o.UplinkSwitchInfo, true
+	return o.UpSwitchInfo, true
 }
 
-// HasUplinkSwitchInfo returns a boolean if a field has been set.
-func (o *TopologyClient) HasUplinkSwitchInfo() bool {
-	if o != nil && !IsNil(o.UplinkSwitchInfo) {
+// HasUpSwitchInfo returns a boolean if a field has been set.
+func (o *TopologyClient) HasUpSwitchInfo() bool {
+	if o != nil && !IsNil(o.UpSwitchInfo) {
 		return true
 	}
 
 	return false
 }
 
-// SetUplinkSwitchInfo gets a reference to the given TopologyClientUplinkSwitchInfo and assigns it to the UplinkSwitchInfo field.
-func (o *TopologyClient) SetUplinkSwitchInfo(v TopologyClientUplinkSwitchInfo) {
-	o.UplinkSwitchInfo = &v
+// SetUpSwitchInfo gets a reference to the given TopologyClientUplinkSwitchInfo and assigns it to the UpSwitchInfo field.
+func (o *TopologyClient) SetUpSwitchInfo(v TopologyClientUplinkSwitchInfo) {
+	o.UpSwitchInfo = &v
 }
 
 // GetWireless returns the Wireless field value if set, zero value otherwise.
@@ -329,14 +332,14 @@ func (o TopologyClient) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Type) {
 		toSerialize["type"] = o.Type
 	}
-	if !IsNil(o.UplinkApInfo) {
-		toSerialize["uplinkApInfo"] = o.UplinkApInfo
+	if !IsNil(o.UpApInfo) {
+		toSerialize["upApInfo"] = o.UpApInfo
 	}
-	if !IsNil(o.UplinkGatewayInfo) {
-		toSerialize["uplinkGatewayInfo"] = o.UplinkGatewayInfo
+	if !IsNil(o.UpGatewayInfo) {
+		toSerialize["upGatewayInfo"] = o.UpGatewayInfo
 	}
-	if !IsNil(o.UplinkSwitchInfo) {
-		toSerialize["uplinkSwitchInfo"] = o.UplinkSwitchInfo
+	if !IsNil(o.UpSwitchInfo) {
+		toSerialize["upSwitchInfo"] = o.UpSwitchInfo
 	}
 	if !IsNil(o.Wireless) {
 		toSerialize["wireless"] = o.Wireless

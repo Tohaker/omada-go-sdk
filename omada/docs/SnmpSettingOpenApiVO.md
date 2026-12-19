@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AuthMode** | Pointer to **int32** | Authentication Mode should be a value as follows: 1: MD5; 2: SHA. When Security Level is AuthNoPriv or AuthPriv, this field is required | [optional] 
-**CommunityString** | Pointer to **string** | Community string, valid when parameter [snmpV1V2CEnable] is true. The communityString should contain at least 10 characters, using a combination of numbers, letters or special characters.  The communityString should not contain consecutive identical characters. | [optional] 
+**CommunityString** | Pointer to **string** | Community string, required and valid when parameter [snmpV1V2CEnable] is true. The communityString should contain at least 10 characters, using a combination of numbers, letters or special characters.  Symbols &#x60;~!@#$%^&amp;*()_-+&#x3D;{}[]:;&#39;|&lt;&gt;,./ are supported.The communityString should not contain consecutive identical characters. | [optional] 
 **Contact** | Pointer to **string** | Contact | [optional] 
 **Location** | Pointer to **string** | Location | [optional] 
 **Password** | Pointer to **string** | The password should contain at least 10 characters, using a combination of numbers, letters or special characters.  The password should not contain consecutive identical characters.  Username and Password should not be the same. | [optional] 

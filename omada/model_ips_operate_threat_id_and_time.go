@@ -19,7 +19,7 @@ import (
 // checks if the IpsOperateThreatIdAndTime type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &IpsOperateThreatIdAndTime{}
 
-// IpsOperateThreatIdAndTime IPS threatId and Time list.
+// IpsOperateThreatIdAndTime struct for IpsOperateThreatIdAndTime
 type IpsOperateThreatIdAndTime struct {
 	// Threat ID
 	Id string `json:"id"`

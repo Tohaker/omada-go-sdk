@@ -4,12 +4,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**FifthSwitch** | Pointer to [**NameRebootVO**](NameRebootVO.md) |  | [optional] 
-**FirstSwitch** | Pointer to [**NameRebootVO**](NameRebootVO.md) |  | [optional] 
-**FourthSwitch** | Pointer to [**NameRebootVO**](NameRebootVO.md) |  | [optional] 
-**OtherSwitch** | Pointer to [**NameRebootVO**](NameRebootVO.md) |  | [optional] 
-**SecondSwitch** | Pointer to [**NameRebootVO**](NameRebootVO.md) |  | [optional] 
-**ThirdSwitch** | Pointer to [**NameRebootVO**](NameRebootVO.md) |  | [optional] 
+**FifthSwitch** | Pointer to [**NameRebootVO**](NameRebootVO.md) | Fifth switch reboot information | [optional] 
+**FirstSwitch** | Pointer to [**NameRebootVO**](NameRebootVO.md) | First switch reboot information | [optional] 
+**FourthSwitch** | Pointer to [**NameRebootVO**](NameRebootVO.md) | Fourth switch reboot information | [optional] 
+**OtherSwitch** | Pointer to [**NameRebootVO**](NameRebootVO.md) | Other switch reboot information | [optional] 
+**SecondSwitch** | Pointer to [**NameRebootVO**](NameRebootVO.md) | Second switch reboot information | [optional] 
+**ThirdSwitch** | Pointer to [**NameRebootVO**](NameRebootVO.md) | Third switch reboot information | [optional] 
 **TotalSwitchTimes** | Pointer to **int32** | Switch total reboot times | [optional] 
 
 ## Methods

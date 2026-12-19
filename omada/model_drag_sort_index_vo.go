@@ -21,10 +21,13 @@ var _ MappedNullable = &DragSortIndexVO{}
 
 // DragSortIndexVO struct for DragSortIndexVO
 type DragSortIndexVO struct {
-	// DragSort indexes. The key corresponds to the rule id and the value corresponds to the new index value.
+	// The order in which items take effect. The map key is the item ID, and the map value is the index to set.
 	Indexes map[string]int32 `json:"indexes"`
+	// Omada controller ID.
 	OmadacId *string `json:"omadacId,omitempty"`
+	// Site ID.
 	SiteId *string `json:"siteId,omitempty"`
+	// Type of the items to sort.
 	Type *string `json:"type,omitempty"`
 }
 

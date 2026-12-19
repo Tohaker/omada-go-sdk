@@ -21,8 +21,11 @@ var _ MappedNullable = &QueueScheduleConfigVO{}
 
 // QueueScheduleConfigVO struct for QueueScheduleConfigVO
 type QueueScheduleConfigVO struct {
+	// Queue index from TC-0 to TC-7, where 0 means TC-0 and 7 means TC-7.
 	Queue int32 `json:"queue"`
+	// Scheduler type, should be 1 or 2: 1 for Strict, 2 for Weighted.
 	Type int32 `json:"type"`
+	// Queue weight ratio, should be between 1 and 127. Editable only when scheduler type is Weighted. Default is null.
 	Weight *int32 `json:"weight,omitempty"`
 }
 

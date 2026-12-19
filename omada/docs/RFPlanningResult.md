@@ -7,7 +7,8 @@ Name | Type | Description | Notes
 **AfterIndex** | Pointer to **int32** | Index after WLAN Optimization, between 0 and 100. | [optional] 
 **BeforeIndex** | Pointer to **int32** | Index before WLAN Optimization, between 0 and 100. | [optional] 
 **FailType** | Pointer to **int32** | Type of failure. 0: Failure before deployment. 1: Failure after deployment. | [optional] 
-**PlanningHistroyId** | Pointer to **string** | Planning histroy ID. | [optional] 
+**Id** | Pointer to **string** | Planning histroy ID, unified primary ID | [optional] 
+**PlanningHistroyId** | Pointer to **string** | Planning histroy ID, kept for backward compatibility and equivalent to id. This field will be removed in a future release; use id instead. | [optional] 
 **Status** | **int32** | 0: Not in scanning status and a WLAN Optimization has been just successfully executed. 1: Not in scanning status and there&#39;s no WLAN Optimization result. 2: In RF planning status. 3: In RF planning canceling status. | 
 
 ## Methods
@@ -103,6 +104,31 @@ SetFailType sets FailType field to given value.
 `func (o *RFPlanningResult) HasFailType() bool`
 
 HasFailType returns a boolean if a field has been set.
+
+### GetId
+
+`func (o *RFPlanningResult) GetId() string`
+
+GetId returns the Id field if non-nil, zero value otherwise.
+
+### GetIdOk
+
+`func (o *RFPlanningResult) GetIdOk() (*string, bool)`
+
+GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetId
+
+`func (o *RFPlanningResult) SetId(v string)`
+
+SetId sets Id field to given value.
+
+### HasId
+
+`func (o *RFPlanningResult) HasId() bool`
+
+HasId returns a boolean if a field has been set.
 
 ### GetPlanningHistroyId
 

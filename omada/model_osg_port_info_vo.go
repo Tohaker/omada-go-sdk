@@ -17,12 +17,17 @@ import (
 // checks if the OsgPortInfoVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OsgPortInfoVO{}
 
-// OsgPortInfoVO Gateway port info list
+// OsgPortInfoVO struct for OsgPortInfoVO
 type OsgPortInfoVO struct {
+	// Port working mode. 0: WAN, 1: LAN.
 	Mode *int32 `json:"mode,omitempty"`
+	// Port name.
 	Name *string `json:"name,omitempty"`
+	// Physical port type. 0: normal copper port, 1: SFP port, 2: SFP+ port.
 	PhysicalType *int32 `json:"physicalType,omitempty"`
+	// Port id.
 	Port *int32 `json:"port,omitempty"`
+	// Port type. 0: WAN, 1: WAN/LAN, 2: LAN, 3: PHY port.
 	Type *int32 `json:"type,omitempty"`
 }
 

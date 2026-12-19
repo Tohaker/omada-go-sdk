@@ -17,7 +17,7 @@ import (
 // checks if the ModelFwVersionReleaseNoteInfo type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ModelFwVersionReleaseNoteInfo{}
 
-// ModelFwVersionReleaseNoteInfo Release Notes information for a firmware series
+// ModelFwVersionReleaseNoteInfo struct for ModelFwVersionReleaseNoteInfo
 type ModelFwVersionReleaseNoteInfo struct {
 	// Current version number, such as \"2.5.0 Build 20190118 Rel. 64821\"
 	CurrentVersion *string `json:"currentVersion,omitempty"`

@@ -21,7 +21,7 @@ var _ MappedNullable = &DeviceListAddByDevicekeyOpenApiVO{}
 
 // DeviceListAddByDevicekeyOpenApiVO struct for DeviceListAddByDevicekeyOpenApiVO
 type DeviceListAddByDevicekeyOpenApiVO struct {
-	// add devices list
+	// add devices list. Required.
 	Devices []AddDeviceByDevicekeyOpenApiVO `json:"devices"`
 }
 

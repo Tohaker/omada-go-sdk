@@ -7,10 +7,12 @@ Name | Type | Description | Notes
 **CombinedGateway** | Pointer to **bool** | Whether the current site is combined gateway | [optional] 
 **CurrentPage** | Pointer to **int32** | Current page number. | [optional] 
 **CurrentSize** | Pointer to **int32** | Number of entries per page. | [optional] 
-**Data** | Pointer to [**[]LanNetworkQueryOpenApiV3VO**](LanNetworkQueryOpenApiV3VO.md) |  | [optional] 
+**Data** | Pointer to [**[]LanNetworkQueryOpenApiV3VO**](LanNetworkQueryOpenApiV3VO.md) | Items on the current page. | [optional] 
+**DhcpPresetOptions** | Pointer to [**[]DhcpOptionAppVO**](DhcpOptionAppVO.md) | The preset DHCP options available for the LAN network. | [optional] 
 **DhcpRangePoolSize** | Pointer to **int32** | The size of DHCP range pool supported by the lan network DHCP. | [optional] 
 **InterfaceNum** | Pointer to **int32** | The number of interface supported by current gateway. | [optional] 
 **OsgSupportIgmpSnooping** | Pointer to **[]string** | The name of the model that supports IgmpSnooping under site. | [optional] 
+**SupportAllowInternetAccess** | Pointer to **bool** | Whether it supports Allow Internet Access. | [optional] 
 **SupportArpDetection** | Pointer to **bool** | Whether ARP Detection is supported of the lan network. | [optional] 
 **SupportCustomDhcpOption** | Pointer to **bool** | Whether custom DHCP option configuration is supported of the lan netowrk. | [optional] 
 **SupportDefault** | Pointer to **bool** | Whether to allow the selection of Default VLAN. | [optional] 
@@ -144,6 +146,31 @@ SetData sets Data field to given value.
 
 HasData returns a boolean if a field has been set.
 
+### GetDhcpPresetOptions
+
+`func (o *LanNetworkOpenApiV3GridVOLanNetworkQueryOpenApiV3VO) GetDhcpPresetOptions() []DhcpOptionAppVO`
+
+GetDhcpPresetOptions returns the DhcpPresetOptions field if non-nil, zero value otherwise.
+
+### GetDhcpPresetOptionsOk
+
+`func (o *LanNetworkOpenApiV3GridVOLanNetworkQueryOpenApiV3VO) GetDhcpPresetOptionsOk() (*[]DhcpOptionAppVO, bool)`
+
+GetDhcpPresetOptionsOk returns a tuple with the DhcpPresetOptions field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDhcpPresetOptions
+
+`func (o *LanNetworkOpenApiV3GridVOLanNetworkQueryOpenApiV3VO) SetDhcpPresetOptions(v []DhcpOptionAppVO)`
+
+SetDhcpPresetOptions sets DhcpPresetOptions field to given value.
+
+### HasDhcpPresetOptions
+
+`func (o *LanNetworkOpenApiV3GridVOLanNetworkQueryOpenApiV3VO) HasDhcpPresetOptions() bool`
+
+HasDhcpPresetOptions returns a boolean if a field has been set.
+
 ### GetDhcpRangePoolSize
 
 `func (o *LanNetworkOpenApiV3GridVOLanNetworkQueryOpenApiV3VO) GetDhcpRangePoolSize() int32`
@@ -218,6 +245,31 @@ SetOsgSupportIgmpSnooping sets OsgSupportIgmpSnooping field to given value.
 `func (o *LanNetworkOpenApiV3GridVOLanNetworkQueryOpenApiV3VO) HasOsgSupportIgmpSnooping() bool`
 
 HasOsgSupportIgmpSnooping returns a boolean if a field has been set.
+
+### GetSupportAllowInternetAccess
+
+`func (o *LanNetworkOpenApiV3GridVOLanNetworkQueryOpenApiV3VO) GetSupportAllowInternetAccess() bool`
+
+GetSupportAllowInternetAccess returns the SupportAllowInternetAccess field if non-nil, zero value otherwise.
+
+### GetSupportAllowInternetAccessOk
+
+`func (o *LanNetworkOpenApiV3GridVOLanNetworkQueryOpenApiV3VO) GetSupportAllowInternetAccessOk() (*bool, bool)`
+
+GetSupportAllowInternetAccessOk returns a tuple with the SupportAllowInternetAccess field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSupportAllowInternetAccess
+
+`func (o *LanNetworkOpenApiV3GridVOLanNetworkQueryOpenApiV3VO) SetSupportAllowInternetAccess(v bool)`
+
+SetSupportAllowInternetAccess sets SupportAllowInternetAccess field to given value.
+
+### HasSupportAllowInternetAccess
+
+`func (o *LanNetworkOpenApiV3GridVOLanNetworkQueryOpenApiV3VO) HasSupportAllowInternetAccess() bool`
+
+HasSupportAllowInternetAccess returns a boolean if a field has been set.
 
 ### GetSupportArpDetection
 

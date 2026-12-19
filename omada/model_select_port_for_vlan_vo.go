@@ -17,7 +17,7 @@ import (
 // checks if the SelectPortForVlanVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SelectPortForVlanVO{}
 
-// SelectPortForVlanVO Device Ports
+// SelectPortForVlanVO struct for SelectPortForVlanVO
 type SelectPortForVlanVO struct {
 	// Whether the port is affected.
 	Enable *bool `json:"Enable,omitempty"`
@@ -59,6 +59,8 @@ type SelectPortForVlanVO struct {
 	NeedConfirmVoiceNetwork *bool `json:"needConfirmVoiceNetwork,omitempty"`
 	// The port network tag setting. 0:allow all, 1:block all, 2:custom
 	OswPortNetworkTagsSetting *int32 `json:"oswPortNetworkTagsSetting,omitempty"`
+	// physicalType. 0:普通电口，1:SFP类型端口，2:SFP+类型端口
+	PhysicalType *int32 `json:"physicalType,omitempty"`
 	// ID, for example: \"1/0/1\" (for switch port), \"3_e3f176e1c95a49849477636c43a49d3f\" (for gateway port).
 	PortId *string `json:"portId,omitempty"`
 	// Only valid when editEnable is false. It indicates the reason why the port is not selectable.Each Item should be a value as follows: -2: The port has been added to LAG. Lag member port can not be selected; -8: The port is wan port. Wan port can not be selected; -10: The AP’s LAN port cannot be configured; -12: The port's tags setting is not custom and therefore it can not be selected when creating multi vlan; -13: The port is stack port. Stack port can not be selected; -14: The number of VLANs has reached the limit of the Easy Managed Switch.
@@ -69,6 +71,7 @@ type SelectPortForVlanVO struct {
 	Type *int32 `json:"type,omitempty"`
 	// Whether the auto-select port is unselected by user.
 	UnSelectByUser *bool `json:"unSelectByUser,omitempty"`
+	// The upper device of the port
 	UpperDevice *DeviceBriefVO `json:"upperDevice,omitempty"`
 }
 
@@ -729,6 +732,38 @@ func (o *SelectPortForVlanVO) SetOswPortNetworkTagsSetting(v int32) {
 	o.OswPortNetworkTagsSetting = &v
 }
 
+// GetPhysicalType returns the PhysicalType field value if set, zero value otherwise.
+func (o *SelectPortForVlanVO) GetPhysicalType() int32 {
+	if o == nil || IsNil(o.PhysicalType) {
+		var ret int32
+		return ret
+	}
+	return *o.PhysicalType
+}
+
+// GetPhysicalTypeOk returns a tuple with the PhysicalType field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SelectPortForVlanVO) GetPhysicalTypeOk() (*int32, bool) {
+	if o == nil || IsNil(o.PhysicalType) {
+		return nil, false
+	}
+	return o.PhysicalType, true
+}
+
+// HasPhysicalType returns a boolean if a field has been set.
+func (o *SelectPortForVlanVO) HasPhysicalType() bool {
+	if o != nil && !IsNil(o.PhysicalType) {
+		return true
+	}
+
+	return false
+}
+
+// SetPhysicalType gets a reference to the given int32 and assigns it to the PhysicalType field.
+func (o *SelectPortForVlanVO) SetPhysicalType(v int32) {
+	o.PhysicalType = &v
+}
+
 // GetPortId returns the PortId field value if set, zero value otherwise.
 func (o *SelectPortForVlanVO) GetPortId() string {
 	if o == nil || IsNil(o.PortId) {
@@ -990,6 +1025,9 @@ func (o SelectPortForVlanVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.OswPortNetworkTagsSetting) {
 		toSerialize["oswPortNetworkTagsSetting"] = o.OswPortNetworkTagsSetting
+	}
+	if !IsNil(o.PhysicalType) {
+		toSerialize["physicalType"] = o.PhysicalType
 	}
 	if !IsNil(o.PortId) {
 		toSerialize["portId"] = o.PortId

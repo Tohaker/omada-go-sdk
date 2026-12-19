@@ -12,6 +12,8 @@ package omada
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the CreateSiteTagOpenApiVO type satisfies the MappedNullable interface at compile time
@@ -20,15 +22,18 @@ var _ MappedNullable = &CreateSiteTagOpenApiVO{}
 // CreateSiteTagOpenApiVO struct for CreateSiteTagOpenApiVO
 type CreateSiteTagOpenApiVO struct {
 	// Tag name should contain 1 to 128 ASCII characters
-	Name *string `json:"name,omitempty"`
+	Name string `json:"name"`
 }
+
+type _CreateSiteTagOpenApiVO CreateSiteTagOpenApiVO
 
 // NewCreateSiteTagOpenApiVO instantiates a new CreateSiteTagOpenApiVO object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreateSiteTagOpenApiVO() *CreateSiteTagOpenApiVO {
+func NewCreateSiteTagOpenApiVO(name string) *CreateSiteTagOpenApiVO {
 	this := CreateSiteTagOpenApiVO{}
+	this.Name = name
 	return &this
 }
 
@@ -40,36 +45,28 @@ func NewCreateSiteTagOpenApiVOWithDefaults() *CreateSiteTagOpenApiVO {
 	return &this
 }
 
-// GetName returns the Name field value if set, zero value otherwise.
+// GetName returns the Name field value
 func (o *CreateSiteTagOpenApiVO) GetName() string {
-	if o == nil || IsNil(o.Name) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.Name
+
+	return o.Name
 }
 
-// GetNameOk returns a tuple with the Name field value if set, nil otherwise
+// GetNameOk returns a tuple with the Name field value
 // and a boolean to check if the value has been set.
 func (o *CreateSiteTagOpenApiVO) GetNameOk() (*string, bool) {
-	if o == nil || IsNil(o.Name) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Name, true
+	return &o.Name, true
 }
 
-// HasName returns a boolean if a field has been set.
-func (o *CreateSiteTagOpenApiVO) HasName() bool {
-	if o != nil && !IsNil(o.Name) {
-		return true
-	}
-
-	return false
-}
-
-// SetName gets a reference to the given string and assigns it to the Name field.
+// SetName sets field value
 func (o *CreateSiteTagOpenApiVO) SetName(v string) {
-	o.Name = &v
+	o.Name = v
 }
 
 func (o CreateSiteTagOpenApiVO) MarshalJSON() ([]byte, error) {
@@ -82,10 +79,45 @@ func (o CreateSiteTagOpenApiVO) MarshalJSON() ([]byte, error) {
 
 func (o CreateSiteTagOpenApiVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Name) {
-		toSerialize["name"] = o.Name
-	}
+	toSerialize["name"] = o.Name
 	return toSerialize, nil
+}
+
+func (o *CreateSiteTagOpenApiVO) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"name",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varCreateSiteTagOpenApiVO := _CreateSiteTagOpenApiVO{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varCreateSiteTagOpenApiVO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = CreateSiteTagOpenApiVO(varCreateSiteTagOpenApiVO)
+
+	return err
 }
 
 type NullableCreateSiteTagOpenApiVO struct {

@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CustomRateLimit** | Pointer to [**CustomRateLimitOpenApiVO**](CustomRateLimitOpenApiVO.md) |  | [optional] 
+**CustomRateLimit** | Pointer to [**CustomRateLimitOpenApiVO**](CustomRateLimitOpenApiVO.md) | Custom configuration rate limit. | [optional] 
 **Mode** | **int32** | Mode of configure rate limit should be a value as follows: 0: customRateLimit; 1: rateLimitProfileId. | 
 **RateLimitProfileId** | Pointer to **string** | This field represents Rate limit profile ID. Rate limit profile can be created using &#39;Create rate limit profile&#39; interface, and Rate limit profile ID can be obtained from &#39;Get rate limit profile list&#39; interface | [optional] 
 

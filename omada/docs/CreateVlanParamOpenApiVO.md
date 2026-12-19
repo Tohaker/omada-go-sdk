@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**DeviceConfig** | [**SelectPortBindingBriefVO**](SelectPortBindingBriefVO.md) |  | 
-**LanNetwork** | [**LanNetworkOpenApiV3VO**](LanNetworkOpenApiV3VO.md) |  | 
+**DeviceConfig** | [**SelectPortBindingBriefVO**](SelectPortBindingBriefVO.md) | Devcie config. | 
+**LanNetwork** | [**LanNetworkOpenApiV3VO**](LanNetworkOpenApiV3VO.md) | Lan network. | 
 
 ## Methods
 

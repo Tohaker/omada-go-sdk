@@ -1,109 +1,119 @@
 # WiredNetworkAPI
 
-All URIs are relative to *https://use1-omada-northbound.tplinkcloud.com*
+All URIs are relative to *http://localhost:8088*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**BatchIsolateLanNetwork1**](WiredNetworkAPI.md#batchisolatelannetwork1) | **Post** /openapi/v2/{omadacId}/sites/{siteId}/lan-networks/batch-isolate | Batch isolate network
+[**BatchIsolateLanNetwork1ByVersionHeader**](WiredNetworkAPI.md#batchisolatelannetwork1byversionheader) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/lan-networks/batch-isolate | Batch isolate network V2
 [**CheckNetworkParamWhenCreate**](WiredNetworkAPI.md#checknetworkparamwhencreate) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/networks/param-check | Check basic parameters when creating network
 [**CheckNetworkParamWhenModify**](WiredNetworkAPI.md#checknetworkparamwhenmodify) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/networks/{networkId}/param-check | Check basic parameters when modifying the network
 [**CheckParamAndGetPreConfig**](WiredNetworkAPI.md#checkparamandgetpreconfig) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/networks/check | Check all parameters and generate configuration when creating network
 [**CheckParamAndGetPreConfigWhenModify**](WiredNetworkAPI.md#checkparamandgetpreconfigwhenmodify) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/networks/{networkId}/check | Check all parameters and generate configuration when modifying the network
 [**CheckPortBindingParamWhenCreate**](WiredNetworkAPI.md#checkportbindingparamwhencreate) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/networks/ports-check | Check selected ports when creating network
 [**CheckPortBindingParamWhenModify**](WiredNetworkAPI.md#checkportbindingparamwhenmodify) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/networks/{networkId}/ports-check | Check port binding when modifying network
+[**CheckVirtualWanDeletion**](WiredNetworkAPI.md#checkvirtualwandeletion) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/virtual-wans/deletion-check | Check virtual WAN used
 [**CheckVirtualWanUsed1**](WiredNetworkAPI.md#checkvirtualwanused1) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/virtual-wans/delete-check | Check Virtual Wan Used
 [**CheckWanLanStatus1**](WiredNetworkAPI.md#checkwanlanstatus1) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/wan-lan-status | Check WAN-LAN status
-[**ConfirmCreateVlanNetwork**](WiredNetworkAPI.md#confirmcreatevlannetwork) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/networks/confirm | Confirm create lan network
-[**ConfirmModifyVlanNetwork**](WiredNetworkAPI.md#confirmmodifyvlannetwork) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/networks/{networkId}/confirm | Confirm modify lan network
+[**ConfirmCreateVlanNetwork**](WiredNetworkAPI.md#confirmcreatevlannetwork) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/networks/confirm | Confirm create LAN network
+[**ConfirmModifyVlanNetwork**](WiredNetworkAPI.md#confirmmodifyvlannetwork) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/networks/{networkId}/confirm | Confirm modify LAN network
 [**CreateLanDns**](WiredNetworkAPI.md#createlandns) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/setting/lan/dns | Create a LAN DNS rule
-[**CreateLanNetwork**](WiredNetworkAPI.md#createlannetwork) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/lan-networks | Create LAN network
 [**CreateLanNetworkV2**](WiredNetworkAPI.md#createlannetworkv2) | **Post** /openapi/v2/{omadacId}/sites/{siteId}/lan-networks | Create LAN network
-[**CreateLanProfile**](WiredNetworkAPI.md#createlanprofile) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/lan-profiles | Create new LAN profile
+[**CreateLanNetworkV2ByVersionHeader**](WiredNetworkAPI.md#createlannetworkv2byversionheader) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/lan-networks | Create LAN network
 [**CreateOswLanProfile**](WiredNetworkAPI.md#createoswlanprofile) | **Post** /openapi/v2/{omadacId}/sites/{siteId}/lan-profiles | Create new switch profile
+[**CreateOswLanProfileByVersionHeader**](WiredNetworkAPI.md#createoswlanprofilebyversionheader) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/lan-profiles | Create new switch profile V2
 [**CreateVirtualWan**](WiredNetworkAPI.md#createvirtualwan) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/setting/virtual-wans | Create virtual WAN
-[**CreateVlans1**](WiredNetworkAPI.md#createvlans1) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/lan-vlans | Batch create vlans
+[**CreateVlans1**](WiredNetworkAPI.md#createvlans1) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/lan-vlans | Batch create VLANs
 [**DeleteLanDns**](WiredNetworkAPI.md#deletelandns) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/setting/lan/dns/{dnsId} | Delete an existing LAN DNS rule
 [**DeleteLanNetwork**](WiredNetworkAPI.md#deletelannetwork) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/lan-networks/{networkId} | Delete LAN network
-[**DeleteLanProfile**](WiredNetworkAPI.md#deletelanprofile) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/lan-profiles/{profileId} | Delete an existing LAN profile
 [**DeleteOswLanProfile**](WiredNetworkAPI.md#deleteoswlanprofile) | **Delete** /openapi/v2/{omadacId}/sites/{siteId}/lan-profiles/{profileId} | Delete an existing switch profile
+[**DeleteOswLanProfileByVersionHeader**](WiredNetworkAPI.md#deleteoswlanprofilebyversionheader) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/lan-profiles/{profileId} | Delete an existing switch profile V2
 [**DeleteVirtualWan1**](WiredNetworkAPI.md#deletevirtualwan1) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/setting/virtual-wans/{virtualWanId} | Delete virtual WAN
 [**GetAllInterfacesForBatchIsolate1**](WiredNetworkAPI.md#getallinterfacesforbatchisolate1) | **Get** /openapi/v2/{omadacId}/sites/{siteId}/lan-networks/isolate/interfaces | Get interface List
-[**GetAllLanNetworks**](WiredNetworkAPI.md#getalllannetworks) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/lan-networks/all | Get all networks for the omada id and site id
-[**GetAllValidVlansInSiteForSwitchOuiBasedVlan1**](WiredNetworkAPI.md#getallvalidvlansinsiteforswitchouibasedvlan1) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules/valid-vlans | Get valid vlanList for switch oui based vlan
-[**GetAutoEffectDevicesWhenCreate**](WiredNetworkAPI.md#getautoeffectdeviceswhencreate) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/networks/auto-effect-devices | Get auto effect devices when creating network
-[**GetAutoEffectDevicesWhenModify**](WiredNetworkAPI.md#getautoeffectdeviceswhenmodify) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/networks/{networkId}/auto-effect-devices | Get auto effect devices when modifying network
-[**GetAutoSelectDevicesWhenModify**](WiredNetworkAPI.md#getautoselectdeviceswhenmodify) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/networks/{networkId}/auto-select-devices | Get auto select devices when modifying network
+[**GetAllInterfacesForBatchIsolate1ByVersionHeader**](WiredNetworkAPI.md#getallinterfacesforbatchisolate1byversionheader) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/lan-networks/isolate/interfaces | Get interface list V2
+[**GetAllLanNetworks**](WiredNetworkAPI.md#getalllannetworks) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/lan-networks/all | Get all networks for the Omada ID and site ID
+[**GetAllValidVlansInSiteForSwitchOuiBasedVlan1**](WiredNetworkAPI.md#getallvalidvlansinsiteforswitchouibasedvlan1) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/switch-oui-rules/valid-vlans | Get valid vlanList for switch OUI based VLAN
+[**GetAutoEffectDevicesWhenCreate**](WiredNetworkAPI.md#getautoeffectdeviceswhencreate) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/networks/auto-effect-devices | Query auto effect devices when creating network
+[**GetAutoEffectDevicesWhenModify**](WiredNetworkAPI.md#getautoeffectdeviceswhenmodify) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/networks/{networkId}/auto-effect-devices | Query auto effect devices when modifying network
+[**GetAutoSelectDevicesWhenModify**](WiredNetworkAPI.md#getautoselectdeviceswhenmodify) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/networks/{networkId}/auto-select-devices | Query auto select devices when modifying network
 [**GetAvailableVirtualWan**](WiredNetworkAPI.md#getavailablevirtualwan) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/available-virtual-wans | Query available virtual WAN list
-[**GetAvailableWanPorts1**](WiredNetworkAPI.md#getavailablewanports1) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/wan-ports | Get available wan ports
-[**GetBandScanResult**](WiredNetworkAPI.md#getbandscanresult) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/internet/band-scan/{portUuid} | Get band scan result.
+[**GetAvailableVirtualWanVlanId**](WiredNetworkAPI.md#getavailablevirtualwanvlanid) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/virtual-wans/available-vlan | Get available Virtual WAN VLAN ID
+[**GetAvailableWanPorts1**](WiredNetworkAPI.md#getavailablewanports1) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/wan-ports | Get available WAN ports
+[**GetBandScanResult**](WiredNetworkAPI.md#getbandscanresult) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/internet/band-scan/{portUuid} | Get band scan result
 [**GetDeliveringProcess**](WiredNetworkAPI.md#getdeliveringprocess) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/networks/{networkId}/process | Get network delivering process and config
 [**GetDeliveringProcessWithoutConfig**](WiredNetworkAPI.md#getdeliveringprocesswithoutconfig) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/networks/{networkId}/brief-process | Get network delivering process
-[**GetDevicePortSupportVlansInfo**](WiredNetworkAPI.md#getdeviceportsupportvlansinfo) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/networks/device-support-ports | Get device port info on whether support any of current vlans
+[**GetDevicePortSupportVlansInfo**](WiredNetworkAPI.md#getdeviceportsupportvlansinfo) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/networks/device-support-ports | Query device port info on whether support any of current VLANs
 [**GetDhcpServerDevCapForNetwork**](WiredNetworkAPI.md#getdhcpserverdevcapfornetwork) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/networks/{networkId}/dhcp-server/capabilities | Get the capabilities of the DHCP server under the network
-[**GetDhcpServerInfoForNetwork**](WiredNetworkAPI.md#getdhcpserverinfofornetwork) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/networks/{networkId}/dhcp-server-info | Get the address pool of the DHCP server under the network and the number of available IPs
+[**GetDhcpServerInfoForNetwork**](WiredNetworkAPI.md#getdhcpserverinfofornetwork) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/networks/{networkId}/dhcp-server-info | Get the address pool of the DHCP server under the network and the number of available IPS
 [**GetGridAllClients1**](WiredNetworkAPI.md#getgridallclients1) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/networks/client | Get client list
+[**GetGridClientsByNetwork**](WiredNetworkAPI.md#getgridclientsbynetwork) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/networks/clients | Get client list
 [**GetGridLanDns**](WiredNetworkAPI.md#getgridlandns) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/lan/dns | Get LAN DNS list
-[**GetGridSupportVlanNetworkDevicesBySite**](WiredNetworkAPI.md#getgridsupportvlannetworkdevicesbysite) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/networks/devices | Get devices list that can be dhcp server
+[**GetGridSupportVlanNetworkDevicesBySite**](WiredNetworkAPI.md#getgridsupportvlannetworkdevicesbysite) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/networks/devices | Get devices list that can be DHCP server
 [**GetGridVirtualWan**](WiredNetworkAPI.md#getgridvirtualwan) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/virtual-wans | Query virtual WAN list
 [**GetGridVlanNetworkAffectedDevicePorts**](WiredNetworkAPI.md#getgridvlannetworkaffecteddeviceports) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/networks/{networkId}/vlan/{vlan}/ports | Get the ports of devices that use the network
-[**GetGridVlans**](WiredNetworkAPI.md#getgridvlans) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/networks/vlans | Get the networks whose purpose is vlan
-[**GetInterfaceLanNetwork**](WiredNetworkAPI.md#getinterfacelannetwork) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/lan-networks/interface | Get all \&quot;single\&quot;/\&quot;multi\&quot; interface lan network
+[**GetGridVlans**](WiredNetworkAPI.md#getgridvlans) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/networks/vlans | Get the networks whose purpose is VLAN
 [**GetInterfaceLanNetworkV2**](WiredNetworkAPI.md#getinterfacelannetworkv2) | **Get** /openapi/v2/{omadacId}/sites/{siteId}/lan-networks/interface | Get all \&quot;single\&quot;/\&quot;multi\&quot; interface lan network V2
+[**GetInterfaceLanNetworkV2ByVersionHeader**](WiredNetworkAPI.md#getinterfacelannetworkv2byversionheader) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/lan-networks/interface | Get all \&quot;single\&quot;/\&quot;multi\&quot; interface lan network V2
 [**GetInternet**](WiredNetworkAPI.md#getinternet) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/internet | Get internet info
 [**GetInternetBasicPortInfo1**](WiredNetworkAPI.md#getinternetbasicportinfo1) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/internet/basic-info | Get internet basic info
 [**GetInternetLoadBalance1**](WiredNetworkAPI.md#getinternetloadbalance1) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/internet/load-balance | Get internet load balance config
-[**GetIpptInternet**](WiredNetworkAPI.md#getipptinternet) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/internet | Get internet info by mac
-[**GetIspScanResult**](WiredNetworkAPI.md#getispscanresult) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/internet/isp-scan/{portUuid} | Get Isp scan result
+[**GetIpptInternet**](WiredNetworkAPI.md#getipptinternet) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/internet | Get internet info by MAC
+[**GetIspScanResult**](WiredNetworkAPI.md#getispscanresult) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/internet/isp-scan/{portUuid} | Get ISP scan result
 [**GetLanNetwork**](WiredNetworkAPI.md#getlannetwork) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/lan-networks/{networkId} | Get LAN network
-[**GetLanNetworkList**](WiredNetworkAPI.md#getlannetworklist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/lan-networks | Get LAN network list
 [**GetLanNetworkListV2**](WiredNetworkAPI.md#getlannetworklistv2) | **Get** /openapi/v2/{omadacId}/sites/{siteId}/lan-networks | Get LAN network list
+[**GetLanNetworkListV2ByVersionHeader**](WiredNetworkAPI.md#getlannetworklistv2byversionheader) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/lan-networks | Get LAN network list V2
 [**GetLanNetworkListV3**](WiredNetworkAPI.md#getlannetworklistv3) | **Get** /openapi/v3/{omadacId}/sites/{siteId}/lan-networks | Get LAN network list V3
-[**GetLanProfileList**](WiredNetworkAPI.md#getlanprofilelist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/lan-profiles | Get LAN profile list
-[**GetLoadBalanceWeightStatus**](WiredNetworkAPI.md#getloadbalanceweightstatus) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/internet/load-balance/status | Check Wan Loadbalance status
+[**GetLoadBalanceWeightStatus**](WiredNetworkAPI.md#getloadbalanceweightstatus) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/internet/load-balance/status | Check WAN Loadbalance status
 [**GetLocationAndIspInfo**](WiredNetworkAPI.md#getlocationandispinfo) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/internet/location-isp | Get location and ISP info
-[**GetLteWanPortsConfig**](WiredNetworkAPI.md#getltewanportsconfig) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/internet/lte/ports-config | Get internet lte wan ports config
+[**GetLteWanPortsConfig**](WiredNetworkAPI.md#getltewanportsconfig) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/internet/lte/ports-config | Get internet LTE WAN ports config
 [**GetNetworksWithServersForReservation**](WiredNetworkAPI.md#getnetworkswithserversforreservation) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/networks/server-for-reservation | Get all networks that can reserve IP addresses and their corresponding servers
-[**GetOswForGivenLanNetworkIds**](WiredNetworkAPI.md#getoswforgivenlannetworkids) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/networks/switches | Get LAN network list
+[**GetOswForGivenLanNetworkIds**](WiredNetworkAPI.md#getoswforgivenlannetworkids) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/networks/switches | Query LAN network list
 [**GetOswLanProfileList**](WiredNetworkAPI.md#getoswlanprofilelist) | **Get** /openapi/v2/{omadacId}/sites/{siteId}/lan-profiles | Get switch profile list
+[**GetOswLanProfileListByVersionHeader**](WiredNetworkAPI.md#getoswlanprofilelistbyversionheader) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/lan-profiles | Get switch profile list V2
 [**GetOswPortLanNetInfo**](WiredNetworkAPI.md#getoswportlannetinfo) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/lan-switch-setting | Get switch port profile info
-[**GetSelectDevicePortsInfo**](WiredNetworkAPI.md#getselectdeviceportsinfo) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/networks/devices/ports | Get the port information of the selected devices when creating network
-[**GetSelectDevicePortsInfoWhenModify**](WiredNetworkAPI.md#getselectdeviceportsinfowhenmodify) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/networks/{networkId}/devices/ports | Get the port information of the selected devices when modifying the network
-[**GetSelectStackPortsInfo**](WiredNetworkAPI.md#getselectstackportsinfo) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/networks/stack/ports | Get the port information of the selected stacks when creating network
-[**GetSelectStackPortsInfoWhenModify**](WiredNetworkAPI.md#getselectstackportsinfowhenmodify) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/networks/{networkId}/stack/ports | Get the port information of the selected stacks when modifying the network
+[**GetSelectDevicePortsInfo**](WiredNetworkAPI.md#getselectdeviceportsinfo) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/networks/devices/ports | Query the port information of the selected devices when creating network
+[**GetSelectDevicePortsInfoWhenModify**](WiredNetworkAPI.md#getselectdeviceportsinfowhenmodify) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/networks/{networkId}/devices/ports | Query the port information of the selected devices when modifying the network
+[**GetSelectStackPortsInfo**](WiredNetworkAPI.md#getselectstackportsinfo) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/networks/stack/ports | Query the port information of the selected stacks when creating network
+[**GetSelectStackPortsInfoWhenModify**](WiredNetworkAPI.md#getselectstackportsinfowhenmodify) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/networks/{networkId}/stack/ports | Query the port information of the selected stacks when modifying the network
 [**GetSimCardBandScanResult**](WiredNetworkAPI.md#getsimcardbandscanresult) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/wan/networks/band-scan/{portUuid}/{simCard} | Obtain the bandScan result of the corresponding SIM card
 [**GetSimCardIspScanResult**](WiredNetworkAPI.md#getsimcardispscanresult) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/wan/networks/isp-scan/{portUuid}/{simCard} | Obtain the ispScan result of the corresponding SIM card
+[**GetSpeedTestSetting**](WiredNetworkAPI.md#getspeedtestsetting) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/speed-test | Get SpeedTest setting
 [**GetSpeedTestV2Setting**](WiredNetworkAPI.md#getspeedtestv2setting) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/setting/speedTest | Get SpeedTest Setting
 [**GetSupportInfo**](WiredNetworkAPI.md#getsupportinfo) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/internet/models | Get supported gateway model list for pre-configuration
-[**GetUseLanProfileES**](WiredNetworkAPI.md#getuselanprofilees) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/lan-profiles/{profileId}/es | Query Agile Series switches that used the profile
+[**GetUseLanProfileES**](WiredNetworkAPI.md#getuselanprofilees) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/lan-profiles/{profileId}/es | Query Agile series switches that used the profile
 [**GetUseNativeNetworkOsw**](WiredNetworkAPI.md#getusenativenetworkosw) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/lan-networks/es | Query switches that used the Native Network&#39;s profile
 [**GetUseNativeNetworkOswV2**](WiredNetworkAPI.md#getusenativenetworkoswv2) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/lan-networks/es-native | Query switches that used the Native Network&#39;s profile V2
+[**GetVlanInterfaceInfo**](WiredNetworkAPI.md#getvlaninterfaceinfo) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/networks/{networkId}/vlan-interface-info | Get VLAN interface info
 [**GetVlanNetworkAffectedDevice1**](WiredNetworkAPI.md#getvlannetworkaffecteddevice1) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/networks/{networkId}/vlan/{vlan}/devices | Get devices list that use the network
-[**GetVlanNetworkAffectedSsid1**](WiredNetworkAPI.md#getvlannetworkaffectedssid1) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/networks/{networkId}/vlan/{vlan}/ssids | Get grid ssid list that use the vlan
-[**GetVlanNetworkDevicePortSupportVlanInfo**](WiredNetworkAPI.md#getvlannetworkdeviceportsupportvlaninfo) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/networks/{networkId}/vlan/{vlan}/device-support-ports | Get device port info on whether support current vlan
+[**GetVlanNetworkAffectedSsid1**](WiredNetworkAPI.md#getvlannetworkaffectedssid1) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/networks/{networkId}/vlan/{vlan}/ssids | Get grid SSID list that use the VLAN
+[**GetVlanNetworkDevicePortSupportVlanInfo**](WiredNetworkAPI.md#getvlannetworkdeviceportsupportvlaninfo) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/networks/{networkId}/vlan/{vlan}/device-support-ports | Get device port info on whether support current VLAN
 [**GetWanPortsConfig**](WiredNetworkAPI.md#getwanportsconfig) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/internet/ports-config | Get internet ports config
-[**GetWanPortsMaxSpeed1**](WiredNetworkAPI.md#getwanportsmaxspeed1) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/wan-max-speed | Get wan ports max speed
+[**GetWanPortsMaxSpeed1**](WiredNetworkAPI.md#getwanportsmaxspeed1) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/wan-max-speed | Get WAN ports max speed
 [**ModifyGatewayModel**](WiredNetworkAPI.md#modifygatewaymodel) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/internet/change-model | Modify gateway mode for pre-configuration
 [**ModifyInternetBasicPortInfo1**](WiredNetworkAPI.md#modifyinternetbasicportinfo1) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/internet/basic-info | Modify the internet basic configuration
 [**ModifyInternetLoadBalance1**](WiredNetworkAPI.md#modifyinternetloadbalance1) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/internet/load-balance | Modify internet load balance config
-[**ModifyIpptLteWanPortConfig**](WiredNetworkAPI.md#modifyipptltewanportconfig) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/internet/lte/ports-config | Modify internet lte port config for ippt
-[**ModifyIpptWanMode**](WiredNetworkAPI.md#modifyipptwanmode) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/internet/wan-mode | Modify internet wan mode
+[**ModifyIpptLteWanPortConfig**](WiredNetworkAPI.md#modifyipptltewanportconfig) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/internet/lte/ports-config | Modify internet LTE port config for ippt
+[**ModifyIpptWanMode**](WiredNetworkAPI.md#modifyipptwanmode) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/gateways/{gatewayMac}/internet/wan-mode | Modify internet WAN mode
 [**ModifyLanDns**](WiredNetworkAPI.md#modifylandns) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/setting/lan/dns/{dnsId} | Modify an existing LAN DNS rule
-[**ModifyLanNetwork**](WiredNetworkAPI.md#modifylannetwork) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/lan-networks/{networkId} | Modify LAN network
 [**ModifyLanNetworkV2**](WiredNetworkAPI.md#modifylannetworkv2) | **Patch** /openapi/v2/{omadacId}/sites/{siteId}/lan-networks/{networkId} | Modify LAN network
-[**ModifyLanProfile**](WiredNetworkAPI.md#modifylanprofile) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/lan-profiles/{profileId} | Modify a LAN profile
-[**ModifyLteWanPortConfig**](WiredNetworkAPI.md#modifyltewanportconfig) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/internet/lte/ports-config | Modify internet lte port config
+[**ModifyLanNetworkV2ByVersionHeader**](WiredNetworkAPI.md#modifylannetworkv2byversionheader) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/lan-networks/{networkId} | Modify LAN network V2
+[**ModifyLteWanPortConfig**](WiredNetworkAPI.md#modifyltewanportconfig) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/internet/lte/ports-config | Modify internet LTE port config
 [**ModifyOswLanProfile**](WiredNetworkAPI.md#modifyoswlanprofile) | **Patch** /openapi/v2/{omadacId}/sites/{siteId}/lan-profiles/{profileId} | Modify a switch profile
+[**ModifyOswLanProfileByVersionHeader**](WiredNetworkAPI.md#modifyoswlanprofilebyversionheader) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/lan-profiles/{profileId} | Modify a switch profile V2
+[**ModifySpeedTestSetting**](WiredNetworkAPI.md#modifyspeedtestsetting) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/setting/speed-test | Modify SpeedTest setting
 [**ModifySpeedTestV2Setting**](WiredNetworkAPI.md#modifyspeedtestv2setting) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/setting/speedTest | Modify SpeedTest Setting
 [**ModifyVirtualWan**](WiredNetworkAPI.md#modifyvirtualwan) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/setting/virtual-wans/{virtualWanId} | Modify virtual WAN
 [**ModifyVirtualWanStatus**](WiredNetworkAPI.md#modifyvirtualwanstatus) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/setting/virtual-wans/{virtualWanId}/status | Modify virtual WAN status
-[**ModifyWanPortSettings**](WiredNetworkAPI.md#modifywanportsettings) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/wan/networks/port-setting | Modify Wan Port Settings
-[**ModifyWanPorts**](WiredNetworkAPI.md#modifywanports) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/setting/wan-ports | Modify Wan Ports
+[**ModifyWanPortSettings**](WiredNetworkAPI.md#modifywanportsettings) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/wan/networks/port-setting | Modify WAN port settings
+[**ModifyWanPorts**](WiredNetworkAPI.md#modifywanports) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/setting/wan-ports | Modify WAN ports
 [**ModifyWanPortsConfig**](WiredNetworkAPI.md#modifywanportsconfig) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/internet/ports-config | Modify internet ports config
 [**NetworkMapping**](WiredNetworkAPI.md#networkmapping) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/network-mapping | Network mapping
 [**ObtainWanUnsupportedFunction**](WiredNetworkAPI.md#obtainwanunsupportedfunction) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/wan/networks/unsupportedFunction | Get linkage functions that are not supported by WAN
+[**ObtainWanUnsupportedFunctionV2**](WiredNetworkAPI.md#obtainwanunsupportedfunctionv2) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/wan/networks/unsupported-function | Get linkage functions that are not supported by WAN
+[**QuickCreateVlanNetwork**](WiredNetworkAPI.md#quickcreatevlannetwork) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/networks/quick-create | Quick create VLAN network
 [**SpeedTest**](WiredNetworkAPI.md#speedtest) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/cmd/speedTest | SpeedTest
-[**StartBandScan**](WiredNetworkAPI.md#startbandscan) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/wan/networks/band-scan | Start Band scan
-[**StartIspScan**](WiredNetworkAPI.md#startispscan) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/wan/networks/isp-scan | Start Isp scan
+[**StartBandScan**](WiredNetworkAPI.md#startbandscan) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/wan/networks/band-scan | Start band scan
+[**StartIspScan**](WiredNetworkAPI.md#startispscan) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/wan/networks/isp-scan | Start ISP scan
 
 
 
@@ -162,6 +172,83 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **batchIsolateInterfaceOpenApiVO** | [**BatchIsolateInterfaceOpenApiVO**](BatchIsolateInterfaceOpenApiVO.md) |  | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## BatchIsolateLanNetwork1ByVersionHeader
+
+> OperationResponseWithoutResult BatchIsolateLanNetwork1ByVersionHeader(ctx, omadacId, siteId).ApiVersion(apiVersion).BatchIsolateInterfaceOpenApiVO(batchIsolateInterfaceOpenApiVO).Execute()
+
+Batch isolate network V2
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
+	batchIsolateInterfaceOpenApiVO := *openapiclient.NewBatchIsolateInterfaceOpenApiVO() // BatchIsolateInterfaceOpenApiVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.WiredNetworkAPI.BatchIsolateLanNetwork1ByVersionHeader(context.Background(), omadacId, siteId).ApiVersion(apiVersion).BatchIsolateInterfaceOpenApiVO(batchIsolateInterfaceOpenApiVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `WiredNetworkAPI.BatchIsolateLanNetwork1ByVersionHeader``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `BatchIsolateLanNetwork1ByVersionHeader`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `WiredNetworkAPI.BatchIsolateLanNetwork1ByVersionHeader`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiBatchIsolateLanNetwork1ByVersionHeaderRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
  **batchIsolateInterfaceOpenApiVO** | [**BatchIsolateInterfaceOpenApiVO**](BatchIsolateInterfaceOpenApiVO.md) |  | 
 
 ### Return type
@@ -641,6 +728,81 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## CheckVirtualWanDeletion
+
+> OperationResponseVirtualWanIdUsedOpenApiVO CheckVirtualWanDeletion(ctx, omadacId, siteId).VirtualWanId(virtualWanId).Execute()
+
+Check virtual WAN used
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	virtualWanId := "virtualWanId_example" // string | Virtual WAN ID
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.WiredNetworkAPI.CheckVirtualWanDeletion(context.Background(), omadacId, siteId).VirtualWanId(virtualWanId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `WiredNetworkAPI.CheckVirtualWanDeletion``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CheckVirtualWanDeletion`: OperationResponseVirtualWanIdUsedOpenApiVO
+	fmt.Fprintf(os.Stdout, "Response from `WiredNetworkAPI.CheckVirtualWanDeletion`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCheckVirtualWanDeletionRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **virtualWanId** | **string** | Virtual WAN ID | 
+
+### Return type
+
+[**OperationResponseVirtualWanIdUsedOpenApiVO**](OperationResponseVirtualWanIdUsedOpenApiVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## CheckVirtualWanUsed1
 
 > OperationResponseVirtualWanIdUsedOpenApiVO CheckVirtualWanUsed1(ctx, omadacId, siteId).VirtualWanId(virtualWanId).Execute()
@@ -793,7 +955,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseVlanNetworkIdListVO ConfirmCreateVlanNetwork(ctx, omadacId, siteId).CreateVlanParamOpenApiVO(createVlanParamOpenApiVO).Execute()
 
-Confirm create lan network
+Confirm create LAN network
 
 
 
@@ -868,7 +1030,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseVlanNetworkIdListVO ConfirmModifyVlanNetwork(ctx, omadacId, siteId, networkId).ModifyVlanParamOpenApiVO(modifyVlanParamOpenApiVO).Execute()
 
-Confirm modify lan network
+Confirm modify LAN network
 
 
 
@@ -1017,81 +1179,6 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## CreateLanNetwork
-
-> ResponseIdVO CreateLanNetwork(ctx, omadacId, siteId).LanNetworkOpenApiVO(lanNetworkOpenApiVO).Execute()
-
-Create LAN network
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
-)
-
-func main() {
-	omadacId := "omadacId_example" // string | Omada ID
-	siteId := "siteId_example" // string | Site ID
-	lanNetworkOpenApiVO := *openapiclient.NewLanNetworkOpenApiVO(false, "Name_example", int32(123)) // LanNetworkOpenApiVO | 
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.WiredNetworkAPI.CreateLanNetwork(context.Background(), omadacId, siteId).LanNetworkOpenApiVO(lanNetworkOpenApiVO).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `WiredNetworkAPI.CreateLanNetwork``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `CreateLanNetwork`: ResponseIdVO
-	fmt.Fprintf(os.Stdout, "Response from `WiredNetworkAPI.CreateLanNetwork`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**omadacId** | **string** | Omada ID | 
-**siteId** | **string** | Site ID | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiCreateLanNetworkRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
-
- **lanNetworkOpenApiVO** | [**LanNetworkOpenApiVO**](LanNetworkOpenApiVO.md) |  | 
-
-### Return type
-
-[**ResponseIdVO**](ResponseIdVO.md)
-
-### Authorization
-
-[AccessToken](../README.md#accesstoken)
-
-### HTTP request headers
-
-- **Content-Type**: application/json
-- **Accept**: */*
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
 ## CreateLanNetworkV2
 
 > OperationResponseResponseIdVO CreateLanNetworkV2(ctx, omadacId, siteId).LanNetworkOpenApiV2VO(lanNetworkOpenApiV2VO).Execute()
@@ -1167,11 +1254,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## CreateLanProfile
+## CreateLanNetworkV2ByVersionHeader
 
-> ResponseIdVO CreateLanProfile(ctx, omadacId, siteId).LanProfileConfigOpenApiVO(lanProfileConfigOpenApiVO).Execute()
+> OperationResponseResponseIdVO CreateLanNetworkV2ByVersionHeader(ctx, omadacId, siteId).ApiVersion(apiVersion).LanNetworkOpenApiV2VO(lanNetworkOpenApiV2VO).Execute()
 
-Create new LAN profile
+Create LAN network
 
 
 
@@ -1190,17 +1277,18 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	lanProfileConfigOpenApiVO := *openapiclient.NewLanProfileConfigOpenApiVO(int32(123), int32(123), false, false, "Name_example", "NativeNetworkId_example", int32(123), false, false) // LanProfileConfigOpenApiVO | 
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
+	lanNetworkOpenApiV2VO := *openapiclient.NewLanNetworkOpenApiV2VO(false, "Name_example", int32(123)) // LanNetworkOpenApiV2VO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.WiredNetworkAPI.CreateLanProfile(context.Background(), omadacId, siteId).LanProfileConfigOpenApiVO(lanProfileConfigOpenApiVO).Execute()
+	resp, r, err := apiClient.WiredNetworkAPI.CreateLanNetworkV2ByVersionHeader(context.Background(), omadacId, siteId).ApiVersion(apiVersion).LanNetworkOpenApiV2VO(lanNetworkOpenApiV2VO).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `WiredNetworkAPI.CreateLanProfile``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `WiredNetworkAPI.CreateLanNetworkV2ByVersionHeader``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `CreateLanProfile`: ResponseIdVO
-	fmt.Fprintf(os.Stdout, "Response from `WiredNetworkAPI.CreateLanProfile`: %v\n", resp)
+	// response from `CreateLanNetworkV2ByVersionHeader`: OperationResponseResponseIdVO
+	fmt.Fprintf(os.Stdout, "Response from `WiredNetworkAPI.CreateLanNetworkV2ByVersionHeader`: %v\n", resp)
 }
 ```
 
@@ -1215,18 +1303,19 @@ Name | Type | Description  | Notes
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiCreateLanProfileRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiCreateLanNetworkV2ByVersionHeaderRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **lanProfileConfigOpenApiVO** | [**LanProfileConfigOpenApiVO**](LanProfileConfigOpenApiVO.md) |  | 
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
+ **lanNetworkOpenApiV2VO** | [**LanNetworkOpenApiV2VO**](LanNetworkOpenApiV2VO.md) |  | 
 
 ### Return type
 
-[**ResponseIdVO**](ResponseIdVO.md)
+[**OperationResponseResponseIdVO**](OperationResponseResponseIdVO.md)
 
 ### Authorization
 
@@ -1302,6 +1391,83 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**ResponseIdVO**](ResponseIdVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## CreateOswLanProfileByVersionHeader
+
+> OperationResponseResponseIdVO CreateOswLanProfileByVersionHeader(ctx, omadacId, siteId).ApiVersion(apiVersion).LanProfileSettingOpenApiVO(lanProfileSettingOpenApiVO).Execute()
+
+Create new switch profile V2
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
+	lanProfileSettingOpenApiVO := *openapiclient.NewLanProfileSettingOpenApiVO(int32(123), int32(123), false, false, "Name_example", int32(123), false, false) // LanProfileSettingOpenApiVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.WiredNetworkAPI.CreateOswLanProfileByVersionHeader(context.Background(), omadacId, siteId).ApiVersion(apiVersion).LanProfileSettingOpenApiVO(lanProfileSettingOpenApiVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `WiredNetworkAPI.CreateOswLanProfileByVersionHeader``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CreateOswLanProfileByVersionHeader`: OperationResponseResponseIdVO
+	fmt.Fprintf(os.Stdout, "Response from `WiredNetworkAPI.CreateOswLanProfileByVersionHeader`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateOswLanProfileByVersionHeaderRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
+ **lanProfileSettingOpenApiVO** | [**LanProfileSettingOpenApiVO**](LanProfileSettingOpenApiVO.md) |  | 
+
+### Return type
+
+[**OperationResponseResponseIdVO**](OperationResponseResponseIdVO.md)
 
 ### Authorization
 
@@ -1396,7 +1562,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult CreateVlans1(ctx, omadacId, siteId).CreateVLANs(createVLANs).Execute()
 
-Batch create vlans
+Batch create VLANs
 
 
 
@@ -1619,82 +1785,6 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## DeleteLanProfile
-
-> OperationResponseWithoutResult DeleteLanProfile(ctx, omadacId, siteId, profileId).Execute()
-
-Delete an existing LAN profile
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
-)
-
-func main() {
-	omadacId := "omadacId_example" // string | Omada ID
-	siteId := "siteId_example" // string | Site ID
-	profileId := "profileId_example" // string | LAN profile ID
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.WiredNetworkAPI.DeleteLanProfile(context.Background(), omadacId, siteId, profileId).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `WiredNetworkAPI.DeleteLanProfile``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `DeleteLanProfile`: OperationResponseWithoutResult
-	fmt.Fprintf(os.Stdout, "Response from `WiredNetworkAPI.DeleteLanProfile`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**omadacId** | **string** | Omada ID | 
-**siteId** | **string** | Site ID | 
-**profileId** | **string** | LAN profile ID | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiDeleteLanProfileRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
-
-
-
-### Return type
-
-[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
-
-### Authorization
-
-[AccessToken](../README.md#accesstoken)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: */*
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
 ## DeleteOswLanProfile
 
 > OperationResponseWithoutResult DeleteOswLanProfile(ctx, omadacId, siteId, profileId).Execute()
@@ -1752,6 +1842,84 @@ Name | Type | Description  | Notes
 
 
 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## DeleteOswLanProfileByVersionHeader
+
+> OperationResponseWithoutResult DeleteOswLanProfileByVersionHeader(ctx, omadacId, siteId, profileId).ApiVersion(apiVersion).Execute()
+
+Delete an existing switch profile V2
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	profileId := "profileId_example" // string | LAN profile ID
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.WiredNetworkAPI.DeleteOswLanProfileByVersionHeader(context.Background(), omadacId, siteId, profileId).ApiVersion(apiVersion).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `WiredNetworkAPI.DeleteOswLanProfileByVersionHeader``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `DeleteOswLanProfileByVersionHeader`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `WiredNetworkAPI.DeleteOswLanProfileByVersionHeader`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**profileId** | **string** | LAN profile ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiDeleteOswLanProfileByVersionHeaderRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
 
 ### Return type
 
@@ -1871,7 +2039,7 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	searchKey := "searchKey_example" // string | Fuzzy query parameters, support field  (optional)
-	isolationFilter := int32(56) // int32 | non-isolation set 0; isolation set 1; don't filter isolation vlan set 2. (optional)
+	isolationFilter := int32(56) // int32 | non-isolation set 0; isolation set 1; don't filter isolation VLAN set 2. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1904,7 +2072,86 @@ Name | Type | Description  | Notes
 
 
  **searchKey** | **string** | Fuzzy query parameters, support field  | 
- **isolationFilter** | **int32** | non-isolation set 0; isolation set 1; don&#39;t filter isolation vlan set 2. | 
+ **isolationFilter** | **int32** | non-isolation set 0; isolation set 1; don&#39;t filter isolation VLAN set 2. | 
+
+### Return type
+
+[**OperationResponseListInterfaceForBatchIsolateOpenApiVO**](OperationResponseListInterfaceForBatchIsolateOpenApiVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetAllInterfacesForBatchIsolate1ByVersionHeader
+
+> OperationResponseListInterfaceForBatchIsolateOpenApiVO GetAllInterfacesForBatchIsolate1ByVersionHeader(ctx, omadacId, siteId).ApiVersion(apiVersion).SearchKey(searchKey).IsolationFilter(isolationFilter).Execute()
+
+Get interface list V2
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
+	searchKey := "searchKey_example" // string | Fuzzy query parameters, support field  (optional)
+	isolationFilter := int32(56) // int32 | Filter interfaces by isolation state: 0 for non-isolated interfaces, 1 for isolated interfaces, or 2 to include interfaces regardless of isolation. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.WiredNetworkAPI.GetAllInterfacesForBatchIsolate1ByVersionHeader(context.Background(), omadacId, siteId).ApiVersion(apiVersion).SearchKey(searchKey).IsolationFilter(isolationFilter).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `WiredNetworkAPI.GetAllInterfacesForBatchIsolate1ByVersionHeader``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetAllInterfacesForBatchIsolate1ByVersionHeader`: OperationResponseListInterfaceForBatchIsolateOpenApiVO
+	fmt.Fprintf(os.Stdout, "Response from `WiredNetworkAPI.GetAllInterfacesForBatchIsolate1ByVersionHeader`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetAllInterfacesForBatchIsolate1ByVersionHeaderRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
+ **searchKey** | **string** | Fuzzy query parameters, support field  | 
+ **isolationFilter** | **int32** | Filter interfaces by isolation state: 0 for non-isolated interfaces, 1 for isolated interfaces, or 2 to include interfaces regardless of isolation. | 
 
 ### Return type
 
@@ -1928,7 +2175,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseListLanNetworkVO GetAllLanNetworks(ctx, omadacId, siteId).Execute()
 
-Get all networks for the omada id and site id
+Get all networks for the Omada ID and site ID
 
 
 
@@ -1999,9 +2246,9 @@ Name | Type | Description  | Notes
 
 ## GetAllValidVlansInSiteForSwitchOuiBasedVlan1
 
-> GridVOLanNetworkVlansOpenApiVO GetAllValidVlansInSiteForSwitchOuiBasedVlan1(ctx, omadacId, siteId).Page(page).PageSize(pageSize).Execute()
+> OperationResponseGridVOLanNetworkVlansOpenApiVO GetAllValidVlansInSiteForSwitchOuiBasedVlan1(ctx, omadacId, siteId).Page(page).PageSize(pageSize).Execute()
 
-Get valid vlanList for switch oui based vlan
+Get valid vlanList for switch OUI based VLAN
 
 
 
@@ -2018,10 +2265,10 @@ import (
 )
 
 func main() {
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -2030,7 +2277,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `WiredNetworkAPI.GetAllValidVlansInSiteForSwitchOuiBasedVlan1``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetAllValidVlansInSiteForSwitchOuiBasedVlan1`: GridVOLanNetworkVlansOpenApiVO
+	// response from `GetAllValidVlansInSiteForSwitchOuiBasedVlan1`: OperationResponseGridVOLanNetworkVlansOpenApiVO
 	fmt.Fprintf(os.Stdout, "Response from `WiredNetworkAPI.GetAllValidVlansInSiteForSwitchOuiBasedVlan1`: %v\n", resp)
 }
 ```
@@ -2051,14 +2298,14 @@ Other parameters are passed through a pointer to a apiGetAllValidVlansInSiteForS
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
 
 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
-[**GridVOLanNetworkVlansOpenApiVO**](GridVOLanNetworkVlansOpenApiVO.md)
+[**OperationResponseGridVOLanNetworkVlansOpenApiVO**](OperationResponseGridVOLanNetworkVlansOpenApiVO.md)
 
 ### Authorization
 
@@ -2078,7 +2325,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseAutoEffectDevicesForVlanVO GetAutoEffectDevicesWhenCreate(ctx, omadacId, siteId).LanNetworkOpenApiV3VO(lanNetworkOpenApiV3VO).Execute()
 
-Get auto effect devices when creating network
+Query auto effect devices when creating network
 
 
 
@@ -2153,7 +2400,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseAutoEffectDevicesForVlanVO GetAutoEffectDevicesWhenModify(ctx, omadacId, siteId, networkId).LanNetworkOpenApiV3VO(lanNetworkOpenApiV3VO).Execute()
 
-Get auto effect devices when modifying network
+Query auto effect devices when modifying network
 
 
 
@@ -2231,7 +2478,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseAutoSelectDevicesForVlanVO GetAutoSelectDevicesWhenModify(ctx, omadacId, siteId, networkId).LanNetworkOpenApiV3VO(lanNetworkOpenApiV3VO).Execute()
 
-Get auto select devices when modifying network
+Query auto select devices when modifying network
 
 
 
@@ -2378,11 +2625,84 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## GetAvailableVirtualWanVlanId
+
+> OperationResponseVirtualWanAvailableVlanOpenApiVO GetAvailableVirtualWanVlanId(ctx, omadacId, siteId).Execute()
+
+Get available Virtual WAN VLAN ID
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.WiredNetworkAPI.GetAvailableVirtualWanVlanId(context.Background(), omadacId, siteId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `WiredNetworkAPI.GetAvailableVirtualWanVlanId``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetAvailableVirtualWanVlanId`: OperationResponseVirtualWanAvailableVlanOpenApiVO
+	fmt.Fprintf(os.Stdout, "Response from `WiredNetworkAPI.GetAvailableVirtualWanVlanId`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetAvailableVirtualWanVlanIdRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+### Return type
+
+[**OperationResponseVirtualWanAvailableVlanOpenApiVO**](OperationResponseVirtualWanAvailableVlanOpenApiVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## GetAvailableWanPorts1
 
 > OperationResponseAvailableWanResultOpenApiVO GetAvailableWanPorts1(ctx, omadacId, siteId).Function(function).Execute()
 
-Get available wan ports
+Get available WAN ports
 
 
 
@@ -2457,7 +2777,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseBandScanResultOpenApiVO GetBandScanResult(ctx, omadacId, siteId, portUuid).Execute()
 
-Get band scan result.
+Get band scan result
 
 
 
@@ -2476,7 +2796,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	portUuid := "portUuid_example" // string | Port uuid to get band scan result
+	portUuid := "portUuid_example" // string | The ID of the port.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -2498,7 +2818,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**portUuid** | **string** | Port uuid to get band scan result | 
+**portUuid** | **string** | The ID of the port. | 
 
 ### Other Parameters
 
@@ -2685,7 +3005,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseVlanNetworkDeviceSupportInfoVO GetDevicePortSupportVlansInfo(ctx, omadacId, siteId).VlanNetworkVlansVO(vlanNetworkVlansVO).Execute()
 
-Get device port info on whether support any of current vlans
+Query device port info on whether support any of current VLANs
 
 
 
@@ -2836,7 +3156,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseDhcpServerForVlanVO GetDhcpServerInfoForNetwork(ctx, omadacId, siteId, networkId).Execute()
 
-Get the address pool of the DHCP server under the network and the number of available IPs
+Get the address pool of the DHCP server under the network and the number of available IPS
 
 
 
@@ -2931,8 +3251,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 	searchKey := "searchKey_example" // string | Fuzzy query parameters, support field  (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -2965,9 +3285,88 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
  **searchKey** | **string** | Fuzzy query parameters, support field  | 
+
+### Return type
+
+[**OperationResponseGridVONetworkClientAllOpenApiVO**](OperationResponseGridVONetworkClientAllOpenApiVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetGridClientsByNetwork
+
+> OperationResponseGridVONetworkClientAllOpenApiVO GetGridClientsByNetwork(ctx, omadacId, siteId).Page(page).PageSize(pageSize).SearchKey(searchKey).Execute()
+
+Get client list
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
+	searchKey := "searchKey_example" // string | Fuzzy query parameters, support field name,mac. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.WiredNetworkAPI.GetGridClientsByNetwork(context.Background(), omadacId, siteId).Page(page).PageSize(pageSize).SearchKey(searchKey).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `WiredNetworkAPI.GetGridClientsByNetwork``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetGridClientsByNetwork`: OperationResponseGridVONetworkClientAllOpenApiVO
+	fmt.Fprintf(os.Stdout, "Response from `WiredNetworkAPI.GetGridClientsByNetwork`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetGridClientsByNetworkRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
+ **searchKey** | **string** | Fuzzy query parameters, support field name,mac. | 
 
 ### Return type
 
@@ -3008,10 +3407,10 @@ import (
 )
 
 func main() {
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -3041,10 +3440,10 @@ Other parameters are passed through a pointer to a apiGetGridLanDnsRequest struc
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
 
 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -3068,7 +3467,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseGridVODeviceVO GetGridSupportVlanNetworkDevicesBySite(ctx, omadacId, siteId).Page(page).PageSize(pageSize).Execute()
 
-Get devices list that can be dhcp server
+Get devices list that can be DHCP server
 
 
 
@@ -3085,10 +3484,10 @@ import (
 )
 
 func main() {
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -3118,10 +3517,10 @@ Other parameters are passed through a pointer to a apiGetGridSupportVlanNetworkD
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
 
 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -3164,8 +3563,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -3197,8 +3596,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -3220,7 +3619,7 @@ Name | Type | Description  | Notes
 
 ## GetGridVlanNetworkAffectedDevicePorts
 
-> OperationResponseVlanForPortDisplayGridVOVlanNetworkAffectingDeviceDetailVO GetGridVlanNetworkAffectedDevicePorts(ctx, omadacId, siteId, networkId, vlan).Page(page).PageSize(pageSize).Execute()
+> OperationResponseVlanForPortDisplayGridVOVlanNetworkAffectingDeviceDetailVO GetGridVlanNetworkAffectedDevicePorts(ctx, omadacId, siteId, networkId, vlan).Page(page).PageSize(pageSize).VlanVersion(vlanVersion).Execute()
 
 Get the ports of devices that use the network
 
@@ -3239,16 +3638,17 @@ import (
 )
 
 func main() {
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	networkId := "networkId_example" // string | Network ID
-	vlan := "vlan_example" // string | Vlan ID
+	vlan := "vlan_example" // string | VLAN ID
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
+	vlanVersion := int32(56) // int32 | VLAN Version (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.WiredNetworkAPI.GetGridVlanNetworkAffectedDevicePorts(context.Background(), omadacId, siteId, networkId, vlan).Page(page).PageSize(pageSize).Execute()
+	resp, r, err := apiClient.WiredNetworkAPI.GetGridVlanNetworkAffectedDevicePorts(context.Background(), omadacId, siteId, networkId, vlan).Page(page).PageSize(pageSize).VlanVersion(vlanVersion).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `WiredNetworkAPI.GetGridVlanNetworkAffectedDevicePorts``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -3267,7 +3667,7 @@ Name | Type | Description  | Notes
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
 **networkId** | **string** | Network ID | 
-**vlan** | **string** | Vlan ID | 
+**vlan** | **string** | VLAN ID | 
 
 ### Other Parameters
 
@@ -3276,12 +3676,13 @@ Other parameters are passed through a pointer to a apiGetGridVlanNetworkAffected
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
 
 
 
 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
+ **vlanVersion** | **int32** | VLAN Version | 
 
 ### Return type
 
@@ -3305,7 +3706,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseGridVOVlanLanNetworkForBtachDeleteVO GetGridVlans(ctx, omadacId, siteId).Page(page).PageSize(pageSize).SearchKey(searchKey).Execute()
 
-Get the networks whose purpose is vlan
+Get the networks whose purpose is VLAN
 
 
 
@@ -3322,10 +3723,10 @@ import (
 )
 
 func main() {
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 	searchKey := "searchKey_example" // string | Fuzzy query parameters, support field name (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -3356,90 +3757,15 @@ Other parameters are passed through a pointer to a apiGetGridVlansRequest struct
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
 
 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
  **searchKey** | **string** | Fuzzy query parameters, support field name | 
 
 ### Return type
 
 [**OperationResponseGridVOVlanLanNetworkForBtachDeleteVO**](OperationResponseGridVOVlanLanNetworkForBtachDeleteVO.md)
-
-### Authorization
-
-[AccessToken](../README.md#accesstoken)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: */*
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## GetInterfaceLanNetwork
-
-> OperationResponseResponseDataVOLanNetworkQueryOpenApiVO GetInterfaceLanNetwork(ctx, omadacId, siteId).Type_(type_).Execute()
-
-Get all \"single\"/\"multi\" interface lan network
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
-)
-
-func main() {
-	omadacId := "omadacId_example" // string | Omada ID
-	siteId := "siteId_example" // string | Site ID
-	type_ := int32(56) // int32 | Interface vlan type. When \"type\" is 0, return \"single\" interface lan network, else return \"single\"/\"multi\" interface lan network (optional)
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.WiredNetworkAPI.GetInterfaceLanNetwork(context.Background(), omadacId, siteId).Type_(type_).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `WiredNetworkAPI.GetInterfaceLanNetwork``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `GetInterfaceLanNetwork`: OperationResponseResponseDataVOLanNetworkQueryOpenApiVO
-	fmt.Fprintf(os.Stdout, "Response from `WiredNetworkAPI.GetInterfaceLanNetwork`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**omadacId** | **string** | Omada ID | 
-**siteId** | **string** | Site ID | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiGetInterfaceLanNetworkRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
-
- **type_** | **int32** | Interface vlan type. When \&quot;type\&quot; is 0, return \&quot;single\&quot; interface lan network, else return \&quot;single\&quot;/\&quot;multi\&quot; interface lan network | 
-
-### Return type
-
-[**OperationResponseResponseDataVOLanNetworkQueryOpenApiVO**](OperationResponseResponseDataVOLanNetworkQueryOpenApiVO.md)
 
 ### Authorization
 
@@ -3515,6 +3841,83 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**OperationResponseResponseDataVOLanNetworkQueryOpenApiV2VO**](OperationResponseResponseDataVOLanNetworkQueryOpenApiV2VO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetInterfaceLanNetworkV2ByVersionHeader
+
+> OperationResponseResponseDataVOLanNetworkQueryOpenApiVO GetInterfaceLanNetworkV2ByVersionHeader(ctx, omadacId, siteId).ApiVersion(apiVersion).Type_(type_).Execute()
+
+Get all \"single\"/\"multi\" interface lan network V2
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
+	type_ := int32(56) // int32 | Interface vlan type. When \"type\" is 0, return \"single\" interface lan network, else return \"single\"/\"multi\" interface lan network (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.WiredNetworkAPI.GetInterfaceLanNetworkV2ByVersionHeader(context.Background(), omadacId, siteId).ApiVersion(apiVersion).Type_(type_).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `WiredNetworkAPI.GetInterfaceLanNetworkV2ByVersionHeader``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetInterfaceLanNetworkV2ByVersionHeader`: OperationResponseResponseDataVOLanNetworkQueryOpenApiVO
+	fmt.Fprintf(os.Stdout, "Response from `WiredNetworkAPI.GetInterfaceLanNetworkV2ByVersionHeader`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetInterfaceLanNetworkV2ByVersionHeaderRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
+ **type_** | **int32** | Interface vlan type. When \&quot;type\&quot; is 0, return \&quot;single\&quot; interface lan network, else return \&quot;single\&quot;/\&quot;multi\&quot; interface lan network | 
+
+### Return type
+
+[**OperationResponseResponseDataVOLanNetworkQueryOpenApiVO**](OperationResponseResponseDataVOLanNetworkQueryOpenApiVO.md)
 
 ### Authorization
 
@@ -3753,7 +4156,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseInternetOpenApiVO GetIpptInternet(ctx, omadacId, siteId, gatewayMac).Execute()
 
-Get internet info by mac
+Get internet info by MAC
 
 
 
@@ -3772,7 +4175,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	gatewayMac := "gatewayMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
+	gatewayMac := "gatewayMac_example" // string | Gateway MAC address, like AA-BB-CC-DD-EE-FF
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -3794,7 +4197,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**gatewayMac** | **string** | Device MAC address, like AA-BB-CC-DD-EE-FF | 
+**gatewayMac** | **string** | Gateway MAC address, like AA-BB-CC-DD-EE-FF | 
 
 ### Other Parameters
 
@@ -3829,7 +4232,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseIspScanResultOpenApiVO GetIspScanResult(ctx, omadacId, siteId, portUuid).Execute()
 
-Get Isp scan result
+Get ISP scan result
 
 
 
@@ -3848,7 +4251,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	portUuid := "portUuid_example" // string | Port Uuid to be scanned
+	portUuid := "portUuid_example" // string | The ID of the port.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -3870,7 +4273,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**portUuid** | **string** | Port Uuid to be scanned | 
+**portUuid** | **string** | The ID of the port. | 
 
 ### Other Parameters
 
@@ -3977,83 +4380,6 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetLanNetworkList
-
-> OperationResponseLanNetworkOpenApiGridVOLanNetworkQueryOpenApiVO GetLanNetworkList(ctx, omadacId, siteId).Page(page).PageSize(pageSize).Execute()
-
-Get LAN network list
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
-)
-
-func main() {
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
-	omadacId := "omadacId_example" // string | Omada ID
-	siteId := "siteId_example" // string | Site ID
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.WiredNetworkAPI.GetLanNetworkList(context.Background(), omadacId, siteId).Page(page).PageSize(pageSize).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `WiredNetworkAPI.GetLanNetworkList``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `GetLanNetworkList`: OperationResponseLanNetworkOpenApiGridVOLanNetworkQueryOpenApiVO
-	fmt.Fprintf(os.Stdout, "Response from `WiredNetworkAPI.GetLanNetworkList`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**omadacId** | **string** | Omada ID | 
-**siteId** | **string** | Site ID | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiGetLanNetworkListRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
-
-
-
-### Return type
-
-[**OperationResponseLanNetworkOpenApiGridVOLanNetworkQueryOpenApiVO**](OperationResponseLanNetworkOpenApiGridVOLanNetworkQueryOpenApiVO.md)
-
-### Authorization
-
-[AccessToken](../README.md#accesstoken)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: */*
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
 ## GetLanNetworkListV2
 
 > OperationResponseLanNetworkOpenApiV2GridVOLanNetworkQueryOpenApiV2VO GetLanNetworkListV2(ctx, omadacId, siteId).Page(page).PageSize(pageSize).Execute()
@@ -4075,10 +4401,10 @@ import (
 )
 
 func main() {
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -4108,14 +4434,93 @@ Other parameters are passed through a pointer to a apiGetLanNetworkListV2Request
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
 
 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
 [**OperationResponseLanNetworkOpenApiV2GridVOLanNetworkQueryOpenApiV2VO**](OperationResponseLanNetworkOpenApiV2GridVOLanNetworkQueryOpenApiV2VO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetLanNetworkListV2ByVersionHeader
+
+> OperationResponseLanNetworkOpenApiGridVOLanNetworkQueryOpenApiVO GetLanNetworkListV2ByVersionHeader(ctx, omadacId, siteId).ApiVersion(apiVersion).Page(page).PageSize(pageSize).Execute()
+
+Get LAN network list V2
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–100. Defaults to 20. (optional) (default to 20)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.WiredNetworkAPI.GetLanNetworkListV2ByVersionHeader(context.Background(), omadacId, siteId).ApiVersion(apiVersion).Page(page).PageSize(pageSize).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `WiredNetworkAPI.GetLanNetworkListV2ByVersionHeader``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetLanNetworkListV2ByVersionHeader`: OperationResponseLanNetworkOpenApiGridVOLanNetworkQueryOpenApiVO
+	fmt.Fprintf(os.Stdout, "Response from `WiredNetworkAPI.GetLanNetworkListV2ByVersionHeader`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetLanNetworkListV2ByVersionHeaderRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–100. Defaults to 20. | [default to 20]
+
+### Return type
+
+[**OperationResponseLanNetworkOpenApiGridVOLanNetworkQueryOpenApiVO**](OperationResponseLanNetworkOpenApiGridVOLanNetworkQueryOpenApiVO.md)
 
 ### Authorization
 
@@ -4152,10 +4557,10 @@ import (
 )
 
 func main() {
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -4185,10 +4590,10 @@ Other parameters are passed through a pointer to a apiGetLanNetworkListV3Request
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
 
 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -4208,88 +4613,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetLanProfileList
-
-> OperationResponseGridVOLanProfileOpenApiVO GetLanProfileList(ctx, omadacId, siteId).Page(page).PageSize(pageSize).Execute()
-
-Get LAN profile list
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
-)
-
-func main() {
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
-	omadacId := "omadacId_example" // string | Omada ID
-	siteId := "siteId_example" // string | Site ID
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.WiredNetworkAPI.GetLanProfileList(context.Background(), omadacId, siteId).Page(page).PageSize(pageSize).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `WiredNetworkAPI.GetLanProfileList``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `GetLanProfileList`: OperationResponseGridVOLanProfileOpenApiVO
-	fmt.Fprintf(os.Stdout, "Response from `WiredNetworkAPI.GetLanProfileList`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**omadacId** | **string** | Omada ID | 
-**siteId** | **string** | Site ID | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiGetLanProfileListRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
-
-
-
-### Return type
-
-[**OperationResponseGridVOLanProfileOpenApiVO**](OperationResponseGridVOLanProfileOpenApiVO.md)
-
-### Authorization
-
-[AccessToken](../README.md#accesstoken)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: */*
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
 ## GetLoadBalanceWeightStatus
 
-> OperationResponse GetLoadBalanceWeightStatus(ctx, omadacId, siteId).Execute()
+> OperationResponseLoadBalanceWeightStatus GetLoadBalanceWeightStatus(ctx, omadacId, siteId).Execute()
 
-Check Wan Loadbalance status
+Check WAN Loadbalance status
 
 
 
@@ -4316,7 +4644,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `WiredNetworkAPI.GetLoadBalanceWeightStatus``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetLoadBalanceWeightStatus`: OperationResponse
+	// response from `GetLoadBalanceWeightStatus`: OperationResponseLoadBalanceWeightStatus
 	fmt.Fprintf(os.Stdout, "Response from `WiredNetworkAPI.GetLoadBalanceWeightStatus`: %v\n", resp)
 }
 ```
@@ -4342,7 +4670,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**OperationResponse**](OperationResponse.md)
+[**OperationResponseLoadBalanceWeightStatus**](OperationResponseLoadBalanceWeightStatus.md)
 
 ### Authorization
 
@@ -4435,7 +4763,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseLteWanSettingOpenApiVO GetLteWanPortsConfig(ctx, omadacId, siteId).Execute()
 
-Get internet lte wan ports config
+Get internet LTE WAN ports config
 
 
 
@@ -4579,9 +4907,9 @@ Name | Type | Description  | Notes
 
 ## GetOswForGivenLanNetworkIds
 
-> OperationResponseGridVOOswDataVO GetOswForGivenLanNetworkIds(ctx, omadacId, siteId).QueryOswDateByNetworkVO(queryOswDateByNetworkVO).Execute()
+> OperationResponseGridVOOswDataVO GetOswForGivenLanNetworkIds(ctx, omadacId, siteId).QueryOswDateByNetworkOpenApiVO(queryOswDateByNetworkOpenApiVO).Execute()
 
-Get LAN network list
+Query LAN network list
 
 
 
@@ -4600,11 +4928,11 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	queryOswDateByNetworkVO := *openapiclient.NewQueryOswDateByNetworkVO() // QueryOswDateByNetworkVO | 
+	queryOswDateByNetworkOpenApiVO := *openapiclient.NewQueryOswDateByNetworkOpenApiVO() // QueryOswDateByNetworkOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.WiredNetworkAPI.GetOswForGivenLanNetworkIds(context.Background(), omadacId, siteId).QueryOswDateByNetworkVO(queryOswDateByNetworkVO).Execute()
+	resp, r, err := apiClient.WiredNetworkAPI.GetOswForGivenLanNetworkIds(context.Background(), omadacId, siteId).QueryOswDateByNetworkOpenApiVO(queryOswDateByNetworkOpenApiVO).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `WiredNetworkAPI.GetOswForGivenLanNetworkIds``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -4632,7 +4960,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **queryOswDateByNetworkVO** | [**QueryOswDateByNetworkVO**](QueryOswDateByNetworkVO.md) |  | 
+ **queryOswDateByNetworkOpenApiVO** | [**QueryOswDateByNetworkOpenApiVO**](QueryOswDateByNetworkOpenApiVO.md) |  | 
 
 ### Return type
 
@@ -4673,10 +5001,10 @@ import (
 )
 
 func main() {
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -4706,10 +5034,10 @@ Other parameters are passed through a pointer to a apiGetOswLanProfileListReques
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
 
 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -4729,9 +5057,88 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## GetOswLanProfileListByVersionHeader
+
+> OperationResponseGridVOLanProfileOpenApiVO GetOswLanProfileListByVersionHeader(ctx, omadacId, siteId).ApiVersion(apiVersion).Page(page).PageSize(pageSize).Execute()
+
+Get switch profile list V2
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–100. Defaults to 20. (optional) (default to 20)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.WiredNetworkAPI.GetOswLanProfileListByVersionHeader(context.Background(), omadacId, siteId).ApiVersion(apiVersion).Page(page).PageSize(pageSize).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `WiredNetworkAPI.GetOswLanProfileListByVersionHeader``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetOswLanProfileListByVersionHeader`: OperationResponseGridVOLanProfileOpenApiVO
+	fmt.Fprintf(os.Stdout, "Response from `WiredNetworkAPI.GetOswLanProfileListByVersionHeader`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetOswLanProfileListByVersionHeaderRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–100. Defaults to 20. | [default to 20]
+
+### Return type
+
+[**OperationResponseGridVOLanProfileOpenApiVO**](OperationResponseGridVOLanProfileOpenApiVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## GetOswPortLanNetInfo
 
-> GridVOOswProfileOpenApiVO GetOswPortLanNetInfo(ctx, omadacId, siteId).Page(page).PageSize(pageSize).Execute()
+> OperationResponseGridVOOswProfileOpenApiVO GetOswPortLanNetInfo(ctx, omadacId, siteId).Page(page).PageSize(pageSize).Execute()
 
 Get switch port profile info
 
@@ -4750,10 +5157,10 @@ import (
 )
 
 func main() {
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -4762,7 +5169,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `WiredNetworkAPI.GetOswPortLanNetInfo``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetOswPortLanNetInfo`: GridVOOswProfileOpenApiVO
+	// response from `GetOswPortLanNetInfo`: OperationResponseGridVOOswProfileOpenApiVO
 	fmt.Fprintf(os.Stdout, "Response from `WiredNetworkAPI.GetOswPortLanNetInfo`: %v\n", resp)
 }
 ```
@@ -4783,14 +5190,14 @@ Other parameters are passed through a pointer to a apiGetOswPortLanNetInfoReques
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
 
 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
-[**GridVOOswProfileOpenApiVO**](GridVOOswProfileOpenApiVO.md)
+[**OperationResponseGridVOOswProfileOpenApiVO**](OperationResponseGridVOOswProfileOpenApiVO.md)
 
 ### Authorization
 
@@ -4810,7 +5217,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseListSelectDeviceForVlanVO GetSelectDevicePortsInfo(ctx, omadacId, siteId).SelectMacsWithVlanVO(selectMacsWithVlanVO).Execute()
 
-Get the port information of the selected devices when creating network
+Query the port information of the selected devices when creating network
 
 
 
@@ -4885,7 +5292,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseListSelectDeviceForVlanVO GetSelectDevicePortsInfoWhenModify(ctx, omadacId, siteId, networkId).SelectMacsWithVlanVO(selectMacsWithVlanVO).Execute()
 
-Get the port information of the selected devices when modifying the network
+Query the port information of the selected devices when modifying the network
 
 
 
@@ -4963,7 +5370,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseListSelectStackForVlanVO GetSelectStackPortsInfo(ctx, omadacId, siteId).SelectStacksWithVlanVO(selectStacksWithVlanVO).Execute()
 
-Get the port information of the selected stacks when creating network
+Query the port information of the selected stacks when creating network
 
 
 
@@ -5038,7 +5445,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseListSelectStackForVlanVO GetSelectStackPortsInfoWhenModify(ctx, omadacId, siteId, networkId).SelectStacksWithVlanVO(selectStacksWithVlanVO).Execute()
 
-Get the port information of the selected stacks when modifying the network
+Query the port information of the selected stacks when modifying the network
 
 
 
@@ -5270,6 +5677,79 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## GetSpeedTestSetting
+
+> OperationResponseSpeedTestV2SettingVO GetSpeedTestSetting(ctx, omadacId, siteId).Execute()
+
+Get SpeedTest setting
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.WiredNetworkAPI.GetSpeedTestSetting(context.Background(), omadacId, siteId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `WiredNetworkAPI.GetSpeedTestSetting``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetSpeedTestSetting`: OperationResponseSpeedTestV2SettingVO
+	fmt.Fprintf(os.Stdout, "Response from `WiredNetworkAPI.GetSpeedTestSetting`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetSpeedTestSettingRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+### Return type
+
+[**OperationResponseSpeedTestV2SettingVO**](OperationResponseSpeedTestV2SettingVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## GetSpeedTestV2Setting
 
 > OperationResponseSpeedTestV2SettingVO GetSpeedTestV2Setting(ctx, omadacId, siteId).Execute()
@@ -5420,7 +5900,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseGridVOUseProfileOswOpenApiVO GetUseLanProfileES(ctx, omadacId, siteId, profileId).Page(page).PageSize(pageSize).Execute()
 
-Query Agile Series switches that used the profile
+Query Agile series switches that used the profile
 
 
 
@@ -5437,11 +5917,11 @@ import (
 )
 
 func main() {
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	profileId := "profileId_example" // string | Switch profile ID
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -5472,11 +5952,11 @@ Other parameters are passed through a pointer to a apiGetUseLanProfileESRequest 
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
 
 
 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -5519,7 +5999,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	queryUseNativeNetworkOswOpenApiVO := *openapiclient.NewQueryUseNativeNetworkOswOpenApiVO(int32(123), int32(123)) // QueryUseNativeNetworkOswOpenApiVO | 
+	queryUseNativeNetworkOswOpenApiVO := *openapiclient.NewQueryUseNativeNetworkOswOpenApiVO() // QueryUseNativeNetworkOswOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -5594,7 +6074,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	queryUseNativeNetworkOswV2OpenApiVO := *openapiclient.NewQueryUseNativeNetworkOswV2OpenApiVO(int32(123), int32(123)) // QueryUseNativeNetworkOswV2OpenApiVO | 
+	queryUseNativeNetworkOswV2OpenApiVO := *openapiclient.NewQueryUseNativeNetworkOswV2OpenApiVO() // QueryUseNativeNetworkOswV2OpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -5646,6 +6126,82 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## GetVlanInterfaceInfo
+
+> OperationResponseListOswVlanInterfaceInfoVO GetVlanInterfaceInfo(ctx, omadacId, siteId, networkId).Execute()
+
+Get VLAN interface info
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	networkId := "networkId_example" // string | Network ID
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.WiredNetworkAPI.GetVlanInterfaceInfo(context.Background(), omadacId, siteId, networkId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `WiredNetworkAPI.GetVlanInterfaceInfo``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetVlanInterfaceInfo`: OperationResponseListOswVlanInterfaceInfoVO
+	fmt.Fprintf(os.Stdout, "Response from `WiredNetworkAPI.GetVlanInterfaceInfo`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**networkId** | **string** | Network ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetVlanInterfaceInfoRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+
+### Return type
+
+[**OperationResponseListOswVlanInterfaceInfoVO**](OperationResponseListOswVlanInterfaceInfoVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## GetVlanNetworkAffectedDevice1
 
 > OperationResponseListVlanNetworkAffectingDeviceVO GetVlanNetworkAffectedDevice1(ctx, omadacId, siteId, networkId, vlan).Execute()
@@ -5670,7 +6226,7 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	networkId := "networkId_example" // string | Network ID
-	vlan := "vlan_example" // string | Vlan ID
+	vlan := "vlan_example" // string | VLAN ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -5693,7 +6249,7 @@ Name | Type | Description  | Notes
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
 **networkId** | **string** | Network ID | 
-**vlan** | **string** | Vlan ID | 
+**vlan** | **string** | VLAN ID | 
 
 ### Other Parameters
 
@@ -5729,7 +6285,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseGridVOVlanNetworkAffectingSsidVO GetVlanNetworkAffectedSsid1(ctx, omadacId, siteId, networkId, vlan).Page(page).PageSize(pageSize).Execute()
 
-Get grid ssid list that use the vlan
+Get grid SSID list that use the VLAN
 
 
 
@@ -5746,12 +6302,12 @@ import (
 )
 
 func main() {
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	networkId := "networkId_example" // string | Network ID
-	vlan := "vlan_example" // string | Vlan ID
+	vlan := "vlan_example" // string | VLAN ID
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -5774,7 +6330,7 @@ Name | Type | Description  | Notes
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
 **networkId** | **string** | Network ID | 
-**vlan** | **string** | Vlan ID | 
+**vlan** | **string** | VLAN ID | 
 
 ### Other Parameters
 
@@ -5783,12 +6339,12 @@ Other parameters are passed through a pointer to a apiGetVlanNetworkAffectedSsid
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
 
 
 
 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -5812,7 +6368,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseVlanNetworkDeviceSupportInfoVO GetVlanNetworkDevicePortSupportVlanInfo(ctx, omadacId, siteId, networkId, vlan).Execute()
 
-Get device port info on whether support current vlan
+Get device port info on whether support current VLAN
 
 
 
@@ -5832,7 +6388,7 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	networkId := "networkId_example" // string | Network ID
-	vlan := "vlan_example" // string | Vlan ID
+	vlan := "vlan_example" // string | VLAN ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -5855,7 +6411,7 @@ Name | Type | Description  | Notes
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
 **networkId** | **string** | Network ID | 
-**vlan** | **string** | Vlan ID | 
+**vlan** | **string** | VLAN ID | 
 
 ### Other Parameters
 
@@ -5964,7 +6520,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWanMaxSpeedOpenApiVO GetWanPortsMaxSpeed1(ctx, omadacId, siteId).WanId(wanId).Execute()
 
-Get wan ports max speed
+Get WAN ports max speed
 
 
 
@@ -6264,7 +6820,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult ModifyIpptLteWanPortConfig(ctx, omadacId, siteId, gatewayMac).LteWanPortSettingConfigOpenApiV2VO(lteWanPortSettingConfigOpenApiV2VO).Execute()
 
-Modify internet lte port config for ippt
+Modify internet LTE port config for ippt
 
 
 
@@ -6283,7 +6839,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	gatewayMac := "gatewayMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
+	gatewayMac := "gatewayMac_example" // string | Gateway MAC address, like AA-BB-CC-DD-EE-FF
 	lteWanPortSettingConfigOpenApiV2VO := *openapiclient.NewLteWanPortSettingConfigOpenApiV2VO(*openapiclient.NewDialupSettingOpenApiV2VO(int32(123), false, int32(123), int32(123)), false, "PortUuid_example") // LteWanPortSettingConfigOpenApiV2VO | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -6306,7 +6862,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**gatewayMac** | **string** | Device MAC address, like AA-BB-CC-DD-EE-FF | 
+**gatewayMac** | **string** | Gateway MAC address, like AA-BB-CC-DD-EE-FF | 
 
 ### Other Parameters
 
@@ -6342,7 +6898,7 @@ Name | Type | Description  | Notes
 
 > OperationResponse ModifyIpptWanMode(ctx, omadacId, siteId, gatewayMac).IpptWanModeOpenApiVO(ipptWanModeOpenApiVO).Execute()
 
-Modify internet wan mode
+Modify internet WAN mode
 
 
 
@@ -6361,7 +6917,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	gatewayMac := "gatewayMac_example" // string | Device MAC address, like AA-BB-CC-DD-EE-FF
+	gatewayMac := "gatewayMac_example" // string | Gateway MAC address, like AA-BB-CC-DD-EE-FF
 	ipptWanModeOpenApiVO := *openapiclient.NewIpptWanModeOpenApiVO(false) // IpptWanModeOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -6384,7 +6940,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**gatewayMac** | **string** | Device MAC address, like AA-BB-CC-DD-EE-FF | 
+**gatewayMac** | **string** | Gateway MAC address, like AA-BB-CC-DD-EE-FF | 
 
 ### Other Parameters
 
@@ -6494,84 +7050,6 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## ModifyLanNetwork
-
-> OperationResponseWithoutResult ModifyLanNetwork(ctx, omadacId, siteId, networkId).LanNetworkOpenApiVO(lanNetworkOpenApiVO).Execute()
-
-Modify LAN network
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
-)
-
-func main() {
-	omadacId := "omadacId_example" // string | Omada ID
-	siteId := "siteId_example" // string | Site ID
-	networkId := "networkId_example" // string | Network ID
-	lanNetworkOpenApiVO := *openapiclient.NewLanNetworkOpenApiVO(false, "Name_example", int32(123)) // LanNetworkOpenApiVO | 
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.WiredNetworkAPI.ModifyLanNetwork(context.Background(), omadacId, siteId, networkId).LanNetworkOpenApiVO(lanNetworkOpenApiVO).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `WiredNetworkAPI.ModifyLanNetwork``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `ModifyLanNetwork`: OperationResponseWithoutResult
-	fmt.Fprintf(os.Stdout, "Response from `WiredNetworkAPI.ModifyLanNetwork`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**omadacId** | **string** | Omada ID | 
-**siteId** | **string** | Site ID | 
-**networkId** | **string** | Network ID | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiModifyLanNetworkRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
-
-
- **lanNetworkOpenApiVO** | [**LanNetworkOpenApiVO**](LanNetworkOpenApiVO.md) |  | 
-
-### Return type
-
-[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
-
-### Authorization
-
-[AccessToken](../README.md#accesstoken)
-
-### HTTP request headers
-
-- **Content-Type**: application/json
-- **Accept**: */*
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
 ## ModifyLanNetworkV2
 
 > OperationResponseWithoutResult ModifyLanNetworkV2(ctx, omadacId, siteId, networkId).LanNetworkOpenApiV2VO(lanNetworkOpenApiV2VO).Execute()
@@ -6650,11 +7128,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## ModifyLanProfile
+## ModifyLanNetworkV2ByVersionHeader
 
-> OperationResponseWithoutResult ModifyLanProfile(ctx, omadacId, siteId, profileId).LanProfileConfigOpenApiVO(lanProfileConfigOpenApiVO).Execute()
+> OperationResponseWithoutResult ModifyLanNetworkV2ByVersionHeader(ctx, omadacId, siteId, networkId).ApiVersion(apiVersion).LanNetworkOpenApiV2VO(lanNetworkOpenApiV2VO).Execute()
 
-Modify a LAN profile
+Modify LAN network V2
 
 
 
@@ -6673,18 +7151,19 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	profileId := "profileId_example" // string | lanProfileId
-	lanProfileConfigOpenApiVO := *openapiclient.NewLanProfileConfigOpenApiVO(int32(123), int32(123), false, false, "Name_example", "NativeNetworkId_example", int32(123), false, false) // LanProfileConfigOpenApiVO | 
+	networkId := "networkId_example" // string | Network ID
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
+	lanNetworkOpenApiV2VO := *openapiclient.NewLanNetworkOpenApiV2VO(false, "Name_example", int32(123)) // LanNetworkOpenApiV2VO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.WiredNetworkAPI.ModifyLanProfile(context.Background(), omadacId, siteId, profileId).LanProfileConfigOpenApiVO(lanProfileConfigOpenApiVO).Execute()
+	resp, r, err := apiClient.WiredNetworkAPI.ModifyLanNetworkV2ByVersionHeader(context.Background(), omadacId, siteId, networkId).ApiVersion(apiVersion).LanNetworkOpenApiV2VO(lanNetworkOpenApiV2VO).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `WiredNetworkAPI.ModifyLanProfile``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `WiredNetworkAPI.ModifyLanNetworkV2ByVersionHeader``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `ModifyLanProfile`: OperationResponseWithoutResult
-	fmt.Fprintf(os.Stdout, "Response from `WiredNetworkAPI.ModifyLanProfile`: %v\n", resp)
+	// response from `ModifyLanNetworkV2ByVersionHeader`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `WiredNetworkAPI.ModifyLanNetworkV2ByVersionHeader`: %v\n", resp)
 }
 ```
 
@@ -6696,11 +7175,11 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**profileId** | **string** | lanProfileId | 
+**networkId** | **string** | Network ID | 
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiModifyLanProfileRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiModifyLanNetworkV2ByVersionHeaderRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
@@ -6708,7 +7187,8 @@ Name | Type | Description  | Notes
 
 
 
- **lanProfileConfigOpenApiVO** | [**LanProfileConfigOpenApiVO**](LanProfileConfigOpenApiVO.md) |  | 
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
+ **lanNetworkOpenApiV2VO** | [**LanNetworkOpenApiV2VO**](LanNetworkOpenApiV2VO.md) |  | 
 
 ### Return type
 
@@ -6732,7 +7212,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult ModifyLteWanPortConfig(ctx, omadacId, siteId).LteWanPortSettingConfigOpenApiVO(lteWanPortSettingConfigOpenApiVO).Execute()
 
-Modify internet lte port config
+Modify internet LTE port config
 
 
 
@@ -6862,6 +7342,161 @@ Name | Type | Description  | Notes
 
 
  **lanProfileSettingOpenApiVO** | [**LanProfileSettingOpenApiVO**](LanProfileSettingOpenApiVO.md) |  | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ModifyOswLanProfileByVersionHeader
+
+> OperationResponseWithoutResult ModifyOswLanProfileByVersionHeader(ctx, omadacId, siteId, profileId).ApiVersion(apiVersion).LanProfileSettingOpenApiVO(lanProfileSettingOpenApiVO).Execute()
+
+Modify a switch profile V2
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	profileId := "profileId_example" // string | LAN profile ID
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
+	lanProfileSettingOpenApiVO := *openapiclient.NewLanProfileSettingOpenApiVO(int32(123), int32(123), false, false, "Name_example", int32(123), false, false) // LanProfileSettingOpenApiVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.WiredNetworkAPI.ModifyOswLanProfileByVersionHeader(context.Background(), omadacId, siteId, profileId).ApiVersion(apiVersion).LanProfileSettingOpenApiVO(lanProfileSettingOpenApiVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `WiredNetworkAPI.ModifyOswLanProfileByVersionHeader``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ModifyOswLanProfileByVersionHeader`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `WiredNetworkAPI.ModifyOswLanProfileByVersionHeader`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**profileId** | **string** | LAN profile ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiModifyOswLanProfileByVersionHeaderRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
+ **lanProfileSettingOpenApiVO** | [**LanProfileSettingOpenApiVO**](LanProfileSettingOpenApiVO.md) |  | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ModifySpeedTestSetting
+
+> OperationResponseWithoutResult ModifySpeedTestSetting(ctx, omadacId, siteId).ModifySpeedTestV2SettingOpenApiVO(modifySpeedTestV2SettingOpenApiVO).Execute()
+
+Modify SpeedTest setting
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	modifySpeedTestV2SettingOpenApiVO := *openapiclient.NewModifySpeedTestV2SettingOpenApiVO(false) // ModifySpeedTestV2SettingOpenApiVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.WiredNetworkAPI.ModifySpeedTestSetting(context.Background(), omadacId, siteId).ModifySpeedTestV2SettingOpenApiVO(modifySpeedTestV2SettingOpenApiVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `WiredNetworkAPI.ModifySpeedTestSetting``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ModifySpeedTestSetting`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `WiredNetworkAPI.ModifySpeedTestSetting`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiModifySpeedTestSettingRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **modifySpeedTestV2SettingOpenApiVO** | [**ModifySpeedTestV2SettingOpenApiVO**](ModifySpeedTestV2SettingOpenApiVO.md) |  | 
 
 ### Return type
 
@@ -7116,7 +7751,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult ModifyWanPortSettings(ctx, omadacId, siteId).InternetPortOpenApiVO(internetPortOpenApiVO).Execute()
 
-Modify Wan Port Settings
+Modify WAN port settings
 
 
 
@@ -7191,7 +7826,7 @@ Name | Type | Description  | Notes
 
 > OperationResponse ModifyWanPorts(ctx, omadacId, siteId).WanPortsOpenApiVO(wanPortsOpenApiVO).Execute()
 
-Modify Wan Ports
+Modify WAN ports
 
 
 
@@ -7339,7 +7974,7 @@ Name | Type | Description  | Notes
 
 ## NetworkMapping
 
-> OperationResponseInternetOpenApiVO NetworkMapping(ctx, omadacId, siteId).NetworkMappingVO(networkMappingVO).Execute()
+> OperationResponseInternetOpenApiVO NetworkMapping(ctx, omadacId, siteId).NetworkMappingOpenApiVO(networkMappingOpenApiVO).Execute()
 
 Network mapping
 
@@ -7360,11 +7995,11 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	networkMappingVO := *openapiclient.NewNetworkMappingVO() // NetworkMappingVO | 
+	networkMappingOpenApiVO := *openapiclient.NewNetworkMappingOpenApiVO() // NetworkMappingOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.WiredNetworkAPI.NetworkMapping(context.Background(), omadacId, siteId).NetworkMappingVO(networkMappingVO).Execute()
+	resp, r, err := apiClient.WiredNetworkAPI.NetworkMapping(context.Background(), omadacId, siteId).NetworkMappingOpenApiVO(networkMappingOpenApiVO).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `WiredNetworkAPI.NetworkMapping``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -7392,7 +8027,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **networkMappingVO** | [**NetworkMappingVO**](NetworkMappingVO.md) |  | 
+ **networkMappingOpenApiVO** | [**NetworkMappingOpenApiVO**](NetworkMappingOpenApiVO.md) |  | 
 
 ### Return type
 
@@ -7487,6 +8122,156 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## ObtainWanUnsupportedFunctionV2
+
+> OperationResponseWanUnsupportedFunctionOpenApiVO ObtainWanUnsupportedFunctionV2(ctx, omadacId, siteId).Filter(filter).Execute()
+
+Get linkage functions that are not supported by WAN
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	filter := int32(56) // int32 | 1: Obtain the functions that are not supported when you configure DS-Lite and MAP-E dial-up for IPv4 on the WAN port. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.WiredNetworkAPI.ObtainWanUnsupportedFunctionV2(context.Background(), omadacId, siteId).Filter(filter).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `WiredNetworkAPI.ObtainWanUnsupportedFunctionV2``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ObtainWanUnsupportedFunctionV2`: OperationResponseWanUnsupportedFunctionOpenApiVO
+	fmt.Fprintf(os.Stdout, "Response from `WiredNetworkAPI.ObtainWanUnsupportedFunctionV2`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiObtainWanUnsupportedFunctionV2Request struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **filter** | **int32** | 1: Obtain the functions that are not supported when you configure DS-Lite and MAP-E dial-up for IPv4 on the WAN port. | 
+
+### Return type
+
+[**OperationResponseWanUnsupportedFunctionOpenApiVO**](OperationResponseWanUnsupportedFunctionOpenApiVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## QuickCreateVlanNetwork
+
+> OperationResponseVlanNetworkIdListVO QuickCreateVlanNetwork(ctx, omadacId, siteId).QuickCreateVlanOpenApiVO(quickCreateVlanOpenApiVO).Execute()
+
+Quick create VLAN network
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	quickCreateVlanOpenApiVO := *openapiclient.NewQuickCreateVlanOpenApiVO(int32(123), "Name_example", int32(123)) // QuickCreateVlanOpenApiVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.WiredNetworkAPI.QuickCreateVlanNetwork(context.Background(), omadacId, siteId).QuickCreateVlanOpenApiVO(quickCreateVlanOpenApiVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `WiredNetworkAPI.QuickCreateVlanNetwork``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `QuickCreateVlanNetwork`: OperationResponseVlanNetworkIdListVO
+	fmt.Fprintf(os.Stdout, "Response from `WiredNetworkAPI.QuickCreateVlanNetwork`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiQuickCreateVlanNetworkRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **quickCreateVlanOpenApiVO** | [**QuickCreateVlanOpenApiVO**](QuickCreateVlanOpenApiVO.md) |  | 
+
+### Return type
+
+[**OperationResponseVlanNetworkIdListVO**](OperationResponseVlanNetworkIdListVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## SpeedTest
 
 > OperationResponseWithoutResult SpeedTest(ctx, omadacId, siteId).InternetOpenApiVO(internetOpenApiVO).Execute()
@@ -7566,7 +8351,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult StartBandScan(ctx, omadacId, siteId).BandScanStart(bandScanStart).Execute()
 
-Start Band scan
+Start band scan
 
 
 
@@ -7641,7 +8426,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult StartIspScan(ctx, omadacId, siteId).IspScanStartOpenApiVO(ispScanStartOpenApiVO).Execute()
 
-Start Isp scan
+Start ISP scan
 
 
 

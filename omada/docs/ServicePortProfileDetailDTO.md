@@ -4,22 +4,22 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AdminStatus** | **string** | Whether to enable traffic flow  | 
-**CreationMode** | **string** | The creation mode  | 
+**AdminStatus** | **string** | Admin status should be a value as follows: DISABLE; ENABLE. | 
+**CreationMode** | **string** | Creation mode should be a value as follows: MANUAL; AUTO. | 
 **Description** | Pointer to **string** | Service port description. Description should contain 1-32 characters, including uppercase and lowercase letters, numbers, and symbols(-@_:/.). | [optional] 
 **EntriesNumber** | **int32** | Service port amount. The entriesNumber should be within the range of 0 to 127. | 
-**EtherType** | **string** | Message type  | 
+**EtherType** | **string** | Ether type should be a value as follows: NONE; IPV4OE; IPV6OE; PPPOE. | 
 **GemId** | **int32** | Gem Port ID for automatic flow creation. The gemPort should be within the range of 1-1023. | 
-**InUse** | **string** | Indicate whether the profile has been used  | 
+**InUse** | **string** | In use should be a value as follows: DISABLE; ENABLE. | 
 **InboundTrafficProfileId** | **int32** | Inbound traffic profile ID. The inboundTrafficProfileId should be within the range of 1-1023, -1 indicating not configuring the item. | 
 **InnerVlan** | **int32** | Inner VLAN ID for automatic flow creation. This parameter is associated with tagAction. When tagAction is TRANSLATE_AND_ADD/ADD_DOUBLE, this parameter is valid. The innerVlan should be within the range of 0-4094, -1 indicating not configuring the item.  | 
 **InnerVlanPriority** | **int32** | Inner VLAN priority. This parameter is associated with tagAction. When tagAction is TRANSLATE_AND_ADD/ADD_DOUBLE, this parameter is valid. The innerVlanPriority should be within the range of -1 to 7, -1 indicating not configuring the item. | 
 **OutboundTrafficProfileId** | **int32** | Outbound traffic profile ID. The outboundTrafficProfileId should be within the range of 1-1023, -1 indicating not configuring the item. | 
 **ServicePortId** | **string** | Service port profile ID. The servicePortProfileId should be within the range of 1 to 127. | 
 **ServicePortProfileId** | **string** | Service template ID. The servicePortProfileId should be within the range of 1 to 127. It can be obtained from \&quot;Get service port profile list\&quot; | 
-**StatisticPerformance** | **string** | Whether to enable traffic flow statistics  | 
+**StatisticPerformance** | **string** | Statistic performance should be a value as follows: DISABLE; ENABLE. | 
 **Svlan** | **int32** | Bound network VLAN ID after automatic flow creation. The svlan should be within the range of 1-4094. | 
-**TagAction** | **string** | VLAN TAG operation after automatic flow creation   | 
+**TagAction** | **string** | Tag action should be a value as follows: DEFAULT; TRANSPARENT; TRANSLATE; TRANSLATE_AND_ADD; ADD_DOUBLE. | 
 **UserVlan** | **int32** | User VLAN ID for automatic flow creation. The userVlan should be within the range of 0-4094. | 
 **UserVlanPriority** | **int32** | User VLAN priority. The userVlanPriority should be within the range of -1 to 7, -1 indicating not configuring the item. | 
 

@@ -25,23 +25,42 @@ type WiredNetworkAPI interface {
 	/*
 	BatchIsolateLanNetwork1 Batch isolate network
 
-	Batch isolate network.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33507  -  This profile does not exist.
+	Batch isolate network.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-33507  -  This Profile does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return WiredNetworkAPIBatchIsolateLanNetwork1Request
+
+	Deprecated
 	*/
 	BatchIsolateLanNetwork1(ctx context.Context, omadacId string, siteId string) WiredNetworkAPIBatchIsolateLanNetwork1Request
 
 	// BatchIsolateLanNetwork1Execute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	BatchIsolateLanNetwork1Execute(r WiredNetworkAPIBatchIsolateLanNetwork1Request) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	BatchIsolateLanNetwork1ByVersionHeader Batch isolate network V2
+
+	<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return WiredNetworkAPIBatchIsolateLanNetwork1ByVersionHeaderRequest
+	*/
+	BatchIsolateLanNetwork1ByVersionHeader(ctx context.Context, omadacId string, siteId string) WiredNetworkAPIBatchIsolateLanNetwork1ByVersionHeaderRequest
+
+	// BatchIsolateLanNetwork1ByVersionHeaderExecute executes the request
+	//  @return OperationResponseWithoutResult
+	BatchIsolateLanNetwork1ByVersionHeaderExecute(r WiredNetworkAPIBatchIsolateLanNetwork1ByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	CheckNetworkParamWhenCreate Check basic parameters when creating network
 
-	Check basic parameters when creating network<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Check basic parameters when creating network<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -57,7 +76,7 @@ type WiredNetworkAPI interface {
 	/*
 	CheckNetworkParamWhenModify Check basic parameters when modifying the network
 
-	Check basic parameters when modifying the network.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Check basic parameters when modifying the network.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -74,7 +93,7 @@ type WiredNetworkAPI interface {
 	/*
 	CheckParamAndGetPreConfig Check all parameters and generate configuration when creating network
 
-	Check all parameters and generate configuration when creating network<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Check all parameters and generate configuration when creating network<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -90,7 +109,7 @@ type WiredNetworkAPI interface {
 	/*
 	CheckParamAndGetPreConfigWhenModify Check all parameters and generate configuration when modifying the network
 
-	Check all parameters and generate configuration when modifying the network.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Check all parameters and generate configuration when modifying the network.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -107,7 +126,7 @@ type WiredNetworkAPI interface {
 	/*
 	CheckPortBindingParamWhenCreate Check selected ports when creating network
 
-	Check selected ports when creating network<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Check selected ports when creating network<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -123,7 +142,7 @@ type WiredNetworkAPI interface {
 	/*
 	CheckPortBindingParamWhenModify Check port binding when modifying network
 
-	Check port binding when modifying network.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Check port binding when modifying network.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -138,25 +157,44 @@ type WiredNetworkAPI interface {
 	CheckPortBindingParamWhenModifyExecute(r WiredNetworkAPICheckPortBindingParamWhenModifyRequest) (*OperationResponseListCheckFailedDeviceInfoForVlanVO, *http.Response, error)
 
 	/*
+	CheckVirtualWanDeletion Check virtual WAN used
+
+	check configurations who have used current virtualWan<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return WiredNetworkAPICheckVirtualWanDeletionRequest
+	*/
+	CheckVirtualWanDeletion(ctx context.Context, omadacId string, siteId string) WiredNetworkAPICheckVirtualWanDeletionRequest
+
+	// CheckVirtualWanDeletionExecute executes the request
+	//  @return OperationResponseVirtualWanIdUsedOpenApiVO
+	CheckVirtualWanDeletionExecute(r WiredNetworkAPICheckVirtualWanDeletionRequest) (*OperationResponseVirtualWanIdUsedOpenApiVO, *http.Response, error)
+
+	/*
 	CheckVirtualWanUsed1 Check Virtual Wan Used
 
-	check configurations who have used current virtualWan<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	check configurations who have used current virtualWan<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return WiredNetworkAPICheckVirtualWanUsed1Request
+
+	Deprecated
 	*/
 	CheckVirtualWanUsed1(ctx context.Context, omadacId string, siteId string) WiredNetworkAPICheckVirtualWanUsed1Request
 
 	// CheckVirtualWanUsed1Execute executes the request
 	//  @return OperationResponseVirtualWanIdUsedOpenApiVO
+	// Deprecated
 	CheckVirtualWanUsed1Execute(r WiredNetworkAPICheckVirtualWanUsed1Request) (*OperationResponseVirtualWanIdUsedOpenApiVO, *http.Response, error)
 
 	/*
 	CheckWanLanStatus1 Check WAN-LAN status
 
-	Get gateway basic info and WAN/LAN list. Use this API to operate "LanNetwork".<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
+	Get gateway basic info and WAN/LAN list. Use this API to operate "LanNetwork".<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only<br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -170,9 +208,9 @@ type WiredNetworkAPI interface {
 	CheckWanLanStatus1Execute(r WiredNetworkAPICheckWanLanStatus1Request) (*OperationResponseCheckWanLanStatusOpenApiVO, *http.Response, error)
 
 	/*
-	ConfirmCreateVlanNetwork Confirm create lan network
+	ConfirmCreateVlanNetwork Confirm create LAN network
 
-	Confirm create lan network<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33500  -  Network name already existed.<br/>-33501  -  This VLAN ID is already used by the WAN interface.<br/>-33506  -  This Profile name already exists.<br/>-33546  -  The number of networks has reached the limit of 4094.<br/>-33547  -  The number of VLANs has reached the limit of gateway.<br/>-33548  -  The number of VLANs has reached the limit of switch.<br/>-35914  -  The number of VLANs configured with the gateway as the DHCP server has reached the limit.
+	Confirm create LAN network<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33500  -  Network name already existed.<br/>-33501  -  This VLAN already exists in one site.<br/>-33506  -  This Profile name already exists.<br/>-33546  -  The number of networks has reached the limit of 4094.<br/>-33547  -  The number of VLANs has reached the limit of gateway.<br/>-33548  -  The number of VLANs has reached the limit of switch.<br/>-35914  -  The number of VLANs configured with the gateway as the DHCP server has reached the limit.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -186,9 +224,9 @@ type WiredNetworkAPI interface {
 	ConfirmCreateVlanNetworkExecute(r WiredNetworkAPIConfirmCreateVlanNetworkRequest) (*OperationResponseVlanNetworkIdListVO, *http.Response, error)
 
 	/*
-	ConfirmModifyVlanNetwork Confirm modify lan network
+	ConfirmModifyVlanNetwork Confirm modify LAN network
 
-	Confirm modify lan network.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33546  -  The number of networks has reached the limit of 4094.<br/>-33547  -  The number of VLANs has reached the limit of gateway.<br/>-33548  -  The number of VLANs has reached the limit of switch.<br/>-35914  -  The number of VLANs configured with the gateway as the DHCP server has reached the limit.
+	Confirm modify LAN network.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33546  -  The number of networks has reached the limit of 4094.<br/>-33547  -  The number of VLANs has reached the limit of gateway.<br/>-33548  -  The number of VLANs has reached the limit of switch.<br/>-35914  -  The number of VLANs configured with the gateway as the DHCP server has reached the limit.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -205,7 +243,7 @@ type WiredNetworkAPI interface {
 	/*
 	CreateLanDns Create a LAN DNS rule
 
-	Create a LAN DNS rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35300  -  The LAN DNS does not exist.<br/>-35301  -  The number of LAN DNS entries has reached the limit.<br/>-35302  -  The configured IP addresses has reached the limit.<br/>-35305  -  IP address cannot be empty.<br/>-35306  -  There are duplicate IPv4 addresses.<br/>-35307  -  There are duplicate IPv6 addresses.<br/>-35308  -  CNAME cannot be empty.<br/>-35309  -  DNS server cannot be empty.<br/>-35310  -  There are duplicate DNS servers.<br/>-35311  -  Domain name and alias are duplicate.<br/>-35312  -  The gateway does not support LAN DNS.<br/>-35313  -  The gateway does not support configuring TTL in LAN DNS.
+	Create a LAN DNS rule. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35300  -  The LAN DNS does not exist.<br/>-35301  -  The number of LAN DNS entries has reached the limit.<br/>-35302  -  The configured IP addresses has reached the limit.<br/>-35305  -  IP address cannot be empty.<br/>-35306  -  There are duplicate IPv4 addresses.<br/>-35307  -  There are duplicate IPv6 addresses.<br/>-35308  -  CNAME cannot be empty.<br/>-35309  -  DNS server cannot be empty.<br/>-35310  -  There are duplicate DNS servers.<br/>-35311  -  Domain name and alias are duplicate.<br/>-35312  -  The gateway does not support LAN DNS.<br/>-35313  -  The gateway does not support configuring TTL in LAN DNS.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -219,28 +257,9 @@ type WiredNetworkAPI interface {
 	CreateLanDnsExecute(r WiredNetworkAPICreateLanDnsRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	CreateLanNetwork Create LAN network
-
-	Create lan network. This interface has been deprecated. Please use the following interface instead: Confirm create lan network<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33500  -  Network name already existed.<br/>-33501  -  This VLAN ID is already used by the WAN interface.<br/>-33506  -  This Profile name already exists.<br/>-33544  -  The number of interfaces has reached the limit.<br/>-33546  -  The number of networks has reached the limit of 4094.<br/>-33547  -  The number of VLANs has reached the limit of gateway.<br/>-33548  -  The number of VLANs has reached the limit of switch.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param omadacId Omada ID
-	@param siteId Site ID
-	@return WiredNetworkAPICreateLanNetworkRequest
-
-	Deprecated
-	*/
-	CreateLanNetwork(ctx context.Context, omadacId string, siteId string) WiredNetworkAPICreateLanNetworkRequest
-
-	// CreateLanNetworkExecute executes the request
-	//  @return ResponseIdVO
-	// Deprecated
-	CreateLanNetworkExecute(r WiredNetworkAPICreateLanNetworkRequest) (*ResponseIdVO, *http.Response, error)
-
-	/*
 	CreateLanNetworkV2 Create LAN network
 
-	Create lan network. This interface has been deprecated. Please use the following interface instead: Confirm create lan network<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33500  -  Network name already existed.<br/>-33501  -  This VLAN ID is already used by the WAN interface.<br/>-33506  -  This Profile name already exists.<br/>-33544  -  The number of interfaces has reached the limit.<br/>-33546  -  The number of networks has reached the limit of 4094.<br/>-33547  -  The number of VLANs has reached the limit of gateway.<br/>-33548  -  The number of VLANs has reached the limit of switch.<br/>-33580  -  The device does not support multiple VLANs.<br/>-33581  -  The device does not support RA.<br/>-33582  -  The device does not support custom DHCP Options.<br/>-33583  -  The device does not support DHCP Next Server.<br/>-33584  -  The device does not support ARP Detection.
+	Create LAN network.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33500  -  Network name already existed.<br/>-33501  -  This VLAN already exists in one site.<br/>-33506  -  This Profile name already exists.<br/>-33544  -  The number of interfaces has reached the limit.<br/>-33546  -  The number of networks has reached the limit of 4094.<br/>-33547  -  The number of VLANs has reached the limit of gateway.<br/>-33548  -  The number of VLANs has reached the limit of switch.<br/>-33580  -  The device does not support multiple VLANs.<br/>-33581  -  The device does not support RA.<br/>-33582  -  The device does not support custom DHCP Options.<br/>-33583  -  The device does not support DHCP Next Server.<br/>-33584  -  The device does not support ARP Detection.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -257,41 +276,63 @@ type WiredNetworkAPI interface {
 	CreateLanNetworkV2Execute(r WiredNetworkAPICreateLanNetworkV2Request) (*OperationResponseResponseIdVO, *http.Response, error)
 
 	/*
-	CreateLanProfile Create new LAN profile
+	CreateLanNetworkV2ByVersionHeader Create LAN network
 
-	Create new LAN profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Create lan network. This interface has been deprecated. Please use the following interface instead: Confirm create lan network<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@return WiredNetworkAPICreateLanProfileRequest
-	*/
-	CreateLanProfile(ctx context.Context, omadacId string, siteId string) WiredNetworkAPICreateLanProfileRequest
+	@return WiredNetworkAPICreateLanNetworkV2ByVersionHeaderRequest
 
-	// CreateLanProfileExecute executes the request
-	//  @return ResponseIdVO
-	CreateLanProfileExecute(r WiredNetworkAPICreateLanProfileRequest) (*ResponseIdVO, *http.Response, error)
+	Deprecated
+	*/
+	CreateLanNetworkV2ByVersionHeader(ctx context.Context, omadacId string, siteId string) WiredNetworkAPICreateLanNetworkV2ByVersionHeaderRequest
+
+	// CreateLanNetworkV2ByVersionHeaderExecute executes the request
+	//  @return OperationResponseResponseIdVO
+	// Deprecated
+	CreateLanNetworkV2ByVersionHeaderExecute(r WiredNetworkAPICreateLanNetworkV2ByVersionHeaderRequest) (*OperationResponseResponseIdVO, *http.Response, error)
 
 	/*
 	CreateOswLanProfile Create new switch profile
 
-	Create new switch profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Create new switch profile.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return WiredNetworkAPICreateOswLanProfileRequest
+
+	Deprecated
 	*/
 	CreateOswLanProfile(ctx context.Context, omadacId string, siteId string) WiredNetworkAPICreateOswLanProfileRequest
 
 	// CreateOswLanProfileExecute executes the request
 	//  @return ResponseIdVO
+	// Deprecated
 	CreateOswLanProfileExecute(r WiredNetworkAPICreateOswLanProfileRequest) (*ResponseIdVO, *http.Response, error)
+
+	/*
+	CreateOswLanProfileByVersionHeader Create new switch profile V2
+
+	This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return WiredNetworkAPICreateOswLanProfileByVersionHeaderRequest
+	*/
+	CreateOswLanProfileByVersionHeader(ctx context.Context, omadacId string, siteId string) WiredNetworkAPICreateOswLanProfileByVersionHeaderRequest
+
+	// CreateOswLanProfileByVersionHeaderExecute executes the request
+	//  @return OperationResponseResponseIdVO
+	CreateOswLanProfileByVersionHeaderExecute(r WiredNetworkAPICreateOswLanProfileByVersionHeaderRequest) (*OperationResponseResponseIdVO, *http.Response, error)
 
 	/*
 	CreateVirtualWan Create virtual WAN
 
-	Create virtual WAN.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-44701  -  This VLAN ID is already used by the Virtual WAN interface.<br/>-44702  -  Duplicate names of the virtual WAN.<br/>-44703  -  When no gateway is adopted, at most 3 virtual WAN ports can be added.<br/>-44704  -  The number of enabled WAN ports and virtual WAN ports cannot exceed the number of WAN ports plus 3.<br/>-44705  -  At most 3 virtual WAN ports can be mapped to each WAN port.<br/>-44706  -  DSL setting cannot be null when DSL WAN is selected.<br/>-44707  -  The gateway does not support MssClamping in Virtual WAN.<br/>-44708  -  The gateway does not support DHCP Options in Virtual WAN.<br/>-44709  -  The gateway does not support PppoeMru in Virtual WAN.<br/>-44710  -  The gateway does not support DslMer in Virtual WAN.<br/>-44711  -  The gateway does not support Virtual WAN.<br/>-44712  -  The gateway only support DSL WAN.
+	Create virtual WAN. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-44701  -  Duplicate VLAN IDs of the virtual WAN.<br/>-44702  -  Duplicate names of the virtual WAN.<br/>-44703  -  When no gateway is adopted, at most 3 virtual WAN ports can be added.<br/>-44704  -  The number of enabled WAN ports and virtual WAN ports cannot exceed the number of WAN ports plus 3.<br/>-44705  -  At most 3 virtual WAN ports can be mapped to each WAN port.<br/>-44706  -  DSL setting cannot be null when DSL WAN is selected.<br/>-44707  -  The gateway does not support MssClamping in Virtual WAN.<br/>-44708  -  The gateway does not support DHCP Options in Virtual WAN.<br/>-44709  -  The gateway does not support PppoeMru in Virtual WAN.<br/>-44710  -  The gateway does not support DslMer in Virtual WAN.<br/>-44711  -  The gateway does not support Virtual WAN.<br/>-44712  -  The gateway only support DSL WAN.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -305,9 +346,9 @@ type WiredNetworkAPI interface {
 	CreateVirtualWanExecute(r WiredNetworkAPICreateVirtualWanRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	CreateVlans1 Batch create vlans
+	CreateVlans1 Batch create VLANs
 
-	Batch create vlans. Format support: 200, 1-100.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33500  -  Network name already existed.<br/>-33501  -  This VLAN ID is already used by the WAN interface.<br/>-33506  -  This Profile name already exists.<br/>-33547  -  The number of VLANs has reached the limit of gateway.<br/>-33548  -  The number of VLANs has reached the limit of switch.
+	Batch create VLANs. Format support: 200, 1-100.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33500  -  Network name already existed.<br/>-33501  -  This VLAN already exists in one site.<br/>-33506  -  This Profile name already exists.<br/>-33547  -  The number of VLANs has reached the limit of gateway.<br/>-33548  -  The number of VLANs has reached the limit of switch.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -323,7 +364,7 @@ type WiredNetworkAPI interface {
 	/*
 	DeleteLanDns Delete an existing LAN DNS rule
 
-	Delete an existing LAN DNS rule. <br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35300  -  The LAN DNS does not exist.<br/>-35301  -  The number of LAN DNS entries has reached the limit.<br/>-35302  -  The configured IP addresses has reached the limit.<br/>-35305  -  IP address cannot be empty.<br/>-35306  -  There are duplicate IPv4 addresses.<br/>-35307  -  There are duplicate IPv6 addresses.<br/>-35308  -  CNAME cannot be empty.<br/>-35309  -  DNS server cannot be empty.<br/>-35310  -  There are duplicate DNS servers.<br/>-35311  -  Domain name and alias are duplicate.
+	Delete an existing LAN DNS rule. <br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35300  -  The LAN DNS does not exist.<br/>-35301  -  The number of LAN DNS entries has reached the limit.<br/>-35302  -  The configured IP addresses has reached the limit.<br/>-35305  -  IP address cannot be empty.<br/>-35306  -  There are duplicate IPv4 addresses.<br/>-35307  -  There are duplicate IPv6 addresses.<br/>-35308  -  CNAME cannot be empty.<br/>-35309  -  DNS server cannot be empty.<br/>-35310  -  There are duplicate DNS servers.<br/>-35311  -  Domain name and alias are duplicate.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -340,7 +381,7 @@ type WiredNetworkAPI interface {
 	/*
 	DeleteLanNetwork Delete LAN network
 
-	Delete LAN network. If returns -33566, use "Query switches that used the Native Network's profile" to query these switches.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33503  -  This network does not exist.<br/>-33505  -  Default LAN cannot be deleted.<br/>-33566  -  The network has been configured as the switch's native network. Cannot delete the network.<br/>-35200  -  The LAN network referenced by the IDS/IPS-Allow List cannot be deleted.
+	Delete LAN network. If returns -33566, use "Query switches that used the Native Network's profile" to query these switches.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33503  -  This network does not exist.<br/>-33505  -  Default LAN cannot be deleted.<br/>-33566  -  The network has been configured as the switch's native network. Cannot delete the network.<br/>-35200  -  The LAN network referenced by the IDS/IPS-Allow List cannot be deleted.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -355,43 +396,46 @@ type WiredNetworkAPI interface {
 	DeleteLanNetworkExecute(r WiredNetworkAPIDeleteLanNetworkRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	DeleteLanProfile Delete an existing LAN profile
-
-	Delete an existing LAN profile. If returns -33560, use "Query Agile Series switch that used the profile" to query these Agile Series switches.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33507  -  This profile does not exist.<br/>-33560  -  The Agile Series Switch has been configured with this profile. Cannot delete the profile or turn off the option "Agile Series Switch Enabled".
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param omadacId Omada ID
-	@param siteId Site ID
-	@param profileId LAN profile ID
-	@return WiredNetworkAPIDeleteLanProfileRequest
-	*/
-	DeleteLanProfile(ctx context.Context, omadacId string, siteId string, profileId string) WiredNetworkAPIDeleteLanProfileRequest
-
-	// DeleteLanProfileExecute executes the request
-	//  @return OperationResponseWithoutResult
-	DeleteLanProfileExecute(r WiredNetworkAPIDeleteLanProfileRequest) (*OperationResponseWithoutResult, *http.Response, error)
-
-	/*
 	DeleteOswLanProfile Delete an existing switch profile
 
-	Delete an existing switch profile. If returns -33560, use "Query Agile Series switch that used the profile" to query these Agile Series witches.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33507  -  This profile does not exist.<br/>-33560  -  The Agile Series Switch has been configured with this profile. Cannot delete the profile or turn off the option "Agile Series Switch Enabled".
+	Delete an existing switch profile. If returns -33560, use "Query Agile Series switch that used the profile" to query these Agile Series witches.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-33507  -  This Profile does not exist.<br/>-33560  -  The Agile Series Switch has been configured with this profile. Cannot delete the profile or turn off the option "Agile Series Switch Enabled".
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param profileId Switch profile ID
 	@return WiredNetworkAPIDeleteOswLanProfileRequest
+
+	Deprecated
 	*/
 	DeleteOswLanProfile(ctx context.Context, omadacId string, siteId string, profileId string) WiredNetworkAPIDeleteOswLanProfileRequest
 
 	// DeleteOswLanProfileExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	DeleteOswLanProfileExecute(r WiredNetworkAPIDeleteOswLanProfileRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	DeleteOswLanProfileByVersionHeader Delete an existing switch profile V2
+
+	<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param profileId LAN profile ID
+	@return WiredNetworkAPIDeleteOswLanProfileByVersionHeaderRequest
+	*/
+	DeleteOswLanProfileByVersionHeader(ctx context.Context, omadacId string, siteId string, profileId string) WiredNetworkAPIDeleteOswLanProfileByVersionHeaderRequest
+
+	// DeleteOswLanProfileByVersionHeaderExecute executes the request
+	//  @return OperationResponseWithoutResult
+	DeleteOswLanProfileByVersionHeaderExecute(r WiredNetworkAPIDeleteOswLanProfileByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	DeleteVirtualWan1 Delete virtual WAN
 
-	Delete virtual WAN.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+	Delete virtual WAN.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -408,23 +452,42 @@ type WiredNetworkAPI interface {
 	/*
 	GetAllInterfacesForBatchIsolate1 Get interface List
 
-	Get interface List.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get interface List.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return WiredNetworkAPIGetAllInterfacesForBatchIsolate1Request
+
+	Deprecated
 	*/
 	GetAllInterfacesForBatchIsolate1(ctx context.Context, omadacId string, siteId string) WiredNetworkAPIGetAllInterfacesForBatchIsolate1Request
 
 	// GetAllInterfacesForBatchIsolate1Execute executes the request
 	//  @return OperationResponseListInterfaceForBatchIsolateOpenApiVO
+	// Deprecated
 	GetAllInterfacesForBatchIsolate1Execute(r WiredNetworkAPIGetAllInterfacesForBatchIsolate1Request) (*OperationResponseListInterfaceForBatchIsolateOpenApiVO, *http.Response, error)
 
 	/*
-	GetAllLanNetworks Get all networks for the omada id and site id
+	GetAllInterfacesForBatchIsolate1ByVersionHeader Get interface list V2
 
-	Get all networks for the omada id and site id<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return WiredNetworkAPIGetAllInterfacesForBatchIsolate1ByVersionHeaderRequest
+	*/
+	GetAllInterfacesForBatchIsolate1ByVersionHeader(ctx context.Context, omadacId string, siteId string) WiredNetworkAPIGetAllInterfacesForBatchIsolate1ByVersionHeaderRequest
+
+	// GetAllInterfacesForBatchIsolate1ByVersionHeaderExecute executes the request
+	//  @return OperationResponseListInterfaceForBatchIsolateOpenApiVO
+	GetAllInterfacesForBatchIsolate1ByVersionHeaderExecute(r WiredNetworkAPIGetAllInterfacesForBatchIsolate1ByVersionHeaderRequest) (*OperationResponseListInterfaceForBatchIsolateOpenApiVO, *http.Response, error)
+
+	/*
+	GetAllLanNetworks Get all networks for the Omada ID and site ID
+
+	Get all networks for the omada id and site id<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -438,9 +501,9 @@ type WiredNetworkAPI interface {
 	GetAllLanNetworksExecute(r WiredNetworkAPIGetAllLanNetworksRequest) (*OperationResponseListLanNetworkVO, *http.Response, error)
 
 	/*
-	GetAllValidVlansInSiteForSwitchOuiBasedVlan1 Get valid vlanList for switch oui based vlan
+	GetAllValidVlansInSiteForSwitchOuiBasedVlan1 Get valid vlanList for switch OUI based VLAN
 
-	Get valid vlanList for switch oui based vlan<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get valid vlanList for switch OUI based VLAN<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -450,13 +513,13 @@ type WiredNetworkAPI interface {
 	GetAllValidVlansInSiteForSwitchOuiBasedVlan1(ctx context.Context, omadacId string, siteId string) WiredNetworkAPIGetAllValidVlansInSiteForSwitchOuiBasedVlan1Request
 
 	// GetAllValidVlansInSiteForSwitchOuiBasedVlan1Execute executes the request
-	//  @return GridVOLanNetworkVlansOpenApiVO
-	GetAllValidVlansInSiteForSwitchOuiBasedVlan1Execute(r WiredNetworkAPIGetAllValidVlansInSiteForSwitchOuiBasedVlan1Request) (*GridVOLanNetworkVlansOpenApiVO, *http.Response, error)
+	//  @return OperationResponseGridVOLanNetworkVlansOpenApiVO
+	GetAllValidVlansInSiteForSwitchOuiBasedVlan1Execute(r WiredNetworkAPIGetAllValidVlansInSiteForSwitchOuiBasedVlan1Request) (*OperationResponseGridVOLanNetworkVlansOpenApiVO, *http.Response, error)
 
 	/*
-	GetAutoEffectDevicesWhenCreate Get auto effect devices when creating network
+	GetAutoEffectDevicesWhenCreate Query auto effect devices when creating network
 
-	Get auto effect devices when creating network<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get auto effect devices when creating network<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -470,9 +533,9 @@ type WiredNetworkAPI interface {
 	GetAutoEffectDevicesWhenCreateExecute(r WiredNetworkAPIGetAutoEffectDevicesWhenCreateRequest) (*OperationResponseAutoEffectDevicesForVlanVO, *http.Response, error)
 
 	/*
-	GetAutoEffectDevicesWhenModify Get auto effect devices when modifying network
+	GetAutoEffectDevicesWhenModify Query auto effect devices when modifying network
 
-	Get auto effect devices when modifying network.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get auto effect devices when modifying network.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -487,9 +550,9 @@ type WiredNetworkAPI interface {
 	GetAutoEffectDevicesWhenModifyExecute(r WiredNetworkAPIGetAutoEffectDevicesWhenModifyRequest) (*OperationResponseAutoEffectDevicesForVlanVO, *http.Response, error)
 
 	/*
-	GetAutoSelectDevicesWhenModify Get auto select devices when modifying network
+	GetAutoSelectDevicesWhenModify Query auto select devices when modifying network
 
-	Get auto select devices when modifying network.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get auto select devices when modifying network.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -506,7 +569,7 @@ type WiredNetworkAPI interface {
 	/*
 	GetAvailableVirtualWan Query available virtual WAN list
 
-	Query available virtual WAN list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
+	Query available virtual WAN list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Device Config Page View Only<br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -520,9 +583,25 @@ type WiredNetworkAPI interface {
 	GetAvailableVirtualWanExecute(r WiredNetworkAPIGetAvailableVirtualWanRequest) (*OperationResponseVirtualWanAvailablesOpenApiVO, *http.Response, error)
 
 	/*
-	GetAvailableWanPorts1 Get available wan ports
+	GetAvailableVirtualWanVlanId Get available Virtual WAN VLAN ID
 
-	Get available wan ports<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
+	Get an unused VLAN ID for Virtual WAN.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return WiredNetworkAPIGetAvailableVirtualWanVlanIdRequest
+	*/
+	GetAvailableVirtualWanVlanId(ctx context.Context, omadacId string, siteId string) WiredNetworkAPIGetAvailableVirtualWanVlanIdRequest
+
+	// GetAvailableVirtualWanVlanIdExecute executes the request
+	//  @return OperationResponseVirtualWanAvailableVlanOpenApiVO
+	GetAvailableVirtualWanVlanIdExecute(r WiredNetworkAPIGetAvailableVirtualWanVlanIdRequest) (*OperationResponseVirtualWanAvailableVlanOpenApiVO, *http.Response, error)
+
+	/*
+	GetAvailableWanPorts1 Get available WAN ports
+
+	Get available WAN ports<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only<br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -536,14 +615,14 @@ type WiredNetworkAPI interface {
 	GetAvailableWanPorts1Execute(r WiredNetworkAPIGetAvailableWanPorts1Request) (*OperationResponseAvailableWanResultOpenApiVO, *http.Response, error)
 
 	/*
-	GetBandScanResult Get band scan result.
+	GetBandScanResult Get band scan result
 
-	Get result of band scan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get result of band scan.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param portUuid Port uuid to get band scan result
+	@param portUuid The ID of the port.
 	@return WiredNetworkAPIGetBandScanResultRequest
 	*/
 	GetBandScanResult(ctx context.Context, omadacId string, siteId string, portUuid string) WiredNetworkAPIGetBandScanResultRequest
@@ -555,7 +634,7 @@ type WiredNetworkAPI interface {
 	/*
 	GetDeliveringProcess Get network delivering process and config
 
-	Get network delivering process and config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get network delivering process and config<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -572,7 +651,7 @@ type WiredNetworkAPI interface {
 	/*
 	GetDeliveringProcessWithoutConfig Get network delivering process
 
-	Get network delivering process<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get network delivering process<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -587,9 +666,9 @@ type WiredNetworkAPI interface {
 	GetDeliveringProcessWithoutConfigExecute(r WiredNetworkAPIGetDeliveringProcessWithoutConfigRequest) (*OperationResponseVlanNetworkDeliverBriefDataVO, *http.Response, error)
 
 	/*
-	GetDevicePortSupportVlansInfo Get device port info on whether support any of current vlans
+	GetDevicePortSupportVlansInfo Query device port info on whether support any of current VLANs
 
-	Get device port info on whether support any of current vlans<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get device port info on whether support any of current VLANs<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -605,7 +684,7 @@ type WiredNetworkAPI interface {
 	/*
 	GetDhcpServerDevCapForNetwork Get the capabilities of the DHCP server under the network
 
-	Get the capabilities of the DHCP server under the network.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get the capabilities of the DHCP server under the network.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -620,9 +699,9 @@ type WiredNetworkAPI interface {
 	GetDhcpServerDevCapForNetworkExecute(r WiredNetworkAPIGetDhcpServerDevCapForNetworkRequest) (*OperationResponseDhcpServerDevCapForVlanVO, *http.Response, error)
 
 	/*
-	GetDhcpServerInfoForNetwork Get the address pool of the DHCP server under the network and the number of available IPs
+	GetDhcpServerInfoForNetwork Get the address pool of the DHCP server under the network and the number of available IPS
 
-	Get the address pool of the DHCP server under the network and the number of available IPs.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get the address pool of the DHCP server under the network and the number of available IPs.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -639,23 +718,42 @@ type WiredNetworkAPI interface {
 	/*
 	GetGridAllClients1 Get client list
 
-	Get all clients.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get all clients.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return WiredNetworkAPIGetGridAllClients1Request
+
+	Deprecated
 	*/
 	GetGridAllClients1(ctx context.Context, omadacId string, siteId string) WiredNetworkAPIGetGridAllClients1Request
 
 	// GetGridAllClients1Execute executes the request
 	//  @return OperationResponseGridVONetworkClientAllOpenApiVO
+	// Deprecated
 	GetGridAllClients1Execute(r WiredNetworkAPIGetGridAllClients1Request) (*OperationResponseGridVONetworkClientAllOpenApiVO, *http.Response, error)
+
+	/*
+	GetGridClientsByNetwork Get client list
+
+	Get all clients.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return WiredNetworkAPIGetGridClientsByNetworkRequest
+	*/
+	GetGridClientsByNetwork(ctx context.Context, omadacId string, siteId string) WiredNetworkAPIGetGridClientsByNetworkRequest
+
+	// GetGridClientsByNetworkExecute executes the request
+	//  @return OperationResponseGridVONetworkClientAllOpenApiVO
+	GetGridClientsByNetworkExecute(r WiredNetworkAPIGetGridClientsByNetworkRequest) (*OperationResponseGridVONetworkClientAllOpenApiVO, *http.Response, error)
 
 	/*
 	GetGridLanDns Get LAN DNS list
 
-	Get LAN DNS list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get LAN DNS list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -669,9 +767,9 @@ type WiredNetworkAPI interface {
 	GetGridLanDnsExecute(r WiredNetworkAPIGetGridLanDnsRequest) (*OperationResponseLanDnsGridVOLanDnsQueryOpenApiVO, *http.Response, error)
 
 	/*
-	GetGridSupportVlanNetworkDevicesBySite Get devices list that can be dhcp server
+	GetGridSupportVlanNetworkDevicesBySite Get devices list that can be DHCP server
 
-	Get devices list that can be dhcp server<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get devices list that can be DHCP server<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -687,7 +785,7 @@ type WiredNetworkAPI interface {
 	/*
 	GetGridVirtualWan Query virtual WAN list
 
-	Query virtual WAN list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Query virtual WAN list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -703,13 +801,13 @@ type WiredNetworkAPI interface {
 	/*
 	GetGridVlanNetworkAffectedDevicePorts Get the ports of devices that use the network
 
-	Get the ports of devices that use the network<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get the ports of devices that use the network<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param networkId Network ID
-	@param vlan Vlan ID
+	@param vlan VLAN ID
 	@return WiredNetworkAPIGetGridVlanNetworkAffectedDevicePortsRequest
 	*/
 	GetGridVlanNetworkAffectedDevicePorts(ctx context.Context, omadacId string, siteId string, networkId string, vlan string) WiredNetworkAPIGetGridVlanNetworkAffectedDevicePortsRequest
@@ -719,9 +817,9 @@ type WiredNetworkAPI interface {
 	GetGridVlanNetworkAffectedDevicePortsExecute(r WiredNetworkAPIGetGridVlanNetworkAffectedDevicePortsRequest) (*OperationResponseVlanForPortDisplayGridVOVlanNetworkAffectingDeviceDetailVO, *http.Response, error)
 
 	/*
-	GetGridVlans Get the networks whose purpose is vlan
+	GetGridVlans Get the networks whose purpose is VLAN
 
-	Get the networks whose purpose is vlan<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get the networks whose purpose is VLAN<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -735,44 +833,44 @@ type WiredNetworkAPI interface {
 	GetGridVlansExecute(r WiredNetworkAPIGetGridVlansRequest) (*OperationResponseGridVOVlanLanNetworkForBtachDeleteVO, *http.Response, error)
 
 	/*
-	GetInterfaceLanNetwork Get all \"single\"/\"multi\" interface lan network
-
-	Get all "single"/"multi" interface lan network. This interface has been deprecated. Please use the following interface instead: Get all "single"/"multi" interface lan network V2<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param omadacId Omada ID
-	@param siteId Site ID
-	@return WiredNetworkAPIGetInterfaceLanNetworkRequest
-
-	Deprecated
-	*/
-	GetInterfaceLanNetwork(ctx context.Context, omadacId string, siteId string) WiredNetworkAPIGetInterfaceLanNetworkRequest
-
-	// GetInterfaceLanNetworkExecute executes the request
-	//  @return OperationResponseResponseDataVOLanNetworkQueryOpenApiVO
-	// Deprecated
-	GetInterfaceLanNetworkExecute(r WiredNetworkAPIGetInterfaceLanNetworkRequest) (*OperationResponseResponseDataVOLanNetworkQueryOpenApiVO, *http.Response, error)
-
-	/*
 	GetInterfaceLanNetworkV2 Get all \"single\"/\"multi\" interface lan network V2
 
-	Get all "single"/"multi" interface lan network V2<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only<br/>Site Tools Manager View Only<br/>Site Insight Manager View Only<br/>Site Clients Manager View Only
+	Get all \\\"single\\\"/\\\"multi\\\" interface LAN network V2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Device Config Page View Only<br/>Site Devices Page View Only<br/>Site Network Tools Page View Only<br/>Site Insight Page View Only<br/>Site Clients Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return WiredNetworkAPIGetInterfaceLanNetworkV2Request
+
+	Deprecated
 	*/
 	GetInterfaceLanNetworkV2(ctx context.Context, omadacId string, siteId string) WiredNetworkAPIGetInterfaceLanNetworkV2Request
 
 	// GetInterfaceLanNetworkV2Execute executes the request
 	//  @return OperationResponseResponseDataVOLanNetworkQueryOpenApiV2VO
+	// Deprecated
 	GetInterfaceLanNetworkV2Execute(r WiredNetworkAPIGetInterfaceLanNetworkV2Request) (*OperationResponseResponseDataVOLanNetworkQueryOpenApiV2VO, *http.Response, error)
+
+	/*
+	GetInterfaceLanNetworkV2ByVersionHeader Get all \"single\"/\"multi\" interface lan network V2
+
+	<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return WiredNetworkAPIGetInterfaceLanNetworkV2ByVersionHeaderRequest
+	*/
+	GetInterfaceLanNetworkV2ByVersionHeader(ctx context.Context, omadacId string, siteId string) WiredNetworkAPIGetInterfaceLanNetworkV2ByVersionHeaderRequest
+
+	// GetInterfaceLanNetworkV2ByVersionHeaderExecute executes the request
+	//  @return OperationResponseResponseDataVOLanNetworkQueryOpenApiVO
+	GetInterfaceLanNetworkV2ByVersionHeaderExecute(r WiredNetworkAPIGetInterfaceLanNetworkV2ByVersionHeaderRequest) (*OperationResponseResponseDataVOLanNetworkQueryOpenApiVO, *http.Response, error)
 
 	/*
 	GetInternet Get internet info
 
-	Get internet info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get internet info.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -788,7 +886,7 @@ type WiredNetworkAPI interface {
 	/*
 	GetInternetBasicPortInfo1 Get internet basic info
 
-	Get internet basic info. All port and port-related configuration will take effect only the The parameter [preConfiguration] is true.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get internet basic info. All port and port-related configuration will take effect only the The parameter [preConfiguration] is true.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -804,7 +902,7 @@ type WiredNetworkAPI interface {
 	/*
 	GetInternetLoadBalance1 Get internet load balance config
 
-	Get internet load balance config.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get internet load balance config.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -818,14 +916,14 @@ type WiredNetworkAPI interface {
 	GetInternetLoadBalance1Execute(r WiredNetworkAPIGetInternetLoadBalance1Request) (*OperationResponseWanLoadBalanceOpenApiVO, *http.Response, error)
 
 	/*
-	GetIpptInternet Get internet info by mac
+	GetIpptInternet Get internet info by MAC
 
-	Get internet info by mac<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only
+	Get internet info by mac<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param gatewayMac Device MAC address, like AA-BB-CC-DD-EE-FF
+	@param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
 	@return WiredNetworkAPIGetIpptInternetRequest
 	*/
 	GetIpptInternet(ctx context.Context, omadacId string, siteId string, gatewayMac string) WiredNetworkAPIGetIpptInternetRequest
@@ -835,14 +933,14 @@ type WiredNetworkAPI interface {
 	GetIpptInternetExecute(r WiredNetworkAPIGetIpptInternetRequest) (*OperationResponseInternetOpenApiVO, *http.Response, error)
 
 	/*
-	GetIspScanResult Get Isp scan result
+	GetIspScanResult Get ISP scan result
 
-	Get result of Isp scan<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get result of Isp scan<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param portUuid Port Uuid to be scanned
+	@param portUuid The ID of the port.
 	@return WiredNetworkAPIGetIspScanResultRequest
 	*/
 	GetIspScanResult(ctx context.Context, omadacId string, siteId string, portUuid string) WiredNetworkAPIGetIspScanResultRequest
@@ -854,7 +952,7 @@ type WiredNetworkAPI interface {
 	/*
 	GetLanNetwork Get LAN network
 
-	Get LAN network.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get LAN network.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -869,76 +967,63 @@ type WiredNetworkAPI interface {
 	GetLanNetworkExecute(r WiredNetworkAPIGetLanNetworkRequest) (*OperationResponseLanNetworkQueryOpenApiV3VO, *http.Response, error)
 
 	/*
-	GetLanNetworkList Get LAN network list
-
-	Get LAN network list.(Pagination). This interface has been deprecated. Please use the following interface instead: Get LAN network list V3<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param omadacId Omada ID
-	@param siteId Site ID
-	@return WiredNetworkAPIGetLanNetworkListRequest
-
-	Deprecated
-	*/
-	GetLanNetworkList(ctx context.Context, omadacId string, siteId string) WiredNetworkAPIGetLanNetworkListRequest
-
-	// GetLanNetworkListExecute executes the request
-	//  @return OperationResponseLanNetworkOpenApiGridVOLanNetworkQueryOpenApiVO
-	// Deprecated
-	GetLanNetworkListExecute(r WiredNetworkAPIGetLanNetworkListRequest) (*OperationResponseLanNetworkOpenApiGridVOLanNetworkQueryOpenApiVO, *http.Response, error)
-
-	/*
 	GetLanNetworkListV2 Get LAN network list
 
-	Get LAN network list.(Pagination)<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get LAN network list.(Pagination)<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return WiredNetworkAPIGetLanNetworkListV2Request
+
+	Deprecated
 	*/
 	GetLanNetworkListV2(ctx context.Context, omadacId string, siteId string) WiredNetworkAPIGetLanNetworkListV2Request
 
 	// GetLanNetworkListV2Execute executes the request
 	//  @return OperationResponseLanNetworkOpenApiV2GridVOLanNetworkQueryOpenApiV2VO
+	// Deprecated
 	GetLanNetworkListV2Execute(r WiredNetworkAPIGetLanNetworkListV2Request) (*OperationResponseLanNetworkOpenApiV2GridVOLanNetworkQueryOpenApiV2VO, *http.Response, error)
+
+	/*
+	GetLanNetworkListV2ByVersionHeader Get LAN network list V2
+
+	<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return WiredNetworkAPIGetLanNetworkListV2ByVersionHeaderRequest
+	*/
+	GetLanNetworkListV2ByVersionHeader(ctx context.Context, omadacId string, siteId string) WiredNetworkAPIGetLanNetworkListV2ByVersionHeaderRequest
+
+	// GetLanNetworkListV2ByVersionHeaderExecute executes the request
+	//  @return OperationResponseLanNetworkOpenApiGridVOLanNetworkQueryOpenApiVO
+	GetLanNetworkListV2ByVersionHeaderExecute(r WiredNetworkAPIGetLanNetworkListV2ByVersionHeaderRequest) (*OperationResponseLanNetworkOpenApiGridVOLanNetworkQueryOpenApiVO, *http.Response, error)
 
 	/*
 	GetLanNetworkListV3 Get LAN network list V3
 
-	Get LAN network list V3.(Pagination)<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get LAN network list.(Pagination).<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return WiredNetworkAPIGetLanNetworkListV3Request
+
+	Deprecated
 	*/
 	GetLanNetworkListV3(ctx context.Context, omadacId string, siteId string) WiredNetworkAPIGetLanNetworkListV3Request
 
 	// GetLanNetworkListV3Execute executes the request
 	//  @return OperationResponseLanNetworkOpenApiV3GridVOLanNetworkQueryOpenApiV3VO
+	// Deprecated
 	GetLanNetworkListV3Execute(r WiredNetworkAPIGetLanNetworkListV3Request) (*OperationResponseLanNetworkOpenApiV3GridVOLanNetworkQueryOpenApiV3VO, *http.Response, error)
 
 	/*
-	GetLanProfileList Get LAN profile list
+	GetLoadBalanceWeightStatus Check WAN Loadbalance status
 
-	Get LAN profile list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param omadacId Omada ID
-	@param siteId Site ID
-	@return WiredNetworkAPIGetLanProfileListRequest
-	*/
-	GetLanProfileList(ctx context.Context, omadacId string, siteId string) WiredNetworkAPIGetLanProfileListRequest
-
-	// GetLanProfileListExecute executes the request
-	//  @return OperationResponseGridVOLanProfileOpenApiVO
-	GetLanProfileListExecute(r WiredNetworkAPIGetLanProfileListRequest) (*OperationResponseGridVOLanProfileOpenApiVO, *http.Response, error)
-
-	/*
-	GetLoadBalanceWeightStatus Check Wan Loadbalance status
-
-	Check Wan Loadbalance weight modified or not<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Check WAN Loadbalance weight modified or not<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -948,13 +1033,13 @@ type WiredNetworkAPI interface {
 	GetLoadBalanceWeightStatus(ctx context.Context, omadacId string, siteId string) WiredNetworkAPIGetLoadBalanceWeightStatusRequest
 
 	// GetLoadBalanceWeightStatusExecute executes the request
-	//  @return OperationResponse
-	GetLoadBalanceWeightStatusExecute(r WiredNetworkAPIGetLoadBalanceWeightStatusRequest) (*OperationResponse, *http.Response, error)
+	//  @return OperationResponseLoadBalanceWeightStatus
+	GetLoadBalanceWeightStatusExecute(r WiredNetworkAPIGetLoadBalanceWeightStatusRequest) (*OperationResponseLoadBalanceWeightStatus, *http.Response, error)
 
 	/*
 	GetLocationAndIspInfo Get location and ISP info
 
-	Get index and name of location and ISP in usb wan port configuration.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get index and name of location and ISP in usb WAN port configuration.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -968,9 +1053,9 @@ type WiredNetworkAPI interface {
 	GetLocationAndIspInfoExecute(r WiredNetworkAPIGetLocationAndIspInfoRequest) (*OperationResponseLocationAndIspInfoOpenApiVO, *http.Response, error)
 
 	/*
-	GetLteWanPortsConfig Get internet lte wan ports config
+	GetLteWanPortsConfig Get internet LTE WAN ports config
 
-	Get internet lte wan  ports config.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get internet lte WAN  ports config.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -986,7 +1071,7 @@ type WiredNetworkAPI interface {
 	/*
 	GetNetworksWithServersForReservation Get all networks that can reserve IP addresses and their corresponding servers
 
-	Get all networks that can reserve IP addresses and their corresponding servers.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get all networks that can reserve IP addresses and their corresponding servers.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1000,9 +1085,9 @@ type WiredNetworkAPI interface {
 	GetNetworksWithServersForReservationExecute(r WiredNetworkAPIGetNetworksWithServersForReservationRequest) (*OperationResponseDhcpServerInfoUnderNetworkVO, *http.Response, error)
 
 	/*
-	GetOswForGivenLanNetworkIds Get LAN network list
+	GetOswForGivenLanNetworkIds Query LAN network list
 
-	Get LAN network list.(Pagination)<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get LAN network list.(Pagination)<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1018,23 +1103,42 @@ type WiredNetworkAPI interface {
 	/*
 	GetOswLanProfileList Get switch profile list
 
-	Get switch profile list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+	Get switch profile list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return WiredNetworkAPIGetOswLanProfileListRequest
+
+	Deprecated
 	*/
 	GetOswLanProfileList(ctx context.Context, omadacId string, siteId string) WiredNetworkAPIGetOswLanProfileListRequest
 
 	// GetOswLanProfileListExecute executes the request
 	//  @return OperationResponseGridVOLanProfileInfoOpenApiVO
+	// Deprecated
 	GetOswLanProfileListExecute(r WiredNetworkAPIGetOswLanProfileListRequest) (*OperationResponseGridVOLanProfileInfoOpenApiVO, *http.Response, error)
+
+	/*
+	GetOswLanProfileListByVersionHeader Get switch profile list V2
+
+	<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return WiredNetworkAPIGetOswLanProfileListByVersionHeaderRequest
+	*/
+	GetOswLanProfileListByVersionHeader(ctx context.Context, omadacId string, siteId string) WiredNetworkAPIGetOswLanProfileListByVersionHeaderRequest
+
+	// GetOswLanProfileListByVersionHeaderExecute executes the request
+	//  @return OperationResponseGridVOLanProfileOpenApiVO
+	GetOswLanProfileListByVersionHeaderExecute(r WiredNetworkAPIGetOswLanProfileListByVersionHeaderRequest) (*OperationResponseGridVOLanProfileOpenApiVO, *http.Response, error)
 
 	/*
 	GetOswPortLanNetInfo Get switch port profile info
 
-	Get switch port profile info.(Pagination)<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+	Get switch port profile info.(Pagination)<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1044,13 +1148,13 @@ type WiredNetworkAPI interface {
 	GetOswPortLanNetInfo(ctx context.Context, omadacId string, siteId string) WiredNetworkAPIGetOswPortLanNetInfoRequest
 
 	// GetOswPortLanNetInfoExecute executes the request
-	//  @return GridVOOswProfileOpenApiVO
-	GetOswPortLanNetInfoExecute(r WiredNetworkAPIGetOswPortLanNetInfoRequest) (*GridVOOswProfileOpenApiVO, *http.Response, error)
+	//  @return OperationResponseGridVOOswProfileOpenApiVO
+	GetOswPortLanNetInfoExecute(r WiredNetworkAPIGetOswPortLanNetInfoRequest) (*OperationResponseGridVOOswProfileOpenApiVO, *http.Response, error)
 
 	/*
-	GetSelectDevicePortsInfo Get the port information of the selected devices when creating network
+	GetSelectDevicePortsInfo Query the port information of the selected devices when creating network
 
-	Get the port information of the selected devices when creating network<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get the port information of the selected devices when creating network<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1064,9 +1168,9 @@ type WiredNetworkAPI interface {
 	GetSelectDevicePortsInfoExecute(r WiredNetworkAPIGetSelectDevicePortsInfoRequest) (*OperationResponseListSelectDeviceForVlanVO, *http.Response, error)
 
 	/*
-	GetSelectDevicePortsInfoWhenModify Get the port information of the selected devices when modifying the network
+	GetSelectDevicePortsInfoWhenModify Query the port information of the selected devices when modifying the network
 
-	Get the port information of the selected devices when modifying the network.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get the port information of the selected devices when modifying the network.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1081,9 +1185,9 @@ type WiredNetworkAPI interface {
 	GetSelectDevicePortsInfoWhenModifyExecute(r WiredNetworkAPIGetSelectDevicePortsInfoWhenModifyRequest) (*OperationResponseListSelectDeviceForVlanVO, *http.Response, error)
 
 	/*
-	GetSelectStackPortsInfo Get the port information of the selected stacks when creating network
+	GetSelectStackPortsInfo Query the port information of the selected stacks when creating network
 
-	Get the port information of the selected stacks when creating network<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get the port information of the selected stacks when creating network<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1097,9 +1201,9 @@ type WiredNetworkAPI interface {
 	GetSelectStackPortsInfoExecute(r WiredNetworkAPIGetSelectStackPortsInfoRequest) (*OperationResponseListSelectStackForVlanVO, *http.Response, error)
 
 	/*
-	GetSelectStackPortsInfoWhenModify Get the port information of the selected stacks when modifying the network
+	GetSelectStackPortsInfoWhenModify Query the port information of the selected stacks when modifying the network
 
-	Get the port information of the selected stacks when modifying the network.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get the port information of the selected stacks when modifying the network.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1116,7 +1220,7 @@ type WiredNetworkAPI interface {
 	/*
 	GetSimCardBandScanResult Obtain the bandScan result of the corresponding SIM card
 
-	Obtain the bandScan result of the corresponding SIM card.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33438  -  No band scan cache.<br/>-35413  -  The device does not support this SIM card.
+	Obtain the bandScan result of the corresponding SIM card.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33438  -  No band scan cache.<br/>-35413  -  The device does not support this SIM card.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1134,7 +1238,7 @@ type WiredNetworkAPI interface {
 	/*
 	GetSimCardIspScanResult Obtain the ispScan result of the corresponding SIM card
 
-	Obtain the ispScan result of the corresponding SIM card.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33440  -  No ISP scan cache.<br/>-35413  -  The device does not support this SIM card.
+	Obtain the ispScan result of the corresponding SIM card.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33440  -  No ISP scan cache.<br/>-35413  -  The device does not support this SIM card.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1150,25 +1254,44 @@ type WiredNetworkAPI interface {
 	GetSimCardIspScanResultExecute(r WiredNetworkAPIGetSimCardIspScanResultRequest) (*OperationResponseIspScanResultOpenApiVO, *http.Response, error)
 
 	/*
+	GetSpeedTestSetting Get SpeedTest setting
+
+	Get SpeedTest Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return WiredNetworkAPIGetSpeedTestSettingRequest
+	*/
+	GetSpeedTestSetting(ctx context.Context, omadacId string, siteId string) WiredNetworkAPIGetSpeedTestSettingRequest
+
+	// GetSpeedTestSettingExecute executes the request
+	//  @return OperationResponseSpeedTestV2SettingVO
+	GetSpeedTestSettingExecute(r WiredNetworkAPIGetSpeedTestSettingRequest) (*OperationResponseSpeedTestV2SettingVO, *http.Response, error)
+
+	/*
 	GetSpeedTestV2Setting Get SpeedTest Setting
 
-	Get SpeedTest Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get SpeedTest Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return WiredNetworkAPIGetSpeedTestV2SettingRequest
+
+	Deprecated
 	*/
 	GetSpeedTestV2Setting(ctx context.Context, omadacId string, siteId string) WiredNetworkAPIGetSpeedTestV2SettingRequest
 
 	// GetSpeedTestV2SettingExecute executes the request
 	//  @return OperationResponseSpeedTestV2SettingVO
+	// Deprecated
 	GetSpeedTestV2SettingExecute(r WiredNetworkAPIGetSpeedTestV2SettingRequest) (*OperationResponseSpeedTestV2SettingVO, *http.Response, error)
 
 	/*
 	GetSupportInfo Get supported gateway model list for pre-configuration
 
-	Get ID and name of supported gateway models for pre-configuration.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get ID and name of supported gateway models for pre-configuration.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1182,9 +1305,9 @@ type WiredNetworkAPI interface {
 	GetSupportInfoExecute(r WiredNetworkAPIGetSupportInfoRequest) (*OperationResponseSupportOsgModelOpenApiAppVO, *http.Response, error)
 
 	/*
-	GetUseLanProfileES Query Agile Series switches that used the profile
+	GetUseLanProfileES Query Agile series switches that used the profile
 
-	Query Agile Series switches that used the profile.(Pagination)<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33507  -  This profile does not exist.<br/>-33558  -  The profile does not support the Agile Series Switch.
+	Query Agile Series switches that used the profile.(Pagination)<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33507  -  This Profile does not exist.<br/>-33558  -  The profile does not support the Agile Series Switch.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1201,7 +1324,7 @@ type WiredNetworkAPI interface {
 	/*
 	GetUseNativeNetworkOsw Query switches that used the Native Network's profile
 
-	Query switches that used the Native Network's profile.(Pagination). This interface has been deprecated. Please use the following interface instead: Query switches that used the Native Network's profile V2<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33503  -  This network does not exist.
+	Query switches that used the Native Network's profile.(Pagination).<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33503  -  This network does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1220,7 +1343,7 @@ type WiredNetworkAPI interface {
 	/*
 	GetUseNativeNetworkOswV2 Query switches that used the Native Network's profile V2
 
-	Query switches that used the Native Network's profile V2.(Pagination)<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33503  -  This network does not exist.
+	Query switches that used the Native Network's profile V2.(Pagination)<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33503  -  This network does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1234,15 +1357,32 @@ type WiredNetworkAPI interface {
 	GetUseNativeNetworkOswV2Execute(r WiredNetworkAPIGetUseNativeNetworkOswV2Request) (*OperationResponseGridVOUseProfileOswOpenApiVO, *http.Response, error)
 
 	/*
-	GetVlanNetworkAffectedDevice1 Get devices list that use the network
+	GetVlanInterfaceInfo Get VLAN interface info
 
-	Get devices list that use the network<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get VLAN interface info<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param networkId Network ID
-	@param vlan Vlan ID
+	@return WiredNetworkAPIGetVlanInterfaceInfoRequest
+	*/
+	GetVlanInterfaceInfo(ctx context.Context, omadacId string, siteId string, networkId string) WiredNetworkAPIGetVlanInterfaceInfoRequest
+
+	// GetVlanInterfaceInfoExecute executes the request
+	//  @return OperationResponseListOswVlanInterfaceInfoVO
+	GetVlanInterfaceInfoExecute(r WiredNetworkAPIGetVlanInterfaceInfoRequest) (*OperationResponseListOswVlanInterfaceInfoVO, *http.Response, error)
+
+	/*
+	GetVlanNetworkAffectedDevice1 Get devices list that use the network
+
+	Get devices list that use the network<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param networkId Network ID
+	@param vlan VLAN ID
 	@return WiredNetworkAPIGetVlanNetworkAffectedDevice1Request
 	*/
 	GetVlanNetworkAffectedDevice1(ctx context.Context, omadacId string, siteId string, networkId string, vlan string) WiredNetworkAPIGetVlanNetworkAffectedDevice1Request
@@ -1252,15 +1392,15 @@ type WiredNetworkAPI interface {
 	GetVlanNetworkAffectedDevice1Execute(r WiredNetworkAPIGetVlanNetworkAffectedDevice1Request) (*OperationResponseListVlanNetworkAffectingDeviceVO, *http.Response, error)
 
 	/*
-	GetVlanNetworkAffectedSsid1 Get grid ssid list that use the vlan
+	GetVlanNetworkAffectedSsid1 Get grid SSID list that use the VLAN
 
-	Get grid ssid list that use the vlan<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get grid SSID list that use the VLAN<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param networkId Network ID
-	@param vlan Vlan ID
+	@param vlan VLAN ID
 	@return WiredNetworkAPIGetVlanNetworkAffectedSsid1Request
 	*/
 	GetVlanNetworkAffectedSsid1(ctx context.Context, omadacId string, siteId string, networkId string, vlan string) WiredNetworkAPIGetVlanNetworkAffectedSsid1Request
@@ -1270,15 +1410,15 @@ type WiredNetworkAPI interface {
 	GetVlanNetworkAffectedSsid1Execute(r WiredNetworkAPIGetVlanNetworkAffectedSsid1Request) (*OperationResponseGridVOVlanNetworkAffectingSsidVO, *http.Response, error)
 
 	/*
-	GetVlanNetworkDevicePortSupportVlanInfo Get device port info on whether support current vlan
+	GetVlanNetworkDevicePortSupportVlanInfo Get device port info on whether support current VLAN
 
-	Get device port info on whether support current vlan<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get device port info on whether support current VLAN<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param networkId Network ID
-	@param vlan Vlan ID
+	@param vlan VLAN ID
 	@return WiredNetworkAPIGetVlanNetworkDevicePortSupportVlanInfoRequest
 	*/
 	GetVlanNetworkDevicePortSupportVlanInfo(ctx context.Context, omadacId string, siteId string, networkId string, vlan string) WiredNetworkAPIGetVlanNetworkDevicePortSupportVlanInfoRequest
@@ -1290,7 +1430,7 @@ type WiredNetworkAPI interface {
 	/*
 	GetWanPortsConfig Get internet ports config
 
-	Get internet ports config.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get internet ports config.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1304,9 +1444,9 @@ type WiredNetworkAPI interface {
 	GetWanPortsConfigExecute(r WiredNetworkAPIGetWanPortsConfigRequest) (*OperationResponseWanSettingOpenApiVO, *http.Response, error)
 
 	/*
-	GetWanPortsMaxSpeed1 Get wan ports max speed
+	GetWanPortsMaxSpeed1 Get WAN ports max speed
 
-	Get max speed for certain wan ports,if ports doesn't exist, this interface will return default result<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get max speed for certain WAN ports,if ports doesn't exist, this interface will return default result<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1322,7 +1462,7 @@ type WiredNetworkAPI interface {
 	/*
 	ModifyGatewayModel Modify gateway mode for pre-configuration
 
-	Only effective when there is no adopted gateway. The port-related configuration(like ACL) will lost after changing the model, so it is recommended to call this method before all gateway pre-configuration.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+	Only effective when there is no adopted gateway. The port-related configuration(like ACL) will lost after changing the model, so it is recommended to call this method before all gateway pre-configuration.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1338,7 +1478,7 @@ type WiredNetworkAPI interface {
 	/*
 	ModifyInternetBasicPortInfo1 Modify the internet basic configuration
 
-	Modify the internet basic configuration.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33400  -  Current site has no WAN.<br/>-33531  -  This WAN port has been used by other networks.
+	Modify the internet basic configuration.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33400  -  Current site has no Wan.<br/>-33531  -  This WAN port has been used by other networks.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1354,7 +1494,7 @@ type WiredNetworkAPI interface {
 	/*
 	ModifyInternetLoadBalance1 Modify internet load balance config
 
-	Modify internet load balance config.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+	Modify internet load balance config.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1368,14 +1508,14 @@ type WiredNetworkAPI interface {
 	ModifyInternetLoadBalance1Execute(r WiredNetworkAPIModifyInternetLoadBalance1Request) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	ModifyIpptLteWanPortConfig Modify internet lte port config for ippt
+	ModifyIpptLteWanPortConfig Modify internet LTE port config for ippt
 
-	Modify internet port lte config for ippt. Make sure the parameter[preConfiguration] is true, so the port configuration can take effect after you adopt a gateway.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33400  -  Current site has no WAN.<br/>-33507  -  This profile does not exist.<br/>-33553  -  The LTE WAN or Cellular WAN port is configured with IPv6 network. Please re-select the APN Profile of IPv6 mode.
+	Modify internet port lte config for ippt. Make sure the parameter[preConfiguration] is true, so the port configuration can take effect after you adopt a gateway.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33400  -  Current site has no Wan.<br/>-33507  -  This Profile does not exist.<br/>-33553  -  The LTE WAN port is configured with IPv6 network. Please re-select the APN Profile of IPv6 mode.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param gatewayMac Device MAC address, like AA-BB-CC-DD-EE-FF
+	@param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
 	@return WiredNetworkAPIModifyIpptLteWanPortConfigRequest
 	*/
 	ModifyIpptLteWanPortConfig(ctx context.Context, omadacId string, siteId string, gatewayMac string) WiredNetworkAPIModifyIpptLteWanPortConfigRequest
@@ -1385,14 +1525,14 @@ type WiredNetworkAPI interface {
 	ModifyIpptLteWanPortConfigExecute(r WiredNetworkAPIModifyIpptLteWanPortConfigRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	ModifyIpptWanMode Modify internet wan mode
+	ModifyIpptWanMode Modify internet WAN mode
 
-	modify internet wan mode<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify
+	modify internet WAN mode<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param gatewayMac Device MAC address, like AA-BB-CC-DD-EE-FF
+	@param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
 	@return WiredNetworkAPIModifyIpptWanModeRequest
 	*/
 	ModifyIpptWanMode(ctx context.Context, omadacId string, siteId string, gatewayMac string) WiredNetworkAPIModifyIpptWanModeRequest
@@ -1404,7 +1544,7 @@ type WiredNetworkAPI interface {
 	/*
 	ModifyLanDns Modify an existing LAN DNS rule
 
-	Modify an existing LAN DNS rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35300  -  The LAN DNS does not exist.<br/>-35301  -  The number of LAN DNS entries has reached the limit.<br/>-35302  -  The configured IP addresses has reached the limit.<br/>-35305  -  IP address cannot be empty.<br/>-35306  -  There are duplicate IPv4 addresses.<br/>-35307  -  There are duplicate IPv6 addresses.<br/>-35308  -  CNAME cannot be empty.<br/>-35309  -  DNS server cannot be empty.<br/>-35310  -  There are duplicate DNS servers.<br/>-35311  -  Domain name and alias are duplicate.<br/>-35312  -  The gateway does not support LAN DNS.<br/>-35313  -  The gateway does not support configuring TTL in LAN DNS.
+	Modify an existing LAN DNS rule.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35300  -  The LAN DNS does not exist.<br/>-35301  -  The number of LAN DNS entries has reached the limit.<br/>-35302  -  The configured IP addresses has reached the limit.<br/>-35305  -  IP address cannot be empty.<br/>-35306  -  There are duplicate IPv4 addresses.<br/>-35307  -  There are duplicate IPv6 addresses.<br/>-35308  -  CNAME cannot be empty.<br/>-35309  -  DNS server cannot be empty.<br/>-35310  -  There are duplicate DNS servers.<br/>-35311  -  Domain name and alias are duplicate.<br/>-35312  -  The gateway does not support LAN DNS.<br/>-35313  -  The gateway does not support configuring TTL in LAN DNS.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1419,63 +1559,46 @@ type WiredNetworkAPI interface {
 	ModifyLanDnsExecute(r WiredNetworkAPIModifyLanDnsRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	ModifyLanNetwork Modify LAN network
-
-	Modify LAN network. This interface has been deprecated. Please use the following interface instead: Confirm modify lan network<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33500  -  Network name already existed.<br/>-33501  -  This VLAN ID is already used by the WAN interface.<br/>-33503  -  This network does not exist.<br/>-33506  -  This Profile name already exists.<br/>-33527  -  The interface of Default LAN cannot be modified.<br/>-33544  -  The number of interfaces has reached the limit.<br/>-33545  -  The VLAN Type of Default LAN cannot be modified.<br/>-34235  -  The VLAN cannot be set to 1 since it is used in OUI Based VLAN rules which do not allow VLAN 1.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param omadacId Omada ID
-	@param siteId Site ID
-	@param networkId Network ID
-	@return WiredNetworkAPIModifyLanNetworkRequest
-
-	Deprecated
-	*/
-	ModifyLanNetwork(ctx context.Context, omadacId string, siteId string, networkId string) WiredNetworkAPIModifyLanNetworkRequest
-
-	// ModifyLanNetworkExecute executes the request
-	//  @return OperationResponseWithoutResult
-	// Deprecated
-	ModifyLanNetworkExecute(r WiredNetworkAPIModifyLanNetworkRequest) (*OperationResponseWithoutResult, *http.Response, error)
-
-	/*
 	ModifyLanNetworkV2 Modify LAN network
 
-	Modify LAN network<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33500  -  Network name already existed.<br/>-33501  -  This VLAN ID is already used by the WAN interface.<br/>-33503  -  This network does not exist.<br/>-33506  -  This Profile name already exists.<br/>-33527  -  The interface of Default LAN cannot be modified.<br/>-33544  -  The number of interfaces has reached the limit.<br/>-33545  -  The VLAN Type of Default LAN cannot be modified.<br/>-33580  -  The device does not support multiple VLANs.<br/>-33581  -  The device does not support RA.<br/>-33582  -  The device does not support custom DHCP Options.<br/>-33583  -  The device does not support DHCP Next Server.<br/>-33584  -  The device does not support ARP Detection.<br/>-34235  -  The VLAN cannot be set to 1 since it is used in OUI Based VLAN rules which do not allow VLAN 1.
+	Modify LAN network.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33500  -  Network name already existed.<br/>-33501  -  This VLAN already exists in one site.<br/>-33503  -  This network does not exist.<br/>-33506  -  This Profile name already exists.<br/>-33527  -  The interface of Default LAN cannot be modified.<br/>-33544  -  The number of interfaces has reached the limit.<br/>-33545  -  The VLAN Type of Default LAN cannot be modified.<br/>-33580  -  The device does not support multiple VLANs.<br/>-33581  -  The device does not support RA.<br/>-33582  -  The device does not support custom DHCP Options.<br/>-33583  -  The device does not support DHCP Next Server.<br/>-33584  -  The device does not support ARP Detection.<br/>-34235  -  The VLAN cannot be set to 1 since it is used in OUI Based VLAN rules which do not allow VLAN 1.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param networkId Network ID
 	@return WiredNetworkAPIModifyLanNetworkV2Request
+
+	Deprecated
 	*/
 	ModifyLanNetworkV2(ctx context.Context, omadacId string, siteId string, networkId string) WiredNetworkAPIModifyLanNetworkV2Request
 
 	// ModifyLanNetworkV2Execute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	ModifyLanNetworkV2Execute(r WiredNetworkAPIModifyLanNetworkV2Request) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	ModifyLanProfile Modify a LAN profile
+	ModifyLanNetworkV2ByVersionHeader Modify LAN network V2
 
-	Modify a LAN profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33507  -  This profile does not exist.<br/>-33560  -  The Agile Series Switch has been configured with this profile. Cannot delete the profile or turn off the option "Agile Series Switch Enabled".<br/>-33564  -  The number of VLANs has reached the limit of the Agile Series Switch.
+	<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param profileId lanProfileId
-	@return WiredNetworkAPIModifyLanProfileRequest
+	@param networkId Network ID
+	@return WiredNetworkAPIModifyLanNetworkV2ByVersionHeaderRequest
 	*/
-	ModifyLanProfile(ctx context.Context, omadacId string, siteId string, profileId string) WiredNetworkAPIModifyLanProfileRequest
+	ModifyLanNetworkV2ByVersionHeader(ctx context.Context, omadacId string, siteId string, networkId string) WiredNetworkAPIModifyLanNetworkV2ByVersionHeaderRequest
 
-	// ModifyLanProfileExecute executes the request
+	// ModifyLanNetworkV2ByVersionHeaderExecute executes the request
 	//  @return OperationResponseWithoutResult
-	ModifyLanProfileExecute(r WiredNetworkAPIModifyLanProfileRequest) (*OperationResponseWithoutResult, *http.Response, error)
+	ModifyLanNetworkV2ByVersionHeaderExecute(r WiredNetworkAPIModifyLanNetworkV2ByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	ModifyLteWanPortConfig Modify internet lte port config
+	ModifyLteWanPortConfig Modify internet LTE port config
 
-	Modify internet port lte config. Make sure the parameter[preConfiguration] is true, so the port configuration can take effect after you adopt a gateway.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33400  -  Current site has no WAN.<br/>-33507  -  This profile does not exist.<br/>-33553  -  The LTE WAN or Cellular WAN port is configured with IPv6 network. Please re-select the APN Profile of IPv6 mode.
+	Modify internet port lte config. Make sure the parameter[preConfiguration] is true, so the port configuration can take effect after you adopt a gateway.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33400  -  Current site has no Wan.<br/>-33507  -  This Profile does not exist.<br/>-33553  -  The LTE WAN port is configured with IPv6 network. Please re-select the APN Profile of IPv6 mode.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1491,40 +1614,79 @@ type WiredNetworkAPI interface {
 	/*
 	ModifyOswLanProfile Modify a switch profile
 
-	Modify a switch profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33507  -  This profile does not exist.<br/>-33560  -  The Agile Series Switch has been configured with this profile. Cannot delete the profile or turn off the option "Agile Series Switch Enabled".<br/>-33564  -  The number of VLANs has reached the limit of the Agile Series Switch.
+	Modify a switch profile.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-33507  -  This Profile does not exist.<br/>-33560  -  The Agile Series Switch has been configured with this profile. Cannot delete the profile or turn off the option "Agile Series Switch Enabled".<br/>-33564  -  The number of VLANs has reached the limit of the Agile Series Switch.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param profileId Switch profile ID
 	@return WiredNetworkAPIModifyOswLanProfileRequest
+
+	Deprecated
 	*/
 	ModifyOswLanProfile(ctx context.Context, omadacId string, siteId string, profileId string) WiredNetworkAPIModifyOswLanProfileRequest
 
 	// ModifyOswLanProfileExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	ModifyOswLanProfileExecute(r WiredNetworkAPIModifyOswLanProfileRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	ModifyOswLanProfileByVersionHeader Modify a switch profile V2
+
+	<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param profileId LAN profile ID
+	@return WiredNetworkAPIModifyOswLanProfileByVersionHeaderRequest
+	*/
+	ModifyOswLanProfileByVersionHeader(ctx context.Context, omadacId string, siteId string, profileId string) WiredNetworkAPIModifyOswLanProfileByVersionHeaderRequest
+
+	// ModifyOswLanProfileByVersionHeaderExecute executes the request
+	//  @return OperationResponseWithoutResult
+	ModifyOswLanProfileByVersionHeaderExecute(r WiredNetworkAPIModifyOswLanProfileByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	ModifySpeedTestSetting Modify SpeedTest setting
+
+	Modify SpeedTest Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return WiredNetworkAPIModifySpeedTestSettingRequest
+	*/
+	ModifySpeedTestSetting(ctx context.Context, omadacId string, siteId string) WiredNetworkAPIModifySpeedTestSettingRequest
+
+	// ModifySpeedTestSettingExecute executes the request
+	//  @return OperationResponseWithoutResult
+	ModifySpeedTestSettingExecute(r WiredNetworkAPIModifySpeedTestSettingRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	ModifySpeedTestV2Setting Modify SpeedTest Setting
 
-	Modify SpeedTest Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+	Modify SpeedTest Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return WiredNetworkAPIModifySpeedTestV2SettingRequest
+
+	Deprecated
 	*/
 	ModifySpeedTestV2Setting(ctx context.Context, omadacId string, siteId string) WiredNetworkAPIModifySpeedTestV2SettingRequest
 
 	// ModifySpeedTestV2SettingExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	ModifySpeedTestV2SettingExecute(r WiredNetworkAPIModifySpeedTestV2SettingRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	ModifyVirtualWan Modify virtual WAN
 
-	Modify virtual WAN.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-44700  -  This virtual WAN does not exist.<br/>-44701  -  This VLAN ID is already used by the Virtual WAN interface.<br/>-44702  -  Duplicate names of the virtual WAN.<br/>-44703  -  When no gateway is adopted, at most 3 virtual WAN ports can be added.<br/>-44704  -  The number of enabled WAN ports and virtual WAN ports cannot exceed the number of WAN ports plus 3.<br/>-44705  -  At most 3 virtual WAN ports can be mapped to each WAN port.<br/>-44706  -  DSL setting cannot be null when DSL WAN is selected.<br/>-44707  -  The gateway does not support MssClamping in Virtual WAN.<br/>-44708  -  The gateway does not support DHCP Options in Virtual WAN.<br/>-44709  -  The gateway does not support PppoeMru in Virtual WAN.<br/>-44710  -  The gateway does not support DslMer in Virtual WAN.<br/>-44711  -  The gateway does not support Virtual WAN.<br/>-44712  -  The gateway only support DSL WAN.
+	Modify virtual WAN.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-44700  -  This virtual WAN does not exist.<br/>-44701  -  Duplicate VLAN IDs of the virtual WAN.<br/>-44702  -  Duplicate names of the virtual WAN.<br/>-44703  -  When no gateway is adopted, at most 3 virtual WAN ports can be added.<br/>-44704  -  The number of enabled WAN ports and virtual WAN ports cannot exceed the number of WAN ports plus 3.<br/>-44705  -  At most 3 virtual WAN ports can be mapped to each WAN port.<br/>-44706  -  DSL setting cannot be null when DSL WAN is selected.<br/>-44707  -  The gateway does not support MssClamping in Virtual WAN.<br/>-44708  -  The gateway does not support DHCP Options in Virtual WAN.<br/>-44709  -  The gateway does not support PppoeMru in Virtual WAN.<br/>-44710  -  The gateway does not support DslMer in Virtual WAN.<br/>-44711  -  The gateway does not support Virtual WAN.<br/>-44712  -  The gateway only support DSL WAN.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1541,7 +1703,7 @@ type WiredNetworkAPI interface {
 	/*
 	ModifyVirtualWanStatus Modify virtual WAN status
 
-	Modify virtual WAN status.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-44700  -  This virtual WAN does not exist.
+	Modify virtual WAN status.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-44700  -  This virtual WAN does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1556,9 +1718,9 @@ type WiredNetworkAPI interface {
 	ModifyVirtualWanStatusExecute(r WiredNetworkAPIModifyVirtualWanStatusRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	ModifyWanPortSettings Modify Wan Port Settings
+	ModifyWanPortSettings Modify WAN port settings
 
-	Modify Wan Port Settings.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33400  -  Current site has no WAN.<br/>-33411  -  Current gateway is not connected.<br/>-33442  -  Unable to change WAN settings. Please enable the internet override function first.
+	Modify WAN Port Settings.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33400  -  Current site has no Wan.<br/>-33411  -  Current gateway is not connected.<br/>-33442  -  Unable to change WAN settings. Please enable the internet override function first.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1572,9 +1734,9 @@ type WiredNetworkAPI interface {
 	ModifyWanPortSettingsExecute(r WiredNetworkAPIModifyWanPortSettingsRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	ModifyWanPorts Modify Wan Ports
+	ModifyWanPorts Modify WAN ports
 
-	modify wan ports, Note that modify wan ports will cause gateway reboot.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
+	modify WAN ports, Note that modify WAN ports will cause gateway reboot.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify<br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1590,7 +1752,7 @@ type WiredNetworkAPI interface {
 	/*
 	ModifyWanPortsConfig Modify internet ports config
 
-	Modify internet ports config. Make sure the parameter[preConfiguration] is true and all wan ports config is include, so the port configuration can take effect after you adopt a gateway.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33400  -  Current site has no WAN.<br/>-33413  -  The IP range you set for the WAN port conflicts with the IP range of LAN networks.<br/>-33414  -  The MAC address is not available because it has been used for another port.<br/>-33416  -  The IP range you set for the WAN port conflicts with the IP range of the other WAN port.<br/>-33426  -  The Secondary DNS cannot be the same as the Primary DNS. Please enter another IP address.<br/>-33427  -  The IP you set for DNS Server conflicts with the IP range of the LAN network.<br/>-33429  -  There are duplicate IPs in the WAN alias IPs and static IPs.<br/>-33431  -  VLAN ID ranges from 1 to 4094.<br/>-33501  -  This VLAN ID is already used by the WAN interface.<br/>-33531  -  This WAN port has been used by other networks.<br/>-34212  -  The WAN port is used for one-to-one NAT and can only use the Static IP type.
+	Modify internet ports config. Make sure the parameter[preConfiguration] is true and all WAN ports config is include, so the port configuration can take effect after you adopt a gateway.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33400  -  Current site has no Wan.<br/>-33413  -  The IP range you set for the WAN port conflicts with the IP range of LAN networks.<br/>-33414  -  The MAC address is not available because it has been used for another port.<br/>-33416  -  The IP range you set for the WAN port conflicts with the IP range of the other WAN port.<br/>-33426  -  The Secondary DNS cannot be the same as the Primary DNS. Please enter another IP address.<br/>-33427  -  The IP you set for DNS Server conflicts with the IP range of the LAN network.<br/>-33429  -  There are duplicate IPs in the WAN alias IPs and static IPs.<br/>-33431  -  VLAN ID ranges from 1 to 4094.<br/>-33501  -  This VLAN already exists in one site.<br/>-33531  -  This WAN port has been used by other networks.<br/>-34212  -  The WAN port is used for one-to-one NAT and can only use the Static IP type.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1606,7 +1768,7 @@ type WiredNetworkAPI interface {
 	/*
 	NetworkMapping Network mapping
 
-	map device internet config to another, if already adopted gateway, this api will not work<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+	map device internet config to another, if already adopted gateway, this api will not work<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1622,23 +1784,58 @@ type WiredNetworkAPI interface {
 	/*
 	ObtainWanUnsupportedFunction Get linkage functions that are not supported by WAN
 
-	Get linkage functions that are not supported by WAN.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Device Config Page View Only
+	Get linkage functions that are not supported by WAN.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Device Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return WiredNetworkAPIObtainWanUnsupportedFunctionRequest
+
+	Deprecated
 	*/
 	ObtainWanUnsupportedFunction(ctx context.Context, omadacId string, siteId string) WiredNetworkAPIObtainWanUnsupportedFunctionRequest
 
 	// ObtainWanUnsupportedFunctionExecute executes the request
 	//  @return OperationResponseWanUnsupportedFunctionOpenApiVO
+	// Deprecated
 	ObtainWanUnsupportedFunctionExecute(r WiredNetworkAPIObtainWanUnsupportedFunctionRequest) (*OperationResponseWanUnsupportedFunctionOpenApiVO, *http.Response, error)
+
+	/*
+	ObtainWanUnsupportedFunctionV2 Get linkage functions that are not supported by WAN
+
+	Get linkage functions that are not supported by WAN.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Device Config Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return WiredNetworkAPIObtainWanUnsupportedFunctionV2Request
+	*/
+	ObtainWanUnsupportedFunctionV2(ctx context.Context, omadacId string, siteId string) WiredNetworkAPIObtainWanUnsupportedFunctionV2Request
+
+	// ObtainWanUnsupportedFunctionV2Execute executes the request
+	//  @return OperationResponseWanUnsupportedFunctionOpenApiVO
+	ObtainWanUnsupportedFunctionV2Execute(r WiredNetworkAPIObtainWanUnsupportedFunctionV2Request) (*OperationResponseWanUnsupportedFunctionOpenApiVO, *http.Response, error)
+
+	/*
+	QuickCreateVlanNetwork Quick create VLAN network
+
+	Quick create VLAN network<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return WiredNetworkAPIQuickCreateVlanNetworkRequest
+	*/
+	QuickCreateVlanNetwork(ctx context.Context, omadacId string, siteId string) WiredNetworkAPIQuickCreateVlanNetworkRequest
+
+	// QuickCreateVlanNetworkExecute executes the request
+	//  @return OperationResponseVlanNetworkIdListVO
+	QuickCreateVlanNetworkExecute(r WiredNetworkAPIQuickCreateVlanNetworkRequest) (*OperationResponseVlanNetworkIdListVO, *http.Response, error)
 
 	/*
 	SpeedTest SpeedTest
 
-	SpeedTest. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+	SpeedTest.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1655,9 +1852,9 @@ type WiredNetworkAPI interface {
 	SpeedTestExecute(r WiredNetworkAPISpeedTestRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	StartBandScan Start Band scan
+	StartBandScan Start band scan
 
-	Start band scan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-33439  -  Current site has already had a band scan progress.
+	Start band scan.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-33439  -  Current site has already had a band scan progress.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1671,9 +1868,9 @@ type WiredNetworkAPI interface {
 	StartBandScanExecute(r WiredNetworkAPIStartBandScanRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	StartIspScan Start Isp scan
+	StartIspScan Start ISP scan
 
-	Start ISP scan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-33439  -  Current site has already had a band scan progress.
+	Start ISP scan.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-33439  -  Current site has already had a band scan progress.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1710,12 +1907,14 @@ func (r WiredNetworkAPIBatchIsolateLanNetwork1Request) Execute() (*OperationResp
 /*
 BatchIsolateLanNetwork1 Batch isolate network
 
-Batch isolate network.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33507  -  This profile does not exist.
+Batch isolate network.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-33507  -  This Profile does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return WiredNetworkAPIBatchIsolateLanNetwork1Request
+
+Deprecated
 */
 func (a *WiredNetworkAPIService) BatchIsolateLanNetwork1(ctx context.Context, omadacId string, siteId string) WiredNetworkAPIBatchIsolateLanNetwork1Request {
 	return WiredNetworkAPIBatchIsolateLanNetwork1Request{
@@ -1728,6 +1927,7 @@ func (a *WiredNetworkAPIService) BatchIsolateLanNetwork1(ctx context.Context, om
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *WiredNetworkAPIService) BatchIsolateLanNetwork1Execute(r WiredNetworkAPIBatchIsolateLanNetwork1Request) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -1822,6 +2022,149 @@ func (a *WiredNetworkAPIService) BatchIsolateLanNetwork1Execute(r WiredNetworkAP
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type WiredNetworkAPIBatchIsolateLanNetwork1ByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService WiredNetworkAPI
+	omadacId string
+	siteId string
+	apiVersion *string
+	batchIsolateInterfaceOpenApiVO *BatchIsolateInterfaceOpenApiVO
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r WiredNetworkAPIBatchIsolateLanNetwork1ByVersionHeaderRequest) ApiVersion(apiVersion string) WiredNetworkAPIBatchIsolateLanNetwork1ByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r WiredNetworkAPIBatchIsolateLanNetwork1ByVersionHeaderRequest) BatchIsolateInterfaceOpenApiVO(batchIsolateInterfaceOpenApiVO BatchIsolateInterfaceOpenApiVO) WiredNetworkAPIBatchIsolateLanNetwork1ByVersionHeaderRequest {
+	r.batchIsolateInterfaceOpenApiVO = &batchIsolateInterfaceOpenApiVO
+	return r
+}
+
+func (r WiredNetworkAPIBatchIsolateLanNetwork1ByVersionHeaderRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.BatchIsolateLanNetwork1ByVersionHeaderExecute(r)
+}
+
+/*
+BatchIsolateLanNetwork1ByVersionHeader Batch isolate network V2
+
+<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return WiredNetworkAPIBatchIsolateLanNetwork1ByVersionHeaderRequest
+*/
+func (a *WiredNetworkAPIService) BatchIsolateLanNetwork1ByVersionHeader(ctx context.Context, omadacId string, siteId string) WiredNetworkAPIBatchIsolateLanNetwork1ByVersionHeaderRequest {
+	return WiredNetworkAPIBatchIsolateLanNetwork1ByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *WiredNetworkAPIService) BatchIsolateLanNetwork1ByVersionHeaderExecute(r WiredNetworkAPIBatchIsolateLanNetwork1ByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WiredNetworkAPIService.BatchIsolateLanNetwork1ByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/lan-networks/batch-isolate"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+	if r.batchIsolateInterfaceOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("batchIsolateInterfaceOpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	// body params
+	localVarPostBody = r.batchIsolateInterfaceOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type WiredNetworkAPICheckNetworkParamWhenCreateRequest struct {
 	ctx context.Context
 	ApiService WiredNetworkAPI
@@ -1842,7 +2185,7 @@ func (r WiredNetworkAPICheckNetworkParamWhenCreateRequest) Execute() (*Operation
 /*
 CheckNetworkParamWhenCreate Check basic parameters when creating network
 
-Check basic parameters when creating network<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Check basic parameters when creating network<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1975,7 +2318,7 @@ func (r WiredNetworkAPICheckNetworkParamWhenModifyRequest) Execute() (*Operation
 /*
 CheckNetworkParamWhenModify Check basic parameters when modifying the network
 
-Check basic parameters when modifying the network.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Check basic parameters when modifying the network.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2110,7 +2453,7 @@ func (r WiredNetworkAPICheckParamAndGetPreConfigRequest) Execute() (*OperationRe
 /*
 CheckParamAndGetPreConfig Check all parameters and generate configuration when creating network
 
-Check all parameters and generate configuration when creating network<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Check all parameters and generate configuration when creating network<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2243,7 +2586,7 @@ func (r WiredNetworkAPICheckParamAndGetPreConfigWhenModifyRequest) Execute() (*O
 /*
 CheckParamAndGetPreConfigWhenModify Check all parameters and generate configuration when modifying the network
 
-Check all parameters and generate configuration when modifying the network.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Check all parameters and generate configuration when modifying the network.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2378,7 +2721,7 @@ func (r WiredNetworkAPICheckPortBindingParamWhenCreateRequest) Execute() (*Opera
 /*
 CheckPortBindingParamWhenCreate Check selected ports when creating network
 
-Check selected ports when creating network<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Check selected ports when creating network<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2511,7 +2854,7 @@ func (r WiredNetworkAPICheckPortBindingParamWhenModifyRequest) Execute() (*Opera
 /*
 CheckPortBindingParamWhenModify Check port binding when modifying network
 
-Check port binding when modifying network.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Check port binding when modifying network.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2626,6 +2969,138 @@ func (a *WiredNetworkAPIService) CheckPortBindingParamWhenModifyExecute(r WiredN
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type WiredNetworkAPICheckVirtualWanDeletionRequest struct {
+	ctx context.Context
+	ApiService WiredNetworkAPI
+	omadacId string
+	siteId string
+	virtualWanId *string
+}
+
+// Virtual WAN ID
+func (r WiredNetworkAPICheckVirtualWanDeletionRequest) VirtualWanId(virtualWanId string) WiredNetworkAPICheckVirtualWanDeletionRequest {
+	r.virtualWanId = &virtualWanId
+	return r
+}
+
+func (r WiredNetworkAPICheckVirtualWanDeletionRequest) Execute() (*OperationResponseVirtualWanIdUsedOpenApiVO, *http.Response, error) {
+	return r.ApiService.CheckVirtualWanDeletionExecute(r)
+}
+
+/*
+CheckVirtualWanDeletion Check virtual WAN used
+
+check configurations who have used current virtualWan<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return WiredNetworkAPICheckVirtualWanDeletionRequest
+*/
+func (a *WiredNetworkAPIService) CheckVirtualWanDeletion(ctx context.Context, omadacId string, siteId string) WiredNetworkAPICheckVirtualWanDeletionRequest {
+	return WiredNetworkAPICheckVirtualWanDeletionRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseVirtualWanIdUsedOpenApiVO
+func (a *WiredNetworkAPIService) CheckVirtualWanDeletionExecute(r WiredNetworkAPICheckVirtualWanDeletionRequest) (*OperationResponseVirtualWanIdUsedOpenApiVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseVirtualWanIdUsedOpenApiVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WiredNetworkAPIService.CheckVirtualWanDeletion")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/setting/virtual-wans/deletion-check"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.virtualWanId == nil {
+		return localVarReturnValue, nil, reportError("virtualWanId is required and must be specified")
+	}
+
+	parameterAddToHeaderOrQuery(localVarQueryParams, "virtualWanId", r.virtualWanId, "form", "")
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type WiredNetworkAPICheckVirtualWanUsed1Request struct {
 	ctx context.Context
 	ApiService WiredNetworkAPI
@@ -2647,12 +3122,14 @@ func (r WiredNetworkAPICheckVirtualWanUsed1Request) Execute() (*OperationRespons
 /*
 CheckVirtualWanUsed1 Check Virtual Wan Used
 
-check configurations who have used current virtualWan<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+check configurations who have used current virtualWan<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return WiredNetworkAPICheckVirtualWanUsed1Request
+
+Deprecated
 */
 func (a *WiredNetworkAPIService) CheckVirtualWanUsed1(ctx context.Context, omadacId string, siteId string) WiredNetworkAPICheckVirtualWanUsed1Request {
 	return WiredNetworkAPICheckVirtualWanUsed1Request{
@@ -2665,6 +3142,7 @@ func (a *WiredNetworkAPIService) CheckVirtualWanUsed1(ctx context.Context, omada
 
 // Execute executes the request
 //  @return OperationResponseVirtualWanIdUsedOpenApiVO
+// Deprecated
 func (a *WiredNetworkAPIService) CheckVirtualWanUsed1Execute(r WiredNetworkAPICheckVirtualWanUsed1Request) (*OperationResponseVirtualWanIdUsedOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -2772,7 +3250,7 @@ func (r WiredNetworkAPICheckWanLanStatus1Request) Execute() (*OperationResponseC
 /*
 CheckWanLanStatus1 Check WAN-LAN status
 
-Get gateway basic info and WAN/LAN list. Use this API to operate "LanNetwork".<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
+Get gateway basic info and WAN/LAN list. Use this API to operate "LanNetwork".<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only<br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2897,9 +3375,9 @@ func (r WiredNetworkAPIConfirmCreateVlanNetworkRequest) Execute() (*OperationRes
 }
 
 /*
-ConfirmCreateVlanNetwork Confirm create lan network
+ConfirmCreateVlanNetwork Confirm create LAN network
 
-Confirm create lan network<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33500  -  Network name already existed.<br/>-33501  -  This VLAN ID is already used by the WAN interface.<br/>-33506  -  This Profile name already exists.<br/>-33546  -  The number of networks has reached the limit of 4094.<br/>-33547  -  The number of VLANs has reached the limit of gateway.<br/>-33548  -  The number of VLANs has reached the limit of switch.<br/>-35914  -  The number of VLANs configured with the gateway as the DHCP server has reached the limit.
+Confirm create LAN network<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33500  -  Network name already existed.<br/>-33501  -  This VLAN already exists in one site.<br/>-33506  -  This Profile name already exists.<br/>-33546  -  The number of networks has reached the limit of 4094.<br/>-33547  -  The number of VLANs has reached the limit of gateway.<br/>-33548  -  The number of VLANs has reached the limit of switch.<br/>-35914  -  The number of VLANs configured with the gateway as the DHCP server has reached the limit.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3030,9 +3508,9 @@ func (r WiredNetworkAPIConfirmModifyVlanNetworkRequest) Execute() (*OperationRes
 }
 
 /*
-ConfirmModifyVlanNetwork Confirm modify lan network
+ConfirmModifyVlanNetwork Confirm modify LAN network
 
-Confirm modify lan network.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33546  -  The number of networks has reached the limit of 4094.<br/>-33547  -  The number of VLANs has reached the limit of gateway.<br/>-33548  -  The number of VLANs has reached the limit of switch.<br/>-35914  -  The number of VLANs configured with the gateway as the DHCP server has reached the limit.
+Confirm modify LAN network.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33546  -  The number of networks has reached the limit of 4094.<br/>-33547  -  The number of VLANs has reached the limit of gateway.<br/>-33548  -  The number of VLANs has reached the limit of switch.<br/>-35914  -  The number of VLANs configured with the gateway as the DHCP server has reached the limit.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3167,7 +3645,7 @@ func (r WiredNetworkAPICreateLanDnsRequest) Execute() (*OperationResponseWithout
 /*
 CreateLanDns Create a LAN DNS rule
 
-Create a LAN DNS rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35300  -  The LAN DNS does not exist.<br/>-35301  -  The number of LAN DNS entries has reached the limit.<br/>-35302  -  The configured IP addresses has reached the limit.<br/>-35305  -  IP address cannot be empty.<br/>-35306  -  There are duplicate IPv4 addresses.<br/>-35307  -  There are duplicate IPv6 addresses.<br/>-35308  -  CNAME cannot be empty.<br/>-35309  -  DNS server cannot be empty.<br/>-35310  -  There are duplicate DNS servers.<br/>-35311  -  Domain name and alias are duplicate.<br/>-35312  -  The gateway does not support LAN DNS.<br/>-35313  -  The gateway does not support configuring TTL in LAN DNS.
+Create a LAN DNS rule. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35300  -  The LAN DNS does not exist.<br/>-35301  -  The number of LAN DNS entries has reached the limit.<br/>-35302  -  The configured IP addresses has reached the limit.<br/>-35305  -  IP address cannot be empty.<br/>-35306  -  There are duplicate IPv4 addresses.<br/>-35307  -  There are duplicate IPv6 addresses.<br/>-35308  -  CNAME cannot be empty.<br/>-35309  -  DNS server cannot be empty.<br/>-35310  -  There are duplicate DNS servers.<br/>-35311  -  Domain name and alias are duplicate.<br/>-35312  -  The gateway does not support LAN DNS.<br/>-35313  -  The gateway does not support configuring TTL in LAN DNS.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3279,141 +3757,6 @@ func (a *WiredNetworkAPIService) CreateLanDnsExecute(r WiredNetworkAPICreateLanD
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type WiredNetworkAPICreateLanNetworkRequest struct {
-	ctx context.Context
-	ApiService WiredNetworkAPI
-	omadacId string
-	siteId string
-	lanNetworkOpenApiVO *LanNetworkOpenApiVO
-}
-
-func (r WiredNetworkAPICreateLanNetworkRequest) LanNetworkOpenApiVO(lanNetworkOpenApiVO LanNetworkOpenApiVO) WiredNetworkAPICreateLanNetworkRequest {
-	r.lanNetworkOpenApiVO = &lanNetworkOpenApiVO
-	return r
-}
-
-func (r WiredNetworkAPICreateLanNetworkRequest) Execute() (*ResponseIdVO, *http.Response, error) {
-	return r.ApiService.CreateLanNetworkExecute(r)
-}
-
-/*
-CreateLanNetwork Create LAN network
-
-Create lan network. This interface has been deprecated. Please use the following interface instead: Confirm create lan network<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33500  -  Network name already existed.<br/>-33501  -  This VLAN ID is already used by the WAN interface.<br/>-33506  -  This Profile name already exists.<br/>-33544  -  The number of interfaces has reached the limit.<br/>-33546  -  The number of networks has reached the limit of 4094.<br/>-33547  -  The number of VLANs has reached the limit of gateway.<br/>-33548  -  The number of VLANs has reached the limit of switch.
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param omadacId Omada ID
- @param siteId Site ID
- @return WiredNetworkAPICreateLanNetworkRequest
-
-Deprecated
-*/
-func (a *WiredNetworkAPIService) CreateLanNetwork(ctx context.Context, omadacId string, siteId string) WiredNetworkAPICreateLanNetworkRequest {
-	return WiredNetworkAPICreateLanNetworkRequest{
-		ApiService: a,
-		ctx: ctx,
-		omadacId: omadacId,
-		siteId: siteId,
-	}
-}
-
-// Execute executes the request
-//  @return ResponseIdVO
-// Deprecated
-func (a *WiredNetworkAPIService) CreateLanNetworkExecute(r WiredNetworkAPICreateLanNetworkRequest) (*ResponseIdVO, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ResponseIdVO
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WiredNetworkAPIService.CreateLanNetwork")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/lan-networks"
-	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.lanNetworkOpenApiVO == nil {
-		return localVarReturnValue, nil, reportError("lanNetworkOpenApiVO is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.lanNetworkOpenApiVO
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
 type WiredNetworkAPICreateLanNetworkV2Request struct {
 	ctx context.Context
 	ApiService WiredNetworkAPI
@@ -3434,7 +3777,7 @@ func (r WiredNetworkAPICreateLanNetworkV2Request) Execute() (*OperationResponseR
 /*
 CreateLanNetworkV2 Create LAN network
 
-Create lan network. This interface has been deprecated. Please use the following interface instead: Confirm create lan network<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33500  -  Network name already existed.<br/>-33501  -  This VLAN ID is already used by the WAN interface.<br/>-33506  -  This Profile name already exists.<br/>-33544  -  The number of interfaces has reached the limit.<br/>-33546  -  The number of networks has reached the limit of 4094.<br/>-33547  -  The number of VLANs has reached the limit of gateway.<br/>-33548  -  The number of VLANs has reached the limit of switch.<br/>-33580  -  The device does not support multiple VLANs.<br/>-33581  -  The device does not support RA.<br/>-33582  -  The device does not support custom DHCP Options.<br/>-33583  -  The device does not support DHCP Next Server.<br/>-33584  -  The device does not support ARP Detection.
+Create LAN network.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33500  -  Network name already existed.<br/>-33501  -  This VLAN already exists in one site.<br/>-33506  -  This Profile name already exists.<br/>-33544  -  The number of interfaces has reached the limit.<br/>-33546  -  The number of networks has reached the limit of 4094.<br/>-33547  -  The number of VLANs has reached the limit of gateway.<br/>-33548  -  The number of VLANs has reached the limit of switch.<br/>-33580  -  The device does not support multiple VLANs.<br/>-33581  -  The device does not support RA.<br/>-33582  -  The device does not support custom DHCP Options.<br/>-33583  -  The device does not support DHCP Next Server.<br/>-33584  -  The device does not support ARP Detection.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3549,35 +3892,44 @@ func (a *WiredNetworkAPIService) CreateLanNetworkV2Execute(r WiredNetworkAPICrea
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type WiredNetworkAPICreateLanProfileRequest struct {
+type WiredNetworkAPICreateLanNetworkV2ByVersionHeaderRequest struct {
 	ctx context.Context
 	ApiService WiredNetworkAPI
 	omadacId string
 	siteId string
-	lanProfileConfigOpenApiVO *LanProfileConfigOpenApiVO
+	apiVersion *string
+	lanNetworkOpenApiV2VO *LanNetworkOpenApiV2VO
 }
 
-func (r WiredNetworkAPICreateLanProfileRequest) LanProfileConfigOpenApiVO(lanProfileConfigOpenApiVO LanProfileConfigOpenApiVO) WiredNetworkAPICreateLanProfileRequest {
-	r.lanProfileConfigOpenApiVO = &lanProfileConfigOpenApiVO
+// API version. Must be set to v2 for this endpoint.
+func (r WiredNetworkAPICreateLanNetworkV2ByVersionHeaderRequest) ApiVersion(apiVersion string) WiredNetworkAPICreateLanNetworkV2ByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
 	return r
 }
 
-func (r WiredNetworkAPICreateLanProfileRequest) Execute() (*ResponseIdVO, *http.Response, error) {
-	return r.ApiService.CreateLanProfileExecute(r)
+func (r WiredNetworkAPICreateLanNetworkV2ByVersionHeaderRequest) LanNetworkOpenApiV2VO(lanNetworkOpenApiV2VO LanNetworkOpenApiV2VO) WiredNetworkAPICreateLanNetworkV2ByVersionHeaderRequest {
+	r.lanNetworkOpenApiV2VO = &lanNetworkOpenApiV2VO
+	return r
+}
+
+func (r WiredNetworkAPICreateLanNetworkV2ByVersionHeaderRequest) Execute() (*OperationResponseResponseIdVO, *http.Response, error) {
+	return r.ApiService.CreateLanNetworkV2ByVersionHeaderExecute(r)
 }
 
 /*
-CreateLanProfile Create new LAN profile
+CreateLanNetworkV2ByVersionHeader Create LAN network
 
-Create new LAN profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Create lan network. This interface has been deprecated. Please use the following interface instead: Confirm create lan network<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @return WiredNetworkAPICreateLanProfileRequest
+ @return WiredNetworkAPICreateLanNetworkV2ByVersionHeaderRequest
+
+Deprecated
 */
-func (a *WiredNetworkAPIService) CreateLanProfile(ctx context.Context, omadacId string, siteId string) WiredNetworkAPICreateLanProfileRequest {
-	return WiredNetworkAPICreateLanProfileRequest{
+func (a *WiredNetworkAPIService) CreateLanNetworkV2ByVersionHeader(ctx context.Context, omadacId string, siteId string) WiredNetworkAPICreateLanNetworkV2ByVersionHeaderRequest {
+	return WiredNetworkAPICreateLanNetworkV2ByVersionHeaderRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -3586,29 +3938,33 @@ func (a *WiredNetworkAPIService) CreateLanProfile(ctx context.Context, omadacId 
 }
 
 // Execute executes the request
-//  @return ResponseIdVO
-func (a *WiredNetworkAPIService) CreateLanProfileExecute(r WiredNetworkAPICreateLanProfileRequest) (*ResponseIdVO, *http.Response, error) {
+//  @return OperationResponseResponseIdVO
+// Deprecated
+func (a *WiredNetworkAPIService) CreateLanNetworkV2ByVersionHeaderExecute(r WiredNetworkAPICreateLanNetworkV2ByVersionHeaderRequest) (*OperationResponseResponseIdVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *ResponseIdVO
+		localVarReturnValue  *OperationResponseResponseIdVO
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WiredNetworkAPIService.CreateLanProfile")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WiredNetworkAPIService.CreateLanNetworkV2ByVersionHeader")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/lan-profiles"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/lan-networks"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.lanProfileConfigOpenApiVO == nil {
-		return localVarReturnValue, nil, reportError("lanProfileConfigOpenApiVO is required and must be specified")
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+	if r.lanNetworkOpenApiV2VO == nil {
+		return localVarReturnValue, nil, reportError("lanNetworkOpenApiV2VO is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -3628,8 +3984,9 @@ func (a *WiredNetworkAPIService) CreateLanProfileExecute(r WiredNetworkAPICreate
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
 	// body params
-	localVarPostBody = r.lanProfileConfigOpenApiVO
+	localVarPostBody = r.lanNetworkOpenApiV2VO
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -3701,12 +4058,14 @@ func (r WiredNetworkAPICreateOswLanProfileRequest) Execute() (*ResponseIdVO, *ht
 /*
 CreateOswLanProfile Create new switch profile
 
-Create new switch profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Create new switch profile.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return WiredNetworkAPICreateOswLanProfileRequest
+
+Deprecated
 */
 func (a *WiredNetworkAPIService) CreateOswLanProfile(ctx context.Context, omadacId string, siteId string) WiredNetworkAPICreateOswLanProfileRequest {
 	return WiredNetworkAPICreateOswLanProfileRequest{
@@ -3719,6 +4078,7 @@ func (a *WiredNetworkAPIService) CreateOswLanProfile(ctx context.Context, omadac
 
 // Execute executes the request
 //  @return ResponseIdVO
+// Deprecated
 func (a *WiredNetworkAPIService) CreateOswLanProfileExecute(r WiredNetworkAPICreateOswLanProfileRequest) (*ResponseIdVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -3813,6 +4173,149 @@ func (a *WiredNetworkAPIService) CreateOswLanProfileExecute(r WiredNetworkAPICre
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type WiredNetworkAPICreateOswLanProfileByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService WiredNetworkAPI
+	omadacId string
+	siteId string
+	apiVersion *string
+	lanProfileSettingOpenApiVO *LanProfileSettingOpenApiVO
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r WiredNetworkAPICreateOswLanProfileByVersionHeaderRequest) ApiVersion(apiVersion string) WiredNetworkAPICreateOswLanProfileByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r WiredNetworkAPICreateOswLanProfileByVersionHeaderRequest) LanProfileSettingOpenApiVO(lanProfileSettingOpenApiVO LanProfileSettingOpenApiVO) WiredNetworkAPICreateOswLanProfileByVersionHeaderRequest {
+	r.lanProfileSettingOpenApiVO = &lanProfileSettingOpenApiVO
+	return r
+}
+
+func (r WiredNetworkAPICreateOswLanProfileByVersionHeaderRequest) Execute() (*OperationResponseResponseIdVO, *http.Response, error) {
+	return r.ApiService.CreateOswLanProfileByVersionHeaderExecute(r)
+}
+
+/*
+CreateOswLanProfileByVersionHeader Create new switch profile V2
+
+This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return WiredNetworkAPICreateOswLanProfileByVersionHeaderRequest
+*/
+func (a *WiredNetworkAPIService) CreateOswLanProfileByVersionHeader(ctx context.Context, omadacId string, siteId string) WiredNetworkAPICreateOswLanProfileByVersionHeaderRequest {
+	return WiredNetworkAPICreateOswLanProfileByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseResponseIdVO
+func (a *WiredNetworkAPIService) CreateOswLanProfileByVersionHeaderExecute(r WiredNetworkAPICreateOswLanProfileByVersionHeaderRequest) (*OperationResponseResponseIdVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseResponseIdVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WiredNetworkAPIService.CreateOswLanProfileByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/lan-profiles"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+	if r.lanProfileSettingOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("lanProfileSettingOpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	// body params
+	localVarPostBody = r.lanProfileSettingOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type WiredNetworkAPICreateVirtualWanRequest struct {
 	ctx context.Context
 	ApiService WiredNetworkAPI
@@ -3833,7 +4336,7 @@ func (r WiredNetworkAPICreateVirtualWanRequest) Execute() (*OperationResponseWit
 /*
 CreateVirtualWan Create virtual WAN
 
-Create virtual WAN.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-44701  -  This VLAN ID is already used by the Virtual WAN interface.<br/>-44702  -  Duplicate names of the virtual WAN.<br/>-44703  -  When no gateway is adopted, at most 3 virtual WAN ports can be added.<br/>-44704  -  The number of enabled WAN ports and virtual WAN ports cannot exceed the number of WAN ports plus 3.<br/>-44705  -  At most 3 virtual WAN ports can be mapped to each WAN port.<br/>-44706  -  DSL setting cannot be null when DSL WAN is selected.<br/>-44707  -  The gateway does not support MssClamping in Virtual WAN.<br/>-44708  -  The gateway does not support DHCP Options in Virtual WAN.<br/>-44709  -  The gateway does not support PppoeMru in Virtual WAN.<br/>-44710  -  The gateway does not support DslMer in Virtual WAN.<br/>-44711  -  The gateway does not support Virtual WAN.<br/>-44712  -  The gateway only support DSL WAN.
+Create virtual WAN. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-44701  -  Duplicate VLAN IDs of the virtual WAN.<br/>-44702  -  Duplicate names of the virtual WAN.<br/>-44703  -  When no gateway is adopted, at most 3 virtual WAN ports can be added.<br/>-44704  -  The number of enabled WAN ports and virtual WAN ports cannot exceed the number of WAN ports plus 3.<br/>-44705  -  At most 3 virtual WAN ports can be mapped to each WAN port.<br/>-44706  -  DSL setting cannot be null when DSL WAN is selected.<br/>-44707  -  The gateway does not support MssClamping in Virtual WAN.<br/>-44708  -  The gateway does not support DHCP Options in Virtual WAN.<br/>-44709  -  The gateway does not support PppoeMru in Virtual WAN.<br/>-44710  -  The gateway does not support DslMer in Virtual WAN.<br/>-44711  -  The gateway does not support Virtual WAN.<br/>-44712  -  The gateway only support DSL WAN.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3963,9 +4466,9 @@ func (r WiredNetworkAPICreateVlans1Request) Execute() (*OperationResponseWithout
 }
 
 /*
-CreateVlans1 Batch create vlans
+CreateVlans1 Batch create VLANs
 
-Batch create vlans. Format support: 200, 1-100.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33500  -  Network name already existed.<br/>-33501  -  This VLAN ID is already used by the WAN interface.<br/>-33506  -  This Profile name already exists.<br/>-33547  -  The number of VLANs has reached the limit of gateway.<br/>-33548  -  The number of VLANs has reached the limit of switch.
+Batch create VLANs. Format support: 200, 1-100.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33500  -  Network name already existed.<br/>-33501  -  This VLAN already exists in one site.<br/>-33506  -  This Profile name already exists.<br/>-33547  -  The number of VLANs has reached the limit of gateway.<br/>-33548  -  The number of VLANs has reached the limit of switch.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4092,7 +4595,7 @@ func (r WiredNetworkAPIDeleteLanDnsRequest) Execute() (*OperationResponseWithout
 /*
 DeleteLanDns Delete an existing LAN DNS rule
 
-Delete an existing LAN DNS rule. <br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35300  -  The LAN DNS does not exist.<br/>-35301  -  The number of LAN DNS entries has reached the limit.<br/>-35302  -  The configured IP addresses has reached the limit.<br/>-35305  -  IP address cannot be empty.<br/>-35306  -  There are duplicate IPv4 addresses.<br/>-35307  -  There are duplicate IPv6 addresses.<br/>-35308  -  CNAME cannot be empty.<br/>-35309  -  DNS server cannot be empty.<br/>-35310  -  There are duplicate DNS servers.<br/>-35311  -  Domain name and alias are duplicate.
+Delete an existing LAN DNS rule. <br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35300  -  The LAN DNS does not exist.<br/>-35301  -  The number of LAN DNS entries has reached the limit.<br/>-35302  -  The configured IP addresses has reached the limit.<br/>-35305  -  IP address cannot be empty.<br/>-35306  -  There are duplicate IPv4 addresses.<br/>-35307  -  There are duplicate IPv6 addresses.<br/>-35308  -  CNAME cannot be empty.<br/>-35309  -  DNS server cannot be empty.<br/>-35310  -  There are duplicate DNS servers.<br/>-35311  -  Domain name and alias are duplicate.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4217,7 +4720,7 @@ func (r WiredNetworkAPIDeleteLanNetworkRequest) Execute() (*OperationResponseWit
 /*
 DeleteLanNetwork Delete LAN network
 
-Delete LAN network. If returns -33566, use "Query switches that used the Native Network's profile" to query these switches.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33503  -  This network does not exist.<br/>-33505  -  Default LAN cannot be deleted.<br/>-33566  -  The network has been configured as the switch's native network. Cannot delete the network.<br/>-35200  -  The LAN network referenced by the IDS/IPS-Allow List cannot be deleted.
+Delete LAN network. If returns -33566, use "Query switches that used the Native Network's profile" to query these switches.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33503  -  This network does not exist.<br/>-33505  -  Default LAN cannot be deleted.<br/>-33566  -  The network has been configured as the switch's native network. Cannot delete the network.<br/>-35200  -  The LAN network referenced by the IDS/IPS-Allow List cannot be deleted.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4327,131 +4830,6 @@ func (a *WiredNetworkAPIService) DeleteLanNetworkExecute(r WiredNetworkAPIDelete
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type WiredNetworkAPIDeleteLanProfileRequest struct {
-	ctx context.Context
-	ApiService WiredNetworkAPI
-	omadacId string
-	siteId string
-	profileId string
-}
-
-func (r WiredNetworkAPIDeleteLanProfileRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.DeleteLanProfileExecute(r)
-}
-
-/*
-DeleteLanProfile Delete an existing LAN profile
-
-Delete an existing LAN profile. If returns -33560, use "Query Agile Series switch that used the profile" to query these Agile Series switches.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33507  -  This profile does not exist.<br/>-33560  -  The Agile Series Switch has been configured with this profile. Cannot delete the profile or turn off the option "Agile Series Switch Enabled".
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param omadacId Omada ID
- @param siteId Site ID
- @param profileId LAN profile ID
- @return WiredNetworkAPIDeleteLanProfileRequest
-*/
-func (a *WiredNetworkAPIService) DeleteLanProfile(ctx context.Context, omadacId string, siteId string, profileId string) WiredNetworkAPIDeleteLanProfileRequest {
-	return WiredNetworkAPIDeleteLanProfileRequest{
-		ApiService: a,
-		ctx: ctx,
-		omadacId: omadacId,
-		siteId: siteId,
-		profileId: profileId,
-	}
-}
-
-// Execute executes the request
-//  @return OperationResponseWithoutResult
-func (a *WiredNetworkAPIService) DeleteLanProfileExecute(r WiredNetworkAPIDeleteLanProfileRequest) (*OperationResponseWithoutResult, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodDelete
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OperationResponseWithoutResult
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WiredNetworkAPIService.DeleteLanProfile")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/lan-profiles/{profileId}"
-	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"profileId"+"}", url.PathEscape(parameterValueToString(r.profileId, "profileId")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
 type WiredNetworkAPIDeleteOswLanProfileRequest struct {
 	ctx context.Context
 	ApiService WiredNetworkAPI
@@ -4467,13 +4845,15 @@ func (r WiredNetworkAPIDeleteOswLanProfileRequest) Execute() (*OperationResponse
 /*
 DeleteOswLanProfile Delete an existing switch profile
 
-Delete an existing switch profile. If returns -33560, use "Query Agile Series switch that used the profile" to query these Agile Series witches.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33507  -  This profile does not exist.<br/>-33560  -  The Agile Series Switch has been configured with this profile. Cannot delete the profile or turn off the option "Agile Series Switch Enabled".
+Delete an existing switch profile. If returns -33560, use "Query Agile Series switch that used the profile" to query these Agile Series witches.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-33507  -  This Profile does not exist.<br/>-33560  -  The Agile Series Switch has been configured with this profile. Cannot delete the profile or turn off the option "Agile Series Switch Enabled".
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param profileId Switch profile ID
  @return WiredNetworkAPIDeleteOswLanProfileRequest
+
+Deprecated
 */
 func (a *WiredNetworkAPIService) DeleteOswLanProfile(ctx context.Context, omadacId string, siteId string, profileId string) WiredNetworkAPIDeleteOswLanProfileRequest {
 	return WiredNetworkAPIDeleteOswLanProfileRequest{
@@ -4487,6 +4867,7 @@ func (a *WiredNetworkAPIService) DeleteOswLanProfile(ctx context.Context, omadac
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *WiredNetworkAPIService) DeleteOswLanProfileExecute(r WiredNetworkAPIDeleteOswLanProfileRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
@@ -4577,6 +4958,142 @@ func (a *WiredNetworkAPIService) DeleteOswLanProfileExecute(r WiredNetworkAPIDel
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type WiredNetworkAPIDeleteOswLanProfileByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService WiredNetworkAPI
+	omadacId string
+	siteId string
+	profileId string
+	apiVersion *string
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r WiredNetworkAPIDeleteOswLanProfileByVersionHeaderRequest) ApiVersion(apiVersion string) WiredNetworkAPIDeleteOswLanProfileByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r WiredNetworkAPIDeleteOswLanProfileByVersionHeaderRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.DeleteOswLanProfileByVersionHeaderExecute(r)
+}
+
+/*
+DeleteOswLanProfileByVersionHeader Delete an existing switch profile V2
+
+<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param profileId LAN profile ID
+ @return WiredNetworkAPIDeleteOswLanProfileByVersionHeaderRequest
+*/
+func (a *WiredNetworkAPIService) DeleteOswLanProfileByVersionHeader(ctx context.Context, omadacId string, siteId string, profileId string) WiredNetworkAPIDeleteOswLanProfileByVersionHeaderRequest {
+	return WiredNetworkAPIDeleteOswLanProfileByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		profileId: profileId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *WiredNetworkAPIService) DeleteOswLanProfileByVersionHeaderExecute(r WiredNetworkAPIDeleteOswLanProfileByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodDelete
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WiredNetworkAPIService.DeleteOswLanProfileByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/lan-profiles/{profileId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"profileId"+"}", url.PathEscape(parameterValueToString(r.profileId, "profileId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type WiredNetworkAPIDeleteVirtualWan1Request struct {
 	ctx context.Context
 	ApiService WiredNetworkAPI
@@ -4592,7 +5109,7 @@ func (r WiredNetworkAPIDeleteVirtualWan1Request) Execute() (*OperationResponseWi
 /*
 DeleteVirtualWan1 Delete virtual WAN
 
-Delete virtual WAN.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+Delete virtual WAN.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4717,7 +5234,7 @@ func (r WiredNetworkAPIGetAllInterfacesForBatchIsolate1Request) SearchKey(search
 	return r
 }
 
-// non-isolation set 0; isolation set 1; don&#39;t filter isolation vlan set 2.
+// non-isolation set 0; isolation set 1; don&#39;t filter isolation VLAN set 2.
 func (r WiredNetworkAPIGetAllInterfacesForBatchIsolate1Request) IsolationFilter(isolationFilter int32) WiredNetworkAPIGetAllInterfacesForBatchIsolate1Request {
 	r.isolationFilter = &isolationFilter
 	return r
@@ -4730,12 +5247,14 @@ func (r WiredNetworkAPIGetAllInterfacesForBatchIsolate1Request) Execute() (*Oper
 /*
 GetAllInterfacesForBatchIsolate1 Get interface List
 
-Get interface List.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get interface List.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return WiredNetworkAPIGetAllInterfacesForBatchIsolate1Request
+
+Deprecated
 */
 func (a *WiredNetworkAPIService) GetAllInterfacesForBatchIsolate1(ctx context.Context, omadacId string, siteId string) WiredNetworkAPIGetAllInterfacesForBatchIsolate1Request {
 	return WiredNetworkAPIGetAllInterfacesForBatchIsolate1Request{
@@ -4748,6 +5267,7 @@ func (a *WiredNetworkAPIService) GetAllInterfacesForBatchIsolate1(ctx context.Co
 
 // Execute executes the request
 //  @return OperationResponseListInterfaceForBatchIsolateOpenApiVO
+// Deprecated
 func (a *WiredNetworkAPIService) GetAllInterfacesForBatchIsolate1Execute(r WiredNetworkAPIGetAllInterfacesForBatchIsolate1Request) (*OperationResponseListInterfaceForBatchIsolateOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -4843,6 +5363,158 @@ func (a *WiredNetworkAPIService) GetAllInterfacesForBatchIsolate1Execute(r Wired
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type WiredNetworkAPIGetAllInterfacesForBatchIsolate1ByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService WiredNetworkAPI
+	omadacId string
+	siteId string
+	apiVersion *string
+	searchKey *string
+	isolationFilter *int32
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r WiredNetworkAPIGetAllInterfacesForBatchIsolate1ByVersionHeaderRequest) ApiVersion(apiVersion string) WiredNetworkAPIGetAllInterfacesForBatchIsolate1ByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+// Fuzzy query parameters, support field 
+func (r WiredNetworkAPIGetAllInterfacesForBatchIsolate1ByVersionHeaderRequest) SearchKey(searchKey string) WiredNetworkAPIGetAllInterfacesForBatchIsolate1ByVersionHeaderRequest {
+	r.searchKey = &searchKey
+	return r
+}
+
+// Filter interfaces by isolation state: 0 for non-isolated interfaces, 1 for isolated interfaces, or 2 to include interfaces regardless of isolation.
+func (r WiredNetworkAPIGetAllInterfacesForBatchIsolate1ByVersionHeaderRequest) IsolationFilter(isolationFilter int32) WiredNetworkAPIGetAllInterfacesForBatchIsolate1ByVersionHeaderRequest {
+	r.isolationFilter = &isolationFilter
+	return r
+}
+
+func (r WiredNetworkAPIGetAllInterfacesForBatchIsolate1ByVersionHeaderRequest) Execute() (*OperationResponseListInterfaceForBatchIsolateOpenApiVO, *http.Response, error) {
+	return r.ApiService.GetAllInterfacesForBatchIsolate1ByVersionHeaderExecute(r)
+}
+
+/*
+GetAllInterfacesForBatchIsolate1ByVersionHeader Get interface list V2
+
+<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return WiredNetworkAPIGetAllInterfacesForBatchIsolate1ByVersionHeaderRequest
+*/
+func (a *WiredNetworkAPIService) GetAllInterfacesForBatchIsolate1ByVersionHeader(ctx context.Context, omadacId string, siteId string) WiredNetworkAPIGetAllInterfacesForBatchIsolate1ByVersionHeaderRequest {
+	return WiredNetworkAPIGetAllInterfacesForBatchIsolate1ByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseListInterfaceForBatchIsolateOpenApiVO
+func (a *WiredNetworkAPIService) GetAllInterfacesForBatchIsolate1ByVersionHeaderExecute(r WiredNetworkAPIGetAllInterfacesForBatchIsolate1ByVersionHeaderRequest) (*OperationResponseListInterfaceForBatchIsolateOpenApiVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseListInterfaceForBatchIsolateOpenApiVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WiredNetworkAPIService.GetAllInterfacesForBatchIsolate1ByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/lan-networks/isolate/interfaces"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+
+	if r.searchKey != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "searchKey", r.searchKey, "form", "")
+	}
+	if r.isolationFilter != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "isolation_filter", r.isolationFilter, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type WiredNetworkAPIGetAllLanNetworksRequest struct {
 	ctx context.Context
 	ApiService WiredNetworkAPI
@@ -4855,9 +5527,9 @@ func (r WiredNetworkAPIGetAllLanNetworksRequest) Execute() (*OperationResponseLi
 }
 
 /*
-GetAllLanNetworks Get all networks for the omada id and site id
+GetAllLanNetworks Get all networks for the Omada ID and site ID
 
-Get all networks for the omada id and site id<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get all networks for the omada id and site id<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4967,32 +5639,32 @@ func (a *WiredNetworkAPIService) GetAllLanNetworksExecute(r WiredNetworkAPIGetAl
 type WiredNetworkAPIGetAllValidVlansInSiteForSwitchOuiBasedVlan1Request struct {
 	ctx context.Context
 	ApiService WiredNetworkAPI
-	page *int32
-	pageSize *int32
 	omadacId string
 	siteId string
+	page *int32
+	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r WiredNetworkAPIGetAllValidVlansInSiteForSwitchOuiBasedVlan1Request) Page(page int32) WiredNetworkAPIGetAllValidVlansInSiteForSwitchOuiBasedVlan1Request {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r WiredNetworkAPIGetAllValidVlansInSiteForSwitchOuiBasedVlan1Request) PageSize(pageSize int32) WiredNetworkAPIGetAllValidVlansInSiteForSwitchOuiBasedVlan1Request {
 	r.pageSize = &pageSize
 	return r
 }
 
-func (r WiredNetworkAPIGetAllValidVlansInSiteForSwitchOuiBasedVlan1Request) Execute() (*GridVOLanNetworkVlansOpenApiVO, *http.Response, error) {
+func (r WiredNetworkAPIGetAllValidVlansInSiteForSwitchOuiBasedVlan1Request) Execute() (*OperationResponseGridVOLanNetworkVlansOpenApiVO, *http.Response, error) {
 	return r.ApiService.GetAllValidVlansInSiteForSwitchOuiBasedVlan1Execute(r)
 }
 
 /*
-GetAllValidVlansInSiteForSwitchOuiBasedVlan1 Get valid vlanList for switch oui based vlan
+GetAllValidVlansInSiteForSwitchOuiBasedVlan1 Get valid vlanList for switch OUI based VLAN
 
-Get valid vlanList for switch oui based vlan<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get valid vlanList for switch OUI based VLAN<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -5009,13 +5681,13 @@ func (a *WiredNetworkAPIService) GetAllValidVlansInSiteForSwitchOuiBasedVlan1(ct
 }
 
 // Execute executes the request
-//  @return GridVOLanNetworkVlansOpenApiVO
-func (a *WiredNetworkAPIService) GetAllValidVlansInSiteForSwitchOuiBasedVlan1Execute(r WiredNetworkAPIGetAllValidVlansInSiteForSwitchOuiBasedVlan1Request) (*GridVOLanNetworkVlansOpenApiVO, *http.Response, error) {
+//  @return OperationResponseGridVOLanNetworkVlansOpenApiVO
+func (a *WiredNetworkAPIService) GetAllValidVlansInSiteForSwitchOuiBasedVlan1Execute(r WiredNetworkAPIGetAllValidVlansInSiteForSwitchOuiBasedVlan1Request) (*OperationResponseGridVOLanNetworkVlansOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *GridVOLanNetworkVlansOpenApiVO
+		localVarReturnValue  *OperationResponseGridVOLanNetworkVlansOpenApiVO
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WiredNetworkAPIService.GetAllValidVlansInSiteForSwitchOuiBasedVlan1")
@@ -5030,15 +5702,21 @@ func (a *WiredNetworkAPIService) GetAllValidVlansInSiteForSwitchOuiBasedVlan1Exe
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -5125,9 +5803,9 @@ func (r WiredNetworkAPIGetAutoEffectDevicesWhenCreateRequest) Execute() (*Operat
 }
 
 /*
-GetAutoEffectDevicesWhenCreate Get auto effect devices when creating network
+GetAutoEffectDevicesWhenCreate Query auto effect devices when creating network
 
-Get auto effect devices when creating network<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get auto effect devices when creating network<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -5258,9 +5936,9 @@ func (r WiredNetworkAPIGetAutoEffectDevicesWhenModifyRequest) Execute() (*Operat
 }
 
 /*
-GetAutoEffectDevicesWhenModify Get auto effect devices when modifying network
+GetAutoEffectDevicesWhenModify Query auto effect devices when modifying network
 
-Get auto effect devices when modifying network.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get auto effect devices when modifying network.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -5394,9 +6072,9 @@ func (r WiredNetworkAPIGetAutoSelectDevicesWhenModifyRequest) Execute() (*Operat
 }
 
 /*
-GetAutoSelectDevicesWhenModify Get auto select devices when modifying network
+GetAutoSelectDevicesWhenModify Query auto select devices when modifying network
 
-Get auto select devices when modifying network.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get auto select devices when modifying network.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -5525,7 +6203,7 @@ func (r WiredNetworkAPIGetAvailableVirtualWanRequest) Execute() (*OperationRespo
 /*
 GetAvailableVirtualWan Query available virtual WAN list
 
-Query available virtual WAN list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
+Query available virtual WAN list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Device Config Page View Only<br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -5632,6 +6310,127 @@ func (a *WiredNetworkAPIService) GetAvailableVirtualWanExecute(r WiredNetworkAPI
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type WiredNetworkAPIGetAvailableVirtualWanVlanIdRequest struct {
+	ctx context.Context
+	ApiService WiredNetworkAPI
+	omadacId string
+	siteId string
+}
+
+func (r WiredNetworkAPIGetAvailableVirtualWanVlanIdRequest) Execute() (*OperationResponseVirtualWanAvailableVlanOpenApiVO, *http.Response, error) {
+	return r.ApiService.GetAvailableVirtualWanVlanIdExecute(r)
+}
+
+/*
+GetAvailableVirtualWanVlanId Get available Virtual WAN VLAN ID
+
+Get an unused VLAN ID for Virtual WAN.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return WiredNetworkAPIGetAvailableVirtualWanVlanIdRequest
+*/
+func (a *WiredNetworkAPIService) GetAvailableVirtualWanVlanId(ctx context.Context, omadacId string, siteId string) WiredNetworkAPIGetAvailableVirtualWanVlanIdRequest {
+	return WiredNetworkAPIGetAvailableVirtualWanVlanIdRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseVirtualWanAvailableVlanOpenApiVO
+func (a *WiredNetworkAPIService) GetAvailableVirtualWanVlanIdExecute(r WiredNetworkAPIGetAvailableVirtualWanVlanIdRequest) (*OperationResponseVirtualWanAvailableVlanOpenApiVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseVirtualWanAvailableVlanOpenApiVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WiredNetworkAPIService.GetAvailableVirtualWanVlanId")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/setting/virtual-wans/available-vlan"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type WiredNetworkAPIGetAvailableWanPorts1Request struct {
 	ctx context.Context
 	ApiService WiredNetworkAPI
@@ -5651,9 +6450,9 @@ func (r WiredNetworkAPIGetAvailableWanPorts1Request) Execute() (*OperationRespon
 }
 
 /*
-GetAvailableWanPorts1 Get available wan ports
+GetAvailableWanPorts1 Get available WAN ports
 
-Get available wan ports<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only
+Get available WAN ports<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only<br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -5777,14 +6576,14 @@ func (r WiredNetworkAPIGetBandScanResultRequest) Execute() (*OperationResponseBa
 }
 
 /*
-GetBandScanResult Get band scan result.
+GetBandScanResult Get band scan result
 
-Get result of band scan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get result of band scan.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param portUuid Port uuid to get band scan result
+ @param portUuid The ID of the port.
  @return WiredNetworkAPIGetBandScanResultRequest
 */
 func (a *WiredNetworkAPIService) GetBandScanResult(ctx context.Context, omadacId string, siteId string, portUuid string) WiredNetworkAPIGetBandScanResultRequest {
@@ -5904,7 +6703,7 @@ func (r WiredNetworkAPIGetDeliveringProcessRequest) Execute() (*OperationRespons
 /*
 GetDeliveringProcess Get network delivering process and config
 
-Get network delivering process and config<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get network delivering process and config<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -6029,7 +6828,7 @@ func (r WiredNetworkAPIGetDeliveringProcessWithoutConfigRequest) Execute() (*Ope
 /*
 GetDeliveringProcessWithoutConfig Get network delivering process
 
-Get network delivering process<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get network delivering process<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -6157,9 +6956,9 @@ func (r WiredNetworkAPIGetDevicePortSupportVlansInfoRequest) Execute() (*Operati
 }
 
 /*
-GetDevicePortSupportVlansInfo Get device port info on whether support any of current vlans
+GetDevicePortSupportVlansInfo Query device port info on whether support any of current VLANs
 
-Get device port info on whether support any of current vlans<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get device port info on whether support any of current VLANs<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -6286,7 +7085,7 @@ func (r WiredNetworkAPIGetDhcpServerDevCapForNetworkRequest) Execute() (*Operati
 /*
 GetDhcpServerDevCapForNetwork Get the capabilities of the DHCP server under the network
 
-Get the capabilities of the DHCP server under the network.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get the capabilities of the DHCP server under the network.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -6409,9 +7208,9 @@ func (r WiredNetworkAPIGetDhcpServerInfoForNetworkRequest) Execute() (*Operation
 }
 
 /*
-GetDhcpServerInfoForNetwork Get the address pool of the DHCP server under the network and the number of available IPs
+GetDhcpServerInfoForNetwork Get the address pool of the DHCP server under the network and the number of available IPS
 
-Get the address pool of the DHCP server under the network and the number of available IPs.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get the address pool of the DHCP server under the network and the number of available IPs.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -6531,13 +7330,13 @@ type WiredNetworkAPIGetGridAllClients1Request struct {
 	searchKey *string
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r WiredNetworkAPIGetGridAllClients1Request) Page(page int32) WiredNetworkAPIGetGridAllClients1Request {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r WiredNetworkAPIGetGridAllClients1Request) PageSize(pageSize int32) WiredNetworkAPIGetGridAllClients1Request {
 	r.pageSize = &pageSize
 	return r
@@ -6556,12 +7355,14 @@ func (r WiredNetworkAPIGetGridAllClients1Request) Execute() (*OperationResponseG
 /*
 GetGridAllClients1 Get client list
 
-Get all clients.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get all clients.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return WiredNetworkAPIGetGridAllClients1Request
+
+Deprecated
 */
 func (a *WiredNetworkAPIService) GetGridAllClients1(ctx context.Context, omadacId string, siteId string) WiredNetworkAPIGetGridAllClients1Request {
 	return WiredNetworkAPIGetGridAllClients1Request{
@@ -6574,6 +7375,7 @@ func (a *WiredNetworkAPIService) GetGridAllClients1(ctx context.Context, omadacI
 
 // Execute executes the request
 //  @return OperationResponseGridVONetworkClientAllOpenApiVO
+// Deprecated
 func (a *WiredNetworkAPIService) GetGridAllClients1Execute(r WiredNetworkAPIGetGridAllClients1Request) (*OperationResponseGridVONetworkClientAllOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -6594,15 +7396,180 @@ func (a *WiredNetworkAPIService) GetGridAllClients1Execute(r WiredNetworkAPIGetG
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
+
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
 	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	if r.searchKey != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "searchKey", r.searchKey, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
 	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type WiredNetworkAPIGetGridClientsByNetworkRequest struct {
+	ctx context.Context
+	ApiService WiredNetworkAPI
+	omadacId string
+	siteId string
+	page *int32
+	pageSize *int32
+	searchKey *string
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r WiredNetworkAPIGetGridClientsByNetworkRequest) Page(page int32) WiredNetworkAPIGetGridClientsByNetworkRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
+func (r WiredNetworkAPIGetGridClientsByNetworkRequest) PageSize(pageSize int32) WiredNetworkAPIGetGridClientsByNetworkRequest {
+	r.pageSize = &pageSize
+	return r
+}
+
+// Fuzzy query parameters, support field name,mac.
+func (r WiredNetworkAPIGetGridClientsByNetworkRequest) SearchKey(searchKey string) WiredNetworkAPIGetGridClientsByNetworkRequest {
+	r.searchKey = &searchKey
+	return r
+}
+
+func (r WiredNetworkAPIGetGridClientsByNetworkRequest) Execute() (*OperationResponseGridVONetworkClientAllOpenApiVO, *http.Response, error) {
+	return r.ApiService.GetGridClientsByNetworkExecute(r)
+}
+
+/*
+GetGridClientsByNetwork Get client list
+
+Get all clients.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return WiredNetworkAPIGetGridClientsByNetworkRequest
+*/
+func (a *WiredNetworkAPIService) GetGridClientsByNetwork(ctx context.Context, omadacId string, siteId string) WiredNetworkAPIGetGridClientsByNetworkRequest {
+	return WiredNetworkAPIGetGridClientsByNetworkRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseGridVONetworkClientAllOpenApiVO
+func (a *WiredNetworkAPIService) GetGridClientsByNetworkExecute(r WiredNetworkAPIGetGridClientsByNetworkRequest) (*OperationResponseGridVONetworkClientAllOpenApiVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseGridVONetworkClientAllOpenApiVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WiredNetworkAPIService.GetGridClientsByNetwork")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/networks/clients"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.searchKey != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "searchKey", r.searchKey, "form", "")
 	}
@@ -6677,19 +7644,19 @@ func (a *WiredNetworkAPIService) GetGridAllClients1Execute(r WiredNetworkAPIGetG
 type WiredNetworkAPIGetGridLanDnsRequest struct {
 	ctx context.Context
 	ApiService WiredNetworkAPI
-	page *int32
-	pageSize *int32
 	omadacId string
 	siteId string
+	page *int32
+	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r WiredNetworkAPIGetGridLanDnsRequest) Page(page int32) WiredNetworkAPIGetGridLanDnsRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r WiredNetworkAPIGetGridLanDnsRequest) PageSize(pageSize int32) WiredNetworkAPIGetGridLanDnsRequest {
 	r.pageSize = &pageSize
 	return r
@@ -6702,7 +7669,7 @@ func (r WiredNetworkAPIGetGridLanDnsRequest) Execute() (*OperationResponseLanDns
 /*
 GetGridLanDns Get LAN DNS list
 
-Get LAN DNS list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get LAN DNS list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -6740,15 +7707,21 @@ func (a *WiredNetworkAPIService) GetGridLanDnsExecute(r WiredNetworkAPIGetGridLa
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -6820,19 +7793,19 @@ func (a *WiredNetworkAPIService) GetGridLanDnsExecute(r WiredNetworkAPIGetGridLa
 type WiredNetworkAPIGetGridSupportVlanNetworkDevicesBySiteRequest struct {
 	ctx context.Context
 	ApiService WiredNetworkAPI
-	page *int32
-	pageSize *int32
 	omadacId string
 	siteId string
+	page *int32
+	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r WiredNetworkAPIGetGridSupportVlanNetworkDevicesBySiteRequest) Page(page int32) WiredNetworkAPIGetGridSupportVlanNetworkDevicesBySiteRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r WiredNetworkAPIGetGridSupportVlanNetworkDevicesBySiteRequest) PageSize(pageSize int32) WiredNetworkAPIGetGridSupportVlanNetworkDevicesBySiteRequest {
 	r.pageSize = &pageSize
 	return r
@@ -6843,9 +7816,9 @@ func (r WiredNetworkAPIGetGridSupportVlanNetworkDevicesBySiteRequest) Execute() 
 }
 
 /*
-GetGridSupportVlanNetworkDevicesBySite Get devices list that can be dhcp server
+GetGridSupportVlanNetworkDevicesBySite Get devices list that can be DHCP server
 
-Get devices list that can be dhcp server<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get devices list that can be DHCP server<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -6883,15 +7856,21 @@ func (a *WiredNetworkAPIService) GetGridSupportVlanNetworkDevicesBySiteExecute(r
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -6969,13 +7948,13 @@ type WiredNetworkAPIGetGridVirtualWanRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r WiredNetworkAPIGetGridVirtualWanRequest) Page(page int32) WiredNetworkAPIGetGridVirtualWanRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r WiredNetworkAPIGetGridVirtualWanRequest) PageSize(pageSize int32) WiredNetworkAPIGetGridVirtualWanRequest {
 	r.pageSize = &pageSize
 	return r
@@ -6988,7 +7967,7 @@ func (r WiredNetworkAPIGetGridVirtualWanRequest) Execute() (*OperationResponseVi
 /*
 GetGridVirtualWan Query virtual WAN list
 
-Query virtual WAN list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Query virtual WAN list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -7026,15 +8005,21 @@ func (a *WiredNetworkAPIService) GetGridVirtualWanExecute(r WiredNetworkAPIGetGr
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -7106,23 +8091,30 @@ func (a *WiredNetworkAPIService) GetGridVirtualWanExecute(r WiredNetworkAPIGetGr
 type WiredNetworkAPIGetGridVlanNetworkAffectedDevicePortsRequest struct {
 	ctx context.Context
 	ApiService WiredNetworkAPI
-	page *int32
-	pageSize *int32
 	omadacId string
 	siteId string
 	networkId string
 	vlan string
+	page *int32
+	pageSize *int32
+	vlanVersion *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r WiredNetworkAPIGetGridVlanNetworkAffectedDevicePortsRequest) Page(page int32) WiredNetworkAPIGetGridVlanNetworkAffectedDevicePortsRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r WiredNetworkAPIGetGridVlanNetworkAffectedDevicePortsRequest) PageSize(pageSize int32) WiredNetworkAPIGetGridVlanNetworkAffectedDevicePortsRequest {
 	r.pageSize = &pageSize
+	return r
+}
+
+// VLAN Version
+func (r WiredNetworkAPIGetGridVlanNetworkAffectedDevicePortsRequest) VlanVersion(vlanVersion int32) WiredNetworkAPIGetGridVlanNetworkAffectedDevicePortsRequest {
+	r.vlanVersion = &vlanVersion
 	return r
 }
 
@@ -7133,13 +8125,13 @@ func (r WiredNetworkAPIGetGridVlanNetworkAffectedDevicePortsRequest) Execute() (
 /*
 GetGridVlanNetworkAffectedDevicePorts Get the ports of devices that use the network
 
-Get the ports of devices that use the network<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get the ports of devices that use the network<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param networkId Network ID
- @param vlan Vlan ID
+ @param vlan VLAN ID
  @return WiredNetworkAPIGetGridVlanNetworkAffectedDevicePortsRequest
 */
 func (a *WiredNetworkAPIService) GetGridVlanNetworkAffectedDevicePorts(ctx context.Context, omadacId string, siteId string, networkId string, vlan string) WiredNetworkAPIGetGridVlanNetworkAffectedDevicePortsRequest {
@@ -7177,15 +8169,24 @@ func (a *WiredNetworkAPIService) GetGridVlanNetworkAffectedDevicePortsExecute(r 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	if r.vlanVersion != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "vlanVersion", r.vlanVersion, "form", "")
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -7257,20 +8258,20 @@ func (a *WiredNetworkAPIService) GetGridVlanNetworkAffectedDevicePortsExecute(r 
 type WiredNetworkAPIGetGridVlansRequest struct {
 	ctx context.Context
 	ApiService WiredNetworkAPI
-	page *int32
-	pageSize *int32
 	omadacId string
 	siteId string
+	page *int32
+	pageSize *int32
 	searchKey *string
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r WiredNetworkAPIGetGridVlansRequest) Page(page int32) WiredNetworkAPIGetGridVlansRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r WiredNetworkAPIGetGridVlansRequest) PageSize(pageSize int32) WiredNetworkAPIGetGridVlansRequest {
 	r.pageSize = &pageSize
 	return r
@@ -7287,9 +8288,9 @@ func (r WiredNetworkAPIGetGridVlansRequest) Execute() (*OperationResponseGridVOV
 }
 
 /*
-GetGridVlans Get the networks whose purpose is vlan
+GetGridVlans Get the networks whose purpose is VLAN
 
-Get the networks whose purpose is vlan<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get the networks whose purpose is VLAN<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -7327,151 +8328,23 @@ func (a *WiredNetworkAPIService) GetGridVlansExecute(r WiredNetworkAPIGetGridVla
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.searchKey != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "searchKey", r.searchKey, "form", "")
-	}
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type WiredNetworkAPIGetInterfaceLanNetworkRequest struct {
-	ctx context.Context
-	ApiService WiredNetworkAPI
-	omadacId string
-	siteId string
-	type_ *int32
-}
-
-// Interface vlan type. When \&quot;type\&quot; is 0, return \&quot;single\&quot; interface lan network, else return \&quot;single\&quot;/\&quot;multi\&quot; interface lan network
-func (r WiredNetworkAPIGetInterfaceLanNetworkRequest) Type_(type_ int32) WiredNetworkAPIGetInterfaceLanNetworkRequest {
-	r.type_ = &type_
-	return r
-}
-
-func (r WiredNetworkAPIGetInterfaceLanNetworkRequest) Execute() (*OperationResponseResponseDataVOLanNetworkQueryOpenApiVO, *http.Response, error) {
-	return r.ApiService.GetInterfaceLanNetworkExecute(r)
-}
-
-/*
-GetInterfaceLanNetwork Get all \"single\"/\"multi\" interface lan network
-
-Get all "single"/"multi" interface lan network. This interface has been deprecated. Please use the following interface instead: Get all "single"/"multi" interface lan network V2<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param omadacId Omada ID
- @param siteId Site ID
- @return WiredNetworkAPIGetInterfaceLanNetworkRequest
-
-Deprecated
-*/
-func (a *WiredNetworkAPIService) GetInterfaceLanNetwork(ctx context.Context, omadacId string, siteId string) WiredNetworkAPIGetInterfaceLanNetworkRequest {
-	return WiredNetworkAPIGetInterfaceLanNetworkRequest{
-		ApiService: a,
-		ctx: ctx,
-		omadacId: omadacId,
-		siteId: siteId,
-	}
-}
-
-// Execute executes the request
-//  @return OperationResponseResponseDataVOLanNetworkQueryOpenApiVO
-// Deprecated
-func (a *WiredNetworkAPIService) GetInterfaceLanNetworkExecute(r WiredNetworkAPIGetInterfaceLanNetworkRequest) (*OperationResponseResponseDataVOLanNetworkQueryOpenApiVO, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OperationResponseResponseDataVOLanNetworkQueryOpenApiVO
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WiredNetworkAPIService.GetInterfaceLanNetwork")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/lan-networks/interface"
-	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-
-	if r.type_ != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "type", r.type_, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -7562,12 +8435,14 @@ func (r WiredNetworkAPIGetInterfaceLanNetworkV2Request) Execute() (*OperationRes
 /*
 GetInterfaceLanNetworkV2 Get all \"single\"/\"multi\" interface lan network V2
 
-Get all "single"/"multi" interface lan network V2<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Device Config Page View Only<br/>Site Device Manager View Only<br/>Site Tools Manager View Only<br/>Site Insight Manager View Only<br/>Site Clients Manager View Only
+Get all \\\"single\\\"/\\\"multi\\\" interface LAN network V2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Device Config Page View Only<br/>Site Devices Page View Only<br/>Site Network Tools Page View Only<br/>Site Insight Page View Only<br/>Site Clients Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return WiredNetworkAPIGetInterfaceLanNetworkV2Request
+
+Deprecated
 */
 func (a *WiredNetworkAPIService) GetInterfaceLanNetworkV2(ctx context.Context, omadacId string, siteId string) WiredNetworkAPIGetInterfaceLanNetworkV2Request {
 	return WiredNetworkAPIGetInterfaceLanNetworkV2Request{
@@ -7580,6 +8455,7 @@ func (a *WiredNetworkAPIService) GetInterfaceLanNetworkV2(ctx context.Context, o
 
 // Execute executes the request
 //  @return OperationResponseResponseDataVOLanNetworkQueryOpenApiV2VO
+// Deprecated
 func (a *WiredNetworkAPIService) GetInterfaceLanNetworkV2Execute(r WiredNetworkAPIGetInterfaceLanNetworkV2Request) (*OperationResponseResponseDataVOLanNetworkQueryOpenApiV2VO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -7672,6 +8548,148 @@ func (a *WiredNetworkAPIService) GetInterfaceLanNetworkV2Execute(r WiredNetworkA
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type WiredNetworkAPIGetInterfaceLanNetworkV2ByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService WiredNetworkAPI
+	omadacId string
+	siteId string
+	apiVersion *string
+	type_ *int32
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r WiredNetworkAPIGetInterfaceLanNetworkV2ByVersionHeaderRequest) ApiVersion(apiVersion string) WiredNetworkAPIGetInterfaceLanNetworkV2ByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+// Interface vlan type. When \&quot;type\&quot; is 0, return \&quot;single\&quot; interface lan network, else return \&quot;single\&quot;/\&quot;multi\&quot; interface lan network
+func (r WiredNetworkAPIGetInterfaceLanNetworkV2ByVersionHeaderRequest) Type_(type_ int32) WiredNetworkAPIGetInterfaceLanNetworkV2ByVersionHeaderRequest {
+	r.type_ = &type_
+	return r
+}
+
+func (r WiredNetworkAPIGetInterfaceLanNetworkV2ByVersionHeaderRequest) Execute() (*OperationResponseResponseDataVOLanNetworkQueryOpenApiVO, *http.Response, error) {
+	return r.ApiService.GetInterfaceLanNetworkV2ByVersionHeaderExecute(r)
+}
+
+/*
+GetInterfaceLanNetworkV2ByVersionHeader Get all \"single\"/\"multi\" interface lan network V2
+
+<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return WiredNetworkAPIGetInterfaceLanNetworkV2ByVersionHeaderRequest
+*/
+func (a *WiredNetworkAPIService) GetInterfaceLanNetworkV2ByVersionHeader(ctx context.Context, omadacId string, siteId string) WiredNetworkAPIGetInterfaceLanNetworkV2ByVersionHeaderRequest {
+	return WiredNetworkAPIGetInterfaceLanNetworkV2ByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseResponseDataVOLanNetworkQueryOpenApiVO
+func (a *WiredNetworkAPIService) GetInterfaceLanNetworkV2ByVersionHeaderExecute(r WiredNetworkAPIGetInterfaceLanNetworkV2ByVersionHeaderRequest) (*OperationResponseResponseDataVOLanNetworkQueryOpenApiVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseResponseDataVOLanNetworkQueryOpenApiVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WiredNetworkAPIService.GetInterfaceLanNetworkV2ByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/lan-networks/interface"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+
+	if r.type_ != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "type", r.type_, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type WiredNetworkAPIGetInternetRequest struct {
 	ctx context.Context
 	ApiService WiredNetworkAPI
@@ -7686,7 +8704,7 @@ func (r WiredNetworkAPIGetInternetRequest) Execute() (*OperationResponseInternet
 /*
 GetInternet Get internet info
 
-Get internet info.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get internet info.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -7807,7 +8825,7 @@ func (r WiredNetworkAPIGetInternetBasicPortInfo1Request) Execute() (*OperationRe
 /*
 GetInternetBasicPortInfo1 Get internet basic info
 
-Get internet basic info. All port and port-related configuration will take effect only the The parameter [preConfiguration] is true.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get internet basic info. All port and port-related configuration will take effect only the The parameter [preConfiguration] is true.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -7928,7 +8946,7 @@ func (r WiredNetworkAPIGetInternetLoadBalance1Request) Execute() (*OperationResp
 /*
 GetInternetLoadBalance1 Get internet load balance config
 
-Get internet load balance config.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get internet load balance config.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -8048,14 +9066,14 @@ func (r WiredNetworkAPIGetIpptInternetRequest) Execute() (*OperationResponseInte
 }
 
 /*
-GetIpptInternet Get internet info by mac
+GetIpptInternet Get internet info by MAC
 
-Get internet info by mac<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only
+Get internet info by mac<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param gatewayMac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
  @return WiredNetworkAPIGetIpptInternetRequest
 */
 func (a *WiredNetworkAPIService) GetIpptInternet(ctx context.Context, omadacId string, siteId string, gatewayMac string) WiredNetworkAPIGetIpptInternetRequest {
@@ -8173,14 +9191,14 @@ func (r WiredNetworkAPIGetIspScanResultRequest) Execute() (*OperationResponseIsp
 }
 
 /*
-GetIspScanResult Get Isp scan result
+GetIspScanResult Get ISP scan result
 
-Get result of Isp scan<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get result of Isp scan<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param portUuid Port Uuid to be scanned
+ @param portUuid The ID of the port.
  @return WiredNetworkAPIGetIspScanResultRequest
 */
 func (a *WiredNetworkAPIService) GetIspScanResult(ctx context.Context, omadacId string, siteId string, portUuid string) WiredNetworkAPIGetIspScanResultRequest {
@@ -8300,7 +9318,7 @@ func (r WiredNetworkAPIGetLanNetworkRequest) Execute() (*OperationResponseLanNet
 /*
 GetLanNetwork Get LAN network
 
-Get LAN network.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get LAN network.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -8410,45 +9428,45 @@ func (a *WiredNetworkAPIService) GetLanNetworkExecute(r WiredNetworkAPIGetLanNet
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type WiredNetworkAPIGetLanNetworkListRequest struct {
+type WiredNetworkAPIGetLanNetworkListV2Request struct {
 	ctx context.Context
 	ApiService WiredNetworkAPI
-	page *int32
-	pageSize *int32
 	omadacId string
 	siteId string
+	page *int32
+	pageSize *int32
 }
 
-// Start page number. Start from 1.
-func (r WiredNetworkAPIGetLanNetworkListRequest) Page(page int32) WiredNetworkAPIGetLanNetworkListRequest {
+// Start page number. Start from 1. Defaults to 1.
+func (r WiredNetworkAPIGetLanNetworkListV2Request) Page(page int32) WiredNetworkAPIGetLanNetworkListV2Request {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
-func (r WiredNetworkAPIGetLanNetworkListRequest) PageSize(pageSize int32) WiredNetworkAPIGetLanNetworkListRequest {
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
+func (r WiredNetworkAPIGetLanNetworkListV2Request) PageSize(pageSize int32) WiredNetworkAPIGetLanNetworkListV2Request {
 	r.pageSize = &pageSize
 	return r
 }
 
-func (r WiredNetworkAPIGetLanNetworkListRequest) Execute() (*OperationResponseLanNetworkOpenApiGridVOLanNetworkQueryOpenApiVO, *http.Response, error) {
-	return r.ApiService.GetLanNetworkListExecute(r)
+func (r WiredNetworkAPIGetLanNetworkListV2Request) Execute() (*OperationResponseLanNetworkOpenApiV2GridVOLanNetworkQueryOpenApiV2VO, *http.Response, error) {
+	return r.ApiService.GetLanNetworkListV2Execute(r)
 }
 
 /*
-GetLanNetworkList Get LAN network list
+GetLanNetworkListV2 Get LAN network list
 
-Get LAN network list.(Pagination). This interface has been deprecated. Please use the following interface instead: Get LAN network list V3<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get LAN network list.(Pagination)<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @return WiredNetworkAPIGetLanNetworkListRequest
+ @return WiredNetworkAPIGetLanNetworkListV2Request
 
 Deprecated
 */
-func (a *WiredNetworkAPIService) GetLanNetworkList(ctx context.Context, omadacId string, siteId string) WiredNetworkAPIGetLanNetworkListRequest {
-	return WiredNetworkAPIGetLanNetworkListRequest{
+func (a *WiredNetworkAPIService) GetLanNetworkListV2(ctx context.Context, omadacId string, siteId string) WiredNetworkAPIGetLanNetworkListV2Request {
+	return WiredNetworkAPIGetLanNetworkListV2Request{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -8457,37 +9475,43 @@ func (a *WiredNetworkAPIService) GetLanNetworkList(ctx context.Context, omadacId
 }
 
 // Execute executes the request
-//  @return OperationResponseLanNetworkOpenApiGridVOLanNetworkQueryOpenApiVO
+//  @return OperationResponseLanNetworkOpenApiV2GridVOLanNetworkQueryOpenApiV2VO
 // Deprecated
-func (a *WiredNetworkAPIService) GetLanNetworkListExecute(r WiredNetworkAPIGetLanNetworkListRequest) (*OperationResponseLanNetworkOpenApiGridVOLanNetworkQueryOpenApiVO, *http.Response, error) {
+func (a *WiredNetworkAPIService) GetLanNetworkListV2Execute(r WiredNetworkAPIGetLanNetworkListV2Request) (*OperationResponseLanNetworkOpenApiV2GridVOLanNetworkQueryOpenApiV2VO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponseLanNetworkOpenApiGridVOLanNetworkQueryOpenApiVO
+		localVarReturnValue  *OperationResponseLanNetworkOpenApiV2GridVOLanNetworkQueryOpenApiV2VO
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WiredNetworkAPIService.GetLanNetworkList")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WiredNetworkAPIService.GetLanNetworkListV2")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/lan-networks"
+	localVarPath := localBasePath + "/openapi/v2/{omadacId}/sites/{siteId}/lan-networks"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -8556,43 +9580,50 @@ func (a *WiredNetworkAPIService) GetLanNetworkListExecute(r WiredNetworkAPIGetLa
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type WiredNetworkAPIGetLanNetworkListV2Request struct {
+type WiredNetworkAPIGetLanNetworkListV2ByVersionHeaderRequest struct {
 	ctx context.Context
 	ApiService WiredNetworkAPI
-	page *int32
-	pageSize *int32
 	omadacId string
 	siteId string
+	apiVersion *string
+	page *int32
+	pageSize *int32
 }
 
-// Start page number. Start from 1.
-func (r WiredNetworkAPIGetLanNetworkListV2Request) Page(page int32) WiredNetworkAPIGetLanNetworkListV2Request {
+// API version. Must be set to v2 for this endpoint.
+func (r WiredNetworkAPIGetLanNetworkListV2ByVersionHeaderRequest) ApiVersion(apiVersion string) WiredNetworkAPIGetLanNetworkListV2ByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r WiredNetworkAPIGetLanNetworkListV2ByVersionHeaderRequest) Page(page int32) WiredNetworkAPIGetLanNetworkListV2ByVersionHeaderRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
-func (r WiredNetworkAPIGetLanNetworkListV2Request) PageSize(pageSize int32) WiredNetworkAPIGetLanNetworkListV2Request {
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
+func (r WiredNetworkAPIGetLanNetworkListV2ByVersionHeaderRequest) PageSize(pageSize int32) WiredNetworkAPIGetLanNetworkListV2ByVersionHeaderRequest {
 	r.pageSize = &pageSize
 	return r
 }
 
-func (r WiredNetworkAPIGetLanNetworkListV2Request) Execute() (*OperationResponseLanNetworkOpenApiV2GridVOLanNetworkQueryOpenApiV2VO, *http.Response, error) {
-	return r.ApiService.GetLanNetworkListV2Execute(r)
+func (r WiredNetworkAPIGetLanNetworkListV2ByVersionHeaderRequest) Execute() (*OperationResponseLanNetworkOpenApiGridVOLanNetworkQueryOpenApiVO, *http.Response, error) {
+	return r.ApiService.GetLanNetworkListV2ByVersionHeaderExecute(r)
 }
 
 /*
-GetLanNetworkListV2 Get LAN network list
+GetLanNetworkListV2ByVersionHeader Get LAN network list V2
 
-Get LAN network list.(Pagination)<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @return WiredNetworkAPIGetLanNetworkListV2Request
+ @return WiredNetworkAPIGetLanNetworkListV2ByVersionHeaderRequest
 */
-func (a *WiredNetworkAPIService) GetLanNetworkListV2(ctx context.Context, omadacId string, siteId string) WiredNetworkAPIGetLanNetworkListV2Request {
-	return WiredNetworkAPIGetLanNetworkListV2Request{
+func (a *WiredNetworkAPIService) GetLanNetworkListV2ByVersionHeader(ctx context.Context, omadacId string, siteId string) WiredNetworkAPIGetLanNetworkListV2ByVersionHeaderRequest {
+	return WiredNetworkAPIGetLanNetworkListV2ByVersionHeaderRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -8601,36 +9632,45 @@ func (a *WiredNetworkAPIService) GetLanNetworkListV2(ctx context.Context, omadac
 }
 
 // Execute executes the request
-//  @return OperationResponseLanNetworkOpenApiV2GridVOLanNetworkQueryOpenApiV2VO
-func (a *WiredNetworkAPIService) GetLanNetworkListV2Execute(r WiredNetworkAPIGetLanNetworkListV2Request) (*OperationResponseLanNetworkOpenApiV2GridVOLanNetworkQueryOpenApiV2VO, *http.Response, error) {
+//  @return OperationResponseLanNetworkOpenApiGridVOLanNetworkQueryOpenApiVO
+func (a *WiredNetworkAPIService) GetLanNetworkListV2ByVersionHeaderExecute(r WiredNetworkAPIGetLanNetworkListV2ByVersionHeaderRequest) (*OperationResponseLanNetworkOpenApiGridVOLanNetworkQueryOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponseLanNetworkOpenApiV2GridVOLanNetworkQueryOpenApiV2VO
+		localVarReturnValue  *OperationResponseLanNetworkOpenApiGridVOLanNetworkQueryOpenApiVO
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WiredNetworkAPIService.GetLanNetworkListV2")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WiredNetworkAPIService.GetLanNetworkListV2ByVersionHeader")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v2/{omadacId}/sites/{siteId}/lan-networks"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/lan-networks"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
 	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -8648,6 +9688,7 @@ func (a *WiredNetworkAPIService) GetLanNetworkListV2Execute(r WiredNetworkAPIGet
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -8702,19 +9743,19 @@ func (a *WiredNetworkAPIService) GetLanNetworkListV2Execute(r WiredNetworkAPIGet
 type WiredNetworkAPIGetLanNetworkListV3Request struct {
 	ctx context.Context
 	ApiService WiredNetworkAPI
-	page *int32
-	pageSize *int32
 	omadacId string
 	siteId string
+	page *int32
+	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r WiredNetworkAPIGetLanNetworkListV3Request) Page(page int32) WiredNetworkAPIGetLanNetworkListV3Request {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r WiredNetworkAPIGetLanNetworkListV3Request) PageSize(pageSize int32) WiredNetworkAPIGetLanNetworkListV3Request {
 	r.pageSize = &pageSize
 	return r
@@ -8727,12 +9768,14 @@ func (r WiredNetworkAPIGetLanNetworkListV3Request) Execute() (*OperationResponse
 /*
 GetLanNetworkListV3 Get LAN network list V3
 
-Get LAN network list V3.(Pagination)<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get LAN network list.(Pagination).<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return WiredNetworkAPIGetLanNetworkListV3Request
+
+Deprecated
 */
 func (a *WiredNetworkAPIService) GetLanNetworkListV3(ctx context.Context, omadacId string, siteId string) WiredNetworkAPIGetLanNetworkListV3Request {
 	return WiredNetworkAPIGetLanNetworkListV3Request{
@@ -8745,6 +9788,7 @@ func (a *WiredNetworkAPIService) GetLanNetworkListV3(ctx context.Context, omadac
 
 // Execute executes the request
 //  @return OperationResponseLanNetworkOpenApiV3GridVOLanNetworkQueryOpenApiV3VO
+// Deprecated
 func (a *WiredNetworkAPIService) GetLanNetworkListV3Execute(r WiredNetworkAPIGetLanNetworkListV3Request) (*OperationResponseLanNetworkOpenApiV3GridVOLanNetworkQueryOpenApiV3VO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -8765,158 +9809,21 @@ func (a *WiredNetworkAPIService) GetLanNetworkListV3Execute(r WiredNetworkAPIGet
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
+
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
 	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
 	}
-
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type WiredNetworkAPIGetLanProfileListRequest struct {
-	ctx context.Context
-	ApiService WiredNetworkAPI
-	page *int32
-	pageSize *int32
-	omadacId string
-	siteId string
-}
-
-// Start page number. Start from 1.
-func (r WiredNetworkAPIGetLanProfileListRequest) Page(page int32) WiredNetworkAPIGetLanProfileListRequest {
-	r.page = &page
-	return r
-}
-
-// Number of entries per page. It should be within the range of 1–1000.
-func (r WiredNetworkAPIGetLanProfileListRequest) PageSize(pageSize int32) WiredNetworkAPIGetLanProfileListRequest {
-	r.pageSize = &pageSize
-	return r
-}
-
-func (r WiredNetworkAPIGetLanProfileListRequest) Execute() (*OperationResponseGridVOLanProfileOpenApiVO, *http.Response, error) {
-	return r.ApiService.GetLanProfileListExecute(r)
-}
-
-/*
-GetLanProfileList Get LAN profile list
-
-Get LAN profile list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param omadacId Omada ID
- @param siteId Site ID
- @return WiredNetworkAPIGetLanProfileListRequest
-*/
-func (a *WiredNetworkAPIService) GetLanProfileList(ctx context.Context, omadacId string, siteId string) WiredNetworkAPIGetLanProfileListRequest {
-	return WiredNetworkAPIGetLanProfileListRequest{
-		ApiService: a,
-		ctx: ctx,
-		omadacId: omadacId,
-		siteId: siteId,
-	}
-}
-
-// Execute executes the request
-//  @return OperationResponseGridVOLanProfileOpenApiVO
-func (a *WiredNetworkAPIService) GetLanProfileListExecute(r WiredNetworkAPIGetLanProfileListRequest) (*OperationResponseGridVOLanProfileOpenApiVO, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OperationResponseGridVOLanProfileOpenApiVO
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WiredNetworkAPIService.GetLanProfileList")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/lan-profiles"
-	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
-
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -8992,14 +9899,14 @@ type WiredNetworkAPIGetLoadBalanceWeightStatusRequest struct {
 	siteId string
 }
 
-func (r WiredNetworkAPIGetLoadBalanceWeightStatusRequest) Execute() (*OperationResponse, *http.Response, error) {
+func (r WiredNetworkAPIGetLoadBalanceWeightStatusRequest) Execute() (*OperationResponseLoadBalanceWeightStatus, *http.Response, error) {
 	return r.ApiService.GetLoadBalanceWeightStatusExecute(r)
 }
 
 /*
-GetLoadBalanceWeightStatus Check Wan Loadbalance status
+GetLoadBalanceWeightStatus Check WAN Loadbalance status
 
-Check Wan Loadbalance weight modified or not<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Check WAN Loadbalance weight modified or not<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -9016,13 +9923,13 @@ func (a *WiredNetworkAPIService) GetLoadBalanceWeightStatus(ctx context.Context,
 }
 
 // Execute executes the request
-//  @return OperationResponse
-func (a *WiredNetworkAPIService) GetLoadBalanceWeightStatusExecute(r WiredNetworkAPIGetLoadBalanceWeightStatusRequest) (*OperationResponse, *http.Response, error) {
+//  @return OperationResponseLoadBalanceWeightStatus
+func (a *WiredNetworkAPIService) GetLoadBalanceWeightStatusExecute(r WiredNetworkAPIGetLoadBalanceWeightStatusRequest) (*OperationResponseLoadBalanceWeightStatus, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponse
+		localVarReturnValue  *OperationResponseLoadBalanceWeightStatus
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WiredNetworkAPIService.GetLoadBalanceWeightStatus")
@@ -9120,7 +10027,7 @@ func (r WiredNetworkAPIGetLocationAndIspInfoRequest) Execute() (*OperationRespon
 /*
 GetLocationAndIspInfo Get location and ISP info
 
-Get index and name of location and ISP in usb wan port configuration.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get index and name of location and ISP in usb WAN port configuration.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -9239,9 +10146,9 @@ func (r WiredNetworkAPIGetLteWanPortsConfigRequest) Execute() (*OperationRespons
 }
 
 /*
-GetLteWanPortsConfig Get internet lte wan ports config
+GetLteWanPortsConfig Get internet LTE WAN ports config
 
-Get internet lte wan  ports config.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get internet lte WAN  ports config.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -9362,7 +10269,7 @@ func (r WiredNetworkAPIGetNetworksWithServersForReservationRequest) Execute() (*
 /*
 GetNetworksWithServersForReservation Get all networks that can reserve IP addresses and their corresponding servers
 
-Get all networks that can reserve IP addresses and their corresponding servers.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get all networks that can reserve IP addresses and their corresponding servers.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -9474,11 +10381,11 @@ type WiredNetworkAPIGetOswForGivenLanNetworkIdsRequest struct {
 	ApiService WiredNetworkAPI
 	omadacId string
 	siteId string
-	queryOswDateByNetworkVO *QueryOswDateByNetworkVO
+	queryOswDateByNetworkOpenApiVO *QueryOswDateByNetworkOpenApiVO
 }
 
-func (r WiredNetworkAPIGetOswForGivenLanNetworkIdsRequest) QueryOswDateByNetworkVO(queryOswDateByNetworkVO QueryOswDateByNetworkVO) WiredNetworkAPIGetOswForGivenLanNetworkIdsRequest {
-	r.queryOswDateByNetworkVO = &queryOswDateByNetworkVO
+func (r WiredNetworkAPIGetOswForGivenLanNetworkIdsRequest) QueryOswDateByNetworkOpenApiVO(queryOswDateByNetworkOpenApiVO QueryOswDateByNetworkOpenApiVO) WiredNetworkAPIGetOswForGivenLanNetworkIdsRequest {
+	r.queryOswDateByNetworkOpenApiVO = &queryOswDateByNetworkOpenApiVO
 	return r
 }
 
@@ -9487,9 +10394,9 @@ func (r WiredNetworkAPIGetOswForGivenLanNetworkIdsRequest) Execute() (*Operation
 }
 
 /*
-GetOswForGivenLanNetworkIds Get LAN network list
+GetOswForGivenLanNetworkIds Query LAN network list
 
-Get LAN network list.(Pagination)<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get LAN network list.(Pagination)<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -9527,8 +10434,8 @@ func (a *WiredNetworkAPIService) GetOswForGivenLanNetworkIdsExecute(r WiredNetwo
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.queryOswDateByNetworkVO == nil {
-		return localVarReturnValue, nil, reportError("queryOswDateByNetworkVO is required and must be specified")
+	if r.queryOswDateByNetworkOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("queryOswDateByNetworkOpenApiVO is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -9549,7 +10456,7 @@ func (a *WiredNetworkAPIService) GetOswForGivenLanNetworkIdsExecute(r WiredNetwo
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.queryOswDateByNetworkVO
+	localVarPostBody = r.queryOswDateByNetworkOpenApiVO
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -9604,19 +10511,19 @@ func (a *WiredNetworkAPIService) GetOswForGivenLanNetworkIdsExecute(r WiredNetwo
 type WiredNetworkAPIGetOswLanProfileListRequest struct {
 	ctx context.Context
 	ApiService WiredNetworkAPI
-	page *int32
-	pageSize *int32
 	omadacId string
 	siteId string
+	page *int32
+	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r WiredNetworkAPIGetOswLanProfileListRequest) Page(page int32) WiredNetworkAPIGetOswLanProfileListRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r WiredNetworkAPIGetOswLanProfileListRequest) PageSize(pageSize int32) WiredNetworkAPIGetOswLanProfileListRequest {
 	r.pageSize = &pageSize
 	return r
@@ -9629,12 +10536,14 @@ func (r WiredNetworkAPIGetOswLanProfileListRequest) Execute() (*OperationRespons
 /*
 GetOswLanProfileList Get switch profile list
 
-Get switch profile list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+Get switch profile list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return WiredNetworkAPIGetOswLanProfileListRequest
+
+Deprecated
 */
 func (a *WiredNetworkAPIService) GetOswLanProfileList(ctx context.Context, omadacId string, siteId string) WiredNetworkAPIGetOswLanProfileListRequest {
 	return WiredNetworkAPIGetOswLanProfileListRequest{
@@ -9647,6 +10556,7 @@ func (a *WiredNetworkAPIService) GetOswLanProfileList(ctx context.Context, omada
 
 // Execute executes the request
 //  @return OperationResponseGridVOLanProfileInfoOpenApiVO
+// Deprecated
 func (a *WiredNetworkAPIService) GetOswLanProfileListExecute(r WiredNetworkAPIGetOswLanProfileListRequest) (*OperationResponseGridVOLanProfileInfoOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -9667,15 +10577,21 @@ func (a *WiredNetworkAPIService) GetOswLanProfileListExecute(r WiredNetworkAPIGe
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -9744,35 +10660,195 @@ func (a *WiredNetworkAPIService) GetOswLanProfileListExecute(r WiredNetworkAPIGe
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type WiredNetworkAPIGetOswLanProfileListByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService WiredNetworkAPI
+	omadacId string
+	siteId string
+	apiVersion *string
+	page *int32
+	pageSize *int32
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r WiredNetworkAPIGetOswLanProfileListByVersionHeaderRequest) ApiVersion(apiVersion string) WiredNetworkAPIGetOswLanProfileListByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r WiredNetworkAPIGetOswLanProfileListByVersionHeaderRequest) Page(page int32) WiredNetworkAPIGetOswLanProfileListByVersionHeaderRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
+func (r WiredNetworkAPIGetOswLanProfileListByVersionHeaderRequest) PageSize(pageSize int32) WiredNetworkAPIGetOswLanProfileListByVersionHeaderRequest {
+	r.pageSize = &pageSize
+	return r
+}
+
+func (r WiredNetworkAPIGetOswLanProfileListByVersionHeaderRequest) Execute() (*OperationResponseGridVOLanProfileOpenApiVO, *http.Response, error) {
+	return r.ApiService.GetOswLanProfileListByVersionHeaderExecute(r)
+}
+
+/*
+GetOswLanProfileListByVersionHeader Get switch profile list V2
+
+<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return WiredNetworkAPIGetOswLanProfileListByVersionHeaderRequest
+*/
+func (a *WiredNetworkAPIService) GetOswLanProfileListByVersionHeader(ctx context.Context, omadacId string, siteId string) WiredNetworkAPIGetOswLanProfileListByVersionHeaderRequest {
+	return WiredNetworkAPIGetOswLanProfileListByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseGridVOLanProfileOpenApiVO
+func (a *WiredNetworkAPIService) GetOswLanProfileListByVersionHeaderExecute(r WiredNetworkAPIGetOswLanProfileListByVersionHeaderRequest) (*OperationResponseGridVOLanProfileOpenApiVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseGridVOLanProfileOpenApiVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WiredNetworkAPIService.GetOswLanProfileListByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/lan-profiles"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type WiredNetworkAPIGetOswPortLanNetInfoRequest struct {
 	ctx context.Context
 	ApiService WiredNetworkAPI
-	page *int32
-	pageSize *int32
 	omadacId string
 	siteId string
+	page *int32
+	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r WiredNetworkAPIGetOswPortLanNetInfoRequest) Page(page int32) WiredNetworkAPIGetOswPortLanNetInfoRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r WiredNetworkAPIGetOswPortLanNetInfoRequest) PageSize(pageSize int32) WiredNetworkAPIGetOswPortLanNetInfoRequest {
 	r.pageSize = &pageSize
 	return r
 }
 
-func (r WiredNetworkAPIGetOswPortLanNetInfoRequest) Execute() (*GridVOOswProfileOpenApiVO, *http.Response, error) {
+func (r WiredNetworkAPIGetOswPortLanNetInfoRequest) Execute() (*OperationResponseGridVOOswProfileOpenApiVO, *http.Response, error) {
 	return r.ApiService.GetOswPortLanNetInfoExecute(r)
 }
 
 /*
 GetOswPortLanNetInfo Get switch port profile info
 
-Get switch port profile info.(Pagination)<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only
+Get switch port profile info.(Pagination)<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -9789,13 +10865,13 @@ func (a *WiredNetworkAPIService) GetOswPortLanNetInfo(ctx context.Context, omada
 }
 
 // Execute executes the request
-//  @return GridVOOswProfileOpenApiVO
-func (a *WiredNetworkAPIService) GetOswPortLanNetInfoExecute(r WiredNetworkAPIGetOswPortLanNetInfoRequest) (*GridVOOswProfileOpenApiVO, *http.Response, error) {
+//  @return OperationResponseGridVOOswProfileOpenApiVO
+func (a *WiredNetworkAPIService) GetOswPortLanNetInfoExecute(r WiredNetworkAPIGetOswPortLanNetInfoRequest) (*OperationResponseGridVOOswProfileOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *GridVOOswProfileOpenApiVO
+		localVarReturnValue  *OperationResponseGridVOOswProfileOpenApiVO
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WiredNetworkAPIService.GetOswPortLanNetInfo")
@@ -9810,15 +10886,21 @@ func (a *WiredNetworkAPIService) GetOswPortLanNetInfoExecute(r WiredNetworkAPIGe
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -9905,9 +10987,9 @@ func (r WiredNetworkAPIGetSelectDevicePortsInfoRequest) Execute() (*OperationRes
 }
 
 /*
-GetSelectDevicePortsInfo Get the port information of the selected devices when creating network
+GetSelectDevicePortsInfo Query the port information of the selected devices when creating network
 
-Get the port information of the selected devices when creating network<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get the port information of the selected devices when creating network<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -10038,9 +11120,9 @@ func (r WiredNetworkAPIGetSelectDevicePortsInfoWhenModifyRequest) Execute() (*Op
 }
 
 /*
-GetSelectDevicePortsInfoWhenModify Get the port information of the selected devices when modifying the network
+GetSelectDevicePortsInfoWhenModify Query the port information of the selected devices when modifying the network
 
-Get the port information of the selected devices when modifying the network.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get the port information of the selected devices when modifying the network.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -10173,9 +11255,9 @@ func (r WiredNetworkAPIGetSelectStackPortsInfoRequest) Execute() (*OperationResp
 }
 
 /*
-GetSelectStackPortsInfo Get the port information of the selected stacks when creating network
+GetSelectStackPortsInfo Query the port information of the selected stacks when creating network
 
-Get the port information of the selected stacks when creating network<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get the port information of the selected stacks when creating network<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -10306,9 +11388,9 @@ func (r WiredNetworkAPIGetSelectStackPortsInfoWhenModifyRequest) Execute() (*Ope
 }
 
 /*
-GetSelectStackPortsInfoWhenModify Get the port information of the selected stacks when modifying the network
+GetSelectStackPortsInfoWhenModify Query the port information of the selected stacks when modifying the network
 
-Get the port information of the selected stacks when modifying the network.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get the port information of the selected stacks when modifying the network.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -10439,7 +11521,7 @@ func (r WiredNetworkAPIGetSimCardBandScanResultRequest) Execute() (*OperationRes
 /*
 GetSimCardBandScanResult Obtain the bandScan result of the corresponding SIM card
 
-Obtain the bandScan result of the corresponding SIM card.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33438  -  No band scan cache.<br/>-35413  -  The device does not support this SIM card.
+Obtain the bandScan result of the corresponding SIM card.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33438  -  No band scan cache.<br/>-35413  -  The device does not support this SIM card.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -10568,7 +11650,7 @@ func (r WiredNetworkAPIGetSimCardIspScanResultRequest) Execute() (*OperationResp
 /*
 GetSimCardIspScanResult Obtain the ispScan result of the corresponding SIM card
 
-Obtain the ispScan result of the corresponding SIM card.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33440  -  No ISP scan cache.<br/>-35413  -  The device does not support this SIM card.
+Obtain the ispScan result of the corresponding SIM card.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33440  -  No ISP scan cache.<br/>-35413  -  The device does not support this SIM card.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -10681,6 +11763,127 @@ func (a *WiredNetworkAPIService) GetSimCardIspScanResultExecute(r WiredNetworkAP
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type WiredNetworkAPIGetSpeedTestSettingRequest struct {
+	ctx context.Context
+	ApiService WiredNetworkAPI
+	omadacId string
+	siteId string
+}
+
+func (r WiredNetworkAPIGetSpeedTestSettingRequest) Execute() (*OperationResponseSpeedTestV2SettingVO, *http.Response, error) {
+	return r.ApiService.GetSpeedTestSettingExecute(r)
+}
+
+/*
+GetSpeedTestSetting Get SpeedTest setting
+
+Get SpeedTest Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return WiredNetworkAPIGetSpeedTestSettingRequest
+*/
+func (a *WiredNetworkAPIService) GetSpeedTestSetting(ctx context.Context, omadacId string, siteId string) WiredNetworkAPIGetSpeedTestSettingRequest {
+	return WiredNetworkAPIGetSpeedTestSettingRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseSpeedTestV2SettingVO
+func (a *WiredNetworkAPIService) GetSpeedTestSettingExecute(r WiredNetworkAPIGetSpeedTestSettingRequest) (*OperationResponseSpeedTestV2SettingVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseSpeedTestV2SettingVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WiredNetworkAPIService.GetSpeedTestSetting")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/setting/speed-test"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type WiredNetworkAPIGetSpeedTestV2SettingRequest struct {
 	ctx context.Context
 	ApiService WiredNetworkAPI
@@ -10695,12 +11898,14 @@ func (r WiredNetworkAPIGetSpeedTestV2SettingRequest) Execute() (*OperationRespon
 /*
 GetSpeedTestV2Setting Get SpeedTest Setting
 
-Get SpeedTest Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get SpeedTest Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return WiredNetworkAPIGetSpeedTestV2SettingRequest
+
+Deprecated
 */
 func (a *WiredNetworkAPIService) GetSpeedTestV2Setting(ctx context.Context, omadacId string, siteId string) WiredNetworkAPIGetSpeedTestV2SettingRequest {
 	return WiredNetworkAPIGetSpeedTestV2SettingRequest{
@@ -10713,6 +11918,7 @@ func (a *WiredNetworkAPIService) GetSpeedTestV2Setting(ctx context.Context, omad
 
 // Execute executes the request
 //  @return OperationResponseSpeedTestV2SettingVO
+// Deprecated
 func (a *WiredNetworkAPIService) GetSpeedTestV2SettingExecute(r WiredNetworkAPIGetSpeedTestV2SettingRequest) (*OperationResponseSpeedTestV2SettingVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -10816,7 +12022,7 @@ func (r WiredNetworkAPIGetSupportInfoRequest) Execute() (*OperationResponseSuppo
 /*
 GetSupportInfo Get supported gateway model list for pre-configuration
 
-Get ID and name of supported gateway models for pre-configuration.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get ID and name of supported gateway models for pre-configuration.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -10926,20 +12132,20 @@ func (a *WiredNetworkAPIService) GetSupportInfoExecute(r WiredNetworkAPIGetSuppo
 type WiredNetworkAPIGetUseLanProfileESRequest struct {
 	ctx context.Context
 	ApiService WiredNetworkAPI
-	page *int32
-	pageSize *int32
 	omadacId string
 	siteId string
 	profileId string
+	page *int32
+	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r WiredNetworkAPIGetUseLanProfileESRequest) Page(page int32) WiredNetworkAPIGetUseLanProfileESRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r WiredNetworkAPIGetUseLanProfileESRequest) PageSize(pageSize int32) WiredNetworkAPIGetUseLanProfileESRequest {
 	r.pageSize = &pageSize
 	return r
@@ -10950,9 +12156,9 @@ func (r WiredNetworkAPIGetUseLanProfileESRequest) Execute() (*OperationResponseG
 }
 
 /*
-GetUseLanProfileES Query Agile Series switches that used the profile
+GetUseLanProfileES Query Agile series switches that used the profile
 
-Query Agile Series switches that used the profile.(Pagination)<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33507  -  This profile does not exist.<br/>-33558  -  The profile does not support the Agile Series Switch.
+Query Agile Series switches that used the profile.(Pagination)<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33507  -  This Profile does not exist.<br/>-33558  -  The profile does not support the Agile Series Switch.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -10993,15 +12199,21 @@ func (a *WiredNetworkAPIService) GetUseLanProfileESExecute(r WiredNetworkAPIGetU
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -11090,7 +12302,7 @@ func (r WiredNetworkAPIGetUseNativeNetworkOswRequest) Execute() (*OperationRespo
 /*
 GetUseNativeNetworkOsw Query switches that used the Native Network's profile
 
-Query switches that used the Native Network's profile.(Pagination). This interface has been deprecated. Please use the following interface instead: Query switches that used the Native Network's profile V2<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33503  -  This network does not exist.
+Query switches that used the Native Network's profile.(Pagination).<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33503  -  This network does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -11225,7 +12437,7 @@ func (r WiredNetworkAPIGetUseNativeNetworkOswV2Request) Execute() (*OperationRes
 /*
 GetUseNativeNetworkOswV2 Query switches that used the Native Network's profile V2
 
-Query switches that used the Native Network's profile V2.(Pagination)<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33503  -  This network does not exist.
+Query switches that used the Native Network's profile V2.(Pagination)<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33503  -  This network does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -11337,6 +12549,131 @@ func (a *WiredNetworkAPIService) GetUseNativeNetworkOswV2Execute(r WiredNetworkA
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type WiredNetworkAPIGetVlanInterfaceInfoRequest struct {
+	ctx context.Context
+	ApiService WiredNetworkAPI
+	omadacId string
+	siteId string
+	networkId string
+}
+
+func (r WiredNetworkAPIGetVlanInterfaceInfoRequest) Execute() (*OperationResponseListOswVlanInterfaceInfoVO, *http.Response, error) {
+	return r.ApiService.GetVlanInterfaceInfoExecute(r)
+}
+
+/*
+GetVlanInterfaceInfo Get VLAN interface info
+
+Get VLAN interface info<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param networkId Network ID
+ @return WiredNetworkAPIGetVlanInterfaceInfoRequest
+*/
+func (a *WiredNetworkAPIService) GetVlanInterfaceInfo(ctx context.Context, omadacId string, siteId string, networkId string) WiredNetworkAPIGetVlanInterfaceInfoRequest {
+	return WiredNetworkAPIGetVlanInterfaceInfoRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		networkId: networkId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseListOswVlanInterfaceInfoVO
+func (a *WiredNetworkAPIService) GetVlanInterfaceInfoExecute(r WiredNetworkAPIGetVlanInterfaceInfoRequest) (*OperationResponseListOswVlanInterfaceInfoVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseListOswVlanInterfaceInfoVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WiredNetworkAPIService.GetVlanInterfaceInfo")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/networks/{networkId}/vlan-interface-info"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"networkId"+"}", url.PathEscape(parameterValueToString(r.networkId, "networkId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type WiredNetworkAPIGetVlanNetworkAffectedDevice1Request struct {
 	ctx context.Context
 	ApiService WiredNetworkAPI
@@ -11353,13 +12690,13 @@ func (r WiredNetworkAPIGetVlanNetworkAffectedDevice1Request) Execute() (*Operati
 /*
 GetVlanNetworkAffectedDevice1 Get devices list that use the network
 
-Get devices list that use the network<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get devices list that use the network<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param networkId Network ID
- @param vlan Vlan ID
+ @param vlan VLAN ID
  @return WiredNetworkAPIGetVlanNetworkAffectedDevice1Request
 */
 func (a *WiredNetworkAPIService) GetVlanNetworkAffectedDevice1(ctx context.Context, omadacId string, siteId string, networkId string, vlan string) WiredNetworkAPIGetVlanNetworkAffectedDevice1Request {
@@ -11469,21 +12806,21 @@ func (a *WiredNetworkAPIService) GetVlanNetworkAffectedDevice1Execute(r WiredNet
 type WiredNetworkAPIGetVlanNetworkAffectedSsid1Request struct {
 	ctx context.Context
 	ApiService WiredNetworkAPI
-	page *int32
-	pageSize *int32
 	omadacId string
 	siteId string
 	networkId string
 	vlan string
+	page *int32
+	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r WiredNetworkAPIGetVlanNetworkAffectedSsid1Request) Page(page int32) WiredNetworkAPIGetVlanNetworkAffectedSsid1Request {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r WiredNetworkAPIGetVlanNetworkAffectedSsid1Request) PageSize(pageSize int32) WiredNetworkAPIGetVlanNetworkAffectedSsid1Request {
 	r.pageSize = &pageSize
 	return r
@@ -11494,15 +12831,15 @@ func (r WiredNetworkAPIGetVlanNetworkAffectedSsid1Request) Execute() (*Operation
 }
 
 /*
-GetVlanNetworkAffectedSsid1 Get grid ssid list that use the vlan
+GetVlanNetworkAffectedSsid1 Get grid SSID list that use the VLAN
 
-Get grid ssid list that use the vlan<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get grid SSID list that use the VLAN<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param networkId Network ID
- @param vlan Vlan ID
+ @param vlan VLAN ID
  @return WiredNetworkAPIGetVlanNetworkAffectedSsid1Request
 */
 func (a *WiredNetworkAPIService) GetVlanNetworkAffectedSsid1(ctx context.Context, omadacId string, siteId string, networkId string, vlan string) WiredNetworkAPIGetVlanNetworkAffectedSsid1Request {
@@ -11540,15 +12877,21 @@ func (a *WiredNetworkAPIService) GetVlanNetworkAffectedSsid1Execute(r WiredNetwo
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -11631,15 +12974,15 @@ func (r WiredNetworkAPIGetVlanNetworkDevicePortSupportVlanInfoRequest) Execute()
 }
 
 /*
-GetVlanNetworkDevicePortSupportVlanInfo Get device port info on whether support current vlan
+GetVlanNetworkDevicePortSupportVlanInfo Get device port info on whether support current VLAN
 
-Get device port info on whether support current vlan<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get device port info on whether support current VLAN<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param networkId Network ID
- @param vlan Vlan ID
+ @param vlan VLAN ID
  @return WiredNetworkAPIGetVlanNetworkDevicePortSupportVlanInfoRequest
 */
 func (a *WiredNetworkAPIService) GetVlanNetworkDevicePortSupportVlanInfo(ctx context.Context, omadacId string, siteId string, networkId string, vlan string) WiredNetworkAPIGetVlanNetworkDevicePortSupportVlanInfoRequest {
@@ -11760,7 +13103,7 @@ func (r WiredNetworkAPIGetWanPortsConfigRequest) Execute() (*OperationResponseWa
 /*
 GetWanPortsConfig Get internet ports config
 
-Get internet ports config.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get internet ports config.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -11886,9 +13229,9 @@ func (r WiredNetworkAPIGetWanPortsMaxSpeed1Request) Execute() (*OperationRespons
 }
 
 /*
-GetWanPortsMaxSpeed1 Get wan ports max speed
+GetWanPortsMaxSpeed1 Get WAN ports max speed
 
-Get max speed for certain wan ports,if ports doesn't exist, this interface will return default result<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get max speed for certain WAN ports,if ports doesn't exist, this interface will return default result<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -12019,7 +13362,7 @@ func (r WiredNetworkAPIModifyGatewayModelRequest) Execute() (*OperationResponseW
 /*
 ModifyGatewayModel Modify gateway mode for pre-configuration
 
-Only effective when there is no adopted gateway. The port-related configuration(like ACL) will lost after changing the model, so it is recommended to call this method before all gateway pre-configuration.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+Only effective when there is no adopted gateway. The port-related configuration(like ACL) will lost after changing the model, so it is recommended to call this method before all gateway pre-configuration.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -12151,7 +13494,7 @@ func (r WiredNetworkAPIModifyInternetBasicPortInfo1Request) Execute() (*Operatio
 /*
 ModifyInternetBasicPortInfo1 Modify the internet basic configuration
 
-Modify the internet basic configuration.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33400  -  Current site has no WAN.<br/>-33531  -  This WAN port has been used by other networks.
+Modify the internet basic configuration.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33400  -  Current site has no Wan.<br/>-33531  -  This WAN port has been used by other networks.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -12283,7 +13626,7 @@ func (r WiredNetworkAPIModifyInternetLoadBalance1Request) Execute() (*OperationR
 /*
 ModifyInternetLoadBalance1 Modify internet load balance config
 
-Modify internet load balance config.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+Modify internet load balance config.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -12414,14 +13757,14 @@ func (r WiredNetworkAPIModifyIpptLteWanPortConfigRequest) Execute() (*OperationR
 }
 
 /*
-ModifyIpptLteWanPortConfig Modify internet lte port config for ippt
+ModifyIpptLteWanPortConfig Modify internet LTE port config for ippt
 
-Modify internet port lte config for ippt. Make sure the parameter[preConfiguration] is true, so the port configuration can take effect after you adopt a gateway.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33400  -  Current site has no WAN.<br/>-33507  -  This profile does not exist.<br/>-33553  -  The LTE WAN or Cellular WAN port is configured with IPv6 network. Please re-select the APN Profile of IPv6 mode.
+Modify internet port lte config for ippt. Make sure the parameter[preConfiguration] is true, so the port configuration can take effect after you adopt a gateway.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33400  -  Current site has no Wan.<br/>-33507  -  This Profile does not exist.<br/>-33553  -  The LTE WAN port is configured with IPv6 network. Please re-select the APN Profile of IPv6 mode.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param gatewayMac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
  @return WiredNetworkAPIModifyIpptLteWanPortConfigRequest
 */
 func (a *WiredNetworkAPIService) ModifyIpptLteWanPortConfig(ctx context.Context, omadacId string, siteId string, gatewayMac string) WiredNetworkAPIModifyIpptLteWanPortConfigRequest {
@@ -12550,14 +13893,14 @@ func (r WiredNetworkAPIModifyIpptWanModeRequest) Execute() (*OperationResponse, 
 }
 
 /*
-ModifyIpptWanMode Modify internet wan mode
+ModifyIpptWanMode Modify internet WAN mode
 
-modify internet wan mode<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify
+modify internet WAN mode<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param gatewayMac Device MAC address, like AA-BB-CC-DD-EE-FF
+ @param gatewayMac Gateway MAC address, like AA-BB-CC-DD-EE-FF
  @return WiredNetworkAPIModifyIpptWanModeRequest
 */
 func (a *WiredNetworkAPIService) ModifyIpptWanMode(ctx context.Context, omadacId string, siteId string, gatewayMac string) WiredNetworkAPIModifyIpptWanModeRequest {
@@ -12688,7 +14031,7 @@ func (r WiredNetworkAPIModifyLanDnsRequest) Execute() (*OperationResponseWithout
 /*
 ModifyLanDns Modify an existing LAN DNS rule
 
-Modify an existing LAN DNS rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35300  -  The LAN DNS does not exist.<br/>-35301  -  The number of LAN DNS entries has reached the limit.<br/>-35302  -  The configured IP addresses has reached the limit.<br/>-35305  -  IP address cannot be empty.<br/>-35306  -  There are duplicate IPv4 addresses.<br/>-35307  -  There are duplicate IPv6 addresses.<br/>-35308  -  CNAME cannot be empty.<br/>-35309  -  DNS server cannot be empty.<br/>-35310  -  There are duplicate DNS servers.<br/>-35311  -  Domain name and alias are duplicate.<br/>-35312  -  The gateway does not support LAN DNS.<br/>-35313  -  The gateway does not support configuring TTL in LAN DNS.
+Modify an existing LAN DNS rule.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35300  -  The LAN DNS does not exist.<br/>-35301  -  The number of LAN DNS entries has reached the limit.<br/>-35302  -  The configured IP addresses has reached the limit.<br/>-35305  -  IP address cannot be empty.<br/>-35306  -  There are duplicate IPv4 addresses.<br/>-35307  -  There are duplicate IPv6 addresses.<br/>-35308  -  CNAME cannot be empty.<br/>-35309  -  DNS server cannot be empty.<br/>-35310  -  There are duplicate DNS servers.<br/>-35311  -  Domain name and alias are duplicate.<br/>-35312  -  The gateway does not support LAN DNS.<br/>-35313  -  The gateway does not support configuring TTL in LAN DNS.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -12803,145 +14146,6 @@ func (a *WiredNetworkAPIService) ModifyLanDnsExecute(r WiredNetworkAPIModifyLanD
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type WiredNetworkAPIModifyLanNetworkRequest struct {
-	ctx context.Context
-	ApiService WiredNetworkAPI
-	omadacId string
-	siteId string
-	networkId string
-	lanNetworkOpenApiVO *LanNetworkOpenApiVO
-}
-
-func (r WiredNetworkAPIModifyLanNetworkRequest) LanNetworkOpenApiVO(lanNetworkOpenApiVO LanNetworkOpenApiVO) WiredNetworkAPIModifyLanNetworkRequest {
-	r.lanNetworkOpenApiVO = &lanNetworkOpenApiVO
-	return r
-}
-
-func (r WiredNetworkAPIModifyLanNetworkRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.ModifyLanNetworkExecute(r)
-}
-
-/*
-ModifyLanNetwork Modify LAN network
-
-Modify LAN network. This interface has been deprecated. Please use the following interface instead: Confirm modify lan network<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33500  -  Network name already existed.<br/>-33501  -  This VLAN ID is already used by the WAN interface.<br/>-33503  -  This network does not exist.<br/>-33506  -  This Profile name already exists.<br/>-33527  -  The interface of Default LAN cannot be modified.<br/>-33544  -  The number of interfaces has reached the limit.<br/>-33545  -  The VLAN Type of Default LAN cannot be modified.<br/>-34235  -  The VLAN cannot be set to 1 since it is used in OUI Based VLAN rules which do not allow VLAN 1.
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param omadacId Omada ID
- @param siteId Site ID
- @param networkId Network ID
- @return WiredNetworkAPIModifyLanNetworkRequest
-
-Deprecated
-*/
-func (a *WiredNetworkAPIService) ModifyLanNetwork(ctx context.Context, omadacId string, siteId string, networkId string) WiredNetworkAPIModifyLanNetworkRequest {
-	return WiredNetworkAPIModifyLanNetworkRequest{
-		ApiService: a,
-		ctx: ctx,
-		omadacId: omadacId,
-		siteId: siteId,
-		networkId: networkId,
-	}
-}
-
-// Execute executes the request
-//  @return OperationResponseWithoutResult
-// Deprecated
-func (a *WiredNetworkAPIService) ModifyLanNetworkExecute(r WiredNetworkAPIModifyLanNetworkRequest) (*OperationResponseWithoutResult, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodPatch
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OperationResponseWithoutResult
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WiredNetworkAPIService.ModifyLanNetwork")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/lan-networks/{networkId}"
-	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"networkId"+"}", url.PathEscape(parameterValueToString(r.networkId, "networkId")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.lanNetworkOpenApiVO == nil {
-		return localVarReturnValue, nil, reportError("lanNetworkOpenApiVO is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.lanNetworkOpenApiVO
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
 type WiredNetworkAPIModifyLanNetworkV2Request struct {
 	ctx context.Context
 	ApiService WiredNetworkAPI
@@ -12963,13 +14167,15 @@ func (r WiredNetworkAPIModifyLanNetworkV2Request) Execute() (*OperationResponseW
 /*
 ModifyLanNetworkV2 Modify LAN network
 
-Modify LAN network<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33500  -  Network name already existed.<br/>-33501  -  This VLAN ID is already used by the WAN interface.<br/>-33503  -  This network does not exist.<br/>-33506  -  This Profile name already exists.<br/>-33527  -  The interface of Default LAN cannot be modified.<br/>-33544  -  The number of interfaces has reached the limit.<br/>-33545  -  The VLAN Type of Default LAN cannot be modified.<br/>-33580  -  The device does not support multiple VLANs.<br/>-33581  -  The device does not support RA.<br/>-33582  -  The device does not support custom DHCP Options.<br/>-33583  -  The device does not support DHCP Next Server.<br/>-33584  -  The device does not support ARP Detection.<br/>-34235  -  The VLAN cannot be set to 1 since it is used in OUI Based VLAN rules which do not allow VLAN 1.
+Modify LAN network.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33500  -  Network name already existed.<br/>-33501  -  This VLAN already exists in one site.<br/>-33503  -  This network does not exist.<br/>-33506  -  This Profile name already exists.<br/>-33527  -  The interface of Default LAN cannot be modified.<br/>-33544  -  The number of interfaces has reached the limit.<br/>-33545  -  The VLAN Type of Default LAN cannot be modified.<br/>-33580  -  The device does not support multiple VLANs.<br/>-33581  -  The device does not support RA.<br/>-33582  -  The device does not support custom DHCP Options.<br/>-33583  -  The device does not support DHCP Next Server.<br/>-33584  -  The device does not support ARP Detection.<br/>-34235  -  The VLAN cannot be set to 1 since it is used in OUI Based VLAN rules which do not allow VLAN 1.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param networkId Network ID
  @return WiredNetworkAPIModifyLanNetworkV2Request
+
+Deprecated
 */
 func (a *WiredNetworkAPIService) ModifyLanNetworkV2(ctx context.Context, omadacId string, siteId string, networkId string) WiredNetworkAPIModifyLanNetworkV2Request {
 	return WiredNetworkAPIModifyLanNetworkV2Request{
@@ -12983,6 +14189,7 @@ func (a *WiredNetworkAPIService) ModifyLanNetworkV2(ctx context.Context, omadacI
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *WiredNetworkAPIService) ModifyLanNetworkV2Execute(r WiredNetworkAPIModifyLanNetworkV2Request) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPatch
@@ -13078,48 +14285,55 @@ func (a *WiredNetworkAPIService) ModifyLanNetworkV2Execute(r WiredNetworkAPIModi
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type WiredNetworkAPIModifyLanProfileRequest struct {
+type WiredNetworkAPIModifyLanNetworkV2ByVersionHeaderRequest struct {
 	ctx context.Context
 	ApiService WiredNetworkAPI
 	omadacId string
 	siteId string
-	profileId string
-	lanProfileConfigOpenApiVO *LanProfileConfigOpenApiVO
+	networkId string
+	apiVersion *string
+	lanNetworkOpenApiV2VO *LanNetworkOpenApiV2VO
 }
 
-func (r WiredNetworkAPIModifyLanProfileRequest) LanProfileConfigOpenApiVO(lanProfileConfigOpenApiVO LanProfileConfigOpenApiVO) WiredNetworkAPIModifyLanProfileRequest {
-	r.lanProfileConfigOpenApiVO = &lanProfileConfigOpenApiVO
+// API version. Must be set to v2 for this endpoint.
+func (r WiredNetworkAPIModifyLanNetworkV2ByVersionHeaderRequest) ApiVersion(apiVersion string) WiredNetworkAPIModifyLanNetworkV2ByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
 	return r
 }
 
-func (r WiredNetworkAPIModifyLanProfileRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.ModifyLanProfileExecute(r)
+func (r WiredNetworkAPIModifyLanNetworkV2ByVersionHeaderRequest) LanNetworkOpenApiV2VO(lanNetworkOpenApiV2VO LanNetworkOpenApiV2VO) WiredNetworkAPIModifyLanNetworkV2ByVersionHeaderRequest {
+	r.lanNetworkOpenApiV2VO = &lanNetworkOpenApiV2VO
+	return r
+}
+
+func (r WiredNetworkAPIModifyLanNetworkV2ByVersionHeaderRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.ModifyLanNetworkV2ByVersionHeaderExecute(r)
 }
 
 /*
-ModifyLanProfile Modify a LAN profile
+ModifyLanNetworkV2ByVersionHeader Modify LAN network V2
 
-Modify a LAN profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33507  -  This profile does not exist.<br/>-33560  -  The Agile Series Switch has been configured with this profile. Cannot delete the profile or turn off the option "Agile Series Switch Enabled".<br/>-33564  -  The number of VLANs has reached the limit of the Agile Series Switch.
+<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param profileId lanProfileId
- @return WiredNetworkAPIModifyLanProfileRequest
+ @param networkId Network ID
+ @return WiredNetworkAPIModifyLanNetworkV2ByVersionHeaderRequest
 */
-func (a *WiredNetworkAPIService) ModifyLanProfile(ctx context.Context, omadacId string, siteId string, profileId string) WiredNetworkAPIModifyLanProfileRequest {
-	return WiredNetworkAPIModifyLanProfileRequest{
+func (a *WiredNetworkAPIService) ModifyLanNetworkV2ByVersionHeader(ctx context.Context, omadacId string, siteId string, networkId string) WiredNetworkAPIModifyLanNetworkV2ByVersionHeaderRequest {
+	return WiredNetworkAPIModifyLanNetworkV2ByVersionHeaderRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
 		siteId: siteId,
-		profileId: profileId,
+		networkId: networkId,
 	}
 }
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
-func (a *WiredNetworkAPIService) ModifyLanProfileExecute(r WiredNetworkAPIModifyLanProfileRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+func (a *WiredNetworkAPIService) ModifyLanNetworkV2ByVersionHeaderExecute(r WiredNetworkAPIModifyLanNetworkV2ByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPatch
 		localVarPostBody     interface{}
@@ -13127,21 +14341,24 @@ func (a *WiredNetworkAPIService) ModifyLanProfileExecute(r WiredNetworkAPIModify
 		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WiredNetworkAPIService.ModifyLanProfile")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WiredNetworkAPIService.ModifyLanNetworkV2ByVersionHeader")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/lan-profiles/{profileId}"
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/lan-networks/{networkId}"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"profileId"+"}", url.PathEscape(parameterValueToString(r.profileId, "profileId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"networkId"+"}", url.PathEscape(parameterValueToString(r.networkId, "networkId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.lanProfileConfigOpenApiVO == nil {
-		return localVarReturnValue, nil, reportError("lanProfileConfigOpenApiVO is required and must be specified")
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+	if r.lanNetworkOpenApiV2VO == nil {
+		return localVarReturnValue, nil, reportError("lanNetworkOpenApiV2VO is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -13161,8 +14378,9 @@ func (a *WiredNetworkAPIService) ModifyLanProfileExecute(r WiredNetworkAPIModify
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
 	// body params
-	localVarPostBody = r.lanProfileConfigOpenApiVO
+	localVarPostBody = r.lanNetworkOpenApiV2VO
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -13232,9 +14450,9 @@ func (r WiredNetworkAPIModifyLteWanPortConfigRequest) Execute() (*OperationRespo
 }
 
 /*
-ModifyLteWanPortConfig Modify internet lte port config
+ModifyLteWanPortConfig Modify internet LTE port config
 
-Modify internet port lte config. Make sure the parameter[preConfiguration] is true, so the port configuration can take effect after you adopt a gateway.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33400  -  Current site has no WAN.<br/>-33507  -  This profile does not exist.<br/>-33553  -  The LTE WAN or Cellular WAN port is configured with IPv6 network. Please re-select the APN Profile of IPv6 mode.
+Modify internet port lte config. Make sure the parameter[preConfiguration] is true, so the port configuration can take effect after you adopt a gateway.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33400  -  Current site has no Wan.<br/>-33507  -  This Profile does not exist.<br/>-33553  -  The LTE WAN port is configured with IPv6 network. Please re-select the APN Profile of IPv6 mode.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -13367,13 +14585,15 @@ func (r WiredNetworkAPIModifyOswLanProfileRequest) Execute() (*OperationResponse
 /*
 ModifyOswLanProfile Modify a switch profile
 
-Modify a switch profile.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-33507  -  This profile does not exist.<br/>-33560  -  The Agile Series Switch has been configured with this profile. Cannot delete the profile or turn off the option "Agile Series Switch Enabled".<br/>-33564  -  The number of VLANs has reached the limit of the Agile Series Switch.
+Modify a switch profile.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-33507  -  This Profile does not exist.<br/>-33560  -  The Agile Series Switch has been configured with this profile. Cannot delete the profile or turn off the option "Agile Series Switch Enabled".<br/>-33564  -  The number of VLANs has reached the limit of the Agile Series Switch.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param profileId Switch profile ID
  @return WiredNetworkAPIModifyOswLanProfileRequest
+
+Deprecated
 */
 func (a *WiredNetworkAPIService) ModifyOswLanProfile(ctx context.Context, omadacId string, siteId string, profileId string) WiredNetworkAPIModifyOswLanProfileRequest {
 	return WiredNetworkAPIModifyOswLanProfileRequest{
@@ -13387,6 +14607,7 @@ func (a *WiredNetworkAPIService) ModifyOswLanProfile(ctx context.Context, omadac
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *WiredNetworkAPIService) ModifyOswLanProfileExecute(r WiredNetworkAPIModifyOswLanProfileRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPatch
@@ -13482,6 +14703,285 @@ func (a *WiredNetworkAPIService) ModifyOswLanProfileExecute(r WiredNetworkAPIMod
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type WiredNetworkAPIModifyOswLanProfileByVersionHeaderRequest struct {
+	ctx context.Context
+	ApiService WiredNetworkAPI
+	omadacId string
+	siteId string
+	profileId string
+	apiVersion *string
+	lanProfileSettingOpenApiVO *LanProfileSettingOpenApiVO
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r WiredNetworkAPIModifyOswLanProfileByVersionHeaderRequest) ApiVersion(apiVersion string) WiredNetworkAPIModifyOswLanProfileByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r WiredNetworkAPIModifyOswLanProfileByVersionHeaderRequest) LanProfileSettingOpenApiVO(lanProfileSettingOpenApiVO LanProfileSettingOpenApiVO) WiredNetworkAPIModifyOswLanProfileByVersionHeaderRequest {
+	r.lanProfileSettingOpenApiVO = &lanProfileSettingOpenApiVO
+	return r
+}
+
+func (r WiredNetworkAPIModifyOswLanProfileByVersionHeaderRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.ModifyOswLanProfileByVersionHeaderExecute(r)
+}
+
+/*
+ModifyOswLanProfileByVersionHeader Modify a switch profile V2
+
+<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param profileId LAN profile ID
+ @return WiredNetworkAPIModifyOswLanProfileByVersionHeaderRequest
+*/
+func (a *WiredNetworkAPIService) ModifyOswLanProfileByVersionHeader(ctx context.Context, omadacId string, siteId string, profileId string) WiredNetworkAPIModifyOswLanProfileByVersionHeaderRequest {
+	return WiredNetworkAPIModifyOswLanProfileByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		profileId: profileId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *WiredNetworkAPIService) ModifyOswLanProfileByVersionHeaderExecute(r WiredNetworkAPIModifyOswLanProfileByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPatch
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WiredNetworkAPIService.ModifyOswLanProfileByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/lan-profiles/{profileId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"profileId"+"}", url.PathEscape(parameterValueToString(r.profileId, "profileId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+	if r.lanProfileSettingOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("lanProfileSettingOpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	// body params
+	localVarPostBody = r.lanProfileSettingOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type WiredNetworkAPIModifySpeedTestSettingRequest struct {
+	ctx context.Context
+	ApiService WiredNetworkAPI
+	omadacId string
+	siteId string
+	modifySpeedTestV2SettingOpenApiVO *ModifySpeedTestV2SettingOpenApiVO
+}
+
+func (r WiredNetworkAPIModifySpeedTestSettingRequest) ModifySpeedTestV2SettingOpenApiVO(modifySpeedTestV2SettingOpenApiVO ModifySpeedTestV2SettingOpenApiVO) WiredNetworkAPIModifySpeedTestSettingRequest {
+	r.modifySpeedTestV2SettingOpenApiVO = &modifySpeedTestV2SettingOpenApiVO
+	return r
+}
+
+func (r WiredNetworkAPIModifySpeedTestSettingRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.ModifySpeedTestSettingExecute(r)
+}
+
+/*
+ModifySpeedTestSetting Modify SpeedTest setting
+
+Modify SpeedTest Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return WiredNetworkAPIModifySpeedTestSettingRequest
+*/
+func (a *WiredNetworkAPIService) ModifySpeedTestSetting(ctx context.Context, omadacId string, siteId string) WiredNetworkAPIModifySpeedTestSettingRequest {
+	return WiredNetworkAPIModifySpeedTestSettingRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *WiredNetworkAPIService) ModifySpeedTestSettingExecute(r WiredNetworkAPIModifySpeedTestSettingRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WiredNetworkAPIService.ModifySpeedTestSetting")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/setting/speed-test"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.modifySpeedTestV2SettingOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("modifySpeedTestV2SettingOpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.modifySpeedTestV2SettingOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type WiredNetworkAPIModifySpeedTestV2SettingRequest struct {
 	ctx context.Context
 	ApiService WiredNetworkAPI
@@ -13502,12 +15002,14 @@ func (r WiredNetworkAPIModifySpeedTestV2SettingRequest) Execute() (*OperationRes
 /*
 ModifySpeedTestV2Setting Modify SpeedTest Setting
 
-Modify SpeedTest Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+Modify SpeedTest Setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return WiredNetworkAPIModifySpeedTestV2SettingRequest
+
+Deprecated
 */
 func (a *WiredNetworkAPIService) ModifySpeedTestV2Setting(ctx context.Context, omadacId string, siteId string) WiredNetworkAPIModifySpeedTestV2SettingRequest {
 	return WiredNetworkAPIModifySpeedTestV2SettingRequest{
@@ -13520,6 +15022,7 @@ func (a *WiredNetworkAPIService) ModifySpeedTestV2Setting(ctx context.Context, o
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *WiredNetworkAPIService) ModifySpeedTestV2SettingExecute(r WiredNetworkAPIModifySpeedTestV2SettingRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -13635,7 +15138,7 @@ func (r WiredNetworkAPIModifyVirtualWanRequest) Execute() (*OperationResponseWit
 /*
 ModifyVirtualWan Modify virtual WAN
 
-Modify virtual WAN.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-44700  -  This virtual WAN does not exist.<br/>-44701  -  This VLAN ID is already used by the Virtual WAN interface.<br/>-44702  -  Duplicate names of the virtual WAN.<br/>-44703  -  When no gateway is adopted, at most 3 virtual WAN ports can be added.<br/>-44704  -  The number of enabled WAN ports and virtual WAN ports cannot exceed the number of WAN ports plus 3.<br/>-44705  -  At most 3 virtual WAN ports can be mapped to each WAN port.<br/>-44706  -  DSL setting cannot be null when DSL WAN is selected.<br/>-44707  -  The gateway does not support MssClamping in Virtual WAN.<br/>-44708  -  The gateway does not support DHCP Options in Virtual WAN.<br/>-44709  -  The gateway does not support PppoeMru in Virtual WAN.<br/>-44710  -  The gateway does not support DslMer in Virtual WAN.<br/>-44711  -  The gateway does not support Virtual WAN.<br/>-44712  -  The gateway only support DSL WAN.
+Modify virtual WAN.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-44700  -  This virtual WAN does not exist.<br/>-44701  -  Duplicate VLAN IDs of the virtual WAN.<br/>-44702  -  Duplicate names of the virtual WAN.<br/>-44703  -  When no gateway is adopted, at most 3 virtual WAN ports can be added.<br/>-44704  -  The number of enabled WAN ports and virtual WAN ports cannot exceed the number of WAN ports plus 3.<br/>-44705  -  At most 3 virtual WAN ports can be mapped to each WAN port.<br/>-44706  -  DSL setting cannot be null when DSL WAN is selected.<br/>-44707  -  The gateway does not support MssClamping in Virtual WAN.<br/>-44708  -  The gateway does not support DHCP Options in Virtual WAN.<br/>-44709  -  The gateway does not support PppoeMru in Virtual WAN.<br/>-44710  -  The gateway does not support DslMer in Virtual WAN.<br/>-44711  -  The gateway does not support Virtual WAN.<br/>-44712  -  The gateway only support DSL WAN.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -13771,7 +15274,7 @@ func (r WiredNetworkAPIModifyVirtualWanStatusRequest) Execute() (*OperationRespo
 /*
 ModifyVirtualWanStatus Modify virtual WAN status
 
-Modify virtual WAN status.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-44700  -  This virtual WAN does not exist.
+Modify virtual WAN status.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-44700  -  This virtual WAN does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -13904,9 +15407,9 @@ func (r WiredNetworkAPIModifyWanPortSettingsRequest) Execute() (*OperationRespon
 }
 
 /*
-ModifyWanPortSettings Modify Wan Port Settings
+ModifyWanPortSettings Modify WAN port settings
 
-Modify Wan Port Settings.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33400  -  Current site has no WAN.<br/>-33411  -  Current gateway is not connected.<br/>-33442  -  Unable to change WAN settings. Please enable the internet override function first.
+Modify WAN Port Settings.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33400  -  Current site has no Wan.<br/>-33411  -  Current gateway is not connected.<br/>-33442  -  Unable to change WAN settings. Please enable the internet override function first.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -14036,9 +15539,9 @@ func (r WiredNetworkAPIModifyWanPortsRequest) Execute() (*OperationResponse, *ht
 }
 
 /*
-ModifyWanPorts Modify Wan Ports
+ModifyWanPorts Modify WAN ports
 
-modify wan ports, Note that modify wan ports will cause gateway reboot.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Device Config Page Modify<br/>Site Device Manager Modify
+modify WAN ports, Note that modify WAN ports will cause gateway reboot.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify<br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -14170,7 +15673,7 @@ func (r WiredNetworkAPIModifyWanPortsConfigRequest) Execute() (*OperationRespons
 /*
 ModifyWanPortsConfig Modify internet ports config
 
-Modify internet ports config. Make sure the parameter[preConfiguration] is true and all wan ports config is include, so the port configuration can take effect after you adopt a gateway.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33400  -  Current site has no WAN.<br/>-33413  -  The IP range you set for the WAN port conflicts with the IP range of LAN networks.<br/>-33414  -  The MAC address is not available because it has been used for another port.<br/>-33416  -  The IP range you set for the WAN port conflicts with the IP range of the other WAN port.<br/>-33426  -  The Secondary DNS cannot be the same as the Primary DNS. Please enter another IP address.<br/>-33427  -  The IP you set for DNS Server conflicts with the IP range of the LAN network.<br/>-33429  -  There are duplicate IPs in the WAN alias IPs and static IPs.<br/>-33431  -  VLAN ID ranges from 1 to 4094.<br/>-33501  -  This VLAN ID is already used by the WAN interface.<br/>-33531  -  This WAN port has been used by other networks.<br/>-34212  -  The WAN port is used for one-to-one NAT and can only use the Static IP type.
+Modify internet ports config. Make sure the parameter[preConfiguration] is true and all WAN ports config is include, so the port configuration can take effect after you adopt a gateway.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33400  -  Current site has no Wan.<br/>-33413  -  The IP range you set for the WAN port conflicts with the IP range of LAN networks.<br/>-33414  -  The MAC address is not available because it has been used for another port.<br/>-33416  -  The IP range you set for the WAN port conflicts with the IP range of the other WAN port.<br/>-33426  -  The Secondary DNS cannot be the same as the Primary DNS. Please enter another IP address.<br/>-33427  -  The IP you set for DNS Server conflicts with the IP range of the LAN network.<br/>-33429  -  There are duplicate IPs in the WAN alias IPs and static IPs.<br/>-33431  -  VLAN ID ranges from 1 to 4094.<br/>-33501  -  This VLAN already exists in one site.<br/>-33531  -  This WAN port has been used by other networks.<br/>-34212  -  The WAN port is used for one-to-one NAT and can only use the Static IP type.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -14287,11 +15790,11 @@ type WiredNetworkAPINetworkMappingRequest struct {
 	ApiService WiredNetworkAPI
 	omadacId string
 	siteId string
-	networkMappingVO *NetworkMappingVO
+	networkMappingOpenApiVO *NetworkMappingOpenApiVO
 }
 
-func (r WiredNetworkAPINetworkMappingRequest) NetworkMappingVO(networkMappingVO NetworkMappingVO) WiredNetworkAPINetworkMappingRequest {
-	r.networkMappingVO = &networkMappingVO
+func (r WiredNetworkAPINetworkMappingRequest) NetworkMappingOpenApiVO(networkMappingOpenApiVO NetworkMappingOpenApiVO) WiredNetworkAPINetworkMappingRequest {
+	r.networkMappingOpenApiVO = &networkMappingOpenApiVO
 	return r
 }
 
@@ -14302,7 +15805,7 @@ func (r WiredNetworkAPINetworkMappingRequest) Execute() (*OperationResponseInter
 /*
 NetworkMapping Network mapping
 
-map device internet config to another, if already adopted gateway, this api will not work<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+map device internet config to another, if already adopted gateway, this api will not work<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -14340,8 +15843,8 @@ func (a *WiredNetworkAPIService) NetworkMappingExecute(r WiredNetworkAPINetworkM
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.networkMappingVO == nil {
-		return localVarReturnValue, nil, reportError("networkMappingVO is required and must be specified")
+	if r.networkMappingOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("networkMappingOpenApiVO is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -14362,7 +15865,7 @@ func (a *WiredNetworkAPIService) NetworkMappingExecute(r WiredNetworkAPINetworkM
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.networkMappingVO
+	localVarPostBody = r.networkMappingOpenApiVO
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -14435,12 +15938,14 @@ func (r WiredNetworkAPIObtainWanUnsupportedFunctionRequest) Execute() (*Operatio
 /*
 ObtainWanUnsupportedFunction Get linkage functions that are not supported by WAN
 
-Get linkage functions that are not supported by WAN.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Device Config Page View Only
+Get linkage functions that are not supported by WAN.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Device Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return WiredNetworkAPIObtainWanUnsupportedFunctionRequest
+
+Deprecated
 */
 func (a *WiredNetworkAPIService) ObtainWanUnsupportedFunction(ctx context.Context, omadacId string, siteId string) WiredNetworkAPIObtainWanUnsupportedFunctionRequest {
 	return WiredNetworkAPIObtainWanUnsupportedFunctionRequest{
@@ -14453,6 +15958,7 @@ func (a *WiredNetworkAPIService) ObtainWanUnsupportedFunction(ctx context.Contex
 
 // Execute executes the request
 //  @return OperationResponseWanUnsupportedFunctionOpenApiVO
+// Deprecated
 func (a *WiredNetworkAPIService) ObtainWanUnsupportedFunctionExecute(r WiredNetworkAPIObtainWanUnsupportedFunctionRequest) (*OperationResponseWanUnsupportedFunctionOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -14545,6 +16051,269 @@ func (a *WiredNetworkAPIService) ObtainWanUnsupportedFunctionExecute(r WiredNetw
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type WiredNetworkAPIObtainWanUnsupportedFunctionV2Request struct {
+	ctx context.Context
+	ApiService WiredNetworkAPI
+	omadacId string
+	siteId string
+	filter *int32
+}
+
+// 1: Obtain the functions that are not supported when you configure DS-Lite and MAP-E dial-up for IPv4 on the WAN port.
+func (r WiredNetworkAPIObtainWanUnsupportedFunctionV2Request) Filter(filter int32) WiredNetworkAPIObtainWanUnsupportedFunctionV2Request {
+	r.filter = &filter
+	return r
+}
+
+func (r WiredNetworkAPIObtainWanUnsupportedFunctionV2Request) Execute() (*OperationResponseWanUnsupportedFunctionOpenApiVO, *http.Response, error) {
+	return r.ApiService.ObtainWanUnsupportedFunctionV2Execute(r)
+}
+
+/*
+ObtainWanUnsupportedFunctionV2 Get linkage functions that are not supported by WAN
+
+Get linkage functions that are not supported by WAN.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Device Config Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return WiredNetworkAPIObtainWanUnsupportedFunctionV2Request
+*/
+func (a *WiredNetworkAPIService) ObtainWanUnsupportedFunctionV2(ctx context.Context, omadacId string, siteId string) WiredNetworkAPIObtainWanUnsupportedFunctionV2Request {
+	return WiredNetworkAPIObtainWanUnsupportedFunctionV2Request{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWanUnsupportedFunctionOpenApiVO
+func (a *WiredNetworkAPIService) ObtainWanUnsupportedFunctionV2Execute(r WiredNetworkAPIObtainWanUnsupportedFunctionV2Request) (*OperationResponseWanUnsupportedFunctionOpenApiVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWanUnsupportedFunctionOpenApiVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WiredNetworkAPIService.ObtainWanUnsupportedFunctionV2")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/wan/networks/unsupported-function"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.filter != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "filter", r.filter, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type WiredNetworkAPIQuickCreateVlanNetworkRequest struct {
+	ctx context.Context
+	ApiService WiredNetworkAPI
+	omadacId string
+	siteId string
+	quickCreateVlanOpenApiVO *QuickCreateVlanOpenApiVO
+}
+
+func (r WiredNetworkAPIQuickCreateVlanNetworkRequest) QuickCreateVlanOpenApiVO(quickCreateVlanOpenApiVO QuickCreateVlanOpenApiVO) WiredNetworkAPIQuickCreateVlanNetworkRequest {
+	r.quickCreateVlanOpenApiVO = &quickCreateVlanOpenApiVO
+	return r
+}
+
+func (r WiredNetworkAPIQuickCreateVlanNetworkRequest) Execute() (*OperationResponseVlanNetworkIdListVO, *http.Response, error) {
+	return r.ApiService.QuickCreateVlanNetworkExecute(r)
+}
+
+/*
+QuickCreateVlanNetwork Quick create VLAN network
+
+Quick create VLAN network<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return WiredNetworkAPIQuickCreateVlanNetworkRequest
+*/
+func (a *WiredNetworkAPIService) QuickCreateVlanNetwork(ctx context.Context, omadacId string, siteId string) WiredNetworkAPIQuickCreateVlanNetworkRequest {
+	return WiredNetworkAPIQuickCreateVlanNetworkRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseVlanNetworkIdListVO
+func (a *WiredNetworkAPIService) QuickCreateVlanNetworkExecute(r WiredNetworkAPIQuickCreateVlanNetworkRequest) (*OperationResponseVlanNetworkIdListVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseVlanNetworkIdListVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WiredNetworkAPIService.QuickCreateVlanNetwork")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/networks/quick-create"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.quickCreateVlanOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("quickCreateVlanOpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.quickCreateVlanOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type WiredNetworkAPISpeedTestRequest struct {
 	ctx context.Context
 	ApiService WiredNetworkAPI
@@ -14565,7 +16334,7 @@ func (r WiredNetworkAPISpeedTestRequest) Execute() (*OperationResponseWithoutRes
 /*
 SpeedTest SpeedTest
 
-SpeedTest. This interface had been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager View Only
+SpeedTest.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -14698,9 +16467,9 @@ func (r WiredNetworkAPIStartBandScanRequest) Execute() (*OperationResponseWithou
 }
 
 /*
-StartBandScan Start Band scan
+StartBandScan Start band scan
 
-Start band scan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-33439  -  Current site has already had a band scan progress.
+Start band scan.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-33439  -  Current site has already had a band scan progress.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -14830,9 +16599,9 @@ func (r WiredNetworkAPIStartIspScanRequest) Execute() (*OperationResponseWithout
 }
 
 /*
-StartIspScan Start Isp scan
+StartIspScan Start ISP scan
 
-Start ISP scan.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-33439  -  Current site has already had a band scan progress.
+Start ISP scan.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33411  -  Current gateway is not connected.<br/>-33439  -  Current site has already had a band scan progress.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID

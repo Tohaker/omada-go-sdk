@@ -4,20 +4,20 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**OverrideSsidEnable** | **bool** | Enable/disable SSID override | 
-**OverrideSsidName** | Pointer to **string** | Override SSID name. It should contain 1 to 32 UTF-8 characters. | [optional] 
-**OverrideSsidPassword** | Pointer to **string** | Override SSID password(when security is WPA-Personal need fill).It should contain 8-63 printable ASCII characters or 8-63 hexadecimal digits. | [optional] 
-**OverrideVlanEnable** | **bool** | Enable/disable VLAN override | 
-**SsidEnable** | Pointer to **bool** | Enable/disable SSID | [optional] 
-**SsidEntryId** | **int32** | This field represents SSID Entry ID.SSID Entry ID can be obtained from &#39;Get ap WLANs override config&#39; interface. | 
-**VlanId** | Pointer to **int32** | VLAN ID | [optional] 
-**VlanPoolIds** | Pointer to **string** | VLAN POOL IDS | [optional] 
+**OverrideSsidEnable** | **bool** | Enable/disable SSID override. When true, &#39;overrideSsidName&#39; is applied, and &#39;overrideSsidPassword&#39; / &#39;overrideVlanEnable&#39; related parameters are validated. | 
+**OverrideSsidName** | **string** | Override SSID name. It should contain 1 to 32 UTF-8 characters. Required in the request; it takes effect only when &#39;overrideSsidEnable&#39; is true. | 
+**OverrideSsidPassword** | Pointer to **string** | Override SSID password. Optional. It takes effect only when &#39;overrideSsidEnable&#39; is true and the security of the SSID is WPA-Personal; passing it for other security modes is rejected. It should contain 8-63 printable ASCII characters or 8-63 hexadecimal digits. | [optional] 
+**OverrideVlanEnable** | **bool** | Enable/disable VLAN override. When true (and &#39;overrideSsidEnable&#39; is true), &#39;vlanId&#39; or &#39;vlanPoolIds&#39; must be provided. | 
+**SsidEnable** | **bool** | Enable/disable SSID on this AP | 
+**SsidEntryId** | **int32** | This field represents SSID Entry ID.SSID Entry ID can be obtained from &#39;Get AP WLANs override config V2&#39; interface. | 
+**VlanId** | Pointer to **int32** | VLAN ID. Required when &#39;overrideVlanEnable&#39; is true and &#39;vlanPoolIds&#39; is not provided. | [optional] 
+**VlanPoolIds** | Pointer to **string** | VLAN Pool IDs. Required when &#39;overrideVlanEnable&#39; is true and &#39;vlanId&#39; is not provided. | [optional] 
 
 ## Methods
 
 ### NewSsidOverrideOpenApiV2VO
 
-`func NewSsidOverrideOpenApiV2VO(overrideSsidEnable bool, overrideVlanEnable bool, ssidEntryId int32, ) *SsidOverrideOpenApiV2VO`
+`func NewSsidOverrideOpenApiV2VO(overrideSsidEnable bool, overrideSsidName string, overrideVlanEnable bool, ssidEnable bool, ssidEntryId int32, ) *SsidOverrideOpenApiV2VO`
 
 NewSsidOverrideOpenApiV2VO instantiates a new SsidOverrideOpenApiV2VO object
 This constructor will assign default values to properties that have it defined,
@@ -71,11 +71,6 @@ and a boolean to check if the value has been set.
 
 SetOverrideSsidName sets OverrideSsidName field to given value.
 
-### HasOverrideSsidName
-
-`func (o *SsidOverrideOpenApiV2VO) HasOverrideSsidName() bool`
-
-HasOverrideSsidName returns a boolean if a field has been set.
 
 ### GetOverrideSsidPassword
 
@@ -141,11 +136,6 @@ and a boolean to check if the value has been set.
 
 SetSsidEnable sets SsidEnable field to given value.
 
-### HasSsidEnable
-
-`func (o *SsidOverrideOpenApiV2VO) HasSsidEnable() bool`
-
-HasSsidEnable returns a boolean if a field has been set.
 
 ### GetSsidEntryId
 

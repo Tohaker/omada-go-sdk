@@ -17,10 +17,11 @@ import (
 // checks if the HotspotRadiusSettingResOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &HotspotRadiusSettingResOpenApiVO{}
 
-// HotspotRadiusSettingResOpenApiVO Hotspot: RADIUS Portal setting, required when [authType] is 11 and hotspot [enabledTypes] contains 8.
+// HotspotRadiusSettingResOpenApiVO struct for HotspotRadiusSettingResOpenApiVO
 type HotspotRadiusSettingResOpenApiVO struct {
 	// RADIUS auth mode, should be a value as follows: 1: PAP; 2: CHAP
 	AuthMode *int32 `json:"authMode,omitempty"`
+	// RADIUS auth timeout setting.
 	AuthTimeout *AuthTimeOpenApiVO `json:"authTimeout,omitempty"`
 	// Whether to support disconnect messages. Only for Omada Local Controller
 	DisconnectReq *bool `json:"disconnectReq,omitempty"`

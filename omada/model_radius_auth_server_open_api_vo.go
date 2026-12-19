@@ -19,7 +19,7 @@ import (
 // checks if the RadiusAuthServerOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &RadiusAuthServerOpenApiVO{}
 
-// RadiusAuthServerOpenApiVO Radius authentication server list
+// RadiusAuthServerOpenApiVO struct for RadiusAuthServerOpenApiVO
 type RadiusAuthServerOpenApiVO struct {
 	// CA certification profile id
 	CaCert *string `json:"caCert,omitempty"`
@@ -31,7 +31,7 @@ type RadiusAuthServerOpenApiVO struct {
 	RadiusPort int32 `json:"radiusPort"`
 	// Radius authentication server password, radiusPwd should contain 1 to 64 characters,The question mark (?), double quote (\"), percent sign (%), and backslash (\\) may cause the RADIUS function to fail and are not recommended.
 	RadiusPwd string `json:"radiusPwd"`
-	// Radius authentication server IP. In Pro Site of the Omada Pro Controller, [radiusServerIp] should be a valid IP or domain address. In Omada Controller and Basic Site of the Omada Pro Controller, [radiusServerIp] should be a valid IP address.
+	// Radius authentication server IP. [radiusServerIp] should be a valid IP or domain address.
 	RadiusServerIp string `json:"radiusServerIp"`
 }
 

@@ -21,9 +21,11 @@ var _ MappedNullable = &BatchOswPortSettingVO{}
 
 // BatchOswPortSettingVO struct for BatchOswPortSettingVO
 type BatchOswPortSettingVO struct {
+	// Speed Limit. Required when bandWidthCtrlType is 1 (Rate Limit).
 	BandCtrl *OswBandCtrlVO `json:"bandCtrl,omitempty"`
-	// BandWidthCtrlType should be a value as follows: 0: Off; 1: Rate Limit; 2: Storming Control
+	// BandWidthCtrlType should be a value as follows: 0: Off; 1: Rate Limit; 2: Storming Control. Unless profileOverrideEnable is false or the port operation is aggregating (or mirroring, for Storm Control only): 1 requires bandCtrl with at least one of ingressEnable/egressEnable true; 2 requires stormCtrl with at least one of broadcastEnable/multicastEnable/unknownUnicastEnable true.
 	BandWidthCtrlType *int32 `json:"bandWidthCtrlType,omitempty"`
+	// Dhcp L2 Relay Setting
 	DhcpL2RelaySettings *OswPortDhcpL2RelayVO `json:"dhcpL2RelaySettings,omitempty"`
 	// Indicates whether to disable
 	Disable *bool `json:"disable,omitempty"`
@@ -49,6 +51,7 @@ type BatchOswPortSettingVO struct {
 	IgmpSnoopingEnable *bool `json:"igmpSnoopingEnable,omitempty"`
 	// When the operation changes from aggregating to switching, this parameter should be set to true, and the \"lagSetting\" parameter needs to include the lagId.
 	LagDelete *bool `json:"lagDelete,omitempty"`
+	// Lag Setting. Required when operation is \"aggregating\" (with lagId/id and lagType) or lagDelete is true (with lagId/id).
 	LagSetting *OswLagBasicVO `json:"lagSetting,omitempty"`
 	// Link Speed should be a value as follows: 0: auto; 1: 10M; 2: 100M; 3: 1000M; 4: 2.5G; 5: 10G
 	LinkSpeed *int32 `json:"linkSpeed,omitempty"`
@@ -64,15 +67,15 @@ type BatchOswPortSettingVO struct {
 	MirroredPorts []int32 `json:"mirroredPorts,omitempty"`
 	// Indicates whether mld fast leave is enabled
 	MldFastLeaveEnable *bool `json:"mldFastLeaveEnable,omitempty"`
-	// Port or Lag Name
+	// Port or Lag Name, should be 1 to 128 characters without leading or trailing spaces, should not contain ? or \", should not start with +, @, = or -, and should not contain emoji characters.
 	Name *string `json:"name,omitempty"`
 	// Native Network Bridge Vlan.
 	NativeBridgeVlan *int32 `json:"nativeBridgeVlan,omitempty"`
-	// Native Network ID, Native Network cannot be selected from Tagged Networks or Untagged Networks.
+	// Native Network ID, Native Network cannot be selected from Tagged Networks or Untagged Networks. Use \"none\" for no native network.
 	NativeNetworkId *string `json:"nativeNetworkId,omitempty"`
 	// Network Tags Setting should be a value as follows: 0: Allow All; 1: Block All; 2: Custom
 	NetworkTagsSetting *int32 `json:"networkTagsSetting,omitempty"`
-	// Operation should be a value as follows: \"switching\" or \"mirroring\" or \"aggregating\"
+	// Operation should be a value as follows: \"switching\" or \"mirroring\" or \"aggregating\". When operation is \"aggregating\", lagSetting, lagSetting.lagId (or id) and lagSetting.lagType are required.
 	Operation *string `json:"operation,omitempty"`
 	// Poe should be a value as follows: 0: Off; 1: 802.3at/af
 	Poe *int32 `json:"poe,omitempty"`
@@ -80,12 +83,17 @@ type BatchOswPortSettingVO struct {
 	PortAlertEnable *bool `json:"portAlertEnable,omitempty"`
 	// Indicates whether port isolation is enabled
 	PortIsolationEnable *bool `json:"portIsolationEnable,omitempty"`
+	// Port numbers to modify in batch, for example: [1, 2].
 	PortList []int32 `json:"portList"`
+	// Port Security LLDP Setting
+	PortSecurityLldpSetting *PortSecurityLldpVO `json:"portSecurityLldpSetting,omitempty"`
+	// Port Security Mac Learning Setting
+	PortSecurityMacLearningSetting *PortSecurityLearnModeVO `json:"portSecurityMacLearningSetting,omitempty"`
 	// Profile ID is required (not null) when modifying a single port.
 	ProfileId *string `json:"profileId,omitempty"`
-	// Indicates whether to enable Profile Override before v6.2.10; Indicates the fill mode of port configuration after v6.2.10: true: custom; false: follow profile
+	// Indicates whether to enable Profile Override before v6.2.10; Indicates the fill mode of port configuration after v6.2.10: true: custom; false: follow profile.Only valid when profileId exist.
 	ProfileOverrideEnable *bool `json:"profileOverrideEnable,omitempty"`
-	// Indicates the fill mode of vlan configuration: true: custom; false: follow profile
+	// Indicates the fill mode of vlan configuration: true: custom; false: follow profile.Only valid when profileId exist.
 	ProfileVlanOverrideEnable *bool `json:"profileVlanOverrideEnable,omitempty"`
 	// Indicates whether the ES device port has enabled the Qos scheduling queue configuration
 	QosQueueEnable *bool `json:"qosQueueEnable,omitempty"`
@@ -95,31 +103,33 @@ type BatchOswPortSettingVO struct {
 	RemovedOuiBasedRuleIds []string `json:"removedOuiBasedRuleIds,omitempty"`
 	// Indicates whether SpanningTree is enabled
 	SpanningTreeEnable *bool `json:"spanningTreeEnable,omitempty"`
+	// SpanningTree Setting
 	SpanningTreeSetting *SpanningTreeSettingVO `json:"spanningTreeSetting,omitempty"`
+	// Storm Control. Required when bandWidthCtrlType is 2 (Storming Control).
 	StormCtrl *OswStormCtrlVO `json:"stormCtrl,omitempty"`
-	// Tag Network Bridge Vlan Map
+	// Tagged VLANs configured on each bridge VLAN. The map key is the bridge VLAN ID, and the map value is the set of tagged VLAN IDs.
 	TagBridgeVlanMap *map[string][]int32 `json:"tagBridgeVlanMap,omitempty"`
 	// Tag ID List
 	TagIds []string `json:"tagIds,omitempty"`
-	// Tag Network IDs
+	// Tag Network IDs. TagNetworkIds and untagNetworkIds should not be both empty.
 	TagNetworkIds []string `json:"tagNetworkIds,omitempty"`
 	// Indicates whether Topology Notify is enabled
 	TopoNotifyEnable *bool `json:"topoNotifyEnable,omitempty"`
 	// TrustMode should be a value as follows: 0: Untrusted; 1: Trust 802.1p; 2: Trust DSCP
 	TrustMode *int32 `json:"trustMode,omitempty"`
-	// Untag Network Bridge Vlan Map
+	// Untagged VLANs configured on each bridge VLAN. The map key is the bridge VLAN ID, and the map value is the set of untagged VLAN IDs.
 	UntagBridgeVlanMap *map[string][]int32 `json:"untagBridgeVlanMap,omitempty"`
-	// Untag Network IDs
+	// Untag Network IDs. TagNetworkIds and untagNetworkIds should not be both empty.
 	UntagNetworkIds []string `json:"untagNetworkIds,omitempty"`
 	// Voice Network Bridge Vlan
 	VoiceBridgeVlan *int32 `json:"voiceBridgeVlan,omitempty"`
-	// Voice DSCP
+	// Voice DSCP, value of voice DSCP is from 0 to 63. Required when voiceDscpEnable is true.
 	VoiceDscp *int32 `json:"voiceDscp,omitempty"`
 	// Indicates whether voice DSCP is enabled
 	VoiceDscpEnable *bool `json:"voiceDscpEnable,omitempty"`
 	// Indicates whether voice network is enabled
 	VoiceNetworkEnable *bool `json:"voiceNetworkEnable,omitempty"`
-	// Voice Network ID
+	// Voice Network ID. Required when voiceNetworkEnable is true.
 	VoiceNetworkId *string `json:"voiceNetworkId,omitempty"`
 }
 
@@ -1159,6 +1169,70 @@ func (o *BatchOswPortSettingVO) SetPortList(v []int32) {
 	o.PortList = v
 }
 
+// GetPortSecurityLldpSetting returns the PortSecurityLldpSetting field value if set, zero value otherwise.
+func (o *BatchOswPortSettingVO) GetPortSecurityLldpSetting() PortSecurityLldpVO {
+	if o == nil || IsNil(o.PortSecurityLldpSetting) {
+		var ret PortSecurityLldpVO
+		return ret
+	}
+	return *o.PortSecurityLldpSetting
+}
+
+// GetPortSecurityLldpSettingOk returns a tuple with the PortSecurityLldpSetting field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *BatchOswPortSettingVO) GetPortSecurityLldpSettingOk() (*PortSecurityLldpVO, bool) {
+	if o == nil || IsNil(o.PortSecurityLldpSetting) {
+		return nil, false
+	}
+	return o.PortSecurityLldpSetting, true
+}
+
+// HasPortSecurityLldpSetting returns a boolean if a field has been set.
+func (o *BatchOswPortSettingVO) HasPortSecurityLldpSetting() bool {
+	if o != nil && !IsNil(o.PortSecurityLldpSetting) {
+		return true
+	}
+
+	return false
+}
+
+// SetPortSecurityLldpSetting gets a reference to the given PortSecurityLldpVO and assigns it to the PortSecurityLldpSetting field.
+func (o *BatchOswPortSettingVO) SetPortSecurityLldpSetting(v PortSecurityLldpVO) {
+	o.PortSecurityLldpSetting = &v
+}
+
+// GetPortSecurityMacLearningSetting returns the PortSecurityMacLearningSetting field value if set, zero value otherwise.
+func (o *BatchOswPortSettingVO) GetPortSecurityMacLearningSetting() PortSecurityLearnModeVO {
+	if o == nil || IsNil(o.PortSecurityMacLearningSetting) {
+		var ret PortSecurityLearnModeVO
+		return ret
+	}
+	return *o.PortSecurityMacLearningSetting
+}
+
+// GetPortSecurityMacLearningSettingOk returns a tuple with the PortSecurityMacLearningSetting field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *BatchOswPortSettingVO) GetPortSecurityMacLearningSettingOk() (*PortSecurityLearnModeVO, bool) {
+	if o == nil || IsNil(o.PortSecurityMacLearningSetting) {
+		return nil, false
+	}
+	return o.PortSecurityMacLearningSetting, true
+}
+
+// HasPortSecurityMacLearningSetting returns a boolean if a field has been set.
+func (o *BatchOswPortSettingVO) HasPortSecurityMacLearningSetting() bool {
+	if o != nil && !IsNil(o.PortSecurityMacLearningSetting) {
+		return true
+	}
+
+	return false
+}
+
+// SetPortSecurityMacLearningSetting gets a reference to the given PortSecurityLearnModeVO and assigns it to the PortSecurityMacLearningSetting field.
+func (o *BatchOswPortSettingVO) SetPortSecurityMacLearningSetting(v PortSecurityLearnModeVO) {
+	o.PortSecurityMacLearningSetting = &v
+}
+
 // GetProfileId returns the ProfileId field value if set, zero value otherwise.
 func (o *BatchOswPortSettingVO) GetProfileId() string {
 	if o == nil || IsNil(o.ProfileId) {
@@ -1935,6 +2009,12 @@ func (o BatchOswPortSettingVO) ToMap() (map[string]interface{}, error) {
 		toSerialize["portIsolationEnable"] = o.PortIsolationEnable
 	}
 	toSerialize["portList"] = o.PortList
+	if !IsNil(o.PortSecurityLldpSetting) {
+		toSerialize["portSecurityLldpSetting"] = o.PortSecurityLldpSetting
+	}
+	if !IsNil(o.PortSecurityMacLearningSetting) {
+		toSerialize["portSecurityMacLearningSetting"] = o.PortSecurityMacLearningSetting
+	}
 	if !IsNil(o.ProfileId) {
 		toSerialize["profileId"] = o.ProfileId
 	}

@@ -21,6 +21,7 @@ var _ MappedNullable = &CreateFormAuthOpenApiVO{}
 
 // CreateFormAuthOpenApiVO Survey authentication
 type CreateFormAuthOpenApiVO struct {
+	// Authentication timeout time. Display when enabled, otherwise no display.
 	AuthTimeout AuthTimeOpenApiVO `json:"authTimeout"`
 	// Form card list.
 	CardList []FormAuthCardOpenApiVO `json:"cardList"`

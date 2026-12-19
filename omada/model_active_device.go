@@ -17,7 +17,7 @@ import (
 // checks if the ActiveDevice type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ActiveDevice{}
 
-// ActiveDevice Most Active APs devices by traffic
+// ActiveDevice struct for ActiveDevice
 type ActiveDevice struct {
 	// Device MAC address, linked to the device details page
 	Mac *string `json:"mac,omitempty"`

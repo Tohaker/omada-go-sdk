@@ -19,15 +19,15 @@ import (
 // checks if the LogNotificationEditOpenApiV2VO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &LogNotificationEditOpenApiV2VO{}
 
-// LogNotificationEditOpenApiV2VO Event Notification List
+// LogNotificationEditOpenApiV2VO struct for LogNotificationEditOpenApiV2VO
 type LogNotificationEditOpenApiV2VO struct {
 	// Log Notification Enable or Disable Email
 	Email bool `json:"email"`
 	// Log Notification Enable or Disable
 	Enable bool `json:"enable"`
-	// For the values of Log Notification Key, refer to section 5.6.1 of the Open API Access
+	// For the values of Log Notification Key, refer to section 7.6.1 of the OpenAPI Access Guide
 	Key string `json:"key"`
-	// Log Notification Category Enable or Disable Webhook (This config applies to the Omada Pro Controller only and should not bu null)
+	// Log Notification Category Enable or Disable Webhook
 	Webhook *bool `json:"webhook,omitempty"`
 }
 

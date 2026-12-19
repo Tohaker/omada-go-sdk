@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CckRatesDisable** | Pointer to **bool** | Whether to disable 2G CCK Rates. If this field is true, Parameter [lowerDensity2g] can not enter the following values: [1, 2, 5.5, 11]. | [optional] 
-**ClientRatesRequire2g** | Pointer to **bool** | Whether to require clients to use rates at or above the specified value of 2.4GHz Data Rate Control. | [optional] 
-**ClientRatesRequire5g** | Pointer to **bool** | Whether to require clients to use rates at or above the specified value of 5GHz Data Rate Control. | [optional] 
-**ClientRatesRequire6g** | Pointer to **bool** | Whether to require clients to use rates at or above the specified value of 6GHz Data Rate Control. | [optional] 
+**CckRatesDisable** | Pointer to **bool** | Whether to disable 2G CCK Rates. If this field is true, Parameter [lowerDensity2g] can not enter the following values: [1, 2, 5.5, 11]. true: disable CCK rates; false: allow CCK rates. | [optional] 
+**ClientRatesRequire2g** | Pointer to **bool** | Whether to require clients to use rates at or above the specified value of 2.4GHz Data Rate Control. true: required; false: not required. | [optional] 
+**ClientRatesRequire5g** | Pointer to **bool** | Whether to require clients to use rates at or above the specified value of 5GHz Data Rate Control. true: required; false: not required. | [optional] 
+**ClientRatesRequire6g** | Pointer to **bool** | Whether to require clients to use rates at or above the specified value of 6GHz Data Rate Control. true: required; false: not required. | [optional] 
 **HigherDensity2g** | Pointer to **int32** | 2.4GHz Data Rate Control higher density value(Unit: Mbps); It should be a value as follows: [54]. | [optional] 
 **HigherDensity5g** | Pointer to **int32** | 5GHz Data Rate Control higher density value(Unit: Mbps); It should be a value as follows: [54]. | [optional] 
 **HigherDensity6g** | Pointer to **int32** | 6GHz Data Rate Control higher density value(Unit: Mbps); It should be a value as follows: [54]. | [optional] 
@@ -15,15 +15,15 @@ Name | Type | Description | Notes
 **LowerDensity5g** | Pointer to **int32** | 5GHz Data Rate Control lower density value(Unit: Mbps); It should be a value as follows: [6, 9, 12, 18, 24, 36, 48, 54]. | [optional] 
 **LowerDensity6g** | Pointer to **int32** | 6GHz Data Rate Control lower density value(Unit: Mbps); It should be a value as follows: [6, 9, 12, 18, 24, 36, 48, 54]. | [optional] 
 **ManageRateControl2g** | Pointer to **float32** | 2.4GHz Manage Rate Control lower density value(Unit: Mbps); It should be a value as follows: [1, 2, 5.5, 6, 9, 11, 12, 18, 24, 36, 48, 54]. The higher density value is fixed at 54. | [optional] 
-**ManageRateControl2gEnable** | Pointer to **bool** | Whether to enable 2.4GHz Manage Rate Control. | [optional] 
+**ManageRateControl2gEnable** | Pointer to **bool** | Whether to enable 2.4GHz Manage Rate Control. true: enabled; false: disabled. | [optional] 
 **ManageRateControl5g** | Pointer to **int32** | 5GHz Manage Rate Control lower density value(Unit: Mbps); It should be a value as follows: [6, 9, 12, 18, 24, 36, 48, 54]. The higher density value is fixed at 54. | [optional] 
-**ManageRateControl5gEnable** | Pointer to **bool** | Whether to enable 5GHz Manage Rate Control. | [optional] 
-**Rate2gCtrlEnable** | Pointer to **bool** | Whether to enable 2.4GHz Data Rate Control | [optional] 
-**Rate5gCtrlEnable** | Pointer to **bool** | Whether to enable 5GHz Data Rate Control. | [optional] 
-**Rate6gCtrlEnable** | Pointer to **bool** | Whether to enable 6GHz Data Rate Control. | [optional] 
-**SendBeacons2g** | Pointer to **bool** | Whether to enable send beacons at 1Mbps of 2.4GHz Data Rate Control. | [optional] 
-**SendBeacons5g** | Pointer to **bool** | Whether to enable send beacons at 6Mbps of 5GHz Data Rate Control. | [optional] 
-**SendBeacons6g** | Pointer to **bool** | Whether to enable send beacons at 6Mbps of 6GHz Data Rate Control. | [optional] 
+**ManageRateControl5gEnable** | Pointer to **bool** | Whether to enable 5GHz Manage Rate Control. true: enabled; false: disabled. | [optional] 
+**Rate2gCtrlEnable** | Pointer to **bool** | Whether to enable 2.4GHz Data Rate Control. true: enabled; false: disabled. | [optional] 
+**Rate5gCtrlEnable** | Pointer to **bool** | Whether to enable 5GHz Data Rate Control. true: enabled; false: disabled. | [optional] 
+**Rate6gCtrlEnable** | Pointer to **bool** | Whether to enable 6GHz Data Rate Control. true: enabled; false: disabled. | [optional] 
+**SendBeacons2g** | Pointer to **bool** | Whether to enable send beacons at 6Mbps of 2.4GHz Data Rate Control. true: enabled; false: disabled. | [optional] 
+**SendBeacons5g** | Pointer to **bool** | Whether to enable send beacons at 6Mbps of 5GHz Data Rate Control. true: enabled; false: disabled. | [optional] 
+**SendBeacons6g** | Pointer to **bool** | Whether to enable send beacons at 6Mbps of 6GHz Data Rate Control. true: enabled; false: disabled. | [optional] 
 
 ## Methods
 

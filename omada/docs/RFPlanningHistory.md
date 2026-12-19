@@ -11,17 +11,20 @@ Name | Type | Description | Notes
 **ChannelDeployEnable** | Pointer to **bool** | Whether to enable channel deployment. | [optional] 
 **ChannelWidthDeployEnable** | Pointer to **bool** | Whether to enable channel width deployment. | [optional] 
 **CurrentConfig** | Pointer to **int32** | 0: This entry does not correspond to the current configuration. 1: The recommended values are the current configuration. 2: The previous/origin values are the current configuration. | [optional] 
-**FailedMacs2g** | Pointer to **string** |  | [optional] 
-**FailedMacs5g** | Pointer to **string** |  | [optional] 
-**FailedMacs6g** | Pointer to **string** |  | [optional] 
+**DeviceNumInfo** | Pointer to [**WLANOptimizationDeviceResultSummary**](WLANOptimizationDeviceResultSummary.md) | The number of devices that support WLAN Optimization, the number of devices that do not support WLAN Optimization, and the number of devices that failed to scan. | [optional] 
+**FailedMacs2g** | Pointer to **string** | MAC addresses of the devices that failed to scan on the 2.4 GHz band. | [optional] 
+**FailedMacs5g** | Pointer to **string** | MAC addresses of the devices that failed to scan on the 5 GHz band. | [optional] 
+**FailedMacs6g** | Pointer to **string** | MAC addresses of the devices that failed to scan on the 6 GHz band. | [optional] 
+**Id** | Pointer to **string** | Planning histroy ID, unified primary ID | [optional] 
 **IsAppliedSuccess** | Pointer to **bool** | True: Succeeded to apply settings recommended by the algorithm. False or null: Failed to apply settings recommended by the algorithm.  | [optional] 
 **IsScanSuccess** | Pointer to **bool** | True: Succeeded to obtain device scan results. False: Failed to obtain device scan results. | [optional] 
 **Length** | Pointer to **int32** | Parameter [length] means the duration of the WLAN Optimization in seconds. | [optional] 
 **Mode** | Pointer to **int32** | 0: by WLAN Optimization schedule. 1: by one-click WLAN Optimization. 2: by RRM schedule(Deprecated). 3: by RRM adaptive. | [optional] 
-**Msg** | Pointer to **string** |  | [optional] 
-**MsgType** | Pointer to **int32** |  | [optional] 
-**PlanningHistroyId** | Pointer to **string** | Planning histroy ID. | [optional] 
+**Msg** | Pointer to **string** | Detailed error message shown when the scan fails. | [optional] 
+**MsgType** | Pointer to **int32** | Message type code corresponding to msg. It should be a value as follows:-1: normal (no error message); 0: Failed to apply Wi-Fi optimization to some devices; 1: No SSIDs are configured on the corresponding radio band; 2: No connected APs; 3: Scan for power adjustment failed; 4: Please configure AI WLAN optimization and then apply the feature; 5: No wired APs available for AI RF Planning; 6: RF Scanning, this may take several minutes; 7: No APs available for AI RF Planning. | [optional] 
+**PlanningHistroyId** | Pointer to **string** | Planning histroy ID, kept for backward compatibility and equivalent to id. This field will be removed in a future release; use id instead. | [optional] 
 **PowerAdjustEnable** | Pointer to **bool** | Whether to enable power adjustment. | [optional] 
+**Result** | Pointer to **int32** | 0: Succeeded. 1: Failed. 2: No Action. | [optional] 
 **Time** | Pointer to **int64** | Timestamp corresponding to the start of optimization. | [optional] 
 
 ## Methods
@@ -218,6 +221,31 @@ SetCurrentConfig sets CurrentConfig field to given value.
 
 HasCurrentConfig returns a boolean if a field has been set.
 
+### GetDeviceNumInfo
+
+`func (o *RFPlanningHistory) GetDeviceNumInfo() WLANOptimizationDeviceResultSummary`
+
+GetDeviceNumInfo returns the DeviceNumInfo field if non-nil, zero value otherwise.
+
+### GetDeviceNumInfoOk
+
+`func (o *RFPlanningHistory) GetDeviceNumInfoOk() (*WLANOptimizationDeviceResultSummary, bool)`
+
+GetDeviceNumInfoOk returns a tuple with the DeviceNumInfo field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDeviceNumInfo
+
+`func (o *RFPlanningHistory) SetDeviceNumInfo(v WLANOptimizationDeviceResultSummary)`
+
+SetDeviceNumInfo sets DeviceNumInfo field to given value.
+
+### HasDeviceNumInfo
+
+`func (o *RFPlanningHistory) HasDeviceNumInfo() bool`
+
+HasDeviceNumInfo returns a boolean if a field has been set.
+
 ### GetFailedMacs2g
 
 `func (o *RFPlanningHistory) GetFailedMacs2g() string`
@@ -292,6 +320,31 @@ SetFailedMacs6g sets FailedMacs6g field to given value.
 `func (o *RFPlanningHistory) HasFailedMacs6g() bool`
 
 HasFailedMacs6g returns a boolean if a field has been set.
+
+### GetId
+
+`func (o *RFPlanningHistory) GetId() string`
+
+GetId returns the Id field if non-nil, zero value otherwise.
+
+### GetIdOk
+
+`func (o *RFPlanningHistory) GetIdOk() (*string, bool)`
+
+GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetId
+
+`func (o *RFPlanningHistory) SetId(v string)`
+
+SetId sets Id field to given value.
+
+### HasId
+
+`func (o *RFPlanningHistory) HasId() bool`
+
+HasId returns a boolean if a field has been set.
 
 ### GetIsAppliedSuccess
 
@@ -492,6 +545,31 @@ SetPowerAdjustEnable sets PowerAdjustEnable field to given value.
 `func (o *RFPlanningHistory) HasPowerAdjustEnable() bool`
 
 HasPowerAdjustEnable returns a boolean if a field has been set.
+
+### GetResult
+
+`func (o *RFPlanningHistory) GetResult() int32`
+
+GetResult returns the Result field if non-nil, zero value otherwise.
+
+### GetResultOk
+
+`func (o *RFPlanningHistory) GetResultOk() (*int32, bool)`
+
+GetResultOk returns a tuple with the Result field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetResult
+
+`func (o *RFPlanningHistory) SetResult(v int32)`
+
+SetResult sets Result field to given value.
+
+### HasResult
+
+`func (o *RFPlanningHistory) HasResult() bool`
+
+HasResult returns a boolean if a field has been set.
 
 ### GetTime
 

@@ -19,9 +19,13 @@ var _ MappedNullable = &TopApByTrafficAndClientVO{}
 
 // TopApByTrafficAndClientVO struct for TopApByTrafficAndClientVO
 type TopApByTrafficAndClientVO struct {
+	// APs with the most clients
 	TopApByClientMax []TopModelBaseVO `json:"topApByClientMax,omitempty"`
+	// APs with the fewest clients
 	TopApByClientMin []TopModelBaseVO `json:"topApByClientMin,omitempty"`
+	// APs with the highest traffic
 	TopApByTrafficMax []TopModelBaseVO `json:"topApByTrafficMax,omitempty"`
+	// APs with the lowest traffic
 	TopApByTrafficMin []TopModelBaseVO `json:"topApByTrafficMin,omitempty"`
 }
 

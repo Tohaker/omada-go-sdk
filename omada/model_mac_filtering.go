@@ -21,7 +21,7 @@ var _ MappedNullable = &MacFiltering{}
 
 // MacFiltering struct for MacFiltering
 type MacFiltering struct {
-	// Filter mode should be a value as follows: 0: allow; 1: deny.
+	// Filter mode should be a value as follows: 0: allow; 1: deny. Required.
 	FilterMode int32 `json:"filterMode"`
 	// ID of the MAC filtering entity.
 	Id *string `json:"id,omitempty"`
@@ -29,9 +29,9 @@ type MacFiltering struct {
 	MacAddresses []OsgMacFilterAddressOpenApiVO `json:"macAddresses,omitempty"`
 	// MAC groups of the MAC filtering entity. MAC group can be created using 'Create a new group profile' interface, and MAC group ID can be obtained from 'Get group profile list' interface.
 	MacGroupIds []string `json:"macGroupIds,omitempty"`
-	// Name of the MAC filtering entity.
+	// Name of the MAC filtering entity. Required.
 	Name string `json:"name"`
-	// Type should be a value as follows: 0: macAddresses; 1: macGroupIds.
+	// Type should be a value as follows: 0: macAddresses; 1: macGroupIds. Required.
 	Type int32 `json:"type"`
 }
 

@@ -17,7 +17,7 @@ import (
 // checks if the OswStackInfoVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswStackInfoVO{}
 
-// OswStackInfoVO The osw stack.
+// OswStackInfoVO struct for OswStackInfoVO
 type OswStackInfoVO struct {
 	// The mac of the master device of the stack device.
 	MasterMac *string `json:"masterMac,omitempty"`

@@ -25,39 +25,77 @@ type IntelliRecoverClientAPI interface {
 	/*
 	AddMonitorClients Add client into intelli recover client list
 
-	Add client into intelli recover client list<br/><br/>The interface requires one of the permissions: <br/>Device Recovery Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Deprecated add path; use the monitor-client collection endpoint.<br/><br/>The interface requires one of the permissions: <br/>Site IntelliRecover Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return IntelliRecoverClientAPIAddMonitorClientsRequest
+
+	Deprecated
 	*/
 	AddMonitorClients(ctx context.Context, omadacId string, siteId string) IntelliRecoverClientAPIAddMonitorClientsRequest
 
 	// AddMonitorClientsExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	AddMonitorClientsExecute(r IntelliRecoverClientAPIAddMonitorClientsRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	BatchDeleteMonitorClients Batch delete existing intelli recover clients
+
+	Delete the intelli recover client<br/><br/>The interface requires one of the permissions: <br/>Site IntelliRecover Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return IntelliRecoverClientAPIBatchDeleteMonitorClientsRequest
+	*/
+	BatchDeleteMonitorClients(ctx context.Context, omadacId string, siteId string) IntelliRecoverClientAPIBatchDeleteMonitorClientsRequest
+
+	// BatchDeleteMonitorClientsExecute executes the request
+	//  @return OperationResponseWithoutResult
+	BatchDeleteMonitorClientsExecute(r IntelliRecoverClientAPIBatchDeleteMonitorClientsRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	CreateMonitorClient Add client into intelli recover client list
+
+	Add client into intelli recover client list<br/><br/>The interface requires one of the permissions: <br/>Site IntelliRecover Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return IntelliRecoverClientAPICreateMonitorClientRequest
+	*/
+	CreateMonitorClient(ctx context.Context, omadacId string, siteId string) IntelliRecoverClientAPICreateMonitorClientRequest
+
+	// CreateMonitorClientExecute executes the request
+	//  @return OperationResponseWithoutResult
+	CreateMonitorClientExecute(r IntelliRecoverClientAPICreateMonitorClientRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	DeleteMonitorClients Delete the intelli recover client
 
-	Delete the intelli recover client<br/><br/>The interface requires one of the permissions: <br/>Device Recovery Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Delete the intelli recover client<br/><br/>The interface requires one of the permissions: <br/>Site IntelliRecover Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return IntelliRecoverClientAPIDeleteMonitorClientsRequest
+
+	Deprecated
 	*/
 	DeleteMonitorClients(ctx context.Context, omadacId string, siteId string) IntelliRecoverClientAPIDeleteMonitorClientsRequest
 
 	// DeleteMonitorClientsExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	DeleteMonitorClientsExecute(r IntelliRecoverClientAPIDeleteMonitorClientsRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	GetEligibleClientList Obtain the list of clients that can be monitored
 
-	Obtain the list of clients that can be monitored<br/><br/>The interface requires one of the permissions: <br/>Device Recovery View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Obtain the list of clients that can be monitored<br/><br/>The interface requires one of the permissions: <br/>Site IntelliRecover Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -73,7 +111,7 @@ type IntelliRecoverClientAPI interface {
 	/*
 	GetGridMonitorClient Get the intelli recover client list
 
-	Get the intelli recover client list<br/><br/>The interface requires one of the permissions: <br/>Device Recovery View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Get the intelli recover client list<br/><br/>The interface requires one of the permissions: <br/>Site IntelliRecover Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -87,9 +125,9 @@ type IntelliRecoverClientAPI interface {
 	GetGridMonitorClientExecute(r IntelliRecoverClientAPIGetGridMonitorClientRequest) (*OperationResponseGridVOMonitorClient, *http.Response, error)
 
 	/*
-	RebootClientUplinkPoe Reboot the client uplinkDevice poe
+	RebootClientUplinkPoe Reboot the client uplinkDevice PoE
 
-	Reboot the client uplinkDevice poe<br/><br/>The interface requires one of the permissions: <br/>Device Recovery Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Reboot the client uplinkDevice PoE<br/><br/>The interface requires one of the permissions: <br/>Site IntelliRecover Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -105,7 +143,7 @@ type IntelliRecoverClientAPI interface {
 	/*
 	VerifyMonitorClient Verify if the client is allowed to be monitored
 
-	Verify if the client is allowed to be monitored<br/><br/>The interface requires one of the permissions: <br/>Device Recovery View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+	Verify if the client is allowed to be monitored<br/><br/>The interface requires one of the permissions: <br/>Site IntelliRecover Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -142,12 +180,14 @@ func (r IntelliRecoverClientAPIAddMonitorClientsRequest) Execute() (*OperationRe
 /*
 AddMonitorClients Add client into intelli recover client list
 
-Add client into intelli recover client list<br/><br/>The interface requires one of the permissions: <br/>Device Recovery Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Deprecated add path; use the monitor-client collection endpoint.<br/><br/>The interface requires one of the permissions: <br/>Site IntelliRecover Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return IntelliRecoverClientAPIAddMonitorClientsRequest
+
+Deprecated
 */
 func (a *IntelliRecoverClientAPIService) AddMonitorClients(ctx context.Context, omadacId string, siteId string) IntelliRecoverClientAPIAddMonitorClientsRequest {
 	return IntelliRecoverClientAPIAddMonitorClientsRequest{
@@ -160,6 +200,7 @@ func (a *IntelliRecoverClientAPIService) AddMonitorClients(ctx context.Context, 
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *IntelliRecoverClientAPIService) AddMonitorClientsExecute(r IntelliRecoverClientAPIAddMonitorClientsRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -174,6 +215,270 @@ func (a *IntelliRecoverClientAPIService) AddMonitorClientsExecute(r IntelliRecov
 	}
 
 	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/monitor-client/add"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.addMonitorClientList == nil {
+		return localVarReturnValue, nil, reportError("addMonitorClientList is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.addMonitorClientList
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type IntelliRecoverClientAPIBatchDeleteMonitorClientsRequest struct {
+	ctx context.Context
+	ApiService IntelliRecoverClientAPI
+	omadacId string
+	siteId string
+	deleteIntelliRecoverClient *DeleteIntelliRecoverClient
+}
+
+func (r IntelliRecoverClientAPIBatchDeleteMonitorClientsRequest) DeleteIntelliRecoverClient(deleteIntelliRecoverClient DeleteIntelliRecoverClient) IntelliRecoverClientAPIBatchDeleteMonitorClientsRequest {
+	r.deleteIntelliRecoverClient = &deleteIntelliRecoverClient
+	return r
+}
+
+func (r IntelliRecoverClientAPIBatchDeleteMonitorClientsRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.BatchDeleteMonitorClientsExecute(r)
+}
+
+/*
+BatchDeleteMonitorClients Batch delete existing intelli recover clients
+
+Delete the intelli recover client<br/><br/>The interface requires one of the permissions: <br/>Site IntelliRecover Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return IntelliRecoverClientAPIBatchDeleteMonitorClientsRequest
+*/
+func (a *IntelliRecoverClientAPIService) BatchDeleteMonitorClients(ctx context.Context, omadacId string, siteId string) IntelliRecoverClientAPIBatchDeleteMonitorClientsRequest {
+	return IntelliRecoverClientAPIBatchDeleteMonitorClientsRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *IntelliRecoverClientAPIService) BatchDeleteMonitorClientsExecute(r IntelliRecoverClientAPIBatchDeleteMonitorClientsRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntelliRecoverClientAPIService.BatchDeleteMonitorClients")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/monitor-client/batch-delete"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.deleteIntelliRecoverClient == nil {
+		return localVarReturnValue, nil, reportError("deleteIntelliRecoverClient is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.deleteIntelliRecoverClient
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type IntelliRecoverClientAPICreateMonitorClientRequest struct {
+	ctx context.Context
+	ApiService IntelliRecoverClientAPI
+	omadacId string
+	siteId string
+	addMonitorClientList *AddMonitorClientList
+}
+
+func (r IntelliRecoverClientAPICreateMonitorClientRequest) AddMonitorClientList(addMonitorClientList AddMonitorClientList) IntelliRecoverClientAPICreateMonitorClientRequest {
+	r.addMonitorClientList = &addMonitorClientList
+	return r
+}
+
+func (r IntelliRecoverClientAPICreateMonitorClientRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.CreateMonitorClientExecute(r)
+}
+
+/*
+CreateMonitorClient Add client into intelli recover client list
+
+Add client into intelli recover client list<br/><br/>The interface requires one of the permissions: <br/>Site IntelliRecover Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return IntelliRecoverClientAPICreateMonitorClientRequest
+*/
+func (a *IntelliRecoverClientAPIService) CreateMonitorClient(ctx context.Context, omadacId string, siteId string) IntelliRecoverClientAPICreateMonitorClientRequest {
+	return IntelliRecoverClientAPICreateMonitorClientRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *IntelliRecoverClientAPIService) CreateMonitorClientExecute(r IntelliRecoverClientAPICreateMonitorClientRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntelliRecoverClientAPIService.CreateMonitorClient")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/monitor-client"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 
@@ -274,12 +579,14 @@ func (r IntelliRecoverClientAPIDeleteMonitorClientsRequest) Execute() (*Operatio
 /*
 DeleteMonitorClients Delete the intelli recover client
 
-Delete the intelli recover client<br/><br/>The interface requires one of the permissions: <br/>Device Recovery Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Delete the intelli recover client<br/><br/>The interface requires one of the permissions: <br/>Site IntelliRecover Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return IntelliRecoverClientAPIDeleteMonitorClientsRequest
+
+Deprecated
 */
 func (a *IntelliRecoverClientAPIService) DeleteMonitorClients(ctx context.Context, omadacId string, siteId string) IntelliRecoverClientAPIDeleteMonitorClientsRequest {
 	return IntelliRecoverClientAPIDeleteMonitorClientsRequest{
@@ -292,6 +599,7 @@ func (a *IntelliRecoverClientAPIService) DeleteMonitorClients(ctx context.Contex
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *IntelliRecoverClientAPIService) DeleteMonitorClientsExecute(r IntelliRecoverClientAPIDeleteMonitorClientsRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
@@ -389,19 +697,19 @@ func (a *IntelliRecoverClientAPIService) DeleteMonitorClientsExecute(r IntelliRe
 type IntelliRecoverClientAPIGetEligibleClientListRequest struct {
 	ctx context.Context
 	ApiService IntelliRecoverClientAPI
-	page *int32
-	pageSize *int32
 	omadacId string
 	siteId string
+	page *int32
+	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r IntelliRecoverClientAPIGetEligibleClientListRequest) Page(page int32) IntelliRecoverClientAPIGetEligibleClientListRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r IntelliRecoverClientAPIGetEligibleClientListRequest) PageSize(pageSize int32) IntelliRecoverClientAPIGetEligibleClientListRequest {
 	r.pageSize = &pageSize
 	return r
@@ -414,7 +722,7 @@ func (r IntelliRecoverClientAPIGetEligibleClientListRequest) Execute() (*Operati
 /*
 GetEligibleClientList Obtain the list of clients that can be monitored
 
-Obtain the list of clients that can be monitored<br/><br/>The interface requires one of the permissions: <br/>Device Recovery View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Obtain the list of clients that can be monitored<br/><br/>The interface requires one of the permissions: <br/>Site IntelliRecover Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -452,15 +760,21 @@ func (a *IntelliRecoverClientAPIService) GetEligibleClientListExecute(r IntelliR
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -532,19 +846,19 @@ func (a *IntelliRecoverClientAPIService) GetEligibleClientListExecute(r IntelliR
 type IntelliRecoverClientAPIGetGridMonitorClientRequest struct {
 	ctx context.Context
 	ApiService IntelliRecoverClientAPI
-	page *int32
-	pageSize *int32
 	omadacId string
 	siteId string
+	page *int32
+	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r IntelliRecoverClientAPIGetGridMonitorClientRequest) Page(page int32) IntelliRecoverClientAPIGetGridMonitorClientRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r IntelliRecoverClientAPIGetGridMonitorClientRequest) PageSize(pageSize int32) IntelliRecoverClientAPIGetGridMonitorClientRequest {
 	r.pageSize = &pageSize
 	return r
@@ -557,7 +871,7 @@ func (r IntelliRecoverClientAPIGetGridMonitorClientRequest) Execute() (*Operatio
 /*
 GetGridMonitorClient Get the intelli recover client list
 
-Get the intelli recover client list<br/><br/>The interface requires one of the permissions: <br/>Device Recovery View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Get the intelli recover client list<br/><br/>The interface requires one of the permissions: <br/>Site IntelliRecover Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -595,15 +909,21 @@ func (a *IntelliRecoverClientAPIService) GetGridMonitorClientExecute(r IntelliRe
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -690,9 +1010,9 @@ func (r IntelliRecoverClientAPIRebootClientUplinkPoeRequest) Execute() (*Operati
 }
 
 /*
-RebootClientUplinkPoe Reboot the client uplinkDevice poe
+RebootClientUplinkPoe Reboot the client uplinkDevice PoE
 
-Reboot the client uplinkDevice poe<br/><br/>The interface requires one of the permissions: <br/>Device Recovery Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Reboot the client uplinkDevice PoE<br/><br/>The interface requires one of the permissions: <br/>Site IntelliRecover Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -824,7 +1144,7 @@ func (r IntelliRecoverClientAPIVerifyMonitorClientRequest) Execute() (*Operation
 /*
 VerifyMonitorClient Verify if the client is allowed to be monitored
 
-Verify if the client is allowed to be monitored<br/><br/>The interface requires one of the permissions: <br/>Device Recovery View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.
+Verify if the client is allowed to be monitored<br/><br/>The interface requires one of the permissions: <br/>Site IntelliRecover Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID

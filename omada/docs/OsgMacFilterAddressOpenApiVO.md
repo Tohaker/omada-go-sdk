@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**MacAddress** | **string** | MAC address of the MAC filtering address. | 
+**MacAddress** | **string** | MAC address of the MAC filtering address. Required. | 
 **Name** | Pointer to **string** | Name of the MAC filtering address. | [optional] 
 
 ## Methods

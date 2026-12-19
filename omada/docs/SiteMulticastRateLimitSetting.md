@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**McastRateLimit** | Pointer to [**McastRateLimitSettingVO**](McastRateLimitSettingVO.md) |  | [optional] 
+**McastRateLimit** | Pointer to [**McastRateLimitSettingVO**](McastRateLimitSettingVO.md) | Multicast rate-limit settings. | [optional] 
 
 ## Methods
 

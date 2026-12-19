@@ -25,9 +25,12 @@ type RateLimitProfileOpenApiVO struct {
 	DownLimit *int64 `json:"downLimit,omitempty"`
 	// Whether to enable download limit
 	DownLimitEnable *bool `json:"downLimitEnable,omitempty"`
+	// Rate limit profile ID, unified primary ID
+	Id *string `json:"id,omitempty"`
 	// Rate limit profile name
 	Name *string `json:"name,omitempty"`
-	// Rate limit profile ID
+	// Rate limit profile ID, kept for backward compatibility and equivalent to id. This field will be removed in a future release; use id instead.
+	// Deprecated
 	ProfileId *string `json:"profileId,omitempty"`
 	// Data source. Resource should be a value as follows: 0: new created; 1: from template; 2: override
 	Resource *int32 `json:"resource,omitempty"`
@@ -150,6 +153,38 @@ func (o *RateLimitProfileOpenApiVO) SetDownLimitEnable(v bool) {
 	o.DownLimitEnable = &v
 }
 
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *RateLimitProfileOpenApiVO) GetId() string {
+	if o == nil || IsNil(o.Id) {
+		var ret string
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RateLimitProfileOpenApiVO) GetIdOk() (*string, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *RateLimitProfileOpenApiVO) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given string and assigns it to the Id field.
+func (o *RateLimitProfileOpenApiVO) SetId(v string) {
+	o.Id = &v
+}
+
 // GetName returns the Name field value if set, zero value otherwise.
 func (o *RateLimitProfileOpenApiVO) GetName() string {
 	if o == nil || IsNil(o.Name) {
@@ -183,6 +218,7 @@ func (o *RateLimitProfileOpenApiVO) SetName(v string) {
 }
 
 // GetProfileId returns the ProfileId field value if set, zero value otherwise.
+// Deprecated
 func (o *RateLimitProfileOpenApiVO) GetProfileId() string {
 	if o == nil || IsNil(o.ProfileId) {
 		var ret string
@@ -193,6 +229,7 @@ func (o *RateLimitProfileOpenApiVO) GetProfileId() string {
 
 // GetProfileIdOk returns a tuple with the ProfileId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *RateLimitProfileOpenApiVO) GetProfileIdOk() (*string, bool) {
 	if o == nil || IsNil(o.ProfileId) {
 		return nil, false
@@ -210,6 +247,7 @@ func (o *RateLimitProfileOpenApiVO) HasProfileId() bool {
 }
 
 // SetProfileId gets a reference to the given string and assigns it to the ProfileId field.
+// Deprecated
 func (o *RateLimitProfileOpenApiVO) SetProfileId(v string) {
 	o.ProfileId = &v
 }
@@ -328,6 +366,9 @@ func (o RateLimitProfileOpenApiVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.DownLimitEnable) {
 		toSerialize["downLimitEnable"] = o.DownLimitEnable
+	}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
 	}
 	if !IsNil(o.Name) {
 		toSerialize["name"] = o.Name

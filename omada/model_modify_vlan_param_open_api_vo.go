@@ -21,7 +21,9 @@ var _ MappedNullable = &ModifyVlanParamOpenApiVO{}
 
 // ModifyVlanParamOpenApiVO ModifyVlanParamOpenApiVO
 type ModifyVlanParamOpenApiVO struct {
+	// Devcie config.
 	DeviceConfig SelectPortBindingBriefVO `json:"deviceConfig"`
+	// Lan network.
 	LanNetwork LanNetworkOpenApiV3VO `json:"lanNetwork"`
 	// Whether skip the second step when modify vlan
 	SkipEnable *bool `json:"skipEnable,omitempty"`

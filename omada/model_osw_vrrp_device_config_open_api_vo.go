@@ -19,7 +19,7 @@ import (
 // checks if the OswVrrpDeviceConfigOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswVrrpDeviceConfigOpenApiVO{}
 
-// OswVrrpDeviceConfigOpenApiVO Up to 8 entries are allowed for the deviceList, and it cannot be empty.
+// OswVrrpDeviceConfigOpenApiVO struct for OswVrrpDeviceConfigOpenApiVO
 type OswVrrpDeviceConfigOpenApiVO struct {
 	// Device Mac
 	Mac string `json:"mac"`

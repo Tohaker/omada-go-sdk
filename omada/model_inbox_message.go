@@ -25,7 +25,7 @@ type InboxMessage struct {
 	Id *int32 `json:"id,omitempty"`
 	// Sender.
 	Sender *string `json:"sender,omitempty"`
-	// Time.
+	// Time, unit:second.
 	Time *int64 `json:"time,omitempty"`
 	// Unread or not.
 	Unread *bool `json:"unread,omitempty"`

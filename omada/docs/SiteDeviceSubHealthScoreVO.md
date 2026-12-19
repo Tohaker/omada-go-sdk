@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ApHealthScoreDetail** | Pointer to [**HealthStatisticsScoreVO**](HealthStatisticsScoreVO.md) |  | [optional] 
-**OsgHealthScoreDetail** | Pointer to [**HealthStatisticsScoreVO**](HealthStatisticsScoreVO.md) |  | [optional] 
-**OswHealthScoreDetail** | Pointer to [**HealthStatisticsScoreVO**](HealthStatisticsScoreVO.md) |  | [optional] 
+**ApHealthScoreDetail** | Pointer to [**HealthStatisticsScoreVO**](HealthStatisticsScoreVO.md) | AP health score detail | [optional] 
+**OsgHealthScoreDetail** | Pointer to [**HealthStatisticsScoreVO**](HealthStatisticsScoreVO.md) | Gateway health score detail | [optional] 
+**OswHealthScoreDetail** | Pointer to [**HealthStatisticsScoreVO**](HealthStatisticsScoreVO.md) | Switch health score detail | [optional] 
 
 ## Methods
 

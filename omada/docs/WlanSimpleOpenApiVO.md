@@ -4,9 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**Id** | Pointer to **string** | ID of AP Group | [optional] 
 **SsidList** | Pointer to [**[]SsidSimpleOpenApiVO**](SsidSimpleOpenApiVO.md) | SSID list that support MAC-Based authentication | [optional] 
-**WlanId** | Pointer to **string** | ID of WLAN | [optional] 
-**WlanName** | Pointer to **string** | Name of WLAN | [optional] 
+**WlanId** | Pointer to **string** | ID of AP Group, kept for backward compatibility and equivalent to id. This field will be removed in a future release; use id instead. | [optional] 
+**WlanName** | Pointer to **string** | Name of AP Group | [optional] 
 
 ## Methods
 
@@ -26,6 +27,31 @@ will change when the set of required properties is changed
 NewWlanSimpleOpenApiVOWithDefaults instantiates a new WlanSimpleOpenApiVO object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetId
+
+`func (o *WlanSimpleOpenApiVO) GetId() string`
+
+GetId returns the Id field if non-nil, zero value otherwise.
+
+### GetIdOk
+
+`func (o *WlanSimpleOpenApiVO) GetIdOk() (*string, bool)`
+
+GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetId
+
+`func (o *WlanSimpleOpenApiVO) SetId(v string)`
+
+SetId sets Id field to given value.
+
+### HasId
+
+`func (o *WlanSimpleOpenApiVO) HasId() bool`
+
+HasId returns a boolean if a field has been set.
 
 ### GetSsidList
 

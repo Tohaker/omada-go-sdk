@@ -1,71 +1,93 @@
 # StackAPI
 
-All URIs are relative to *https://use1-omada-northbound.tplinkcloud.com*
+All URIs are relative to *http://localhost:8088*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**BatchApplyStackNetworks**](StackAPI.md#batchapplystacknetworks) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/networks | Batch modify stack vlan interface status
+[**BatchApplyStackNetworks**](StackAPI.md#batchapplystacknetworks) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/networks | Batch modify stack VLAN interface status
 [**BatchModifyOswStackPorts**](StackAPI.md#batchmodifyoswstackports) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/ports/config | Batch modify stack port
 [**BatchModifySwitchStackPortSetting**](StackAPI.md#batchmodifyswitchstackportsetting) | **Patch** /openapi/v2/{omadacId}/sites/{siteId}/stacks/{stackId}/multi-ports/config | Batch modify stack port V2
+[**BatchModifySwitchStackPortSettingByVersionHeader**](StackAPI.md#batchmodifyswitchstackportsettingbyversionheader) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/multi-ports/config | Batch modify stack port V2
 [**CancelStackCableTest**](StackAPI.md#cancelstackcabletest) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/cable-test/stacks/{stackId}/cancel | Cancel stack cable test
-[**CreateLoopbackInterface1**](StackAPI.md#createloopbackinterface1) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/stack/{stackId}/loopback-interface | Create Stack Loopback Interface
-[**CreateOswStack**](StackAPI.md#createoswstack) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/stacks | Create Switch Stack
+[**CreateForceProvision**](StackAPI.md#createforceprovision) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/cmd/stacks/{stackId}/force-provision | Force provision stack
+[**CreateForget**](StackAPI.md#createforget) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/cmd/stacks/{stackId}/forget | Forget stack
+[**CreateInstanceDetail**](StackAPI.md#createinstancedetail) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/stp/instance-detail | Query stack STP Instance details
+[**CreateLoopbackInterfaceDeprecated**](StackAPI.md#createloopbackinterfacedeprecated) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/stack/{stackId}/loopback-interface | Create Stack Loopback Interface
+[**CreateOswStack**](StackAPI.md#createoswstack) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/stacks | Create switch stack
+[**CreateStackLoopbackInterface**](StackAPI.md#createstackloopbackinterface) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/loopback-interface | Create stack loopback interface
 [**CreateStackStaticRouting**](StackAPI.md#createstackstaticrouting) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/staticRoutings | Create stack staticRouting
+[**CreateStackStaticRoutingNew**](StackAPI.md#createstackstaticroutingnew) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/static-routings | Create stack static routing
 [**CreateStackVrf**](StackAPI.md#createstackvrf) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/vrfs | Create new stack vrf
-[**DeleteLoopbackInterface1**](StackAPI.md#deleteloopbackinterface1) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/stack/{stackId}/loopback-interface/{loopbackInterfaceId} | Delete Stack Loopback Interface
-[**DeleteOswStack**](StackAPI.md#deleteoswstack) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId} | Delete Switch Stack
-[**DeleteOswStackLag**](StackAPI.md#deleteoswstacklag) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/lags/{lagId} | Delete stack lag
+[**DeleteLoopbackInterfaceDeprecated**](StackAPI.md#deleteloopbackinterfacedeprecated) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/stack/{stackId}/loopback-interface/{loopbackInterfaceId} | Delete Stack Loopback Interface
+[**DeleteOswStack**](StackAPI.md#deleteoswstack) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId} | Delete switch stack
+[**DeleteStackLoopbackInterface**](StackAPI.md#deletestackloopbackinterface) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/loopback-interface/{loopbackInterfaceId} | Delete stack loopback interface
 [**DeleteStackStaticRouting**](StackAPI.md#deletestackstaticrouting) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/staticRoutings/{staticRoutingId} | Delete stack staticRouting
+[**DeleteStackStaticRoutingNew**](StackAPI.md#deletestackstaticroutingnew) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/static-routings/{staticRoutingId} | Delete stack static routing
 [**DeleteStackVrf**](StackAPI.md#deletestackvrf) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/vrfs/{vrfId} | Delete an existing stack vrf
 [**DeleteSwitchStackLagSetting**](StackAPI.md#deleteswitchstacklagsetting) | **Delete** /openapi/v2/{omadacId}/sites/{siteId}/stacks/{stackId}/lags/{lagId} | Delete stack lag V2
+[**DeleteSwitchStackLagSettingByVersionHeader**](StackAPI.md#deleteswitchstacklagsettingbyversionheader) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/lags/{lagId} | Delete stack LAG V2
 [**DetectSwitchStackMembers**](StackAPI.md#detectswitchstackmembers) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/stacks/detect/{stackId} | Detect switch stack members
 [**DetectSwitchStackMembersForAllStacks**](StackAPI.md#detectswitchstackmembersforallstacks) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/stacks/detect | Detect switch stacks members for all stacks
 [**DownloadStackDeviceInfo**](StackAPI.md#downloadstackdeviceinfo) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/stack/{stackId}/downloadDeviceInfo | Download stack device info.
 [**ForceProvisionStack**](StackAPI.md#forceprovisionstack) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/cmd/stack/{stackId}/forceProvision | Force provision stack
 [**ForgetStack**](StackAPI.md#forgetstack) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/cmd/stack/{stackId}/forget | Forget stack
+[**GetBrief**](StackAPI.md#getbrief) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/interfaces/brief | List stack brief interfaces
+[**GetDownloadDeviceInfo**](StackAPI.md#getdownloaddeviceinfo) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/download-device-info | Download stack device information
 [**GetGridDiscoveryStackList**](StackAPI.md#getgriddiscoverystacklist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/stacks/discovery | Get discovery stack list
 [**GetGridOswStackList**](StackAPI.md#getgridoswstacklist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/stacks | Get stack list
 [**GetGridStackDhcpUserList**](StackAPI.md#getgridstackdhcpuserlist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/stack/{stackId}/dhcp/user-list | Get stack dhcp user list
 [**GetGridStackLldpNeighborTable**](StackAPI.md#getgridstacklldpneighbortable) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/stack/{stackId}/lldp-neighbors | Get stack lldp neighbor table
 [**GetGridStackOspfNeighborTable**](StackAPI.md#getgridstackospfneighbortable) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/stack/{stackId}/ospf-neighbors | Get stack ospf neighbor table
-[**GetGridStackPortAndLagNetworks**](StackAPI.md#getgridstackportandlagnetworks) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/port-lag-networks | Get the networks used on stack&#39;s ports and LAGs
-[**GetGridStackPortAndLagNetworksDetail**](StackAPI.md#getgridstackportandlagnetworksdetail) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/networks-detail | Get the networks detail (including the vlan related ports and lags info) used on stack&#39;s ports and LAGs
+[**GetGridStackPortAndLagNetworks**](StackAPI.md#getgridstackportandlagnetworks) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/port-lag-networks | Get the networks used on stack&#39;s ports and lags
+[**GetGridStackPortAndLagNetworksDetail**](StackAPI.md#getgridstackportandlagnetworksdetail) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/networks-detail | Get the networks detail (including the VLAN related ports and lags info) used on stack&#39;s ports and lags
 [**GetGridStackStaticRouting**](StackAPI.md#getgridstackstaticrouting) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/staticRoutings | Get grid stack staticRouting
-[**GetMspOswStackDetail**](StackAPI.md#getmsposwstackdetail) | **Get** /openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/stack/{stackId} | Get msp stack detail
-[**GetMspOswStackList**](StackAPI.md#getmsposwstacklist) | **Get** /openapi/v1/msp/{mspId}/stack | Get msp stack List
+[**GetGridStackStaticRoutingNew**](StackAPI.md#getgridstackstaticroutingnew) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/static-routings | Get stack static routing list
+[**GetInfo**](StackAPI.md#getinfo) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/ddm/info | Get stack DDM info
+[**GetInterfaces**](StackAPI.md#getinterfaces) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/interfaces | List stack interfaces
+[**GetLldpNeighbors**](StackAPI.md#getlldpneighbors) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/lldp-neighbors | Get stack LLDP neighbor table
+[**GetOspfNeighbors**](StackAPI.md#getospfneighbors) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/ospf-neighbors | Get stack OSPF neighbor table
 [**GetOswStackDDMInfo**](StackAPI.md#getoswstackddminfo) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/stack/{stackId}/ddm/info | Get stack ddm info.
 [**GetOswStackDetail**](StackAPI.md#getoswstackdetail) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId} | Get stack detail
-[**GetOswStackLag**](StackAPI.md#getoswstacklag) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/lags/{lagId} | Get stack lag
-[**GetOswStackLagList**](StackAPI.md#getoswstacklaglist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/lags | Get stack lag List
-[**GetOswStackPortList**](StackAPI.md#getoswstackportlist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/ports | Get stack port List
+[**GetOswStackLag**](StackAPI.md#getoswstacklag) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/lags/{lagId} | Get stack LAG
+[**GetOswStackLagList**](StackAPI.md#getoswstacklaglist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/lags | Get stack LAG list
+[**GetOswStackPortList**](StackAPI.md#getoswstackportlist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/ports | Get stack port list
 [**GetRpvstInstancesDetail**](StackAPI.md#getrpvstinstancesdetail) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/stack/{stackId}/stp/instance-detail | Get Stack StpInstanceDetail
+[**GetSdmUsed**](StackAPI.md#getsdmused) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/sdm-used | Get the used sdm template num on the stack
 [**GetStackCableTestFullResults**](StackAPI.md#getstackcabletestfullresults) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/cable-test/stacks/{stackId}/full-results | Get stack cable test full results
 [**GetStackCableTestIncrementResults**](StackAPI.md#getstackcabletestincrementresults) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/cable-test/stacks/{stackId}/increment-results | Get stack cable test increment results
 [**GetStackCableTestLogs**](StackAPI.md#getstackcabletestlogs) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/cable-test/stacks/{stackId}/logs | Get stack cable test logs
 [**GetStackCableTestPorts**](StackAPI.md#getstackcabletestports) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/cable-test/stacks/{stackId}/ports | Get the port list of stack used for cable test
 [**GetStackGridVrf**](StackAPI.md#getstackgridvrf) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/vrfs | Get stack vrf page
-[**GetStackNetworkList**](StackAPI.md#getstacknetworklist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/networks | Get stack vlan interface List
-[**GetStackPortAndLagNetwork**](StackAPI.md#getstackportandlagnetwork) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/port-lag-networks/{networkId}/vlan/{vlan} | Get the stack&#39;s ports and LAGs that the network affects
-[**GetStackRememberMe**](StackAPI.md#getstackrememberme) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/remember | Get stack remember Config
+[**GetStackLagUsedFunctions**](StackAPI.md#getstacklagusedfunctions) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/lags/{lagId}/used-functions | List functions using the specified stack LAG
+[**GetStackNetworkList**](StackAPI.md#getstacknetworklist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/networks | Get stack VLAN interface list
+[**GetStackPortAndLagNetwork**](StackAPI.md#getstackportandlagnetwork) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/port-lag-networks/{networkId}/vlan/{vlan} | Get the stack&#39;s ports and lags that the network affects
+[**GetStackRememberMe**](StackAPI.md#getstackrememberme) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/remember | Get stack remember config
 [**GetStackRpvstInstances**](StackAPI.md#getstackrpvstinstances) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/stack/{stackId}/rpvst-instances | Get Stack Rpvst Instances
+[**GetStackTopology**](StackAPI.md#getstacktopology) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/topology | Get stack topology
 [**GetStackUsedSdmNum**](StackAPI.md#getstackusedsdmnum) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/stack/{stackId}/sdm-used | Get the used sdm template num on the stack
 [**GetStackableSwitches**](StackAPI.md#getstackableswitches) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/stacks/switches | Get stackable switches
+[**GetStacksRpvstInstances**](StackAPI.md#getstacksrpvstinstances) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/rpvst-instances | Get stack Rpvst Instances
+[**GetUserList**](StackAPI.md#getuserlist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/dhcp/user-list | Get stack DHCP user list
 [**ListStackBriefInterfaces**](StackAPI.md#liststackbriefinterfaces) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/stack/{stackId}/interfaces/brief | List Stack Brief Interfaces
+[**ListStackInterfaceRuntime**](StackAPI.md#liststackinterfaceruntime) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/stack/{stackId}/interfaces/runtime | List stack interface runtime information
 [**ListStackInterfaces**](StackAPI.md#liststackinterfaces) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/stack/{stackId}/interfaces | List Stack Interfaces
 [**LocateOswStack**](StackAPI.md#locateoswstack) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/cmd/stacks/{stackId}/locate | Locate switch stack
-[**ModfiyLoopbackInterface1**](StackAPI.md#modfiyloopbackinterface1) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/stack/{stackId}/loopback-interface/{loopbackInterfaceId} | Modify Stack Loopback Interface
-[**ModifyOswStack**](StackAPI.md#modifyoswstack) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId} | Modify Switch Stack
+[**ModifyLoopbackInterface**](StackAPI.md#modifyloopbackinterface) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/loopback-interface/{loopbackInterfaceId} | Modify stack loopback interface
+[**ModifyLoopbackInterfaceDeprecated**](StackAPI.md#modifyloopbackinterfacedeprecated) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/stack/{stackId}/loopback-interface/{loopbackInterfaceId} | Modify Stack Loopback Interface
+[**ModifyOswStack**](StackAPI.md#modifyoswstack) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId} | Modify switch stack
 [**ModifyOswStackDetail**](StackAPI.md#modifyoswstackdetail) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/config | Modify stack detail
-[**ModifyOswStackLag**](StackAPI.md#modifyoswstacklag) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/lags/{lagId} | Modify stack lag
-[**ModifyOswStackPort**](StackAPI.md#modifyoswstackport) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/ports/{port} | Modify stack port
-[**ModifyPmtudStatus2**](StackAPI.md#modifypmtudstatus2) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/stack/{stackId}/interfaces/pmtud | Modify Stack Path MTU Discovery
+[**ModifyPmtudStatusDeprecated**](StackAPI.md#modifypmtudstatusdeprecated) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/stack/{stackId}/interfaces/pmtud | Modify Stack Path MTU Discovery
 [**ModifyStackLoopbackControl**](StackAPI.md#modifystackloopbackcontrol) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/config/loopback | Modify stack loopback control
-[**ModifyStackNetwork**](StackAPI.md#modifystacknetwork) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/networks/{networkId} | Modify stack vlan interface
-[**ModifyStackRememberMe**](StackAPI.md#modifystackrememberme) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/remember | Modify stack remember Config
+[**ModifyStackNetwork**](StackAPI.md#modifystacknetwork) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/networks/{networkId} | Modify stack VLAN interface
+[**ModifyStackPmtudStatus**](StackAPI.md#modifystackpmtudstatus) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/interfaces/pmtud | Modify stack Path MTU discovery
+[**ModifyStackRememberMe**](StackAPI.md#modifystackrememberme) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/remember | Modify stack remember config
 [**ModifyStackStaticRouting**](StackAPI.md#modifystackstaticrouting) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/staticRoutings/{staticRoutingId} | Modify stack staticRouting
+[**ModifyStackStaticRoutingNew**](StackAPI.md#modifystackstaticroutingnew) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/static-routings/{staticRoutingId} | Modify stack static routing
 [**ModifyStackVrf**](StackAPI.md#modifystackvrf) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/vrfs/{vrfId} | Modify an existing stack vrf
 [**ModifySwitchStackLagSetting**](StackAPI.md#modifyswitchstacklagsetting) | **Patch** /openapi/v2/{omadacId}/sites/{siteId}/stacks/{stackId}/lags/{lagId} | Modify stack lag V2
+[**ModifySwitchStackLagSettingByVersionHeader**](StackAPI.md#modifyswitchstacklagsettingbyversionheader) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/lags/{lagId} | Modify stack LAG V2
 [**ModifySwitchStackPortSetting**](StackAPI.md#modifyswitchstackportsetting) | **Patch** /openapi/v2/{omadacId}/sites/{siteId}/stacks/{stackId}/ports/{port} | Modify stack port V2
+[**ModifySwitchStackPortSettingByVersionHeader**](StackAPI.md#modifyswitchstackportsettingbyversionheader) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/ports/{port} | Modify stack port V2
 [**RebootOswStack**](StackAPI.md#rebootoswstack) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/cmd/stacks/{stackId}/reboot | Reboot switch stack
 [**StartStackCableTest**](StackAPI.md#startstackcabletest) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/cable-test/stacks/{stackId}/start | Start stack cable test
 
@@ -75,7 +97,7 @@ Method | HTTP request | Description
 
 > OperationResponseWithoutResult BatchApplyStackNetworks(ctx, omadacId, siteId, stackId).BatchApplyStackNetworkOpenApiVO(batchApplyStackNetworkOpenApiVO).Execute()
 
-Batch modify stack vlan interface status
+Batch modify stack VLAN interface status
 
 
 
@@ -305,6 +327,86 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## BatchModifySwitchStackPortSettingByVersionHeader
+
+> OperationResponseWithoutResult BatchModifySwitchStackPortSettingByVersionHeader(ctx, omadacId, siteId, stackId).ApiVersion(apiVersion).BatchStackPortSettingVO(batchStackPortSettingVO).Execute()
+
+Batch modify stack port V2
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	stackId := "stackId_example" // string | Stack ID
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
+	batchStackPortSettingVO := *openapiclient.NewBatchStackPortSettingVO([]openapiclient.OswStackUnitVO{*openapiclient.NewOswStackUnitVO("Mac_example", []openapiclient.OswStandPortVO{*openapiclient.NewOswStandPortVO(int32(123), int32(123), int32(123))}, int32(123))}) // BatchStackPortSettingVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.StackAPI.BatchModifySwitchStackPortSettingByVersionHeader(context.Background(), omadacId, siteId, stackId).ApiVersion(apiVersion).BatchStackPortSettingVO(batchStackPortSettingVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `StackAPI.BatchModifySwitchStackPortSettingByVersionHeader``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `BatchModifySwitchStackPortSettingByVersionHeader`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `StackAPI.BatchModifySwitchStackPortSettingByVersionHeader`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**stackId** | **string** | Stack ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiBatchModifySwitchStackPortSettingByVersionHeaderRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
+ **batchStackPortSettingVO** | [**BatchStackPortSettingVO**](BatchStackPortSettingVO.md) |  | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## CancelStackCableTest
 
 > OperationResponseWithoutResult CancelStackCableTest(ctx, omadacId, siteId, stackId).Execute()
@@ -381,9 +483,241 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## CreateLoopbackInterface1
+## CreateForceProvision
 
-> OperationResponseOswLoopbackInterfaceResultOpenApiVO CreateLoopbackInterface1(ctx, omadacId, siteId, stackId).OswLoopbackInterfaceVO(oswLoopbackInterfaceVO).Execute()
+> OperationResponseWithoutResult CreateForceProvision(ctx, omadacId, siteId, stackId).Execute()
+
+Force provision stack
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	stackId := "stackId_example" // string | Stack ID
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.StackAPI.CreateForceProvision(context.Background(), omadacId, siteId, stackId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `StackAPI.CreateForceProvision``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CreateForceProvision`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `StackAPI.CreateForceProvision`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**stackId** | **string** | Stack ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateForceProvisionRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## CreateForget
+
+> OperationResponseWithoutResult CreateForget(ctx, omadacId, siteId, stackId).ForgetDeviceOpenApiVO(forgetDeviceOpenApiVO).Execute()
+
+Forget stack
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	stackId := "stackId_example" // string | Stack ID
+	forgetDeviceOpenApiVO := *openapiclient.NewForgetDeviceOpenApiVO() // ForgetDeviceOpenApiVO |  (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.StackAPI.CreateForget(context.Background(), omadacId, siteId, stackId).ForgetDeviceOpenApiVO(forgetDeviceOpenApiVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `StackAPI.CreateForget``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CreateForget`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `StackAPI.CreateForget`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**stackId** | **string** | Stack ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateForgetRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+ **forgetDeviceOpenApiVO** | [**ForgetDeviceOpenApiVO**](ForgetDeviceOpenApiVO.md) |  | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## CreateInstanceDetail
+
+> OperationResponseStpInstanceDetailResponseVO CreateInstanceDetail(ctx, omadacId, siteId, stackId).StpInstanceDetailVO(stpInstanceDetailVO).Execute()
+
+Query stack STP Instance details
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	stackId := "stackId_example" // string | Stack ID
+	stpInstanceDetailVO := *openapiclient.NewStpInstanceDetailVO(int32(123)) // StpInstanceDetailVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.StackAPI.CreateInstanceDetail(context.Background(), omadacId, siteId, stackId).StpInstanceDetailVO(stpInstanceDetailVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `StackAPI.CreateInstanceDetail``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CreateInstanceDetail`: OperationResponseStpInstanceDetailResponseVO
+	fmt.Fprintf(os.Stdout, "Response from `StackAPI.CreateInstanceDetail`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**stackId** | **string** | Stack ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateInstanceDetailRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+ **stpInstanceDetailVO** | [**StpInstanceDetailVO**](StpInstanceDetailVO.md) |  | 
+
+### Return type
+
+[**OperationResponseStpInstanceDetailResponseVO**](OperationResponseStpInstanceDetailResponseVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## CreateLoopbackInterfaceDeprecated
+
+> OperationResponseOswLoopbackInterfaceResultOpenApiVO CreateLoopbackInterfaceDeprecated(ctx, omadacId, siteId, stackId).OswLoopbackInterfaceVO(oswLoopbackInterfaceVO).Execute()
 
 Create Stack Loopback Interface
 
@@ -409,13 +743,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.StackAPI.CreateLoopbackInterface1(context.Background(), omadacId, siteId, stackId).OswLoopbackInterfaceVO(oswLoopbackInterfaceVO).Execute()
+	resp, r, err := apiClient.StackAPI.CreateLoopbackInterfaceDeprecated(context.Background(), omadacId, siteId, stackId).OswLoopbackInterfaceVO(oswLoopbackInterfaceVO).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `StackAPI.CreateLoopbackInterface1``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `StackAPI.CreateLoopbackInterfaceDeprecated``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `CreateLoopbackInterface1`: OperationResponseOswLoopbackInterfaceResultOpenApiVO
-	fmt.Fprintf(os.Stdout, "Response from `StackAPI.CreateLoopbackInterface1`: %v\n", resp)
+	// response from `CreateLoopbackInterfaceDeprecated`: OperationResponseOswLoopbackInterfaceResultOpenApiVO
+	fmt.Fprintf(os.Stdout, "Response from `StackAPI.CreateLoopbackInterfaceDeprecated`: %v\n", resp)
 }
 ```
 
@@ -431,7 +765,7 @@ Name | Type | Description  | Notes
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiCreateLoopbackInterface1Request struct via the builder pattern
+Other parameters are passed through a pointer to a apiCreateLoopbackInterfaceDeprecatedRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
@@ -463,7 +797,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult CreateOswStack(ctx, omadacId, siteId).OswStackConfigOpenApiVO(oswStackConfigOpenApiVO).Execute()
 
-Create Switch Stack
+Create switch stack
 
 
 
@@ -534,6 +868,84 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## CreateStackLoopbackInterface
+
+> OperationResponseOswLoopbackInterfaceResultOpenApiVO CreateStackLoopbackInterface(ctx, omadacId, siteId, stackId).OswLoopbackInterfaceVO(oswLoopbackInterfaceVO).Execute()
+
+Create stack loopback interface
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	stackId := "stackId_example" // string | Stack ID
+	oswLoopbackInterfaceVO := *openapiclient.NewOswLoopbackInterfaceVO("Ip_example", int32(123), "Name_example", int32(123)) // OswLoopbackInterfaceVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.StackAPI.CreateStackLoopbackInterface(context.Background(), omadacId, siteId, stackId).OswLoopbackInterfaceVO(oswLoopbackInterfaceVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `StackAPI.CreateStackLoopbackInterface``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CreateStackLoopbackInterface`: OperationResponseOswLoopbackInterfaceResultOpenApiVO
+	fmt.Fprintf(os.Stdout, "Response from `StackAPI.CreateStackLoopbackInterface`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**stackId** | **string** | Stack ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateStackLoopbackInterfaceRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+ **oswLoopbackInterfaceVO** | [**OswLoopbackInterfaceVO**](OswLoopbackInterfaceVO.md) |  | 
+
+### Return type
+
+[**OperationResponseOswLoopbackInterfaceResultOpenApiVO**](OperationResponseOswLoopbackInterfaceResultOpenApiVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## CreateStackStaticRouting
 
 > OperationResponseWithoutResult CreateStackStaticRouting(ctx, omadacId, siteId, stackId).OswStaticRoutingConfigOpenApiVO(oswStaticRoutingConfigOpenApiVO).Execute()
@@ -585,6 +997,84 @@ Name | Type | Description  | Notes
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiCreateStackStaticRoutingRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+ **oswStaticRoutingConfigOpenApiVO** | [**OswStaticRoutingConfigOpenApiVO**](OswStaticRoutingConfigOpenApiVO.md) |  | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## CreateStackStaticRoutingNew
+
+> OperationResponseWithoutResult CreateStackStaticRoutingNew(ctx, omadacId, siteId, stackId).OswStaticRoutingConfigOpenApiVO(oswStaticRoutingConfigOpenApiVO).Execute()
+
+Create stack static routing
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	stackId := "stackId_example" // string | Stack ID
+	oswStaticRoutingConfigOpenApiVO := *openapiclient.NewOswStaticRoutingConfigOpenApiVO([]string{"Destinations_example"}, int32(123), int32(123), "NextHopIp_example", false) // OswStaticRoutingConfigOpenApiVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.StackAPI.CreateStackStaticRoutingNew(context.Background(), omadacId, siteId, stackId).OswStaticRoutingConfigOpenApiVO(oswStaticRoutingConfigOpenApiVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `StackAPI.CreateStackStaticRoutingNew``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CreateStackStaticRoutingNew`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `StackAPI.CreateStackStaticRoutingNew`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**stackId** | **string** | Stack ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateStackStaticRoutingNewRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
@@ -690,9 +1180,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## DeleteLoopbackInterface1
+## DeleteLoopbackInterfaceDeprecated
 
-> OperationResponse DeleteLoopbackInterface1(ctx, omadacId, siteId, stackId, loopbackInterfaceId).Execute()
+> OperationResponseWithoutResult DeleteLoopbackInterfaceDeprecated(ctx, omadacId, siteId, stackId, loopbackInterfaceId).Execute()
 
 Delete Stack Loopback Interface
 
@@ -718,13 +1208,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.StackAPI.DeleteLoopbackInterface1(context.Background(), omadacId, siteId, stackId, loopbackInterfaceId).Execute()
+	resp, r, err := apiClient.StackAPI.DeleteLoopbackInterfaceDeprecated(context.Background(), omadacId, siteId, stackId, loopbackInterfaceId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `StackAPI.DeleteLoopbackInterface1``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `StackAPI.DeleteLoopbackInterfaceDeprecated``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `DeleteLoopbackInterface1`: OperationResponse
-	fmt.Fprintf(os.Stdout, "Response from `StackAPI.DeleteLoopbackInterface1`: %v\n", resp)
+	// response from `DeleteLoopbackInterfaceDeprecated`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `StackAPI.DeleteLoopbackInterfaceDeprecated`: %v\n", resp)
 }
 ```
 
@@ -741,7 +1231,7 @@ Name | Type | Description  | Notes
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiDeleteLoopbackInterface1Request struct via the builder pattern
+Other parameters are passed through a pointer to a apiDeleteLoopbackInterfaceDeprecatedRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
@@ -753,7 +1243,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**OperationResponse**](OperationResponse.md)
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
 
 ### Authorization
 
@@ -773,7 +1263,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult DeleteOswStack(ctx, omadacId, siteId, stackId).Execute()
 
-Delete Switch Stack
+Delete switch stack
 
 
 
@@ -845,11 +1335,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## DeleteOswStackLag
+## DeleteStackLoopbackInterface
 
-> OperationResponseWithoutResult DeleteOswStackLag(ctx, omadacId, siteId, stackId, lagId).Execute()
+> OperationResponseWithoutResult DeleteStackLoopbackInterface(ctx, omadacId, siteId, stackId, loopbackInterfaceId).Execute()
 
-Delete stack lag
+Delete stack loopback interface
 
 
 
@@ -869,17 +1359,17 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	stackId := "stackId_example" // string | Stack ID
-	lagId := "lagId_example" // string | LAG ID
+	loopbackInterfaceId := "loopbackInterfaceId_example" // string | Loopback Interface ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.StackAPI.DeleteOswStackLag(context.Background(), omadacId, siteId, stackId, lagId).Execute()
+	resp, r, err := apiClient.StackAPI.DeleteStackLoopbackInterface(context.Background(), omadacId, siteId, stackId, loopbackInterfaceId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `StackAPI.DeleteOswStackLag``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `StackAPI.DeleteStackLoopbackInterface``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `DeleteOswStackLag`: OperationResponseWithoutResult
-	fmt.Fprintf(os.Stdout, "Response from `StackAPI.DeleteOswStackLag`: %v\n", resp)
+	// response from `DeleteStackLoopbackInterface`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `StackAPI.DeleteStackLoopbackInterface`: %v\n", resp)
 }
 ```
 
@@ -892,11 +1382,11 @@ Name | Type | Description  | Notes
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
 **stackId** | **string** | Stack ID | 
-**lagId** | **string** | LAG ID | 
+**loopbackInterfaceId** | **string** | Loopback Interface ID | 
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiDeleteOswStackLagRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiDeleteStackLoopbackInterfaceRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
@@ -976,6 +1466,85 @@ Name | Type | Description  | Notes
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiDeleteStackStaticRoutingRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## DeleteStackStaticRoutingNew
+
+> OperationResponseWithoutResult DeleteStackStaticRoutingNew(ctx, omadacId, siteId, stackId, staticRoutingId).Execute()
+
+Delete stack static routing
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	stackId := "stackId_example" // string | Stack ID
+	staticRoutingId := "staticRoutingId_example" // string | Static routing ID
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.StackAPI.DeleteStackStaticRoutingNew(context.Background(), omadacId, siteId, stackId, staticRoutingId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `StackAPI.DeleteStackStaticRoutingNew``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `DeleteStackStaticRoutingNew`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `StackAPI.DeleteStackStaticRoutingNew`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**stackId** | **string** | Stack ID | 
+**staticRoutingId** | **string** | Static routing ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiDeleteStackStaticRoutingNewRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
@@ -1106,7 +1675,7 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	stackId := "stackId_example" // string | Stack ID
-	lagId := "lagId_example" // string | Lag ID
+	lagId := "lagId_example" // string | LAG ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1129,7 +1698,7 @@ Name | Type | Description  | Notes
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
 **stackId** | **string** | Stack ID | 
-**lagId** | **string** | Lag ID | 
+**lagId** | **string** | LAG ID | 
 
 ### Other Parameters
 
@@ -1142,6 +1711,87 @@ Name | Type | Description  | Notes
 
 
 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## DeleteSwitchStackLagSettingByVersionHeader
+
+> OperationResponseWithoutResult DeleteSwitchStackLagSettingByVersionHeader(ctx, omadacId, siteId, stackId, lagId).ApiVersion(apiVersion).Execute()
+
+Delete stack LAG V2
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	stackId := "stackId_example" // string | Stack ID
+	lagId := "lagId_example" // string | LAG ID
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.StackAPI.DeleteSwitchStackLagSettingByVersionHeader(context.Background(), omadacId, siteId, stackId, lagId).ApiVersion(apiVersion).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `StackAPI.DeleteSwitchStackLagSettingByVersionHeader``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `DeleteSwitchStackLagSettingByVersionHeader`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `StackAPI.DeleteSwitchStackLagSettingByVersionHeader`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**stackId** | **string** | Stack ID | 
+**lagId** | **string** | LAG ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiDeleteSwitchStackLagSettingByVersionHeaderRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
 
 ### Return type
 
@@ -1312,7 +1962,7 @@ Name | Type | Description  | Notes
 
 ## DownloadStackDeviceInfo
 
-> map[string]interface{} DownloadStackDeviceInfo(ctx, omadacId, siteId, stackId).Execute()
+> OperationResponseWithoutResult DownloadStackDeviceInfo(ctx, omadacId, siteId, stackId).Execute()
 
 Download stack device info.
 
@@ -1342,7 +1992,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `StackAPI.DownloadStackDeviceInfo``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `DownloadStackDeviceInfo`: map[string]interface{}
+	// response from `DownloadStackDeviceInfo`: OperationResponseWithoutResult
 	fmt.Fprintf(os.Stdout, "Response from `StackAPI.DownloadStackDeviceInfo`: %v\n", resp)
 }
 ```
@@ -1370,7 +2020,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**map[string]interface{}**
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
 
 ### Authorization
 
@@ -1379,7 +2029,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: */*
+- **Accept**: application/json, application/octet-stream
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
@@ -1464,7 +2114,7 @@ Name | Type | Description  | Notes
 
 ## ForgetStack
 
-> OperationResponseWithoutResult ForgetStack(ctx, omadacId, siteId, stackId).Execute()
+> OperationResponseWithoutResult ForgetStack(ctx, omadacId, siteId, stackId).ForgetDeviceOpenApiVO(forgetDeviceOpenApiVO).Execute()
 
 Forget stack
 
@@ -1486,10 +2136,11 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	stackId := "stackId_example" // string | Stack ID
+	forgetDeviceOpenApiVO := *openapiclient.NewForgetDeviceOpenApiVO() // ForgetDeviceOpenApiVO |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.StackAPI.ForgetStack(context.Background(), omadacId, siteId, stackId).Execute()
+	resp, r, err := apiClient.StackAPI.ForgetStack(context.Background(), omadacId, siteId, stackId).ForgetDeviceOpenApiVO(forgetDeviceOpenApiVO).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `StackAPI.ForgetStack``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1519,10 +2170,87 @@ Name | Type | Description  | Notes
 
 
 
+ **forgetDeviceOpenApiVO** | [**ForgetDeviceOpenApiVO**](ForgetDeviceOpenApiVO.md) |  | 
 
 ### Return type
 
 [**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetBrief
+
+> OperationResponseListOswInterfaceBriefVO GetBrief(ctx, omadacId, siteId, stackId).Execute()
+
+List stack brief interfaces
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	stackId := "stackId_example" // string | Stack ID
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.StackAPI.GetBrief(context.Background(), omadacId, siteId, stackId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `StackAPI.GetBrief``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetBrief`: OperationResponseListOswInterfaceBriefVO
+	fmt.Fprintf(os.Stdout, "Response from `StackAPI.GetBrief`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**stackId** | **string** | Stack ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetBriefRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+
+### Return type
+
+[**OperationResponseListOswInterfaceBriefVO**](OperationResponseListOswInterfaceBriefVO.md)
 
 ### Authorization
 
@@ -1538,9 +2266,85 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## GetDownloadDeviceInfo
+
+> OperationResponseWithoutResult GetDownloadDeviceInfo(ctx, omadacId, siteId, stackId).Execute()
+
+Download stack device information
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	stackId := "stackId_example" // string | Stack ID
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.StackAPI.GetDownloadDeviceInfo(context.Background(), omadacId, siteId, stackId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `StackAPI.GetDownloadDeviceInfo``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetDownloadDeviceInfo`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `StackAPI.GetDownloadDeviceInfo`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**stackId** | **string** | Stack ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetDownloadDeviceInfoRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json, application/octet-stream
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## GetGridDiscoveryStackList
 
-> OperationResponseWithoutResult GetGridDiscoveryStackList(ctx, omadacId, siteId).Page(page).PageSize(pageSize).Execute()
+> OperationResponseWithoutResult GetGridDiscoveryStackList(ctx, omadacId, siteId).Execute()
 
 Get discovery stack list
 
@@ -1561,12 +2365,10 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.StackAPI.GetGridDiscoveryStackList(context.Background(), omadacId, siteId).Page(page).PageSize(pageSize).Execute()
+	resp, r, err := apiClient.StackAPI.GetGridDiscoveryStackList(context.Background(), omadacId, siteId).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `StackAPI.GetGridDiscoveryStackList``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1594,8 +2396,6 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
 
 ### Return type
 
@@ -1638,8 +2438,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1671,8 +2471,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -1716,8 +2516,8 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	stackId := "stackId_example" // string | Stack ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1751,8 +2551,8 @@ Name | Type | Description  | Notes
 
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -1796,8 +2596,8 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	stackId := "stackId_example" // string | Stack ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 	sortsStandardPort := "sortsStandardPort_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
 	searchKey := "searchKey_example" // string | Fuzzy query parameters, support field portId,standardPort,deviceId,systemName (optional)
 
@@ -1833,8 +2633,8 @@ Name | Type | Description  | Notes
 
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
  **sortsStandardPort** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
  **searchKey** | **string** | Fuzzy query parameters, support field portId,standardPort,deviceId,systemName | 
 
@@ -1880,8 +2680,8 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	stackId := "stackId_example" // string | Stack ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 	sortsNeighborInterface := "sortsNeighborInterface_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
 	filtersNeighborInterface := []string{"Inner_example"} // []string | Filter query parameters, support field neighborInterface (optional)
 	filtersProcessId := "filtersProcessId_example" // string | Filter query parameters, support field processId (optional)
@@ -1919,8 +2719,8 @@ Name | Type | Description  | Notes
 
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
  **sortsNeighborInterface** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
  **filtersNeighborInterface** | **[]string** | Filter query parameters, support field neighborInterface | 
  **filtersProcessId** | **string** | Filter query parameters, support field processId | 
@@ -1946,9 +2746,9 @@ Name | Type | Description  | Notes
 
 ## GetGridStackPortAndLagNetworks
 
-> GridVOOswNetworkBriefInfoOpenApiVO GetGridStackPortAndLagNetworks(ctx, omadacId, siteId, stackId).Page(page).PageSize(pageSize).Execute()
+> OperationResponseGridVOOswNetworkBriefInfoOpenApiVO GetGridStackPortAndLagNetworks(ctx, omadacId, siteId, stackId).Page(page).PageSize(pageSize).Execute()
 
-Get the networks used on stack's ports and LAGs
+Get the networks used on stack's ports and lags
 
 
 
@@ -1968,8 +2768,8 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	stackId := "stackId_example" // string | Stack ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1978,7 +2778,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `StackAPI.GetGridStackPortAndLagNetworks``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetGridStackPortAndLagNetworks`: GridVOOswNetworkBriefInfoOpenApiVO
+	// response from `GetGridStackPortAndLagNetworks`: OperationResponseGridVOOswNetworkBriefInfoOpenApiVO
 	fmt.Fprintf(os.Stdout, "Response from `StackAPI.GetGridStackPortAndLagNetworks`: %v\n", resp)
 }
 ```
@@ -2003,12 +2803,12 @@ Name | Type | Description  | Notes
 
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
-[**GridVOOswNetworkBriefInfoOpenApiVO**](GridVOOswNetworkBriefInfoOpenApiVO.md)
+[**OperationResponseGridVOOswNetworkBriefInfoOpenApiVO**](OperationResponseGridVOOswNetworkBriefInfoOpenApiVO.md)
 
 ### Authorization
 
@@ -2026,9 +2826,9 @@ Name | Type | Description  | Notes
 
 ## GetGridStackPortAndLagNetworksDetail
 
-> GridVOOswNetworkDetailInfoOpenApiVO GetGridStackPortAndLagNetworksDetail(ctx, omadacId, siteId, stackId).Page(page).PageSize(pageSize).Execute()
+> OperationResponseGridVOOswNetworkDetailInfoOpenApiVO GetGridStackPortAndLagNetworksDetail(ctx, omadacId, siteId, stackId).Page(page).PageSize(pageSize).Execute()
 
-Get the networks detail (including the vlan related ports and lags info) used on stack's ports and LAGs
+Get the networks detail (including the VLAN related ports and lags info) used on stack's ports and lags
 
 
 
@@ -2048,8 +2848,8 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	stackId := "stackId_example" // string | Stack ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -2058,7 +2858,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `StackAPI.GetGridStackPortAndLagNetworksDetail``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetGridStackPortAndLagNetworksDetail`: GridVOOswNetworkDetailInfoOpenApiVO
+	// response from `GetGridStackPortAndLagNetworksDetail`: OperationResponseGridVOOswNetworkDetailInfoOpenApiVO
 	fmt.Fprintf(os.Stdout, "Response from `StackAPI.GetGridStackPortAndLagNetworksDetail`: %v\n", resp)
 }
 ```
@@ -2083,12 +2883,12 @@ Name | Type | Description  | Notes
 
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
-[**GridVOOswNetworkDetailInfoOpenApiVO**](GridVOOswNetworkDetailInfoOpenApiVO.md)
+[**OperationResponseGridVOOswNetworkDetailInfoOpenApiVO**](OperationResponseGridVOOswNetworkDetailInfoOpenApiVO.md)
 
 ### Authorization
 
@@ -2128,8 +2928,8 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	stackId := "stackId_example" // string | Stack ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -2163,8 +2963,8 @@ Name | Type | Description  | Notes
 
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -2184,11 +2984,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetMspOswStackDetail
+## GetGridStackStaticRoutingNew
 
-> OperationResponseWithoutResult GetMspOswStackDetail(ctx, mspId, customerId, siteId, stackId).Execute()
+> OperationResponseOswStaticRoutingGridVOOswStaticRoutingVO GetGridStackStaticRoutingNew(ctx, omadacId, siteId, stackId).Page(page).PageSize(pageSize).Execute()
 
-Get msp stack detail
+Get stack static routing list
 
 
 
@@ -2205,20 +3005,21 @@ import (
 )
 
 func main() {
-	mspId := "mspId_example" // string | MSP ID
-	customerId := "customerId_example" // string | customerId
+	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	stackId := "stackId_example" // string | Stack ID
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.StackAPI.GetMspOswStackDetail(context.Background(), mspId, customerId, siteId, stackId).Execute()
+	resp, r, err := apiClient.StackAPI.GetGridStackStaticRoutingNew(context.Background(), omadacId, siteId, stackId).Page(page).PageSize(pageSize).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `StackAPI.GetMspOswStackDetail``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `StackAPI.GetGridStackStaticRoutingNew``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetMspOswStackDetail`: OperationResponseWithoutResult
-	fmt.Fprintf(os.Stdout, "Response from `StackAPI.GetMspOswStackDetail`: %v\n", resp)
+	// response from `GetGridStackStaticRoutingNew`: OperationResponseOswStaticRoutingGridVOOswStaticRoutingVO
+	fmt.Fprintf(os.Stdout, "Response from `StackAPI.GetGridStackStaticRoutingNew`: %v\n", resp)
 }
 ```
 
@@ -2228,14 +3029,13 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**mspId** | **string** | MSP ID | 
-**customerId** | **string** | customerId | 
+**omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
 **stackId** | **string** | Stack ID | 
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiGetMspOswStackDetailRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiGetGridStackStaticRoutingNewRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
@@ -2243,11 +3043,12 @@ Name | Type | Description  | Notes
 
 
 
-
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
-[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+[**OperationResponseOswStaticRoutingGridVOOswStaticRoutingVO**](OperationResponseOswStaticRoutingGridVOOswStaticRoutingVO.md)
 
 ### Authorization
 
@@ -2263,11 +3064,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetMspOswStackList
+## GetInfo
 
-> OperationResponseWithoutResult GetMspOswStackList(ctx, mspId).Page(page).PageSize(pageSize).Execute()
+> OperationResponseListOswDDMInfoOpenApiVO GetInfo(ctx, omadacId, siteId, stackId).Execute()
 
-Get msp stack List
+Get stack DDM info
 
 
 
@@ -2284,19 +3085,19 @@ import (
 )
 
 func main() {
-	mspId := "mspId_example" // string | MSP ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	stackId := "stackId_example" // string | Stack ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.StackAPI.GetMspOswStackList(context.Background(), mspId).Page(page).PageSize(pageSize).Execute()
+	resp, r, err := apiClient.StackAPI.GetInfo(context.Background(), omadacId, siteId, stackId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `StackAPI.GetMspOswStackList``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `StackAPI.GetInfo``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetMspOswStackList`: OperationResponseWithoutResult
-	fmt.Fprintf(os.Stdout, "Response from `StackAPI.GetMspOswStackList`: %v\n", resp)
+	// response from `GetInfo`: OperationResponseListOswDDMInfoOpenApiVO
+	fmt.Fprintf(os.Stdout, "Response from `StackAPI.GetInfo`: %v\n", resp)
 }
 ```
 
@@ -2306,22 +3107,276 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**mspId** | **string** | MSP ID | 
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**stackId** | **string** | Stack ID | 
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiGetMspOswStackListRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiGetInfoRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+
+
 
 ### Return type
 
-[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+[**OperationResponseListOswDDMInfoOpenApiVO**](OperationResponseListOswDDMInfoOpenApiVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetInterfaces
+
+> OperationResponseOswInterfaceGridOswInterfaceOpenApi GetInterfaces(ctx, omadacId, siteId, stackId).Page(page).PageSize(pageSize).Execute()
+
+List stack interfaces
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	stackId := "stackId_example" // string | Stack ID
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.StackAPI.GetInterfaces(context.Background(), omadacId, siteId, stackId).Page(page).PageSize(pageSize).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `StackAPI.GetInterfaces``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetInterfaces`: OperationResponseOswInterfaceGridOswInterfaceOpenApi
+	fmt.Fprintf(os.Stdout, "Response from `StackAPI.GetInterfaces`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**stackId** | **string** | Stack ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetInterfacesRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
+
+### Return type
+
+[**OperationResponseOswInterfaceGridOswInterfaceOpenApi**](OperationResponseOswInterfaceGridOswInterfaceOpenApi.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetLldpNeighbors
+
+> OperationResponseGridVOOswLldpNeighborVO GetLldpNeighbors(ctx, omadacId, siteId, stackId).Page(page).PageSize(pageSize).SortsStandardPort(sortsStandardPort).SearchKey(searchKey).Execute()
+
+Get stack LLDP neighbor table
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	stackId := "stackId_example" // string | Stack ID
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
+	sortsStandardPort := "sortsStandardPort_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
+	searchKey := "searchKey_example" // string | Fuzzy query parameters, support field portId,standardPort,deviceId,systemName (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.StackAPI.GetLldpNeighbors(context.Background(), omadacId, siteId, stackId).Page(page).PageSize(pageSize).SortsStandardPort(sortsStandardPort).SearchKey(searchKey).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `StackAPI.GetLldpNeighbors``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetLldpNeighbors`: OperationResponseGridVOOswLldpNeighborVO
+	fmt.Fprintf(os.Stdout, "Response from `StackAPI.GetLldpNeighbors`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**stackId** | **string** | Stack ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetLldpNeighborsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
+ **sortsStandardPort** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
+ **searchKey** | **string** | Fuzzy query parameters, support field portId,standardPort,deviceId,systemName | 
+
+### Return type
+
+[**OperationResponseGridVOOswLldpNeighborVO**](OperationResponseGridVOOswLldpNeighborVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetOspfNeighbors
+
+> OperationResponseOswOspfNeighborGridVOOswOspfNeighborVO GetOspfNeighbors(ctx, omadacId, siteId, stackId).Page(page).PageSize(pageSize).SortsNeighborInterface(sortsNeighborInterface).FiltersNeighborInterface(filtersNeighborInterface).FiltersProcessId(filtersProcessId).SearchKey(searchKey).Execute()
+
+Get stack OSPF neighbor table
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	stackId := "stackId_example" // string | Stack ID
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
+	sortsNeighborInterface := "sortsNeighborInterface_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
+	filtersNeighborInterface := []string{"Inner_example"} // []string | Filter query parameters, support field neighborInterface (optional)
+	filtersProcessId := "filtersProcessId_example" // string | Filter query parameters, support field processId (optional)
+	searchKey := "searchKey_example" // string | Fuzzy query parameters, support field neighborIp (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.StackAPI.GetOspfNeighbors(context.Background(), omadacId, siteId, stackId).Page(page).PageSize(pageSize).SortsNeighborInterface(sortsNeighborInterface).FiltersNeighborInterface(filtersNeighborInterface).FiltersProcessId(filtersProcessId).SearchKey(searchKey).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `StackAPI.GetOspfNeighbors``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetOspfNeighbors`: OperationResponseOswOspfNeighborGridVOOswOspfNeighborVO
+	fmt.Fprintf(os.Stdout, "Response from `StackAPI.GetOspfNeighbors`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**stackId** | **string** | Stack ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetOspfNeighborsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
+ **sortsNeighborInterface** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
+ **filtersNeighborInterface** | **[]string** | Filter query parameters, support field neighborInterface | 
+ **filtersProcessId** | **string** | Filter query parameters, support field processId | 
+ **searchKey** | **string** | Fuzzy query parameters, support field neighborIp | 
+
+### Return type
+
+[**OperationResponseOswOspfNeighborGridVOOswOspfNeighborVO**](OperationResponseOswOspfNeighborGridVOOswOspfNeighborVO.md)
 
 ### Authorization
 
@@ -2493,7 +3548,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseOswStackMemberLagVO GetOswStackLag(ctx, omadacId, siteId, stackId, lagId).Execute()
 
-Get stack lag
+Get stack LAG
 
 
 
@@ -2572,7 +3627,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseListOswStackMemberLagVO GetOswStackLagList(ctx, omadacId, siteId, stackId).Execute()
 
-Get stack lag List
+Get stack LAG list
 
 
 
@@ -2648,7 +3703,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseListOswStackPortVO GetOswStackPortList(ctx, omadacId, siteId, stackId).Execute()
 
-Get stack port List
+Get stack port list
 
 
 
@@ -2722,7 +3777,7 @@ Name | Type | Description  | Notes
 
 ## GetRpvstInstancesDetail
 
-> OperationResponse GetRpvstInstancesDetail(ctx, omadacId, siteId, stackId).StpInstanceDetailVO(stpInstanceDetailVO).Execute()
+> OperationResponseStpInstanceDetailResponseVO GetRpvstInstancesDetail(ctx, omadacId, siteId, stackId).StpInstanceDetailVO(stpInstanceDetailVO).Execute()
 
 Get Stack StpInstanceDetail
 
@@ -2753,7 +3808,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `StackAPI.GetRpvstInstancesDetail``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetRpvstInstancesDetail`: OperationResponse
+	// response from `GetRpvstInstancesDetail`: OperationResponseStpInstanceDetailResponseVO
 	fmt.Fprintf(os.Stdout, "Response from `StackAPI.GetRpvstInstancesDetail`: %v\n", resp)
 }
 ```
@@ -2782,7 +3837,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**OperationResponse**](OperationResponse.md)
+[**OperationResponseStpInstanceDetailResponseVO**](OperationResponseStpInstanceDetailResponseVO.md)
 
 ### Authorization
 
@@ -2791,6 +3846,82 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetSdmUsed
+
+> OperationResponseOswStackSdmApplicationVO GetSdmUsed(ctx, omadacId, siteId, stackId).Execute()
+
+Get the used sdm template num on the stack
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	stackId := "stackId_example" // string | Stack ID
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.StackAPI.GetSdmUsed(context.Background(), omadacId, siteId, stackId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `StackAPI.GetSdmUsed``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetSdmUsed`: OperationResponseOswStackSdmApplicationVO
+	fmt.Fprintf(os.Stdout, "Response from `StackAPI.GetSdmUsed`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**stackId** | **string** | Stack ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetSdmUsedRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+
+### Return type
+
+[**OperationResponseOswStackSdmApplicationVO**](OperationResponseOswStackSdmApplicationVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: */*
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
@@ -3104,7 +4235,7 @@ Name | Type | Description  | Notes
 
 ## GetStackGridVrf
 
-> GridVOOswVrfOpenApiVO GetStackGridVrf(ctx, omadacId, siteId, stackId).Page(page).PageSize(pageSize).Execute()
+> OperationResponseGridVOOswVrfOpenApiVO GetStackGridVrf(ctx, omadacId, siteId, stackId).Page(page).PageSize(pageSize).Execute()
 
 Get stack vrf page
 
@@ -3126,8 +4257,8 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	stackId := "stackId_example" // string | Stack ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -3136,7 +4267,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `StackAPI.GetStackGridVrf``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetStackGridVrf`: GridVOOswVrfOpenApiVO
+	// response from `GetStackGridVrf`: OperationResponseGridVOOswVrfOpenApiVO
 	fmt.Fprintf(os.Stdout, "Response from `StackAPI.GetStackGridVrf`: %v\n", resp)
 }
 ```
@@ -3161,12 +4292,12 @@ Name | Type | Description  | Notes
 
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
-[**GridVOOswVrfOpenApiVO**](GridVOOswVrfOpenApiVO.md)
+[**OperationResponseGridVOOswVrfOpenApiVO**](OperationResponseGridVOOswVrfOpenApiVO.md)
 
 ### Authorization
 
@@ -3182,11 +4313,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetStackNetworkList
+## GetStackLagUsedFunctions
 
-> OperationResponseOswNetworkGridOswNetworkOpenApi GetStackNetworkList(ctx, omadacId, siteId, stackId).Page(page).PageSize(pageSize).Execute()
+> OperationResponseListString GetStackLagUsedFunctions(ctx, omadacId, siteId, stackId, lagId).Execute()
 
-Get stack vlan interface List
+List functions using the specified stack LAG
 
 
 
@@ -3206,8 +4337,87 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	stackId := "stackId_example" // string | Stack ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	lagId := "lagId_example" // string | LAG ID
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.StackAPI.GetStackLagUsedFunctions(context.Background(), omadacId, siteId, stackId, lagId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `StackAPI.GetStackLagUsedFunctions``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetStackLagUsedFunctions`: OperationResponseListString
+	fmt.Fprintf(os.Stdout, "Response from `StackAPI.GetStackLagUsedFunctions`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**stackId** | **string** | Stack ID | 
+**lagId** | **string** | LAG ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetStackLagUsedFunctionsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+
+
+### Return type
+
+[**OperationResponseListString**](OperationResponseListString.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetStackNetworkList
+
+> OperationResponseOswNetworkGridOswNetworkOpenApi GetStackNetworkList(ctx, omadacId, siteId, stackId).Page(page).PageSize(pageSize).Execute()
+
+Get stack VLAN interface list
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	stackId := "stackId_example" // string | Stack ID
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -3241,8 +4451,8 @@ Name | Type | Description  | Notes
 
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -3264,9 +4474,9 @@ Name | Type | Description  | Notes
 
 ## GetStackPortAndLagNetwork
 
-> OswPortAndLagNetworkVO GetStackPortAndLagNetwork(ctx, omadacId, siteId, stackId, networkId, vlan).Execute()
+> OperationResponseOswPortAndLagNetworkVO GetStackPortAndLagNetwork(ctx, omadacId, siteId, stackId, networkId, vlan).Execute()
 
-Get the stack's ports and LAGs that the network affects
+Get the stack's ports and lags that the network affects
 
 
 
@@ -3286,8 +4496,8 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	stackId := "stackId_example" // string | Stack ID
-	networkId := "networkId_example" // string | Switch network ID.
-	vlan := "vlan_example" // string | VLAN.
+	networkId := "networkId_example" // string | Network ID
+	vlan := "vlan_example" // string | VLAN ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -3296,7 +4506,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `StackAPI.GetStackPortAndLagNetwork``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetStackPortAndLagNetwork`: OswPortAndLagNetworkVO
+	// response from `GetStackPortAndLagNetwork`: OperationResponseOswPortAndLagNetworkVO
 	fmt.Fprintf(os.Stdout, "Response from `StackAPI.GetStackPortAndLagNetwork`: %v\n", resp)
 }
 ```
@@ -3310,8 +4520,8 @@ Name | Type | Description  | Notes
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
 **stackId** | **string** | Stack ID | 
-**networkId** | **string** | Switch network ID. | 
-**vlan** | **string** | VLAN. | 
+**networkId** | **string** | Network ID | 
+**vlan** | **string** | VLAN ID | 
 
 ### Other Parameters
 
@@ -3328,7 +4538,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**OswPortAndLagNetworkVO**](OswPortAndLagNetworkVO.md)
+[**OperationResponseOswPortAndLagNetworkVO**](OperationResponseOswPortAndLagNetworkVO.md)
 
 ### Authorization
 
@@ -3348,7 +4558,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseDeviceRememberConfig GetStackRememberMe(ctx, omadacId, siteId, stackId).Execute()
 
-Get stack remember Config
+Get stack remember config
 
 
 
@@ -3422,7 +4632,7 @@ Name | Type | Description  | Notes
 
 ## GetStackRpvstInstances
 
-> OperationResponse GetStackRpvstInstances(ctx, omadacId, siteId, stackId).Execute()
+> OperationResponseListOswRpvstInstanceVO GetStackRpvstInstances(ctx, omadacId, siteId, stackId).Execute()
 
 Get Stack Rpvst Instances
 
@@ -3452,7 +4662,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `StackAPI.GetStackRpvstInstances``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetStackRpvstInstances`: OperationResponse
+	// response from `GetStackRpvstInstances`: OperationResponseListOswRpvstInstanceVO
 	fmt.Fprintf(os.Stdout, "Response from `StackAPI.GetStackRpvstInstances`: %v\n", resp)
 }
 ```
@@ -3480,7 +4690,83 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**OperationResponse**](OperationResponse.md)
+[**OperationResponseListOswRpvstInstanceVO**](OperationResponseListOswRpvstInstanceVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetStackTopology
+
+> OperationResponseOswTopologyOpenApiVO GetStackTopology(ctx, omadacId, siteId, stackId).Execute()
+
+Get stack topology
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	stackId := "stackId_example" // string | Stack ID
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.StackAPI.GetStackTopology(context.Background(), omadacId, siteId, stackId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `StackAPI.GetStackTopology``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetStackTopology`: OperationResponseOswTopologyOpenApiVO
+	fmt.Fprintf(os.Stdout, "Response from `StackAPI.GetStackTopology`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**stackId** | **string** | Stack ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetStackTopologyRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+
+### Return type
+
+[**OperationResponseOswTopologyOpenApiVO**](OperationResponseOswTopologyOpenApiVO.md)
 
 ### Authorization
 
@@ -3647,6 +4933,162 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## GetStacksRpvstInstances
+
+> OperationResponseListOswRpvstInstanceVO GetStacksRpvstInstances(ctx, omadacId, siteId, stackId).Execute()
+
+Get stack Rpvst Instances
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	stackId := "stackId_example" // string | Stack ID
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.StackAPI.GetStacksRpvstInstances(context.Background(), omadacId, siteId, stackId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `StackAPI.GetStacksRpvstInstances``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetStacksRpvstInstances`: OperationResponseListOswRpvstInstanceVO
+	fmt.Fprintf(os.Stdout, "Response from `StackAPI.GetStacksRpvstInstances`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**stackId** | **string** | Stack ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetStacksRpvstInstancesRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+
+### Return type
+
+[**OperationResponseListOswRpvstInstanceVO**](OperationResponseListOswRpvstInstanceVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetUserList
+
+> OperationResponseDhcpUserGridVODhcpUserVO GetUserList(ctx, omadacId, siteId, stackId).Page(page).PageSize(pageSize).Execute()
+
+Get stack DHCP user list
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	stackId := "stackId_example" // string | Stack ID
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.StackAPI.GetUserList(context.Background(), omadacId, siteId, stackId).Page(page).PageSize(pageSize).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `StackAPI.GetUserList``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetUserList`: OperationResponseDhcpUserGridVODhcpUserVO
+	fmt.Fprintf(os.Stdout, "Response from `StackAPI.GetUserList`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**stackId** | **string** | Stack ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetUserListRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
+
+### Return type
+
+[**OperationResponseDhcpUserGridVODhcpUserVO**](OperationResponseDhcpUserGridVODhcpUserVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## ListStackBriefInterfaces
 
 > OperationResponseListOswInterfaceBriefVO ListStackBriefInterfaces(ctx, omadacId, siteId, stackId).Execute()
@@ -3723,6 +5165,84 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## ListStackInterfaceRuntime
+
+> OperationResponseListOswInterfaceOpenApi ListStackInterfaceRuntime(ctx, omadacId, siteId, stackId).InterfaceRelatedIdsRequestVO(interfaceRelatedIdsRequestVO).Execute()
+
+List stack interface runtime information
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	stackId := "stackId_example" // string | Stack ID
+	interfaceRelatedIdsRequestVO := *openapiclient.NewInterfaceRelatedIdsRequestVO([]openapiclient.InterfaceRelatedIdsVO{*openapiclient.NewInterfaceRelatedIdsVO(int32(123))}) // InterfaceRelatedIdsRequestVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.StackAPI.ListStackInterfaceRuntime(context.Background(), omadacId, siteId, stackId).InterfaceRelatedIdsRequestVO(interfaceRelatedIdsRequestVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `StackAPI.ListStackInterfaceRuntime``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ListStackInterfaceRuntime`: OperationResponseListOswInterfaceOpenApi
+	fmt.Fprintf(os.Stdout, "Response from `StackAPI.ListStackInterfaceRuntime`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**stackId** | **string** | Stack ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiListStackInterfaceRuntimeRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+ **interfaceRelatedIdsRequestVO** | [**InterfaceRelatedIdsRequestVO**](InterfaceRelatedIdsRequestVO.md) |  | 
+
+### Return type
+
+[**OperationResponseListOswInterfaceOpenApi**](OperationResponseListOswInterfaceOpenApi.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## ListStackInterfaces
 
 > OperationResponseOswInterfaceGridOswInterfaceOpenApi ListStackInterfaces(ctx, omadacId, siteId, stackId).Page(page).PageSize(pageSize).Execute()
@@ -3747,8 +5267,8 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	stackId := "stackId_example" // string | Stack ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -3782,8 +5302,8 @@ Name | Type | Description  | Notes
 
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -3881,9 +5401,90 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## ModfiyLoopbackInterface1
+## ModifyLoopbackInterface
 
-> OperationResponse ModfiyLoopbackInterface1(ctx, omadacId, siteId, stackId, loopbackInterfaceId).OswLoopbackInterfaceVO(oswLoopbackInterfaceVO).Execute()
+> OperationResponseWithoutResult ModifyLoopbackInterface(ctx, omadacId, siteId, stackId, loopbackInterfaceId).OswLoopbackInterfaceVO(oswLoopbackInterfaceVO).Execute()
+
+Modify stack loopback interface
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	stackId := "stackId_example" // string | Stack ID
+	loopbackInterfaceId := "loopbackInterfaceId_example" // string | Loopback Interface ID
+	oswLoopbackInterfaceVO := *openapiclient.NewOswLoopbackInterfaceVO("Ip_example", int32(123), "Name_example", int32(123)) // OswLoopbackInterfaceVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.StackAPI.ModifyLoopbackInterface(context.Background(), omadacId, siteId, stackId, loopbackInterfaceId).OswLoopbackInterfaceVO(oswLoopbackInterfaceVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `StackAPI.ModifyLoopbackInterface``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ModifyLoopbackInterface`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `StackAPI.ModifyLoopbackInterface`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**stackId** | **string** | Stack ID | 
+**loopbackInterfaceId** | **string** | Loopback Interface ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiModifyLoopbackInterfaceRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+
+ **oswLoopbackInterfaceVO** | [**OswLoopbackInterfaceVO**](OswLoopbackInterfaceVO.md) |  | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ModifyLoopbackInterfaceDeprecated
+
+> OperationResponseWithoutResult ModifyLoopbackInterfaceDeprecated(ctx, omadacId, siteId, stackId, loopbackInterfaceId).OswLoopbackInterfaceVO(oswLoopbackInterfaceVO).Execute()
 
 Modify Stack Loopback Interface
 
@@ -3910,13 +5511,13 @@ func main() {
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.StackAPI.ModfiyLoopbackInterface1(context.Background(), omadacId, siteId, stackId, loopbackInterfaceId).OswLoopbackInterfaceVO(oswLoopbackInterfaceVO).Execute()
+	resp, r, err := apiClient.StackAPI.ModifyLoopbackInterfaceDeprecated(context.Background(), omadacId, siteId, stackId, loopbackInterfaceId).OswLoopbackInterfaceVO(oswLoopbackInterfaceVO).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `StackAPI.ModfiyLoopbackInterface1``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `StackAPI.ModifyLoopbackInterfaceDeprecated``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `ModfiyLoopbackInterface1`: OperationResponse
-	fmt.Fprintf(os.Stdout, "Response from `StackAPI.ModfiyLoopbackInterface1`: %v\n", resp)
+	// response from `ModifyLoopbackInterfaceDeprecated`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `StackAPI.ModifyLoopbackInterfaceDeprecated`: %v\n", resp)
 }
 ```
 
@@ -3933,7 +5534,7 @@ Name | Type | Description  | Notes
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiModfiyLoopbackInterface1Request struct via the builder pattern
+Other parameters are passed through a pointer to a apiModifyLoopbackInterfaceDeprecatedRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
@@ -3946,7 +5547,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**OperationResponse**](OperationResponse.md)
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
 
 ### Authorization
 
@@ -3966,7 +5567,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseWithoutResult ModifyOswStack(ctx, omadacId, siteId, stackId).OswStackConfigOpenApiVO(oswStackConfigOpenApiVO).Execute()
 
-Modify Switch Stack
+Modify switch stack
 
 
 
@@ -4118,171 +5719,9 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## ModifyOswStackLag
+## ModifyPmtudStatusDeprecated
 
-> OperationResponseWithoutResult ModifyOswStackLag(ctx, omadacId, siteId, stackId, lagId).OswStackMemberLagOpenApiVO(oswStackMemberLagOpenApiVO).Execute()
-
-Modify stack lag
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
-)
-
-func main() {
-	omadacId := "omadacId_example" // string | Omada ID
-	siteId := "siteId_example" // string | Site ID
-	stackId := "stackId_example" // string | Stack ID
-	lagId := "lagId_example" // string | LAG ID
-	oswStackMemberLagOpenApiVO := *openapiclient.NewOswStackMemberLagOpenApiVO(false) // OswStackMemberLagOpenApiVO | 
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.StackAPI.ModifyOswStackLag(context.Background(), omadacId, siteId, stackId, lagId).OswStackMemberLagOpenApiVO(oswStackMemberLagOpenApiVO).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `StackAPI.ModifyOswStackLag``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `ModifyOswStackLag`: OperationResponseWithoutResult
-	fmt.Fprintf(os.Stdout, "Response from `StackAPI.ModifyOswStackLag`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**omadacId** | **string** | Omada ID | 
-**siteId** | **string** | Site ID | 
-**stackId** | **string** | Stack ID | 
-**lagId** | **string** | LAG ID | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiModifyOswStackLagRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
-
-
-
- **oswStackMemberLagOpenApiVO** | [**OswStackMemberLagOpenApiVO**](OswStackMemberLagOpenApiVO.md) |  | 
-
-### Return type
-
-[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
-
-### Authorization
-
-[AccessToken](../README.md#accesstoken)
-
-### HTTP request headers
-
-- **Content-Type**: application/json
-- **Accept**: */*
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## ModifyOswStackPort
-
-> OperationResponseWithoutResult ModifyOswStackPort(ctx, omadacId, siteId, stackId, port).OswPortSettingOpenApiVO(oswPortSettingOpenApiVO).Execute()
-
-Modify stack port
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
-)
-
-func main() {
-	omadacId := "omadacId_example" // string | Omada ID
-	siteId := "siteId_example" // string | Site ID
-	stackId := "stackId_example" // string | Stack ID
-	port := "port_example" // string | Port
-	oswPortSettingOpenApiVO := *openapiclient.NewOswPortSettingOpenApiVO(false) // OswPortSettingOpenApiVO | 
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.StackAPI.ModifyOswStackPort(context.Background(), omadacId, siteId, stackId, port).OswPortSettingOpenApiVO(oswPortSettingOpenApiVO).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `StackAPI.ModifyOswStackPort``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `ModifyOswStackPort`: OperationResponseWithoutResult
-	fmt.Fprintf(os.Stdout, "Response from `StackAPI.ModifyOswStackPort`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**omadacId** | **string** | Omada ID | 
-**siteId** | **string** | Site ID | 
-**stackId** | **string** | Stack ID | 
-**port** | **string** | Port | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiModifyOswStackPortRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
-
-
-
- **oswPortSettingOpenApiVO** | [**OswPortSettingOpenApiVO**](OswPortSettingOpenApiVO.md) |  | 
-
-### Return type
-
-[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
-
-### Authorization
-
-[AccessToken](../README.md#accesstoken)
-
-### HTTP request headers
-
-- **Content-Type**: application/json
-- **Accept**: */*
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## ModifyPmtudStatus2
-
-> OperationResponse ModifyPmtudStatus2(ctx, omadacId, siteId, stackId).OswPmtudVO(oswPmtudVO).Execute()
+> OperationResponseWithoutResult ModifyPmtudStatusDeprecated(ctx, omadacId, siteId, stackId).OswPmtudVO(oswPmtudVO).Execute()
 
 Modify Stack Path MTU Discovery
 
@@ -4304,17 +5743,17 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	stackId := "stackId_example" // string | Stack ID
-	oswPmtudVO := *openapiclient.NewOswPmtudVO() // OswPmtudVO | 
+	oswPmtudVO := *openapiclient.NewOswPmtudVO(false) // OswPmtudVO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.StackAPI.ModifyPmtudStatus2(context.Background(), omadacId, siteId, stackId).OswPmtudVO(oswPmtudVO).Execute()
+	resp, r, err := apiClient.StackAPI.ModifyPmtudStatusDeprecated(context.Background(), omadacId, siteId, stackId).OswPmtudVO(oswPmtudVO).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `StackAPI.ModifyPmtudStatus2``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `StackAPI.ModifyPmtudStatusDeprecated``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `ModifyPmtudStatus2`: OperationResponse
-	fmt.Fprintf(os.Stdout, "Response from `StackAPI.ModifyPmtudStatus2`: %v\n", resp)
+	// response from `ModifyPmtudStatusDeprecated`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `StackAPI.ModifyPmtudStatusDeprecated`: %v\n", resp)
 }
 ```
 
@@ -4330,7 +5769,7 @@ Name | Type | Description  | Notes
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiModifyPmtudStatus2Request struct via the builder pattern
+Other parameters are passed through a pointer to a apiModifyPmtudStatusDeprecatedRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
@@ -4342,7 +5781,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**OperationResponse**](OperationResponse.md)
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
 
 ### Authorization
 
@@ -4440,7 +5879,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseOswStackNetworkModifyRespOpenApiVO ModifyStackNetwork(ctx, omadacId, siteId, stackId, networkId).OswNetworkOpenApi(oswNetworkOpenApi).Execute()
 
-Modify stack vlan interface
+Modify stack VLAN interface
 
 
 
@@ -4517,11 +5956,89 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## ModifyStackPmtudStatus
+
+> OperationResponseWithoutResult ModifyStackPmtudStatus(ctx, omadacId, siteId, stackId).OswPmtudVO(oswPmtudVO).Execute()
+
+Modify stack Path MTU discovery
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	stackId := "stackId_example" // string | Stack ID
+	oswPmtudVO := *openapiclient.NewOswPmtudVO(false) // OswPmtudVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.StackAPI.ModifyStackPmtudStatus(context.Background(), omadacId, siteId, stackId).OswPmtudVO(oswPmtudVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `StackAPI.ModifyStackPmtudStatus``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ModifyStackPmtudStatus`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `StackAPI.ModifyStackPmtudStatus`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**stackId** | **string** | Stack ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiModifyStackPmtudStatusRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+ **oswPmtudVO** | [**OswPmtudVO**](OswPmtudVO.md) |  | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## ModifyStackRememberMe
 
 > OperationResponseWithoutResult ModifyStackRememberMe(ctx, omadacId, siteId, stackId).DeviceRememberConfig(deviceRememberConfig).Execute()
 
-Modify stack remember Config
+Modify stack remember config
 
 
 
@@ -4676,6 +6193,87 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## ModifyStackStaticRoutingNew
+
+> OperationResponseWithoutResult ModifyStackStaticRoutingNew(ctx, omadacId, siteId, stackId, staticRoutingId).OswStaticRoutingConfigOpenApiVO(oswStaticRoutingConfigOpenApiVO).Execute()
+
+Modify stack static routing
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	stackId := "stackId_example" // string | Stack ID
+	staticRoutingId := "staticRoutingId_example" // string | Static routing ID
+	oswStaticRoutingConfigOpenApiVO := *openapiclient.NewOswStaticRoutingConfigOpenApiVO([]string{"Destinations_example"}, int32(123), int32(123), "NextHopIp_example", false) // OswStaticRoutingConfigOpenApiVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.StackAPI.ModifyStackStaticRoutingNew(context.Background(), omadacId, siteId, stackId, staticRoutingId).OswStaticRoutingConfigOpenApiVO(oswStaticRoutingConfigOpenApiVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `StackAPI.ModifyStackStaticRoutingNew``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ModifyStackStaticRoutingNew`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `StackAPI.ModifyStackStaticRoutingNew`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**stackId** | **string** | Stack ID | 
+**staticRoutingId** | **string** | Static routing ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiModifyStackStaticRoutingNewRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+
+ **oswStaticRoutingConfigOpenApiVO** | [**OswStaticRoutingConfigOpenApiVO**](OswStaticRoutingConfigOpenApiVO.md) |  | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## ModifyStackVrf
 
 > OperationResponseWithoutResult ModifyStackVrf(ctx, omadacId, siteId, stackId, vrfId).ModifyOswVrfOpenApiVO(modifyOswVrfOpenApiVO).Execute()
@@ -4781,7 +6379,7 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	stackId := "stackId_example" // string | Stack ID
-	lagId := "lagId_example" // string | Lag ID
+	lagId := "lagId_example" // string | LAG ID
 	stackLagSettingVO := *openapiclient.NewStackLagSettingVO() // StackLagSettingVO | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -4805,7 +6403,7 @@ Name | Type | Description  | Notes
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
 **stackId** | **string** | Stack ID | 
-**lagId** | **string** | Lag ID | 
+**lagId** | **string** | LAG ID | 
 
 ### Other Parameters
 
@@ -4818,6 +6416,89 @@ Name | Type | Description  | Notes
 
 
 
+ **stackLagSettingVO** | [**StackLagSettingVO**](StackLagSettingVO.md) |  | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ModifySwitchStackLagSettingByVersionHeader
+
+> OperationResponseWithoutResult ModifySwitchStackLagSettingByVersionHeader(ctx, omadacId, siteId, stackId, lagId).ApiVersion(apiVersion).StackLagSettingVO(stackLagSettingVO).Execute()
+
+Modify stack LAG V2
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	stackId := "stackId_example" // string | Stack ID
+	lagId := "lagId_example" // string | LAG ID
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
+	stackLagSettingVO := *openapiclient.NewStackLagSettingVO() // StackLagSettingVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.StackAPI.ModifySwitchStackLagSettingByVersionHeader(context.Background(), omadacId, siteId, stackId, lagId).ApiVersion(apiVersion).StackLagSettingVO(stackLagSettingVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `StackAPI.ModifySwitchStackLagSettingByVersionHeader``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ModifySwitchStackLagSettingByVersionHeader`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `StackAPI.ModifySwitchStackLagSettingByVersionHeader`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**stackId** | **string** | Stack ID | 
+**lagId** | **string** | LAG ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiModifySwitchStackLagSettingByVersionHeaderRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
  **stackLagSettingVO** | [**StackLagSettingVO**](StackLagSettingVO.md) |  | 
 
 ### Return type
@@ -4862,7 +6543,7 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	stackId := "stackId_example" // string | Stack ID
-	port := "port_example" // string | Port
+	port := "port_example" // string | Port ID
 	stackPortSettingVO := *openapiclient.NewStackPortSettingVO() // StackPortSettingVO | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -4886,7 +6567,7 @@ Name | Type | Description  | Notes
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
 **stackId** | **string** | Stack ID | 
-**port** | **string** | Port | 
+**port** | **string** | Port ID | 
 
 ### Other Parameters
 
@@ -4899,6 +6580,89 @@ Name | Type | Description  | Notes
 
 
 
+ **stackPortSettingVO** | [**StackPortSettingVO**](StackPortSettingVO.md) |  | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ModifySwitchStackPortSettingByVersionHeader
+
+> OperationResponseWithoutResult ModifySwitchStackPortSettingByVersionHeader(ctx, omadacId, siteId, stackId, port).ApiVersion(apiVersion).StackPortSettingVO(stackPortSettingVO).Execute()
+
+Modify stack port V2
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	stackId := "stackId_example" // string | Stack ID
+	port := "port_example" // string | Port ID
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
+	stackPortSettingVO := *openapiclient.NewStackPortSettingVO() // StackPortSettingVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.StackAPI.ModifySwitchStackPortSettingByVersionHeader(context.Background(), omadacId, siteId, stackId, port).ApiVersion(apiVersion).StackPortSettingVO(stackPortSettingVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `StackAPI.ModifySwitchStackPortSettingByVersionHeader``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ModifySwitchStackPortSettingByVersionHeader`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `StackAPI.ModifySwitchStackPortSettingByVersionHeader`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**stackId** | **string** | Stack ID | 
+**port** | **string** | Port ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiModifySwitchStackPortSettingByVersionHeaderRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
  **stackPortSettingVO** | [**StackPortSettingVO**](StackPortSettingVO.md) |  | 
 
 ### Return type

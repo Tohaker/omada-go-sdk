@@ -17,7 +17,7 @@ import (
 // checks if the OswStpInstance type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswStpInstance{}
 
-// OswStpInstance Instances
+// OswStpInstance struct for OswStpInstance
 type OswStpInstance struct {
 	// ID
 	Id *int32 `json:"id,omitempty"`

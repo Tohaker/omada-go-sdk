@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Incidents** | Pointer to [**[]AnomalyBriefCountVO**](AnomalyBriefCountVO.md) | Incident information for this health dimension, null if no incidents | [optional] 
-**Scores** | Pointer to [**[]TimeScoreItemVO**](TimeScoreItemVO.md) |  | [optional] 
+**Scores** | Pointer to [**[]TimeScoreItemVO**](TimeScoreItemVO.md) | Health score timeline for this dimension | [optional] 
 **SummaryScore** | Pointer to **int32** | Sub dimension health score | [optional] 
 **Support** | Pointer to **bool** | Sub dimension support | [optional] 
 

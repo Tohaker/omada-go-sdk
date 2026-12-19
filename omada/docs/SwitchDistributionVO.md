@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Others** | Pointer to [**DeviceClientVO**](DeviceClientVO.md) |  | [optional] 
-**Switches** | Pointer to [**[]DeviceClientVO**](DeviceClientVO.md) |  | [optional] 
-**TotalSwitchClients** | Pointer to **int32** |  | [optional] 
-**TotalSwitchDistribution** | Pointer to **float64** |  | [optional] 
+**Others** | Pointer to [**DeviceClientVO**](DeviceClientVO.md) | Summary of switch clients outside the top three. | [optional] 
+**Switches** | Pointer to [**[]DeviceClientVO**](DeviceClientVO.md) | Switch client distribution list. Each item contains the switch name, client count, and percentage among devices of the same type. | [optional] 
+**TotalSwitchClients** | Pointer to **int32** | Total number of clients on all switches. | [optional] 
+**TotalSwitchDistribution** | Pointer to **float64** | Percentage of clients on all switches among all switch clients. | [optional] 
 
 ## Methods
 

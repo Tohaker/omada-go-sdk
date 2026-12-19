@@ -21,7 +21,7 @@ var _ MappedNullable = &DragSortIndexOpenapiVO{}
 
 // DragSortIndexOpenapiVO DragSort index entity
 type DragSortIndexOpenapiVO struct {
-	// The order in which items take effect, this object is a Map, the key is item ID and the value is the index you want to set.
+	// The order in which items take effect. The map key is the item ID, and the map value is the index to set.
 	Indexes map[string]int32 `json:"indexes"`
 	// \"gateway\" or \"switch\" or \"eap\"
 	Type string `json:"type"`

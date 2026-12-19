@@ -22,7 +22,7 @@ type TopologyClientUplinkSwitchPortInfo struct {
 	// Lag Id.
 	LagId *int32 `json:"lagId,omitempty"`
 	// Lag Ports.
-	LagPort []int32 `json:"lagPort,omitempty"`
+	LagPorts []int32 `json:"lagPorts,omitempty"`
 	// Real Port Number or Port Number of Lag.
 	Port *int32 `json:"port,omitempty"`
 	// Standard Port of Stack, for Uplink Device is Stack.
@@ -78,36 +78,36 @@ func (o *TopologyClientUplinkSwitchPortInfo) SetLagId(v int32) {
 	o.LagId = &v
 }
 
-// GetLagPort returns the LagPort field value if set, zero value otherwise.
-func (o *TopologyClientUplinkSwitchPortInfo) GetLagPort() []int32 {
-	if o == nil || IsNil(o.LagPort) {
+// GetLagPorts returns the LagPorts field value if set, zero value otherwise.
+func (o *TopologyClientUplinkSwitchPortInfo) GetLagPorts() []int32 {
+	if o == nil || IsNil(o.LagPorts) {
 		var ret []int32
 		return ret
 	}
-	return o.LagPort
+	return o.LagPorts
 }
 
-// GetLagPortOk returns a tuple with the LagPort field value if set, nil otherwise
+// GetLagPortsOk returns a tuple with the LagPorts field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *TopologyClientUplinkSwitchPortInfo) GetLagPortOk() ([]int32, bool) {
-	if o == nil || IsNil(o.LagPort) {
+func (o *TopologyClientUplinkSwitchPortInfo) GetLagPortsOk() ([]int32, bool) {
+	if o == nil || IsNil(o.LagPorts) {
 		return nil, false
 	}
-	return o.LagPort, true
+	return o.LagPorts, true
 }
 
-// HasLagPort returns a boolean if a field has been set.
-func (o *TopologyClientUplinkSwitchPortInfo) HasLagPort() bool {
-	if o != nil && !IsNil(o.LagPort) {
+// HasLagPorts returns a boolean if a field has been set.
+func (o *TopologyClientUplinkSwitchPortInfo) HasLagPorts() bool {
+	if o != nil && !IsNil(o.LagPorts) {
 		return true
 	}
 
 	return false
 }
 
-// SetLagPort gets a reference to the given []int32 and assigns it to the LagPort field.
-func (o *TopologyClientUplinkSwitchPortInfo) SetLagPort(v []int32) {
-	o.LagPort = v
+// SetLagPorts gets a reference to the given []int32 and assigns it to the LagPorts field.
+func (o *TopologyClientUplinkSwitchPortInfo) SetLagPorts(v []int32) {
+	o.LagPorts = v
 }
 
 // GetPort returns the Port field value if set, zero value otherwise.
@@ -187,8 +187,8 @@ func (o TopologyClientUplinkSwitchPortInfo) ToMap() (map[string]interface{}, err
 	if !IsNil(o.LagId) {
 		toSerialize["lagId"] = o.LagId
 	}
-	if !IsNil(o.LagPort) {
-		toSerialize["lagPort"] = o.LagPort
+	if !IsNil(o.LagPorts) {
+		toSerialize["lagPorts"] = o.LagPorts
 	}
 	if !IsNil(o.Port) {
 		toSerialize["port"] = o.Port

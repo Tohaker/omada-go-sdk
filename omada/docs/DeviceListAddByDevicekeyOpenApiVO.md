@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Devices** | [**[]AddDeviceByDevicekeyOpenApiVO**](AddDeviceByDevicekeyOpenApiVO.md) | add devices list | 
+**Devices** | [**[]AddDeviceByDevicekeyOpenApiVO**](AddDeviceByDevicekeyOpenApiVO.md) | add devices list. Required. | 
 
 ## Methods
 

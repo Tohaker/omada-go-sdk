@@ -4,21 +4,22 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**AllowInternetAccess** | Pointer to **bool** | Enable allow internet access. | [optional] 
 **ArpDetectionEnable** | Pointer to **bool** | Enable arp detection. Only valid when deviceType is 1 and gateway supports this feature. | [optional] 
 **DeviceMac** | Pointer to **string** | DHCP Server Device mac. Only valid when deviceType is 1 or 2. When deviceType is 1, deviceMac can be empty when there is no gateway in the site. | [optional] 
 **DeviceType** | **int32** | DHCP Server Device type. It should be a value as follows: 0:External Device 1:gateway 2:switch 3:none | 
-**DhcpGuard** | Pointer to [**DhcpServersSetting**](DhcpServersSetting.md) |  | [optional] 
+**DhcpGuard** | Pointer to [**DhcpServersSetting**](DhcpServersSetting.md) | Legal DHCP Server | [optional] 
 **DhcpL2RelayEnable** | Pointer to **bool** | The switch of DHCP L2 relay | [optional] 
-**DhcpRelay** | Pointer to [**OswDhcpRelayOpenApiVO**](OswDhcpRelayOpenApiVO.md) |  | [optional] 
-**DhcpServer** | Pointer to [**OswDhcpServerOpenApiVO**](OswDhcpServerOpenApiVO.md) |  | [optional] 
-**DhcpSettings** | Pointer to [**DhcpSettingConfig**](DhcpSettingConfig.md) |  | [optional] 
-**Dhcpv6Guard** | Pointer to [**Dhcpv6ServersSetting**](Dhcpv6ServersSetting.md) |  | [optional] 
+**DhcpRelay** | Pointer to [**OswDhcpRelayOpenApiVO**](OswDhcpRelayOpenApiVO.md) | Network DHCP relay settings. Only valid when deviceType is 2 and mode is 2 | [optional] 
+**DhcpServer** | Pointer to [**OswDhcpServerOpenApiVO**](OswDhcpServerOpenApiVO.md) | Network DHCP server settings. Only valid when deviceType is 2 and mode is 1. | [optional] 
+**DhcpSettings** | Pointer to [**DhcpSettingConfig**](DhcpSettingConfig.md) | Configure DHCP settings | [optional] 
+**Dhcpv6Guard** | Pointer to [**Dhcpv6ServersSetting**](Dhcpv6ServersSetting.md) | Legal DHCPv6 Server | [optional] 
 **Domain** | Pointer to **string** | The domain of this network | [optional] 
 **GatewaySubnet** | Pointer to **string** | When deviceType is 1, gateway subnet is needed. Format: IP/Mask | [optional] 
 **IgmpSnoopEnable** | **bool** | Enable IGMP snooping | 
-**Ip** | Pointer to [**OswIpSettingBriefOpenapiVO**](OswIpSettingBriefOpenapiVO.md) |  | [optional] 
+**Ip** | Pointer to [**OswIpSettingBriefOpenapiVO**](OswIpSettingBriefOpenapiVO.md) | Network IP setting. Only valid when deviceType is 2. | [optional] 
 **Isolation** | Pointer to **bool** | Whether network isolated. | [optional] 
-**LanNetworkIpv6Config** | Pointer to [**LanNetworkIPV6Config**](LanNetworkIPV6Config.md) |  | [optional] 
+**LanNetworkIpv6Config** | Pointer to [**LanNetworkIPV6Config**](LanNetworkIPV6Config.md) | LAN network IPv6 config | [optional] 
 **MldSnoopEnable** | Pointer to **bool** | Enable MLD snooping | [optional] 
 **Mode** | Pointer to **int32** | DHCP mode. 0: None 1: DHCP Server 2: DHCP Relay. Only valid when deviceType is 2. | [optional] 
 **Name** | **string** | LAN network name should contain 1 to 128 characters. | 
@@ -49,6 +50,31 @@ will change when the set of required properties is changed
 NewLanNetworkOpenApiV3VOWithDefaults instantiates a new LanNetworkOpenApiV3VO object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetAllowInternetAccess
+
+`func (o *LanNetworkOpenApiV3VO) GetAllowInternetAccess() bool`
+
+GetAllowInternetAccess returns the AllowInternetAccess field if non-nil, zero value otherwise.
+
+### GetAllowInternetAccessOk
+
+`func (o *LanNetworkOpenApiV3VO) GetAllowInternetAccessOk() (*bool, bool)`
+
+GetAllowInternetAccessOk returns a tuple with the AllowInternetAccess field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAllowInternetAccess
+
+`func (o *LanNetworkOpenApiV3VO) SetAllowInternetAccess(v bool)`
+
+SetAllowInternetAccess sets AllowInternetAccess field to given value.
+
+### HasAllowInternetAccess
+
+`func (o *LanNetworkOpenApiV3VO) HasAllowInternetAccess() bool`
+
+HasAllowInternetAccess returns a boolean if a field has been set.
 
 ### GetArpDetectionEnable
 

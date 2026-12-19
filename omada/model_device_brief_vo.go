@@ -17,13 +17,13 @@ import (
 // checks if the DeviceBriefVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &DeviceBriefVO{}
 
-// DeviceBriefVO The upper device of the port
+// DeviceBriefVO struct for DeviceBriefVO
 type DeviceBriefVO struct {
 	// Only valid when the device is client. It indicates the device type.
 	DeviceType *string `json:"deviceType,omitempty"`
 	// IP
 	Ip *string `json:"ip,omitempty"`
-	// It indicates whether the device is client.
+	// true: The device is a client; false: The device is not a client; null: The client status is not applicable.
 	IsClient *bool `json:"isClient,omitempty"`
 	// Mac
 	Mac *string `json:"mac,omitempty"`

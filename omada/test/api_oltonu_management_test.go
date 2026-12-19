@@ -86,6 +86,38 @@ func Test_omada_OLTONUManagementAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test OLTONUManagementAPIService GetGlobalConfig", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var deviceMac string
+
+		resp, httpRes, err := apiClient.OLTONUManagementAPI.GetGlobalConfig(context.Background(), omadacId, siteId, deviceMac).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test OLTONUManagementAPIService GetIsolation", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var deviceMac string
+
+		resp, httpRes, err := apiClient.OLTONUManagementAPI.GetIsolation(context.Background(), omadacId, siteId, deviceMac).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test OLTONUManagementAPIService GetOnuGlobalConfigStatus", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -143,6 +175,22 @@ func Test_omada_OLTONUManagementAPIService(t *testing.T) {
 		var deviceMac string
 
 		resp, httpRes, err := apiClient.OLTONUManagementAPI.GetOnuInformationDetail(context.Background(), omadacId, siteId, deviceMac).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test OLTONUManagementAPIService GetOnuInformationDetailNew", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var deviceMac string
+
+		resp, httpRes, err := apiClient.OLTONUManagementAPI.GetOnuInformationDetailNew(context.Background(), omadacId, siteId, deviceMac).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

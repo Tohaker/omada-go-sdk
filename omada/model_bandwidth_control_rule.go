@@ -21,7 +21,7 @@ var _ MappedNullable = &BandwidthControlRule{}
 
 // BandwidthControlRule struct for BandwidthControlRule
 type BandwidthControlRule struct {
-	// Downstream bandwidth should be within the range of 1–9999999.
+	// Downstream bandwidth should be less than or equal to the port’s actual downstream bandwidth. The port’s actual bandwidth can be obtained from 'Get WAN ports max speed' interface. If downstreamBandwidthUnit is Mbps, convert the returned Kbps value before setting this field.
 	DownstreamBandwidth int32 `json:"downstreamBandwidth"`
 	// Downstream bandwidth unit should be a value as follows: 1: Kbps, 2: Mbps.
 	DownstreamBandwidthUnit int32 `json:"downstreamBandwidthUnit"`
@@ -39,7 +39,7 @@ type BandwidthControlRule struct {
 	SourceType *int32 `json:"sourceType,omitempty"`
 	// Status of the bandwidth control rule.
 	Status bool `json:"status"`
-	// Upstream bandwidth should be within the range of 1–9999999.
+	// Upstream bandwidth should be less than or equal to the port’s actual upstream bandwidth. The port’s actual bandwidth can be obtained from 'Get WAN ports max speed' interface. If upstreamBandwidthUnit is Mbps, convert the returned Kbps value before setting this field.
 	UpstreamBandwidth int32 `json:"upstreamBandwidth"`
 	// Upstream bandwidth unit should be a value as follows: 1: Kbps, 2: Mbps.
 	UpstreamBandwidthUnit int32 `json:"upstreamBandwidthUnit"`

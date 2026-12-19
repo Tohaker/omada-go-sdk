@@ -19,7 +19,7 @@ import (
 // checks if the LteWanSettingOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &LteWanSettingOpenApiVO{}
 
-// LteWanSettingOpenApiVO The setting of the WAN lte.
+// LteWanSettingOpenApiVO struct for LteWanSettingOpenApiVO
 type LteWanSettingOpenApiVO struct {
 	// LTE WAN ports config
 	LteWanPortsConfig []LteWanPortSettingOpenApiVO `json:"lteWanPortsConfig,omitempty"`

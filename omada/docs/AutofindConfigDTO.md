@@ -4,16 +4,16 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AgingTime** | Pointer to **int32** | Configure the actions corresponding to received DDM messages on the optical port.If aging time status is &#39;No-Aging&#39;,AgingTime should be null;If aging time status is &#39;Timeout&#39;,AgingTime should not be null and should be within the range of 100 to 300s. | [optional] 
-**AgingTimeStatus** | **string** | Configure the DDM (Digital Diagnostic Monitoring) feature enable status for the optical port.AgingTimeStatus should be a value as follows:TIMEOUT,NO_AGING | 
-**AutofindInterval** | **int32** | Auto find interval should be within the range of 1 to 10s | 
+**AgingTime** | Pointer to **int32** | Configure the actions corresponding to received DDM messages on the optical port. Unit: second.If aging time status is &#39;No-Aging&#39;,AgingTime should be null;If aging time status is &#39;Timeout&#39;,AgingTime should not be null and should be within the range of 100 to 300s. | [optional] 
+**AgingTimeStatus** | **string** | Aging time status should be a value as follows: TIMEOUT; NO_AGING. | 
+**AutofindInterval** | Pointer to **int32** | Auto find interval should be within the range of 1 to 10s. Unit: second. | [optional] 
 **PonPort** | Pointer to **string** | Pon port collection.e.g.,&#39;GPON 1/1/1&#39;、&#39;GPON 1/1/1-3&#39;、&#39;GPON 1/1/1-3,GPON 1/1/5,GPON 1/1/7-8&#39; | [optional] 
 
 ## Methods
 
 ### NewAutofindConfigDTO
 
-`func NewAutofindConfigDTO(agingTimeStatus string, autofindInterval int32, ) *AutofindConfigDTO`
+`func NewAutofindConfigDTO(agingTimeStatus string, ) *AutofindConfigDTO`
 
 NewAutofindConfigDTO instantiates a new AutofindConfigDTO object
 This constructor will assign default values to properties that have it defined,
@@ -92,6 +92,11 @@ and a boolean to check if the value has been set.
 
 SetAutofindInterval sets AutofindInterval field to given value.
 
+### HasAutofindInterval
+
+`func (o *AutofindConfigDTO) HasAutofindInterval() bool`
+
+HasAutofindInterval returns a boolean if a field has been set.
 
 ### GetPonPort
 

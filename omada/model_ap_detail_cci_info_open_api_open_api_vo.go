@@ -17,7 +17,7 @@ import (
 // checks if the ApDetailCciInfoOpenApiOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ApDetailCciInfoOpenApiOpenApiVO{}
 
-// ApDetailCciInfoOpenApiOpenApiVO The current detail of low CCI metrics displayed on the WIFI Dashboard page.
+// ApDetailCciInfoOpenApiOpenApiVO struct for ApDetailCciInfoOpenApiOpenApiVO
 type ApDetailCciInfoOpenApiOpenApiVO struct {
 	// The channel of ap.
 	Channel *int32 `json:"channel,omitempty"`

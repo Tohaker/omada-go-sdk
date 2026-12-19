@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Enable** | **bool** | Try beta switch status | 
+**Enable** | **bool** | Try beta switch status. true: enabled; false: disabled. Required. | 
 
 ## Methods
 

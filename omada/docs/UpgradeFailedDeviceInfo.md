@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **CurrentVersion** | Pointer to **string** | The current firmware version of the device which upgrade failed. | [optional] 
 **DeviceName** | Pointer to **string** | Name of the device which failed to upgrade. | [optional] 
 **Mac** | Pointer to **string** | Mac address of device which upgrade failed. | [optional] 
-**ModelTypeInfo** | Pointer to [**ModelTypeInfoOpenApiVO**](ModelTypeInfoOpenApiVO.md) |  | [optional] 
+**ModelTypeInfo** | Pointer to [**ModelTypeInfoOpenApiVO**](ModelTypeInfoOpenApiVO.md) | Model type information of upgrade failed device. | [optional] 
 **SiteName** | Pointer to **string** | The siteName of the device which upgrade failed. | [optional] 
 **Type** | Pointer to **string** | Device type should be a value as follows: gateway, switch, ap. | [optional] 
 

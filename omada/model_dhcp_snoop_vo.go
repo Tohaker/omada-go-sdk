@@ -32,7 +32,7 @@ type DhcpSnoopVO struct {
 	// Device type:ap、gateway、switch、olt
 	DeviceType *string `json:"deviceType,omitempty"`
 	// The devices selected to create entries.
-	Devices []DeviceVO `json:"devices,omitempty"`
+	Devices []DhcpPortSelectionDevice `json:"devices,omitempty"`
 	// The primary id of the dhcp snoop.
 	Id *string `json:"id,omitempty"`
 	// The mac of the general device.
@@ -41,6 +41,7 @@ type DhcpSnoopVO struct {
 	Name *string `json:"name,omitempty"`
 	// The id of the omada the dhcp snoop belongs to.
 	OmadacId *string `json:"omadacId,omitempty"`
+	// The osw stack.
 	OswStack *OswStackInfoVO `json:"oswStack,omitempty"`
 	// The ports selected.
 	Ports []PortVO `json:"ports,omitempty"`
@@ -268,9 +269,9 @@ func (o *DhcpSnoopVO) SetDeviceType(v string) {
 }
 
 // GetDevices returns the Devices field value if set, zero value otherwise.
-func (o *DhcpSnoopVO) GetDevices() []DeviceVO {
+func (o *DhcpSnoopVO) GetDevices() []DhcpPortSelectionDevice {
 	if o == nil || IsNil(o.Devices) {
-		var ret []DeviceVO
+		var ret []DhcpPortSelectionDevice
 		return ret
 	}
 	return o.Devices
@@ -278,7 +279,7 @@ func (o *DhcpSnoopVO) GetDevices() []DeviceVO {
 
 // GetDevicesOk returns a tuple with the Devices field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *DhcpSnoopVO) GetDevicesOk() ([]DeviceVO, bool) {
+func (o *DhcpSnoopVO) GetDevicesOk() ([]DhcpPortSelectionDevice, bool) {
 	if o == nil || IsNil(o.Devices) {
 		return nil, false
 	}
@@ -294,8 +295,8 @@ func (o *DhcpSnoopVO) HasDevices() bool {
 	return false
 }
 
-// SetDevices gets a reference to the given []DeviceVO and assigns it to the Devices field.
-func (o *DhcpSnoopVO) SetDevices(v []DeviceVO) {
+// SetDevices gets a reference to the given []DhcpPortSelectionDevice and assigns it to the Devices field.
+func (o *DhcpSnoopVO) SetDevices(v []DhcpPortSelectionDevice) {
 	o.Devices = v
 }
 

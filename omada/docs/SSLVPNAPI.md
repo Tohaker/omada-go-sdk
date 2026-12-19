@@ -1,11 +1,13 @@
 # SSLVPNAPI
 
-All URIs are relative to *https://use1-omada-northbound.tplinkcloud.com*
+All URIs are relative to *http://localhost:8088*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**BatchDeleteLockedSslVpnTunnel**](SSLVPNAPI.md#batchdeletelockedsslvpntunnel) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/locked-tunnels | Batch delete SSL VPN locked tunnel
+[**BatchDeleteLockedSslVpnTunnelV2**](SSLVPNAPI.md#batchdeletelockedsslvpntunnelv2) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/locked-tunnels/batch-delete | Batch delete SSL VPN locked tunnel
 [**BatchDeleteSslVpnUserGroup**](SSLVPNAPI.md#batchdeletesslvpnusergroup) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/user-groups | Batch delete SSL VPN user group
+[**BatchDeleteSslVpnUserGroupV2**](SSLVPNAPI.md#batchdeletesslvpnusergroupv2) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/user-groups/batch-delete | Batch delete SSL VPN user group
 [**CreateLockedSslVpnTunnuel**](SSLVPNAPI.md#createlockedsslvpntunnuel) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/locked-tunnels | Create locked SSL VPN tunnel
 [**CreateLockedSslVpnUser**](SSLVPNAPI.md#createlockedsslvpnuser) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/locked-users | Create SSL VPN locked user
 [**CreateSslVpnResource**](SSLVPNAPI.md#createsslvpnresource) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/resources | Create SSL VPN resource
@@ -13,11 +15,11 @@ Method | HTTP request | Description
 [**CreateSslVpnUser**](SSLVPNAPI.md#createsslvpnuser) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/users | Create SSL VPN user
 [**CreateSslVpnUserGroup**](SSLVPNAPI.md#createsslvpnusergroup) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/user-groups | Create SSL VPN user group
 [**DeleteLockedSslVpnTunnel**](SSLVPNAPI.md#deletelockedsslvpntunnel) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/locked-tunnels/{lockTunnelId} | Delete SSL VPN locked tunnel
-[**DeleteLockedSslVpnUser**](SSLVPNAPI.md#deletelockedsslvpnuser) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/locked-users/{id} | Delete SSL VPN locked user
-[**DeleteSslVpnResource**](SSLVPNAPI.md#deletesslvpnresource) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/resources/{id} | Delete SSL VPN resource
-[**DeleteSslVpnResourceGroup**](SSLVPNAPI.md#deletesslvpnresourcegroup) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/resource-groups/{id} | Delete SSL VPN resource group
-[**DeleteSslVpnUser**](SSLVPNAPI.md#deletesslvpnuser) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/users/{id} | Delete SSL VPN user
-[**DeleteSslVpnUserGroup**](SSLVPNAPI.md#deletesslvpnusergroup) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/user-groups/{id} | Delete SSL VPN user group
+[**DeleteLockedSslVpnUserByOpenApiV2ByVersionHeader**](SSLVPNAPI.md#deletelockedsslvpnuserbyopenapiv2byversionheader) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/locked-users/{lockedUserId} | Delete SSL VPN locked user V2
+[**DeleteSslVpnResourceByOpenApiV2ByVersionHeader**](SSLVPNAPI.md#deletesslvpnresourcebyopenapiv2byversionheader) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/resources/{resourceId} | Delete SSL VPN resource V2
+[**DeleteSslVpnResourceGroupByOpenApiV2ByVersionHeader**](SSLVPNAPI.md#deletesslvpnresourcegroupbyopenapiv2byversionheader) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/resource-groups/{resourceGroupId} | Delete SSL VPN resource group V2
+[**DeleteSslVpnUser**](SSLVPNAPI.md#deletesslvpnuser) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/users/{userId} | Delete SSL VPN user
+[**DeleteSslVpnUserGroupByOpenApiV2ByVersionHeader**](SSLVPNAPI.md#deletesslvpnusergroupbyopenapiv2byversionheader) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/user-groups/{userGroupId} | Delete SSL VPN user group V2
 [**DownloadSslVpnCertificate**](SSLVPNAPI.md#downloadsslvpncertificate) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/certificate | Download SSL VPN certificate.
 [**GetGridLockedSslVpnServerUser**](SSLVPNAPI.md#getgridlockedsslvpnserveruser) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/locked-users | Get locked user list for SSL VPN server
 [**GetGridSslVpnServerResource**](SSLVPNAPI.md#getgridsslvpnserverresource) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/resources | Get resource list for SSL VPN server
@@ -26,19 +28,20 @@ Method | HTTP request | Description
 [**GetGridSslVpnServerUserGroup**](SSLVPNAPI.md#getgridsslvpnserverusergroup) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/user-groups | Get user group list for SSL VPN server
 [**GetGridSslVpnUserInGroup**](SSLVPNAPI.md#getgridsslvpnuseringroup) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/usergroups/{userGroupId}/users | Get SSL VPN user list in group.
 [**GetGridSslVpnUserInGroupV2**](SSLVPNAPI.md#getgridsslvpnuseringroupv2) | **Get** /openapi/v2/{omadacId}/sites/{siteId}/vpn/usergroups/{userGroupId}/users | Get SSL VPN user list in group V2.
-[**GetLockedSslVpnTunnuels**](SSLVPNAPI.md#getlockedsslvpntunnuels) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/locked-tunnels | Get locked SSL VPN tunnel.
-[**GetRadiusServerInfo**](SSLVPNAPI.md#getradiusserverinfo) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/radius | Get radius server for SSL VPN server
-[**GetSslVpnResourceGroupList**](SSLVPNAPI.md#getsslvpnresourcegrouplist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/briefresourcegroups | Get SSL VPN resource group list.
+[**GetGridSslVpnUserInGroupV2ByVersionHeader**](SSLVPNAPI.md#getgridsslvpnuseringroupv2byversionheader) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/vpn/usergroups/{userGroupId}/users | Get SSL VPN user list in group V2
+[**GetLockedSslVpnTunnuels**](SSLVPNAPI.md#getlockedsslvpntunnuels) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/locked-tunnels | Get locked SSL VPN tunnel
+[**GetRadiusServerInfo**](SSLVPNAPI.md#getradiusserverinfo) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/radius | Get RADIUS server for SSL VPN server
+[**GetSslVpnResourceGroupList**](SSLVPNAPI.md#getsslvpnresourcegrouplist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/briefresourcegroups | Get SSL VPN resource group list
 [**GetSslVpnResourceList**](SSLVPNAPI.md#getsslvpnresourcelist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/briefresources | Get SSL VPN resource list
 [**GetSslVpnServerSetting**](SSLVPNAPI.md#getsslvpnserversetting) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/setting | Get SSL VPN server setting
-[**GetSslVpnUserGroupList**](SSLVPNAPI.md#getsslvpnusergrouplist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/briefusergroups | Get SSL VPN user Group list.
+[**GetSslVpnUserGroupList**](SSLVPNAPI.md#getsslvpnusergrouplist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/briefusergroups | Get SSL VPN user group list
 [**ModifyLockedSslVpnTunnuel**](SSLVPNAPI.md#modifylockedsslvpntunnuel) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/locked-tunnels/{lockTunnelId} | Modify locked SSL VPN tunnel
-[**ModifyLockedSslVpnUser**](SSLVPNAPI.md#modifylockedsslvpnuser) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/locked-users/{id} | Modify SSL VPN locked user
-[**ModifySslVpnResource**](SSLVPNAPI.md#modifysslvpnresource) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/resources/{id} | Modify SSL VPN resource
-[**ModifySslVpnResourceGroup**](SSLVPNAPI.md#modifysslvpnresourcegroup) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/resource-groups/{id} | Modify SSL VPN resource group
+[**ModifyLockedSslVpnUserByOpenApiV2ByVersionHeader**](SSLVPNAPI.md#modifylockedsslvpnuserbyopenapiv2byversionheader) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/locked-users/{lockedUserId} | Modify SSL VPN locked user V2
+[**ModifySslVpnResourceByOpenApiV2ByVersionHeader**](SSLVPNAPI.md#modifysslvpnresourcebyopenapiv2byversionheader) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/resources/{resourceId} | Modify SSL VPN resource V2
+[**ModifySslVpnResourceGroupByOpenApiV2ByVersionHeader**](SSLVPNAPI.md#modifysslvpnresourcegroupbyopenapiv2byversionheader) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/resource-groups/{resourceGroupId} | Modify SSL VPN resource group V2
 [**ModifySslVpnServerSetting**](SSLVPNAPI.md#modifysslvpnserversetting) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/setting | Modify SSL VPN server setting
-[**ModifySslVpnUser**](SSLVPNAPI.md#modifysslvpnuser) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/users/{id} | Modify SSL VPN user
-[**ModifySslVpnUserGroup**](SSLVPNAPI.md#modifysslvpnusergroup) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/user-groups/{id} | Modify SSL VPN user group
+[**ModifySslVpnUser**](SSLVPNAPI.md#modifysslvpnuser) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/users/{userId} | Modify SSL VPN user
+[**ModifySslVpnUserGroupByOpenApiV2ByVersionHeader**](SSLVPNAPI.md#modifysslvpnusergroupbyopenapiv2byversionheader) | **Put** /openapi/v1/{omadacId}/sites/{siteId}/vpn/ssl-vpn-server/user-groups/{userGroupId} | Modify SSL VPN user group V2
 
 
 
@@ -117,6 +120,81 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## BatchDeleteLockedSslVpnTunnelV2
+
+> OperationResponseWithoutResult BatchDeleteLockedSslVpnTunnelV2(ctx, omadacId, siteId).BatchSelectSslUserVO(batchSelectSslUserVO).Execute()
+
+Batch delete SSL VPN locked tunnel
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	batchSelectSslUserVO := *openapiclient.NewBatchSelectSslUserVO() // BatchSelectSslUserVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.SSLVPNAPI.BatchDeleteLockedSslVpnTunnelV2(context.Background(), omadacId, siteId).BatchSelectSslUserVO(batchSelectSslUserVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `SSLVPNAPI.BatchDeleteLockedSslVpnTunnelV2``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `BatchDeleteLockedSslVpnTunnelV2`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `SSLVPNAPI.BatchDeleteLockedSslVpnTunnelV2`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiBatchDeleteLockedSslVpnTunnelV2Request struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **batchSelectSslUserVO** | [**BatchSelectSslUserVO**](BatchSelectSslUserVO.md) |  | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## BatchDeleteSslVpnUserGroup
 
 > OperationResponseWithoutResult BatchDeleteSslVpnUserGroup(ctx, omadacId, siteId).BatchSelectSslUserVO(batchSelectSslUserVO).Execute()
@@ -166,6 +244,81 @@ Name | Type | Description  | Notes
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiBatchDeleteSslVpnUserGroupRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **batchSelectSslUserVO** | [**BatchSelectSslUserVO**](BatchSelectSslUserVO.md) |  | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## BatchDeleteSslVpnUserGroupV2
+
+> OperationResponseWithoutResult BatchDeleteSslVpnUserGroupV2(ctx, omadacId, siteId).BatchSelectSslUserVO(batchSelectSslUserVO).Execute()
+
+Batch delete SSL VPN user group
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	batchSelectSslUserVO := *openapiclient.NewBatchSelectSslUserVO() // BatchSelectSslUserVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.SSLVPNAPI.BatchDeleteSslVpnUserGroupV2(context.Background(), omadacId, siteId).BatchSelectSslUserVO(batchSelectSslUserVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `SSLVPNAPI.BatchDeleteSslVpnUserGroupV2``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `BatchDeleteSslVpnUserGroupV2`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `SSLVPNAPI.BatchDeleteSslVpnUserGroupV2`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiBatchDeleteSslVpnUserGroupV2Request struct via the builder pattern
 
 
 Name | Type | Description  | Notes
@@ -440,7 +593,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	sslVpnResourceGroupConfigOpenApiVO := *openapiclient.NewSslVpnResourceGroupConfigOpenApiVO("Name_example") // SslVpnResourceGroupConfigOpenApiVO | 
+	sslVpnResourceGroupConfigOpenApiVO := *openapiclient.NewSslVpnResourceGroupConfigOpenApiVO("Name_example", []string{"ResourcesList_example"}) // SslVpnResourceGroupConfigOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -590,7 +743,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	sslVpnUserGroupConfigOpenApiVO := *openapiclient.NewSslVpnUserGroupConfigOpenApiVO("Name_example") // SslVpnUserGroupConfigOpenApiVO | 
+	sslVpnUserGroupConfigOpenApiVO := *openapiclient.NewSslVpnUserGroupConfigOpenApiVO("Name_example", []string{"ResourceGroupList_example"}) // SslVpnUserGroupConfigOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -718,11 +871,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## DeleteLockedSslVpnUser
+## DeleteLockedSslVpnUserByOpenApiV2ByVersionHeader
 
-> OperationResponseWithoutResult DeleteLockedSslVpnUser(ctx, omadacId, siteId, id).Execute()
+> OperationResponseWithoutResult DeleteLockedSslVpnUserByOpenApiV2ByVersionHeader(ctx, omadacId, siteId, lockedUserId).ApiVersion(apiVersion).Execute()
 
-Delete SSL VPN locked user
+Delete SSL VPN locked user V2
 
 
 
@@ -741,17 +894,18 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	id := "id_example" // string | Locked user ID
+	lockedUserId := "lockedUserId_example" // string | Locked user ID
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.SSLVPNAPI.DeleteLockedSslVpnUser(context.Background(), omadacId, siteId, id).Execute()
+	resp, r, err := apiClient.SSLVPNAPI.DeleteLockedSslVpnUserByOpenApiV2ByVersionHeader(context.Background(), omadacId, siteId, lockedUserId).ApiVersion(apiVersion).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `SSLVPNAPI.DeleteLockedSslVpnUser``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `SSLVPNAPI.DeleteLockedSslVpnUserByOpenApiV2ByVersionHeader``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `DeleteLockedSslVpnUser`: OperationResponseWithoutResult
-	fmt.Fprintf(os.Stdout, "Response from `SSLVPNAPI.DeleteLockedSslVpnUser`: %v\n", resp)
+	// response from `DeleteLockedSslVpnUserByOpenApiV2ByVersionHeader`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `SSLVPNAPI.DeleteLockedSslVpnUserByOpenApiV2ByVersionHeader`: %v\n", resp)
 }
 ```
 
@@ -763,11 +917,11 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**id** | **string** | Locked user ID | 
+**lockedUserId** | **string** | Locked user ID | 
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiDeleteLockedSslVpnUserRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiDeleteLockedSslVpnUserByOpenApiV2ByVersionHeaderRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
@@ -775,6 +929,7 @@ Name | Type | Description  | Notes
 
 
 
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
 
 ### Return type
 
@@ -794,11 +949,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## DeleteSslVpnResource
+## DeleteSslVpnResourceByOpenApiV2ByVersionHeader
 
-> OperationResponseWithoutResult DeleteSslVpnResource(ctx, omadacId, siteId, id).Execute()
+> OperationResponseWithoutResult DeleteSslVpnResourceByOpenApiV2ByVersionHeader(ctx, omadacId, siteId, resourceId).ApiVersion(apiVersion).Execute()
 
-Delete SSL VPN resource
+Delete SSL VPN resource V2
 
 
 
@@ -817,17 +972,18 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	id := "id_example" // string | Resource ID
+	resourceId := "resourceId_example" // string | Resource ID
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.SSLVPNAPI.DeleteSslVpnResource(context.Background(), omadacId, siteId, id).Execute()
+	resp, r, err := apiClient.SSLVPNAPI.DeleteSslVpnResourceByOpenApiV2ByVersionHeader(context.Background(), omadacId, siteId, resourceId).ApiVersion(apiVersion).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `SSLVPNAPI.DeleteSslVpnResource``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `SSLVPNAPI.DeleteSslVpnResourceByOpenApiV2ByVersionHeader``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `DeleteSslVpnResource`: OperationResponseWithoutResult
-	fmt.Fprintf(os.Stdout, "Response from `SSLVPNAPI.DeleteSslVpnResource`: %v\n", resp)
+	// response from `DeleteSslVpnResourceByOpenApiV2ByVersionHeader`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `SSLVPNAPI.DeleteSslVpnResourceByOpenApiV2ByVersionHeader`: %v\n", resp)
 }
 ```
 
@@ -839,11 +995,11 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**id** | **string** | Resource ID | 
+**resourceId** | **string** | Resource ID | 
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiDeleteSslVpnResourceRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiDeleteSslVpnResourceByOpenApiV2ByVersionHeaderRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
@@ -851,6 +1007,7 @@ Name | Type | Description  | Notes
 
 
 
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
 
 ### Return type
 
@@ -870,11 +1027,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## DeleteSslVpnResourceGroup
+## DeleteSslVpnResourceGroupByOpenApiV2ByVersionHeader
 
-> OperationResponseWithoutResult DeleteSslVpnResourceGroup(ctx, omadacId, siteId, id).Execute()
+> OperationResponseWithoutResult DeleteSslVpnResourceGroupByOpenApiV2ByVersionHeader(ctx, omadacId, siteId, resourceGroupId).ApiVersion(apiVersion).Execute()
 
-Delete SSL VPN resource group
+Delete SSL VPN resource group V2
 
 
 
@@ -893,17 +1050,18 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	id := "id_example" // string | Resource group ID
+	resourceGroupId := "resourceGroupId_example" // string | Resource group ID
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.SSLVPNAPI.DeleteSslVpnResourceGroup(context.Background(), omadacId, siteId, id).Execute()
+	resp, r, err := apiClient.SSLVPNAPI.DeleteSslVpnResourceGroupByOpenApiV2ByVersionHeader(context.Background(), omadacId, siteId, resourceGroupId).ApiVersion(apiVersion).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `SSLVPNAPI.DeleteSslVpnResourceGroup``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `SSLVPNAPI.DeleteSslVpnResourceGroupByOpenApiV2ByVersionHeader``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `DeleteSslVpnResourceGroup`: OperationResponseWithoutResult
-	fmt.Fprintf(os.Stdout, "Response from `SSLVPNAPI.DeleteSslVpnResourceGroup`: %v\n", resp)
+	// response from `DeleteSslVpnResourceGroupByOpenApiV2ByVersionHeader`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `SSLVPNAPI.DeleteSslVpnResourceGroupByOpenApiV2ByVersionHeader`: %v\n", resp)
 }
 ```
 
@@ -915,11 +1073,11 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**id** | **string** | Resource group ID | 
+**resourceGroupId** | **string** | Resource group ID | 
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiDeleteSslVpnResourceGroupRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiDeleteSslVpnResourceGroupByOpenApiV2ByVersionHeaderRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
@@ -927,6 +1085,7 @@ Name | Type | Description  | Notes
 
 
 
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
 
 ### Return type
 
@@ -948,7 +1107,7 @@ Name | Type | Description  | Notes
 
 ## DeleteSslVpnUser
 
-> OperationResponseWithoutResult DeleteSslVpnUser(ctx, omadacId, siteId, id).Execute()
+> OperationResponseWithoutResult DeleteSslVpnUser(ctx, omadacId, siteId, userId).Execute()
 
 Delete SSL VPN user
 
@@ -969,11 +1128,11 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	id := "id_example" // string | User ID
+	userId := "userId_example" // string | User ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.SSLVPNAPI.DeleteSslVpnUser(context.Background(), omadacId, siteId, id).Execute()
+	resp, r, err := apiClient.SSLVPNAPI.DeleteSslVpnUser(context.Background(), omadacId, siteId, userId).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `SSLVPNAPI.DeleteSslVpnUser``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -991,7 +1150,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**id** | **string** | User ID | 
+**userId** | **string** | User ID | 
 
 ### Other Parameters
 
@@ -1022,11 +1181,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## DeleteSslVpnUserGroup
+## DeleteSslVpnUserGroupByOpenApiV2ByVersionHeader
 
-> OperationResponseWithoutResult DeleteSslVpnUserGroup(ctx, omadacId, siteId, id).Execute()
+> OperationResponseWithoutResult DeleteSslVpnUserGroupByOpenApiV2ByVersionHeader(ctx, omadacId, siteId, userGroupId).ApiVersion(apiVersion).Execute()
 
-Delete SSL VPN user group
+Delete SSL VPN user group V2
 
 
 
@@ -1045,17 +1204,18 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	id := "id_example" // string | User group ID
+	userGroupId := "userGroupId_example" // string | User group ID
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.SSLVPNAPI.DeleteSslVpnUserGroup(context.Background(), omadacId, siteId, id).Execute()
+	resp, r, err := apiClient.SSLVPNAPI.DeleteSslVpnUserGroupByOpenApiV2ByVersionHeader(context.Background(), omadacId, siteId, userGroupId).ApiVersion(apiVersion).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `SSLVPNAPI.DeleteSslVpnUserGroup``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `SSLVPNAPI.DeleteSslVpnUserGroupByOpenApiV2ByVersionHeader``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `DeleteSslVpnUserGroup`: OperationResponseWithoutResult
-	fmt.Fprintf(os.Stdout, "Response from `SSLVPNAPI.DeleteSslVpnUserGroup`: %v\n", resp)
+	// response from `DeleteSslVpnUserGroupByOpenApiV2ByVersionHeader`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `SSLVPNAPI.DeleteSslVpnUserGroupByOpenApiV2ByVersionHeader`: %v\n", resp)
 }
 ```
 
@@ -1067,11 +1227,11 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**id** | **string** | User group ID | 
+**userGroupId** | **string** | User group ID | 
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiDeleteSslVpnUserGroupRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiDeleteSslVpnUserGroupByOpenApiV2ByVersionHeaderRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
@@ -1079,6 +1239,7 @@ Name | Type | Description  | Notes
 
 
 
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
 
 ### Return type
 
@@ -1175,7 +1336,7 @@ Name | Type | Description  | Notes
 
 ## GetGridLockedSslVpnServerUser
 
-> OperationResponseGridVOSSLVPNLockEntity GetGridLockedSslVpnServerUser(ctx, omadacId, siteId).Page(page).PageSize(pageSize).SearchKey(searchKey).SortsUserName(sortsUserName).SortsIp(sortsIp).SortsLeftLockTime(sortsLeftLockTime).Execute()
+> OperationResponseGridVOSslVpnLockEntity GetGridLockedSslVpnServerUser(ctx, omadacId, siteId).Page(page).PageSize(pageSize).SearchKey(searchKey).SortsUserName(sortsUserName).SortsIp(sortsIp).SortsLeftLockTime(sortsLeftLockTime).Execute()
 
 Get locked user list for SSL VPN server
 
@@ -1196,8 +1357,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 	searchKey := "searchKey_example" // string | Fuzzy query parameters, support field name. (optional)
 	sortsUserName := "sortsUserName_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
 	sortsIp := "sortsIp_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
@@ -1210,7 +1371,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `SSLVPNAPI.GetGridLockedSslVpnServerUser``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetGridLockedSslVpnServerUser`: OperationResponseGridVOSSLVPNLockEntity
+	// response from `GetGridLockedSslVpnServerUser`: OperationResponseGridVOSslVpnLockEntity
 	fmt.Fprintf(os.Stdout, "Response from `SSLVPNAPI.GetGridLockedSslVpnServerUser`: %v\n", resp)
 }
 ```
@@ -1233,8 +1394,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
  **searchKey** | **string** | Fuzzy query parameters, support field name. | 
  **sortsUserName** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
  **sortsIp** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
@@ -1242,7 +1403,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**OperationResponseGridVOSSLVPNLockEntity**](OperationResponseGridVOSSLVPNLockEntity.md)
+[**OperationResponseGridVOSslVpnLockEntity**](OperationResponseGridVOSslVpnLockEntity.md)
 
 ### Authorization
 
@@ -1281,8 +1442,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 	searchKey := "searchKey_example" // string | Fuzzy query parameters, support field name. (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -1315,8 +1476,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
  **searchKey** | **string** | Fuzzy query parameters, support field name. | 
 
 ### Return type
@@ -1360,8 +1521,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1393,8 +1554,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -1437,8 +1598,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1470,8 +1631,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -1514,8 +1675,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 	searchKey := "searchKey_example" // string | Fuzzy query parameters, support field name. (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -1548,8 +1709,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
  **searchKey** | **string** | Fuzzy query parameters, support field name. | 
 
 ### Return type
@@ -1593,9 +1754,9 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	userGroupId := "userGroupId_example" // string | User Group Id
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	userGroupId := "userGroupId_example" // string | User group ID
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1617,7 +1778,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**userGroupId** | **string** | User Group Id | 
+**userGroupId** | **string** | User group ID | 
 
 ### Other Parameters
 
@@ -1629,8 +1790,8 @@ Name | Type | Description  | Notes
 
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -1652,7 +1813,7 @@ Name | Type | Description  | Notes
 
 ## GetGridSslVpnUserInGroupV2
 
-> OperationResponseSslVpnUserGridVOVpnUserInfoVO GetGridSslVpnUserInGroupV2(ctx, omadacId, siteId, userGroupId).Page(page).PageSize(pageSize).SearchKey(searchKey).SortsUsername(sortsUsername).Execute()
+> OperationResponseSslVpnUserGridVOVpnUserInfoVO GetGridSslVpnUserInGroupV2(ctx, omadacId, siteId, userGroupId).SearchKey(searchKey).FiltersValid(filtersValid).SortsUsername(sortsUsername).Page(page).PageSize(pageSize).Execute()
 
 Get SSL VPN user list in group V2.
 
@@ -1673,15 +1834,16 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	userGroupId := "userGroupId_example" // string | User Group Id
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	userGroupId := "userGroupId_example" // string | User group ID
 	searchKey := "searchKey_example" // string | Fuzzy query parameters, support field user name. (optional)
+	filtersValid := "filtersValid_example" // string | Filter query parameters, support field valid. 0:All; 1:Available; 2:Expired. (optional)
 	sortsUsername := "sortsUsername_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effectuser name. (optional)
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.SSLVPNAPI.GetGridSslVpnUserInGroupV2(context.Background(), omadacId, siteId, userGroupId).Page(page).PageSize(pageSize).SearchKey(searchKey).SortsUsername(sortsUsername).Execute()
+	resp, r, err := apiClient.SSLVPNAPI.GetGridSslVpnUserInGroupV2(context.Background(), omadacId, siteId, userGroupId).SearchKey(searchKey).FiltersValid(filtersValid).SortsUsername(sortsUsername).Page(page).PageSize(pageSize).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `SSLVPNAPI.GetGridSslVpnUserInGroupV2``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -1699,7 +1861,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**userGroupId** | **string** | User Group Id | 
+**userGroupId** | **string** | User group ID | 
 
 ### Other Parameters
 
@@ -1711,10 +1873,99 @@ Name | Type | Description  | Notes
 
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
  **searchKey** | **string** | Fuzzy query parameters, support field user name. | 
+ **filtersValid** | **string** | Filter query parameters, support field valid. 0:All; 1:Available; 2:Expired. | 
  **sortsUsername** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effectuser name. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
+
+### Return type
+
+[**OperationResponseSslVpnUserGridVOVpnUserInfoVO**](OperationResponseSslVpnUserGridVOVpnUserInfoVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetGridSslVpnUserInGroupV2ByVersionHeader
+
+> OperationResponseSslVpnUserGridVOVpnUserInfoVO GetGridSslVpnUserInGroupV2ByVersionHeader(ctx, omadacId, siteId, userGroupId).ApiVersion(apiVersion).SearchKey(searchKey).FiltersValid(filtersValid).SortsUsername(sortsUsername).Page(page).PageSize(pageSize).Execute()
+
+Get SSL VPN user list in group V2
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	userGroupId := "userGroupId_example" // string | User group ID
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
+	searchKey := "searchKey_example" // string | Fuzzy query parameters, support field  (optional)
+	filtersValid := "filtersValid_example" // string | Filter query parameters, support field valid. 0:All; 1:Available; 2:Expired. (optional)
+	sortsUsername := "sortsUsername_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–100. Defaults to 20. (optional) (default to 20)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.SSLVPNAPI.GetGridSslVpnUserInGroupV2ByVersionHeader(context.Background(), omadacId, siteId, userGroupId).ApiVersion(apiVersion).SearchKey(searchKey).FiltersValid(filtersValid).SortsUsername(sortsUsername).Page(page).PageSize(pageSize).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `SSLVPNAPI.GetGridSslVpnUserInGroupV2ByVersionHeader``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetGridSslVpnUserInGroupV2ByVersionHeader`: OperationResponseSslVpnUserGridVOVpnUserInfoVO
+	fmt.Fprintf(os.Stdout, "Response from `SSLVPNAPI.GetGridSslVpnUserInGroupV2ByVersionHeader`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**userGroupId** | **string** | User group ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetGridSslVpnUserInGroupV2ByVersionHeaderRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
+ **searchKey** | **string** | Fuzzy query parameters, support field  | 
+ **filtersValid** | **string** | Filter query parameters, support field valid. 0:All; 1:Available; 2:Expired. | 
+ **sortsUsername** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–100. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -1736,9 +1987,9 @@ Name | Type | Description  | Notes
 
 ## GetLockedSslVpnTunnuels
 
-> OperationResponseGridVOSSLVPNLockEntity GetLockedSslVpnTunnuels(ctx, omadacId, siteId).Page(page).PageSize(pageSize).Execute()
+> OperationResponseGridVOSslVpnLockEntity GetLockedSslVpnTunnuels(ctx, omadacId, siteId).Page(page).PageSize(pageSize).Execute()
 
-Get locked SSL VPN tunnel.
+Get locked SSL VPN tunnel
 
 
 
@@ -1757,8 +2008,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1767,7 +2018,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `SSLVPNAPI.GetLockedSslVpnTunnuels``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetLockedSslVpnTunnuels`: OperationResponseGridVOSSLVPNLockEntity
+	// response from `GetLockedSslVpnTunnuels`: OperationResponseGridVOSslVpnLockEntity
 	fmt.Fprintf(os.Stdout, "Response from `SSLVPNAPI.GetLockedSslVpnTunnuels`: %v\n", resp)
 }
 ```
@@ -1790,12 +2041,12 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
-[**OperationResponseGridVOSSLVPNLockEntity**](OperationResponseGridVOSSLVPNLockEntity.md)
+[**OperationResponseGridVOSslVpnLockEntity**](OperationResponseGridVOSslVpnLockEntity.md)
 
 ### Authorization
 
@@ -1815,7 +2066,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseListRadiusServerBriefInfo GetRadiusServerInfo(ctx, omadacId, siteId).Execute()
 
-Get radius server for SSL VPN server
+Get RADIUS server for SSL VPN server
 
 
 
@@ -1888,7 +2139,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseListSslVpnResourceGroupBriefInfo GetSslVpnResourceGroupList(ctx, omadacId, siteId).Execute()
 
-Get SSL VPN resource group list.
+Get SSL VPN resource group list
 
 
 
@@ -2107,7 +2358,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseListSslVpnUserGroupBriefVO GetSslVpnUserGroupList(ctx, omadacId, siteId).Execute()
 
-Get SSL VPN user Group list.
+Get SSL VPN user group list
 
 
 
@@ -2199,7 +2450,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	lockTunnelId := "lockTunnelId_example" // string | lock Tunnel Id
+	lockTunnelId := "lockTunnelId_example" // string | Locked tunnel ID
 	sslVpnLockCreateAndModifyOpenApiVO := *openapiclient.NewSslVpnLockCreateAndModifyOpenApiVO(int32(123), int32(123)) // SslVpnLockCreateAndModifyOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
@@ -2222,7 +2473,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**lockTunnelId** | **string** | lock Tunnel Id | 
+**lockTunnelId** | **string** | Locked tunnel ID | 
 
 ### Other Parameters
 
@@ -2254,11 +2505,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## ModifyLockedSslVpnUser
+## ModifyLockedSslVpnUserByOpenApiV2ByVersionHeader
 
-> OperationResponseWithoutResult ModifyLockedSslVpnUser(ctx, omadacId, siteId, id).SslVpnLockModifyOpenApiVO(sslVpnLockModifyOpenApiVO).Execute()
+> OperationResponseWithoutResult ModifyLockedSslVpnUserByOpenApiV2ByVersionHeader(ctx, omadacId, siteId, lockedUserId).ApiVersion(apiVersion).SslVpnLockModifyOpenApiVO(sslVpnLockModifyOpenApiVO).Execute()
 
-Modify SSL VPN locked user
+Modify SSL VPN locked user V2
 
 
 
@@ -2277,18 +2528,19 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	id := "id_example" // string | Locked user ID
+	lockedUserId := "lockedUserId_example" // string | Locked user ID
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
 	sslVpnLockModifyOpenApiVO := *openapiclient.NewSslVpnLockModifyOpenApiVO(int32(123), int32(123)) // SslVpnLockModifyOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.SSLVPNAPI.ModifyLockedSslVpnUser(context.Background(), omadacId, siteId, id).SslVpnLockModifyOpenApiVO(sslVpnLockModifyOpenApiVO).Execute()
+	resp, r, err := apiClient.SSLVPNAPI.ModifyLockedSslVpnUserByOpenApiV2ByVersionHeader(context.Background(), omadacId, siteId, lockedUserId).ApiVersion(apiVersion).SslVpnLockModifyOpenApiVO(sslVpnLockModifyOpenApiVO).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `SSLVPNAPI.ModifyLockedSslVpnUser``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `SSLVPNAPI.ModifyLockedSslVpnUserByOpenApiV2ByVersionHeader``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `ModifyLockedSslVpnUser`: OperationResponseWithoutResult
-	fmt.Fprintf(os.Stdout, "Response from `SSLVPNAPI.ModifyLockedSslVpnUser`: %v\n", resp)
+	// response from `ModifyLockedSslVpnUserByOpenApiV2ByVersionHeader`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `SSLVPNAPI.ModifyLockedSslVpnUserByOpenApiV2ByVersionHeader`: %v\n", resp)
 }
 ```
 
@@ -2300,11 +2552,11 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**id** | **string** | Locked user ID | 
+**lockedUserId** | **string** | Locked user ID | 
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiModifyLockedSslVpnUserRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiModifyLockedSslVpnUserByOpenApiV2ByVersionHeaderRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
@@ -2312,6 +2564,7 @@ Name | Type | Description  | Notes
 
 
 
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
  **sslVpnLockModifyOpenApiVO** | [**SslVpnLockModifyOpenApiVO**](SslVpnLockModifyOpenApiVO.md) |  | 
 
 ### Return type
@@ -2332,11 +2585,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## ModifySslVpnResource
+## ModifySslVpnResourceByOpenApiV2ByVersionHeader
 
-> OperationResponseWithoutResult ModifySslVpnResource(ctx, omadacId, siteId, id).SslVpnResourceModifyOpenApiVO(sslVpnResourceModifyOpenApiVO).Execute()
+> OperationResponseWithoutResult ModifySslVpnResourceByOpenApiV2ByVersionHeader(ctx, omadacId, siteId, resourceId).ApiVersion(apiVersion).SslVpnResourceModifyOpenApiVO(sslVpnResourceModifyOpenApiVO).Execute()
 
-Modify SSL VPN resource
+Modify SSL VPN resource V2
 
 
 
@@ -2355,18 +2608,19 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	id := "id_example" // string | Resource ID
+	resourceId := "resourceId_example" // string | Resource ID
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
 	sslVpnResourceModifyOpenApiVO := *openapiclient.NewSslVpnResourceModifyOpenApiVO(int32(123)) // SslVpnResourceModifyOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.SSLVPNAPI.ModifySslVpnResource(context.Background(), omadacId, siteId, id).SslVpnResourceModifyOpenApiVO(sslVpnResourceModifyOpenApiVO).Execute()
+	resp, r, err := apiClient.SSLVPNAPI.ModifySslVpnResourceByOpenApiV2ByVersionHeader(context.Background(), omadacId, siteId, resourceId).ApiVersion(apiVersion).SslVpnResourceModifyOpenApiVO(sslVpnResourceModifyOpenApiVO).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `SSLVPNAPI.ModifySslVpnResource``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `SSLVPNAPI.ModifySslVpnResourceByOpenApiV2ByVersionHeader``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `ModifySslVpnResource`: OperationResponseWithoutResult
-	fmt.Fprintf(os.Stdout, "Response from `SSLVPNAPI.ModifySslVpnResource`: %v\n", resp)
+	// response from `ModifySslVpnResourceByOpenApiV2ByVersionHeader`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `SSLVPNAPI.ModifySslVpnResourceByOpenApiV2ByVersionHeader`: %v\n", resp)
 }
 ```
 
@@ -2378,11 +2632,11 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**id** | **string** | Resource ID | 
+**resourceId** | **string** | Resource ID | 
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiModifySslVpnResourceRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiModifySslVpnResourceByOpenApiV2ByVersionHeaderRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
@@ -2390,6 +2644,7 @@ Name | Type | Description  | Notes
 
 
 
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
  **sslVpnResourceModifyOpenApiVO** | [**SslVpnResourceModifyOpenApiVO**](SslVpnResourceModifyOpenApiVO.md) |  | 
 
 ### Return type
@@ -2410,11 +2665,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## ModifySslVpnResourceGroup
+## ModifySslVpnResourceGroupByOpenApiV2ByVersionHeader
 
-> OperationResponseWithoutResult ModifySslVpnResourceGroup(ctx, omadacId, siteId, id).SslVpnResourceGroupModifyOpenApiVO(sslVpnResourceGroupModifyOpenApiVO).Execute()
+> OperationResponseWithoutResult ModifySslVpnResourceGroupByOpenApiV2ByVersionHeader(ctx, omadacId, siteId, resourceGroupId).ApiVersion(apiVersion).SslVpnResourceGroupModifyOpenApiVO(sslVpnResourceGroupModifyOpenApiVO).Execute()
 
-Modify SSL VPN resource group
+Modify SSL VPN resource group V2
 
 
 
@@ -2433,18 +2688,19 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	id := "id_example" // string | Resource group ID
-	sslVpnResourceGroupModifyOpenApiVO := *openapiclient.NewSslVpnResourceGroupModifyOpenApiVO() // SslVpnResourceGroupModifyOpenApiVO | 
+	resourceGroupId := "resourceGroupId_example" // string | Resource group ID
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
+	sslVpnResourceGroupModifyOpenApiVO := *openapiclient.NewSslVpnResourceGroupModifyOpenApiVO([]string{"ResourcesList_example"}) // SslVpnResourceGroupModifyOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.SSLVPNAPI.ModifySslVpnResourceGroup(context.Background(), omadacId, siteId, id).SslVpnResourceGroupModifyOpenApiVO(sslVpnResourceGroupModifyOpenApiVO).Execute()
+	resp, r, err := apiClient.SSLVPNAPI.ModifySslVpnResourceGroupByOpenApiV2ByVersionHeader(context.Background(), omadacId, siteId, resourceGroupId).ApiVersion(apiVersion).SslVpnResourceGroupModifyOpenApiVO(sslVpnResourceGroupModifyOpenApiVO).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `SSLVPNAPI.ModifySslVpnResourceGroup``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `SSLVPNAPI.ModifySslVpnResourceGroupByOpenApiV2ByVersionHeader``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `ModifySslVpnResourceGroup`: OperationResponseWithoutResult
-	fmt.Fprintf(os.Stdout, "Response from `SSLVPNAPI.ModifySslVpnResourceGroup`: %v\n", resp)
+	// response from `ModifySslVpnResourceGroupByOpenApiV2ByVersionHeader`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `SSLVPNAPI.ModifySslVpnResourceGroupByOpenApiV2ByVersionHeader`: %v\n", resp)
 }
 ```
 
@@ -2456,11 +2712,11 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**id** | **string** | Resource group ID | 
+**resourceGroupId** | **string** | Resource group ID | 
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiModifySslVpnResourceGroupRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiModifySslVpnResourceGroupByOpenApiV2ByVersionHeaderRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
@@ -2468,6 +2724,7 @@ Name | Type | Description  | Notes
 
 
 
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
  **sslVpnResourceGroupModifyOpenApiVO** | [**SslVpnResourceGroupModifyOpenApiVO**](SslVpnResourceGroupModifyOpenApiVO.md) |  | 
 
 ### Return type
@@ -2565,7 +2822,7 @@ Name | Type | Description  | Notes
 
 ## ModifySslVpnUser
 
-> OperationResponseWithoutResult ModifySslVpnUser(ctx, omadacId, siteId, id).SslVpnUserModifyOpenApiVO(sslVpnUserModifyOpenApiVO).Execute()
+> OperationResponseWithoutResult ModifySslVpnUser(ctx, omadacId, siteId, userId).SslVpnUserModifyOpenApiVO(sslVpnUserModifyOpenApiVO).Execute()
 
 Modify SSL VPN user
 
@@ -2586,12 +2843,12 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	id := "id_example" // string | User ID
+	userId := "userId_example" // string | User ID
 	sslVpnUserModifyOpenApiVO := *openapiclient.NewSslVpnUserModifyOpenApiVO(int32(123), "Password_example", false, "Validity_example") // SslVpnUserModifyOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.SSLVPNAPI.ModifySslVpnUser(context.Background(), omadacId, siteId, id).SslVpnUserModifyOpenApiVO(sslVpnUserModifyOpenApiVO).Execute()
+	resp, r, err := apiClient.SSLVPNAPI.ModifySslVpnUser(context.Background(), omadacId, siteId, userId).SslVpnUserModifyOpenApiVO(sslVpnUserModifyOpenApiVO).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `SSLVPNAPI.ModifySslVpnUser``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2609,7 +2866,7 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**id** | **string** | User ID | 
+**userId** | **string** | User ID | 
 
 ### Other Parameters
 
@@ -2641,11 +2898,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## ModifySslVpnUserGroup
+## ModifySslVpnUserGroupByOpenApiV2ByVersionHeader
 
-> OperationResponseWithoutResult ModifySslVpnUserGroup(ctx, omadacId, siteId, id).SslVpnUserGroupModifyOpenApiVO(sslVpnUserGroupModifyOpenApiVO).Execute()
+> OperationResponseWithoutResult ModifySslVpnUserGroupByOpenApiV2ByVersionHeader(ctx, omadacId, siteId, userGroupId).ApiVersion(apiVersion).SslVpnUserGroupModifyOpenApiVO(sslVpnUserGroupModifyOpenApiVO).Execute()
 
-Modify SSL VPN user group
+Modify SSL VPN user group V2
 
 
 
@@ -2664,18 +2921,19 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	id := "id_example" // string | User group ID
-	sslVpnUserGroupModifyOpenApiVO := *openapiclient.NewSslVpnUserGroupModifyOpenApiVO() // SslVpnUserGroupModifyOpenApiVO | 
+	userGroupId := "userGroupId_example" // string | User group ID
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
+	sslVpnUserGroupModifyOpenApiVO := *openapiclient.NewSslVpnUserGroupModifyOpenApiVO([]string{"ResourceGroupList_example"}) // SslVpnUserGroupModifyOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.SSLVPNAPI.ModifySslVpnUserGroup(context.Background(), omadacId, siteId, id).SslVpnUserGroupModifyOpenApiVO(sslVpnUserGroupModifyOpenApiVO).Execute()
+	resp, r, err := apiClient.SSLVPNAPI.ModifySslVpnUserGroupByOpenApiV2ByVersionHeader(context.Background(), omadacId, siteId, userGroupId).ApiVersion(apiVersion).SslVpnUserGroupModifyOpenApiVO(sslVpnUserGroupModifyOpenApiVO).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `SSLVPNAPI.ModifySslVpnUserGroup``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `SSLVPNAPI.ModifySslVpnUserGroupByOpenApiV2ByVersionHeader``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `ModifySslVpnUserGroup`: OperationResponseWithoutResult
-	fmt.Fprintf(os.Stdout, "Response from `SSLVPNAPI.ModifySslVpnUserGroup`: %v\n", resp)
+	// response from `ModifySslVpnUserGroupByOpenApiV2ByVersionHeader`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `SSLVPNAPI.ModifySslVpnUserGroupByOpenApiV2ByVersionHeader`: %v\n", resp)
 }
 ```
 
@@ -2687,11 +2945,11 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**id** | **string** | User group ID | 
+**userGroupId** | **string** | User group ID | 
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiModifySslVpnUserGroupRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiModifySslVpnUserGroupByOpenApiV2ByVersionHeaderRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
@@ -2699,6 +2957,7 @@ Name | Type | Description  | Notes
 
 
 
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
  **sslVpnUserGroupModifyOpenApiVO** | [**SslVpnUserGroupModifyOpenApiVO**](SslVpnUserGroupModifyOpenApiVO.md) |  | 
 
 ### Return type

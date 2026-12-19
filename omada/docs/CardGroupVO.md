@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CardGroupName** | Pointer to **string** |  | [optional] 
-**CardList** | Pointer to **[]string** |  | [optional] 
+**CardGroupName** | Pointer to **string** | Card group name | [optional] 
+**CardList** | Pointer to **[]string** | Cards in the group | [optional] 
 
 ## Methods
 

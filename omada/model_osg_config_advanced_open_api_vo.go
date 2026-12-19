@@ -23,15 +23,20 @@ type OsgConfigAdvancedOpenApiVO struct {
 	EchoServer *string `json:"echoServer,omitempty"`
 	// Hardware Offload enabled or not.
 	HwOffloadEnable *bool `json:"hwOffloadEnable,omitempty"`
+	// Load Balance setting of 2.4 GHz.
 	LbSetting2g *ApLoadBalanceOpenApiVO `json:"lbSetting2g,omitempty"`
+	// Load Balance setting of 5 GHz.
 	LbSetting5g *ApLoadBalanceOpenApiVO `json:"lbSetting5g,omitempty"`
+	// Load Balance setting of 5 GHz-1.
 	LbSetting5g1 *ApLoadBalanceOpenApiVO `json:"lbSetting5g1,omitempty"`
+	// Load Balance setting of 5 GHz-2.
 	LbSetting5g2 *ApLoadBalanceOpenApiVO `json:"lbSetting5g2,omitempty"`
+	// Load Balance setting of 6 GHz.
 	LbSetting6g *ApLoadBalanceOpenApiVO `json:"lbSetting6g,omitempty"`
 	// LLDP enabled or not. Deprecated, filed lldpSetting is recommended
 	// Deprecated
 	LldpEnable *bool `json:"lldpEnable,omitempty"`
-	// LLDP setting. 0: Off, 1: On, 2: Follow site.
+	// LLDP setting should be a value as follows: 0: Off; 1: On; 2: Follow the site setting.
 	LldpSetting *int32 `json:"lldpSetting,omitempty"`
 	// Enable or disable OFDMA of 2.4 GHz.
 	OfdmaEnable2g *bool `json:"ofdmaEnable2g,omitempty"`
@@ -45,15 +50,25 @@ type OsgConfigAdvancedOpenApiVO struct {
 	OfdmaEnable6g *bool `json:"ofdmaEnable6g,omitempty"`
 	// Port Poe setting list.
 	PoeSettings []OsgPortPoeOpenApiVO `json:"poeSettings,omitempty"`
+	// Qos setting of 2.4 GHz.
 	QosSetting2g *ApQosOpenApiVO `json:"qosSetting2g,omitempty"`
+	// Qos setting of 5 GHz.
 	QosSetting5g *ApQosOpenApiVO `json:"qosSetting5g,omitempty"`
+	// Qos setting of 5 GHz-1.
 	QosSetting5g1 *ApQosOpenApiVO `json:"qosSetting5g1,omitempty"`
+	// Qos setting of 5 GHz-2.
 	QosSetting5g2 *ApQosOpenApiVO `json:"qosSetting5g2,omitempty"`
+	// Qos setting of 6 GHz.
 	QosSetting6g *ApQosOpenApiVO `json:"qosSetting6g,omitempty"`
+	// Rssi Threshold setting of 2.4 GHz.
 	RssiSetting2g *ApRssiThresholdOpenApiVO `json:"rssiSetting2g,omitempty"`
+	// Rssi Threshold setting of 5 GHz.
 	RssiSetting5g *ApRssiThresholdOpenApiVO `json:"rssiSetting5g,omitempty"`
+	// Rssi Threshold setting of 5 GHz-1.
 	RssiSetting5g1 *ApRssiThresholdOpenApiVO `json:"rssiSetting5g1,omitempty"`
+	// Rssi Threshold setting of 5 GHz-2.
 	RssiSetting5g2 *ApRssiThresholdOpenApiVO `json:"rssiSetting5g2,omitempty"`
+	// Rssi Threshold setting of 6 GHz.
 	RssiSetting6g *ApRssiThresholdOpenApiVO `json:"rssiSetting6g,omitempty"`
 }
 

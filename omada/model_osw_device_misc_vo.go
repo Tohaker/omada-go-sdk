@@ -17,7 +17,7 @@ import (
 // checks if the OswDeviceMiscVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &OswDeviceMiscVO{}
 
-// OswDeviceMiscVO Device Misc
+// OswDeviceMiscVO struct for OswDeviceMiscVO
 type OswDeviceMiscVO struct {
 	// Port Num
 	PortNum *int32 `json:"portNum,omitempty"`

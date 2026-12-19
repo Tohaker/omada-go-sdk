@@ -4,11 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AverageRxRate** | Pointer to **int64** |  | [optional] 
-**AverageTxRate** | Pointer to **int64** |  | [optional] 
+**AverageRxRate** | Pointer to **int64** | Average receive negotiation rate during the selected time period. Unit: Kbps. | [optional] 
+**AverageTxRate** | Pointer to **int64** | Average transmit negotiation rate during the selected time period. Unit: Kbps. | [optional] 
 **Incidents** | Pointer to [**[]AnomalyBriefCountVO**](AnomalyBriefCountVO.md) | Incident information for this health dimension, null if no incidents | [optional] 
-**PastRxRate** | Pointer to [**[]LongTimeValueItemVO**](LongTimeValueItemVO.md) |  | [optional] 
-**PastTxRate** | Pointer to [**[]LongTimeValueItemVO**](LongTimeValueItemVO.md) |  | [optional] 
+**PastRxRate** | Pointer to [**[]LongTimeValueItemVO**](LongTimeValueItemVO.md) | Time series of receive negotiation rate values for the selected period. Each item&#39;s time is a Unix timestamp in milliseconds. | [optional] 
+**PastTxRate** | Pointer to [**[]LongTimeValueItemVO**](LongTimeValueItemVO.md) | Time series of transmit negotiation rate values for the selected period. Each item&#39;s time is a Unix timestamp in milliseconds. | [optional] 
 **SummaryScore** | Pointer to **int32** | Sub dimension health score | [optional] 
 **Support** | Pointer to **bool** | Sub dimension support | [optional] 
 

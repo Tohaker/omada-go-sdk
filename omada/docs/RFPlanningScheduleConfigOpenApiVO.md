@@ -4,14 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Occurrence** | Pointer to [**Occurrence**](Occurrence.md) |  | [optional] 
+**Occurrence** | [**BaseScheduleTimeOpenApiVO**](BaseScheduleTimeOpenApiVO.md) | The optimization schedule function is temporarily offline. | 
 **ScheduleEnable** | **bool** | Whether by WLAN Optimization schedule. The optimization schedule function is temporarily offline. | 
 
 ## Methods
 
 ### NewRFPlanningScheduleConfigOpenApiVO
 
-`func NewRFPlanningScheduleConfigOpenApiVO(scheduleEnable bool, ) *RFPlanningScheduleConfigOpenApiVO`
+`func NewRFPlanningScheduleConfigOpenApiVO(occurrence BaseScheduleTimeOpenApiVO, scheduleEnable bool, ) *RFPlanningScheduleConfigOpenApiVO`
 
 NewRFPlanningScheduleConfigOpenApiVO instantiates a new RFPlanningScheduleConfigOpenApiVO object
 This constructor will assign default values to properties that have it defined,
@@ -28,28 +28,23 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetOccurrence
 
-`func (o *RFPlanningScheduleConfigOpenApiVO) GetOccurrence() Occurrence`
+`func (o *RFPlanningScheduleConfigOpenApiVO) GetOccurrence() BaseScheduleTimeOpenApiVO`
 
 GetOccurrence returns the Occurrence field if non-nil, zero value otherwise.
 
 ### GetOccurrenceOk
 
-`func (o *RFPlanningScheduleConfigOpenApiVO) GetOccurrenceOk() (*Occurrence, bool)`
+`func (o *RFPlanningScheduleConfigOpenApiVO) GetOccurrenceOk() (*BaseScheduleTimeOpenApiVO, bool)`
 
 GetOccurrenceOk returns a tuple with the Occurrence field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetOccurrence
 
-`func (o *RFPlanningScheduleConfigOpenApiVO) SetOccurrence(v Occurrence)`
+`func (o *RFPlanningScheduleConfigOpenApiVO) SetOccurrence(v BaseScheduleTimeOpenApiVO)`
 
 SetOccurrence sets Occurrence field to given value.
 
-### HasOccurrence
-
-`func (o *RFPlanningScheduleConfigOpenApiVO) HasOccurrence() bool`
-
-HasOccurrence returns a boolean if a field has been set.
 
 ### GetScheduleEnable
 

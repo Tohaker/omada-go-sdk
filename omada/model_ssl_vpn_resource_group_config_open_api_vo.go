@@ -21,10 +21,10 @@ var _ MappedNullable = &SslVpnResourceGroupConfigOpenApiVO{}
 
 // SslVpnResourceGroupConfigOpenApiVO struct for SslVpnResourceGroupConfigOpenApiVO
 type SslVpnResourceGroupConfigOpenApiVO struct {
-	// Name of the SSL VPN resource group should contain 1 to 20 characters.
+	// Name of the SSL VPN resource group should contain 1 to 20 characters. Required.
 	Name string `json:"name"`
 	// Resources ID list of the SSL VPN resource group
-	ResourcesList []string `json:"resourcesList,omitempty"`
+	ResourcesList []string `json:"resourcesList"`
 }
 
 type _SslVpnResourceGroupConfigOpenApiVO SslVpnResourceGroupConfigOpenApiVO
@@ -33,9 +33,10 @@ type _SslVpnResourceGroupConfigOpenApiVO SslVpnResourceGroupConfigOpenApiVO
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewSslVpnResourceGroupConfigOpenApiVO(name string) *SslVpnResourceGroupConfigOpenApiVO {
+func NewSslVpnResourceGroupConfigOpenApiVO(name string, resourcesList []string) *SslVpnResourceGroupConfigOpenApiVO {
 	this := SslVpnResourceGroupConfigOpenApiVO{}
 	this.Name = name
+	this.ResourcesList = resourcesList
 	return &this
 }
 
@@ -71,34 +72,26 @@ func (o *SslVpnResourceGroupConfigOpenApiVO) SetName(v string) {
 	o.Name = v
 }
 
-// GetResourcesList returns the ResourcesList field value if set, zero value otherwise.
+// GetResourcesList returns the ResourcesList field value
 func (o *SslVpnResourceGroupConfigOpenApiVO) GetResourcesList() []string {
-	if o == nil || IsNil(o.ResourcesList) {
+	if o == nil {
 		var ret []string
 		return ret
 	}
+
 	return o.ResourcesList
 }
 
-// GetResourcesListOk returns a tuple with the ResourcesList field value if set, nil otherwise
+// GetResourcesListOk returns a tuple with the ResourcesList field value
 // and a boolean to check if the value has been set.
 func (o *SslVpnResourceGroupConfigOpenApiVO) GetResourcesListOk() ([]string, bool) {
-	if o == nil || IsNil(o.ResourcesList) {
+	if o == nil {
 		return nil, false
 	}
 	return o.ResourcesList, true
 }
 
-// HasResourcesList returns a boolean if a field has been set.
-func (o *SslVpnResourceGroupConfigOpenApiVO) HasResourcesList() bool {
-	if o != nil && !IsNil(o.ResourcesList) {
-		return true
-	}
-
-	return false
-}
-
-// SetResourcesList gets a reference to the given []string and assigns it to the ResourcesList field.
+// SetResourcesList sets field value
 func (o *SslVpnResourceGroupConfigOpenApiVO) SetResourcesList(v []string) {
 	o.ResourcesList = v
 }
@@ -114,9 +107,7 @@ func (o SslVpnResourceGroupConfigOpenApiVO) MarshalJSON() ([]byte, error) {
 func (o SslVpnResourceGroupConfigOpenApiVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["name"] = o.Name
-	if !IsNil(o.ResourcesList) {
-		toSerialize["resourcesList"] = o.ResourcesList
-	}
+	toSerialize["resourcesList"] = o.ResourcesList
 	return toSerialize, nil
 }
 
@@ -126,6 +117,7 @@ func (o *SslVpnResourceGroupConfigOpenApiVO) UnmarshalJSON(data []byte) (err err
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"name",
+		"resourcesList",
 	}
 
 	allProperties := make(map[string]interface{})

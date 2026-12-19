@@ -17,15 +17,15 @@ import (
 // checks if the CondBroadcastCtrlVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &CondBroadcastCtrlVO{}
 
-// CondBroadcastCtrlVO Condition Broadcast Control config.
+// CondBroadcastCtrlVO struct for CondBroadcastCtrlVO
 type CondBroadcastCtrlVO struct {
 	// 0: uplink down, 1: Internet down.
 	Condition *int32 `json:"condition,omitempty"`
-	// SSID Downlink Time
+	// SSID Downlink Time, unit: second.
 	DownTime *int32 `json:"downTime,omitempty"`
-	// enable
+	// Whether conditional broadcast control is enabled. true: enabled; false: disabled.
 	Enable *bool `json:"enable,omitempty"`
-	// SSID Uplink Time
+	// SSID Uplink Time, unit: second.
 	UpTime *int32 `json:"upTime,omitempty"`
 }
 

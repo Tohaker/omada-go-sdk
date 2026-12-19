@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AutoRefresh** | Pointer to **string** | AutoRefresh should be a value as follows:DISABLE,ENABLE | [optional] 
-**RefreshInterval** | Pointer to **int32** | RefreshInterval should be within the range of 3 to 300 | [optional] 
+**AutoRefresh** | Pointer to **string** | AutoRefresh should be a value as follows:DISABLE,ENABLE. | [optional] 
+**RefreshInterval** | Pointer to **int32** | RefreshInterval should be within the range of 3 to 300. Unit: second. | [optional] 
 
 ## Methods
 

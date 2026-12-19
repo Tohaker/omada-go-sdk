@@ -25,7 +25,7 @@ type SessionLimitAPI interface {
 	/*
 	CreateSessionLimitRule Create session limit rule
 
-	Create session limit rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33600  -  Invalid Source Type.<br/>-34206  -  The number of Session Limit rules has reached the limit.<br/>-34263  -  The gateway does not support the IP Address rule.
+	Create session limit rule. This interface is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33600  -  Invalid Source Type.<br/>-34206  -  The number of Session Limit rules has reached the limit.<br/>-34263  -  The gateway does not support the IP Address rule.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -41,7 +41,7 @@ type SessionLimitAPI interface {
 	/*
 	DeleteSessionLimitRule Delete session limit rule
 
-	Delete session limit rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+	Delete session limit rule.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -58,7 +58,7 @@ type SessionLimitAPI interface {
 	/*
 	GetGridSessionLimitRule Get session limit rule list
 
-	Get session limit rule list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
+	Get session limit rule list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -74,7 +74,7 @@ type SessionLimitAPI interface {
 	/*
 	GetSessionLimit Get session limit
 
-	Get session limit.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
+	Get session limit.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -90,7 +90,7 @@ type SessionLimitAPI interface {
 	/*
 	ModifySessionLimit Modify session limit
 
-	Modify session limit.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+	Modify session limit.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -106,7 +106,7 @@ type SessionLimitAPI interface {
 	/*
 	ModifySessionLimitRule Modify session limit rule
 
-	Modify session limit rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33600  -  Invalid Source Type.<br/>-34218  -  Unable to change the IP type rules to other types.<br/>-34263  -  The gateway does not support the IP Address rule.
+	Modify session limit rule.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33600  -  Invalid Source Type.<br/>-34218  -  Unable to change the IP type rules to other types.<br/>-34263  -  The gateway does not support the IP Address rule.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -123,17 +123,20 @@ type SessionLimitAPI interface {
 	/*
 	ModifySessionLimitRuleIndex Modify session limit rule index
 
-	Modify session limit rule index.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+	Modify session limit rule index. This API has no replacement and is scheduled for removal on the specified date.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return SessionLimitAPIModifySessionLimitRuleIndexRequest
+
+	Deprecated
 	*/
 	ModifySessionLimitRuleIndex(ctx context.Context, omadacId string, siteId string) SessionLimitAPIModifySessionLimitRuleIndexRequest
 
 	// ModifySessionLimitRuleIndexExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	ModifySessionLimitRuleIndexExecute(r SessionLimitAPIModifySessionLimitRuleIndexRequest) (*OperationResponseWithoutResult, *http.Response, error)
 }
 
@@ -160,7 +163,7 @@ func (r SessionLimitAPICreateSessionLimitRuleRequest) Execute() (*OperationRespo
 /*
 CreateSessionLimitRule Create session limit rule
 
-Create session limit rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33600  -  Invalid Source Type.<br/>-34206  -  The number of Session Limit rules has reached the limit.<br/>-34263  -  The gateway does not support the IP Address rule.
+Create session limit rule. This interface is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33600  -  Invalid Source Type.<br/>-34206  -  The number of Session Limit rules has reached the limit.<br/>-34263  -  The gateway does not support the IP Address rule.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -287,7 +290,7 @@ func (r SessionLimitAPIDeleteSessionLimitRuleRequest) Execute() (*OperationRespo
 /*
 DeleteSessionLimitRule Delete session limit rule
 
-Delete session limit rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+Delete session limit rule.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -406,13 +409,13 @@ type SessionLimitAPIGetGridSessionLimitRuleRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r SessionLimitAPIGetGridSessionLimitRuleRequest) Page(page int32) SessionLimitAPIGetGridSessionLimitRuleRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
 func (r SessionLimitAPIGetGridSessionLimitRuleRequest) PageSize(pageSize int32) SessionLimitAPIGetGridSessionLimitRuleRequest {
 	r.pageSize = &pageSize
 	return r
@@ -425,7 +428,7 @@ func (r SessionLimitAPIGetGridSessionLimitRuleRequest) Execute() (*OperationResp
 /*
 GetGridSessionLimitRule Get session limit rule list
 
-Get session limit rule list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
+Get session limit rule list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -463,15 +466,21 @@ func (a *SessionLimitAPIService) GetGridSessionLimitRuleExecute(r SessionLimitAP
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -554,7 +563,7 @@ func (r SessionLimitAPIGetSessionLimitRequest) Execute() (*OperationResponseSess
 /*
 GetSessionLimit Get session limit
 
-Get session limit.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/>Site Device Manager View Only
+Get session limit.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -681,7 +690,7 @@ func (r SessionLimitAPIModifySessionLimitRequest) Execute() (*OperationResponseW
 /*
 ModifySessionLimit Modify session limit
 
-Modify session limit.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+Modify session limit.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -814,7 +823,7 @@ func (r SessionLimitAPIModifySessionLimitRuleRequest) Execute() (*OperationRespo
 /*
 ModifySessionLimitRule Modify session limit rule
 
-Modify session limit rule.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33600  -  Invalid Source Type.<br/>-34218  -  Unable to change the IP type rules to other types.<br/>-34263  -  The gateway does not support the IP Address rule.
+Modify session limit rule.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33600  -  Invalid Source Type.<br/>-34218  -  Unable to change the IP type rules to other types.<br/>-34263  -  The gateway does not support the IP Address rule.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -949,12 +958,14 @@ func (r SessionLimitAPIModifySessionLimitRuleIndexRequest) Execute() (*Operation
 /*
 ModifySessionLimitRuleIndex Modify session limit rule index
 
-Modify session limit rule index.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify<br/>Site Device Manager Modify
+Modify session limit rule index. This API has no replacement and is scheduled for removal on the specified date.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return SessionLimitAPIModifySessionLimitRuleIndexRequest
+
+Deprecated
 */
 func (a *SessionLimitAPIService) ModifySessionLimitRuleIndex(ctx context.Context, omadacId string, siteId string) SessionLimitAPIModifySessionLimitRuleIndexRequest {
 	return SessionLimitAPIModifySessionLimitRuleIndexRequest{
@@ -967,6 +978,7 @@ func (a *SessionLimitAPIService) ModifySessionLimitRuleIndex(ctx context.Context
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *SessionLimitAPIService) ModifySessionLimitRuleIndexExecute(r SessionLimitAPIModifySessionLimitRuleIndexRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPatch

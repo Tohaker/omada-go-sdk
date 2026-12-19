@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **CurrentPage** | Pointer to **int32** | Current page number. | [optional] 
 **CurrentSize** | Pointer to **int32** | Number of entries per page. | [optional] 
-**Data** | Pointer to [**[]DdnsOpenApiVO**](DdnsOpenApiVO.md) |  | [optional] 
+**Data** | Pointer to [**[]DdnsOpenApiVO**](DdnsOpenApiVO.md) | Items on the current page. | [optional] 
 **SupportByDsLiteAndMapE** | Pointer to **bool** | Whether this feature is supported for the DS-Lite or Map-E WAN connection types. | [optional] 
 **SupportCustomDdns** | Pointer to **bool** | Whether Custom Service Provider is supported in Dynamic DNS. | [optional] 
 **SupportCustomInterval** | Pointer to **bool** | Whether Custom Update Interval is supported in Dynamic DNS. | [optional] 

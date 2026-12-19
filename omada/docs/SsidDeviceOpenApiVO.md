@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ApGroupId** | Pointer to **string** | apGroupId | [optional] 
+**ApGroupId** | Pointer to **string** | AP group ID | [optional] 
 **ApGroupName** | Pointer to **string** | AP Group Name | [optional] 
-**ClientNum** | Pointer to **int64** | number of clients connected to Device | [optional] 
+**ClientNum** | Pointer to **int64** | Number of clients connected to device | [optional] 
 **DeviceType** | Pointer to **string** | Device type, such as EAP, Gateway | [optional] 
 **Id** | Pointer to **string** | Device ID | [optional] 
 **Ip** | Pointer to **string** | Ip address,such as 192.168.0.105 | [optional] 
@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 **ShowModel** | Pointer to **string** | Model complex shown in the front end.Ap：model+(country)+modelVersion,EAP225(EU) v3.0  Gateway/Switch：model+modelVersion,Osg v3.0 | [optional] 
 **Status** | Pointer to **int32** | Status of device,status should be a value as follows: 0:Disconnected;1:Disconnected(Migrating);10:Provisioning;11:Configuring;12:Upgrading;13:Rebooting;14:Connected;15:Connected(Wireless);16:Connected(Migrating);17:Connected(Wireless,Migrating);20:Pending;21:Pending(Wireless);22:Adopting;23:Adopting(Wireless);24:Adopt Failed;25:Adopt Failed(Wireless);26:Managed By Others;27:Managed By Others(Wireless);30:Heartbeat Missed;31:Heartbeat Missed(Wireless);32:Heartbeat Missed(Migrating);33:Heartbeat Missed(Wireless,Migrating);40:Isolated;41:Isolated(Migrating);50:Slice Configuring | [optional] 
 **StatusCategory** | Pointer to **int32** | Category of device status,statusCategory should be a value as follows: 0:Disconnected;1:Connected;2:Pending;3:Heartbeat Missed;4:Isolated | [optional] 
-**Traffic** | Pointer to **int64** | total traffic of Device | [optional] 
+**Traffic** | Pointer to **int64** | Total traffic of device | [optional] 
 
 ## Methods
 

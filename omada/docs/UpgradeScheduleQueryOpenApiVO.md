@@ -7,8 +7,8 @@ Name | Type | Description | Notes
 **DeviceMacs** | **[]string** | MAC address of the selected devices. | 
 **Id** | Pointer to **string** | Reboot Schedule ID. | [optional] 
 **Name** | **string** | Reboot Schedule name should contain 1 to 128 characters. | 
-**NextExecuteTime** | Pointer to **int64** | Execution timeStamp(ms). Required when type is 0. | [optional] 
-**OccurrenceTime** | Pointer to [**BaseScheduleTimeOpenApiVO**](BaseScheduleTimeOpenApiVO.md) |  | [optional] 
+**NextExecuteTime** | Pointer to **int64** | Execution timeStamp(ms). Required when type is 0. Unit: millisecond. | [optional] 
+**OccurrenceTime** | Pointer to [**BaseScheduleTimeOpenApiVO**](BaseScheduleTimeOpenApiVO.md) | Execution occurrence setting. Required when type is 1. | [optional] 
 **Status** | **bool** | Reboot Schedule status. | 
 **Type** | **int32** | Type should be a value as follows: 0: execute only once; 1: repeat | 
 

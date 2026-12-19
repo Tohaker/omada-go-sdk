@@ -22,6 +22,36 @@ func Test_omada_VoucherAPIService(t *testing.T) {
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
 
+	t.Run("Test VoucherAPIService BatchDeleteVoucherGroups", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.VoucherAPI.BatchDeleteVoucherGroups(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test VoucherAPIService BatchDeleteVouchers", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.VoucherAPI.BatchDeleteVouchers(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test VoucherAPIService ClearInvalidVouchersInSelectedGroups", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -89,9 +119,9 @@ func Test_omada_VoucherAPIService(t *testing.T) {
 
 		var omadacId string
 		var siteId string
-		var id string
+		var voucherId string
 
-		resp, httpRes, err := apiClient.VoucherAPI.DeleteVoucher(context.Background(), omadacId, siteId, id).Execute()
+		resp, httpRes, err := apiClient.VoucherAPI.DeleteVoucher(context.Background(), omadacId, siteId, voucherId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -228,9 +258,9 @@ func Test_omada_VoucherAPIService(t *testing.T) {
 
 		var omadacId string
 		var siteId string
-		var id string
+		var voucherId string
 
-		resp, httpRes, err := apiClient.VoucherAPI.GetVoucher(context.Background(), omadacId, siteId, id).Execute()
+		resp, httpRes, err := apiClient.VoucherAPI.GetVoucher(context.Background(), omadacId, siteId, voucherId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

@@ -25,7 +25,7 @@ type SiteAPI interface {
 	/*
 	AddScenario Create new scenario
 
-	Create new scenario<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+	Create new scenario. This interface is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -34,28 +34,28 @@ type SiteAPI interface {
 	AddScenario(ctx context.Context, omadacId string) SiteAPIAddScenarioRequest
 
 	// AddScenarioExecute executes the request
-	//  @return OperationResponseListString
-	AddScenarioExecute(r SiteAPIAddScenarioRequest) (*OperationResponseListString, *http.Response, error)
+	//  @return ScenarioListResponse
+	AddScenarioExecute(r SiteAPIAddScenarioRequest) (*ScenarioListResponse, *http.Response, error)
 
 	/*
-	AddTag1 Create new site tag
+	AddSiteTag Create new site tag
 
-	Create new site tag.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify
+	Create new site tag. This interface is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
-	@return SiteAPIAddTag1Request
+	@return SiteAPIAddSiteTagRequest
 	*/
-	AddTag1(ctx context.Context, omadacId string) SiteAPIAddTag1Request
+	AddSiteTag(ctx context.Context, omadacId string) SiteAPIAddSiteTagRequest
 
-	// AddTag1Execute executes the request
-	//  @return SiteTag
-	AddTag1Execute(r SiteAPIAddTag1Request) (*SiteTag, *http.Response, error)
+	// AddSiteTagExecute executes the request
+	//  @return OperationResponseCreateSiteTagResVO
+	AddSiteTagExecute(r SiteAPIAddSiteTagRequest) (*OperationResponseCreateSiteTagResVO, *http.Response, error)
 
 	/*
 	BatchSiteCopy Batch create sites by copying from existing site
 
-	Batch create sites by copying from existing site<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30304  -  Restoring...<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.
+	Batch create sites by copying from existing site. This interface is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30304  -  Restoring...<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -70,7 +70,7 @@ type SiteAPI interface {
 	/*
 	BatchSiteImport Batch create sites by importing site backup files from file server
 
-	Batch create sites by importing site backup files from file server.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30304  -  Restoring...<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.
+	Batch create sites by importing site backup files from file server. This interface is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30304  -  Restoring...<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -85,7 +85,7 @@ type SiteAPI interface {
 	/*
 	CreateNewSite Create new site
 
-	Create new site<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33101  -  This name already exists. Please enter another name for this site.<br/>-33104  -  The number of sites has reached the limit.
+	Create new site. This interface is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33101  -  This name already exists. Please enter another name for this site.<br/>-33104  -  The number of sites has reached the limit.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -98,39 +98,59 @@ type SiteAPI interface {
 	CreateNewSiteExecute(r SiteAPICreateNewSiteRequest) (*CreateNewSiteResponse, *http.Response, error)
 
 	/*
-	CreateNewSiteByTemplate Create new site from site template
-
-	Create new site from site template<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33101  -  This name already exists. Please enter another name for this site.<br/>-33104  -  The number of sites has reached the limit.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param omadacId Omada ID
-	@return SiteAPICreateNewSiteByTemplateRequest
-	*/
-	CreateNewSiteByTemplate(ctx context.Context, omadacId string) SiteAPICreateNewSiteByTemplateRequest
-
-	// CreateNewSiteByTemplateExecute executes the request
-	//  @return OperationResponse
-	CreateNewSiteByTemplateExecute(r SiteAPICreateNewSiteByTemplateRequest) (*OperationResponse, *http.Response, error)
-
-	/*
 	DeleteScenario Delete site scenario
 
-	Delete site scenario<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+	Delete site scenario<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@return SiteAPIDeleteScenarioRequest
+
+	Deprecated
 	*/
 	DeleteScenario(ctx context.Context, omadacId string) SiteAPIDeleteScenarioRequest
 
 	// DeleteScenarioExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	DeleteScenarioExecute(r SiteAPIDeleteScenarioRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	DeleteSingleScenario Delete site scenario
+
+	Delete site scenario.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param scenarioName Scenario Name
+	@return SiteAPIDeleteSingleScenarioRequest
+	*/
+	DeleteSingleScenario(ctx context.Context, omadacId string, scenarioName string) SiteAPIDeleteSingleScenarioRequest
+
+	// DeleteSingleScenarioExecute executes the request
+	//  @return OperationResponseWithoutResult
+	DeleteSingleScenarioExecute(r SiteAPIDeleteSingleScenarioRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	DeleteSingleTag Delete an existing site tag
+
+	Delete an existing site tag.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param tagId Tag ID
+	@return SiteAPIDeleteSingleTagRequest
+	*/
+	DeleteSingleTag(ctx context.Context, omadacId string, tagId string) SiteAPIDeleteSingleTagRequest
+
+	// DeleteSingleTagExecute executes the request
+	//  @return OperationResponseWithoutResult
+	DeleteSingleTagExecute(r SiteAPIDeleteSingleTagRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	DeleteSite Delete an existing site
 
-	Delete an existing site<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify
+	Delete an existing site<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -144,40 +164,27 @@ type SiteAPI interface {
 	DeleteSiteExecute(r SiteAPIDeleteSiteRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	DeleteTag1 Delete an existing site tag
+	DeleteSiteTag Delete an existing site tag
 
-	Delete an existing site tag.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify
+	Delete an existing site tag.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
-	@return SiteAPIDeleteTag1Request
-	*/
-	DeleteTag1(ctx context.Context, omadacId string) SiteAPIDeleteTag1Request
+	@return SiteAPIDeleteSiteTagRequest
 
-	// DeleteTag1Execute executes the request
+	Deprecated
+	*/
+	DeleteSiteTag(ctx context.Context, omadacId string) SiteAPIDeleteSiteTagRequest
+
+	// DeleteSiteTagExecute executes the request
 	//  @return OperationResponseWithoutResult
-	DeleteTag1Execute(r SiteAPIDeleteTag1Request) (*OperationResponseWithoutResult, *http.Response, error)
+	// Deprecated
+	DeleteSiteTagExecute(r SiteAPIDeleteSiteTagRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	GetAvailableSiteToBind Get available site to bind template
+	GetNtpServerStatus Get NTP server status
 
-	Get available site to bind template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param omadacId Omada ID
-	@param siteTemplateId Site Template ID
-	@return SiteAPIGetAvailableSiteToBindRequest
-	*/
-	GetAvailableSiteToBind(ctx context.Context, omadacId string, siteTemplateId string) SiteAPIGetAvailableSiteToBindRequest
-
-	// GetAvailableSiteToBindExecute executes the request
-	//  @return OperationResponseSitesSite
-	GetAvailableSiteToBindExecute(r SiteAPIGetAvailableSiteToBindRequest) (*OperationResponseSitesSite, *http.Response, error)
-
-	/*
-	GetNtpServerStatus Get ntp server status
-
-	Get ntp server status.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	Get NTP server status.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -187,29 +194,13 @@ type SiteAPI interface {
 	GetNtpServerStatus(ctx context.Context, omadacId string, siteId string) SiteAPIGetNtpServerStatusRequest
 
 	// GetNtpServerStatusExecute executes the request
-	//  @return OperationResponse
-	GetNtpServerStatusExecute(r SiteAPIGetNtpServerStatusRequest) (*OperationResponse, *http.Response, error)
+	//  @return OperationResponseNtpServerStatusVO
+	GetNtpServerStatusExecute(r SiteAPIGetNtpServerStatusRequest) (*OperationResponseNtpServerStatusVO, *http.Response, error)
 
 	/*
-	GetNtpServerStatusTemplate Get template ntp server status
+	GetPlacedSitePositions Obtain the geographic location information of Placed sites
 
-	Get template ntp server status.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param omadacId Omada ID
-	@param siteTemplateId Site Template ID
-	@return SiteAPIGetNtpServerStatusTemplateRequest
-	*/
-	GetNtpServerStatusTemplate(ctx context.Context, omadacId string, siteTemplateId string) SiteAPIGetNtpServerStatusTemplateRequest
-
-	// GetNtpServerStatusTemplateExecute executes the request
-	//  @return OperationResponse
-	GetNtpServerStatusTemplateExecute(r SiteAPIGetNtpServerStatusTemplateRequest) (*OperationResponse, *http.Response, error)
-
-	/*
-	GetPlacedSitePositions Obtain the geographic location information of Placed Sites
-
-	Obtain the geographic location information of Placed Sites in batches.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only
+	Obtain the geographic location information of Placed Sites in batches.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -224,7 +215,7 @@ type SiteAPI interface {
 	/*
 	GetScenarioList Get scenario list
 
-	Get scenario list
+	Get scenario list<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -239,7 +230,7 @@ type SiteAPI interface {
 	/*
 	GetScenarioListDifference Get scenario list difference
 
-	Get a list of default scenarios for differentiation
+	Get a list of default scenarios for differentiation<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -254,7 +245,7 @@ type SiteAPI interface {
 	/*
 	GetSiteDeviceAccountSetting Get site device account setting
 
-	Get site device account setting<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	Get site device account setting<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -270,7 +261,7 @@ type SiteAPI interface {
 	/*
 	GetSiteEntity Get site info
 
-	Get site info<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	Get site info<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -286,7 +277,7 @@ type SiteAPI interface {
 	/*
 	GetSiteInfoForAbnormal Get the details of a site
 
-	Get the details of a site in the Dashboard - site map<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only
+	Get the details of a site in the Dashboard - site map<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -296,13 +287,13 @@ type SiteAPI interface {
 	GetSiteInfoForAbnormal(ctx context.Context, omadacId string, siteId string) SiteAPIGetSiteInfoForAbnormalRequest
 
 	// GetSiteInfoForAbnormalExecute executes the request
-	//  @return OperationResponse
-	GetSiteInfoForAbnormalExecute(r SiteAPIGetSiteInfoForAbnormalRequest) (*OperationResponse, *http.Response, error)
+	//  @return OperationResponseSiteInfoForAbnormal
+	GetSiteInfoForAbnormalExecute(r SiteAPIGetSiteInfoForAbnormalRequest) (*OperationResponseSiteInfoForAbnormal, *http.Response, error)
 
 	/*
 	GetSiteList Get site list
 
-	Get site list
+	Get site list<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -315,9 +306,9 @@ type SiteAPI interface {
 	GetSiteListExecute(r SiteAPIGetSiteListRequest) (*OperationResponseGridVOSiteSummaryInfo, *http.Response, error)
 
 	/*
-	GetSiteSummaryStatisticByOpenApi Get sites statistic
+	GetSiteSummaryStatisticByOpenApi Query sites statistic
 
-	Get sites statistic
+	Get sites statistic<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -330,9 +321,9 @@ type SiteAPI interface {
 	GetSiteSummaryStatisticByOpenApiExecute(r SiteAPIGetSiteSummaryStatisticByOpenApiRequest) (*OperationResponseSiteSummaryStatistic, *http.Response, error)
 
 	/*
-	GetSiteUrlByOpenApi Get site url
+	GetSiteUrlByOpenApi Get site URL
 
-	Get site url<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-53124  -  Device Management Host not enable.
+	Get site url<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Global Other Setting View Only<br/>Global Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-53124  -  Device Management Host not enable.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -348,7 +339,7 @@ type SiteAPI interface {
 	/*
 	GetTags1 Get site tag list
 
-	Get site tag list.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only
+	Get site tag list.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -357,13 +348,13 @@ type SiteAPI interface {
 	GetTags1(ctx context.Context, omadacId string) SiteAPIGetTags1Request
 
 	// GetTags1Execute executes the request
-	//  @return []SiteTag
-	GetTags1Execute(r SiteAPIGetTags1Request) ([]SiteTag, *http.Response, error)
+	//  @return OperationResponseListSiteTag
+	GetTags1Execute(r SiteAPIGetTags1Request) (*OperationResponseListSiteTag, *http.Response, error)
 
 	/*
-	GetUnplacedSitePositions Obtain the geographic location information of unplaced Sites
+	GetUnplacedSitePositions Obtain the geographic location information of unplaced sites
 
-	Obtain the geographic location information of unplaced Sites.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only
+	Obtain the geographic location information of unplaced Sites.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -376,25 +367,9 @@ type SiteAPI interface {
 	GetUnplacedSitePositionsExecute(r SiteAPIGetUnplacedSitePositionsRequest) (*OperationResponseUnplacedSitesUnplacedSite, *http.Response, error)
 
 	/*
-	ModifySiteWirelessFeaturePingPangEnable enable the site setting of ping pang suppression
-
-	enable the site setting of ping pang suppression<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/>Network Config Page Modify
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param omadacId Omada ID
-	@param siteId siteId
-	@return SiteAPIModifySiteWirelessFeaturePingPangEnableRequest
-	*/
-	ModifySiteWirelessFeaturePingPangEnable(ctx context.Context, omadacId string, siteId string) SiteAPIModifySiteWirelessFeaturePingPangEnableRequest
-
-	// ModifySiteWirelessFeaturePingPangEnableExecute executes the request
-	//  @return OperationResponseWithoutResult
-	ModifySiteWirelessFeaturePingPangEnableExecute(r SiteAPIModifySiteWirelessFeaturePingPangEnableRequest) (*OperationResponseWithoutResult, *http.Response, error)
-
-	/*
 	ModifyTag1 Modify an existing site tag
 
-	Modify an existing site tag.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify
+	Modify an existing site tag.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -409,7 +384,7 @@ type SiteAPI interface {
 	/*
 	UpdateSiteDeviceAccountSetting Update site device account setting
 
-	Update site device account settin<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+	Update site device account settin<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Global Dashboard Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -425,7 +400,7 @@ type SiteAPI interface {
 	/*
 	UpdateSiteEntity Modify an existing site
 
-	Modify an existing site<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.<br/>-33101  -  This name already exists. Please enter another name for this site.<br/>-33104  -  The number of sites has reached the limit.<br/>-33809  -  This scenario does not exist.
+	Modify an existing site<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.<br/>-33101  -  This name already exists. Please enter another name for this site.<br/>-33104  -  The number of sites has reached the limit.<br/>-33809  -  This scenario does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -454,14 +429,14 @@ func (r SiteAPIAddScenarioRequest) Scenario(scenario Scenario) SiteAPIAddScenari
 	return r
 }
 
-func (r SiteAPIAddScenarioRequest) Execute() (*OperationResponseListString, *http.Response, error) {
+func (r SiteAPIAddScenarioRequest) Execute() (*ScenarioListResponse, *http.Response, error) {
 	return r.ApiService.AddScenarioExecute(r)
 }
 
 /*
 AddScenario Create new scenario
 
-Create new scenario<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+Create new scenario. This interface is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -476,13 +451,13 @@ func (a *SiteAPIService) AddScenario(ctx context.Context, omadacId string) SiteA
 }
 
 // Execute executes the request
-//  @return OperationResponseListString
-func (a *SiteAPIService) AddScenarioExecute(r SiteAPIAddScenarioRequest) (*OperationResponseListString, *http.Response, error) {
+//  @return ScenarioListResponse
+func (a *SiteAPIService) AddScenarioExecute(r SiteAPIAddScenarioRequest) (*ScenarioListResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponseListString
+		localVarReturnValue  *ScenarioListResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SiteAPIService.AddScenario")
@@ -570,33 +545,33 @@ func (a *SiteAPIService) AddScenarioExecute(r SiteAPIAddScenarioRequest) (*Opera
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type SiteAPIAddTag1Request struct {
+type SiteAPIAddSiteTagRequest struct {
 	ctx context.Context
 	ApiService SiteAPI
 	omadacId string
 	createSiteTagOpenApiVO *CreateSiteTagOpenApiVO
 }
 
-func (r SiteAPIAddTag1Request) CreateSiteTagOpenApiVO(createSiteTagOpenApiVO CreateSiteTagOpenApiVO) SiteAPIAddTag1Request {
+func (r SiteAPIAddSiteTagRequest) CreateSiteTagOpenApiVO(createSiteTagOpenApiVO CreateSiteTagOpenApiVO) SiteAPIAddSiteTagRequest {
 	r.createSiteTagOpenApiVO = &createSiteTagOpenApiVO
 	return r
 }
 
-func (r SiteAPIAddTag1Request) Execute() (*SiteTag, *http.Response, error) {
-	return r.ApiService.AddTag1Execute(r)
+func (r SiteAPIAddSiteTagRequest) Execute() (*OperationResponseCreateSiteTagResVO, *http.Response, error) {
+	return r.ApiService.AddSiteTagExecute(r)
 }
 
 /*
-AddTag1 Create new site tag
+AddSiteTag Create new site tag
 
-Create new site tag.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify
+Create new site tag. This interface is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
- @return SiteAPIAddTag1Request
+ @return SiteAPIAddSiteTagRequest
 */
-func (a *SiteAPIService) AddTag1(ctx context.Context, omadacId string) SiteAPIAddTag1Request {
-	return SiteAPIAddTag1Request{
+func (a *SiteAPIService) AddSiteTag(ctx context.Context, omadacId string) SiteAPIAddSiteTagRequest {
+	return SiteAPIAddSiteTagRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -604,16 +579,16 @@ func (a *SiteAPIService) AddTag1(ctx context.Context, omadacId string) SiteAPIAd
 }
 
 // Execute executes the request
-//  @return SiteTag
-func (a *SiteAPIService) AddTag1Execute(r SiteAPIAddTag1Request) (*SiteTag, *http.Response, error) {
+//  @return OperationResponseCreateSiteTagResVO
+func (a *SiteAPIService) AddSiteTagExecute(r SiteAPIAddSiteTagRequest) (*OperationResponseCreateSiteTagResVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *SiteTag
+		localVarReturnValue  *OperationResponseCreateSiteTagResVO
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SiteAPIService.AddTag1")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SiteAPIService.AddSiteTag")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -717,7 +692,7 @@ func (r SiteAPIBatchSiteCopyRequest) Execute() (*OperationResponseSiteResultVO, 
 /*
 BatchSiteCopy Batch create sites by copying from existing site
 
-Batch create sites by copying from existing site<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30304  -  Restoring...<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.
+Batch create sites by copying from existing site. This interface is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30304  -  Restoring...<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -845,7 +820,7 @@ func (r SiteAPIBatchSiteImportRequest) Execute() (*OperationResponseSiteResultVO
 /*
 BatchSiteImport Batch create sites by importing site backup files from file server
 
-Batch create sites by importing site backup files from file server.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30304  -  Restoring...<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.
+Batch create sites by importing site backup files from file server. This interface is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30304  -  Restoring...<br/>-30305  -  Failed to restore because of unexpected errors. Please try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -973,7 +948,7 @@ func (r SiteAPICreateNewSiteRequest) Execute() (*CreateNewSiteResponse, *http.Re
 /*
 CreateNewSite Create new site
 
-Create new site<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33101  -  This name already exists. Please enter another name for this site.<br/>-33104  -  The number of sites has reached the limit.
+Create new site. This interface is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33101  -  This name already exists. Please enter another name for this site.<br/>-33104  -  The number of sites has reached the limit.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1082,134 +1057,6 @@ func (a *SiteAPIService) CreateNewSiteExecute(r SiteAPICreateNewSiteRequest) (*C
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type SiteAPICreateNewSiteByTemplateRequest struct {
-	ctx context.Context
-	ApiService SiteAPI
-	omadacId string
-	createSiteByTemplate *CreateSiteByTemplate
-}
-
-func (r SiteAPICreateNewSiteByTemplateRequest) CreateSiteByTemplate(createSiteByTemplate CreateSiteByTemplate) SiteAPICreateNewSiteByTemplateRequest {
-	r.createSiteByTemplate = &createSiteByTemplate
-	return r
-}
-
-func (r SiteAPICreateNewSiteByTemplateRequest) Execute() (*OperationResponse, *http.Response, error) {
-	return r.ApiService.CreateNewSiteByTemplateExecute(r)
-}
-
-/*
-CreateNewSiteByTemplate Create new site from site template
-
-Create new site from site template<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33101  -  This name already exists. Please enter another name for this site.<br/>-33104  -  The number of sites has reached the limit.
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param omadacId Omada ID
- @return SiteAPICreateNewSiteByTemplateRequest
-*/
-func (a *SiteAPIService) CreateNewSiteByTemplate(ctx context.Context, omadacId string) SiteAPICreateNewSiteByTemplateRequest {
-	return SiteAPICreateNewSiteByTemplateRequest{
-		ApiService: a,
-		ctx: ctx,
-		omadacId: omadacId,
-	}
-}
-
-// Execute executes the request
-//  @return OperationResponse
-func (a *SiteAPIService) CreateNewSiteByTemplateExecute(r SiteAPICreateNewSiteByTemplateRequest) (*OperationResponse, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OperationResponse
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SiteAPIService.CreateNewSiteByTemplate")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/template"
-	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.createSiteByTemplate == nil {
-		return localVarReturnValue, nil, reportError("createSiteByTemplate is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.createSiteByTemplate
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
 type SiteAPIDeleteScenarioRequest struct {
 	ctx context.Context
 	ApiService SiteAPI
@@ -1229,11 +1076,13 @@ func (r SiteAPIDeleteScenarioRequest) Execute() (*OperationResponseWithoutResult
 /*
 DeleteScenario Delete site scenario
 
-Delete site scenario<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Network Config Page Modify
+Delete site scenario<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @return SiteAPIDeleteScenarioRequest
+
+Deprecated
 */
 func (a *SiteAPIService) DeleteScenario(ctx context.Context, omadacId string) SiteAPIDeleteScenarioRequest {
 	return SiteAPIDeleteScenarioRequest{
@@ -1245,6 +1094,7 @@ func (a *SiteAPIService) DeleteScenario(ctx context.Context, omadacId string) Si
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *SiteAPIService) DeleteScenarioExecute(r SiteAPIDeleteScenarioRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
@@ -1338,6 +1188,248 @@ func (a *SiteAPIService) DeleteScenarioExecute(r SiteAPIDeleteScenarioRequest) (
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type SiteAPIDeleteSingleScenarioRequest struct {
+	ctx context.Context
+	ApiService SiteAPI
+	omadacId string
+	scenarioName string
+}
+
+func (r SiteAPIDeleteSingleScenarioRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.DeleteSingleScenarioExecute(r)
+}
+
+/*
+DeleteSingleScenario Delete site scenario
+
+Delete site scenario.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param scenarioName Scenario Name
+ @return SiteAPIDeleteSingleScenarioRequest
+*/
+func (a *SiteAPIService) DeleteSingleScenario(ctx context.Context, omadacId string, scenarioName string) SiteAPIDeleteSingleScenarioRequest {
+	return SiteAPIDeleteSingleScenarioRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		scenarioName: scenarioName,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *SiteAPIService) DeleteSingleScenarioExecute(r SiteAPIDeleteSingleScenarioRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodDelete
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SiteAPIService.DeleteSingleScenario")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/scenarios/{scenarioName}"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"scenarioName"+"}", url.PathEscape(parameterValueToString(r.scenarioName, "scenarioName")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type SiteAPIDeleteSingleTagRequest struct {
+	ctx context.Context
+	ApiService SiteAPI
+	omadacId string
+	tagId string
+}
+
+func (r SiteAPIDeleteSingleTagRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.DeleteSingleTagExecute(r)
+}
+
+/*
+DeleteSingleTag Delete an existing site tag
+
+Delete an existing site tag.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param tagId Tag ID
+ @return SiteAPIDeleteSingleTagRequest
+*/
+func (a *SiteAPIService) DeleteSingleTag(ctx context.Context, omadacId string, tagId string) SiteAPIDeleteSingleTagRequest {
+	return SiteAPIDeleteSingleTagRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		tagId: tagId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *SiteAPIService) DeleteSingleTagExecute(r SiteAPIDeleteSingleTagRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodDelete
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SiteAPIService.DeleteSingleTag")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/tags/{tagId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"tagId"+"}", url.PathEscape(parameterValueToString(r.tagId, "tagId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type SiteAPIDeleteSiteRequest struct {
 	ctx context.Context
 	ApiService SiteAPI
@@ -1352,7 +1444,7 @@ func (r SiteAPIDeleteSiteRequest) Execute() (*OperationResponseWithoutResult, *h
 /*
 DeleteSite Delete an existing site
 
-Delete an existing site<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify
+Delete an existing site<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1459,33 +1551,35 @@ func (a *SiteAPIService) DeleteSiteExecute(r SiteAPIDeleteSiteRequest) (*Operati
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type SiteAPIDeleteTag1Request struct {
+type SiteAPIDeleteSiteTagRequest struct {
 	ctx context.Context
 	ApiService SiteAPI
 	omadacId string
 	deleteSiteTagOpenApiVO *DeleteSiteTagOpenApiVO
 }
 
-func (r SiteAPIDeleteTag1Request) DeleteSiteTagOpenApiVO(deleteSiteTagOpenApiVO DeleteSiteTagOpenApiVO) SiteAPIDeleteTag1Request {
+func (r SiteAPIDeleteSiteTagRequest) DeleteSiteTagOpenApiVO(deleteSiteTagOpenApiVO DeleteSiteTagOpenApiVO) SiteAPIDeleteSiteTagRequest {
 	r.deleteSiteTagOpenApiVO = &deleteSiteTagOpenApiVO
 	return r
 }
 
-func (r SiteAPIDeleteTag1Request) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.DeleteTag1Execute(r)
+func (r SiteAPIDeleteSiteTagRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.DeleteSiteTagExecute(r)
 }
 
 /*
-DeleteTag1 Delete an existing site tag
+DeleteSiteTag Delete an existing site tag
 
-Delete an existing site tag.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify
+Delete an existing site tag.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
- @return SiteAPIDeleteTag1Request
+ @return SiteAPIDeleteSiteTagRequest
+
+Deprecated
 */
-func (a *SiteAPIService) DeleteTag1(ctx context.Context, omadacId string) SiteAPIDeleteTag1Request {
-	return SiteAPIDeleteTag1Request{
+func (a *SiteAPIService) DeleteSiteTag(ctx context.Context, omadacId string) SiteAPIDeleteSiteTagRequest {
+	return SiteAPIDeleteSiteTagRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -1494,7 +1588,8 @@ func (a *SiteAPIService) DeleteTag1(ctx context.Context, omadacId string) SiteAP
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
-func (a *SiteAPIService) DeleteTag1Execute(r SiteAPIDeleteTag1Request) (*OperationResponseWithoutResult, *http.Response, error) {
+// Deprecated
+func (a *SiteAPIService) DeleteSiteTagExecute(r SiteAPIDeleteSiteTagRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
 		localVarPostBody     interface{}
@@ -1502,7 +1597,7 @@ func (a *SiteAPIService) DeleteTag1Execute(r SiteAPIDeleteTag1Request) (*Operati
 		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SiteAPIService.DeleteTag1")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SiteAPIService.DeleteSiteTag")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -1587,159 +1682,6 @@ func (a *SiteAPIService) DeleteTag1Execute(r SiteAPIDeleteTag1Request) (*Operati
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type SiteAPIGetAvailableSiteToBindRequest struct {
-	ctx context.Context
-	ApiService SiteAPI
-	omadacId string
-	siteTemplateId string
-	page *int32
-	pageSize *int32
-	searchKey *string
-}
-
-// Start page number. Start from 1.
-func (r SiteAPIGetAvailableSiteToBindRequest) Page(page int32) SiteAPIGetAvailableSiteToBindRequest {
-	r.page = &page
-	return r
-}
-
-// Number of entries per page. It should be within the range of 1–1000.
-func (r SiteAPIGetAvailableSiteToBindRequest) PageSize(pageSize int32) SiteAPIGetAvailableSiteToBindRequest {
-	r.pageSize = &pageSize
-	return r
-}
-
-// Fuzzy query parameters, support field name
-func (r SiteAPIGetAvailableSiteToBindRequest) SearchKey(searchKey string) SiteAPIGetAvailableSiteToBindRequest {
-	r.searchKey = &searchKey
-	return r
-}
-
-func (r SiteAPIGetAvailableSiteToBindRequest) Execute() (*OperationResponseSitesSite, *http.Response, error) {
-	return r.ApiService.GetAvailableSiteToBindExecute(r)
-}
-
-/*
-GetAvailableSiteToBind Get available site to bind template
-
-Get available site to bind template.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33009  -  This site template does not exist.
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param omadacId Omada ID
- @param siteTemplateId Site Template ID
- @return SiteAPIGetAvailableSiteToBindRequest
-*/
-func (a *SiteAPIService) GetAvailableSiteToBind(ctx context.Context, omadacId string, siteTemplateId string) SiteAPIGetAvailableSiteToBindRequest {
-	return SiteAPIGetAvailableSiteToBindRequest{
-		ApiService: a,
-		ctx: ctx,
-		omadacId: omadacId,
-		siteTemplateId: siteTemplateId,
-	}
-}
-
-// Execute executes the request
-//  @return OperationResponseSitesSite
-func (a *SiteAPIService) GetAvailableSiteToBindExecute(r SiteAPIGetAvailableSiteToBindRequest) (*OperationResponseSitesSite, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OperationResponseSitesSite
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SiteAPIService.GetAvailableSiteToBind")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/available-bind"
-	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteTemplateId"+"}", url.PathEscape(parameterValueToString(r.siteTemplateId, "siteTemplateId")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
-
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
-	if r.searchKey != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "searchKey", r.searchKey, "form", "")
-	}
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
 type SiteAPIGetNtpServerStatusRequest struct {
 	ctx context.Context
 	ApiService SiteAPI
@@ -1747,14 +1689,14 @@ type SiteAPIGetNtpServerStatusRequest struct {
 	siteId string
 }
 
-func (r SiteAPIGetNtpServerStatusRequest) Execute() (*OperationResponse, *http.Response, error) {
+func (r SiteAPIGetNtpServerStatusRequest) Execute() (*OperationResponseNtpServerStatusVO, *http.Response, error) {
 	return r.ApiService.GetNtpServerStatusExecute(r)
 }
 
 /*
-GetNtpServerStatus Get ntp server status
+GetNtpServerStatus Get NTP server status
 
-Get ntp server status.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+Get NTP server status.<br/><br/>The interface requires one of the permissions: <br/>Incidents Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1771,13 +1713,13 @@ func (a *SiteAPIService) GetNtpServerStatus(ctx context.Context, omadacId string
 }
 
 // Execute executes the request
-//  @return OperationResponse
-func (a *SiteAPIService) GetNtpServerStatusExecute(r SiteAPIGetNtpServerStatusRequest) (*OperationResponse, *http.Response, error) {
+//  @return OperationResponseNtpServerStatusVO
+func (a *SiteAPIService) GetNtpServerStatusExecute(r SiteAPIGetNtpServerStatusRequest) (*OperationResponseNtpServerStatusVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponse
+		localVarReturnValue  *OperationResponseNtpServerStatusVO
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SiteAPIService.GetNtpServerStatus")
@@ -1788,127 +1730,6 @@ func (a *SiteAPIService) GetNtpServerStatusExecute(r SiteAPIGetNtpServerStatusRe
 	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/setting/ntp"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type SiteAPIGetNtpServerStatusTemplateRequest struct {
-	ctx context.Context
-	ApiService SiteAPI
-	omadacId string
-	siteTemplateId string
-}
-
-func (r SiteAPIGetNtpServerStatusTemplateRequest) Execute() (*OperationResponse, *http.Response, error) {
-	return r.ApiService.GetNtpServerStatusTemplateExecute(r)
-}
-
-/*
-GetNtpServerStatusTemplate Get template ntp server status
-
-Get template ntp server status.<br/><br/>The interface requires one of the permissions: <br/>Global Site Template Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param omadacId Omada ID
- @param siteTemplateId Site Template ID
- @return SiteAPIGetNtpServerStatusTemplateRequest
-*/
-func (a *SiteAPIService) GetNtpServerStatusTemplate(ctx context.Context, omadacId string, siteTemplateId string) SiteAPIGetNtpServerStatusTemplateRequest {
-	return SiteAPIGetNtpServerStatusTemplateRequest{
-		ApiService: a,
-		ctx: ctx,
-		omadacId: omadacId,
-		siteTemplateId: siteTemplateId,
-	}
-}
-
-// Execute executes the request
-//  @return OperationResponse
-func (a *SiteAPIService) GetNtpServerStatusTemplateExecute(r SiteAPIGetNtpServerStatusTemplateRequest) (*OperationResponse, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OperationResponse
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SiteAPIService.GetNtpServerStatusTemplate")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sitetemplates/{siteTemplateId}/setting/ntp"
-	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteTemplateId"+"}", url.PathEscape(parameterValueToString(r.siteTemplateId, "siteTemplateId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -1993,9 +1814,9 @@ func (r SiteAPIGetPlacedSitePositionsRequest) Execute() (*OperationResponseListP
 }
 
 /*
-GetPlacedSitePositions Obtain the geographic location information of Placed Sites
+GetPlacedSitePositions Obtain the geographic location information of Placed sites
 
-Obtain the geographic location information of Placed Sites in batches.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only
+Obtain the geographic location information of Placed Sites in batches.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2112,7 +1933,7 @@ func (r SiteAPIGetScenarioListRequest) Execute() (*OperationResponseListString, 
 /*
 GetScenarioList Get scenario list
 
-Get scenario list
+Get scenario list<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2229,7 +2050,7 @@ func (r SiteAPIGetScenarioListDifferenceRequest) Execute() (*OperationResponseSe
 /*
 GetScenarioListDifference Get scenario list difference
 
-Get a list of default scenarios for differentiation
+Get a list of default scenarios for differentiation<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2347,7 +2168,7 @@ func (r SiteAPIGetSiteDeviceAccountSettingRequest) Execute() (*OperationResponse
 /*
 GetSiteDeviceAccountSetting Get site device account setting
 
-Get site device account setting<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+Get site device account setting<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2468,7 +2289,7 @@ func (r SiteAPIGetSiteEntityRequest) Execute() (*OperationResponseSiteEntity, *h
 /*
 GetSiteEntity Get site info
 
-Get site info<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+Get site info<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2582,14 +2403,14 @@ type SiteAPIGetSiteInfoForAbnormalRequest struct {
 	siteId string
 }
 
-func (r SiteAPIGetSiteInfoForAbnormalRequest) Execute() (*OperationResponse, *http.Response, error) {
+func (r SiteAPIGetSiteInfoForAbnormalRequest) Execute() (*OperationResponseSiteInfoForAbnormal, *http.Response, error) {
 	return r.ApiService.GetSiteInfoForAbnormalExecute(r)
 }
 
 /*
 GetSiteInfoForAbnormal Get the details of a site
 
-Get the details of a site in the Dashboard - site map<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only
+Get the details of a site in the Dashboard - site map<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2606,13 +2427,13 @@ func (a *SiteAPIService) GetSiteInfoForAbnormal(ctx context.Context, omadacId st
 }
 
 // Execute executes the request
-//  @return OperationResponse
-func (a *SiteAPIService) GetSiteInfoForAbnormalExecute(r SiteAPIGetSiteInfoForAbnormalRequest) (*OperationResponse, *http.Response, error) {
+//  @return OperationResponseSiteInfoForAbnormal
+func (a *SiteAPIService) GetSiteInfoForAbnormalExecute(r SiteAPIGetSiteInfoForAbnormalRequest) (*OperationResponseSiteInfoForAbnormal, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponse
+		localVarReturnValue  *OperationResponseSiteInfoForAbnormal
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SiteAPIService.GetSiteInfoForAbnormal")
@@ -2708,13 +2529,13 @@ type SiteAPIGetSiteListRequest struct {
 	filtersType *string
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r SiteAPIGetSiteListRequest) Page(page int32) SiteAPIGetSiteListRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r SiteAPIGetSiteListRequest) PageSize(pageSize int32) SiteAPIGetSiteListRequest {
 	r.pageSize = &pageSize
 	return r
@@ -2751,7 +2572,7 @@ func (r SiteAPIGetSiteListRequest) Execute() (*OperationResponseGridVOSiteSummar
 /*
 GetSiteList Get site list
 
-Get site list
+Get site list<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2786,15 +2607,21 @@ func (a *SiteAPIService) GetSiteListExecute(r SiteAPIGetSiteListRequest) (*Opera
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.sortsName != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.name", r.sortsName, "form", "")
 	}
@@ -2892,9 +2719,9 @@ func (r SiteAPIGetSiteSummaryStatisticByOpenApiRequest) Execute() (*OperationRes
 }
 
 /*
-GetSiteSummaryStatisticByOpenApi Get sites statistic
+GetSiteSummaryStatisticByOpenApi Query sites statistic
 
-Get sites statistic
+Get sites statistic<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3015,9 +2842,9 @@ func (r SiteAPIGetSiteUrlByOpenApiRequest) Execute() (*OperationResponseSiteUrlO
 }
 
 /*
-GetSiteUrlByOpenApi Get site url
+GetSiteUrlByOpenApi Get site URL
 
-Get site url<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-53124  -  Device Management Host not enable.
+Get site url<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Network Config Page View Only<br/>Global Other Setting View Only<br/>Global Dashboard Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-53124  -  Device Management Host not enable.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3130,14 +2957,14 @@ type SiteAPIGetTags1Request struct {
 	omadacId string
 }
 
-func (r SiteAPIGetTags1Request) Execute() ([]SiteTag, *http.Response, error) {
+func (r SiteAPIGetTags1Request) Execute() (*OperationResponseListSiteTag, *http.Response, error) {
 	return r.ApiService.GetTags1Execute(r)
 }
 
 /*
 GetTags1 Get site tag list
 
-Get site tag list.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only
+Get site tag list.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3152,13 +2979,13 @@ func (a *SiteAPIService) GetTags1(ctx context.Context, omadacId string) SiteAPIG
 }
 
 // Execute executes the request
-//  @return []SiteTag
-func (a *SiteAPIService) GetTags1Execute(r SiteAPIGetTags1Request) ([]SiteTag, *http.Response, error) {
+//  @return OperationResponseListSiteTag
+func (a *SiteAPIService) GetTags1Execute(r SiteAPIGetTags1Request) (*OperationResponseListSiteTag, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  []SiteTag
+		localVarReturnValue  *OperationResponseListSiteTag
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SiteAPIService.GetTags1")
@@ -3250,13 +3077,13 @@ type SiteAPIGetUnplacedSitePositionsRequest struct {
 	searchKey *string
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r SiteAPIGetUnplacedSitePositionsRequest) Page(page int32) SiteAPIGetUnplacedSitePositionsRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–100. Defaults to 20.
 func (r SiteAPIGetUnplacedSitePositionsRequest) PageSize(pageSize int32) SiteAPIGetUnplacedSitePositionsRequest {
 	r.pageSize = &pageSize
 	return r
@@ -3273,9 +3100,9 @@ func (r SiteAPIGetUnplacedSitePositionsRequest) Execute() (*OperationResponseUnp
 }
 
 /*
-GetUnplacedSitePositions Obtain the geographic location information of unplaced Sites
+GetUnplacedSitePositions Obtain the geographic location information of unplaced sites
 
-Obtain the geographic location information of unplaced Sites.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager View Only
+Obtain the geographic location information of unplaced Sites.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3310,139 +3137,24 @@ func (a *SiteAPIService) GetUnplacedSitePositionsExecute(r SiteAPIGetUnplacedSit
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.searchKey != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "searchKey", r.searchKey, "form", "")
 	}
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type SiteAPIModifySiteWirelessFeaturePingPangEnableRequest struct {
-	ctx context.Context
-	ApiService SiteAPI
-	omadacId string
-	siteId string
-}
-
-func (r SiteAPIModifySiteWirelessFeaturePingPangEnableRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.ModifySiteWirelessFeaturePingPangEnableExecute(r)
-}
-
-/*
-ModifySiteWirelessFeaturePingPangEnable enable the site setting of ping pang suppression
-
-enable the site setting of ping pang suppression<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/>Network Config Page Modify
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param omadacId Omada ID
- @param siteId siteId
- @return SiteAPIModifySiteWirelessFeaturePingPangEnableRequest
-*/
-func (a *SiteAPIService) ModifySiteWirelessFeaturePingPangEnable(ctx context.Context, omadacId string, siteId string) SiteAPIModifySiteWirelessFeaturePingPangEnableRequest {
-	return SiteAPIModifySiteWirelessFeaturePingPangEnableRequest{
-		ApiService: a,
-		ctx: ctx,
-		omadacId: omadacId,
-		siteId: siteId,
-	}
-}
-
-// Execute executes the request
-//  @return OperationResponseWithoutResult
-func (a *SiteAPIService) ModifySiteWirelessFeaturePingPangEnableExecute(r SiteAPIModifySiteWirelessFeaturePingPangEnableRequest) (*OperationResponseWithoutResult, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodPatch
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OperationResponseWithoutResult
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SiteAPIService.ModifySiteWirelessFeaturePingPangEnable")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/setting/roaming/pingpang/enable"
-	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -3530,7 +3242,7 @@ func (r SiteAPIModifyTag1Request) Execute() (*OperationResponseWithoutResult, *h
 /*
 ModifyTag1 Modify an existing site tag
 
-Modify an existing site tag.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify
+Modify an existing site tag.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3659,7 +3371,7 @@ func (r SiteAPIUpdateSiteDeviceAccountSettingRequest) Execute() (*OperationRespo
 /*
 UpdateSiteDeviceAccountSetting Update site device account setting
 
-Update site device account settin<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
+Update site device account settin<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Global Dashboard Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3791,7 +3503,7 @@ func (r SiteAPIUpdateSiteEntityRequest) Execute() (*OperationResponseWithoutResu
 /*
 UpdateSiteEntity Modify an existing site
 
-Modify an existing site<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.<br/>-33101  -  This name already exists. Please enter another name for this site.<br/>-33104  -  The number of sites has reached the limit.<br/>-33809  -  This scenario does not exist.
+Modify an existing site<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1300  -  Failed to get site information.<br/>-33101  -  This name already exists. Please enter another name for this site.<br/>-33104  -  The number of sites has reached the limit.<br/>-33809  -  This scenario does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID

@@ -19,7 +19,7 @@ import (
 // checks if the PreAuthAccessPolicyOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &PreAuthAccessPolicyOpenApiVO{}
 
-// PreAuthAccessPolicyOpenApiVO List of Pre-Authentication Access Policy
+// PreAuthAccessPolicyOpenApiVO struct for PreAuthAccessPolicyOpenApiVO
 type PreAuthAccessPolicyOpenApiVO struct {
 	// Description of Pre-Authentication Access Policy
 	Description *string `json:"description,omitempty"`

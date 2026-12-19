@@ -17,7 +17,7 @@ import (
 // checks if the TcontDeleteResultDTO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &TcontDeleteResultDTO{}
 
-// TcontDeleteResultDTO Device configuration information.If the type of data is 'Object',ignore this field
+// TcontDeleteResultDTO struct for TcontDeleteResultDTO
 type TcontDeleteResultDTO struct {
 	//  List of T-cont IDs that failed to delete because they are in use.
 	TcontsInUse []int32 `json:"tcontsInUse,omitempty"`

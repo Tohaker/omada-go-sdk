@@ -21,9 +21,9 @@ var _ MappedNullable = &ModelUpgradeInfo{}
 
 // ModelUpgradeInfo struct for ModelUpgradeInfo
 type ModelUpgradeInfo struct {
-	// The selected model list.
+	// The selected model list. Required.
 	ModelList []string `json:"modelList"`
-	// SelectType should be a value as follows: all: select all; include: include selected modelList; exclude: all but exclude selected modelList.
+	// SelectType should be a value as follows: all: select all; include: include selected modelList; exclude: all but exclude selected modelList. Required.
 	SelectType string `json:"selectType"`
 }
 

@@ -19,9 +19,9 @@ import (
 // checks if the AuditLogNotificationEditOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &AuditLogNotificationEditOpenApiVO{}
 
-// AuditLogNotificationEditOpenApiVO Audit Log Notification List
+// AuditLogNotificationEditOpenApiVO struct for AuditLogNotificationEditOpenApiVO
 type AuditLogNotificationEditOpenApiVO struct {
-	// For the values of Audit Log Notification Category Key, refer to section 5.2.1 of the Open API Access
+	// For the values of Audit Log Notification Category Key, refer to section 7.2.1 of the OpenAPI Access Guide
 	Key string `json:"key"`
 	// Audit Log Notification Category Enable or Disable Webhook
 	Webhook bool `json:"webhook"`

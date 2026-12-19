@@ -52,20 +52,6 @@ func Test_omada_ClientInsightAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ClientInsightAPIService GetClientNumberForCustomerList", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var mspId string
-
-		resp, httpRes, err := apiClient.ClientInsightAPI.GetClientNumberForCustomerList(context.Background(), mspId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
 	t.Run("Test ClientInsightAPIService GetClientsAssociationActivities", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -277,20 +263,6 @@ func Test_omada_ClientInsightAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ClientInsightAPIService GetMspDashboardOverall", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var mspId string
-
-		resp, httpRes, err := apiClient.ClientInsightAPI.GetMspDashboardOverall(context.Background(), mspId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
 	t.Run("Test ClientInsightAPIService GetPastClientNum", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -330,6 +302,22 @@ func Test_omada_ClientInsightAPIService(t *testing.T) {
 		var stackId string
 
 		resp, httpRes, err := apiClient.ClientInsightAPI.GetStackClientStat(context.Background(), omadacId, siteId, stackId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ClientInsightAPIService GetTopNActiveClients", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var topN int32
+
+		resp, httpRes, err := apiClient.ClientInsightAPI.GetTopNActiveClients(context.Background(), omadacId, siteId, topN).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

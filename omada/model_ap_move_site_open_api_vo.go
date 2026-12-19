@@ -23,7 +23,7 @@ var _ MappedNullable = &ApMoveSiteOpenApiVO{}
 type ApMoveSiteOpenApiVO struct {
 	// aps mac list
 	ApMacs []string `json:"apMacs,omitempty"`
-	// Target site ID
+	// Target site ID. Required.
 	TargetSite string `json:"targetSite"`
 }
 

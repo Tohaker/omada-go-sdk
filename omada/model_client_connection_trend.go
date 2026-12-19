@@ -17,8 +17,9 @@ import (
 // checks if the ClientConnectionTrend type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ClientConnectionTrend{}
 
-// ClientConnectionTrend Client connection trend.
+// ClientConnectionTrend struct for ClientConnectionTrend
 type ClientConnectionTrend struct {
+	// Summary of client count statistics.
 	ClientConnectionSummary *ClientConnectionSummary `json:"clientConnectionSummary,omitempty"`
 	// Client connection trend with time.
 	ClientConnectionTrend []ClientCountStatisticsWithTime `json:"clientConnectionTrend,omitempty"`

@@ -12,6 +12,8 @@ package omada
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the QueueSchedulerMappingVO type satisfies the MappedNullable interface at compile time
@@ -19,19 +21,30 @@ var _ MappedNullable = &QueueSchedulerMappingVO{}
 
 // QueueSchedulerMappingVO struct for QueueSchedulerMappingVO
 type QueueSchedulerMappingVO struct {
+	// Indicates whether this is a built-in template. This field is maintained by the system.
 	BuildIn *bool `json:"buildIn,omitempty"`
-	Id *string `json:"id,omitempty"`
-	Mapping []QueueScheduleConfigVO `json:"mapping,omitempty"`
-	Name *string `json:"name,omitempty"`
-	Types *int32 `json:"types,omitempty"`
+	// Unique identifier of the queue scheduler mapping.
+	Id string `json:"id"`
+	// Queue-to-scheduler mapping configuration list.
+	Mapping []QueueScheduleConfigVO `json:"mapping"`
+	// Name of the queue scheduler mapping.
+	Name string `json:"name"`
+	// Scheduling mode of the queue scheduler mapping. 1: Strict Priority (SP), 2: Weighted Round Robin (WRR), 3: Strict Priority + Weighted Round Robin (SP+WRR).
+	Types int32 `json:"types"`
 }
+
+type _QueueSchedulerMappingVO QueueSchedulerMappingVO
 
 // NewQueueSchedulerMappingVO instantiates a new QueueSchedulerMappingVO object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewQueueSchedulerMappingVO() *QueueSchedulerMappingVO {
+func NewQueueSchedulerMappingVO(id string, mapping []QueueScheduleConfigVO, name string, types int32) *QueueSchedulerMappingVO {
 	this := QueueSchedulerMappingVO{}
+	this.Id = id
+	this.Mapping = mapping
+	this.Name = name
+	this.Types = types
 	return &this
 }
 
@@ -75,132 +88,100 @@ func (o *QueueSchedulerMappingVO) SetBuildIn(v bool) {
 	o.BuildIn = &v
 }
 
-// GetId returns the Id field value if set, zero value otherwise.
+// GetId returns the Id field value
 func (o *QueueSchedulerMappingVO) GetId() string {
-	if o == nil || IsNil(o.Id) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.Id
+
+	return o.Id
 }
 
-// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// GetIdOk returns a tuple with the Id field value
 // and a boolean to check if the value has been set.
 func (o *QueueSchedulerMappingVO) GetIdOk() (*string, bool) {
-	if o == nil || IsNil(o.Id) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Id, true
+	return &o.Id, true
 }
 
-// HasId returns a boolean if a field has been set.
-func (o *QueueSchedulerMappingVO) HasId() bool {
-	if o != nil && !IsNil(o.Id) {
-		return true
-	}
-
-	return false
-}
-
-// SetId gets a reference to the given string and assigns it to the Id field.
+// SetId sets field value
 func (o *QueueSchedulerMappingVO) SetId(v string) {
-	o.Id = &v
+	o.Id = v
 }
 
-// GetMapping returns the Mapping field value if set, zero value otherwise.
+// GetMapping returns the Mapping field value
 func (o *QueueSchedulerMappingVO) GetMapping() []QueueScheduleConfigVO {
-	if o == nil || IsNil(o.Mapping) {
+	if o == nil {
 		var ret []QueueScheduleConfigVO
 		return ret
 	}
+
 	return o.Mapping
 }
 
-// GetMappingOk returns a tuple with the Mapping field value if set, nil otherwise
+// GetMappingOk returns a tuple with the Mapping field value
 // and a boolean to check if the value has been set.
 func (o *QueueSchedulerMappingVO) GetMappingOk() ([]QueueScheduleConfigVO, bool) {
-	if o == nil || IsNil(o.Mapping) {
+	if o == nil {
 		return nil, false
 	}
 	return o.Mapping, true
 }
 
-// HasMapping returns a boolean if a field has been set.
-func (o *QueueSchedulerMappingVO) HasMapping() bool {
-	if o != nil && !IsNil(o.Mapping) {
-		return true
-	}
-
-	return false
-}
-
-// SetMapping gets a reference to the given []QueueScheduleConfigVO and assigns it to the Mapping field.
+// SetMapping sets field value
 func (o *QueueSchedulerMappingVO) SetMapping(v []QueueScheduleConfigVO) {
 	o.Mapping = v
 }
 
-// GetName returns the Name field value if set, zero value otherwise.
+// GetName returns the Name field value
 func (o *QueueSchedulerMappingVO) GetName() string {
-	if o == nil || IsNil(o.Name) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.Name
+
+	return o.Name
 }
 
-// GetNameOk returns a tuple with the Name field value if set, nil otherwise
+// GetNameOk returns a tuple with the Name field value
 // and a boolean to check if the value has been set.
 func (o *QueueSchedulerMappingVO) GetNameOk() (*string, bool) {
-	if o == nil || IsNil(o.Name) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Name, true
+	return &o.Name, true
 }
 
-// HasName returns a boolean if a field has been set.
-func (o *QueueSchedulerMappingVO) HasName() bool {
-	if o != nil && !IsNil(o.Name) {
-		return true
-	}
-
-	return false
-}
-
-// SetName gets a reference to the given string and assigns it to the Name field.
+// SetName sets field value
 func (o *QueueSchedulerMappingVO) SetName(v string) {
-	o.Name = &v
+	o.Name = v
 }
 
-// GetTypes returns the Types field value if set, zero value otherwise.
+// GetTypes returns the Types field value
 func (o *QueueSchedulerMappingVO) GetTypes() int32 {
-	if o == nil || IsNil(o.Types) {
+	if o == nil {
 		var ret int32
 		return ret
 	}
-	return *o.Types
+
+	return o.Types
 }
 
-// GetTypesOk returns a tuple with the Types field value if set, nil otherwise
+// GetTypesOk returns a tuple with the Types field value
 // and a boolean to check if the value has been set.
 func (o *QueueSchedulerMappingVO) GetTypesOk() (*int32, bool) {
-	if o == nil || IsNil(o.Types) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Types, true
+	return &o.Types, true
 }
 
-// HasTypes returns a boolean if a field has been set.
-func (o *QueueSchedulerMappingVO) HasTypes() bool {
-	if o != nil && !IsNil(o.Types) {
-		return true
-	}
-
-	return false
-}
-
-// SetTypes gets a reference to the given int32 and assigns it to the Types field.
+// SetTypes sets field value
 func (o *QueueSchedulerMappingVO) SetTypes(v int32) {
-	o.Types = &v
+	o.Types = v
 }
 
 func (o QueueSchedulerMappingVO) MarshalJSON() ([]byte, error) {
@@ -216,19 +197,51 @@ func (o QueueSchedulerMappingVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.BuildIn) {
 		toSerialize["buildIn"] = o.BuildIn
 	}
-	if !IsNil(o.Id) {
-		toSerialize["id"] = o.Id
-	}
-	if !IsNil(o.Mapping) {
-		toSerialize["mapping"] = o.Mapping
-	}
-	if !IsNil(o.Name) {
-		toSerialize["name"] = o.Name
-	}
-	if !IsNil(o.Types) {
-		toSerialize["types"] = o.Types
-	}
+	toSerialize["id"] = o.Id
+	toSerialize["mapping"] = o.Mapping
+	toSerialize["name"] = o.Name
+	toSerialize["types"] = o.Types
 	return toSerialize, nil
+}
+
+func (o *QueueSchedulerMappingVO) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"id",
+		"mapping",
+		"name",
+		"types",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varQueueSchedulerMappingVO := _QueueSchedulerMappingVO{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varQueueSchedulerMappingVO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = QueueSchedulerMappingVO(varQueueSchedulerMappingVO)
+
+	return err
 }
 
 type NullableQueueSchedulerMappingVO struct {

@@ -17,7 +17,7 @@ import (
 // checks if the DeviceCliVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &DeviceCliVO{}
 
-// DeviceCliVO List of devices bound to the CLI configuration.
+// DeviceCliVO struct for DeviceCliVO
 type DeviceCliVO struct {
 	// Device mac
 	DeviceMac *string `json:"deviceMac,omitempty"`
@@ -27,7 +27,7 @@ type DeviceCliVO struct {
 	DeviceName *string `json:"deviceName,omitempty"`
 	// Model version of device
 	ModelVersion *string `json:"modelVersion,omitempty"`
-	// The values of different user-defined variables.
+	// Values of the user-defined CLI variables. The map key is the variable name, and the map value is the variable value.
 	VariableMap *map[string]string `json:"variableMap,omitempty"`
 }
 

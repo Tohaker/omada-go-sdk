@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CustomConfig** | Pointer to [**ApMgtSsidVlanCustomSettingOpenApiVO**](ApMgtSsidVlanCustomSettingOpenApiVO.md) |  | [optional] 
+**CustomConfig** | Pointer to [**ApMgtSsidVlanCustomSettingOpenApiVO**](ApMgtSsidVlanCustomSettingOpenApiVO.md) | If mode&#x3D;1, this field must be entered. | [optional] 
 **Mode** | **int32** | should be a value as follows: 0:Default; 1:Custom. | 
 
 ## Methods

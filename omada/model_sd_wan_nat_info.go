@@ -17,7 +17,7 @@ import (
 // checks if the SdWanNatInfo type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SdWanNatInfo{}
 
-// SdWanNatInfo The NAT info of the SD-WAN group
+// SdWanNatInfo struct for SdWanNatInfo
 type SdWanNatInfo struct {
 	// A list of the customized mapping network
 	CustomMapNetworkList []string `json:"customMapNetworkList,omitempty"`

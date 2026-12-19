@@ -19,19 +19,19 @@ import (
 // checks if the UpgradeBaseScheduleTimeOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &UpgradeBaseScheduleTimeOpenApiVO{}
 
-// UpgradeBaseScheduleTimeOpenApiVO Periodic execution time, and it should not be null
+// UpgradeBaseScheduleTimeOpenApiVO struct for UpgradeBaseScheduleTimeOpenApiVO
 type UpgradeBaseScheduleTimeOpenApiVO struct {
 	// It should be within the range of 1~31. Required when parameter [timingType] is 3 or 4.
 	DayOfMonth *int32 `json:"dayOfMonth,omitempty"`
 	// It should be within the range of 0(Sunday)~6(Saturday). Required when parameter [timingType] is 2.
 	DayOfWeek *int32 `json:"dayOfWeek,omitempty"`
-	// It should be within the range of 0~23
+	// It should be within the range of 0~23. Required.
 	Hour int32 `json:"hour"`
-	// It should be within the range of 0~59
+	// It should be within the range of 0~59. Required.
 	Minute int32 `json:"minute"`
 	// It should be within the range of 1~12. Required when parameter [timingType] is 4.
 	MonthOfYear *int32 `json:"monthOfYear,omitempty"`
-	// Time type should be a value as follows: 1:Daily; 2:Weekly; 3:Monthly; 4:yearly
+	// Time type should be a value as follows: 1:Daily; 2:Weekly; 3:Monthly; 4:yearly. Required.
 	TimingType int32 `json:"timingType"`
 }
 

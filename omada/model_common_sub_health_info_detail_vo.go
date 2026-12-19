@@ -17,7 +17,7 @@ import (
 // checks if the CommonSubHealthInfoDetailVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &CommonSubHealthInfoDetailVO{}
 
-// CommonSubHealthInfoDetailVO Link error score health info and score (wired clients only)
+// CommonSubHealthInfoDetailVO struct for CommonSubHealthInfoDetailVO
 type CommonSubHealthInfoDetailVO struct {
 	// Average value of common dimension, such as cpu、memory
 	AverageNum *int32 `json:"averageNum,omitempty"`

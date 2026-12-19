@@ -22,6 +22,64 @@ func Test_omada_LogAPIService(t *testing.T) {
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
 
+	t.Run("Test LogAPIService BatchDeleteAlertLogsForGlobal", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+
+		resp, httpRes, err := apiClient.LogAPI.BatchDeleteAlertLogsForGlobal(context.Background(), omadacId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test LogAPIService BatchDeleteAlertLogsForSite", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.LogAPI.BatchDeleteAlertLogsForSite(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test LogAPIService BatchDeleteEventLogsForGlobal", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+
+		resp, httpRes, err := apiClient.LogAPI.BatchDeleteEventLogsForGlobal(context.Background(), omadacId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test LogAPIService BatchDeleteEventLogsForSite", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.LogAPI.BatchDeleteEventLogsForSite(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test LogAPIService DeleteAlertLogsForGlobal", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -123,6 +181,35 @@ func Test_omada_LogAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test LogAPIService GetEventDeviceCountForGlobal", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+
+		resp, httpRes, err := apiClient.LogAPI.GetEventDeviceCountForGlobal(context.Background(), omadacId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test LogAPIService GetEventDeviceCountForSite", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.LogAPI.GetEventDeviceCountForSite(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test LogAPIService GetEventLogsForGlobal", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -137,14 +224,14 @@ func Test_omada_LogAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test LogAPIService GetEventLogsForSite", func(t *testing.T) {
+	t.Run("Test LogAPIService GetEventLogsForSiteV2ByVersionHeader", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
 		var siteId string
 
-		resp, httpRes, err := apiClient.LogAPI.GetEventLogsForSite(context.Background(), omadacId, siteId).Execute()
+		resp, httpRes, err := apiClient.LogAPI.GetEventLogsForSiteV2ByVersionHeader(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -152,13 +239,28 @@ func Test_omada_LogAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test LogAPIService GetLogSettingForGlobal", func(t *testing.T) {
+	t.Run("Test LogAPIService GetEventSystemCountForGlobal", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
 
-		resp, httpRes, err := apiClient.LogAPI.GetLogSettingForGlobal(context.Background(), omadacId).Execute()
+		resp, httpRes, err := apiClient.LogAPI.GetEventSystemCountForGlobal(context.Background(), omadacId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test LogAPIService GetEventSystemCountForSite", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.LogAPI.GetEventSystemCountForSite(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -180,14 +282,13 @@ func Test_omada_LogAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test LogAPIService GetLogSettingForSite", func(t *testing.T) {
+	t.Run("Test LogAPIService GetLogSettingForGlobalV2ByVersionHeader", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
-		var siteId string
 
-		resp, httpRes, err := apiClient.LogAPI.GetLogSettingForSite(context.Background(), omadacId, siteId).Execute()
+		resp, httpRes, err := apiClient.LogAPI.GetLogSettingForGlobalV2ByVersionHeader(context.Background(), omadacId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -203,6 +304,21 @@ func Test_omada_LogAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.LogAPI.GetLogSettingForSiteV2(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test LogAPIService GetLogSettingForSiteV2ByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.LogAPI.GetLogSettingForSiteV2ByVersionHeader(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -239,20 +355,6 @@ func Test_omada_LogAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test LogAPIService ModifyLogSettingGlobal", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var omadacId string
-
-		resp, httpRes, err := apiClient.LogAPI.ModifyLogSettingGlobal(context.Background(), omadacId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
 	t.Run("Test LogAPIService ModifyLogSettingGlobalV2", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -267,14 +369,13 @@ func Test_omada_LogAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test LogAPIService ModifyLogSettingSite", func(t *testing.T) {
+	t.Run("Test LogAPIService ModifyLogSettingGlobalV2ByVersionHeader", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
-		var siteId string
 
-		resp, httpRes, err := apiClient.LogAPI.ModifyLogSettingSite(context.Background(), omadacId, siteId).Execute()
+		resp, httpRes, err := apiClient.LogAPI.ModifyLogSettingGlobalV2ByVersionHeader(context.Background(), omadacId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -290,6 +391,21 @@ func Test_omada_LogAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.LogAPI.ModifyLogSettingSiteV2(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test LogAPIService ModifyLogSettingSiteV2ByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.LogAPI.ModifyLogSettingSiteV2ByVersionHeader(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

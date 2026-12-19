@@ -17,36 +17,36 @@ import (
 // checks if the WiredPortV3DTO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &WiredPortV3DTO{}
 
-// WiredPortV3DTO UpLink port.
+// WiredPortV3DTO struct for WiredPortV3DTO
 type WiredPortV3DTO struct {
-	// Lag Id
+	// LAG ID, or null when this is a physical port.
 	LagId *string `json:"lagId,omitempty"`
-	// Lag Ports
+	// Physical ports belonging to the LAG.
 	LagPorts []int32 `json:"lagPorts,omitempty"`
-	// Mlag Id
+	// MLAG ID used when the LAG has MLAG enabled.
 	MlagId *string `json:"mlagId,omitempty"`
-	// Mlag Ports
+	// Physical ports belonging to the MLAG.
 	MlagPorts []int32 `json:"mlagPorts,omitempty"`
-	// Multi Switch Num
+	// Member number on the port side for an MLAG or VRRP member or downlink device; starts at 1.
 	MultiSwitchNum *int32 `json:"multiSwitchNum,omitempty"`
-	// Multi Switch Role
+	// Member role on the port side: 1 for MLAG primary, 2 for MLAG secondary, and 3 for VRRP master.
 	MultiSwitchRole *int32 `json:"multiSwitchRole,omitempty"`
-	// Name of the port
+	// Port name.
 	Name *string `json:"name,omitempty"`
-	// Poe Power
+	// PoE power in watts.
 	// Deprecated
 	PoePower *int64 `json:"poePower,omitempty"`
-	// Poe Power In Decimal
+	// PoE power in watts, represented as a decimal.
 	PoePowerDecimal *float64 `json:"poePowerDecimal,omitempty"`
-	// Port Id
+	// Port ID, which can be a physical port ID or a LAG port ID.
 	Port *string `json:"port,omitempty"`
-	// Standard Lag Ports of Stack
+	// Physical port identifiers belonging to a stack LAG.
 	StandardLagPorts []string `json:"standardLagPorts,omitempty"`
-	// Standard Mlag Ports of Stack
+	// Physical port identifiers belonging to a stack MLAG.
 	StandardMlagPorts []string `json:"standardMlagPorts,omitempty"`
-	// Standard Port of Stack
+	// Standard port identifier for a stack.
 	StandardPort *string `json:"standardPort,omitempty"`
-	// Uplink Name
+	// Member name on the uplink port side for an MLAG or VRRP member or downlink device.
 	UplinkName *string `json:"uplinkName,omitempty"`
 }
 

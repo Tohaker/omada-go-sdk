@@ -4,9 +4,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Var2gChannelStat** | Pointer to [**[]ApChannelStat**](ApChannelStat.md) | 2g channel stat | [optional] 
-**Var5gChannelStat** | Pointer to [**[]ApChannelStat**](ApChannelStat.md) | 5g channel stat | [optional] 
-**Var6gChannelStat** | Pointer to [**[]ApChannelStat**](ApChannelStat.md) | 6g channel stat | [optional] 
+**Channels2g** | Pointer to [**[]ApChannelStat**](ApChannelStat.md) | 2g channel stat | [optional] 
+**Channels5g** | Pointer to [**[]ApChannelStat**](ApChannelStat.md) | 5g channel stat | [optional] 
+**Channels6g** | Pointer to [**[]ApChannelStat**](ApChannelStat.md) | 6g channel stat | [optional] 
 
 ## Methods
 
@@ -27,80 +27,80 @@ NewApChannelStatsWithDefaults instantiates a new ApChannelStats object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
 
-### GetVar2gChannelStat
+### GetChannels2g
 
-`func (o *ApChannelStats) GetVar2gChannelStat() []ApChannelStat`
+`func (o *ApChannelStats) GetChannels2g() []ApChannelStat`
 
-GetVar2gChannelStat returns the Var2gChannelStat field if non-nil, zero value otherwise.
+GetChannels2g returns the Channels2g field if non-nil, zero value otherwise.
 
-### GetVar2gChannelStatOk
+### GetChannels2gOk
 
-`func (o *ApChannelStats) GetVar2gChannelStatOk() (*[]ApChannelStat, bool)`
+`func (o *ApChannelStats) GetChannels2gOk() (*[]ApChannelStat, bool)`
 
-GetVar2gChannelStatOk returns a tuple with the Var2gChannelStat field if it's non-nil, zero value otherwise
+GetChannels2gOk returns a tuple with the Channels2g field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetVar2gChannelStat
+### SetChannels2g
 
-`func (o *ApChannelStats) SetVar2gChannelStat(v []ApChannelStat)`
+`func (o *ApChannelStats) SetChannels2g(v []ApChannelStat)`
 
-SetVar2gChannelStat sets Var2gChannelStat field to given value.
+SetChannels2g sets Channels2g field to given value.
 
-### HasVar2gChannelStat
+### HasChannels2g
 
-`func (o *ApChannelStats) HasVar2gChannelStat() bool`
+`func (o *ApChannelStats) HasChannels2g() bool`
 
-HasVar2gChannelStat returns a boolean if a field has been set.
+HasChannels2g returns a boolean if a field has been set.
 
-### GetVar5gChannelStat
+### GetChannels5g
 
-`func (o *ApChannelStats) GetVar5gChannelStat() []ApChannelStat`
+`func (o *ApChannelStats) GetChannels5g() []ApChannelStat`
 
-GetVar5gChannelStat returns the Var5gChannelStat field if non-nil, zero value otherwise.
+GetChannels5g returns the Channels5g field if non-nil, zero value otherwise.
 
-### GetVar5gChannelStatOk
+### GetChannels5gOk
 
-`func (o *ApChannelStats) GetVar5gChannelStatOk() (*[]ApChannelStat, bool)`
+`func (o *ApChannelStats) GetChannels5gOk() (*[]ApChannelStat, bool)`
 
-GetVar5gChannelStatOk returns a tuple with the Var5gChannelStat field if it's non-nil, zero value otherwise
+GetChannels5gOk returns a tuple with the Channels5g field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetVar5gChannelStat
+### SetChannels5g
 
-`func (o *ApChannelStats) SetVar5gChannelStat(v []ApChannelStat)`
+`func (o *ApChannelStats) SetChannels5g(v []ApChannelStat)`
 
-SetVar5gChannelStat sets Var5gChannelStat field to given value.
+SetChannels5g sets Channels5g field to given value.
 
-### HasVar5gChannelStat
+### HasChannels5g
 
-`func (o *ApChannelStats) HasVar5gChannelStat() bool`
+`func (o *ApChannelStats) HasChannels5g() bool`
 
-HasVar5gChannelStat returns a boolean if a field has been set.
+HasChannels5g returns a boolean if a field has been set.
 
-### GetVar6gChannelStat
+### GetChannels6g
 
-`func (o *ApChannelStats) GetVar6gChannelStat() []ApChannelStat`
+`func (o *ApChannelStats) GetChannels6g() []ApChannelStat`
 
-GetVar6gChannelStat returns the Var6gChannelStat field if non-nil, zero value otherwise.
+GetChannels6g returns the Channels6g field if non-nil, zero value otherwise.
 
-### GetVar6gChannelStatOk
+### GetChannels6gOk
 
-`func (o *ApChannelStats) GetVar6gChannelStatOk() (*[]ApChannelStat, bool)`
+`func (o *ApChannelStats) GetChannels6gOk() (*[]ApChannelStat, bool)`
 
-GetVar6gChannelStatOk returns a tuple with the Var6gChannelStat field if it's non-nil, zero value otherwise
+GetChannels6gOk returns a tuple with the Channels6g field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetVar6gChannelStat
+### SetChannels6g
 
-`func (o *ApChannelStats) SetVar6gChannelStat(v []ApChannelStat)`
+`func (o *ApChannelStats) SetChannels6g(v []ApChannelStat)`
 
-SetVar6gChannelStat sets Var6gChannelStat field to given value.
+SetChannels6g sets Channels6g field to given value.
 
-### HasVar6gChannelStat
+### HasChannels6g
 
-`func (o *ApChannelStats) HasVar6gChannelStat() bool`
+`func (o *ApChannelStats) HasChannels6g() bool`
 
-HasVar6gChannelStat returns a boolean if a field has been set.
+HasChannels6g returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

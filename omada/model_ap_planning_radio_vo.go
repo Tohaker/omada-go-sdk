@@ -17,8 +17,14 @@ import (
 // checks if the ApPlanningRadioVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ApPlanningRadioVO{}
 
-// ApPlanningRadioVO Optimization results in band 6 GHz.
+// ApPlanningRadioVO struct for ApPlanningRadioVO
 type ApPlanningRadioVO struct {
+	// Error code for the band optimization item.
+	BandErrCode *int32 `json:"bandErrCode,omitempty"`
+	// Error code for the channel optimization item.
+	ChanErrCode *int32 `json:"chanErrCode,omitempty"`
+	// Error code for the channel width optimization item.
+	ChanWidthErrCode *int32 `json:"chanWidthErrCode,omitempty"`
 	// Error code returned by the algorithm. 0: OK. -34820: The configured bandwidth has no optional channel. -34821: The lowest power supported by this device is out of the configured Power Range. -34822: The highest power supported by this device is out of the configured Power Range. -34815: Failed to optimize device because of no scan result. -34816: Failed to apply deploy config because of this device is not connected. -34823: Cannot optimize the channels because you have excluded them.
 	ErrCode *int32 `json:"errCode,omitempty"`
 	// The original switch status of band. 0: off, 1: on.
@@ -29,6 +35,8 @@ type ApPlanningRadioVO struct {
 	OrigChanWidth *string `json:"origChanWidth,omitempty"`
 	// The original power value.
 	OrigPower *int32 `json:"origPower,omitempty"`
+	// Error code for the power optimization item.
+	PowerErrCode *int32 `json:"powerErrCode,omitempty"`
 	// Band switch status recommended by the algorithm. 0: off, 1: on.
 	RcmdBand *int32 `json:"rcmdBand,omitempty"`
 	// Channel recommended by the algorithm.
@@ -54,6 +62,102 @@ func NewApPlanningRadioVO() *ApPlanningRadioVO {
 func NewApPlanningRadioVOWithDefaults() *ApPlanningRadioVO {
 	this := ApPlanningRadioVO{}
 	return &this
+}
+
+// GetBandErrCode returns the BandErrCode field value if set, zero value otherwise.
+func (o *ApPlanningRadioVO) GetBandErrCode() int32 {
+	if o == nil || IsNil(o.BandErrCode) {
+		var ret int32
+		return ret
+	}
+	return *o.BandErrCode
+}
+
+// GetBandErrCodeOk returns a tuple with the BandErrCode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ApPlanningRadioVO) GetBandErrCodeOk() (*int32, bool) {
+	if o == nil || IsNil(o.BandErrCode) {
+		return nil, false
+	}
+	return o.BandErrCode, true
+}
+
+// HasBandErrCode returns a boolean if a field has been set.
+func (o *ApPlanningRadioVO) HasBandErrCode() bool {
+	if o != nil && !IsNil(o.BandErrCode) {
+		return true
+	}
+
+	return false
+}
+
+// SetBandErrCode gets a reference to the given int32 and assigns it to the BandErrCode field.
+func (o *ApPlanningRadioVO) SetBandErrCode(v int32) {
+	o.BandErrCode = &v
+}
+
+// GetChanErrCode returns the ChanErrCode field value if set, zero value otherwise.
+func (o *ApPlanningRadioVO) GetChanErrCode() int32 {
+	if o == nil || IsNil(o.ChanErrCode) {
+		var ret int32
+		return ret
+	}
+	return *o.ChanErrCode
+}
+
+// GetChanErrCodeOk returns a tuple with the ChanErrCode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ApPlanningRadioVO) GetChanErrCodeOk() (*int32, bool) {
+	if o == nil || IsNil(o.ChanErrCode) {
+		return nil, false
+	}
+	return o.ChanErrCode, true
+}
+
+// HasChanErrCode returns a boolean if a field has been set.
+func (o *ApPlanningRadioVO) HasChanErrCode() bool {
+	if o != nil && !IsNil(o.ChanErrCode) {
+		return true
+	}
+
+	return false
+}
+
+// SetChanErrCode gets a reference to the given int32 and assigns it to the ChanErrCode field.
+func (o *ApPlanningRadioVO) SetChanErrCode(v int32) {
+	o.ChanErrCode = &v
+}
+
+// GetChanWidthErrCode returns the ChanWidthErrCode field value if set, zero value otherwise.
+func (o *ApPlanningRadioVO) GetChanWidthErrCode() int32 {
+	if o == nil || IsNil(o.ChanWidthErrCode) {
+		var ret int32
+		return ret
+	}
+	return *o.ChanWidthErrCode
+}
+
+// GetChanWidthErrCodeOk returns a tuple with the ChanWidthErrCode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ApPlanningRadioVO) GetChanWidthErrCodeOk() (*int32, bool) {
+	if o == nil || IsNil(o.ChanWidthErrCode) {
+		return nil, false
+	}
+	return o.ChanWidthErrCode, true
+}
+
+// HasChanWidthErrCode returns a boolean if a field has been set.
+func (o *ApPlanningRadioVO) HasChanWidthErrCode() bool {
+	if o != nil && !IsNil(o.ChanWidthErrCode) {
+		return true
+	}
+
+	return false
+}
+
+// SetChanWidthErrCode gets a reference to the given int32 and assigns it to the ChanWidthErrCode field.
+func (o *ApPlanningRadioVO) SetChanWidthErrCode(v int32) {
+	o.ChanWidthErrCode = &v
 }
 
 // GetErrCode returns the ErrCode field value if set, zero value otherwise.
@@ -216,6 +320,38 @@ func (o *ApPlanningRadioVO) SetOrigPower(v int32) {
 	o.OrigPower = &v
 }
 
+// GetPowerErrCode returns the PowerErrCode field value if set, zero value otherwise.
+func (o *ApPlanningRadioVO) GetPowerErrCode() int32 {
+	if o == nil || IsNil(o.PowerErrCode) {
+		var ret int32
+		return ret
+	}
+	return *o.PowerErrCode
+}
+
+// GetPowerErrCodeOk returns a tuple with the PowerErrCode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ApPlanningRadioVO) GetPowerErrCodeOk() (*int32, bool) {
+	if o == nil || IsNil(o.PowerErrCode) {
+		return nil, false
+	}
+	return o.PowerErrCode, true
+}
+
+// HasPowerErrCode returns a boolean if a field has been set.
+func (o *ApPlanningRadioVO) HasPowerErrCode() bool {
+	if o != nil && !IsNil(o.PowerErrCode) {
+		return true
+	}
+
+	return false
+}
+
+// SetPowerErrCode gets a reference to the given int32 and assigns it to the PowerErrCode field.
+func (o *ApPlanningRadioVO) SetPowerErrCode(v int32) {
+	o.PowerErrCode = &v
+}
+
 // GetRcmdBand returns the RcmdBand field value if set, zero value otherwise.
 func (o *ApPlanningRadioVO) GetRcmdBand() int32 {
 	if o == nil || IsNil(o.RcmdBand) {
@@ -354,6 +490,15 @@ func (o ApPlanningRadioVO) MarshalJSON() ([]byte, error) {
 
 func (o ApPlanningRadioVO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.BandErrCode) {
+		toSerialize["bandErrCode"] = o.BandErrCode
+	}
+	if !IsNil(o.ChanErrCode) {
+		toSerialize["chanErrCode"] = o.ChanErrCode
+	}
+	if !IsNil(o.ChanWidthErrCode) {
+		toSerialize["chanWidthErrCode"] = o.ChanWidthErrCode
+	}
 	if !IsNil(o.ErrCode) {
 		toSerialize["errCode"] = o.ErrCode
 	}
@@ -368,6 +513,9 @@ func (o ApPlanningRadioVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.OrigPower) {
 		toSerialize["origPower"] = o.OrigPower
+	}
+	if !IsNil(o.PowerErrCode) {
+		toSerialize["powerErrCode"] = o.PowerErrCode
 	}
 	if !IsNil(o.RcmdBand) {
 		toSerialize["rcmdBand"] = o.RcmdBand

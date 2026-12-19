@@ -7,9 +7,9 @@ Name | Type | Description | Notes
 **Exclude5gCh** | Pointer to [**[]ExcludeChannelVO**](ExcludeChannelVO.md) | Excluded 5 GHz channel list. | [optional] 
 **Exclude5gChEn** | Pointer to **bool** | Whether to enable the Excluded 5GHz Channels function. | [optional] 
 **PowerMode** | Pointer to **int32** | Power mode. 0: Auto. 1: Custom. | [optional] 
-**PowerRange** | Pointer to [**PowerRangeVO**](PowerRangeVO.md) |  | [optional] 
-**PowerThreshold** | Pointer to [**PowerThresholdVO**](PowerThresholdVO.md) |  | [optional] 
-**WidthRange** | Pointer to [**WidthRangeVO**](WidthRangeVO.md) |  | [optional] 
+**PowerRange** | Pointer to [**PowerRangeVO**](PowerRangeVO.md) | Power range. Parameter [powerRange] should not be null when parameter [powerMode] is 1. | [optional] 
+**PowerThreshold** | Pointer to [**PowerThresholdVO**](PowerThresholdVO.md) | Power threshold. | [optional] 
+**WidthRange** | Pointer to [**WidthRangeVO**](WidthRangeVO.md) | Channel width range. Parameter [widthRange] should not be null when parameter [widthSelectEn] is true.  | [optional] 
 **WidthSelectEn** | Pointer to **bool** | Whether to enable channel width selection. | [optional] 
 
 ## Methods

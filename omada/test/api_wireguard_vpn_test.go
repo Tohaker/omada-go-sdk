@@ -58,9 +58,9 @@ func Test_omada_WireguardVPNAPIService(t *testing.T) {
 
 		var omadacId string
 		var siteId string
-		var id string
+		var peerId string
 
-		resp, httpRes, err := apiClient.WireguardVPNAPI.DeletePeer(context.Background(), omadacId, siteId, id).Execute()
+		resp, httpRes, err := apiClient.WireguardVPNAPI.DeletePeer(context.Background(), omadacId, siteId, peerId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -74,9 +74,9 @@ func Test_omada_WireguardVPNAPIService(t *testing.T) {
 
 		var omadacId string
 		var siteId string
-		var id string
+		var wireguardId string
 
-		resp, httpRes, err := apiClient.WireguardVPNAPI.DeleteWireguard(context.Background(), omadacId, siteId, id).Execute()
+		resp, httpRes, err := apiClient.WireguardVPNAPI.DeleteWireguard(context.Background(), omadacId, siteId, wireguardId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -150,9 +150,9 @@ func Test_omada_WireguardVPNAPIService(t *testing.T) {
 
 		var omadacId string
 		var siteId string
-		var id string
+		var peerId string
 
-		resp, httpRes, err := apiClient.WireguardVPNAPI.ModifyPeer(context.Background(), omadacId, siteId, id).Execute()
+		resp, httpRes, err := apiClient.WireguardVPNAPI.ModifyPeer(context.Background(), omadacId, siteId, peerId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -166,9 +166,9 @@ func Test_omada_WireguardVPNAPIService(t *testing.T) {
 
 		var omadacId string
 		var siteId string
-		var id string
+		var wireguardId string
 
-		resp, httpRes, err := apiClient.WireguardVPNAPI.ModifyWireguard(context.Background(), omadacId, siteId, id).Execute()
+		resp, httpRes, err := apiClient.WireguardVPNAPI.ModifyWireguard(context.Background(), omadacId, siteId, wireguardId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

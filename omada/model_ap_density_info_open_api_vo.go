@@ -17,7 +17,7 @@ import (
 // checks if the ApDensityInfoOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ApDensityInfoOpenApiVO{}
 
-// ApDensityInfoOpenApiVO The current detail of low ap density metrics displayed on the WIFI Dashboard page.
+// ApDensityInfoOpenApiVO struct for ApDensityInfoOpenApiVO
 type ApDensityInfoOpenApiVO struct {
 	// The mac of ap.
 	Mac *string `json:"mac,omitempty"`

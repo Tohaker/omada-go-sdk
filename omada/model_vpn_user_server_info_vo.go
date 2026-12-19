@@ -19,10 +19,13 @@ var _ MappedNullable = &VpnUserServerInfoVO{}
 
 // VpnUserServerInfoVO struct for VpnUserServerInfoVO
 type VpnUserServerInfoVO struct {
-	// ID of the VPN.
+	// ID of the VPN, unified primary ID
 	Id *string `json:"id,omitempty"`
+	// ID of the VPN, kept for backward compatibility and equivalent to id. This field will be removed in a future release; use id instead.
+	// Deprecated
+	VpnId *string `json:"vpnId,omitempty"`
 	// VPN name.
-	Name *string `json:"name,omitempty"`
+	VpnName *string `json:"vpnName,omitempty"`
 	// Server Vpn type. 0: L2TP; 1: PPTP; 3: OpenVPN; 5: SSL VPN.
 	VpnType *int32 `json:"vpnType,omitempty"`
 }
@@ -76,36 +79,71 @@ func (o *VpnUserServerInfoVO) SetId(v string) {
 	o.Id = &v
 }
 
-// GetName returns the Name field value if set, zero value otherwise.
-func (o *VpnUserServerInfoVO) GetName() string {
-	if o == nil || IsNil(o.Name) {
+// GetVpnId returns the VpnId field value if set, zero value otherwise.
+// Deprecated
+func (o *VpnUserServerInfoVO) GetVpnId() string {
+	if o == nil || IsNil(o.VpnId) {
 		var ret string
 		return ret
 	}
-	return *o.Name
+	return *o.VpnId
 }
 
-// GetNameOk returns a tuple with the Name field value if set, nil otherwise
+// GetVpnIdOk returns a tuple with the VpnId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *VpnUserServerInfoVO) GetNameOk() (*string, bool) {
-	if o == nil || IsNil(o.Name) {
+// Deprecated
+func (o *VpnUserServerInfoVO) GetVpnIdOk() (*string, bool) {
+	if o == nil || IsNil(o.VpnId) {
 		return nil, false
 	}
-	return o.Name, true
+	return o.VpnId, true
 }
 
-// HasName returns a boolean if a field has been set.
-func (o *VpnUserServerInfoVO) HasName() bool {
-	if o != nil && !IsNil(o.Name) {
+// HasVpnId returns a boolean if a field has been set.
+func (o *VpnUserServerInfoVO) HasVpnId() bool {
+	if o != nil && !IsNil(o.VpnId) {
 		return true
 	}
 
 	return false
 }
 
-// SetName gets a reference to the given string and assigns it to the Name field.
-func (o *VpnUserServerInfoVO) SetName(v string) {
-	o.Name = &v
+// SetVpnId gets a reference to the given string and assigns it to the VpnId field.
+// Deprecated
+func (o *VpnUserServerInfoVO) SetVpnId(v string) {
+	o.VpnId = &v
+}
+
+// GetVpnName returns the VpnName field value if set, zero value otherwise.
+func (o *VpnUserServerInfoVO) GetVpnName() string {
+	if o == nil || IsNil(o.VpnName) {
+		var ret string
+		return ret
+	}
+	return *o.VpnName
+}
+
+// GetVpnNameOk returns a tuple with the VpnName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *VpnUserServerInfoVO) GetVpnNameOk() (*string, bool) {
+	if o == nil || IsNil(o.VpnName) {
+		return nil, false
+	}
+	return o.VpnName, true
+}
+
+// HasVpnName returns a boolean if a field has been set.
+func (o *VpnUserServerInfoVO) HasVpnName() bool {
+	if o != nil && !IsNil(o.VpnName) {
+		return true
+	}
+
+	return false
+}
+
+// SetVpnName gets a reference to the given string and assigns it to the VpnName field.
+func (o *VpnUserServerInfoVO) SetVpnName(v string) {
+	o.VpnName = &v
 }
 
 // GetVpnType returns the VpnType field value if set, zero value otherwise.
@@ -153,8 +191,11 @@ func (o VpnUserServerInfoVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Id) {
 		toSerialize["id"] = o.Id
 	}
-	if !IsNil(o.Name) {
-		toSerialize["name"] = o.Name
+	if !IsNil(o.VpnId) {
+		toSerialize["vpnId"] = o.VpnId
+	}
+	if !IsNil(o.VpnName) {
+		toSerialize["vpnName"] = o.VpnName
 	}
 	if !IsNil(o.VpnType) {
 		toSerialize["vpnType"] = o.VpnType

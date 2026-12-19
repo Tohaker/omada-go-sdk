@@ -23,9 +23,12 @@ type RestrictionResultEntity struct {
 	Filter *string `json:"filter,omitempty"`
 	// Filter ID can be obtained from 'Get filter list' interface.
 	FilterId *int32 `json:"filterId,omitempty"`
-	// Network name. It should be the name of LAN network, can be obtained from 'Get LAN network list' interface.
+	// Restriction ID, unified primary ID.
+	Id *int32 `json:"id,omitempty"`
+	// Network name. It should be the name of LAN network, can be obtained from 'Get LAN network list V2' interface.
 	NetworkName *string `json:"networkName,omitempty"`
-	// Restriction ID
+	// Restriction ID, This field will be removed in a future release; use id instead.
+	// Deprecated
 	RestrictionId *int32 `json:"restrictionId,omitempty"`
 	// Subnet
 	Subnet *string `json:"subnet,omitempty"`
@@ -118,6 +121,38 @@ func (o *RestrictionResultEntity) SetFilterId(v int32) {
 	o.FilterId = &v
 }
 
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *RestrictionResultEntity) GetId() int32 {
+	if o == nil || IsNil(o.Id) {
+		var ret int32
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RestrictionResultEntity) GetIdOk() (*int32, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *RestrictionResultEntity) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given int32 and assigns it to the Id field.
+func (o *RestrictionResultEntity) SetId(v int32) {
+	o.Id = &v
+}
+
 // GetNetworkName returns the NetworkName field value if set, zero value otherwise.
 func (o *RestrictionResultEntity) GetNetworkName() string {
 	if o == nil || IsNil(o.NetworkName) {
@@ -151,6 +186,7 @@ func (o *RestrictionResultEntity) SetNetworkName(v string) {
 }
 
 // GetRestrictionId returns the RestrictionId field value if set, zero value otherwise.
+// Deprecated
 func (o *RestrictionResultEntity) GetRestrictionId() int32 {
 	if o == nil || IsNil(o.RestrictionId) {
 		var ret int32
@@ -161,6 +197,7 @@ func (o *RestrictionResultEntity) GetRestrictionId() int32 {
 
 // GetRestrictionIdOk returns a tuple with the RestrictionId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *RestrictionResultEntity) GetRestrictionIdOk() (*int32, bool) {
 	if o == nil || IsNil(o.RestrictionId) {
 		return nil, false
@@ -178,6 +215,7 @@ func (o *RestrictionResultEntity) HasRestrictionId() bool {
 }
 
 // SetRestrictionId gets a reference to the given int32 and assigns it to the RestrictionId field.
+// Deprecated
 func (o *RestrictionResultEntity) SetRestrictionId(v int32) {
 	o.RestrictionId = &v
 }
@@ -325,6 +363,9 @@ func (o RestrictionResultEntity) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.FilterId) {
 		toSerialize["filterId"] = o.FilterId
+	}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
 	}
 	if !IsNil(o.NetworkName) {
 		toSerialize["networkName"] = o.NetworkName

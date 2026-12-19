@@ -1,13 +1,15 @@
 # NetworkAnalyzeAPI
 
-All URIs are relative to *https://use1-omada-northbound.tplinkcloud.com*
+All URIs are relative to *http://localhost:8088*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**DownloadCaptureFile**](NetworkAnalyzeAPI.md#downloadcapturefile) | **Post** /openapi/v1/{omadacId}/files/sites/{siteId}/capture/device-type/{deviceType}/{deviceMac}/download | Download package capture file
 [**GetAllCaptureDevices**](NetworkAnalyzeAPI.md#getallcapturedevices) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/capture/all-devices/device-type/{deviceType} | Get devices that can capture packages
+[**GetCaptureDevices**](NetworkAnalyzeAPI.md#getcapturedevices) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/capture/devices/device-type/{deviceType} | Get devices that can capture packages
 [**GetDeviceInterfaces**](NetworkAnalyzeAPI.md#getdeviceinterfaces) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/capture/device-type/{deviceType}/{deviceMac}/interfaces | Get device interfaces
 [**GetLastCaptureDevice**](NetworkAnalyzeAPI.md#getlastcapturedevice) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/capture/lastDevice | Get last capture device
+[**GetLastCaptureDeviceInfo**](NetworkAnalyzeAPI.md#getlastcapturedeviceinfo) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/capture/last-device | Get last capture device
 [**QueryPackageCaptureStatus**](NetworkAnalyzeAPI.md#querypackagecapturestatus) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/capture/device-type/{deviceType}/{deviceMac}/{requestId}/status | Query package capture status
 [**StartPackageCapture**](NetworkAnalyzeAPI.md#startpackagecapture) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/capture/device-type/{deviceType}/{deviceMac}/start | Start package capturing
 [**StopPackageCapture**](NetworkAnalyzeAPI.md#stoppackagecapture) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/capture/device-type/{deviceType}/{deviceMac}/stop | Stop package capturing
@@ -119,8 +121,8 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	deviceType := "deviceType_example" // string | Device type, and should be a value in [ap, switch, gateway].
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -154,8 +156,88 @@ Name | Type | Description  | Notes
 
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
+
+### Return type
+
+[**OperationResponseGridVODeviceCaptureInfo**](OperationResponseGridVODeviceCaptureInfo.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetCaptureDevices
+
+> OperationResponseGridVODeviceCaptureInfo GetCaptureDevices(ctx, omadacId, siteId, deviceType).Page(page).PageSize(pageSize).Execute()
+
+Get devices that can capture packages
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	deviceType := "deviceType_example" // string | Device type, and should be a value in [ap, switch, gateway].
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–100. Defaults to 20. (optional) (default to 20)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.NetworkAnalyzeAPI.GetCaptureDevices(context.Background(), omadacId, siteId, deviceType).Page(page).PageSize(pageSize).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `NetworkAnalyzeAPI.GetCaptureDevices``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetCaptureDevices`: OperationResponseGridVODeviceCaptureInfo
+	fmt.Fprintf(os.Stdout, "Response from `NetworkAnalyzeAPI.GetCaptureDevices`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**deviceType** | **string** | Device type, and should be a value in [ap, switch, gateway]. | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetCaptureDevicesRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–100. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -312,6 +394,79 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**OperationResponseDeviceInterfaces**](OperationResponseDeviceInterfaces.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetLastCaptureDeviceInfo
+
+> OperationResponseDeviceCaptureInfo GetLastCaptureDeviceInfo(ctx, omadacId, siteId).Execute()
+
+Get last capture device
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.NetworkAnalyzeAPI.GetLastCaptureDeviceInfo(context.Background(), omadacId, siteId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `NetworkAnalyzeAPI.GetLastCaptureDeviceInfo``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetLastCaptureDeviceInfo`: OperationResponseDeviceCaptureInfo
+	fmt.Fprintf(os.Stdout, "Response from `NetworkAnalyzeAPI.GetLastCaptureDeviceInfo`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetLastCaptureDeviceInfoRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+### Return type
+
+[**OperationResponseDeviceCaptureInfo**](OperationResponseDeviceCaptureInfo.md)
 
 ### Authorization
 

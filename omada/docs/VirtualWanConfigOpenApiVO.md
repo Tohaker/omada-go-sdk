@@ -4,17 +4,17 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**DslSetting** | Pointer to [**VirtualWanDslOpenApiVO**](VirtualWanDslOpenApiVO.md) | Virtual WAN DSL setting. | [optional] 
 **Name** | **string** | Virtual WAN name should contain 1 to 128 characters. Only letters, digits and underscores are allowed. | 
 **PhysicalWanId** | **string** | Physical WAN ID. Physical WAN ID can be obtained from &#39;Get internet basic info&#39; interface. Physical WAN ID. Physical WAN ID can be obtained from &#39;Get internet basic info&#39; interface. Only DSL WAN, Ethernet WAN, and SFP WAN support virtual WAN configuration. | 
-**VirtualWanDsl** | Pointer to [**VirtualWanDslOpenApiVO**](VirtualWanDslOpenApiVO.md) |  | [optional] 
-**VirtualWanIpv4Setting** | [**VirtualWanIpv4SettingConfigOpenApiVO**](VirtualWanIpv4SettingConfigOpenApiVO.md) |  | 
-**WanPortMacSetting** | Pointer to [**VirtualWanMacSettingOpenApiVO**](VirtualWanMacSettingOpenApiVO.md) |  | [optional] 
+**WanPortIpv4Setting** | [**VirtualWanIpv4SettingConfigOpenApiVO**](VirtualWanIpv4SettingConfigOpenApiVO.md) | Virtual WAN Ipv4 setting. | 
+**WanPortMacSetting** | Pointer to [**VirtualWanMacSettingOpenApiVO**](VirtualWanMacSettingOpenApiVO.md) | Virtual WAN port MAC address settings. | [optional] 
 
 ## Methods
 
 ### NewVirtualWanConfigOpenApiVO
 
-`func NewVirtualWanConfigOpenApiVO(name string, physicalWanId string, virtualWanIpv4Setting VirtualWanIpv4SettingConfigOpenApiVO, ) *VirtualWanConfigOpenApiVO`
+`func NewVirtualWanConfigOpenApiVO(name string, physicalWanId string, wanPortIpv4Setting VirtualWanIpv4SettingConfigOpenApiVO, ) *VirtualWanConfigOpenApiVO`
 
 NewVirtualWanConfigOpenApiVO instantiates a new VirtualWanConfigOpenApiVO object
 This constructor will assign default values to properties that have it defined,
@@ -28,6 +28,31 @@ will change when the set of required properties is changed
 NewVirtualWanConfigOpenApiVOWithDefaults instantiates a new VirtualWanConfigOpenApiVO object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetDslSetting
+
+`func (o *VirtualWanConfigOpenApiVO) GetDslSetting() VirtualWanDslOpenApiVO`
+
+GetDslSetting returns the DslSetting field if non-nil, zero value otherwise.
+
+### GetDslSettingOk
+
+`func (o *VirtualWanConfigOpenApiVO) GetDslSettingOk() (*VirtualWanDslOpenApiVO, bool)`
+
+GetDslSettingOk returns a tuple with the DslSetting field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDslSetting
+
+`func (o *VirtualWanConfigOpenApiVO) SetDslSetting(v VirtualWanDslOpenApiVO)`
+
+SetDslSetting sets DslSetting field to given value.
+
+### HasDslSetting
+
+`func (o *VirtualWanConfigOpenApiVO) HasDslSetting() bool`
+
+HasDslSetting returns a boolean if a field has been set.
 
 ### GetName
 
@@ -69,49 +94,24 @@ and a boolean to check if the value has been set.
 SetPhysicalWanId sets PhysicalWanId field to given value.
 
 
-### GetVirtualWanDsl
+### GetWanPortIpv4Setting
 
-`func (o *VirtualWanConfigOpenApiVO) GetVirtualWanDsl() VirtualWanDslOpenApiVO`
+`func (o *VirtualWanConfigOpenApiVO) GetWanPortIpv4Setting() VirtualWanIpv4SettingConfigOpenApiVO`
 
-GetVirtualWanDsl returns the VirtualWanDsl field if non-nil, zero value otherwise.
+GetWanPortIpv4Setting returns the WanPortIpv4Setting field if non-nil, zero value otherwise.
 
-### GetVirtualWanDslOk
+### GetWanPortIpv4SettingOk
 
-`func (o *VirtualWanConfigOpenApiVO) GetVirtualWanDslOk() (*VirtualWanDslOpenApiVO, bool)`
+`func (o *VirtualWanConfigOpenApiVO) GetWanPortIpv4SettingOk() (*VirtualWanIpv4SettingConfigOpenApiVO, bool)`
 
-GetVirtualWanDslOk returns a tuple with the VirtualWanDsl field if it's non-nil, zero value otherwise
+GetWanPortIpv4SettingOk returns a tuple with the WanPortIpv4Setting field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetVirtualWanDsl
+### SetWanPortIpv4Setting
 
-`func (o *VirtualWanConfigOpenApiVO) SetVirtualWanDsl(v VirtualWanDslOpenApiVO)`
+`func (o *VirtualWanConfigOpenApiVO) SetWanPortIpv4Setting(v VirtualWanIpv4SettingConfigOpenApiVO)`
 
-SetVirtualWanDsl sets VirtualWanDsl field to given value.
-
-### HasVirtualWanDsl
-
-`func (o *VirtualWanConfigOpenApiVO) HasVirtualWanDsl() bool`
-
-HasVirtualWanDsl returns a boolean if a field has been set.
-
-### GetVirtualWanIpv4Setting
-
-`func (o *VirtualWanConfigOpenApiVO) GetVirtualWanIpv4Setting() VirtualWanIpv4SettingConfigOpenApiVO`
-
-GetVirtualWanIpv4Setting returns the VirtualWanIpv4Setting field if non-nil, zero value otherwise.
-
-### GetVirtualWanIpv4SettingOk
-
-`func (o *VirtualWanConfigOpenApiVO) GetVirtualWanIpv4SettingOk() (*VirtualWanIpv4SettingConfigOpenApiVO, bool)`
-
-GetVirtualWanIpv4SettingOk returns a tuple with the VirtualWanIpv4Setting field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetVirtualWanIpv4Setting
-
-`func (o *VirtualWanConfigOpenApiVO) SetVirtualWanIpv4Setting(v VirtualWanIpv4SettingConfigOpenApiVO)`
-
-SetVirtualWanIpv4Setting sets VirtualWanIpv4Setting field to given value.
+SetWanPortIpv4Setting sets WanPortIpv4Setting field to given value.
 
 
 ### GetWanPortMacSetting

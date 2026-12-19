@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **DownBytes** | Pointer to **int64** | Uplink AP downBytes; Unit:Byte | [optional] 
 **DownPackets** | Pointer to **int64** | Uplink AP downPackets | [optional] 
 **Ip** | Pointer to **string** | Device IP. | [optional] 
+**Ipv6List** | Pointer to **[]string** | Ipv6 address List | [optional] 
 **Model** | Pointer to **string** | Device model.(Used to display the device model diagram) | [optional] 
 **ModelVersion** | Pointer to **string** | Device model version.(Used to display the device model diagram) | [optional] 
 **Name** | Pointer to **string** | Uplink AP name | [optional] 
@@ -169,6 +170,31 @@ SetIp sets Ip field to given value.
 `func (o *ApWirelessUplink) HasIp() bool`
 
 HasIp returns a boolean if a field has been set.
+
+### GetIpv6List
+
+`func (o *ApWirelessUplink) GetIpv6List() []string`
+
+GetIpv6List returns the Ipv6List field if non-nil, zero value otherwise.
+
+### GetIpv6ListOk
+
+`func (o *ApWirelessUplink) GetIpv6ListOk() (*[]string, bool)`
+
+GetIpv6ListOk returns a tuple with the Ipv6List field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIpv6List
+
+`func (o *ApWirelessUplink) SetIpv6List(v []string)`
+
+SetIpv6List sets Ipv6List field to given value.
+
+### HasIpv6List
+
+`func (o *ApWirelessUplink) HasIpv6List() bool`
+
+HasIpv6List returns a boolean if a field has been set.
 
 ### GetModel
 

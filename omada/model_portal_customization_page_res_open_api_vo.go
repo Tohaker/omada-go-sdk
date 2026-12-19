@@ -19,9 +19,11 @@ var _ MappedNullable = &PortalCustomizationPageResOpenApiVO{}
 
 // PortalCustomizationPageResOpenApiVO struct for PortalCustomizationPageResOpenApiVO
 type PortalCustomizationPageResOpenApiVO struct {
+	// Imported portal page setting, required when parameter [pageType] is 2
 	ImportedPortalPage *ImportedPortalPageResOpenApiVO `json:"importedPortalPage,omitempty"`
 	// Page type, should be a value as follows: 1: Use default page, 2: use uploaded page. Required when portal auth type is not 4: External Portal Server
 	PageType *int32 `json:"pageType,omitempty"`
+	// Portal customize setting, required when parameter [pageType] is 1
 	PortalCustomize *PortalCustomizeResOpenApiVO `json:"portalCustomize,omitempty"`
 }
 

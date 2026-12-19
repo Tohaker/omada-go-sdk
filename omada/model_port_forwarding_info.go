@@ -22,7 +22,7 @@ var _ MappedNullable = &PortForwardingInfo{}
 // PortForwardingInfo struct for PortForwardingInfo
 type PortForwardingInfo struct {
 	// With DMZ enabled, all ports are open and the traffic from external network will be forwarded to the specific destination IP in the LAN.
-	DMZ bool `json:"dMZ"`
+	Dmz bool `json:"dmz"`
 	// true: exist virtual WAN config
 	ExistVirtualWan *bool `json:"existVirtualWan,omitempty"`
 	// true: exist WAN IP config
@@ -48,7 +48,7 @@ type PortForwardingInfo struct {
 	// Protocol should be a value as follows: 0: ALL; 1: TCP; 2: UDP.
 	Protocol *int32 `json:"protocol,omitempty"`
 	// Site ID
-	SiteId *string `json:"site id,omitempty"`
+	Site *string `json:"site,omitempty"`
 	// Port-forwarding enable status.
 	Status bool `json:"status"`
 	// This field represents VirtualWan ID. VirtualWan ID can be obtained from 'Query available virtual WAN list' interface
@@ -63,9 +63,9 @@ type _PortForwardingInfo PortForwardingInfo
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewPortForwardingInfo(dMZ bool, forwardIp string, from int32, interfaceWanPortId []string, name string, status bool) *PortForwardingInfo {
+func NewPortForwardingInfo(dmz bool, forwardIp string, from int32, interfaceWanPortId []string, name string, status bool) *PortForwardingInfo {
 	this := PortForwardingInfo{}
-	this.DMZ = dMZ
+	this.Dmz = dmz
 	this.ForwardIp = forwardIp
 	this.From = from
 	this.InterfaceWanPortId = interfaceWanPortId
@@ -82,28 +82,28 @@ func NewPortForwardingInfoWithDefaults() *PortForwardingInfo {
 	return &this
 }
 
-// GetDMZ returns the DMZ field value
-func (o *PortForwardingInfo) GetDMZ() bool {
+// GetDmz returns the Dmz field value
+func (o *PortForwardingInfo) GetDmz() bool {
 	if o == nil {
 		var ret bool
 		return ret
 	}
 
-	return o.DMZ
+	return o.Dmz
 }
 
-// GetDMZOk returns a tuple with the DMZ field value
+// GetDmzOk returns a tuple with the Dmz field value
 // and a boolean to check if the value has been set.
-func (o *PortForwardingInfo) GetDMZOk() (*bool, bool) {
+func (o *PortForwardingInfo) GetDmzOk() (*bool, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.DMZ, true
+	return &o.Dmz, true
 }
 
-// SetDMZ sets field value
-func (o *PortForwardingInfo) SetDMZ(v bool) {
-	o.DMZ = v
+// SetDmz sets field value
+func (o *PortForwardingInfo) SetDmz(v bool) {
+	o.Dmz = v
 }
 
 // GetExistVirtualWan returns the ExistVirtualWan field value if set, zero value otherwise.
@@ -458,36 +458,36 @@ func (o *PortForwardingInfo) SetProtocol(v int32) {
 	o.Protocol = &v
 }
 
-// GetSiteId returns the SiteId field value if set, zero value otherwise.
-func (o *PortForwardingInfo) GetSiteId() string {
-	if o == nil || IsNil(o.SiteId) {
+// GetSite returns the Site field value if set, zero value otherwise.
+func (o *PortForwardingInfo) GetSite() string {
+	if o == nil || IsNil(o.Site) {
 		var ret string
 		return ret
 	}
-	return *o.SiteId
+	return *o.Site
 }
 
-// GetSiteIdOk returns a tuple with the SiteId field value if set, nil otherwise
+// GetSiteOk returns a tuple with the Site field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *PortForwardingInfo) GetSiteIdOk() (*string, bool) {
-	if o == nil || IsNil(o.SiteId) {
+func (o *PortForwardingInfo) GetSiteOk() (*string, bool) {
+	if o == nil || IsNil(o.Site) {
 		return nil, false
 	}
-	return o.SiteId, true
+	return o.Site, true
 }
 
-// HasSiteId returns a boolean if a field has been set.
-func (o *PortForwardingInfo) HasSiteId() bool {
-	if o != nil && !IsNil(o.SiteId) {
+// HasSite returns a boolean if a field has been set.
+func (o *PortForwardingInfo) HasSite() bool {
+	if o != nil && !IsNil(o.Site) {
 		return true
 	}
 
 	return false
 }
 
-// SetSiteId gets a reference to the given string and assigns it to the SiteId field.
-func (o *PortForwardingInfo) SetSiteId(v string) {
-	o.SiteId = &v
+// SetSite gets a reference to the given string and assigns it to the Site field.
+func (o *PortForwardingInfo) SetSite(v string) {
+	o.Site = &v
 }
 
 // GetStatus returns the Status field value
@@ -588,7 +588,7 @@ func (o PortForwardingInfo) MarshalJSON() ([]byte, error) {
 
 func (o PortForwardingInfo) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["dMZ"] = o.DMZ
+	toSerialize["dmz"] = o.Dmz
 	if !IsNil(o.ExistVirtualWan) {
 		toSerialize["existVirtualWan"] = o.ExistVirtualWan
 	}
@@ -617,8 +617,8 @@ func (o PortForwardingInfo) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Protocol) {
 		toSerialize["protocol"] = o.Protocol
 	}
-	if !IsNil(o.SiteId) {
-		toSerialize["site id"] = o.SiteId
+	if !IsNil(o.Site) {
+		toSerialize["site"] = o.Site
 	}
 	toSerialize["status"] = o.Status
 	if !IsNil(o.VirtualWanId) {
@@ -635,7 +635,7 @@ func (o *PortForwardingInfo) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
-		"dMZ",
+		"dmz",
 		"forwardIp",
 		"from",
 		"interfaceWanPortId",

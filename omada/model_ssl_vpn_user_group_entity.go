@@ -21,11 +21,11 @@ var _ MappedNullable = &SslVpnUserGroupEntity{}
 
 // SslVpnUserGroupEntity struct for SslVpnUserGroupEntity
 type SslVpnUserGroupEntity struct {
+	// Description of Gateway Features
+	FeatureDescription []FeatureInfoVO `json:"featureDescription,omitempty"`
 	// ID of the SSL VPN user group
 	Id *string `json:"id,omitempty"`
-	// Attribute value used for LDAP authentication
-	LdapAttribute *string `json:"ldapAttribute,omitempty"`
-	// Name of the SSL VPN user group
+	// Name of the SSL VPN user group. Required.
 	Name string `json:"name"`
 	// Attribute value used for radius authentication
 	RadiusAttribute *string `json:"radiusAttribute,omitempty"`
@@ -55,6 +55,38 @@ func NewSslVpnUserGroupEntity(name string) *SslVpnUserGroupEntity {
 func NewSslVpnUserGroupEntityWithDefaults() *SslVpnUserGroupEntity {
 	this := SslVpnUserGroupEntity{}
 	return &this
+}
+
+// GetFeatureDescription returns the FeatureDescription field value if set, zero value otherwise.
+func (o *SslVpnUserGroupEntity) GetFeatureDescription() []FeatureInfoVO {
+	if o == nil || IsNil(o.FeatureDescription) {
+		var ret []FeatureInfoVO
+		return ret
+	}
+	return o.FeatureDescription
+}
+
+// GetFeatureDescriptionOk returns a tuple with the FeatureDescription field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SslVpnUserGroupEntity) GetFeatureDescriptionOk() ([]FeatureInfoVO, bool) {
+	if o == nil || IsNil(o.FeatureDescription) {
+		return nil, false
+	}
+	return o.FeatureDescription, true
+}
+
+// HasFeatureDescription returns a boolean if a field has been set.
+func (o *SslVpnUserGroupEntity) HasFeatureDescription() bool {
+	if o != nil && !IsNil(o.FeatureDescription) {
+		return true
+	}
+
+	return false
+}
+
+// SetFeatureDescription gets a reference to the given []FeatureInfoVO and assigns it to the FeatureDescription field.
+func (o *SslVpnUserGroupEntity) SetFeatureDescription(v []FeatureInfoVO) {
+	o.FeatureDescription = v
 }
 
 // GetId returns the Id field value if set, zero value otherwise.
@@ -87,38 +119,6 @@ func (o *SslVpnUserGroupEntity) HasId() bool {
 // SetId gets a reference to the given string and assigns it to the Id field.
 func (o *SslVpnUserGroupEntity) SetId(v string) {
 	o.Id = &v
-}
-
-// GetLdapAttribute returns the LdapAttribute field value if set, zero value otherwise.
-func (o *SslVpnUserGroupEntity) GetLdapAttribute() string {
-	if o == nil || IsNil(o.LdapAttribute) {
-		var ret string
-		return ret
-	}
-	return *o.LdapAttribute
-}
-
-// GetLdapAttributeOk returns a tuple with the LdapAttribute field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *SslVpnUserGroupEntity) GetLdapAttributeOk() (*string, bool) {
-	if o == nil || IsNil(o.LdapAttribute) {
-		return nil, false
-	}
-	return o.LdapAttribute, true
-}
-
-// HasLdapAttribute returns a boolean if a field has been set.
-func (o *SslVpnUserGroupEntity) HasLdapAttribute() bool {
-	if o != nil && !IsNil(o.LdapAttribute) {
-		return true
-	}
-
-	return false
-}
-
-// SetLdapAttribute gets a reference to the given string and assigns it to the LdapAttribute field.
-func (o *SslVpnUserGroupEntity) SetLdapAttribute(v string) {
-	o.LdapAttribute = &v
 }
 
 // GetName returns the Name field value
@@ -283,11 +283,11 @@ func (o SslVpnUserGroupEntity) MarshalJSON() ([]byte, error) {
 
 func (o SslVpnUserGroupEntity) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.FeatureDescription) {
+		toSerialize["featureDescription"] = o.FeatureDescription
+	}
 	if !IsNil(o.Id) {
 		toSerialize["id"] = o.Id
-	}
-	if !IsNil(o.LdapAttribute) {
-		toSerialize["ldapAttribute"] = o.LdapAttribute
 	}
 	toSerialize["name"] = o.Name
 	if !IsNil(o.RadiusAttribute) {

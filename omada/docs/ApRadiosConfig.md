@@ -4,11 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**RadioSetting2g** | Pointer to [**ApRadioSetting**](ApRadioSetting.md) |  | [optional] 
-**RadioSetting5g** | Pointer to [**ApRadioSetting**](ApRadioSetting.md) |  | [optional] 
-**RadioSetting5g1** | Pointer to [**ApRadioSetting**](ApRadioSetting.md) |  | [optional] 
-**RadioSetting5g2** | Pointer to [**ApRadioSetting**](ApRadioSetting.md) |  | [optional] 
-**RadioSetting6g** | Pointer to [**ApRadioSetting**](ApRadioSetting.md) |  | [optional] 
+**RadioSetting2g** | Pointer to [**ApRadioSetting**](ApRadioSetting.md) | Radio setting 2g | [optional] 
+**RadioSetting5g** | Pointer to [**ApRadioSetting**](ApRadioSetting.md) | Radio setting 5g | [optional] 
+**RadioSetting5g1** | Pointer to [**ApRadioSetting**](ApRadioSetting.md) | Radio setting 5g1 | [optional] 
+**RadioSetting5g2** | Pointer to [**ApRadioSetting**](ApRadioSetting.md) | Radio setting 5g2 | [optional] 
+**RadioSetting6g** | Pointer to [**ApRadioSetting**](ApRadioSetting.md) | Radio setting 6g | [optional] 
 
 ## Methods
 

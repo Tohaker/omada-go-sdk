@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **MainTesting** | Pointer to **bool** | Whether the main AP is currently measuring speed. | [optional] 
 **SourceAP** | Pointer to **string** | The MAC address of the AP that initiates the speed measurement when the current device is measuring. | [optional] 
-**SpeedTestResult** | Pointer to [**map[string]ApSpeedTestResultOpenApiVO**](ApSpeedTestResultOpenApiVO.md) | Speed measurement results of uplink and downlink devices. | [optional] 
+**SpeedTestResult** | Pointer to [**map[string]ApSpeedTestResultOpenApiVO**](ApSpeedTestResultOpenApiVO.md) | Speed measurement results of the uplink and downlink devices. The map key is the device MAC address, and the map value is the speed test result of that device. | [optional] 
 **TargetAP** | Pointer to **string** | The MAC address of the AP whose speed is being measured when the current device is measuring. | [optional] 
 
 ## Methods

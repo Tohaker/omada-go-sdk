@@ -21,7 +21,7 @@ var _ MappedNullable = &LocateOswPortsOpenApiVO{}
 
 // LocateOswPortsOpenApiVO struct for LocateOswPortsOpenApiVO
 type LocateOswPortsOpenApiVO struct {
-	// Whether locate function is enabled
+	// Whether locate function is enabled. true: The locate function is enabled; false: The locate function is disabled. Required.
 	LocateEnable bool `json:"locateEnable"`
 	// List of Switch MAC and ports.
 	PortListVOs []OswNormalPortListVO `json:"portListVOs,omitempty"`

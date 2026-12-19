@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**BandCtrl** | Pointer to [**BandCtrlVO**](BandCtrlVO.md) |  | [optional] 
+**BandCtrl** | Pointer to [**BandCtrlVO**](BandCtrlVO.md) | BandCtrl | [optional] 
 **BandWidthCtrlType** | **int32** | BandWidthCtrlType should be a value as follows: 0: off, 1: rate limit, 2: storming control | 
-**DhcpL2RelaySettings** | Pointer to [**DhcpL2RelayVO**](DhcpL2RelayVO.md) |  | [optional] 
-**Dot1pPriority** | Pointer to **int32** | 802.1p Priority | [optional] 
+**DhcpL2RelaySettings** | Pointer to [**DhcpL2RelayVO**](DhcpL2RelayVO.md) | DHCPL2RelaySettings | [optional] 
+**Dot1pPriority** | Pointer to **int32** | 802.1p Priority should be within the range of 0-7 | [optional] 
 **Dot1x** | **int32** | Dot1x should be a value as follows: 0: force unauthorized, 1: force authorized, 2:auto | 
 **EeeEnable** | Pointer to **bool** | EEE enable status | [optional] 
 **EsEnable** | Pointer to **bool** | ES enable status | [optional] 
@@ -16,6 +16,8 @@ Name | Type | Description | Notes
 **FastLeaveEnable** | Pointer to **bool** | IGMP Snooping fast leave enable status | [optional] 
 **FlowControlEnable** | Pointer to **bool** | FlowControl enable status | [optional] 
 **IgmpFastLeaveEnable** | Pointer to **bool** | Indicates whether igmp fast leave is enabled | [optional] 
+**IsLldpAuthPreCheck** | Pointer to **bool** | Indicates whether LLDP authentication pre-check is enabled | [optional] 
+**IsMacLearningPreCheck** | Pointer to **bool** | Indicates whether MAC learning pre-check is enabled | [optional] 
 **LldpMedEnable** | **bool** | LLDP-MED enable status | 
 **LoopbackDetectEnable** | **bool** | LoopbackDetect enable status | 
 **LoopbackDetectVlanBasedEnable** | Pointer to **bool** | LoopbackDetectVLANBased enable status | [optional] 
@@ -26,17 +28,19 @@ Name | Type | Description | Notes
 **NetworkTagsSetting** | Pointer to **int32** | network Tags configuration mode should be a value as follows: 0:allow all, 1:block all, 2:custom | [optional] 
 **Poe** | **int32** | PoE should be a value as follows: 0: off, 1: on, 2: \&quot;do not modify\&quot; | 
 **PortIsolationEnable** | **bool** | Port-isolation enable status | 
+**PortSecurityLldpSetting** | Pointer to [**PortSecurityLldpVO**](PortSecurityLldpVO.md) | Port security based on LLDP | [optional] 
+**PortSecurityMacLearningSetting** | Pointer to [**PortSecurityLearnModeVO**](PortSecurityLearnModeVO.md) | Port security based on learn mode | [optional] 
 **SpanningTreeEnable** | **bool** | SpanningTree enable status | 
-**SpanningTreeSetting** | Pointer to [**SpanningTreeSettingVO**](SpanningTreeSettingVO.md) |  | [optional] 
-**StormCtrl** | Pointer to [**StormCtrlVO**](StormCtrlVO.md) |  | [optional] 
-**TagBridgeVlanMap** | Pointer to **map[string][]int32** | Tag Network Bridge Vlan Map | [optional] 
+**SpanningTreeSetting** | Pointer to [**SpanningTreeSettingVO**](SpanningTreeSettingVO.md) | SpanningTree Settings | [optional] 
+**StormCtrl** | Pointer to [**StormCtrlVO**](StormCtrlVO.md) | StormCtrl | [optional] 
+**TagBridgeVlanMap** | Pointer to **map[string][]int32** | Tagged VLANs configured on each bridge VLAN. The map key is the bridge VLAN ID, and the map value is the set of tagged VLAN IDs. | [optional] 
 **TagNetworkIds** | Pointer to **[]string** | Tag Network IDs | [optional] 
-**TrustMode** | Pointer to **int32** | Trust mode | [optional] 
-**UntagBridgeVlanMap** | Pointer to **map[string][]int32** | Untag Network Bridge Vlan Map | [optional] 
+**TrustMode** | Pointer to **int32** | Trust mode should be within the range of 0-2, 0: Untrusted, 1: Trust 802.1p, 2: Trust DSCP | [optional] 
+**UntagBridgeVlanMap** | Pointer to **map[string][]int32** | Untagged VLANs configured on each bridge VLAN. The map key is the bridge VLAN ID, and the map value is the set of untagged VLAN IDs. | [optional] 
 **UntagNetworkIds** | Pointer to **[]string** | Untag Network IDs | [optional] 
 **VlanConfigEnable** | Pointer to **bool** | Vlan configuration enable status | [optional] 
 **VoiceBridgeVlan** | Pointer to **int32** | Voice Network Bridge Vlan | [optional] 
-**VoiceDscp** | Pointer to **int32** | Voice DSCP | [optional] 
+**VoiceDscp** | Pointer to **int32** | Voice DSCP, value of voice DSCP is from 0 to 63. | [optional] 
 **VoiceDscpEnable** | Pointer to **bool** | Indicates whether voice DSCP is enabled | [optional] 
 **VoiceNetworkEnable** | Pointer to **bool** | Indicates whether voice network is enabled | [optional] 
 **VoiceNetworkId** | Pointer to **string** | Voice Network ID | [optional] 
@@ -350,6 +354,56 @@ SetIgmpFastLeaveEnable sets IgmpFastLeaveEnable field to given value.
 
 HasIgmpFastLeaveEnable returns a boolean if a field has been set.
 
+### GetIsLldpAuthPreCheck
+
+`func (o *LanProfileSettingOpenApiVO) GetIsLldpAuthPreCheck() bool`
+
+GetIsLldpAuthPreCheck returns the IsLldpAuthPreCheck field if non-nil, zero value otherwise.
+
+### GetIsLldpAuthPreCheckOk
+
+`func (o *LanProfileSettingOpenApiVO) GetIsLldpAuthPreCheckOk() (*bool, bool)`
+
+GetIsLldpAuthPreCheckOk returns a tuple with the IsLldpAuthPreCheck field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIsLldpAuthPreCheck
+
+`func (o *LanProfileSettingOpenApiVO) SetIsLldpAuthPreCheck(v bool)`
+
+SetIsLldpAuthPreCheck sets IsLldpAuthPreCheck field to given value.
+
+### HasIsLldpAuthPreCheck
+
+`func (o *LanProfileSettingOpenApiVO) HasIsLldpAuthPreCheck() bool`
+
+HasIsLldpAuthPreCheck returns a boolean if a field has been set.
+
+### GetIsMacLearningPreCheck
+
+`func (o *LanProfileSettingOpenApiVO) GetIsMacLearningPreCheck() bool`
+
+GetIsMacLearningPreCheck returns the IsMacLearningPreCheck field if non-nil, zero value otherwise.
+
+### GetIsMacLearningPreCheckOk
+
+`func (o *LanProfileSettingOpenApiVO) GetIsMacLearningPreCheckOk() (*bool, bool)`
+
+GetIsMacLearningPreCheckOk returns a tuple with the IsMacLearningPreCheck field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIsMacLearningPreCheck
+
+`func (o *LanProfileSettingOpenApiVO) SetIsMacLearningPreCheck(v bool)`
+
+SetIsMacLearningPreCheck sets IsMacLearningPreCheck field to given value.
+
+### HasIsMacLearningPreCheck
+
+`func (o *LanProfileSettingOpenApiVO) HasIsMacLearningPreCheck() bool`
+
+HasIsMacLearningPreCheck returns a boolean if a field has been set.
+
 ### GetLldpMedEnable
 
 `func (o *LanProfileSettingOpenApiVO) GetLldpMedEnable() bool`
@@ -574,6 +628,56 @@ and a boolean to check if the value has been set.
 
 SetPortIsolationEnable sets PortIsolationEnable field to given value.
 
+
+### GetPortSecurityLldpSetting
+
+`func (o *LanProfileSettingOpenApiVO) GetPortSecurityLldpSetting() PortSecurityLldpVO`
+
+GetPortSecurityLldpSetting returns the PortSecurityLldpSetting field if non-nil, zero value otherwise.
+
+### GetPortSecurityLldpSettingOk
+
+`func (o *LanProfileSettingOpenApiVO) GetPortSecurityLldpSettingOk() (*PortSecurityLldpVO, bool)`
+
+GetPortSecurityLldpSettingOk returns a tuple with the PortSecurityLldpSetting field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPortSecurityLldpSetting
+
+`func (o *LanProfileSettingOpenApiVO) SetPortSecurityLldpSetting(v PortSecurityLldpVO)`
+
+SetPortSecurityLldpSetting sets PortSecurityLldpSetting field to given value.
+
+### HasPortSecurityLldpSetting
+
+`func (o *LanProfileSettingOpenApiVO) HasPortSecurityLldpSetting() bool`
+
+HasPortSecurityLldpSetting returns a boolean if a field has been set.
+
+### GetPortSecurityMacLearningSetting
+
+`func (o *LanProfileSettingOpenApiVO) GetPortSecurityMacLearningSetting() PortSecurityLearnModeVO`
+
+GetPortSecurityMacLearningSetting returns the PortSecurityMacLearningSetting field if non-nil, zero value otherwise.
+
+### GetPortSecurityMacLearningSettingOk
+
+`func (o *LanProfileSettingOpenApiVO) GetPortSecurityMacLearningSettingOk() (*PortSecurityLearnModeVO, bool)`
+
+GetPortSecurityMacLearningSettingOk returns a tuple with the PortSecurityMacLearningSetting field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPortSecurityMacLearningSetting
+
+`func (o *LanProfileSettingOpenApiVO) SetPortSecurityMacLearningSetting(v PortSecurityLearnModeVO)`
+
+SetPortSecurityMacLearningSetting sets PortSecurityMacLearningSetting field to given value.
+
+### HasPortSecurityMacLearningSetting
+
+`func (o *LanProfileSettingOpenApiVO) HasPortSecurityMacLearningSetting() bool`
+
+HasPortSecurityMacLearningSetting returns a boolean if a field has been set.
 
 ### GetSpanningTreeEnable
 

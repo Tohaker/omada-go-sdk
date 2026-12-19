@@ -17,13 +17,13 @@ import (
 // checks if the SsidWlanScheduleOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SsidWlanScheduleOpenApiVO{}
 
-// SsidWlanScheduleOpenApiVO SSID WLAN schedule config.
+// SsidWlanScheduleOpenApiVO struct for SsidWlanScheduleOpenApiVO
 type SsidWlanScheduleOpenApiVO struct {
-	// 0 means radio off, indicating the Wi-Fi function is off during the selected period; 1 means radio on, indicating the Wi-Fi function is on during the selected period.
+	// Action should be a value as follows: 0: Turn off Wi-Fi during the selected period; 1: Turn on Wi-Fi during the selected period.
 	Action *int32 `json:"action,omitempty"`
 	// This field represents Time Range Profile ID. Time Range Profile can be created using Create time range profile interface, and Time Range Profile ID can be obtained from Get time range profile list interface.
 	ScheduleId *string `json:"scheduleId,omitempty"`
-	// SSID WLAN schedule global config status. True: enable, false: disable.
+	// SSID WLAN schedule global config status. true: enabled; false: disabled.
 	WlanScheduleEnable *bool `json:"wlanScheduleEnable,omitempty"`
 }
 

@@ -27,6 +27,8 @@ type OsgVpnIpSecOpenApiVO struct {
 	EspAuthentication *string `json:"espAuthentication,omitempty"`
 	// ESP Encryption Algorithm.
 	EspEncryption *string `json:"espEncryption,omitempty"`
+	// ID of portId,unified primary ID
+	Id *string `json:"id,omitempty"`
 	// IP address of the local peer.
 	LocalPeerIp *string `json:"localPeerIp,omitempty"`
 	// Local network segment of SA cover.
@@ -41,7 +43,7 @@ type OsgVpnIpSecOpenApiVO struct {
 	RemoteSa *string `json:"remoteSa,omitempty"`
 	// Security Parameter Index of SA.
 	Spi *int64 `json:"spi,omitempty"`
-	// VPN Item Id.
+	// VPN Item Id. This field will be removed in a future release; use id instead.
 	VpnId *int32 `json:"vpnId,omitempty"`
 }
 
@@ -188,6 +190,38 @@ func (o *OsgVpnIpSecOpenApiVO) HasEspEncryption() bool {
 // SetEspEncryption gets a reference to the given string and assigns it to the EspEncryption field.
 func (o *OsgVpnIpSecOpenApiVO) SetEspEncryption(v string) {
 	o.EspEncryption = &v
+}
+
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *OsgVpnIpSecOpenApiVO) GetId() string {
+	if o == nil || IsNil(o.Id) {
+		var ret string
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OsgVpnIpSecOpenApiVO) GetIdOk() (*string, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *OsgVpnIpSecOpenApiVO) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given string and assigns it to the Id field.
+func (o *OsgVpnIpSecOpenApiVO) SetId(v string) {
+	o.Id = &v
 }
 
 // GetLocalPeerIp returns the LocalPeerIp field value if set, zero value otherwise.
@@ -467,6 +501,9 @@ func (o OsgVpnIpSecOpenApiVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.EspEncryption) {
 		toSerialize["espEncryption"] = o.EspEncryption
+	}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
 	}
 	if !IsNil(o.LocalPeerIp) {
 		toSerialize["localPeerIp"] = o.LocalPeerIp

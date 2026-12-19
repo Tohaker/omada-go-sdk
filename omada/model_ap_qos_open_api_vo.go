@@ -17,7 +17,7 @@ import (
 // checks if the ApQosOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ApQosOpenApiVO{}
 
-// ApQosOpenApiVO Qos setting of 6 GHz.
+// ApQosOpenApiVO struct for ApQosOpenApiVO
 type ApQosOpenApiVO struct {
 	// Unscheduled Automatic Power Save Delivery enabled or not.
 	DeliveryEnable *bool `json:"deliveryEnable,omitempty"`

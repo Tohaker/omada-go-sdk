@@ -17,13 +17,15 @@ import (
 // checks if the VlanNetworkAffectingSwitchDetailVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &VlanNetworkAffectingSwitchDetailVO{}
 
-// VlanNetworkAffectingSwitchDetailVO Switch Info, only valid when type is switch and es is false and stackId is empty.
+// VlanNetworkAffectingSwitchDetailVO struct for VlanNetworkAffectingSwitchDetailVO
 type VlanNetworkAffectingSwitchDetailVO struct {
+	// The ports info that are affected by the network.
 	AffectedPorts *OswPortAndLagNetworkVO `json:"affectedPorts,omitempty"`
 	// Switch downlink clients.
 	Clients []OswClientVO `json:"clients,omitempty"`
 	// Whether the device supports reporting port layout information.
 	SupportLayout *bool `json:"supportLayout,omitempty"`
+	// Switch detail
 	SwitchDetail *OswDetailVO `json:"switchDetail,omitempty"`
 }
 

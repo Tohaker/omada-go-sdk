@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **AccountAuth** | Pointer to **bool** | Account auth of the VPN, only for server OpenVPN. | [optional] 
 **AuthMode** | Pointer to **int32** | Authentication mode should be a value as follows: 0: Local; 1: LDAP. | [optional] 
 **ClientPassword** | Pointer to **string** | Client password of the VPN. | [optional] 
-**ClientUserName** | Pointer to **string** | Client username of the VPN. | [optional] 
+**ClientUsername** | Pointer to **string** | Client username of the VPN. | [optional] 
 **ClientVpnType1** | **int32** | Client to Site VPN : 0:VPN Server 1:VPN Client. | 
 **ClientVpnType2** | **int32** | Client Vpn type should be a value as follows: 0: L2TP; 1: PPTP; 2: IPSec; 3: OpenVPN. | 
 **CustomNetwork** | Pointer to [**[]IPSubnetsVO**](IPSubnetsVO.md) | Custom networks of the VPN, only for Manual IPSec type. | [optional] 
@@ -26,12 +26,13 @@ Name | Type | Description | Notes
 **ExistServerOpenVpnGoogleLdap** | Pointer to **bool** | Whether Auth Mode is Google LDAP. | [optional] 
 **ExistTunnelMode** | Pointer to **bool** | OpenVPN tunnel mode is Full. | [optional] 
 **Id** | Pointer to **string** | ID of the VPN. | [optional] 
-**IpPool** | [**IPSubnetsVO**](IPSubnetsVO.md) |  | 
+**IpPool** | [**IPSubnetsVO**](IPSubnetsVO.md) | IP pool of the VPN. | 
 **IpPoolEnd** | Pointer to **string** | The end IP of the IP pool. | [optional] 
 **IpPoolStart** | Pointer to **string** | The start IP of the IP pool. | [optional] 
 **IpPoolType** | Pointer to **int32** | IP pool type should be a value as follows: 0: Ip Address/Mask; 1: Ip Address Range. | [optional] 
 **LdapProfile** | Pointer to **string** | Ldap Profile. | [optional] 
 **Name** | **string** | Name should contain 1 to 63 characters. | 
+**NegotiationMode** | Pointer to **int32** | Negotiation mode should be a value as follows: 0: Initiator; 1: Aggressive Mode. | [optional] 
 **NetworkList** | Pointer to **[]string** | Network list of the VPN, only for Manual IPSec type. Network can be created using &#39;Create LAN network&#39; interface, and network ID can be obtained from &#39;Get LAN network list&#39; interface. | [optional] 
 **NetworkType** | Pointer to **int32** | Network type should be a value as follows: 0: network list; 1: custom networks. | [optional] 
 **OpenVpnMode** | Pointer to **int32** | OpenVPN mode should be a value as follows: 0: certification; 1: certification+account. | [optional] 
@@ -47,7 +48,7 @@ Name | Type | Description | Notes
 **ServiceType** | Pointer to **int32** | Service type of the VPN. | [optional] 
 **SiteVpnType** | Pointer to **int32** | Site VPN type of the VPN. | [optional] 
 **Status** | Pointer to **bool** | Status of the VPN. | [optional] 
-**VpnConfiguration** | Pointer to [**VpnCertificateOpenApiVO**](VpnCertificateOpenApiVO.md) |  | [optional] 
+**VpnConfiguration** | Pointer to [**VpnCertificateOpenApiVO**](VpnCertificateOpenApiVO.md) | VPN configuration of the VPN. | [optional] 
 **Wans** | Pointer to **[]string** | WAN list of the VPN. WAN port ID can be obtained from &#39;Get internet basic info&#39; interface. | [optional] 
 **WorkingMode** | Pointer to **int32** | Working Mode should be a value as follow: 0:NAT 1:Routing. | [optional] 
 
@@ -145,30 +146,30 @@ SetClientPassword sets ClientPassword field to given value.
 
 HasClientPassword returns a boolean if a field has been set.
 
-### GetClientUserName
+### GetClientUsername
 
-`func (o *VPN) GetClientUserName() string`
+`func (o *VPN) GetClientUsername() string`
 
-GetClientUserName returns the ClientUserName field if non-nil, zero value otherwise.
+GetClientUsername returns the ClientUsername field if non-nil, zero value otherwise.
 
-### GetClientUserNameOk
+### GetClientUsernameOk
 
-`func (o *VPN) GetClientUserNameOk() (*string, bool)`
+`func (o *VPN) GetClientUsernameOk() (*string, bool)`
 
-GetClientUserNameOk returns a tuple with the ClientUserName field if it's non-nil, zero value otherwise
+GetClientUsernameOk returns a tuple with the ClientUsername field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetClientUserName
+### SetClientUsername
 
-`func (o *VPN) SetClientUserName(v string)`
+`func (o *VPN) SetClientUsername(v string)`
 
-SetClientUserName sets ClientUserName field to given value.
+SetClientUsername sets ClientUsername field to given value.
 
-### HasClientUserName
+### HasClientUsername
 
-`func (o *VPN) HasClientUserName() bool`
+`func (o *VPN) HasClientUsername() bool`
 
-HasClientUserName returns a boolean if a field has been set.
+HasClientUsername returns a boolean if a field has been set.
 
 ### GetClientVpnType1
 
@@ -749,6 +750,31 @@ and a boolean to check if the value has been set.
 
 SetName sets Name field to given value.
 
+
+### GetNegotiationMode
+
+`func (o *VPN) GetNegotiationMode() int32`
+
+GetNegotiationMode returns the NegotiationMode field if non-nil, zero value otherwise.
+
+### GetNegotiationModeOk
+
+`func (o *VPN) GetNegotiationModeOk() (*int32, bool)`
+
+GetNegotiationModeOk returns a tuple with the NegotiationMode field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetNegotiationMode
+
+`func (o *VPN) SetNegotiationMode(v int32)`
+
+SetNegotiationMode sets NegotiationMode field to given value.
+
+### HasNegotiationMode
+
+`func (o *VPN) HasNegotiationMode() bool`
+
+HasNegotiationMode returns a boolean if a field has been set.
 
 ### GetNetworkList
 

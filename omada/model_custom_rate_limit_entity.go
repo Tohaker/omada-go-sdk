@@ -17,17 +17,17 @@ import (
 // checks if the CustomRateLimitEntity type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &CustomRateLimitEntity{}
 
-// CustomRateLimitEntity Custom configuration rate limit.
+// CustomRateLimitEntity struct for CustomRateLimitEntity
 type CustomRateLimitEntity struct {
 	// Down limit enable
 	DownEnable *bool `json:"downEnable,omitempty"`
-	// Down limit should be within the range of 1–1024.
+	// Down limit should be within the range of 1-10485760 when downUnit is Kbps, or 1-10240 when downUnit is Mbps.
 	DownLimit *int32 `json:"downLimit,omitempty"`
 	// Down limit unit should be a value as follows: 1: Kbps; 2: Mbps
 	DownUnit *int32 `json:"downUnit,omitempty"`
 	// Up limit enable
 	UpEnable *bool `json:"upEnable,omitempty"`
-	// Up limit should be within the range of 1–1024.
+	// Up limit should be within the range of 1-10485760 when upUnit is Kbps, or 1-10240 when upUnit is Mbps.
 	UpLimit *int32 `json:"upLimit,omitempty"`
 	// Up limit unit should be a value as follows: 1: Kbps; 2: Mbps
 	UpUnit *int32 `json:"upUnit,omitempty"`

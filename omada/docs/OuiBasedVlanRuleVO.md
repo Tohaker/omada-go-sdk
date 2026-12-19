@@ -4,18 +4,18 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**DeviceList** | Pointer to [**[]DeviceOuiModeVO**](DeviceOuiModeVO.md) |  | [optional] 
-**Enable** | **bool** |  | 
-**ExcludeDeviceList** | Pointer to [**[]OuiBasedVlanDeviceInfoVO**](OuiBasedVlanDeviceInfoVO.md) |  | [optional] 
-**Id** | Pointer to **string** |  | [optional] 
-**Mode** | Pointer to **int32** |  | [optional] 
-**Name** | **string** |  | 
-**Resource** | Pointer to **int32** |  | [optional] 
-**RuleCombine** | [**[]VlanOuiModeVO**](VlanOuiModeVO.md) |  | 
-**RuleInterface** | Pointer to **[]int32** |  | [optional] 
-**SsidIdList** | Pointer to **[]string** |  | [optional] 
-**SsidList** | Pointer to [**[]SsidOuiModeVO**](SsidOuiModeVO.md) |  | [optional] 
-**Type** | **int32** |  | 
+**DeviceList** | Pointer to [**[]DeviceOuiModeVO**](DeviceOuiModeVO.md) | The devices configured for the rule. | [optional] 
+**Enable** | **bool** | Whether the rule is enabled. When true, the related fields are validated and the configuration is delivered to the devices. | 
+**ExcludeDeviceList** | Pointer to [**[]OuiBasedVlanDeviceInfoVO**](OuiBasedVlanDeviceInfoVO.md) | The devices on which the rule does not take effect. | [optional] 
+**Id** | Pointer to **string** | The ID of the OUI-based VLAN rule. | [optional] 
+**Mode** | Pointer to **int32** | The mode of the rule. It should be a value as follows: 0: All device port; 1: Custom device port | [optional] 
+**Name** | **string** | The name of the rule. It should contain 1 to 128 characters. | 
+**Resource** | Pointer to **int32** | The source of the rule. It should be a value as follows: 0: new created; 1: from template; 2: override | [optional] 
+**RuleCombine** | [**[]VlanOuiModeVO**](VlanOuiModeVO.md) | The VLAN-OUI-priority combinations of the rule. It should contain 1 to 256 entries. | 
+**RuleInterface** | Pointer to **[]int32** | The interface types selected for the rule. Each item should be a value as follows: 0: LAN; 1: WLAN | [optional] 
+**SsidIdList** | Pointer to **[]string** | The list of SSID IDs used when creating or modifying the rule. | [optional] 
+**SsidList** | Pointer to [**[]SsidOuiModeVO**](SsidOuiModeVO.md) | The SSIDs selected for the rule. | [optional] 
+**Type** | **int32** | The device type of the rule. It should be a value as follows: 2: switch; 3: ap | 
 
 ## Methods
 

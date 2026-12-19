@@ -13,16 +13,16 @@ Name | Type | Description | Notes
 **CardStatus** | Pointer to **int32** | cardStatus: 0:no_sim, 1:unknown, 2:pin_lock, 3:pin_verified, 4:ready, 5:puk_lock, 6:blocked | [optional] 
 **DataRoaming** | **bool** | First SIM card&#39;s data roaming | 
 **DataRoaming2** | Pointer to **bool** | Second SIM card&#39;s data roaming | [optional] 
-**DialupSetting** | [**DialupSettingOpenApiVO**](DialupSettingOpenApiVO.md) |  | 
-**DialupSetting2** | Pointer to [**DialupSettingOpenApiVO**](DialupSettingOpenApiVO.md) |  | [optional] 
+**DialupSetting** | [**DialupSettingOpenApiVO**](DialupSettingOpenApiVO.md) | First SIM card&#39;s dial-up setting | 
+**DialupSetting2** | Pointer to [**DialupSettingOpenApiVO**](DialupSettingOpenApiVO.md) | Second SIM card&#39;s dial-up setting | [optional] 
 **FailoverTimeout** | Pointer to **int32** | First SIM card&#39;s failoverTimeout. Set the dial-up timeout (100 to 3552 seconds). If the connection is not successfully established within the specified time, the gateway will use the other SIM card to connect to the internet. | [optional] 
 **FailoverTimeout2** | Pointer to **int32** | Second SIM card&#39;s failoverTimeout. Set the dial-up timeout (100 to 3552 seconds). If the connection is not successfully established within the specified time, the gateway will use the other SIM card to connect to the internet. | [optional] 
 **MobileData** | **bool** | mobile data | 
 **NetworkMode** | **int32** | First SIM card&#39;s networkMode: 1:3G Only, 2:4G Only, 3:4G Preferred, 4: 5G-NSA/4G, 5: 5G-SA, 6: 5G/4G/3G | 
 **NetworkMode2** | Pointer to **int32** | Second SIM card&#39;s networkMode: 1:3G Only, 2:4G Only, 3:4G Preferred4: 5G-NSA/4G, 5: 5G-SA, 6: 5G/4G/3G | [optional] 
 **PortDescription** | Pointer to **string** | Port description | [optional] 
+**PortId** | **string** | Port UUID | 
 **PortName** | Pointer to **string** | Port name | [optional] 
-**PortUuId** | **string** | Port UUID | 
 **SimCardUsed** | Pointer to **int32** | The SIM card being used | [optional] 
 **SimPriority** | Pointer to **int32** | Which SIM card is used first. | [optional] 
 **Status** | Pointer to **int32** | 0: unknown, 1: disconnected, 2:disconnecting, 3:connected, 4:connecting | [optional] 
@@ -32,7 +32,7 @@ Name | Type | Description | Notes
 
 ### NewLteWanPortSettingOpenApiVO
 
-`func NewLteWanPortSettingOpenApiVO(dataRoaming bool, dialupSetting DialupSettingOpenApiVO, mobileData bool, networkMode int32, portUuId string, ) *LteWanPortSettingOpenApiVO`
+`func NewLteWanPortSettingOpenApiVO(dataRoaming bool, dialupSetting DialupSettingOpenApiVO, mobileData bool, networkMode int32, portId string, ) *LteWanPortSettingOpenApiVO`
 
 NewLteWanPortSettingOpenApiVO instantiates a new LteWanPortSettingOpenApiVO object
 This constructor will assign default values to properties that have it defined,
@@ -452,6 +452,26 @@ SetPortDescription sets PortDescription field to given value.
 
 HasPortDescription returns a boolean if a field has been set.
 
+### GetPortId
+
+`func (o *LteWanPortSettingOpenApiVO) GetPortId() string`
+
+GetPortId returns the PortId field if non-nil, zero value otherwise.
+
+### GetPortIdOk
+
+`func (o *LteWanPortSettingOpenApiVO) GetPortIdOk() (*string, bool)`
+
+GetPortIdOk returns a tuple with the PortId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPortId
+
+`func (o *LteWanPortSettingOpenApiVO) SetPortId(v string)`
+
+SetPortId sets PortId field to given value.
+
+
 ### GetPortName
 
 `func (o *LteWanPortSettingOpenApiVO) GetPortName() string`
@@ -476,26 +496,6 @@ SetPortName sets PortName field to given value.
 `func (o *LteWanPortSettingOpenApiVO) HasPortName() bool`
 
 HasPortName returns a boolean if a field has been set.
-
-### GetPortUuId
-
-`func (o *LteWanPortSettingOpenApiVO) GetPortUuId() string`
-
-GetPortUuId returns the PortUuId field if non-nil, zero value otherwise.
-
-### GetPortUuIdOk
-
-`func (o *LteWanPortSettingOpenApiVO) GetPortUuIdOk() (*string, bool)`
-
-GetPortUuIdOk returns a tuple with the PortUuId field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetPortUuId
-
-`func (o *LteWanPortSettingOpenApiVO) SetPortUuId(v string)`
-
-SetPortUuId sets PortUuId field to given value.
-
 
 ### GetSimCardUsed
 

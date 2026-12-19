@@ -5,9 +5,9 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Name** | Pointer to **string** | Name of the remote access tunnel. | [optional] 
-**OpenStatus** | Pointer to **bool** | The open and closed status of the remote access tunnel. | [optional] 
-**Status** | Pointer to **int32** | Status of the remote access tunnel. 0: Disconnected, 1: Connected, 2: Opening, -1: Heartbeat Missed, -2: Expired. | [optional] 
-**TunnelId** | Pointer to **int32** |  | [optional] 
+**OpenStatus** | Pointer to **bool** | The open and closed status of the remote access tunnel. true: The remote access tunnel is connected; false: The remote access tunnel is disconnected. | [optional] 
+**Status** | Pointer to **int32** | Status of the remote access tunnel. 0: Disconnected, 1: Connected, 2: Connecting, -1: Heartbeat Missed, -2: Expired. | [optional] 
+**TunnelId** | Pointer to **int32** | ID of the remote access tunnel. | [optional] 
 
 ## Methods
 

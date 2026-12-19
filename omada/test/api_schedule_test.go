@@ -22,6 +22,21 @@ func Test_omada_ScheduleAPIService(t *testing.T) {
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
 
+	t.Run("Test ScheduleAPIService AddPortScheduleByVersionHeader", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+
+		resp, httpRes, err := apiClient.ScheduleAPI.AddPortScheduleByVersionHeader(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test ScheduleAPIService CreatePoeSchedule", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -30,21 +45,6 @@ func Test_omada_ScheduleAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.ScheduleAPI.CreatePoeSchedule(context.Background(), omadacId, siteId).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test ScheduleAPIService CreatePortSchedule", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var omadacId string
-		var siteId string
-
-		resp, httpRes, err := apiClient.ScheduleAPI.CreatePortSchedule(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -114,15 +114,15 @@ func Test_omada_ScheduleAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ScheduleAPIService DeleteRebootSchedule1", func(t *testing.T) {
+	t.Run("Test ScheduleAPIService DeleteRebootSchedule", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
 		var siteId string
-		var id string
+		var rebootScheduleId string
 
-		resp, httpRes, err := apiClient.ScheduleAPI.DeleteRebootSchedule1(context.Background(), omadacId, siteId, id).Execute()
+		resp, httpRes, err := apiClient.ScheduleAPI.DeleteRebootSchedule(context.Background(), omadacId, siteId, rebootScheduleId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -136,9 +136,9 @@ func Test_omada_ScheduleAPIService(t *testing.T) {
 
 		var omadacId string
 		var siteId string
-		var id string
+		var upgradeScheduleId string
 
-		resp, httpRes, err := apiClient.ScheduleAPI.DeleteUpgradeSchedule(context.Background(), omadacId, siteId, id).Execute()
+		resp, httpRes, err := apiClient.ScheduleAPI.DeleteUpgradeSchedule(context.Background(), omadacId, siteId, upgradeScheduleId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -176,14 +176,14 @@ func Test_omada_ScheduleAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ScheduleAPIService GetPortScheduleList", func(t *testing.T) {
+	t.Run("Test ScheduleAPIService GetPortScheduleListV2ByVersionHeader", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
 		var siteId string
 
-		resp, httpRes, err := apiClient.ScheduleAPI.GetPortScheduleList(context.Background(), omadacId, siteId).Execute()
+		resp, httpRes, err := apiClient.ScheduleAPI.GetPortScheduleListV2ByVersionHeader(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -199,6 +199,22 @@ func Test_omada_ScheduleAPIService(t *testing.T) {
 		var siteId string
 
 		resp, httpRes, err := apiClient.ScheduleAPI.GetPortSchedulePorts(context.Background(), omadacId, siteId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ScheduleAPIService GetPortSchedulePortsV2", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var portScheduleType string
+
+		resp, httpRes, err := apiClient.ScheduleAPI.GetPortSchedulePortsV2(context.Background(), omadacId, siteId, portScheduleType).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -268,15 +284,32 @@ func Test_omada_ScheduleAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ScheduleAPIService ModifyRebootSchedule1", func(t *testing.T) {
+	t.Run("Test ScheduleAPIService ModifyPortScheduleV2", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
 		var siteId string
-		var id string
+		var portScheduleType string
+		var portScheduleId string
 
-		resp, httpRes, err := apiClient.ScheduleAPI.ModifyRebootSchedule1(context.Background(), omadacId, siteId, id).Execute()
+		resp, httpRes, err := apiClient.ScheduleAPI.ModifyPortScheduleV2(context.Background(), omadacId, siteId, portScheduleType, portScheduleId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ScheduleAPIService ModifyRebootSchedule", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var rebootScheduleId string
+
+		resp, httpRes, err := apiClient.ScheduleAPI.ModifyRebootSchedule(context.Background(), omadacId, siteId, rebootScheduleId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -290,9 +323,26 @@ func Test_omada_ScheduleAPIService(t *testing.T) {
 
 		var omadacId string
 		var siteId string
-		var id string
+		var upgradeScheduleId string
 
-		resp, httpRes, err := apiClient.ScheduleAPI.ModifyUpgradeSchedule(context.Background(), omadacId, siteId, id).Execute()
+		resp, httpRes, err := apiClient.ScheduleAPI.ModifyUpgradeSchedule(context.Background(), omadacId, siteId, upgradeScheduleId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ScheduleAPIService RemovePortSchedule", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var siteId string
+		var portScheduleType string
+		var portScheduleId string
+
+		resp, httpRes, err := apiClient.ScheduleAPI.RemovePortSchedule(context.Background(), omadacId, siteId, portScheduleType, portScheduleId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

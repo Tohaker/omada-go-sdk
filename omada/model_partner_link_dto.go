@@ -17,22 +17,37 @@ import (
 // checks if the PartnerLinkDTO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &PartnerLinkDTO{}
 
-// PartnerLinkDTO partner link info in mlo mesh link
+// PartnerLinkDTO Partner link information for an MLO mesh link.
 type PartnerLinkDTO struct {
+	// Channel used by the partner link.
 	Channel *int32 `json:"channel,omitempty"`
+	// Controller-calculated downlink rate for the partner radio in bps.
 	DownRate *int64 `json:"downRate,omitempty"`
+	// Radio ID used by the partner link.
 	RadioId *int32 `json:"radioId,omitempty"`
+	// Wireless signal strength for the partner link in dBm.
 	Rssi *int32 `json:"rssi,omitempty"`
+	// Wireless signal strength percentage for the partner link from 0 to 100.
 	RssiPercent *float32 `json:"rssiPercent,omitempty"`
+	// Wireless receive rate for the partner link, in Mbps.
 	Rx *int32 `json:"rx,omitempty"`
+	// Number of packets dropped on receive for the partner link.
 	RxDropPkts *int64 `json:"rxDropPkts,omitempty"`
+	// Number of packets with receive errors for the partner link.
 	RxErrPkts *int64 `json:"rxErrPkts,omitempty"`
+	// Wireless receive rate for the partner link.
 	RxRate *string `json:"rxRate,omitempty"`
+	// Signal-to-noise ratio (SNR) for the partner link.
 	Snr *int32 `json:"snr,omitempty"`
+	// Wireless transmit rate for the partner link, in Mbps.
 	Tx *int32 `json:"tx,omitempty"`
+	// Number of packets dropped on transmit for the partner link.
 	TxDropPkts *int64 `json:"txDropPkts,omitempty"`
+	// Number of packets with transmit errors for the partner link.
 	TxErrPkts *int64 `json:"txErrPkts,omitempty"`
+	// Wireless transmit rate for the partner link.
 	TxRate *string `json:"txRate,omitempty"`
+	// Controller-calculated uplink rate for the partner radio in bps.
 	UpRate *int64 `json:"upRate,omitempty"`
 }
 

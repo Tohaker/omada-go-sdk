@@ -25,11 +25,11 @@ type OspfInterfaceOpenApiVO struct {
 	AuthenticationType int32 `json:"authenticationType"`
 	// The link cost. OSPF uses this value in computing shortest paths. cost should be within the range of 1 to 65535.
 	Cost int32 `json:"cost"`
-	// The dead interval for the specified interface in seconds. This specifies how long a router will wait to see a neighbor router's Hello packets before declaring that the router is down. This parameter must be the same for all routers attached to a network. It should be within the range of 1-65535 seconds and the default is 40.
+	// The dead interval for the specified interface in seconds. This specifies how long a router will wait to see a neighbor router's Hello packets before declaring that the router is down. This parameter must be the same for all routers attached to a network. It should be within the range of 1-65535 seconds and the default is 40. Unit: second.
 	DeadInterval *int32 `json:"deadInterval,omitempty"`
 	// Device Name
 	DeviceName string `json:"deviceName"`
-	// The hello interval for the specified interface in seconds. This parameter must be the same for all routers attached to a network. It should be within the range of 1-65535 seconds and the default is 10 seconds.
+	// The hello interval for the specified interface in seconds. This parameter must be the same for all routers attached to a network. It should be within the range of 1-65535 seconds and the default is 10 seconds. Unit: second.
 	HelloInterval int32 `json:"helloInterval"`
 	// OSPF Interface ID
 	Id *string `json:"id,omitempty"`

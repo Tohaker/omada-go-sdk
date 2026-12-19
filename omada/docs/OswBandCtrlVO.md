@@ -5,12 +5,12 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **EgressEnable** | **bool** | Indicates whether egress is enabled | 
-**EgressLimit** | Pointer to **int32** | Egress Limit, when the user-configured value is much larger than the actual maximum value, the device will process it at the maximum value | [optional] 
+**EgressLimit** | Pointer to **int32** | Egress Limit, when the user-configured value is much larger than the actual maximum value, the device will process it at the maximum value. Required when egressEnable is true. | [optional] 
 **EgressUnit** | Pointer to **int32** | Egress Unit should be a value as follows: 1: Kbps; 2: Mbps | [optional] 
 **IngressEnable** | **bool** | Indicates whether egress is enabled | 
-**IngressLimit** | Pointer to **int32** | Ingress Limit, when the user-configured value is much larger than the actual maximum value, the device will process it at the maximum value | [optional] 
+**IngressLimit** | Pointer to **int32** | Ingress Limit, when the user-configured value is much larger than the actual maximum value, the device will process it at the maximum value. Required when ingressEnable is true. | [optional] 
 **IngressUnit** | Pointer to **int32** | Ingress Unit should be a value as follows: 1: Kbps; 2: Mbps | [optional] 
-**LimitRange** | Pointer to [**[]OswBandCtrlLimitRangeVO**](OswBandCtrlLimitRangeVO.md) | The limit range of the bandwidth control | [optional] 
+**LimitRange** | Pointer to [**[]BandCtrlLimitRangeVO**](BandCtrlLimitRangeVO.md) | The limit range of the bandwidth control | [optional] 
 **UnitSupport** | Pointer to **[]int32** | The supported units of the bandwidth control, 1: Kbps; 2: Mbps | [optional] 
 
 ## Methods
@@ -174,20 +174,20 @@ HasIngressUnit returns a boolean if a field has been set.
 
 ### GetLimitRange
 
-`func (o *OswBandCtrlVO) GetLimitRange() []OswBandCtrlLimitRangeVO`
+`func (o *OswBandCtrlVO) GetLimitRange() []BandCtrlLimitRangeVO`
 
 GetLimitRange returns the LimitRange field if non-nil, zero value otherwise.
 
 ### GetLimitRangeOk
 
-`func (o *OswBandCtrlVO) GetLimitRangeOk() (*[]OswBandCtrlLimitRangeVO, bool)`
+`func (o *OswBandCtrlVO) GetLimitRangeOk() (*[]BandCtrlLimitRangeVO, bool)`
 
 GetLimitRangeOk returns a tuple with the LimitRange field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetLimitRange
 
-`func (o *OswBandCtrlVO) SetLimitRange(v []OswBandCtrlLimitRangeVO)`
+`func (o *OswBandCtrlVO) SetLimitRange(v []BandCtrlLimitRangeVO)`
 
 SetLimitRange sets LimitRange field to given value.
 

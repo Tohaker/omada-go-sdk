@@ -1,74 +1,88 @@
 # VPNAPI
 
-All URIs are relative to *https://use1-omada-northbound.tplinkcloud.com*
+All URIs are relative to *http://localhost:8088*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**BatchDeleteVpn**](VPNAPI.md#batchdeletevpn) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/vpn | Batch delete VPN
 [**BatchDeleteVpnUser**](VPNAPI.md#batchdeletevpnuser) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/vpn/users | Batch delete VPN user
+[**BatchDeleteVpnUserV2**](VPNAPI.md#batchdeletevpnuserv2) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/vpn/users/batch-delete | Batch delete VPN user V2
+[**BatchDeleteVpnV2**](VPNAPI.md#batchdeletevpnv2) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/vpn/batch-delete | Batch delete VPN V2
 [**CheckUsedInVpns**](VPNAPI.md#checkusedinvpns) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/vpn/checkUsed | Check used function for multiple VPN items
 [**CheckUsedVpn**](VPNAPI.md#checkusedvpn) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/vpn/{vpnId}/checkUsed | Check used function for single VPN item
 [**CheckValueAvailable**](VPNAPI.md#checkvalueavailable) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/vpn/checkValue | Check whether vpn value is available
-[**CreateClientToSiteVpnClient**](VPNAPI.md#createclienttositevpnclient) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/vpn/client-to-site-vpn-clients | Create client-to-site VPN client
-[**CreateClientToSiteVpnServer**](VPNAPI.md#createclienttositevpnserver) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/vpn/client-to-site-vpn-servers | Create client-to-site VPN server
+[**CheckVpnUsed**](VPNAPI.md#checkvpnused) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/vpn/{vpnId}/check-used | Check used function for single VPN item
+[**CheckVpnValueAvailable**](VPNAPI.md#checkvpnvalueavailable) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/vpn/check-value | Check whether VPN value is available
+[**CheckVpnsUsed**](VPNAPI.md#checkvpnsused) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/vpn/check-used | Check used function for multiple VPN items
 [**CreateIpsecFailover**](VPNAPI.md#createipsecfailover) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/vpn/ipsec_failovers | Create IPsec failover
 [**CreateS2SAutoVpn**](VPNAPI.md#creates2sautovpn) | **Post** /openapi/v2/{omadacId}/sites/{siteId}/vpn/site-to-site-vpns/auto | Create site-to-site VPN by auto
+[**CreateS2SAutoVpnByVersionHeader**](VPNAPI.md#creates2sautovpnbyversionheader) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/vpn/site-to-site-vpns/auto | Create site-to-site VPN by auto V2
 [**CreateS2SManualVpn**](VPNAPI.md#creates2smanualvpn) | **Post** /openapi/v2/{omadacId}/sites/{siteId}/vpn/site-to-site-vpns | Create site-to-site VPN by manual
-[**CreateSiteToSiteVpn**](VPNAPI.md#createsitetositevpn) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/vpn/site-to-site-vpns | Create site-to-site VPN
+[**CreateS2SManualVpnByVersionHeader**](VPNAPI.md#creates2smanualvpnbyversionheader) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/vpn/site-to-site-vpns | Create site-to-site VPN by manual V2
 [**CreateVpnClient**](VPNAPI.md#createvpnclient) | **Post** /openapi/v2/{omadacId}/sites/{siteId}/vpn/client-to-site-vpn-clients | Create client-to-site VPN client V2
+[**CreateVpnClientByVersionHeader**](VPNAPI.md#createvpnclientbyversionheader) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/vpn/client-to-site-vpn-clients | Create client-to-site VPN client V2
 [**CreateVpnServer**](VPNAPI.md#createvpnserver) | **Post** /openapi/v2/{omadacId}/sites/{siteId}/vpn/client-to-site-vpn-servers | Create client-to-site VPN server V2
-[**CreateVpnUser**](VPNAPI.md#createvpnuser) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/vpn/users | Create VPN user
+[**CreateVpnServerByVersionHeader**](VPNAPI.md#createvpnserverbyversionheader) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/vpn/client-to-site-vpn-servers | Create client-to-site VPN server V2
 [**CreateVpnUserV2**](VPNAPI.md#createvpnuserv2) | **Post** /openapi/v2/{omadacId}/sites/{siteId}/vpn/users | Create VPN user V2
+[**CreateVpnUserV2ByVersionHeader**](VPNAPI.md#createvpnuserv2byversionheader) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/vpn/users | Create VPN user V2
 [**CreateVpnUserV3**](VPNAPI.md#createvpnuserv3) | **Post** /openapi/v3/{omadacId}/sites/{siteId}/vpn/users | Create VPN user V3
 [**DeleteClientToSiteVpnClient**](VPNAPI.md#deleteclienttositevpnclient) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/vpn/client-to-site-vpn-clients/{vpnId} | Delete client-to-site VPN client
 [**DeleteClientToSiteVpnServer**](VPNAPI.md#deleteclienttositevpnserver) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/vpn/client-to-site-vpn-servers/{vpnId} | Delete client-to-site VPN server
 [**DeleteIpsecFailover**](VPNAPI.md#deleteipsecfailover) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/vpn/ipsec_failovers/{failoverId} | Delete IPsec failover
 [**DeleteSiteToSiteVpn**](VPNAPI.md#deletesitetositevpn) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/vpn/site-to-site-vpns/{vpnId} | Delete site-to-site VPN
-[**DeleteVpn**](VPNAPI.md#deletevpn) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/vpn/{vpnId} | Delete VPN
 [**DeleteVpnUser**](VPNAPI.md#deletevpnuser) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/vpn/users/{userId} | Delete VPN user
 [**DeleteVpnV2**](VPNAPI.md#deletevpnv2) | **Delete** /openapi/v2/{omadacId}/sites/{siteId}/vpn/{vpnId} | Delete VPN V2
+[**DeleteVpnV2ByVersionHeader**](VPNAPI.md#deletevpnv2byversionheader) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/vpn/{vpnId} | Delete VPN V2
 [**DisconnectSslVpnTunnel**](VPNAPI.md#disconnectsslvpntunnel) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/vpn/stats/sslvpn/tunnel/{tunnelId}/disconnect | Disconnect SSL VPN tunnel
 [**DownloadVpnCertificate**](VPNAPI.md#downloadvpncertificate) | **Get** /openapi/v1/{omadacId}/files/sites/{siteId}/vpn/{vpnId}/certificate | Download Open VPN or SSL VPN certificate
+[**DownloadVpnCertificateV2**](VPNAPI.md#downloadvpncertificatev2) | **Get** /openapi/v1/{omadacId}/files/sites/{siteId}/vpn/{vpnId}/certificates | Download open VPN or SSL VPN certificate
 [**GetAllVpnList**](VPNAPI.md#getallvpnlist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/vpn | Get All VPN list
 [**GetBriefVpnUserByServerIdList**](VPNAPI.md#getbriefvpnuserbyserveridlist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/vpn/userlist/server/{serverId} | Get brief VPN user list by VPN server ID without page
-[**GetClientToSiteVpnClientList**](VPNAPI.md#getclienttositevpnclientlist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/vpn/client-to-site-vpn-clients | Get client-to-site VPN client list
-[**GetClientToSiteVpnServerInfo**](VPNAPI.md#getclienttositevpnserverinfo) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/vpn/client-to-site-vpn-servers/{vpnId} | Get client-to-site VPN server info
-[**GetClientToSiteVpnServerList**](VPNAPI.md#getclienttositevpnserverlist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/vpn/client-to-site-vpn-servers | Get client-to-site VPN server list
+[**GetBriefVpnUsersByServerId**](VPNAPI.md#getbriefvpnusersbyserverid) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/vpn/userlist/servers/{serverId} | Get brief VPN user list by VPN server ID without page
 [**GetClientToSiteVpnServerUserList**](VPNAPI.md#getclienttositevpnserveruserlist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/vpn/client-to-site-vpn-servers/{vpnId}/users | Get user list for client-to-site VPN server
+[**GetDefaultVpnValue**](VPNAPI.md#getdefaultvpnvalue) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/vpn/default-value | Query default value for VPN
 [**GetGridIpsecFailover**](VPNAPI.md#getgridipsecfailover) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/vpn/ipsec_failovers | Get IPsec failover list
 [**GetGridVpnClientV2**](VPNAPI.md#getgridvpnclientv2) | **Get** /openapi/v2/{omadacId}/sites/{siteId}/vpn/client-to-site-vpn-clients | Get VPN Client summary list
+[**GetGridVpnClientV2ByVersionHeader**](VPNAPI.md#getgridvpnclientv2byversionheader) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/vpn/client-to-site-vpn-clients | Get VPN client summary list V2
 [**GetGridVpnS2SV2**](VPNAPI.md#getgridvpns2sv2) | **Get** /openapi/v2/{omadacId}/sites/{siteId}/vpn/site-to-site-vpns | Get VPN Site to Site summary list
+[**GetGridVpnS2SV2ByVersionHeader**](VPNAPI.md#getgridvpns2sv2byversionheader) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/vpn/site-to-site-vpns | Get VPN site to site summary list V2
 [**GetGridVpnServerV2**](VPNAPI.md#getgridvpnserverv2) | **Get** /openapi/v2/{omadacId}/sites/{siteId}/vpn/client-to-site-vpn-servers | Get VPN Server summary list
-[**GetGridVpnUser**](VPNAPI.md#getgridvpnuser) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/vpn/users | Get VPN user list
+[**GetGridVpnServerV2ByVersionHeader**](VPNAPI.md#getgridvpnserverv2byversionheader) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/vpn/client-to-site-vpn-servers | Get VPN server summary list V2
 [**GetGridVpnUserV2**](VPNAPI.md#getgridvpnuserv2) | **Get** /openapi/v2/{omadacId}/sites/{siteId}/vpn/users | Get VPN user list V2
-[**GetSiteToSiteVpnInfo**](VPNAPI.md#getsitetositevpninfo) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/vpn/site-to-site-vpns/{vpnId} | Get site-to-site VPN info
-[**GetSiteToSiteVpnList**](VPNAPI.md#getsitetositevpnlist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/vpn/site-to-site-vpns | Get site-to-site VPN list
-[**GetSslVpnUserGroupBriefList**](VPNAPI.md#getsslvpnusergroupbrieflist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/vpn/briefusergroups | Get SSL VPN user Group list V2
+[**GetGridVpnUserV2ByVersionHeader**](VPNAPI.md#getgridvpnuserv2byversionheader) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/vpn/users | Get VPN user list V2
+[**GetSslVpnUserGroupBriefList**](VPNAPI.md#getsslvpnusergroupbrieflist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/vpn/briefusergroups | Get SSL VPN user group list V2
 [**GetVpnAvailableIpPool**](VPNAPI.md#getvpnavailableippool) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/vpn/ippool | Get available IP pools for VPN
 [**GetVpnClientDetailInfo**](VPNAPI.md#getvpnclientdetailinfo) | **Get** /openapi/v2/{omadacId}/sites/{siteId}/vpn/client-to-site-vpn-clients/{vpnId} | Get client-to-site VPN client detail info
-[**GetVpnClientToSiteClientInfo**](VPNAPI.md#getvpnclienttositeclientinfo) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/vpn/client-to-site-vpn-clients/{vpnId} | Get client-to-site VPN client info
+[**GetVpnClientDetailInfoByVersionHeader**](VPNAPI.md#getvpnclientdetailinfobyversionheader) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/vpn/client-to-site-vpn-clients/{vpnId} | Get client-to-site VPN client detail info V2
 [**GetVpnDefaultValue**](VPNAPI.md#getvpndefaultvalue) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/vpn/defaultValue | Get default value for VPN
-[**GetVpnPreSharedKey**](VPNAPI.md#getvpnpresharedkey) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/vpn/psk | Generate a random pre-shared key for IPSec
+[**GetVpnPreSharedKey**](VPNAPI.md#getvpnpresharedkey) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/vpn/psk | Generate a random pre-shared key for IPSEC
 [**GetVpnS2SDetailInfo**](VPNAPI.md#getvpns2sdetailinfo) | **Get** /openapi/v2/{omadacId}/sites/{siteId}/vpn/site-to-site-vpns/{vpnId} | Get site-to-site VPN detail info
+[**GetVpnS2SDetailInfoByVersionHeader**](VPNAPI.md#getvpns2sdetailinfobyversionheader) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/vpn/site-to-site-vpns/{vpnId} | Get site-to-site VPN detail info V2
 [**GetVpnServerDetailInfo**](VPNAPI.md#getvpnserverdetailinfo) | **Get** /openapi/v2/{omadacId}/sites/{siteId}/vpn/client-to-site-vpn-servers/{vpnId} | Get client-to-site VPN server detail info
+[**GetVpnServerDetailInfoByVersionHeader**](VPNAPI.md#getvpnserverdetailinfobyversionheader) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/vpn/client-to-site-vpn-servers/{vpnId} | Get client-to-site VPN server detail info V2
 [**GetVpnServerUserListV3**](VPNAPI.md#getvpnserveruserlistv3) | **Get** /openapi/v3/{omadacId}/sites/{siteId}/vpn/{vpnId}/users | Get user list by VPN server ID
+[**GetVpnServerUserListV3ByVersionHeader**](VPNAPI.md#getvpnserveruserlistv3byversionheader) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/vpn/{vpnId}/users | Get user list by VPN server ID V3
 [**GetVpnUserList**](VPNAPI.md#getvpnuserlist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/vpn/userlist/{protocol} | Get VPN user list without page
 [**GetVpnUserServerList**](VPNAPI.md#getvpnuserserverlist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/vpn/userServers | Get VPN server list for user
+[**GetVpnUserServers**](VPNAPI.md#getvpnuserservers) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/vpn/user-servers | Get VPN server list for user
 [**ListRemoteSite**](VPNAPI.md#listremotesite) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/remoteSites | List Remote Site
+[**ListRemoteSites**](VPNAPI.md#listremotesites) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/remote-sites | List remote site
 [**LockSslVpnTunnel**](VPNAPI.md#locksslvpntunnel) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/vpn/stats/sslvpn/tunnel/{tunnelId}/lock | Lock SSL VPN tunnel
 [**ModifyClientStatus**](VPNAPI.md#modifyclientstatus) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/vpn/{vpnId}/status | Modify VPN status
-[**ModifyClientToSiteVpnClient**](VPNAPI.md#modifyclienttositevpnclient) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/vpn/client-to-site-vpn-clients/{vpnId} | Modify client-to-site VPN client
-[**ModifyClientToSiteVpnServer**](VPNAPI.md#modifyclienttositevpnserver) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/vpn/client-to-site-vpn-servers/{vpnId} | Modify client-to-site VPN server
 [**ModifyIpsecFailover**](VPNAPI.md#modifyipsecfailover) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/vpn/ipsec_failovers/{failoverId} | Modify IPsec failover
 [**ModifyS2SAutoVpn**](VPNAPI.md#modifys2sautovpn) | **Patch** /openapi/v2/{omadacId}/sites/{siteId}/vpn/site-to-site-vpns/auto/{vpnId} | Modify site-to-site VPN by auto
+[**ModifyS2SAutoVpnByVersionHeader**](VPNAPI.md#modifys2sautovpnbyversionheader) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/vpn/site-to-site-vpns/auto/{vpnId} | Modify site-to-site VPN by auto V2
 [**ModifyS2SManualVpn**](VPNAPI.md#modifys2smanualvpn) | **Patch** /openapi/v2/{omadacId}/sites/{siteId}/vpn/site-to-site-vpns/{vpnId} | Modify site-to-site VPN by manual
-[**ModifySiteToSiteVpn**](VPNAPI.md#modifysitetositevpn) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/vpn/site-to-site-vpns/{vpnId} | Modify site-to-site VPN
+[**ModifyS2SManualVpnByVersionHeader**](VPNAPI.md#modifys2smanualvpnbyversionheader) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/vpn/site-to-site-vpns/{vpnId} | Modify site-to-site VPN by manual V2
 [**ModifyVpnClient**](VPNAPI.md#modifyvpnclient) | **Patch** /openapi/v2/{omadacId}/sites/{siteId}/vpn/client-to-site-vpn-clients/{vpnId} | Modify client-to-site VPN client V2
+[**ModifyVpnClientByVersionHeader**](VPNAPI.md#modifyvpnclientbyversionheader) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/vpn/client-to-site-vpn-clients/{vpnId} | Modify client-to-site VPN client V2
 [**ModifyVpnServer**](VPNAPI.md#modifyvpnserver) | **Patch** /openapi/v2/{omadacId}/sites/{siteId}/vpn/client-to-site-vpn-servers/{vpnId} | Modify client-to-site VPN server V2
-[**ModifyVpnUser**](VPNAPI.md#modifyvpnuser) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/vpn/users/{userId} | Modify VPN user
+[**ModifyVpnServerByVersionHeader**](VPNAPI.md#modifyvpnserverbyversionheader) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/vpn/client-to-site-vpn-servers/{vpnId} | Modify client-to-site VPN server V2
 [**ModifyVpnUserV2**](VPNAPI.md#modifyvpnuserv2) | **Patch** /openapi/v2/{omadacId}/sites/{siteId}/vpn/users/{userId} | Modify VPN user V2
+[**ModifyVpnUserV2ByVersionHeader**](VPNAPI.md#modifyvpnuserv2byversionheader) | **Patch** /openapi/v1/{omadacId}/sites/{siteId}/vpn/users/{userId} | Modify VPN user V2
 [**ModifyVpnUserV3**](VPNAPI.md#modifyvpnuserv3) | **Patch** /openapi/v3/{omadacId}/sites/{siteId}/vpn/users/{userId} | Modify VPN user V3
 [**UploadVpnCertificateFile**](VPNAPI.md#uploadvpncertificatefile) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/vpn/certificate | Upload VPN certificate file
+[**UploadVpnCertificateFileKebabV2ByVersionHeader**](VPNAPI.md#uploadvpncertificatefilekebabv2byversionheader) | **Post** /openapi/v1/{omadacId}/files/sites/{siteId}/vpn/certificates | Upload VPN certificate file V2
 [**UploadVpnCertificateFileV2**](VPNAPI.md#uploadvpncertificatefilev2) | **Post** /openapi/v2/{omadacId}/files/sites/{siteId}/vpn/certificate | Upload VPN certificate file V2
 
 
@@ -204,6 +218,156 @@ Name | Type | Description  | Notes
 
 
  **batchSelectVpnUserVO** | [**BatchSelectVpnUserVO**](BatchSelectVpnUserVO.md) |  | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## BatchDeleteVpnUserV2
+
+> OperationResponseWithoutResult BatchDeleteVpnUserV2(ctx, omadacId, siteId).BatchSelectVpnUserVO(batchSelectVpnUserVO).Execute()
+
+Batch delete VPN user V2
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	batchSelectVpnUserVO := *openapiclient.NewBatchSelectVpnUserVO() // BatchSelectVpnUserVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.VPNAPI.BatchDeleteVpnUserV2(context.Background(), omadacId, siteId).BatchSelectVpnUserVO(batchSelectVpnUserVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `VPNAPI.BatchDeleteVpnUserV2``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `BatchDeleteVpnUserV2`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `VPNAPI.BatchDeleteVpnUserV2`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiBatchDeleteVpnUserV2Request struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **batchSelectVpnUserVO** | [**BatchSelectVpnUserVO**](BatchSelectVpnUserVO.md) |  | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## BatchDeleteVpnV2
+
+> OperationResponseWithoutResult BatchDeleteVpnV2(ctx, omadacId, siteId).BatchSelectVpnVO(batchSelectVpnVO).Execute()
+
+Batch delete VPN V2
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	batchSelectVpnVO := *openapiclient.NewBatchSelectVpnVO() // BatchSelectVpnVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.VPNAPI.BatchDeleteVpnV2(context.Background(), omadacId, siteId).BatchSelectVpnVO(batchSelectVpnVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `VPNAPI.BatchDeleteVpnV2``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `BatchDeleteVpnV2`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `VPNAPI.BatchDeleteVpnV2`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiBatchDeleteVpnV2Request struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **batchSelectVpnVO** | [**BatchSelectVpnVO**](BatchSelectVpnVO.md) |  | 
 
 ### Return type
 
@@ -449,11 +613,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## CreateClientToSiteVpnClient
+## CheckVpnUsed
 
-> OperationResponseWithoutResult CreateClientToSiteVpnClient(ctx, omadacId, siteId).ClientToSiteVpnClient(clientToSiteVpnClient).Execute()
+> OperationResponseFunctionOpenApiVO CheckVpnUsed(ctx, omadacId, siteId, vpnId).Execute()
 
-Create client-to-site VPN client
+Check used function for single VPN item
 
 
 
@@ -472,17 +636,93 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	clientToSiteVpnClient := *openapiclient.NewClientToSiteVpnClient(int32(123), "Name_example", []string{"Wan_example"}) // ClientToSiteVpnClient | 
+	vpnId := "vpnId_example" // string | VPN ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VPNAPI.CreateClientToSiteVpnClient(context.Background(), omadacId, siteId).ClientToSiteVpnClient(clientToSiteVpnClient).Execute()
+	resp, r, err := apiClient.VPNAPI.CheckVpnUsed(context.Background(), omadacId, siteId, vpnId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `VPNAPI.CreateClientToSiteVpnClient``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `VPNAPI.CheckVpnUsed``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `CreateClientToSiteVpnClient`: OperationResponseWithoutResult
-	fmt.Fprintf(os.Stdout, "Response from `VPNAPI.CreateClientToSiteVpnClient`: %v\n", resp)
+	// response from `CheckVpnUsed`: OperationResponseFunctionOpenApiVO
+	fmt.Fprintf(os.Stdout, "Response from `VPNAPI.CheckVpnUsed`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**vpnId** | **string** | VPN ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCheckVpnUsedRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+
+### Return type
+
+[**OperationResponseFunctionOpenApiVO**](OperationResponseFunctionOpenApiVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## CheckVpnValueAvailable
+
+> OperationResponseWithoutResult CheckVpnValueAvailable(ctx, omadacId, siteId).VpnValueAvailableVO(vpnValueAvailableVO).Execute()
+
+Check whether VPN value is available
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	vpnValueAvailableVO := *openapiclient.NewVpnValueAvailableVO(int32(123)) // VpnValueAvailableVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.VPNAPI.CheckVpnValueAvailable(context.Background(), omadacId, siteId).VpnValueAvailableVO(vpnValueAvailableVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `VPNAPI.CheckVpnValueAvailable``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CheckVpnValueAvailable`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `VPNAPI.CheckVpnValueAvailable`: %v\n", resp)
 }
 ```
 
@@ -497,14 +737,14 @@ Name | Type | Description  | Notes
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiCreateClientToSiteVpnClientRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiCheckVpnValueAvailableRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **clientToSiteVpnClient** | [**ClientToSiteVpnClient**](ClientToSiteVpnClient.md) |  | 
+ **vpnValueAvailableVO** | [**VpnValueAvailableVO**](VpnValueAvailableVO.md) |  | 
 
 ### Return type
 
@@ -524,11 +764,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## CreateClientToSiteVpnServer
+## CheckVpnsUsed
 
-> OperationResponseWithoutResult CreateClientToSiteVpnServer(ctx, omadacId, siteId).ClientToSiteVpnServer(clientToSiteVpnServer).Execute()
+> OperationResponseVpnListUsedFunctionOpenApiVO CheckVpnsUsed(ctx, omadacId, siteId).BatchSelectVpnVO(batchSelectVpnVO).Execute()
 
-Create client-to-site VPN server
+Check used function for multiple VPN items
 
 
 
@@ -547,17 +787,17 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	clientToSiteVpnServer := *openapiclient.NewClientToSiteVpnServer(int32(123), *openapiclient.NewIPSubnetsVO("Ip_example", int32(123)), "Name_example", []string{"Wan_example"}) // ClientToSiteVpnServer | 
+	batchSelectVpnVO := *openapiclient.NewBatchSelectVpnVO() // BatchSelectVpnVO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VPNAPI.CreateClientToSiteVpnServer(context.Background(), omadacId, siteId).ClientToSiteVpnServer(clientToSiteVpnServer).Execute()
+	resp, r, err := apiClient.VPNAPI.CheckVpnsUsed(context.Background(), omadacId, siteId).BatchSelectVpnVO(batchSelectVpnVO).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `VPNAPI.CreateClientToSiteVpnServer``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `VPNAPI.CheckVpnsUsed``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `CreateClientToSiteVpnServer`: OperationResponseWithoutResult
-	fmt.Fprintf(os.Stdout, "Response from `VPNAPI.CreateClientToSiteVpnServer`: %v\n", resp)
+	// response from `CheckVpnsUsed`: OperationResponseVpnListUsedFunctionOpenApiVO
+	fmt.Fprintf(os.Stdout, "Response from `VPNAPI.CheckVpnsUsed`: %v\n", resp)
 }
 ```
 
@@ -572,18 +812,18 @@ Name | Type | Description  | Notes
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiCreateClientToSiteVpnServerRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiCheckVpnsUsedRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **clientToSiteVpnServer** | [**ClientToSiteVpnServer**](ClientToSiteVpnServer.md) |  | 
+ **batchSelectVpnVO** | [**BatchSelectVpnVO**](BatchSelectVpnVO.md) |  | 
 
 ### Return type
 
-[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+[**OperationResponseVpnListUsedFunctionOpenApiVO**](OperationResponseVpnListUsedFunctionOpenApiVO.md)
 
 ### Authorization
 
@@ -749,6 +989,83 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## CreateS2SAutoVpnByVersionHeader
+
+> OperationResponseWithoutResult CreateS2SAutoVpnByVersionHeader(ctx, omadacId, siteId).ApiVersion(apiVersion).VpnSiteToSiteAutoConfigOpenApiVO(vpnSiteToSiteAutoConfigOpenApiVO).Execute()
+
+Create site-to-site VPN by auto V2
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
+	vpnSiteToSiteAutoConfigOpenApiVO := *openapiclient.NewVpnSiteToSiteAutoConfigOpenApiVO("Name_example", "RemoteSite_example", false, int32(123)) // VpnSiteToSiteAutoConfigOpenApiVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.VPNAPI.CreateS2SAutoVpnByVersionHeader(context.Background(), omadacId, siteId).ApiVersion(apiVersion).VpnSiteToSiteAutoConfigOpenApiVO(vpnSiteToSiteAutoConfigOpenApiVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `VPNAPI.CreateS2SAutoVpnByVersionHeader``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CreateS2SAutoVpnByVersionHeader`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `VPNAPI.CreateS2SAutoVpnByVersionHeader`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateS2SAutoVpnByVersionHeaderRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
+ **vpnSiteToSiteAutoConfigOpenApiVO** | [**VpnSiteToSiteAutoConfigOpenApiVO**](VpnSiteToSiteAutoConfigOpenApiVO.md) |  | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## CreateS2SManualVpn
 
 > OperationResponseWithoutResult CreateS2SManualVpn(ctx, omadacId, siteId).VpnSiteToSiteManualConfigOpenApiVO(vpnSiteToSiteManualConfigOpenApiVO).Execute()
@@ -772,7 +1089,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	vpnSiteToSiteManualConfigOpenApiVO := *openapiclient.NewVpnSiteToSiteManualConfigOpenApiVO(*openapiclient.NewVpnAdvancedSettingOpenApiVO(), int32(123), "Name_example", "PreSharedKey_example", "PrivateKey_example", "RemoteIp_example", []string{"RemoteSubnet_example"}, int32(123), false, "TunnelIp_example", int32(123), []string{"Wans_example"}) // VpnSiteToSiteManualConfigOpenApiVO | 
+	vpnSiteToSiteManualConfigOpenApiVO := *openapiclient.NewVpnSiteToSiteManualConfigOpenApiVO("Name_example", false, int32(123)) // VpnSiteToSiteManualConfigOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -824,11 +1141,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## CreateSiteToSiteVpn
+## CreateS2SManualVpnByVersionHeader
 
-> OperationResponseWithoutResult CreateSiteToSiteVpn(ctx, omadacId, siteId).SiteToSiteVpn(siteToSiteVpn).Execute()
+> OperationResponseWithoutResult CreateS2SManualVpnByVersionHeader(ctx, omadacId, siteId).ApiVersion(apiVersion).VpnSiteToSiteManualConfigOpenApiVO(vpnSiteToSiteManualConfigOpenApiVO).Execute()
 
-Create site-to-site VPN
+Create site-to-site VPN by manual V2
 
 
 
@@ -847,17 +1164,18 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	siteToSiteVpn := *openapiclient.NewSiteToSiteVpn("Name_example", int32(123), false) // SiteToSiteVpn | 
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
+	vpnSiteToSiteManualConfigOpenApiVO := *openapiclient.NewVpnSiteToSiteManualConfigOpenApiVO("Name_example", false, int32(123)) // VpnSiteToSiteManualConfigOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VPNAPI.CreateSiteToSiteVpn(context.Background(), omadacId, siteId).SiteToSiteVpn(siteToSiteVpn).Execute()
+	resp, r, err := apiClient.VPNAPI.CreateS2SManualVpnByVersionHeader(context.Background(), omadacId, siteId).ApiVersion(apiVersion).VpnSiteToSiteManualConfigOpenApiVO(vpnSiteToSiteManualConfigOpenApiVO).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `VPNAPI.CreateSiteToSiteVpn``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `VPNAPI.CreateS2SManualVpnByVersionHeader``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `CreateSiteToSiteVpn`: OperationResponseWithoutResult
-	fmt.Fprintf(os.Stdout, "Response from `VPNAPI.CreateSiteToSiteVpn`: %v\n", resp)
+	// response from `CreateS2SManualVpnByVersionHeader`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `VPNAPI.CreateS2SManualVpnByVersionHeader`: %v\n", resp)
 }
 ```
 
@@ -872,14 +1190,15 @@ Name | Type | Description  | Notes
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiCreateSiteToSiteVpnRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiCreateS2SManualVpnByVersionHeaderRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **siteToSiteVpn** | [**SiteToSiteVpn**](SiteToSiteVpn.md) |  | 
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
+ **vpnSiteToSiteManualConfigOpenApiVO** | [**VpnSiteToSiteManualConfigOpenApiVO**](VpnSiteToSiteManualConfigOpenApiVO.md) |  | 
 
 ### Return type
 
@@ -922,7 +1241,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	vpnClientConfigOpenApiVO := *openapiclient.NewVpnClientConfigOpenApiVO("Name_example", "RemoteIp_example", "ServerPublicKey_example", int32(123), int32(123), false, *openapiclient.NewVpnCertificateOpenApiVO(), int32(123), []string{"Wans_example"}) // VpnClientConfigOpenApiVO | 
+	vpnClientConfigOpenApiVO := *openapiclient.NewVpnClientConfigOpenApiVO("Name_example", "RemoteIp_example", false, int32(123)) // VpnClientConfigOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -974,6 +1293,83 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## CreateVpnClientByVersionHeader
+
+> OperationResponseWithoutResult CreateVpnClientByVersionHeader(ctx, omadacId, siteId).ApiVersion(apiVersion).VpnClientConfigOpenApiVO(vpnClientConfigOpenApiVO).Execute()
+
+Create client-to-site VPN client V2
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
+	vpnClientConfigOpenApiVO := *openapiclient.NewVpnClientConfigOpenApiVO("Name_example", "RemoteIp_example", false, int32(123)) // VpnClientConfigOpenApiVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.VPNAPI.CreateVpnClientByVersionHeader(context.Background(), omadacId, siteId).ApiVersion(apiVersion).VpnClientConfigOpenApiVO(vpnClientConfigOpenApiVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `VPNAPI.CreateVpnClientByVersionHeader``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CreateVpnClientByVersionHeader`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `VPNAPI.CreateVpnClientByVersionHeader`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateVpnClientByVersionHeaderRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
+ **vpnClientConfigOpenApiVO** | [**VpnClientConfigOpenApiVO**](VpnClientConfigOpenApiVO.md) |  | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## CreateVpnServer
 
 > OperationResponseWithoutResult CreateVpnServer(ctx, omadacId, siteId).VpnServerConfigOpenApiVO(vpnServerConfigOpenApiVO).Execute()
@@ -997,7 +1393,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	vpnServerConfigOpenApiVO := *openapiclient.NewVpnServerConfigOpenApiVO(*openapiclient.NewVpnAdvancedSettingOpenApiVO(), false, *openapiclient.NewLockSettingOpenApiVO(false), int32(123), int32(123), "Name_example", *openapiclient.NewLockSettingOpenApiVO(false), "PreSharedKey_example", "PrivateKey_example", "RemoteIp_example", int32(123), int32(123), false, int32(123), []string{"VpnUserList_example"}, []string{"Wans_example"}) // VpnServerConfigOpenApiVO | 
+	vpnServerConfigOpenApiVO := *openapiclient.NewVpnServerConfigOpenApiVO("Name_example", "PreSharedKey_example", false, int32(123), []string{"Wans_example"}) // VpnServerConfigOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1049,11 +1445,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## CreateVpnUser
+## CreateVpnServerByVersionHeader
 
-> OperationResponseWithoutResult CreateVpnUser(ctx, omadacId, siteId).VpnUser(vpnUser).Execute()
+> OperationResponseWithoutResult CreateVpnServerByVersionHeader(ctx, omadacId, siteId).ApiVersion(apiVersion).VpnServerConfigOpenApiVO(vpnServerConfigOpenApiVO).Execute()
 
-Create VPN user
+Create client-to-site VPN server V2
 
 
 
@@ -1072,17 +1468,18 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	vpnUser := *openapiclient.NewVpnUser() // VpnUser | 
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
+	vpnServerConfigOpenApiVO := *openapiclient.NewVpnServerConfigOpenApiVO("Name_example", "PreSharedKey_example", false, int32(123), []string{"Wans_example"}) // VpnServerConfigOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VPNAPI.CreateVpnUser(context.Background(), omadacId, siteId).VpnUser(vpnUser).Execute()
+	resp, r, err := apiClient.VPNAPI.CreateVpnServerByVersionHeader(context.Background(), omadacId, siteId).ApiVersion(apiVersion).VpnServerConfigOpenApiVO(vpnServerConfigOpenApiVO).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `VPNAPI.CreateVpnUser``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `VPNAPI.CreateVpnServerByVersionHeader``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `CreateVpnUser`: OperationResponseWithoutResult
-	fmt.Fprintf(os.Stdout, "Response from `VPNAPI.CreateVpnUser`: %v\n", resp)
+	// response from `CreateVpnServerByVersionHeader`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `VPNAPI.CreateVpnServerByVersionHeader`: %v\n", resp)
 }
 ```
 
@@ -1097,14 +1494,15 @@ Name | Type | Description  | Notes
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiCreateVpnUserRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiCreateVpnServerByVersionHeaderRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **vpnUser** | [**VpnUser**](VpnUser.md) |  | 
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
+ **vpnServerConfigOpenApiVO** | [**VpnServerConfigOpenApiVO**](VpnServerConfigOpenApiVO.md) |  | 
 
 ### Return type
 
@@ -1179,6 +1577,83 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **vpnUserRequest** | [**VpnUserRequest**](VpnUserRequest.md) |  | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## CreateVpnUserV2ByVersionHeader
+
+> OperationResponseWithoutResult CreateVpnUserV2ByVersionHeader(ctx, omadacId, siteId).ApiVersion(apiVersion).VpnUserRequest(vpnUserRequest).Execute()
+
+Create VPN user V2
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
+	vpnUserRequest := *openapiclient.NewVpnUserRequest("Password_example", []string{"Servers_example"}, "Username_example") // VpnUserRequest | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.VPNAPI.CreateVpnUserV2ByVersionHeader(context.Background(), omadacId, siteId).ApiVersion(apiVersion).VpnUserRequest(vpnUserRequest).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `VPNAPI.CreateVpnUserV2ByVersionHeader``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `CreateVpnUserV2ByVersionHeader`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `VPNAPI.CreateVpnUserV2ByVersionHeader`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiCreateVpnUserV2ByVersionHeaderRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
  **vpnUserRequest** | [**VpnUserRequest**](VpnUserRequest.md) |  | 
 
 ### Return type
@@ -1578,82 +2053,6 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## DeleteVpn
-
-> OperationResponseWithoutResult DeleteVpn(ctx, omadacId, siteId, vpnId).Execute()
-
-Delete VPN
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
-)
-
-func main() {
-	omadacId := "omadacId_example" // string | Omada ID
-	siteId := "siteId_example" // string | Site ID
-	vpnId := "vpnId_example" // string | VPN ID
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VPNAPI.DeleteVpn(context.Background(), omadacId, siteId, vpnId).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `VPNAPI.DeleteVpn``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `DeleteVpn`: OperationResponseWithoutResult
-	fmt.Fprintf(os.Stdout, "Response from `VPNAPI.DeleteVpn`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**omadacId** | **string** | Omada ID | 
-**siteId** | **string** | Site ID | 
-**vpnId** | **string** | VPN ID | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiDeleteVpnRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
-
-
-
-### Return type
-
-[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
-
-### Authorization
-
-[AccessToken](../README.md#accesstoken)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: */*
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
 ## DeleteVpnUser
 
 > OperationResponseWithoutResult DeleteVpnUser(ctx, omadacId, siteId, userId).Execute()
@@ -1806,6 +2205,84 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## DeleteVpnV2ByVersionHeader
+
+> OperationResponseWithoutResult DeleteVpnV2ByVersionHeader(ctx, omadacId, siteId, vpnId).ApiVersion(apiVersion).Execute()
+
+Delete VPN V2
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	vpnId := "vpnId_example" // string | VPN ID
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.VPNAPI.DeleteVpnV2ByVersionHeader(context.Background(), omadacId, siteId, vpnId).ApiVersion(apiVersion).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `VPNAPI.DeleteVpnV2ByVersionHeader``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `DeleteVpnV2ByVersionHeader`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `VPNAPI.DeleteVpnV2ByVersionHeader`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**vpnId** | **string** | VPN ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiDeleteVpnV2ByVersionHeaderRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## DisconnectSslVpnTunnel
 
 > OperationResponseWithoutResult DisconnectSslVpnTunnel(ctx, omadacId, siteId, tunnelId).Execute()
@@ -1932,6 +2409,82 @@ Name | Type | Description  | Notes
 ### Other Parameters
 
 Other parameters are passed through a pointer to a apiDownloadVpnCertificateRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+
+### Return type
+
+[**OperationResponse**](OperationResponse.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## DownloadVpnCertificateV2
+
+> OperationResponse DownloadVpnCertificateV2(ctx, omadacId, siteId, vpnId).Execute()
+
+Download open VPN or SSL VPN certificate
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	vpnId := "vpnId_example" // string | VPN ID
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.VPNAPI.DownloadVpnCertificateV2(context.Background(), omadacId, siteId, vpnId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `VPNAPI.DownloadVpnCertificateV2``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `DownloadVpnCertificateV2`: OperationResponse
+	fmt.Fprintf(os.Stdout, "Response from `VPNAPI.DownloadVpnCertificateV2`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**vpnId** | **string** | VPN ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiDownloadVpnCertificateV2Request struct via the builder pattern
 
 
 Name | Type | Description  | Notes
@@ -2107,84 +2660,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetClientToSiteVpnClientList
+## GetBriefVpnUsersByServerId
 
-> OperationResponseVpnOpenApiGridVOClientToSiteVpnClient GetClientToSiteVpnClientList(ctx, omadacId, siteId).Execute()
+> OperationResponseListVpnUserBriefVO GetBriefVpnUsersByServerId(ctx, omadacId, siteId, serverId).Execute()
 
-Get client-to-site VPN client list
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
-)
-
-func main() {
-	omadacId := "omadacId_example" // string | Omada ID
-	siteId := "siteId_example" // string | Site ID
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VPNAPI.GetClientToSiteVpnClientList(context.Background(), omadacId, siteId).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `VPNAPI.GetClientToSiteVpnClientList``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `GetClientToSiteVpnClientList`: OperationResponseVpnOpenApiGridVOClientToSiteVpnClient
-	fmt.Fprintf(os.Stdout, "Response from `VPNAPI.GetClientToSiteVpnClientList`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**omadacId** | **string** | Omada ID | 
-**siteId** | **string** | Site ID | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiGetClientToSiteVpnClientListRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
-
-
-### Return type
-
-[**OperationResponseVpnOpenApiGridVOClientToSiteVpnClient**](OperationResponseVpnOpenApiGridVOClientToSiteVpnClient.md)
-
-### Authorization
-
-[AccessToken](../README.md#accesstoken)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: */*
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## GetClientToSiteVpnServerInfo
-
-> OperationResponseClientToSiteVpnServer GetClientToSiteVpnServerInfo(ctx, omadacId, siteId, vpnId).Execute()
-
-Get client-to-site VPN server info
+Get brief VPN user list by VPN server ID without page
 
 
 
@@ -2203,17 +2683,17 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	vpnId := "vpnId_example" // string | VPN ID
+	serverId := "serverId_example" // string | VPN server ID
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VPNAPI.GetClientToSiteVpnServerInfo(context.Background(), omadacId, siteId, vpnId).Execute()
+	resp, r, err := apiClient.VPNAPI.GetBriefVpnUsersByServerId(context.Background(), omadacId, siteId, serverId).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `VPNAPI.GetClientToSiteVpnServerInfo``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `VPNAPI.GetBriefVpnUsersByServerId``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetClientToSiteVpnServerInfo`: OperationResponseClientToSiteVpnServer
-	fmt.Fprintf(os.Stdout, "Response from `VPNAPI.GetClientToSiteVpnServerInfo`: %v\n", resp)
+	// response from `GetBriefVpnUsersByServerId`: OperationResponseListVpnUserBriefVO
+	fmt.Fprintf(os.Stdout, "Response from `VPNAPI.GetBriefVpnUsersByServerId`: %v\n", resp)
 }
 ```
 
@@ -2225,11 +2705,11 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**vpnId** | **string** | VPN ID | 
+**serverId** | **string** | VPN server ID | 
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiGetClientToSiteVpnServerInfoRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiGetBriefVpnUsersByServerIdRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
@@ -2240,80 +2720,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**OperationResponseClientToSiteVpnServer**](OperationResponseClientToSiteVpnServer.md)
-
-### Authorization
-
-[AccessToken](../README.md#accesstoken)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: */*
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## GetClientToSiteVpnServerList
-
-> OperationResponseVpnOpenApiGridVOClientToSiteVpnServer GetClientToSiteVpnServerList(ctx, omadacId, siteId).Execute()
-
-Get client-to-site VPN server list
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
-)
-
-func main() {
-	omadacId := "omadacId_example" // string | Omada ID
-	siteId := "siteId_example" // string | Site ID
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VPNAPI.GetClientToSiteVpnServerList(context.Background(), omadacId, siteId).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `VPNAPI.GetClientToSiteVpnServerList``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `GetClientToSiteVpnServerList`: OperationResponseVpnOpenApiGridVOClientToSiteVpnServer
-	fmt.Fprintf(os.Stdout, "Response from `VPNAPI.GetClientToSiteVpnServerList`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**omadacId** | **string** | Omada ID | 
-**siteId** | **string** | Site ID | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiGetClientToSiteVpnServerListRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
-
-
-### Return type
-
-[**OperationResponseVpnOpenApiGridVOClientToSiteVpnServer**](OperationResponseVpnOpenApiGridVOClientToSiteVpnServer.md)
+[**OperationResponseListVpnUserBriefVO**](OperationResponseListVpnUserBriefVO.md)
 
 ### Authorization
 
@@ -2405,6 +2812,81 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## GetDefaultVpnValue
+
+> OperationResponseVpnDefaultValueRespVO GetDefaultVpnValue(ctx, omadacId, siteId).VpnDefaultValueReqVO(vpnDefaultValueReqVO).Execute()
+
+Query default value for VPN
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	vpnDefaultValueReqVO := *openapiclient.NewVpnDefaultValueReqVO(int32(123)) // VpnDefaultValueReqVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.VPNAPI.GetDefaultVpnValue(context.Background(), omadacId, siteId).VpnDefaultValueReqVO(vpnDefaultValueReqVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `VPNAPI.GetDefaultVpnValue``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetDefaultVpnValue`: OperationResponseVpnDefaultValueRespVO
+	fmt.Fprintf(os.Stdout, "Response from `VPNAPI.GetDefaultVpnValue`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetDefaultVpnValueRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **vpnDefaultValueReqVO** | [**VpnDefaultValueReqVO**](VpnDefaultValueReqVO.md) |  | 
+
+### Return type
+
+[**OperationResponseVpnDefaultValueRespVO**](OperationResponseVpnDefaultValueRespVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## GetGridIpsecFailover
 
 > OperationResponseGridVOIPsecFailoverInformation GetGridIpsecFailover(ctx, omadacId, siteId).Page(page).PageSize(pageSize).Execute()
@@ -2428,8 +2910,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1.
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -2461,8 +2943,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | 
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | 
 
 ### Return type
 
@@ -2484,7 +2966,7 @@ Name | Type | Description  | Notes
 
 ## GetGridVpnClientV2
 
-> OperationResponseVpnSummaryOpenApiGridVOVpnSummaryVO GetGridVpnClientV2(ctx, omadacId, siteId).Page(page).PageSize(pageSize).SearchKey(searchKey).FiltersVpnType(filtersVpnType).SortsWans(sortsWans).Execute()
+> OperationResponseVpnSummaryOpenApiGridVOVpnSummaryVO GetGridVpnClientV2(ctx, omadacId, siteId).SearchKey(searchKey).FiltersVpnType(filtersVpnType).SortsWans(sortsWans).Page(page).PageSize(pageSize).Execute()
 
 Get VPN Client summary list
 
@@ -2505,15 +2987,15 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
 	searchKey := "searchKey_example" // string | Fuzzy query parameters, support field name. (optional)
 	filtersVpnType := "filtersVpnType_example" // string | Filter query parameters, support field vpnType. 0: L2TP; 1: PPTP; 3: OpenVPN; 4: WireGuard;. (optional)
 	sortsWans := "sortsWans_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VPNAPI.GetGridVpnClientV2(context.Background(), omadacId, siteId).Page(page).PageSize(pageSize).SearchKey(searchKey).FiltersVpnType(filtersVpnType).SortsWans(sortsWans).Execute()
+	resp, r, err := apiClient.VPNAPI.GetGridVpnClientV2(context.Background(), omadacId, siteId).SearchKey(searchKey).FiltersVpnType(filtersVpnType).SortsWans(sortsWans).Page(page).PageSize(pageSize).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `VPNAPI.GetGridVpnClientV2``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2541,11 +3023,96 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
  **searchKey** | **string** | Fuzzy query parameters, support field name. | 
  **filtersVpnType** | **string** | Filter query parameters, support field vpnType. 0: L2TP; 1: PPTP; 3: OpenVPN; 4: WireGuard;. | 
  **sortsWans** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
+
+### Return type
+
+[**OperationResponseVpnSummaryOpenApiGridVOVpnSummaryVO**](OperationResponseVpnSummaryOpenApiGridVOVpnSummaryVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetGridVpnClientV2ByVersionHeader
+
+> OperationResponseVpnSummaryOpenApiGridVOVpnSummaryVO GetGridVpnClientV2ByVersionHeader(ctx, omadacId, siteId).ApiVersion(apiVersion).SearchKey(searchKey).FiltersVpnType(filtersVpnType).SortsWans(sortsWans).Page(page).PageSize(pageSize).Execute()
+
+Get VPN client summary list V2
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
+	searchKey := "searchKey_example" // string | Fuzzy query parameters, support field name. (optional)
+	filtersVpnType := "filtersVpnType_example" // string | Filter query parameters, support field vpnType. 0: L2TP; 1: PPTP; 3: OpenVPN; 4: WireGuard. (optional)
+	sortsWans := "sortsWans_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–100. Defaults to 20. (optional) (default to 20)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.VPNAPI.GetGridVpnClientV2ByVersionHeader(context.Background(), omadacId, siteId).ApiVersion(apiVersion).SearchKey(searchKey).FiltersVpnType(filtersVpnType).SortsWans(sortsWans).Page(page).PageSize(pageSize).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `VPNAPI.GetGridVpnClientV2ByVersionHeader``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetGridVpnClientV2ByVersionHeader`: OperationResponseVpnSummaryOpenApiGridVOVpnSummaryVO
+	fmt.Fprintf(os.Stdout, "Response from `VPNAPI.GetGridVpnClientV2ByVersionHeader`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetGridVpnClientV2ByVersionHeaderRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
+ **searchKey** | **string** | Fuzzy query parameters, support field name. | 
+ **filtersVpnType** | **string** | Filter query parameters, support field vpnType. 0: L2TP; 1: PPTP; 3: OpenVPN; 4: WireGuard. | 
+ **sortsWans** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–100. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -2567,7 +3134,7 @@ Name | Type | Description  | Notes
 
 ## GetGridVpnS2SV2
 
-> OperationResponseVpnSummaryOpenApiGridVOVpnSummaryVO GetGridVpnS2SV2(ctx, omadacId, siteId).Page(page).PageSize(pageSize).SearchKey(searchKey).FiltersVpnType(filtersVpnType).SortsWans(sortsWans).Execute()
+> OperationResponseVpnSummaryOpenApiGridVOVpnSummaryVO GetGridVpnS2SV2(ctx, omadacId, siteId).SearchKey(searchKey).FiltersVpnType(filtersVpnType).SortsWans(sortsWans).Page(page).PageSize(pageSize).Execute()
 
 Get VPN Site to Site summary list
 
@@ -2588,15 +3155,15 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
 	searchKey := "searchKey_example" // string | Fuzzy query parameters, support field name. (optional)
 	filtersVpnType := "filtersVpnType_example" // string | Filter query parameters, support field vpnType. 2: IPSec; 4: WireGuard; 5: SSL VPN. (optional)
 	sortsWans := "sortsWans_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VPNAPI.GetGridVpnS2SV2(context.Background(), omadacId, siteId).Page(page).PageSize(pageSize).SearchKey(searchKey).FiltersVpnType(filtersVpnType).SortsWans(sortsWans).Execute()
+	resp, r, err := apiClient.VPNAPI.GetGridVpnS2SV2(context.Background(), omadacId, siteId).SearchKey(searchKey).FiltersVpnType(filtersVpnType).SortsWans(sortsWans).Page(page).PageSize(pageSize).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `VPNAPI.GetGridVpnS2SV2``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2624,11 +3191,96 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
  **searchKey** | **string** | Fuzzy query parameters, support field name. | 
  **filtersVpnType** | **string** | Filter query parameters, support field vpnType. 2: IPSec; 4: WireGuard; 5: SSL VPN. | 
  **sortsWans** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
+
+### Return type
+
+[**OperationResponseVpnSummaryOpenApiGridVOVpnSummaryVO**](OperationResponseVpnSummaryOpenApiGridVOVpnSummaryVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetGridVpnS2SV2ByVersionHeader
+
+> OperationResponseVpnSummaryOpenApiGridVOVpnSummaryVO GetGridVpnS2SV2ByVersionHeader(ctx, omadacId, siteId).ApiVersion(apiVersion).SearchKey(searchKey).FiltersVpnType(filtersVpnType).SortsWans(sortsWans).Page(page).PageSize(pageSize).Execute()
+
+Get VPN site to site summary list V2
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
+	searchKey := "searchKey_example" // string | Fuzzy query parameters, support field name. (optional)
+	filtersVpnType := "filtersVpnType_example" // string | Filter query parameters, support field vpnType. 2: IPSec; 4: WireGuard; 5: SSL VPN. (optional)
+	sortsWans := "sortsWans_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–100. Defaults to 20. (optional) (default to 20)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.VPNAPI.GetGridVpnS2SV2ByVersionHeader(context.Background(), omadacId, siteId).ApiVersion(apiVersion).SearchKey(searchKey).FiltersVpnType(filtersVpnType).SortsWans(sortsWans).Page(page).PageSize(pageSize).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `VPNAPI.GetGridVpnS2SV2ByVersionHeader``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetGridVpnS2SV2ByVersionHeader`: OperationResponseVpnSummaryOpenApiGridVOVpnSummaryVO
+	fmt.Fprintf(os.Stdout, "Response from `VPNAPI.GetGridVpnS2SV2ByVersionHeader`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetGridVpnS2SV2ByVersionHeaderRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
+ **searchKey** | **string** | Fuzzy query parameters, support field name. | 
+ **filtersVpnType** | **string** | Filter query parameters, support field vpnType. 2: IPSec; 4: WireGuard; 5: SSL VPN. | 
+ **sortsWans** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–100. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -2650,7 +3302,7 @@ Name | Type | Description  | Notes
 
 ## GetGridVpnServerV2
 
-> OperationResponseVpnSummaryOpenApiGridVOVpnSummaryVO GetGridVpnServerV2(ctx, omadacId, siteId).Page(page).PageSize(pageSize).SearchKey(searchKey).FiltersVpnType(filtersVpnType).SortsWans(sortsWans).Execute()
+> OperationResponseVpnSummaryOpenApiGridVOVpnSummaryVO GetGridVpnServerV2(ctx, omadacId, siteId).SearchKey(searchKey).FiltersVpnType(filtersVpnType).SortsWans(sortsWans).Page(page).PageSize(pageSize).Execute()
 
 Get VPN Server summary list
 
@@ -2671,15 +3323,15 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
 	searchKey := "searchKey_example" // string | Fuzzy query parameters, support field name. (optional)
 	filtersVpnType := "filtersVpnType_example" // string | Filter query parameters, support field vpnType. 0: L2TP; 1: PPTP; 2: IPSec; 3: OpenVPN; 4: WireGuard; 5: SSL VPN. (optional)
 	sortsWans := "sortsWans_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VPNAPI.GetGridVpnServerV2(context.Background(), omadacId, siteId).Page(page).PageSize(pageSize).SearchKey(searchKey).FiltersVpnType(filtersVpnType).SortsWans(sortsWans).Execute()
+	resp, r, err := apiClient.VPNAPI.GetGridVpnServerV2(context.Background(), omadacId, siteId).SearchKey(searchKey).FiltersVpnType(filtersVpnType).SortsWans(sortsWans).Page(page).PageSize(pageSize).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `VPNAPI.GetGridVpnServerV2``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -2707,11 +3359,11 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
  **searchKey** | **string** | Fuzzy query parameters, support field name. | 
  **filtersVpnType** | **string** | Filter query parameters, support field vpnType. 0: L2TP; 1: PPTP; 2: IPSec; 3: OpenVPN; 4: WireGuard; 5: SSL VPN. | 
  **sortsWans** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -2731,11 +3383,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetGridVpnUser
+## GetGridVpnServerV2ByVersionHeader
 
-> OperationResponseVpnUserOpenApiGridVOVpnUserResponse GetGridVpnUser(ctx, omadacId, siteId).Page(page).PageSize(pageSize).SearchKey(searchKey).Execute()
+> OperationResponseVpnSummaryOpenApiGridVOVpnSummaryVO GetGridVpnServerV2ByVersionHeader(ctx, omadacId, siteId).ApiVersion(apiVersion).SearchKey(searchKey).FiltersVpnType(filtersVpnType).SortsWans(sortsWans).Page(page).PageSize(pageSize).Execute()
 
-Get VPN user list
+Get VPN server summary list V2
 
 
 
@@ -2754,19 +3406,22 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
-	searchKey := "searchKey_example" // string | searchKey (optional)
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
+	searchKey := "searchKey_example" // string | Fuzzy query parameters, support field name. (optional)
+	filtersVpnType := "filtersVpnType_example" // string | Filter query parameters, support field vpnType. 0: L2TP; 1: PPTP; 2: IPSec; 3: OpenVPN; 4: WireGuard; 5: SSL VPN. (optional)
+	sortsWans := "sortsWans_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–100. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VPNAPI.GetGridVpnUser(context.Background(), omadacId, siteId).Page(page).PageSize(pageSize).SearchKey(searchKey).Execute()
+	resp, r, err := apiClient.VPNAPI.GetGridVpnServerV2ByVersionHeader(context.Background(), omadacId, siteId).ApiVersion(apiVersion).SearchKey(searchKey).FiltersVpnType(filtersVpnType).SortsWans(sortsWans).Page(page).PageSize(pageSize).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `VPNAPI.GetGridVpnUser``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `VPNAPI.GetGridVpnServerV2ByVersionHeader``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetGridVpnUser`: OperationResponseVpnUserOpenApiGridVOVpnUserResponse
-	fmt.Fprintf(os.Stdout, "Response from `VPNAPI.GetGridVpnUser`: %v\n", resp)
+	// response from `GetGridVpnServerV2ByVersionHeader`: OperationResponseVpnSummaryOpenApiGridVOVpnSummaryVO
+	fmt.Fprintf(os.Stdout, "Response from `VPNAPI.GetGridVpnServerV2ByVersionHeader`: %v\n", resp)
 }
 ```
 
@@ -2781,20 +3436,23 @@ Name | Type | Description  | Notes
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiGetGridVpnUserRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiGetGridVpnServerV2ByVersionHeaderRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
- **searchKey** | **string** | searchKey | 
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
+ **searchKey** | **string** | Fuzzy query parameters, support field name. | 
+ **filtersVpnType** | **string** | Filter query parameters, support field vpnType. 0: L2TP; 1: PPTP; 2: IPSec; 3: OpenVPN; 4: WireGuard; 5: SSL VPN. | 
+ **sortsWans** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–100. Defaults to 20. | [default to 20]
 
 ### Return type
 
-[**OperationResponseVpnUserOpenApiGridVOVpnUserResponse**](OperationResponseVpnUserOpenApiGridVOVpnUserResponse.md)
+[**OperationResponseVpnSummaryOpenApiGridVOVpnSummaryVO**](OperationResponseVpnSummaryOpenApiGridVOVpnSummaryVO.md)
 
 ### Authorization
 
@@ -2833,8 +3491,8 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 	searchKey := "searchKey_example" // string | searchKey (optional)
 	filtersProtocol := "filtersProtocol_example" // string | Filter query parameters, support field protocol. 0: L2TP or PPTP; 1: OpenVPN; 2: SSL VPN. (optional)
 	filtersClientMode := "filtersClientMode_example" // string | Filter query parameters, support field clientMode. 0: Network Extension Mode; 1: Client. (optional)
@@ -2871,8 +3529,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
  **searchKey** | **string** | searchKey | 
  **filtersProtocol** | **string** | Filter query parameters, support field protocol. 0: L2TP or PPTP; 1: OpenVPN; 2: SSL VPN. | 
  **filtersClientMode** | **string** | Filter query parameters, support field clientMode. 0: Network Extension Mode; 1: Client. | 
@@ -2897,87 +3555,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetSiteToSiteVpnInfo
+## GetGridVpnUserV2ByVersionHeader
 
-> OperationResponseSiteToSiteVpn GetSiteToSiteVpnInfo(ctx, omadacId, siteId, vpnId).Execute()
+> OperationResponseVpnUserOpenApiGridVOVpnUserInfoVO GetGridVpnUserV2ByVersionHeader(ctx, omadacId, siteId).ApiVersion(apiVersion).Page(page).PageSize(pageSize).SearchKey(searchKey).FiltersProtocol(filtersProtocol).FiltersClientMode(filtersClientMode).SortsMaxConnections(sortsMaxConnections).SortsValidity(sortsValidity).Execute()
 
-Get site-to-site VPN info
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
-)
-
-func main() {
-	omadacId := "omadacId_example" // string | Omada ID
-	siteId := "siteId_example" // string | Site ID
-	vpnId := "vpnId_example" // string | VPN ID
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VPNAPI.GetSiteToSiteVpnInfo(context.Background(), omadacId, siteId, vpnId).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `VPNAPI.GetSiteToSiteVpnInfo``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `GetSiteToSiteVpnInfo`: OperationResponseSiteToSiteVpn
-	fmt.Fprintf(os.Stdout, "Response from `VPNAPI.GetSiteToSiteVpnInfo`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**omadacId** | **string** | Omada ID | 
-**siteId** | **string** | Site ID | 
-**vpnId** | **string** | VPN ID | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiGetSiteToSiteVpnInfoRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
-
-
-
-### Return type
-
-[**OperationResponseSiteToSiteVpn**](OperationResponseSiteToSiteVpn.md)
-
-### Authorization
-
-[AccessToken](../README.md#accesstoken)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: */*
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## GetSiteToSiteVpnList
-
-> OperationResponseListSiteToSiteVpn GetSiteToSiteVpnList(ctx, omadacId, siteId).Execute()
-
-Get site-to-site VPN list
+Get VPN user list V2
 
 
 
@@ -2996,16 +3578,24 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–100. Defaults to 20. (optional) (default to 20)
+	searchKey := "searchKey_example" // string | Fuzzy query parameters, support field username. (optional)
+	filtersProtocol := "filtersProtocol_example" // string | Filter query parameters, support field protocol. 0: L2TP or PPTP; 1: OpenVPN; 2: SSL VPN. (optional)
+	filtersClientMode := "filtersClientMode_example" // string | Filter query parameters, support field clientMode. 0: Network Extension Mode; 1: Client. (optional)
+	sortsMaxConnections := "sortsMaxConnections_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
+	sortsValidity := "sortsValidity_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VPNAPI.GetSiteToSiteVpnList(context.Background(), omadacId, siteId).Execute()
+	resp, r, err := apiClient.VPNAPI.GetGridVpnUserV2ByVersionHeader(context.Background(), omadacId, siteId).ApiVersion(apiVersion).Page(page).PageSize(pageSize).SearchKey(searchKey).FiltersProtocol(filtersProtocol).FiltersClientMode(filtersClientMode).SortsMaxConnections(sortsMaxConnections).SortsValidity(sortsValidity).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `VPNAPI.GetSiteToSiteVpnList``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `VPNAPI.GetGridVpnUserV2ByVersionHeader``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetSiteToSiteVpnList`: OperationResponseListSiteToSiteVpn
-	fmt.Fprintf(os.Stdout, "Response from `VPNAPI.GetSiteToSiteVpnList`: %v\n", resp)
+	// response from `GetGridVpnUserV2ByVersionHeader`: OperationResponseVpnUserOpenApiGridVOVpnUserInfoVO
+	fmt.Fprintf(os.Stdout, "Response from `VPNAPI.GetGridVpnUserV2ByVersionHeader`: %v\n", resp)
 }
 ```
 
@@ -3020,17 +3610,25 @@ Name | Type | Description  | Notes
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiGetSiteToSiteVpnListRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiGetGridVpnUserV2ByVersionHeaderRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–100. Defaults to 20. | [default to 20]
+ **searchKey** | **string** | Fuzzy query parameters, support field username. | 
+ **filtersProtocol** | **string** | Filter query parameters, support field protocol. 0: L2TP or PPTP; 1: OpenVPN; 2: SSL VPN. | 
+ **filtersClientMode** | **string** | Filter query parameters, support field clientMode. 0: Network Extension Mode; 1: Client. | 
+ **sortsMaxConnections** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
+ **sortsValidity** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
 
 ### Return type
 
-[**OperationResponseListSiteToSiteVpn**](OperationResponseListSiteToSiteVpn.md)
+[**OperationResponseVpnUserOpenApiGridVOVpnUserInfoVO**](OperationResponseVpnUserOpenApiGridVOVpnUserInfoVO.md)
 
 ### Authorization
 
@@ -3048,9 +3646,9 @@ Name | Type | Description  | Notes
 
 ## GetSslVpnUserGroupBriefList
 
-> OperationResponseSslVpnUserGroupGridVOSslVpnUserGroupBriefVO GetSslVpnUserGroupBriefList(ctx, omadacId, siteId).Execute()
+> OperationResponseSslVpnUserGroupBriefWithoutGridVOSslVpnUserGroupBriefVO GetSslVpnUserGroupBriefList(ctx, omadacId, siteId).Execute()
 
-Get SSL VPN user Group list V2
+Get SSL VPN user group list V2
 
 
 
@@ -3077,7 +3675,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `VPNAPI.GetSslVpnUserGroupBriefList``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetSslVpnUserGroupBriefList`: OperationResponseSslVpnUserGroupGridVOSslVpnUserGroupBriefVO
+	// response from `GetSslVpnUserGroupBriefList`: OperationResponseSslVpnUserGroupBriefWithoutGridVOSslVpnUserGroupBriefVO
 	fmt.Fprintf(os.Stdout, "Response from `VPNAPI.GetSslVpnUserGroupBriefList`: %v\n", resp)
 }
 ```
@@ -3103,7 +3701,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**OperationResponseSslVpnUserGroupGridVOSslVpnUserGroupBriefVO**](OperationResponseSslVpnUserGroupGridVOSslVpnUserGroupBriefVO.md)
+[**OperationResponseSslVpnUserGroupBriefWithoutGridVOSslVpnUserGroupBriefVO**](OperationResponseSslVpnUserGroupBriefWithoutGridVOSslVpnUserGroupBriefVO.md)
 
 ### Authorization
 
@@ -3268,11 +3866,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetVpnClientToSiteClientInfo
+## GetVpnClientDetailInfoByVersionHeader
 
-> OperationResponseClientToSiteVpnClient GetVpnClientToSiteClientInfo(ctx, omadacId, siteId, vpnId).Execute()
+> OperationResponseVpnClientDetailVO GetVpnClientDetailInfoByVersionHeader(ctx, omadacId, siteId, vpnId).ApiVersion(apiVersion).Execute()
 
-Get client-to-site VPN client info
+Get client-to-site VPN client detail info V2
 
 
 
@@ -3292,16 +3890,17 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	vpnId := "vpnId_example" // string | VPN ID
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VPNAPI.GetVpnClientToSiteClientInfo(context.Background(), omadacId, siteId, vpnId).Execute()
+	resp, r, err := apiClient.VPNAPI.GetVpnClientDetailInfoByVersionHeader(context.Background(), omadacId, siteId, vpnId).ApiVersion(apiVersion).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `VPNAPI.GetVpnClientToSiteClientInfo``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `VPNAPI.GetVpnClientDetailInfoByVersionHeader``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetVpnClientToSiteClientInfo`: OperationResponseClientToSiteVpnClient
-	fmt.Fprintf(os.Stdout, "Response from `VPNAPI.GetVpnClientToSiteClientInfo`: %v\n", resp)
+	// response from `GetVpnClientDetailInfoByVersionHeader`: OperationResponseVpnClientDetailVO
+	fmt.Fprintf(os.Stdout, "Response from `VPNAPI.GetVpnClientDetailInfoByVersionHeader`: %v\n", resp)
 }
 ```
 
@@ -3317,7 +3916,7 @@ Name | Type | Description  | Notes
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiGetVpnClientToSiteClientInfoRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiGetVpnClientDetailInfoByVersionHeaderRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
@@ -3325,10 +3924,11 @@ Name | Type | Description  | Notes
 
 
 
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
 
 ### Return type
 
-[**OperationResponseClientToSiteVpnClient**](OperationResponseClientToSiteVpnClient.md)
+[**OperationResponseVpnClientDetailVO**](OperationResponseVpnClientDetailVO.md)
 
 ### Authorization
 
@@ -3423,7 +4023,7 @@ Name | Type | Description  | Notes
 
 > OperationResponseVpnPreSharedKeyVO GetVpnPreSharedKey(ctx, omadacId, siteId).Execute()
 
-Generate a random pre-shared key for IPSec
+Generate a random pre-shared key for IPSEC
 
 
 
@@ -3568,6 +4168,84 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## GetVpnS2SDetailInfoByVersionHeader
+
+> OperationResponseVpnSiteToSiteDetailOpenApiVO GetVpnS2SDetailInfoByVersionHeader(ctx, omadacId, siteId, vpnId).ApiVersion(apiVersion).Execute()
+
+Get site-to-site VPN detail info V2
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	vpnId := "vpnId_example" // string | VPN ID
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.VPNAPI.GetVpnS2SDetailInfoByVersionHeader(context.Background(), omadacId, siteId, vpnId).ApiVersion(apiVersion).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `VPNAPI.GetVpnS2SDetailInfoByVersionHeader``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetVpnS2SDetailInfoByVersionHeader`: OperationResponseVpnSiteToSiteDetailOpenApiVO
+	fmt.Fprintf(os.Stdout, "Response from `VPNAPI.GetVpnS2SDetailInfoByVersionHeader`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**vpnId** | **string** | VPN ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetVpnS2SDetailInfoByVersionHeaderRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
+
+### Return type
+
+[**OperationResponseVpnSiteToSiteDetailOpenApiVO**](OperationResponseVpnSiteToSiteDetailOpenApiVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## GetVpnServerDetailInfo
 
 > OperationResponseVpnServerDetailVO GetVpnServerDetailInfo(ctx, omadacId, siteId, vpnId).Execute()
@@ -3644,9 +4322,87 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## GetVpnServerDetailInfoByVersionHeader
+
+> OperationResponseVpnServerDetailVO GetVpnServerDetailInfoByVersionHeader(ctx, omadacId, siteId, vpnId).ApiVersion(apiVersion).Execute()
+
+Get client-to-site VPN server detail info V2
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	vpnId := "vpnId_example" // string | VPN ID
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.VPNAPI.GetVpnServerDetailInfoByVersionHeader(context.Background(), omadacId, siteId, vpnId).ApiVersion(apiVersion).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `VPNAPI.GetVpnServerDetailInfoByVersionHeader``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetVpnServerDetailInfoByVersionHeader`: OperationResponseVpnServerDetailVO
+	fmt.Fprintf(os.Stdout, "Response from `VPNAPI.GetVpnServerDetailInfoByVersionHeader`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**vpnId** | **string** | VPN ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetVpnServerDetailInfoByVersionHeaderRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
+
+### Return type
+
+[**OperationResponseVpnServerDetailVO**](OperationResponseVpnServerDetailVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## GetVpnServerUserListV3
 
-> OperationResponseVpnUserServerGridVOVpnUserInfoVO GetVpnServerUserListV3(ctx, omadacId, siteId, vpnId).Page(page).PageSize(pageSize).FiltersClientMode(filtersClientMode).SortsMaxConnections(sortsMaxConnections).Execute()
+> OperationResponseVpnUserServerGridVOVpnUserInfoVO GetVpnServerUserListV3(ctx, omadacId, siteId, vpnId).FiltersClientMode(filtersClientMode).SortsMaxConnections(sortsMaxConnections).Page(page).PageSize(pageSize).Execute()
 
 Get user list by VPN server ID
 
@@ -3668,14 +4424,14 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	vpnId := "vpnId_example" // string | VPN ID
-	page := int32(56) // int32 | Start page number. Start from 1.
-	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000.
 	filtersClientMode := "filtersClientMode_example" // string | Filter query parameters, support field clientMode. 0: Network Extension Mode; 1: Client. (optional)
 	sortsMaxConnections := "sortsMaxConnections_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. (optional) (default to 20)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VPNAPI.GetVpnServerUserListV3(context.Background(), omadacId, siteId, vpnId).Page(page).PageSize(pageSize).FiltersClientMode(filtersClientMode).SortsMaxConnections(sortsMaxConnections).Execute()
+	resp, r, err := apiClient.VPNAPI.GetVpnServerUserListV3(context.Background(), omadacId, siteId, vpnId).FiltersClientMode(filtersClientMode).SortsMaxConnections(sortsMaxConnections).Page(page).PageSize(pageSize).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `VPNAPI.GetVpnServerUserListV3``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -3705,10 +4461,96 @@ Name | Type | Description  | Notes
 
 
 
- **page** | **int32** | Start page number. Start from 1. | 
- **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. | 
  **filtersClientMode** | **string** | Filter query parameters, support field clientMode. 0: Network Extension Mode; 1: Client. | 
  **sortsMaxConnections** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–1000. Defaults to 20. | [default to 20]
+
+### Return type
+
+[**OperationResponseVpnUserServerGridVOVpnUserInfoVO**](OperationResponseVpnUserServerGridVOVpnUserInfoVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetVpnServerUserListV3ByVersionHeader
+
+> OperationResponseVpnUserServerGridVOVpnUserInfoVO GetVpnServerUserListV3ByVersionHeader(ctx, omadacId, siteId, vpnId).ApiVersion(apiVersion).FiltersClientMode(filtersClientMode).SortsMaxConnections(sortsMaxConnections).Page(page).PageSize(pageSize).Execute()
+
+Get user list by VPN server ID V3
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	vpnId := "vpnId_example" // string | VPN ID
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v3 for this endpoint.
+	filtersClientMode := "filtersClientMode_example" // string | Filter query parameters, support field clientMode. 0: Network Extension Mode; 1: Client. (optional)
+	sortsMaxConnections := "sortsMaxConnections_example" // string | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect (optional)
+	page := int32(56) // int32 | Start page number. Start from 1. Defaults to 1. (optional) (default to 1)
+	pageSize := int32(56) // int32 | Number of entries per page. It should be within the range of 1–100. Defaults to 20. (optional) (default to 20)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.VPNAPI.GetVpnServerUserListV3ByVersionHeader(context.Background(), omadacId, siteId, vpnId).ApiVersion(apiVersion).FiltersClientMode(filtersClientMode).SortsMaxConnections(sortsMaxConnections).Page(page).PageSize(pageSize).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `VPNAPI.GetVpnServerUserListV3ByVersionHeader``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetVpnServerUserListV3ByVersionHeader`: OperationResponseVpnUserServerGridVOVpnUserInfoVO
+	fmt.Fprintf(os.Stdout, "Response from `VPNAPI.GetVpnServerUserListV3ByVersionHeader`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**vpnId** | **string** | VPN ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetVpnServerUserListV3ByVersionHeaderRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+ **apiVersion** | **string** | API version. Must be set to v3 for this endpoint. | 
+ **filtersClientMode** | **string** | Filter query parameters, support field clientMode. 0: Network Extension Mode; 1: Client. | 
+ **sortsMaxConnections** | **string** | Sort parameter may be one of asc or desc. Optional parameter. If it is not carried, it means it is not sorted by this field. When there are more than one, the first one takes effect | 
+ **page** | **int32** | Start page number. Start from 1. Defaults to 1. | [default to 1]
+ **pageSize** | **int32** | Number of entries per page. It should be within the range of 1–100. Defaults to 20. | [default to 20]
 
 ### Return type
 
@@ -3730,7 +4572,7 @@ Name | Type | Description  | Notes
 
 ## GetVpnUserList
 
-> OperationResponseVpnUserOpenApiGridVOVpnUserResponse GetVpnUserList(ctx, omadacId, siteId, protocol).Execute()
+> OperationResponseVpnUserResponseOpenApiVpnUserResponse GetVpnUserList(ctx, omadacId, siteId, protocol).Execute()
 
 Get VPN user list without page
 
@@ -3760,7 +4602,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `VPNAPI.GetVpnUserList``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetVpnUserList`: OperationResponseVpnUserOpenApiGridVOVpnUserResponse
+	// response from `GetVpnUserList`: OperationResponseVpnUserResponseOpenApiVpnUserResponse
 	fmt.Fprintf(os.Stdout, "Response from `VPNAPI.GetVpnUserList`: %v\n", resp)
 }
 ```
@@ -3788,7 +4630,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**OperationResponseVpnUserOpenApiGridVOVpnUserResponse**](OperationResponseVpnUserOpenApiGridVOVpnUserResponse.md)
+[**OperationResponseVpnUserResponseOpenApiVpnUserResponse**](OperationResponseVpnUserResponseOpenApiVpnUserResponse.md)
 
 ### Authorization
 
@@ -3877,9 +4719,82 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## GetVpnUserServers
+
+> OperationResponseListVpnUserServerBriefVO GetVpnUserServers(ctx, omadacId, siteId).Execute()
+
+Get VPN server list for user
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.VPNAPI.GetVpnUserServers(context.Background(), omadacId, siteId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `VPNAPI.GetVpnUserServers``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetVpnUserServers`: OperationResponseListVpnUserServerBriefVO
+	fmt.Fprintf(os.Stdout, "Response from `VPNAPI.GetVpnUserServers`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetVpnUserServersRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+### Return type
+
+[**OperationResponseListVpnUserServerBriefVO**](OperationResponseListVpnUserServerBriefVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## ListRemoteSite
 
-> OperationResponseMapStringObject ListRemoteSite(ctx, omadacId, siteId).Execute()
+> OperationResponseRemoteSitesMap ListRemoteSite(ctx, omadacId, siteId).Execute()
 
 List Remote Site
 
@@ -3908,7 +4823,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error when calling `VPNAPI.ListRemoteSite``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `ListRemoteSite`: OperationResponseMapStringObject
+	// response from `ListRemoteSite`: OperationResponseRemoteSitesMap
 	fmt.Fprintf(os.Stdout, "Response from `VPNAPI.ListRemoteSite`: %v\n", resp)
 }
 ```
@@ -3934,7 +4849,80 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**OperationResponseMapStringObject**](OperationResponseMapStringObject.md)
+[**OperationResponseRemoteSitesMap**](OperationResponseRemoteSitesMap.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ListRemoteSites
+
+> OperationResponseRemoteSitesMap ListRemoteSites(ctx, omadacId, siteId).Execute()
+
+List remote site
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.VPNAPI.ListRemoteSites(context.Background(), omadacId, siteId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `VPNAPI.ListRemoteSites``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ListRemoteSites`: OperationResponseRemoteSitesMap
+	fmt.Fprintf(os.Stdout, "Response from `VPNAPI.ListRemoteSites`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiListRemoteSitesRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+### Return type
+
+[**OperationResponseRemoteSitesMap**](OperationResponseRemoteSitesMap.md)
 
 ### Authorization
 
@@ -4085,162 +5073,6 @@ Name | Type | Description  | Notes
 
 
  **vpnStatusVO** | [**VpnStatusVO**](VpnStatusVO.md) |  | 
-
-### Return type
-
-[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
-
-### Authorization
-
-[AccessToken](../README.md#accesstoken)
-
-### HTTP request headers
-
-- **Content-Type**: application/json
-- **Accept**: */*
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## ModifyClientToSiteVpnClient
-
-> OperationResponseWithoutResult ModifyClientToSiteVpnClient(ctx, omadacId, siteId, vpnId).ClientToSiteVpnClient(clientToSiteVpnClient).Execute()
-
-Modify client-to-site VPN client
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
-)
-
-func main() {
-	omadacId := "omadacId_example" // string | Omada ID
-	siteId := "siteId_example" // string | Site ID
-	vpnId := "vpnId_example" // string | VPN ID
-	clientToSiteVpnClient := *openapiclient.NewClientToSiteVpnClient(int32(123), "Name_example", []string{"Wan_example"}) // ClientToSiteVpnClient | 
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VPNAPI.ModifyClientToSiteVpnClient(context.Background(), omadacId, siteId, vpnId).ClientToSiteVpnClient(clientToSiteVpnClient).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `VPNAPI.ModifyClientToSiteVpnClient``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `ModifyClientToSiteVpnClient`: OperationResponseWithoutResult
-	fmt.Fprintf(os.Stdout, "Response from `VPNAPI.ModifyClientToSiteVpnClient`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**omadacId** | **string** | Omada ID | 
-**siteId** | **string** | Site ID | 
-**vpnId** | **string** | VPN ID | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiModifyClientToSiteVpnClientRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
-
-
- **clientToSiteVpnClient** | [**ClientToSiteVpnClient**](ClientToSiteVpnClient.md) |  | 
-
-### Return type
-
-[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
-
-### Authorization
-
-[AccessToken](../README.md#accesstoken)
-
-### HTTP request headers
-
-- **Content-Type**: application/json
-- **Accept**: */*
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## ModifyClientToSiteVpnServer
-
-> OperationResponseWithoutResult ModifyClientToSiteVpnServer(ctx, omadacId, siteId, vpnId).ClientToSiteVpnServer(clientToSiteVpnServer).Execute()
-
-Modify client-to-site VPN server
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
-)
-
-func main() {
-	omadacId := "omadacId_example" // string | Omada ID
-	siteId := "siteId_example" // string | Site ID
-	vpnId := "vpnId_example" // string | VPN ID
-	clientToSiteVpnServer := *openapiclient.NewClientToSiteVpnServer(int32(123), *openapiclient.NewIPSubnetsVO("Ip_example", int32(123)), "Name_example", []string{"Wan_example"}) // ClientToSiteVpnServer | 
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VPNAPI.ModifyClientToSiteVpnServer(context.Background(), omadacId, siteId, vpnId).ClientToSiteVpnServer(clientToSiteVpnServer).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `VPNAPI.ModifyClientToSiteVpnServer``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `ModifyClientToSiteVpnServer`: OperationResponseWithoutResult
-	fmt.Fprintf(os.Stdout, "Response from `VPNAPI.ModifyClientToSiteVpnServer`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**omadacId** | **string** | Omada ID | 
-**siteId** | **string** | Site ID | 
-**vpnId** | **string** | VPN ID | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiModifyClientToSiteVpnServerRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
-
-
- **clientToSiteVpnServer** | [**ClientToSiteVpnServer**](ClientToSiteVpnServer.md) |  | 
 
 ### Return type
 
@@ -4416,6 +5248,86 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## ModifyS2SAutoVpnByVersionHeader
+
+> OperationResponseWithoutResult ModifyS2SAutoVpnByVersionHeader(ctx, omadacId, siteId, vpnId).ApiVersion(apiVersion).VpnSiteToSiteAutoConfigOpenApiVO(vpnSiteToSiteAutoConfigOpenApiVO).Execute()
+
+Modify site-to-site VPN by auto V2
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	vpnId := "vpnId_example" // string | VPN ID
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
+	vpnSiteToSiteAutoConfigOpenApiVO := *openapiclient.NewVpnSiteToSiteAutoConfigOpenApiVO("Name_example", "RemoteSite_example", false, int32(123)) // VpnSiteToSiteAutoConfigOpenApiVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.VPNAPI.ModifyS2SAutoVpnByVersionHeader(context.Background(), omadacId, siteId, vpnId).ApiVersion(apiVersion).VpnSiteToSiteAutoConfigOpenApiVO(vpnSiteToSiteAutoConfigOpenApiVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `VPNAPI.ModifyS2SAutoVpnByVersionHeader``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ModifyS2SAutoVpnByVersionHeader`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `VPNAPI.ModifyS2SAutoVpnByVersionHeader`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**vpnId** | **string** | VPN ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiModifyS2SAutoVpnByVersionHeaderRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
+ **vpnSiteToSiteAutoConfigOpenApiVO** | [**VpnSiteToSiteAutoConfigOpenApiVO**](VpnSiteToSiteAutoConfigOpenApiVO.md) |  | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## ModifyS2SManualVpn
 
 > OperationResponseWithoutResult ModifyS2SManualVpn(ctx, omadacId, siteId, vpnId).VpnSiteToSiteManualConfigOpenApiVO(vpnSiteToSiteManualConfigOpenApiVO).Execute()
@@ -4440,7 +5352,7 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	vpnId := "vpnId_example" // string | VPN ID
-	vpnSiteToSiteManualConfigOpenApiVO := *openapiclient.NewVpnSiteToSiteManualConfigOpenApiVO(*openapiclient.NewVpnAdvancedSettingOpenApiVO(), int32(123), "Name_example", "PreSharedKey_example", "PrivateKey_example", "RemoteIp_example", []string{"RemoteSubnet_example"}, int32(123), false, "TunnelIp_example", int32(123), []string{"Wans_example"}) // VpnSiteToSiteManualConfigOpenApiVO | 
+	vpnSiteToSiteManualConfigOpenApiVO := *openapiclient.NewVpnSiteToSiteManualConfigOpenApiVO("Name_example", false, int32(123)) // VpnSiteToSiteManualConfigOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -4494,11 +5406,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## ModifySiteToSiteVpn
+## ModifyS2SManualVpnByVersionHeader
 
-> OperationResponseWithoutResult ModifySiteToSiteVpn(ctx, omadacId, siteId, vpnId).SiteToSiteVpn(siteToSiteVpn).Execute()
+> OperationResponseWithoutResult ModifyS2SManualVpnByVersionHeader(ctx, omadacId, siteId, vpnId).ApiVersion(apiVersion).VpnSiteToSiteManualConfigOpenApiVO(vpnSiteToSiteManualConfigOpenApiVO).Execute()
 
-Modify site-to-site VPN
+Modify site-to-site VPN by manual V2
 
 
 
@@ -4518,17 +5430,18 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	vpnId := "vpnId_example" // string | VPN ID
-	siteToSiteVpn := *openapiclient.NewSiteToSiteVpn("Name_example", int32(123), false) // SiteToSiteVpn | 
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
+	vpnSiteToSiteManualConfigOpenApiVO := *openapiclient.NewVpnSiteToSiteManualConfigOpenApiVO("Name_example", false, int32(123)) // VpnSiteToSiteManualConfigOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VPNAPI.ModifySiteToSiteVpn(context.Background(), omadacId, siteId, vpnId).SiteToSiteVpn(siteToSiteVpn).Execute()
+	resp, r, err := apiClient.VPNAPI.ModifyS2SManualVpnByVersionHeader(context.Background(), omadacId, siteId, vpnId).ApiVersion(apiVersion).VpnSiteToSiteManualConfigOpenApiVO(vpnSiteToSiteManualConfigOpenApiVO).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `VPNAPI.ModifySiteToSiteVpn``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `VPNAPI.ModifyS2SManualVpnByVersionHeader``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `ModifySiteToSiteVpn`: OperationResponseWithoutResult
-	fmt.Fprintf(os.Stdout, "Response from `VPNAPI.ModifySiteToSiteVpn`: %v\n", resp)
+	// response from `ModifyS2SManualVpnByVersionHeader`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `VPNAPI.ModifyS2SManualVpnByVersionHeader`: %v\n", resp)
 }
 ```
 
@@ -4544,7 +5457,7 @@ Name | Type | Description  | Notes
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiModifySiteToSiteVpnRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiModifyS2SManualVpnByVersionHeaderRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
@@ -4552,7 +5465,8 @@ Name | Type | Description  | Notes
 
 
 
- **siteToSiteVpn** | [**SiteToSiteVpn**](SiteToSiteVpn.md) |  | 
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
+ **vpnSiteToSiteManualConfigOpenApiVO** | [**VpnSiteToSiteManualConfigOpenApiVO**](VpnSiteToSiteManualConfigOpenApiVO.md) |  | 
 
 ### Return type
 
@@ -4596,7 +5510,7 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	vpnId := "vpnId_example" // string | VPN ID
-	vpnClientConfigOpenApiVO := *openapiclient.NewVpnClientConfigOpenApiVO("Name_example", "RemoteIp_example", "ServerPublicKey_example", int32(123), int32(123), false, *openapiclient.NewVpnCertificateOpenApiVO(), int32(123), []string{"Wans_example"}) // VpnClientConfigOpenApiVO | 
+	vpnClientConfigOpenApiVO := *openapiclient.NewVpnClientConfigOpenApiVO("Name_example", "RemoteIp_example", false, int32(123)) // VpnClientConfigOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -4650,6 +5564,86 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
+## ModifyVpnClientByVersionHeader
+
+> OperationResponseWithoutResult ModifyVpnClientByVersionHeader(ctx, omadacId, siteId, vpnId).ApiVersion(apiVersion).VpnClientConfigOpenApiVO(vpnClientConfigOpenApiVO).Execute()
+
+Modify client-to-site VPN client V2
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	vpnId := "vpnId_example" // string | VPN ID
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
+	vpnClientConfigOpenApiVO := *openapiclient.NewVpnClientConfigOpenApiVO("Name_example", "RemoteIp_example", false, int32(123)) // VpnClientConfigOpenApiVO | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.VPNAPI.ModifyVpnClientByVersionHeader(context.Background(), omadacId, siteId, vpnId).ApiVersion(apiVersion).VpnClientConfigOpenApiVO(vpnClientConfigOpenApiVO).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `VPNAPI.ModifyVpnClientByVersionHeader``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ModifyVpnClientByVersionHeader`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `VPNAPI.ModifyVpnClientByVersionHeader`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**vpnId** | **string** | VPN ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiModifyVpnClientByVersionHeaderRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
+ **vpnClientConfigOpenApiVO** | [**VpnClientConfigOpenApiVO**](VpnClientConfigOpenApiVO.md) |  | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
 ## ModifyVpnServer
 
 > OperationResponseWithoutResult ModifyVpnServer(ctx, omadacId, siteId, vpnId).VpnServerConfigOpenApiVO(vpnServerConfigOpenApiVO).Execute()
@@ -4674,7 +5668,7 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	vpnId := "vpnId_example" // string | VPN ID
-	vpnServerConfigOpenApiVO := *openapiclient.NewVpnServerConfigOpenApiVO(*openapiclient.NewVpnAdvancedSettingOpenApiVO(), false, *openapiclient.NewLockSettingOpenApiVO(false), int32(123), int32(123), "Name_example", *openapiclient.NewLockSettingOpenApiVO(false), "PreSharedKey_example", "PrivateKey_example", "RemoteIp_example", int32(123), int32(123), false, int32(123), []string{"VpnUserList_example"}, []string{"Wans_example"}) // VpnServerConfigOpenApiVO | 
+	vpnServerConfigOpenApiVO := *openapiclient.NewVpnServerConfigOpenApiVO("Name_example", "PreSharedKey_example", false, int32(123), []string{"Wans_example"}) // VpnServerConfigOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -4728,11 +5722,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## ModifyVpnUser
+## ModifyVpnServerByVersionHeader
 
-> OperationResponseWithoutResult ModifyVpnUser(ctx, omadacId, siteId, userId).VpnUser(vpnUser).Execute()
+> OperationResponseWithoutResult ModifyVpnServerByVersionHeader(ctx, omadacId, siteId, vpnId).ApiVersion(apiVersion).VpnServerConfigOpenApiVO(vpnServerConfigOpenApiVO).Execute()
 
-Modify VPN user
+Modify client-to-site VPN server V2
 
 
 
@@ -4751,18 +5745,19 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	userId := "userId_example" // string | VPN user ID
-	vpnUser := *openapiclient.NewVpnUser() // VpnUser | 
+	vpnId := "vpnId_example" // string | VPN ID
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
+	vpnServerConfigOpenApiVO := *openapiclient.NewVpnServerConfigOpenApiVO("Name_example", "PreSharedKey_example", false, int32(123), []string{"Wans_example"}) // VpnServerConfigOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.VPNAPI.ModifyVpnUser(context.Background(), omadacId, siteId, userId).VpnUser(vpnUser).Execute()
+	resp, r, err := apiClient.VPNAPI.ModifyVpnServerByVersionHeader(context.Background(), omadacId, siteId, vpnId).ApiVersion(apiVersion).VpnServerConfigOpenApiVO(vpnServerConfigOpenApiVO).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `VPNAPI.ModifyVpnUser``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `VPNAPI.ModifyVpnServerByVersionHeader``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `ModifyVpnUser`: OperationResponseWithoutResult
-	fmt.Fprintf(os.Stdout, "Response from `VPNAPI.ModifyVpnUser`: %v\n", resp)
+	// response from `ModifyVpnServerByVersionHeader`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `VPNAPI.ModifyVpnServerByVersionHeader`: %v\n", resp)
 }
 ```
 
@@ -4774,11 +5769,11 @@ Name | Type | Description  | Notes
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
 **omadacId** | **string** | Omada ID | 
 **siteId** | **string** | Site ID | 
-**userId** | **string** | VPN user ID | 
+**vpnId** | **string** | VPN ID | 
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiModifyVpnUserRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiModifyVpnServerByVersionHeaderRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
@@ -4786,7 +5781,8 @@ Name | Type | Description  | Notes
 
 
 
- **vpnUser** | [**VpnUser**](VpnUser.md) |  | 
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
+ **vpnServerConfigOpenApiVO** | [**VpnServerConfigOpenApiVO**](VpnServerConfigOpenApiVO.md) |  | 
 
 ### Return type
 
@@ -4864,6 +5860,86 @@ Name | Type | Description  | Notes
 
 
 
+ **vpnUserRequest** | [**VpnUserRequest**](VpnUserRequest.md) |  | 
+
+### Return type
+
+[**OperationResponseWithoutResult**](OperationResponseWithoutResult.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## ModifyVpnUserV2ByVersionHeader
+
+> OperationResponseWithoutResult ModifyVpnUserV2ByVersionHeader(ctx, omadacId, siteId, userId).ApiVersion(apiVersion).VpnUserRequest(vpnUserRequest).Execute()
+
+Modify VPN user V2
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	userId := "userId_example" // string | VPN user ID
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
+	vpnUserRequest := *openapiclient.NewVpnUserRequest("Password_example", []string{"Servers_example"}, "Username_example") // VpnUserRequest | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.VPNAPI.ModifyVpnUserV2ByVersionHeader(context.Background(), omadacId, siteId, userId).ApiVersion(apiVersion).VpnUserRequest(vpnUserRequest).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `VPNAPI.ModifyVpnUserV2ByVersionHeader``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `ModifyVpnUserV2ByVersionHeader`: OperationResponseWithoutResult
+	fmt.Fprintf(os.Stdout, "Response from `VPNAPI.ModifyVpnUserV2ByVersionHeader`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+**userId** | **string** | VPN user ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiModifyVpnUserV2ByVersionHeaderRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
  **vpnUserRequest** | [**VpnUserRequest**](VpnUserRequest.md) |  | 
 
 ### Return type
@@ -5017,6 +6093,83 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **file** | ***os.File** | Client VPN certificate file (exported from the VPN server). OpenVPN Client only supports .ovpn files; WireGuard Client only supports .conf files. | 
+
+### Return type
+
+[**OperationResponseVpnCertificateVO**](OperationResponseVpnCertificateVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: multipart/form-data
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## UploadVpnCertificateFileKebabV2ByVersionHeader
+
+> OperationResponseVpnCertificateVO UploadVpnCertificateFileKebabV2ByVersionHeader(ctx, omadacId, siteId).ApiVersion(apiVersion).File(file).Execute()
+
+Upload VPN certificate file V2
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+	siteId := "siteId_example" // string | Site ID
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
+	file := os.NewFile(1234, "some_file") // *os.File | Client VPN certificate file (exported from the VPN server). OpenVPN Client only supports .ovpn files; WireGuard Client only supports .conf files.
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.VPNAPI.UploadVpnCertificateFileKebabV2ByVersionHeader(context.Background(), omadacId, siteId).ApiVersion(apiVersion).File(file).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `VPNAPI.UploadVpnCertificateFileKebabV2ByVersionHeader``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `UploadVpnCertificateFileKebabV2ByVersionHeader`: OperationResponseVpnCertificateVO
+	fmt.Fprintf(os.Stdout, "Response from `VPNAPI.UploadVpnCertificateFileKebabV2ByVersionHeader`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+**siteId** | **string** | Site ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiUploadVpnCertificateFileKebabV2ByVersionHeaderRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
  **file** | ***os.File** | Client VPN certificate file (exported from the VPN server). OpenVPN Client only supports .ovpn files; WireGuard Client only supports .conf files. | 
 
 ### Return type

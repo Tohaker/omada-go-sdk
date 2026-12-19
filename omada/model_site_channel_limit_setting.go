@@ -19,6 +19,7 @@ var _ MappedNullable = &SiteChannelLimitSetting{}
 
 // SiteChannelLimitSetting Site channel limit setting.
 type SiteChannelLimitSetting struct {
+	// Site channel limit.
 	ChannelLimit *ChannelLimitSettingVO `json:"channelLimit,omitempty"`
 }
 

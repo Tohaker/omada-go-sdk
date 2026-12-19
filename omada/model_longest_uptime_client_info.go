@@ -17,7 +17,7 @@ import (
 // checks if the LongestUptimeClientInfo type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &LongestUptimeClientInfo{}
 
-// LongestUptimeClientInfo Longest uptime clients.
+// LongestUptimeClientInfo struct for LongestUptimeClientInfo
 type LongestUptimeClientInfo struct {
 	// Client MAC.
 	Mac *string `json:"mac,omitempty"`

@@ -17,7 +17,7 @@ import (
 // checks if the TopCpuUsageHealthOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &TopCpuUsageHealthOpenApiVO{}
 
-// TopCpuUsageHealthOpenApiVO Cpu information list
+// TopCpuUsageHealthOpenApiVO struct for TopCpuUsageHealthOpenApiVO
 type TopCpuUsageHealthOpenApiVO struct {
 	// CPU utilization
 	CpuUtil *int32 `json:"cpuUtil,omitempty"`

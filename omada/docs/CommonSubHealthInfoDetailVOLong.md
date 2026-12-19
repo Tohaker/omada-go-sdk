@@ -4,7 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AverageNum** | Pointer to [**[]TimeValueItemVOLong**](TimeValueItemVOLong.md) | List of common dimension value, such as rssi | [optional] 
+**AverageNum** | Pointer to **int32** | Average value of common dimension, such as rssi | [optional] 
+**PastNums** | Pointer to [**[]TimeValueItemVOLong**](TimeValueItemVOLong.md) | List of common dimension value, such as rssi | [optional] 
 **SummaryScore** | Pointer to **int32** | Sub dimension health score | [optional] 
 
 ## Methods
@@ -28,20 +29,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetAverageNum
 
-`func (o *CommonSubHealthInfoDetailVOLong) GetAverageNum() []TimeValueItemVOLong`
+`func (o *CommonSubHealthInfoDetailVOLong) GetAverageNum() int32`
 
 GetAverageNum returns the AverageNum field if non-nil, zero value otherwise.
 
 ### GetAverageNumOk
 
-`func (o *CommonSubHealthInfoDetailVOLong) GetAverageNumOk() (*[]TimeValueItemVOLong, bool)`
+`func (o *CommonSubHealthInfoDetailVOLong) GetAverageNumOk() (*int32, bool)`
 
 GetAverageNumOk returns a tuple with the AverageNum field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetAverageNum
 
-`func (o *CommonSubHealthInfoDetailVOLong) SetAverageNum(v []TimeValueItemVOLong)`
+`func (o *CommonSubHealthInfoDetailVOLong) SetAverageNum(v int32)`
 
 SetAverageNum sets AverageNum field to given value.
 
@@ -50,6 +51,31 @@ SetAverageNum sets AverageNum field to given value.
 `func (o *CommonSubHealthInfoDetailVOLong) HasAverageNum() bool`
 
 HasAverageNum returns a boolean if a field has been set.
+
+### GetPastNums
+
+`func (o *CommonSubHealthInfoDetailVOLong) GetPastNums() []TimeValueItemVOLong`
+
+GetPastNums returns the PastNums field if non-nil, zero value otherwise.
+
+### GetPastNumsOk
+
+`func (o *CommonSubHealthInfoDetailVOLong) GetPastNumsOk() (*[]TimeValueItemVOLong, bool)`
+
+GetPastNumsOk returns a tuple with the PastNums field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPastNums
+
+`func (o *CommonSubHealthInfoDetailVOLong) SetPastNums(v []TimeValueItemVOLong)`
+
+SetPastNums sets PastNums field to given value.
+
+### HasPastNums
+
+`func (o *CommonSubHealthInfoDetailVOLong) HasPastNums() bool`
+
+HasPastNums returns a boolean if a field has been set.
 
 ### GetSummaryScore
 

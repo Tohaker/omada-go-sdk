@@ -50,6 +50,20 @@ func Test_omada_SDWANAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test SDWANAPIService AutoCreateSdWanGroupNameV2", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+
+		resp, httpRes, err := apiClient.SDWANAPI.AutoCreateSdWanGroupNameV2(context.Background(), omadacId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test SDWANAPIService AutoSelectWanPortRecommendResult", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -85,6 +99,20 @@ func Test_omada_SDWANAPIService(t *testing.T) {
 		var omadacId string
 
 		resp, httpRes, err := apiClient.SDWANAPI.CheckSdWanGroupIpPool(context.Background(), omadacId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test SDWANAPIService CheckSdWanGroupIpPoolV2", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+
+		resp, httpRes, err := apiClient.SDWANAPI.CheckSdWanGroupIpPoolV2(context.Background(), omadacId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -129,6 +157,21 @@ func Test_omada_SDWANAPIService(t *testing.T) {
 		var groupId string
 
 		resp, httpRes, err := apiClient.SDWANAPI.FirstCheckConnection(context.Background(), omadacId, groupId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test SDWANAPIService FirstCheckConnectionV2", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+		var groupId string
+
+		resp, httpRes, err := apiClient.SDWANAPI.FirstCheckConnectionV2(context.Background(), omadacId, groupId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -201,6 +244,20 @@ func Test_omada_SDWANAPIService(t *testing.T) {
 		var groupId string
 
 		resp, httpRes, err := apiClient.SDWANAPI.GetSdWanGroupDevices(context.Background(), omadacId, groupId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test SDWANAPIService ModifyLan", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+
+		resp, httpRes, err := apiClient.SDWANAPI.ModifyLan(context.Background(), omadacId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

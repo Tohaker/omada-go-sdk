@@ -4,12 +4,18 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**NeedFullSync** | Pointer to **bool** |  | [optional] 
-**SupportArpTableGet** | Pointer to **bool** |  | [optional] 
-**SupportClientPortInfo** | Pointer to **bool** |  | [optional] 
-**SupportConfigSync** | Pointer to **bool** |  | [optional] 
-**SupportDhcpClient** | Pointer to **bool** |  | [optional] 
-**SupportRunningConfig** | Pointer to **bool** |  | [optional] 
+**CableTestSupport** | Pointer to **bool** | Whether cable test is supported | [optional] 
+**NeedFullSync** | Pointer to **bool** | Whether full sync button is clickable | [optional] 
+**StormRateModeSupport** | Pointer to **bool** | Whether storm rate mode is supported | [optional] 
+**SupportArpTable** | Pointer to **bool** | Whether ARP table can be obtained from Gateway | [optional] 
+**SupportArpTableGet** | Pointer to **bool** | Whether ARP table can be obtained from Gateway via GET | [optional] 
+**SupportClientPortInfo** | Pointer to **bool** | Whether client port information is displayed in detail page | [optional] 
+**SupportConfigSync** | Pointer to **bool** | Whether device supports configuration synchronization | [optional] 
+**SupportDhcpClient** | Pointer to **bool** | Whether DHCP client can be obtained from Gateway | [optional] 
+**SupportHwOffloadWithDpiEnable** | Pointer to **bool** | Whether hardware offload can be enabled with DPI | [optional] 
+**SupportHwOffloadWithIpsEnable** | Pointer to **bool** | Whether hardware offload can be enabled with IPS | [optional] 
+**SupportRunningConfig** | Pointer to **bool** | Whether device supports show running config | [optional] 
+**SupportTagNetwork** | Pointer to **bool** | Whether tagged network is supported | [optional] 
 
 ## Methods
 
@@ -29,6 +35,31 @@ will change when the set of required properties is changed
 NewOsgCapVOWithDefaults instantiates a new OsgCapVO object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetCableTestSupport
+
+`func (o *OsgCapVO) GetCableTestSupport() bool`
+
+GetCableTestSupport returns the CableTestSupport field if non-nil, zero value otherwise.
+
+### GetCableTestSupportOk
+
+`func (o *OsgCapVO) GetCableTestSupportOk() (*bool, bool)`
+
+GetCableTestSupportOk returns a tuple with the CableTestSupport field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCableTestSupport
+
+`func (o *OsgCapVO) SetCableTestSupport(v bool)`
+
+SetCableTestSupport sets CableTestSupport field to given value.
+
+### HasCableTestSupport
+
+`func (o *OsgCapVO) HasCableTestSupport() bool`
+
+HasCableTestSupport returns a boolean if a field has been set.
 
 ### GetNeedFullSync
 
@@ -54,6 +85,56 @@ SetNeedFullSync sets NeedFullSync field to given value.
 `func (o *OsgCapVO) HasNeedFullSync() bool`
 
 HasNeedFullSync returns a boolean if a field has been set.
+
+### GetStormRateModeSupport
+
+`func (o *OsgCapVO) GetStormRateModeSupport() bool`
+
+GetStormRateModeSupport returns the StormRateModeSupport field if non-nil, zero value otherwise.
+
+### GetStormRateModeSupportOk
+
+`func (o *OsgCapVO) GetStormRateModeSupportOk() (*bool, bool)`
+
+GetStormRateModeSupportOk returns a tuple with the StormRateModeSupport field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetStormRateModeSupport
+
+`func (o *OsgCapVO) SetStormRateModeSupport(v bool)`
+
+SetStormRateModeSupport sets StormRateModeSupport field to given value.
+
+### HasStormRateModeSupport
+
+`func (o *OsgCapVO) HasStormRateModeSupport() bool`
+
+HasStormRateModeSupport returns a boolean if a field has been set.
+
+### GetSupportArpTable
+
+`func (o *OsgCapVO) GetSupportArpTable() bool`
+
+GetSupportArpTable returns the SupportArpTable field if non-nil, zero value otherwise.
+
+### GetSupportArpTableOk
+
+`func (o *OsgCapVO) GetSupportArpTableOk() (*bool, bool)`
+
+GetSupportArpTableOk returns a tuple with the SupportArpTable field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSupportArpTable
+
+`func (o *OsgCapVO) SetSupportArpTable(v bool)`
+
+SetSupportArpTable sets SupportArpTable field to given value.
+
+### HasSupportArpTable
+
+`func (o *OsgCapVO) HasSupportArpTable() bool`
+
+HasSupportArpTable returns a boolean if a field has been set.
 
 ### GetSupportArpTableGet
 
@@ -155,6 +236,56 @@ SetSupportDhcpClient sets SupportDhcpClient field to given value.
 
 HasSupportDhcpClient returns a boolean if a field has been set.
 
+### GetSupportHwOffloadWithDpiEnable
+
+`func (o *OsgCapVO) GetSupportHwOffloadWithDpiEnable() bool`
+
+GetSupportHwOffloadWithDpiEnable returns the SupportHwOffloadWithDpiEnable field if non-nil, zero value otherwise.
+
+### GetSupportHwOffloadWithDpiEnableOk
+
+`func (o *OsgCapVO) GetSupportHwOffloadWithDpiEnableOk() (*bool, bool)`
+
+GetSupportHwOffloadWithDpiEnableOk returns a tuple with the SupportHwOffloadWithDpiEnable field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSupportHwOffloadWithDpiEnable
+
+`func (o *OsgCapVO) SetSupportHwOffloadWithDpiEnable(v bool)`
+
+SetSupportHwOffloadWithDpiEnable sets SupportHwOffloadWithDpiEnable field to given value.
+
+### HasSupportHwOffloadWithDpiEnable
+
+`func (o *OsgCapVO) HasSupportHwOffloadWithDpiEnable() bool`
+
+HasSupportHwOffloadWithDpiEnable returns a boolean if a field has been set.
+
+### GetSupportHwOffloadWithIpsEnable
+
+`func (o *OsgCapVO) GetSupportHwOffloadWithIpsEnable() bool`
+
+GetSupportHwOffloadWithIpsEnable returns the SupportHwOffloadWithIpsEnable field if non-nil, zero value otherwise.
+
+### GetSupportHwOffloadWithIpsEnableOk
+
+`func (o *OsgCapVO) GetSupportHwOffloadWithIpsEnableOk() (*bool, bool)`
+
+GetSupportHwOffloadWithIpsEnableOk returns a tuple with the SupportHwOffloadWithIpsEnable field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSupportHwOffloadWithIpsEnable
+
+`func (o *OsgCapVO) SetSupportHwOffloadWithIpsEnable(v bool)`
+
+SetSupportHwOffloadWithIpsEnable sets SupportHwOffloadWithIpsEnable field to given value.
+
+### HasSupportHwOffloadWithIpsEnable
+
+`func (o *OsgCapVO) HasSupportHwOffloadWithIpsEnable() bool`
+
+HasSupportHwOffloadWithIpsEnable returns a boolean if a field has been set.
+
 ### GetSupportRunningConfig
 
 `func (o *OsgCapVO) GetSupportRunningConfig() bool`
@@ -179,6 +310,31 @@ SetSupportRunningConfig sets SupportRunningConfig field to given value.
 `func (o *OsgCapVO) HasSupportRunningConfig() bool`
 
 HasSupportRunningConfig returns a boolean if a field has been set.
+
+### GetSupportTagNetwork
+
+`func (o *OsgCapVO) GetSupportTagNetwork() bool`
+
+GetSupportTagNetwork returns the SupportTagNetwork field if non-nil, zero value otherwise.
+
+### GetSupportTagNetworkOk
+
+`func (o *OsgCapVO) GetSupportTagNetworkOk() (*bool, bool)`
+
+GetSupportTagNetworkOk returns a tuple with the SupportTagNetwork field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSupportTagNetwork
+
+`func (o *OsgCapVO) SetSupportTagNetwork(v bool)`
+
+SetSupportTagNetwork sets SupportTagNetwork field to given value.
+
+### HasSupportTagNetwork
+
+`func (o *OsgCapVO) HasSupportTagNetwork() bool`
+
+HasSupportTagNetwork returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

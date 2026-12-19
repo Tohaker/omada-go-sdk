@@ -23,9 +23,9 @@ import (
 type OSPFAPI interface {
 
 	/*
-	BatchDeleteOspfInterface Batch Delete Ospf Interface
+	BatchDeleteOspfInterface Batch delete existing OSPF interfaces
 
-	Batch Delete Ospf Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify
+	Batch Delete OSPF Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -39,9 +39,9 @@ type OSPFAPI interface {
 	BatchDeleteOspfInterfaceExecute(r OSPFAPIBatchDeleteOspfInterfaceRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	BatchDeleteOspfProcess Batch Delete Ospf Process
+	BatchDeleteOspfProcess Batch delete existing OSPF processes
 
-	Batch Delete Ospf Process.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify
+	Batch Delete OSPF Process.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -55,9 +55,9 @@ type OSPFAPI interface {
 	BatchDeleteOspfProcessExecute(r OSPFAPIBatchDeleteOspfProcessRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	CreateOspfInterface Create Ospf Interface
+	CreateOspfInterface Create OSPF interface
 
-	Create Ospf Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-43904  -  The interface ID already exists.<br/>-43916  -  The device does not support OSPF.<br/>-43917  -  The device does not support loopback interface.<br/>-43921  -  The Dead Interval cannot be smaller than or equal to the Hello Interval.
+	Create OSPF Interface. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-43904  -  The interface ID already exists.<br/>-43916  -  The device does not support OSPF.<br/>-43917  -  The device does not support loopback interface.<br/>-43921  -  The Dead Interval cannot be smaller than or equal to the Hello Interval.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -71,9 +71,9 @@ type OSPFAPI interface {
 	CreateOspfInterfaceExecute(r OSPFAPICreateOspfInterfaceRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	CreateOspfProcess Create Ospf Process
+	CreateOspfProcess Create OSPF process
 
-	Create Ospf Process.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-43900  -  The number of device OSPF Process has reached the upper limit.<br/>-43901  -  The process ID already exists.<br/>-43912  -  The OSPF process has duplicate networks.<br/>-43913  -  The OSPF process router ID is invalid.<br/>-43915  -  The OSPF process has invalid network IP.<br/>-43916  -  The device does not support OSPF.<br/>-43918  -  The OSPF process area type is invalid.<br/>-43920  -  The area ID cannot be duplicated.
+	Create OSPF Process. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-43900  -  The number of device OSPF Process has reached the upper limit.<br/>-43901  -  The process ID already exists.<br/>-43912  -  The OSPF process has duplicate networks.<br/>-43913  -  The OSPF process router ID is invalid.<br/>-43915  -  The OSPF process has invalid network IP.<br/>-43916  -  The device does not support OSPF.<br/>-43918  -  The OSPF process area type is invalid.<br/>-43920  -  The area ID cannot be duplicated.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -87,15 +87,15 @@ type OSPFAPI interface {
 	CreateOspfProcessExecute(r OSPFAPICreateOspfProcessRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	DeleteOspfInterface Delete Ospf Interface
+	DeleteOspfInterface Delete OSPF interface
 
-	Delete Ospf Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify
+	Delete OSPF Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param switchMac Switch MAC address, like AA-BB-CC-DD-EE-FF
-	@param ospfInterfaceId Ospf Interface ID
+	@param ospfInterfaceId OSPF Interface ID
 	@return OSPFAPIDeleteOspfInterfaceRequest
 	*/
 	DeleteOspfInterface(ctx context.Context, omadacId string, siteId string, switchMac string, ospfInterfaceId string) OSPFAPIDeleteOspfInterfaceRequest
@@ -105,15 +105,15 @@ type OSPFAPI interface {
 	DeleteOspfInterfaceExecute(r OSPFAPIDeleteOspfInterfaceRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	DeleteOspfProcess Delete Ospf Process
+	DeleteOspfProcess Delete OSPF process
 
-	Delete Ospf Process.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify
+	Delete OSPF Process.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param switchMac Switch MAC address, like AA-BB-CC-DD-EE-FF
-	@param ospfProcessId Ospf Process ID
+	@param ospfProcessId OSPF Process ID
 	@return OSPFAPIDeleteOspfProcessRequest
 	*/
 	DeleteOspfProcess(ctx context.Context, omadacId string, siteId string, switchMac string, ospfProcessId string) OSPFAPIDeleteOspfProcessRequest
@@ -123,9 +123,45 @@ type OSPFAPI interface {
 	DeleteOspfProcessExecute(r OSPFAPIDeleteOspfProcessRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	GetGridOspfInterface Get Ospf Interface list
+	DeleteStackOspfInterface Delete OSPF interface on stack
 
-	Get Ospf Interface list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only
+	Delete OSPF interface on a stack device.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param stackId Stack ID
+	@param ospfInterfaceId OSPF Interface ID
+	@return OSPFAPIDeleteStackOspfInterfaceRequest
+	*/
+	DeleteStackOspfInterface(ctx context.Context, omadacId string, siteId string, stackId string, ospfInterfaceId string) OSPFAPIDeleteStackOspfInterfaceRequest
+
+	// DeleteStackOspfInterfaceExecute executes the request
+	//  @return OperationResponseWithoutResult
+	DeleteStackOspfInterfaceExecute(r OSPFAPIDeleteStackOspfInterfaceRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	DeleteStackOspfProcess Delete OSPF process on stack
+
+	Delete OSPF process on a stack device.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param stackId Stack ID
+	@param ospfProcessId OSPF Process ID
+	@return OSPFAPIDeleteStackOspfProcessRequest
+	*/
+	DeleteStackOspfProcess(ctx context.Context, omadacId string, siteId string, stackId string, ospfProcessId string) OSPFAPIDeleteStackOspfProcessRequest
+
+	// DeleteStackOspfProcessExecute executes the request
+	//  @return OperationResponseWithoutResult
+	DeleteStackOspfProcessExecute(r OSPFAPIDeleteStackOspfProcessRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	GetGridOspfInterface Get OSPF interface list
+
+	Get OSPF Interface list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -139,9 +175,9 @@ type OSPFAPI interface {
 	GetGridOspfInterfaceExecute(r OSPFAPIGetGridOspfInterfaceRequest) (*OperationResponseGridVOOspfInterfaceOpenApiVO, *http.Response, error)
 
 	/*
-	GetGridOspfProcess Get Ospf Process list
+	GetGridOspfProcess Get OSPF process list
 
-	Get Ospf Process list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only
+	Get OSPF Process list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -157,23 +193,42 @@ type OSPFAPI interface {
 	/*
 	GetOspfDevice Get Ospf Device list
 
-	Get Ospf Device list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only
+	Get Ospf Device list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return OSPFAPIGetOspfDeviceRequest
+
+	Deprecated
 	*/
 	GetOspfDevice(ctx context.Context, omadacId string, siteId string) OSPFAPIGetOspfDeviceRequest
 
 	// GetOspfDeviceExecute executes the request
 	//  @return OperationResponseListOspfDeviceOpenApiVO
+	// Deprecated
 	GetOspfDeviceExecute(r OSPFAPIGetOspfDeviceRequest) (*OperationResponseListOspfDeviceOpenApiVO, *http.Response, error)
 
 	/*
-	GetOswVlanIf Get Switch Vlan Interface list for OSPF
+	GetOspfDeviceV2 Get OSPF device list
 
-	Get Switch Vlan Interface list for OSPF.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only
+	Get OSPF Device list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return OSPFAPIGetOspfDeviceV2Request
+	*/
+	GetOspfDeviceV2(ctx context.Context, omadacId string, siteId string) OSPFAPIGetOspfDeviceV2Request
+
+	// GetOspfDeviceV2Execute executes the request
+	//  @return OperationResponseListOspfDeviceOpenApiVO
+	GetOspfDeviceV2Execute(r OSPFAPIGetOspfDeviceV2Request) (*OperationResponseListOspfDeviceOpenApiVO, *http.Response, error)
+
+	/*
+	GetOswVlanIf Get switch VLAN interface list for OSPF
+
+	Get Switch VLAN Interface list for OSPF.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -188,9 +243,9 @@ type OSPFAPI interface {
 	GetOswVlanIfExecute(r OSPFAPIGetOswVlanIfRequest) (*OperationResponseListVlanInterfaceOpenApiVO, *http.Response, error)
 
 	/*
-	GetStackVlanIf Get Stack Vlan Interface list for OSPF
+	GetStackVlanIf Get stack VLAN interface list for OSPF
 
-	Get Stack Vlan Interface list for OSPF.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only
+	Get Stack VLAN Interface list for OSPF.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -205,14 +260,14 @@ type OSPFAPI interface {
 	GetStackVlanIfExecute(r OSPFAPIGetStackVlanIfRequest) (*OperationResponseListVlanInterfaceOpenApiVO, *http.Response, error)
 
 	/*
-	ModifyOspfInterface Modify Ospf Interface
+	ModifyOspfInterface Modify OSPF interface
 
-	Modify Ospf Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-43904  -  The interface ID already exists.<br/>-43905  -  OSPF Interface does not exist.<br/>-43914  -  The device name cannot be changed.<br/>-43916  -  The device does not support OSPF.<br/>-43917  -  The device does not support loopback interface.<br/>-43921  -  The Dead Interval cannot be smaller than or equal to the Hello Interval.
+	Modify OSPF Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-43904  -  The interface ID already exists.<br/>-43905  -  OSPF Interface does not exist.<br/>-43914  -  The device name cannot be changed.<br/>-43916  -  The device does not support OSPF.<br/>-43917  -  The device does not support loopback interface.<br/>-43921  -  The Dead Interval cannot be smaller than or equal to the Hello Interval.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param ospfInterfaceId Ospf Interface ID
+	@param ospfInterfaceId OSPF Interface ID
 	@return OSPFAPIModifyOspfInterfaceRequest
 	*/
 	ModifyOspfInterface(ctx context.Context, omadacId string, siteId string, ospfInterfaceId string) OSPFAPIModifyOspfInterfaceRequest
@@ -222,14 +277,14 @@ type OSPFAPI interface {
 	ModifyOspfInterfaceExecute(r OSPFAPIModifyOspfInterfaceRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	ModifyOspfProcess Modify Ospf Process
+	ModifyOspfProcess Modify OSPF process
 
-	Modify Ospf Process.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-43902  -  OSPF Process does not exist.<br/>-43912  -  The OSPF process has duplicate networks.<br/>-43913  -  The OSPF process router ID is invalid.<br/>-43914  -  The device name cannot be changed.<br/>-43915  -  The OSPF process has invalid network IP.<br/>-43916  -  The device does not support OSPF.<br/>-43918  -  The OSPF process area type is invalid.<br/>-43919  -  The process ID cannot be modified.<br/>-43920  -  The area ID cannot be duplicated.
+	Modify OSPF Process.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-43902  -  OSPF Process does not exist.<br/>-43912  -  The OSPF process has duplicate networks.<br/>-43913  -  The OSPF process router ID is invalid.<br/>-43914  -  The device name cannot be changed.<br/>-43915  -  The OSPF process has invalid network IP.<br/>-43916  -  The device does not support OSPF.<br/>-43918  -  The OSPF process area type is invalid.<br/>-43919  -  The process ID cannot be modified.<br/>-43920  -  The area ID cannot be duplicated.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param ospfProcessId Ospf Process ID
+	@param ospfProcessId OSPF Process ID
 	@return OSPFAPIModifyOspfProcessRequest
 	*/
 	ModifyOspfProcess(ctx context.Context, omadacId string, siteId string, ospfProcessId string) OSPFAPIModifyOspfProcessRequest
@@ -260,9 +315,9 @@ func (r OSPFAPIBatchDeleteOspfInterfaceRequest) Execute() (*OperationResponseWit
 }
 
 /*
-BatchDeleteOspfInterface Batch Delete Ospf Interface
+BatchDeleteOspfInterface Batch delete existing OSPF interfaces
 
-Batch Delete Ospf Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify
+Batch Delete OSPF Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -392,9 +447,9 @@ func (r OSPFAPIBatchDeleteOspfProcessRequest) Execute() (*OperationResponseWitho
 }
 
 /*
-BatchDeleteOspfProcess Batch Delete Ospf Process
+BatchDeleteOspfProcess Batch delete existing OSPF processes
 
-Batch Delete Ospf Process.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify
+Batch Delete OSPF Process.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -524,9 +579,9 @@ func (r OSPFAPICreateOspfInterfaceRequest) Execute() (*OperationResponseWithoutR
 }
 
 /*
-CreateOspfInterface Create Ospf Interface
+CreateOspfInterface Create OSPF interface
 
-Create Ospf Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-43904  -  The interface ID already exists.<br/>-43916  -  The device does not support OSPF.<br/>-43917  -  The device does not support loopback interface.<br/>-43921  -  The Dead Interval cannot be smaller than or equal to the Hello Interval.
+Create OSPF Interface. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-43904  -  The interface ID already exists.<br/>-43916  -  The device does not support OSPF.<br/>-43917  -  The device does not support loopback interface.<br/>-43921  -  The Dead Interval cannot be smaller than or equal to the Hello Interval.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -656,9 +711,9 @@ func (r OSPFAPICreateOspfProcessRequest) Execute() (*OperationResponseWithoutRes
 }
 
 /*
-CreateOspfProcess Create Ospf Process
+CreateOspfProcess Create OSPF process
 
-Create Ospf Process.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-43900  -  The number of device OSPF Process has reached the upper limit.<br/>-43901  -  The process ID already exists.<br/>-43912  -  The OSPF process has duplicate networks.<br/>-43913  -  The OSPF process router ID is invalid.<br/>-43915  -  The OSPF process has invalid network IP.<br/>-43916  -  The device does not support OSPF.<br/>-43918  -  The OSPF process area type is invalid.<br/>-43920  -  The area ID cannot be duplicated.
+Create OSPF Process. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-43900  -  The number of device OSPF Process has reached the upper limit.<br/>-43901  -  The process ID already exists.<br/>-43912  -  The OSPF process has duplicate networks.<br/>-43913  -  The OSPF process router ID is invalid.<br/>-43915  -  The OSPF process has invalid network IP.<br/>-43916  -  The device does not support OSPF.<br/>-43918  -  The OSPF process area type is invalid.<br/>-43920  -  The area ID cannot be duplicated.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -784,15 +839,15 @@ func (r OSPFAPIDeleteOspfInterfaceRequest) Execute() (*OperationResponseWithoutR
 }
 
 /*
-DeleteOspfInterface Delete Ospf Interface
+DeleteOspfInterface Delete OSPF interface
 
-Delete Ospf Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify
+Delete OSPF Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param switchMac Switch MAC address, like AA-BB-CC-DD-EE-FF
- @param ospfInterfaceId Ospf Interface ID
+ @param ospfInterfaceId OSPF Interface ID
  @return OSPFAPIDeleteOspfInterfaceRequest
 */
 func (a *OSPFAPIService) DeleteOspfInterface(ctx context.Context, omadacId string, siteId string, switchMac string, ospfInterfaceId string) OSPFAPIDeleteOspfInterfaceRequest {
@@ -913,15 +968,15 @@ func (r OSPFAPIDeleteOspfProcessRequest) Execute() (*OperationResponseWithoutRes
 }
 
 /*
-DeleteOspfProcess Delete Ospf Process
+DeleteOspfProcess Delete OSPF process
 
-Delete Ospf Process.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify
+Delete OSPF Process.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param switchMac Switch MAC address, like AA-BB-CC-DD-EE-FF
- @param ospfProcessId Ospf Process ID
+ @param ospfProcessId OSPF Process ID
  @return OSPFAPIDeleteOspfProcessRequest
 */
 func (a *OSPFAPIService) DeleteOspfProcess(ctx context.Context, omadacId string, siteId string, switchMac string, ospfProcessId string) OSPFAPIDeleteOspfProcessRequest {
@@ -1028,6 +1083,264 @@ func (a *OSPFAPIService) DeleteOspfProcessExecute(r OSPFAPIDeleteOspfProcessRequ
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type OSPFAPIDeleteStackOspfInterfaceRequest struct {
+	ctx context.Context
+	ApiService OSPFAPI
+	omadacId string
+	siteId string
+	stackId string
+	ospfInterfaceId string
+}
+
+func (r OSPFAPIDeleteStackOspfInterfaceRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.DeleteStackOspfInterfaceExecute(r)
+}
+
+/*
+DeleteStackOspfInterface Delete OSPF interface on stack
+
+Delete OSPF interface on a stack device.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param stackId Stack ID
+ @param ospfInterfaceId OSPF Interface ID
+ @return OSPFAPIDeleteStackOspfInterfaceRequest
+*/
+func (a *OSPFAPIService) DeleteStackOspfInterface(ctx context.Context, omadacId string, siteId string, stackId string, ospfInterfaceId string) OSPFAPIDeleteStackOspfInterfaceRequest {
+	return OSPFAPIDeleteStackOspfInterfaceRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		stackId: stackId,
+		ospfInterfaceId: ospfInterfaceId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *OSPFAPIService) DeleteStackOspfInterfaceExecute(r OSPFAPIDeleteStackOspfInterfaceRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodDelete
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OSPFAPIService.DeleteStackOspfInterface")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/ospf-interface/{ospfInterfaceId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"stackId"+"}", url.PathEscape(parameterValueToString(r.stackId, "stackId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"ospfInterfaceId"+"}", url.PathEscape(parameterValueToString(r.ospfInterfaceId, "ospfInterfaceId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type OSPFAPIDeleteStackOspfProcessRequest struct {
+	ctx context.Context
+	ApiService OSPFAPI
+	omadacId string
+	siteId string
+	stackId string
+	ospfProcessId string
+}
+
+func (r OSPFAPIDeleteStackOspfProcessRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.DeleteStackOspfProcessExecute(r)
+}
+
+/*
+DeleteStackOspfProcess Delete OSPF process on stack
+
+Delete OSPF process on a stack device.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param stackId Stack ID
+ @param ospfProcessId OSPF Process ID
+ @return OSPFAPIDeleteStackOspfProcessRequest
+*/
+func (a *OSPFAPIService) DeleteStackOspfProcess(ctx context.Context, omadacId string, siteId string, stackId string, ospfProcessId string) OSPFAPIDeleteStackOspfProcessRequest {
+	return OSPFAPIDeleteStackOspfProcessRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		stackId: stackId,
+		ospfProcessId: ospfProcessId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *OSPFAPIService) DeleteStackOspfProcessExecute(r OSPFAPIDeleteStackOspfProcessRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodDelete
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OSPFAPIService.DeleteStackOspfProcess")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/ospf-process/{ospfProcessId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"stackId"+"}", url.PathEscape(parameterValueToString(r.stackId, "stackId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"ospfProcessId"+"}", url.PathEscape(parameterValueToString(r.ospfProcessId, "ospfProcessId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type OSPFAPIGetGridOspfInterfaceRequest struct {
 	ctx context.Context
 	ApiService OSPFAPI
@@ -1037,13 +1350,13 @@ type OSPFAPIGetGridOspfInterfaceRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r OSPFAPIGetGridOspfInterfaceRequest) Page(page int32) OSPFAPIGetGridOspfInterfaceRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r OSPFAPIGetGridOspfInterfaceRequest) PageSize(pageSize int32) OSPFAPIGetGridOspfInterfaceRequest {
 	r.pageSize = &pageSize
 	return r
@@ -1054,9 +1367,9 @@ func (r OSPFAPIGetGridOspfInterfaceRequest) Execute() (*OperationResponseGridVOO
 }
 
 /*
-GetGridOspfInterface Get Ospf Interface list
+GetGridOspfInterface Get OSPF interface list
 
-Get Ospf Interface list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only
+Get OSPF Interface list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1094,15 +1407,21 @@ func (a *OSPFAPIService) GetGridOspfInterfaceExecute(r OSPFAPIGetGridOspfInterfa
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -1180,13 +1499,13 @@ type OSPFAPIGetGridOspfProcessRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r OSPFAPIGetGridOspfProcessRequest) Page(page int32) OSPFAPIGetGridOspfProcessRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r OSPFAPIGetGridOspfProcessRequest) PageSize(pageSize int32) OSPFAPIGetGridOspfProcessRequest {
 	r.pageSize = &pageSize
 	return r
@@ -1197,9 +1516,9 @@ func (r OSPFAPIGetGridOspfProcessRequest) Execute() (*OperationResponseGridVOOsp
 }
 
 /*
-GetGridOspfProcess Get Ospf Process list
+GetGridOspfProcess Get OSPF process list
 
-Get Ospf Process list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only
+Get OSPF Process list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1237,15 +1556,21 @@ func (a *OSPFAPIService) GetGridOspfProcessExecute(r OSPFAPIGetGridOspfProcessRe
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -1328,12 +1653,14 @@ func (r OSPFAPIGetOspfDeviceRequest) Execute() (*OperationResponseListOspfDevice
 /*
 GetOspfDevice Get Ospf Device list
 
-Get Ospf Device list.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only
+Get Ospf Device list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return OSPFAPIGetOspfDeviceRequest
+
+Deprecated
 */
 func (a *OSPFAPIService) GetOspfDevice(ctx context.Context, omadacId string, siteId string) OSPFAPIGetOspfDeviceRequest {
 	return OSPFAPIGetOspfDeviceRequest{
@@ -1346,6 +1673,7 @@ func (a *OSPFAPIService) GetOspfDevice(ctx context.Context, omadacId string, sit
 
 // Execute executes the request
 //  @return OperationResponseListOspfDeviceOpenApiVO
+// Deprecated
 func (a *OSPFAPIService) GetOspfDeviceExecute(r OSPFAPIGetOspfDeviceRequest) (*OperationResponseListOspfDeviceOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -1435,6 +1763,127 @@ func (a *OSPFAPIService) GetOspfDeviceExecute(r OSPFAPIGetOspfDeviceRequest) (*O
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type OSPFAPIGetOspfDeviceV2Request struct {
+	ctx context.Context
+	ApiService OSPFAPI
+	omadacId string
+	siteId string
+}
+
+func (r OSPFAPIGetOspfDeviceV2Request) Execute() (*OperationResponseListOspfDeviceOpenApiVO, *http.Response, error) {
+	return r.ApiService.GetOspfDeviceV2Execute(r)
+}
+
+/*
+GetOspfDeviceV2 Get OSPF device list
+
+Get OSPF Device list.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return OSPFAPIGetOspfDeviceV2Request
+*/
+func (a *OSPFAPIService) GetOspfDeviceV2(ctx context.Context, omadacId string, siteId string) OSPFAPIGetOspfDeviceV2Request {
+	return OSPFAPIGetOspfDeviceV2Request{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseListOspfDeviceOpenApiVO
+func (a *OSPFAPIService) GetOspfDeviceV2Execute(r OSPFAPIGetOspfDeviceV2Request) (*OperationResponseListOspfDeviceOpenApiVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseListOspfDeviceOpenApiVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OSPFAPIService.GetOspfDeviceV2")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/ospf/devices"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type OSPFAPIGetOswVlanIfRequest struct {
 	ctx context.Context
 	ApiService OSPFAPI
@@ -1448,9 +1897,9 @@ func (r OSPFAPIGetOswVlanIfRequest) Execute() (*OperationResponseListVlanInterfa
 }
 
 /*
-GetOswVlanIf Get Switch Vlan Interface list for OSPF
+GetOswVlanIf Get switch VLAN interface list for OSPF
 
-Get Switch Vlan Interface list for OSPF.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only
+Get Switch VLAN Interface list for OSPF.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1573,9 +2022,9 @@ func (r OSPFAPIGetStackVlanIfRequest) Execute() (*OperationResponseListVlanInter
 }
 
 /*
-GetStackVlanIf Get Stack Vlan Interface list for OSPF
+GetStackVlanIf Get stack VLAN interface list for OSPF
 
-Get Stack Vlan Interface list for OSPF.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager View Only<br/>Site Device Manager View Only
+Get Stack VLAN Interface list for OSPF.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page View Only<br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1704,14 +2153,14 @@ func (r OSPFAPIModifyOspfInterfaceRequest) Execute() (*OperationResponseWithoutR
 }
 
 /*
-ModifyOspfInterface Modify Ospf Interface
+ModifyOspfInterface Modify OSPF interface
 
-Modify Ospf Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-43904  -  The interface ID already exists.<br/>-43905  -  OSPF Interface does not exist.<br/>-43914  -  The device name cannot be changed.<br/>-43916  -  The device does not support OSPF.<br/>-43917  -  The device does not support loopback interface.<br/>-43921  -  The Dead Interval cannot be smaller than or equal to the Hello Interval.
+Modify OSPF Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-43904  -  The interface ID already exists.<br/>-43905  -  OSPF Interface does not exist.<br/>-43914  -  The device name cannot be changed.<br/>-43916  -  The device does not support OSPF.<br/>-43917  -  The device does not support loopback interface.<br/>-43921  -  The Dead Interval cannot be smaller than or equal to the Hello Interval.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param ospfInterfaceId Ospf Interface ID
+ @param ospfInterfaceId OSPF Interface ID
  @return OSPFAPIModifyOspfInterfaceRequest
 */
 func (a *OSPFAPIService) ModifyOspfInterface(ctx context.Context, omadacId string, siteId string, ospfInterfaceId string) OSPFAPIModifyOspfInterfaceRequest {
@@ -1840,14 +2289,14 @@ func (r OSPFAPIModifyOspfProcessRequest) Execute() (*OperationResponseWithoutRes
 }
 
 /*
-ModifyOspfProcess Modify Ospf Process
+ModifyOspfProcess Modify OSPF process
 
-Modify Ospf Process.<br/><br/>The interface requires one of the permissions: <br/>Site Settings Manager Modify<br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-43902  -  OSPF Process does not exist.<br/>-43912  -  The OSPF process has duplicate networks.<br/>-43913  -  The OSPF process router ID is invalid.<br/>-43914  -  The device name cannot be changed.<br/>-43915  -  The OSPF process has invalid network IP.<br/>-43916  -  The device does not support OSPF.<br/>-43918  -  The OSPF process area type is invalid.<br/>-43919  -  The process ID cannot be modified.<br/>-43920  -  The area ID cannot be duplicated.
+Modify OSPF Process.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-43902  -  OSPF Process does not exist.<br/>-43912  -  The OSPF process has duplicate networks.<br/>-43913  -  The OSPF process router ID is invalid.<br/>-43914  -  The device name cannot be changed.<br/>-43915  -  The OSPF process has invalid network IP.<br/>-43916  -  The device does not support OSPF.<br/>-43918  -  The OSPF process area type is invalid.<br/>-43919  -  The process ID cannot be modified.<br/>-43920  -  The area ID cannot be duplicated.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param ospfProcessId Ospf Process ID
+ @param ospfProcessId OSPF Process ID
  @return OSPFAPIModifyOspfProcessRequest
 */
 func (a *OSPFAPIService) ModifyOspfProcess(ctx context.Context, omadacId string, siteId string, ospfProcessId string) OSPFAPIModifyOspfProcessRequest {

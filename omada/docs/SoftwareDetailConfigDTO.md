@@ -4,13 +4,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Software0Active** | Pointer to **string** | Status of ONU software 0.Software0Active should be a value as follows:ACTIVE,INACTIVE | [optional] 
-**Software0Commited** | Pointer to **string** | Commit status of ONU software 0.Software0Commited should be a value as follows:COMMITED,UNCOMMITED | [optional] 
-**Software0Valid** | Pointer to **string** | Validity of ONU software 0.Software0Valid should be a value as follows:VALID,INVALID | [optional] 
+**Software0Active** | Pointer to **string** | Status of ONU software 0.Software0Active should be a value as follows:ACTIVE,INACTIVE. | [optional] 
+**Software0Commited** | Pointer to **string** | Commit status of ONU software 0.Software0Commited should be a value as follows:COMMITED,UNCOMMITED. | [optional] 
+**Software0Valid** | Pointer to **string** | Validity of ONU software 0.Software0Valid should be a value as follows:VALID,INVALID. | [optional] 
 **Software0Version** | Pointer to **string** | Software0 version should contain 1 to 14 ASCII characters. | [optional] 
-**Software1Active** | Pointer to **string** | Status of ONU software 1.software1Active should be a value as follows:ACTIVE,INACTIVE | [optional] 
-**Software1Commited** | Pointer to **string** | Commit status of ONU software 1.Software1Commited should be a value as follows:COMMITED,UNCOMMITED | [optional] 
-**Software1Valid** | Pointer to **string** | Validity of ONU software 1.software1Valid should be a value as follows:VALID,INVALID | [optional] 
+**Software1Active** | Pointer to **string** | Status of ONU software 1.software1Active should be a value as follows:ACTIVE,INACTIVE. | [optional] 
+**Software1Commited** | Pointer to **string** | Commit status of ONU software 1.Software1Commited should be a value as follows:COMMITED,UNCOMMITED. | [optional] 
+**Software1Valid** | Pointer to **string** | Validity of ONU software 1.software1Valid should be a value as follows:VALID,INVALID. | [optional] 
 **Software1Version** | Pointer to **string** | Software1 version should contain 1 to 14 ASCII characters. | [optional] 
 
 ## Methods

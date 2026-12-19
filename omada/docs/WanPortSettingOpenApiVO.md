@@ -4,13 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**DslSetting** | Pointer to [**WanPortDslSettingOpenApiVO**](WanPortDslSettingOpenApiVO.md) |  | [optional] 
+**DslSetting** | Pointer to [**WanPortDslSettingOpenApiVO**](WanPortDslSettingOpenApiVO.md) | DSL settings. Only for DSL WAN. | [optional] 
+**Id** | Pointer to **string** | ID of portId,unified primary ID | [optional] 
 **PortDescription** | Pointer to **string** | Port description should contain 1 to 32 characters. | [optional] 
-**PortId** | **string** | Port ID | 
+**PortId** | **string** | Port ID. This field will be removed in a future release; use id instead. | 
 **PortName** | Pointer to **string** | Port name | [optional] 
-**WanPortIpv4Setting** | [**WanPortIpv4SettingOpenApiVO**](WanPortIpv4SettingOpenApiVO.md) |  | 
-**WanPortIpv6Setting** | [**WanPortIpv6SettingOpenApiVO**](WanPortIpv6SettingOpenApiVO.md) |  | 
-**WanPortMacSetting** | [**WanPortMacSettingOpenApiVO**](WanPortMacSettingOpenApiVO.md) |  | 
+**WanPortIpv4Setting** | [**WanPortIpv4SettingOpenApiVO**](WanPortIpv4SettingOpenApiVO.md) | Port IPv4 setting | 
+**WanPortIpv6Setting** | [**WanPortIpv6SettingOpenApiVO**](WanPortIpv6SettingOpenApiVO.md) | Port IPv6 setting | 
+**WanPortMacSetting** | [**WanPortMacSettingOpenApiVO**](WanPortMacSettingOpenApiVO.md) | Port MAC setting | 
 
 ## Methods
 
@@ -55,6 +56,31 @@ SetDslSetting sets DslSetting field to given value.
 `func (o *WanPortSettingOpenApiVO) HasDslSetting() bool`
 
 HasDslSetting returns a boolean if a field has been set.
+
+### GetId
+
+`func (o *WanPortSettingOpenApiVO) GetId() string`
+
+GetId returns the Id field if non-nil, zero value otherwise.
+
+### GetIdOk
+
+`func (o *WanPortSettingOpenApiVO) GetIdOk() (*string, bool)`
+
+GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetId
+
+`func (o *WanPortSettingOpenApiVO) SetId(v string)`
+
+SetId sets Id field to given value.
+
+### HasId
+
+`func (o *WanPortSettingOpenApiVO) HasId() bool`
+
+HasId returns a boolean if a field has been set.
 
 ### GetPortDescription
 

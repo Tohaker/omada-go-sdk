@@ -25,7 +25,7 @@ type OuiBasedVlanApOpenApiVO struct {
 	Enable bool `json:"enable"`
 	// Ap Rule name should contain 1 to 128 characters.
 	Name string `json:"name"`
-	// Basic vlan-oui-priority configuration of oui based vlan rule. Cannot be empty.
+	// Basic vlan-oui-priority configuration of oui based vlan rule. Cannot be empty, and should contain at most 256 entries.
 	RuleCombine []VlanOuiModeOpenApiVO `json:"ruleCombine"`
 	// Configured ssid list.
 	SsidIdList []string `json:"ssidIdList"`

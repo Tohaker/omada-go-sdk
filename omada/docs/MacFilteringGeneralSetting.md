@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Direction** | Pointer to [**GatewayDirectionEntity**](GatewayDirectionEntity.md) |  | [optional] 
-**Enable** | **bool** | Enable of the MAC filtering general setting. | 
+**Direction** | Pointer to [**GatewayDirectionEntity**](GatewayDirectionEntity.md) | Direction of the MAC filtering general setting. | [optional] 
+**Enable** | **bool** | Whether MAC filtering is enabled. true: enabled; false: disabled. Required. | 
 **FilterMode** | Pointer to **int32** | Filter mode should be a value as follows: 0: allow; 1: deny. | [optional] 
 
 ## Methods

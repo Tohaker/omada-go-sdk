@@ -17,10 +17,12 @@ import (
 // checks if the DevicePoePorts type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &DevicePoePorts{}
 
-// DevicePoePorts Device poe ports info.
+// DevicePoePorts struct for DevicePoePorts
 type DevicePoePorts struct {
 	// List of ports supporting Poe.
 	PoePortIds []int32 `json:"poePortIds,omitempty"`
+	// List of standard ports (unit/slot/port) of the device, used to identify ports of stack members.
+	PoeStandardPorts []OswStandPortVO `json:"poeStandardPorts,omitempty"`
 	// Total port num.
 	PortNum *int32 `json:"portNum,omitempty"`
 }
@@ -74,6 +76,38 @@ func (o *DevicePoePorts) SetPoePortIds(v []int32) {
 	o.PoePortIds = v
 }
 
+// GetPoeStandardPorts returns the PoeStandardPorts field value if set, zero value otherwise.
+func (o *DevicePoePorts) GetPoeStandardPorts() []OswStandPortVO {
+	if o == nil || IsNil(o.PoeStandardPorts) {
+		var ret []OswStandPortVO
+		return ret
+	}
+	return o.PoeStandardPorts
+}
+
+// GetPoeStandardPortsOk returns a tuple with the PoeStandardPorts field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DevicePoePorts) GetPoeStandardPortsOk() ([]OswStandPortVO, bool) {
+	if o == nil || IsNil(o.PoeStandardPorts) {
+		return nil, false
+	}
+	return o.PoeStandardPorts, true
+}
+
+// HasPoeStandardPorts returns a boolean if a field has been set.
+func (o *DevicePoePorts) HasPoeStandardPorts() bool {
+	if o != nil && !IsNil(o.PoeStandardPorts) {
+		return true
+	}
+
+	return false
+}
+
+// SetPoeStandardPorts gets a reference to the given []OswStandPortVO and assigns it to the PoeStandardPorts field.
+func (o *DevicePoePorts) SetPoeStandardPorts(v []OswStandPortVO) {
+	o.PoeStandardPorts = v
+}
+
 // GetPortNum returns the PortNum field value if set, zero value otherwise.
 func (o *DevicePoePorts) GetPortNum() int32 {
 	if o == nil || IsNil(o.PortNum) {
@@ -118,6 +152,9 @@ func (o DevicePoePorts) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.PoePortIds) {
 		toSerialize["poePortIds"] = o.PoePortIds
+	}
+	if !IsNil(o.PoeStandardPorts) {
+		toSerialize["poeStandardPorts"] = o.PoeStandardPorts
 	}
 	if !IsNil(o.PortNum) {
 		toSerialize["portNum"] = o.PortNum

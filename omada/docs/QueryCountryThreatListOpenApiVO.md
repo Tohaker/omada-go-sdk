@@ -5,15 +5,15 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Country** | Pointer to **string** | Country. | [optional] 
-**CurrentPage** | Pointer to **int32** | Current Page. | [optional] 
-**CurrentPageSize** | Pointer to **int32** | Current Page Size. | [optional] 
-**EndTime** | Pointer to **int64** | End Time. | [optional] 
+**CurrentPage** | Pointer to **int32** | Start from 1. Defaults to 1. | [optional] [default to 1]
+**CurrentPageSize** | Pointer to **int32** | It should be within the range of 1–100. Defaults to 10. | [optional] [default to 10]
+**EndTime** | Pointer to **int64** | The timestamp for the end time is in milliseconds. Unit: millisecond. | [optional] 
 **SearchField** | Pointer to **string** | Specify the search domain, separated by commas, such as \&quot;clientMac,clientName\&quot;.Can be null, in which case the default search domain should be used. | [optional] 
 **SearchKey** | Pointer to **string** | Search Key. | [optional] 
 **Severity** | Pointer to **string** | Displays the number of threats at different levels,0 - very high，1- high, 2- medium，3 - low. | [optional] 
 **Sites** | Pointer to **string** | List of siteIds, separated by commas (,). All sites are returned if they are not passed. | [optional] 
 **Sorts** | Pointer to **string** | sorts. | [optional] 
-**StartTime** | Pointer to **int64** | The timestamp for the start time is in milliseconds. | [optional] 
+**StartTime** | Pointer to **int64** | The timestamp for the start time is in milliseconds. Unit: millisecond. | [optional] 
 
 ## Methods
 

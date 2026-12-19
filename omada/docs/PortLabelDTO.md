@@ -4,8 +4,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Label** | Pointer to **string** |  | [optional] 
-**Value** | Pointer to **string** |  | [optional] 
+**Label** | Pointer to **string** | Port label category, such as an LLDP or third-party label type. | [optional] 
+**Value** | Pointer to **string** | Port label value corresponding to the label category. | [optional] 
 
 ## Methods
 

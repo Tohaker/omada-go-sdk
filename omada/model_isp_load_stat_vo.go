@@ -17,14 +17,22 @@ import (
 // checks if the IspLoadStatVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &IspLoadStatVO{}
 
-// IspLoadStatVO WAN port ISP load stat data list
+// IspLoadStatVO struct for IspLoadStatVO
 type IspLoadStatVO struct {
 	// Downstream traffic
 	DownTraffic *int64 `json:"downTraffic,omitempty"`
+	// WAN jitter
+	Jitter *int32 `json:"jitter,omitempty"`
 	// WAN latency, when mode is WAN and device is connected, Unit: ms
 	Latency *int32 `json:"latency,omitempty"`
+	// WAN packet loss rate
+	PktLossRate *float64 `json:"pktLossRate,omitempty"`
+	// Number of lost packets
+	PortLossPackages *int64 `json:"portLossPackages,omitempty"`
 	// Timestamp, in seconds, such as 1682000000
 	Time *int64 `json:"time,omitempty"`
+	// Total number of packets
+	TotalPackages *int64 `json:"totalPackages,omitempty"`
 	// WAN port rate (rxR+txR)
 	TotalRate *int64 `json:"totalRate,omitempty"`
 	// Upstream and downstream traffic
@@ -82,6 +90,38 @@ func (o *IspLoadStatVO) SetDownTraffic(v int64) {
 	o.DownTraffic = &v
 }
 
+// GetJitter returns the Jitter field value if set, zero value otherwise.
+func (o *IspLoadStatVO) GetJitter() int32 {
+	if o == nil || IsNil(o.Jitter) {
+		var ret int32
+		return ret
+	}
+	return *o.Jitter
+}
+
+// GetJitterOk returns a tuple with the Jitter field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *IspLoadStatVO) GetJitterOk() (*int32, bool) {
+	if o == nil || IsNil(o.Jitter) {
+		return nil, false
+	}
+	return o.Jitter, true
+}
+
+// HasJitter returns a boolean if a field has been set.
+func (o *IspLoadStatVO) HasJitter() bool {
+	if o != nil && !IsNil(o.Jitter) {
+		return true
+	}
+
+	return false
+}
+
+// SetJitter gets a reference to the given int32 and assigns it to the Jitter field.
+func (o *IspLoadStatVO) SetJitter(v int32) {
+	o.Jitter = &v
+}
+
 // GetLatency returns the Latency field value if set, zero value otherwise.
 func (o *IspLoadStatVO) GetLatency() int32 {
 	if o == nil || IsNil(o.Latency) {
@@ -114,6 +154,70 @@ func (o *IspLoadStatVO) SetLatency(v int32) {
 	o.Latency = &v
 }
 
+// GetPktLossRate returns the PktLossRate field value if set, zero value otherwise.
+func (o *IspLoadStatVO) GetPktLossRate() float64 {
+	if o == nil || IsNil(o.PktLossRate) {
+		var ret float64
+		return ret
+	}
+	return *o.PktLossRate
+}
+
+// GetPktLossRateOk returns a tuple with the PktLossRate field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *IspLoadStatVO) GetPktLossRateOk() (*float64, bool) {
+	if o == nil || IsNil(o.PktLossRate) {
+		return nil, false
+	}
+	return o.PktLossRate, true
+}
+
+// HasPktLossRate returns a boolean if a field has been set.
+func (o *IspLoadStatVO) HasPktLossRate() bool {
+	if o != nil && !IsNil(o.PktLossRate) {
+		return true
+	}
+
+	return false
+}
+
+// SetPktLossRate gets a reference to the given float64 and assigns it to the PktLossRate field.
+func (o *IspLoadStatVO) SetPktLossRate(v float64) {
+	o.PktLossRate = &v
+}
+
+// GetPortLossPackages returns the PortLossPackages field value if set, zero value otherwise.
+func (o *IspLoadStatVO) GetPortLossPackages() int64 {
+	if o == nil || IsNil(o.PortLossPackages) {
+		var ret int64
+		return ret
+	}
+	return *o.PortLossPackages
+}
+
+// GetPortLossPackagesOk returns a tuple with the PortLossPackages field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *IspLoadStatVO) GetPortLossPackagesOk() (*int64, bool) {
+	if o == nil || IsNil(o.PortLossPackages) {
+		return nil, false
+	}
+	return o.PortLossPackages, true
+}
+
+// HasPortLossPackages returns a boolean if a field has been set.
+func (o *IspLoadStatVO) HasPortLossPackages() bool {
+	if o != nil && !IsNil(o.PortLossPackages) {
+		return true
+	}
+
+	return false
+}
+
+// SetPortLossPackages gets a reference to the given int64 and assigns it to the PortLossPackages field.
+func (o *IspLoadStatVO) SetPortLossPackages(v int64) {
+	o.PortLossPackages = &v
+}
+
 // GetTime returns the Time field value if set, zero value otherwise.
 func (o *IspLoadStatVO) GetTime() int64 {
 	if o == nil || IsNil(o.Time) {
@@ -144,6 +248,38 @@ func (o *IspLoadStatVO) HasTime() bool {
 // SetTime gets a reference to the given int64 and assigns it to the Time field.
 func (o *IspLoadStatVO) SetTime(v int64) {
 	o.Time = &v
+}
+
+// GetTotalPackages returns the TotalPackages field value if set, zero value otherwise.
+func (o *IspLoadStatVO) GetTotalPackages() int64 {
+	if o == nil || IsNil(o.TotalPackages) {
+		var ret int64
+		return ret
+	}
+	return *o.TotalPackages
+}
+
+// GetTotalPackagesOk returns a tuple with the TotalPackages field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *IspLoadStatVO) GetTotalPackagesOk() (*int64, bool) {
+	if o == nil || IsNil(o.TotalPackages) {
+		return nil, false
+	}
+	return o.TotalPackages, true
+}
+
+// HasTotalPackages returns a boolean if a field has been set.
+func (o *IspLoadStatVO) HasTotalPackages() bool {
+	if o != nil && !IsNil(o.TotalPackages) {
+		return true
+	}
+
+	return false
+}
+
+// SetTotalPackages gets a reference to the given int64 and assigns it to the TotalPackages field.
+func (o *IspLoadStatVO) SetTotalPackages(v int64) {
+	o.TotalPackages = &v
 }
 
 // GetTotalRate returns the TotalRate field value if set, zero value otherwise.
@@ -255,11 +391,23 @@ func (o IspLoadStatVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.DownTraffic) {
 		toSerialize["downTraffic"] = o.DownTraffic
 	}
+	if !IsNil(o.Jitter) {
+		toSerialize["jitter"] = o.Jitter
+	}
 	if !IsNil(o.Latency) {
 		toSerialize["latency"] = o.Latency
 	}
+	if !IsNil(o.PktLossRate) {
+		toSerialize["pktLossRate"] = o.PktLossRate
+	}
+	if !IsNil(o.PortLossPackages) {
+		toSerialize["portLossPackages"] = o.PortLossPackages
+	}
 	if !IsNil(o.Time) {
 		toSerialize["time"] = o.Time
+	}
+	if !IsNil(o.TotalPackages) {
+		toSerialize["totalPackages"] = o.TotalPackages
 	}
 	if !IsNil(o.TotalRate) {
 		toSerialize["totalRate"] = o.TotalRate

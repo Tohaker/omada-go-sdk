@@ -4,18 +4,18 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Enable** | Pointer to **bool** | DST config status; If false, other parameters are not required. | [optional] 
-**End** | Pointer to [**DstTimeDTO**](DstTimeDTO.md) |  | [optional] 
-**EndTime** | Pointer to **int64** | The timeStamp of the DST available end time | [optional] 
+**Enable** | Pointer to **bool** | DST config status; If false, other parameters are not required. true: enabled; false: disabled. | [optional] 
+**End** | Pointer to [**DstTimeDTO**](DstTimeDTO.md) | DST end time config | [optional] 
+**EndTime** | Pointer to **int64** | The timeStamp of the DST available end time. Unit: millisecond. | [optional] 
 **LastEnd** | Pointer to **int64** | The timeStamp of the DST end time of the last year(Unit: ms) | [optional] 
 **LastStart** | Pointer to **int64** | The timeStamp of the DST start time of the last year(Unit: ms) | [optional] 
 **Mode** | Pointer to **int32** | DST config mode; If disable, other parameters are not required. 0: disable, 1: auto, 2: manually | [optional] 
 **NextEnd** | Pointer to **int64** | The timeStamp of the DST end time of the next year(Unit: ms) | [optional] 
 **NextStart** | Pointer to **int64** | The timeStamp of the DST start time of the next year(Unit: ms) | [optional] 
 **Offset** | Pointer to **int64** | DST offset config(Unit: ms); It should be a value as follows: [1800000, 3600000, 5400000, 7200000]. | [optional] 
-**Start** | Pointer to [**DstTimeDTO**](DstTimeDTO.md) |  | [optional] 
-**StartTime** | Pointer to **int64** | The timeStamp of the DST available start time | [optional] 
-**Status** | Pointer to **bool** | DST available status | [optional] 
+**Start** | Pointer to [**DstTimeDTO**](DstTimeDTO.md) | DST start time config | [optional] 
+**StartTime** | Pointer to **int64** | The timeStamp of the DST available start time. Unit: millisecond. | [optional] 
+**Status** | Pointer to **bool** | DST available status. true: available; false: unavailable. | [optional] 
 **TimeZone** | Pointer to **string** | Timezone of the site | [optional] 
 
 ## Methods

@@ -21,11 +21,9 @@ var _ MappedNullable = &AnomalyTimerSettingVO{}
 
 // AnomalyTimerSettingVO struct for AnomalyTimerSettingVO
 type AnomalyTimerSettingVO struct {
-	// Event category filter, comma-separated. Required when selectAll is true.
+	// Event category filter, comma-separated. Required when selectAll is true. 11: Access, 12: Authentication, 13: Roaming, 14: Wireless Network, 15: Wired Network, 16: Link, 17: WAN and Services, 18: Device Status, 19: Security.
 	Category *string `json:"category,omitempty"`
-	// End time in seconds (Unix timestamp).
-	End *int64 `json:"end,omitempty"`
-	// End time in milliseconds (Unix timestamp).
+	// End time in milliseconds (Unix timestamp). unit: millisecond
 	EndTime int64 `json:"endTime"`
 	// List of anomaly event objects to operate on, identified by anomaly code and MAC.
 	Incidents []AnomalyBriefQueryVO `json:"incidents,omitempty"`
@@ -37,13 +35,11 @@ type AnomalyTimerSettingVO struct {
 	SearchKey *string `json:"searchKey,omitempty"`
 	// Whether to select all incidents. If true, 'incidents' list items are excluded; otherwise only listed items are processed.
 	SelectAll *bool `json:"selectAll,omitempty"`
-	// Start time in seconds (Unix timestamp).
-	Start *int64 `json:"start,omitempty"`
-	// Start time in milliseconds (Unix timestamp).
+	// Start time in milliseconds (Unix timestamp). unit: millisecond
 	StartTime int64 `json:"startTime"`
-	// Current event status. 0: Unresolved, 1: Resolved, 2: Ignored. 3: Ongoing
+	// Current event status. 0: Unresolved, 1: Resolved, 2: Ignored, 3: Ongoing, 4：Mac Ignored
 	Status int32 `json:"status"`
-	// Target event status for modification. 0: Unresolved 1: Resolved, 2: Ignored. Not required for deletion.
+	// Target event status for modification. 0: Unresolved 1: Resolved, 2: Ignored (legacy), 4: Mac Ignored. Not required for deletion.
 	TargetStatus *int32 `json:"targetStatus,omitempty"`
 }
 
@@ -99,38 +95,6 @@ func (o *AnomalyTimerSettingVO) HasCategory() bool {
 // SetCategory gets a reference to the given string and assigns it to the Category field.
 func (o *AnomalyTimerSettingVO) SetCategory(v string) {
 	o.Category = &v
-}
-
-// GetEnd returns the End field value if set, zero value otherwise.
-func (o *AnomalyTimerSettingVO) GetEnd() int64 {
-	if o == nil || IsNil(o.End) {
-		var ret int64
-		return ret
-	}
-	return *o.End
-}
-
-// GetEndOk returns a tuple with the End field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *AnomalyTimerSettingVO) GetEndOk() (*int64, bool) {
-	if o == nil || IsNil(o.End) {
-		return nil, false
-	}
-	return o.End, true
-}
-
-// HasEnd returns a boolean if a field has been set.
-func (o *AnomalyTimerSettingVO) HasEnd() bool {
-	if o != nil && !IsNil(o.End) {
-		return true
-	}
-
-	return false
-}
-
-// SetEnd gets a reference to the given int64 and assigns it to the End field.
-func (o *AnomalyTimerSettingVO) SetEnd(v int64) {
-	o.End = &v
 }
 
 // GetEndTime returns the EndTime field value
@@ -317,38 +281,6 @@ func (o *AnomalyTimerSettingVO) SetSelectAll(v bool) {
 	o.SelectAll = &v
 }
 
-// GetStart returns the Start field value if set, zero value otherwise.
-func (o *AnomalyTimerSettingVO) GetStart() int64 {
-	if o == nil || IsNil(o.Start) {
-		var ret int64
-		return ret
-	}
-	return *o.Start
-}
-
-// GetStartOk returns a tuple with the Start field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *AnomalyTimerSettingVO) GetStartOk() (*int64, bool) {
-	if o == nil || IsNil(o.Start) {
-		return nil, false
-	}
-	return o.Start, true
-}
-
-// HasStart returns a boolean if a field has been set.
-func (o *AnomalyTimerSettingVO) HasStart() bool {
-	if o != nil && !IsNil(o.Start) {
-		return true
-	}
-
-	return false
-}
-
-// SetStart gets a reference to the given int64 and assigns it to the Start field.
-func (o *AnomalyTimerSettingVO) SetStart(v int64) {
-	o.Start = &v
-}
-
 // GetStartTime returns the StartTime field value
 func (o *AnomalyTimerSettingVO) GetStartTime() int64 {
 	if o == nil {
@@ -442,9 +374,6 @@ func (o AnomalyTimerSettingVO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Category) {
 		toSerialize["category"] = o.Category
 	}
-	if !IsNil(o.End) {
-		toSerialize["end"] = o.End
-	}
 	toSerialize["endTime"] = o.EndTime
 	if !IsNil(o.Incidents) {
 		toSerialize["incidents"] = o.Incidents
@@ -460,9 +389,6 @@ func (o AnomalyTimerSettingVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.SelectAll) {
 		toSerialize["selectAll"] = o.SelectAll
-	}
-	if !IsNil(o.Start) {
-		toSerialize["start"] = o.Start
 	}
 	toSerialize["startTime"] = o.StartTime
 	toSerialize["status"] = o.Status

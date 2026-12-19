@@ -17,12 +17,17 @@ import (
 // checks if the ApPortConfigResultSettingsVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ApPortConfigResultSettingsVO{}
 
-// ApPortConfigResultSettingsVO ap port config result detail setting.
+// ApPortConfigResultSettingsVO struct for ApPortConfigResultSettingsVO
 type ApPortConfigResultSettingsVO struct {
+	// band width control setting config result
 	BandWidthControlSetting *ApConfigResultBaseSettingVO `json:"bandWidthControlSetting,omitempty"`
+	// poe out setting config result
 	PoeOutSetting *ApConfigResultBaseSettingVO `json:"poeOutSetting,omitempty"`
+	// status setting config result
 	StatusSetting *ApConfigResultBaseSettingVO `json:"statusSetting,omitempty"`
+	// vlan setting config result
 	VlanSetting *ApConfigResultBaseSettingVO `json:"vlanSetting,omitempty"`
+	// vlan tagged setting config result
 	VlanTaggedSetting *ApConfigResultBaseSettingVO `json:"vlanTaggedSetting,omitempty"`
 }
 

@@ -17,7 +17,7 @@ import (
 // checks if the AlertVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &AlertVO{}
 
-// AlertVO Gateway alert
+// AlertVO struct for AlertVO
 type AlertVO struct {
 	// Total number of critical alerts
 	CriticalAlerts *int64 `json:"criticalAlerts,omitempty"`

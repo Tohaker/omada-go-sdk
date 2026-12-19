@@ -17,7 +17,7 @@ import (
 // checks if the CciTrendDetailOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &CciTrendDetailOpenApiVO{}
 
-// CciTrendDetailOpenApiVO The trend of CCI metrics displayed on the WIFI Dashboard page.
+// CciTrendDetailOpenApiVO struct for CciTrendDetailOpenApiVO
 type CciTrendDetailOpenApiVO struct {
 	// The trend of CCI metrics displayed on the WIFI Dashboard page.
 	CciTrendItemList []CciTrendItemOpenApiOpenApiVO `json:"cciTrendItemList,omitempty"`

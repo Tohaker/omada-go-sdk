@@ -19,13 +19,17 @@ import (
 // checks if the Ipv6StaticOpenApiVO type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &Ipv6StaticOpenApiVO{}
 
-// Ipv6StaticOpenApiVO It is required when protoType is static
+// Ipv6StaticOpenApiVO struct for Ipv6StaticOpenApiVO
 type Ipv6StaticOpenApiVO struct {
+	// IPv6 address
 	Address string `json:"address"`
+	// Default gateway IPv6 address
 	DefaultGateway string `json:"defaultGateway"`
 	// It should be within the range of 1–128
 	PrefixLen int32 `json:"prefixLen"`
+	// Primary DNS server IPv6 address
 	PrimaryDns string `json:"primaryDns"`
+	// Secondary DNS server IPv6 address
 	SecondaryDns *string `json:"secondaryDns,omitempty"`
 }
 

@@ -20,1389 +20,1660 @@ import (
 )
 
 
-type ApAPI interface {
+type APAPI interface {
 
 	/*
 	BatchModifyAntSwitchConfig Batch modify AP antSwitch setting
 
-	Batch modify AP antSwitch setting<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-60004  -  The device is not activated.
+	Batch modify AP antSwitch setting<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-60004  -  The device is not activated.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@return ApAPIBatchModifyAntSwitchConfigRequest
+	@return APAPIBatchModifyAntSwitchConfigRequest
 	*/
-	BatchModifyAntSwitchConfig(ctx context.Context, omadacId string, siteId string) ApAPIBatchModifyAntSwitchConfigRequest
+	BatchModifyAntSwitchConfig(ctx context.Context, omadacId string, siteId string) APAPIBatchModifyAntSwitchConfigRequest
 
 	// BatchModifyAntSwitchConfigExecute executes the request
-	//  @return OperationResponseWithoutResult
-	BatchModifyAntSwitchConfigExecute(r ApAPIBatchModifyAntSwitchConfigRequest) (*OperationResponseWithoutResult, *http.Response, error)
+	//  @return OperationResponseApBatchConfigResultVO
+	BatchModifyAntSwitchConfigExecute(r APAPIBatchModifyAntSwitchConfigRequest) (*OperationResponseApBatchConfigResultVO, *http.Response, error)
 
 	/*
-	BatchModifyApLagConfig Batch modify AP lag config
+	BatchModifyApLagConfig Batch modify AP LAG config
 
-	Batch modify AP lag config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.<br/>-44205  -  The device does not support this feature.<br/>-60004  -  The device is not activated.
+	Batch modify AP lag config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.<br/>-44205  -  The device does not support this feature.<br/>-60004  -  The device is not activated.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@return ApAPIBatchModifyApLagConfigRequest
+	@return APAPIBatchModifyApLagConfigRequest
 	*/
-	BatchModifyApLagConfig(ctx context.Context, omadacId string, siteId string) ApAPIBatchModifyApLagConfigRequest
+	BatchModifyApLagConfig(ctx context.Context, omadacId string, siteId string) APAPIBatchModifyApLagConfigRequest
 
 	// BatchModifyApLagConfigExecute executes the request
 	//  @return OperationResponseApBatchConfigResultVO
-	BatchModifyApLagConfigExecute(r ApAPIBatchModifyApLagConfigRequest) (*OperationResponseApBatchConfigResultVO, *http.Response, error)
+	BatchModifyApLagConfigExecute(r APAPIBatchModifyApLagConfigRequest) (*OperationResponseApBatchConfigResultVO, *http.Response, error)
 
 	/*
 	BatchModifyApVlanConfig Batch modify AP vlan config
 
-	Batch modify AP vlan config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.<br/>-39346  -  The default LanNetwork cannot be selected for AP management vlan configuration.
+	Batch modify AP vlan config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.<br/>-39346  -  The default LanNetwork cannot be selected for AP management vlan configuration.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@return ApAPIBatchModifyApVlanConfigRequest
+	@return APAPIBatchModifyApVlanConfigRequest
+
+	Deprecated
 	*/
-	BatchModifyApVlanConfig(ctx context.Context, omadacId string, siteId string) ApAPIBatchModifyApVlanConfigRequest
+	BatchModifyApVlanConfig(ctx context.Context, omadacId string, siteId string) APAPIBatchModifyApVlanConfigRequest
 
 	// BatchModifyApVlanConfigExecute executes the request
 	//  @return OperationResponseWithoutResult
-	BatchModifyApVlanConfigExecute(r ApAPIBatchModifyApVlanConfigRequest) (*OperationResponseWithoutResult, *http.Response, error)
+	// Deprecated
+	BatchModifyApVlanConfigExecute(r APAPIBatchModifyApVlanConfigRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	BatchModifyApVlanConfigByVersionHeader Batch modify AP VLAN config V2
+
+	Batch modify AP VLAN config. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.<br/>-39346  -  The default LanNetwork cannot be selected for AP management vlan configuration.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return APAPIBatchModifyApVlanConfigByVersionHeaderRequest
+	*/
+	BatchModifyApVlanConfigByVersionHeader(ctx context.Context, omadacId string, siteId string) APAPIBatchModifyApVlanConfigByVersionHeaderRequest
+
+	// BatchModifyApVlanConfigByVersionHeaderExecute executes the request
+	//  @return OperationResponseWithoutResult
+	BatchModifyApVlanConfigByVersionHeaderExecute(r APAPIBatchModifyApVlanConfigByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	BatchModifyMultiApPorts Batch modify multiple APs port config
 
-	Batch modify multiple APs port config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.<br/>-39348  -  This AP port vlanId can not be same as the exist default LanNetwork profile.<br/>-39759  -  Cannot batch configure AP ports since one or several selected APs do not have a downlink port.
+	Batch modify multiple APs port config.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.<br/>-39348  -  This AP port vlanId can not be same as the exist default LanNetwork profile.<br/>-39759  -  Cannot batch configure AP ports since one or several selected APs do not have a downlink port.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@return ApAPIBatchModifyMultiApPortsRequest
+	@return APAPIBatchModifyMultiApPortsRequest
 	*/
-	BatchModifyMultiApPorts(ctx context.Context, omadacId string, siteId string) ApAPIBatchModifyMultiApPortsRequest
+	BatchModifyMultiApPorts(ctx context.Context, omadacId string, siteId string) APAPIBatchModifyMultiApPortsRequest
 
 	// BatchModifyMultiApPortsExecute executes the request
 	//  @return OperationResponseWithoutResult
-	BatchModifyMultiApPortsExecute(r ApAPIBatchModifyMultiApPortsRequest) (*OperationResponseWithoutResult, *http.Response, error)
+	BatchModifyMultiApPortsExecute(r APAPIBatchModifyMultiApPortsRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	BatchModifyPowerSavingConfig Batch Modify ap power saving config
+	BatchModifyPowerSavingConfig Batch modify AP power saving config
 
-	Batch Modify ap power saving config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39303  -  AP does not exist.<br/>-60004  -  The device is not activated.
+	Batch modify AP power saving config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39303  -  AP does not exist.<br/>-60004  -  The device is not activated.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@return ApAPIBatchModifyPowerSavingConfigRequest
+	@return APAPIBatchModifyPowerSavingConfigRequest
 	*/
-	BatchModifyPowerSavingConfig(ctx context.Context, omadacId string, siteId string) ApAPIBatchModifyPowerSavingConfigRequest
+	BatchModifyPowerSavingConfig(ctx context.Context, omadacId string, siteId string) APAPIBatchModifyPowerSavingConfigRequest
 
 	// BatchModifyPowerSavingConfigExecute executes the request
-	//  @return OperationResponseWithoutResult
-	BatchModifyPowerSavingConfigExecute(r ApAPIBatchModifyPowerSavingConfigRequest) (*OperationResponseWithoutResult, *http.Response, error)
+	//  @return OperationResponseApBatchConfigResultVO
+	BatchModifyPowerSavingConfigExecute(r APAPIBatchModifyPowerSavingConfigRequest) (*OperationResponseApBatchConfigResultVO, *http.Response, error)
 
 	/*
 	ChangeP2pRole Change p2p AP role
 
-	Switch p2p AP role from main to client or client to main.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39050  -  This device does not exist.<br/>-39352  -  The current firmware of the Main AP does not support role changing.<br/>-39354  -  Cannot change roles when multiple Client APs are connected to the Main AP.
+	Switch p2p AP role from main to client or client to main.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-39050  -  This device does not exist.<br/>-39352  -  The current firmware of the Main AP does not support role changing.<br/>-39354  -  Cannot change roles when multiple Client APs are connected to the Main AP.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@return ApAPIChangeP2pRoleRequest
+	@return APAPIChangeP2pRoleRequest
+
+	Deprecated
 	*/
-	ChangeP2pRole(ctx context.Context, omadacId string, siteId string) ApAPIChangeP2pRoleRequest
+	ChangeP2pRole(ctx context.Context, omadacId string, siteId string) APAPIChangeP2pRoleRequest
 
 	// ChangeP2pRoleExecute executes the request
 	//  @return OperationResponseWithoutResult
-	ChangeP2pRoleExecute(r ApAPIChangeP2pRoleRequest) (*OperationResponseWithoutResult, *http.Response, error)
+	// Deprecated
+	ChangeP2pRoleExecute(r APAPIChangeP2pRoleRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	CreateChangeRole Change P2P AP role
+
+	Switch p2p AP role from main to client or client to main.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-39050  -  This device does not exist.<br/>-39352  -  The current firmware of the Main AP does not support role changing.<br/>-39354  -  Cannot change roles when multiple Client APs are connected to the Main AP.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return APAPICreateChangeRoleRequest
+	*/
+	CreateChangeRole(ctx context.Context, omadacId string, siteId string) APAPICreateChangeRoleRequest
+
+	// CreateChangeRoleExecute executes the request
+	//  @return OperationResponseWithoutResult
+	CreateChangeRoleExecute(r APAPICreateChangeRoleRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	CreateLocationGps Update AP location info use GPS
+
+	Update AP location info use GPS, only support gps function APs can get valid data.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-39358  -  The AP failed to get valid location information from the GPS module.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
+	@return APAPICreateLocationGpsRequest
+	*/
+	CreateLocationGps(ctx context.Context, omadacId string, siteId string, apMac string) APAPICreateLocationGpsRequest
+
+	// CreateLocationGpsExecute executes the request
+	//  @return OperationResponseApLocationConfigOpenApiVO
+	CreateLocationGpsExecute(r APAPICreateLocationGpsRequest) (*OperationResponseApLocationConfigOpenApiVO, *http.Response, error)
+
+	/*
+	CreateStartSpeedTest Start speed test
+
+	The speed test is initiated by device [apMac]. Different MAC addresses indicates a different speed test.(Only for P2P device)<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34817  -  Failed to start speedTest, root AP is not connected.<br/>-34818  -  Failed to start speedTest, child AP is not connected.<br/>-39344  -  This parent AP already in speed testing.<br/>-39360  -  The current AP’s firmware does not support the link speed test. Please update its firmware and try again.<br/>-39362  -  Mesh configurations of the device is lost. Please try to forget and then adopt it again.<br/>-39365  -  The Client AP’s firmware does not support the link speed test.(From the Main to the Client) Please update its firmware and try again.<br/>-39366  -  The Main AP’s firmware does not support the link speed test.(From Client to Main) Please update its firmware and try again.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
+	@return APAPICreateStartSpeedTestRequest
+	*/
+	CreateStartSpeedTest(ctx context.Context, omadacId string, siteId string, apMac string) APAPICreateStartSpeedTestRequest
+
+	// CreateStartSpeedTestExecute executes the request
+	//  @return OperationResponseWithoutResult
+	CreateStartSpeedTestExecute(r APAPICreateStartSpeedTestRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	GetAfcConfig Get AP AFC config
 
-	Get AP AFC config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+	Get AP AFC config.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIGetAfcConfigRequest
+	@return APAPIGetAfcConfigRequest
 	*/
-	GetAfcConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetAfcConfigRequest
+	GetAfcConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetAfcConfigRequest
 
 	// GetAfcConfigExecute executes the request
 	//  @return OperationResponseAfcConfigOpenApiVO
-	GetAfcConfigExecute(r ApAPIGetAfcConfigRequest) (*OperationResponseAfcConfigOpenApiVO, *http.Response, error)
+	GetAfcConfigExecute(r APAPIGetAfcConfigRequest) (*OperationResponseAfcConfigOpenApiVO, *http.Response, error)
 
 	/*
-	GetAfcInfo Get AP AFC Status Info
+	GetAfcInfo Get AP AFC status info
 
-	Get AP AFC Status Info.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+	Get AP AFC Status Info.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIGetAfcInfoRequest
+	@return APAPIGetAfcInfoRequest
 	*/
-	GetAfcInfo(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetAfcInfoRequest
+	GetAfcInfo(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetAfcInfoRequest
 
 	// GetAfcInfoExecute executes the request
 	//  @return OperationResponseApAfcInfoOpenApiVO
-	GetAfcInfoExecute(r ApAPIGetAfcInfoRequest) (*OperationResponseApAfcInfoOpenApiVO, *http.Response, error)
+	GetAfcInfoExecute(r APAPIGetAfcInfoRequest) (*OperationResponseApAfcInfoOpenApiVO, *http.Response, error)
 
 	/*
 	GetAllApBriefInfosBySite Get lock to AP brief APs
 
-	Get lock to AP brief APs<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+	Get lock to AP brief APs.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@return ApAPIGetAllApBriefInfosBySiteRequest
+	@return APAPIGetAllApBriefInfosBySiteRequest
+
+	Deprecated
 	*/
-	GetAllApBriefInfosBySite(ctx context.Context, omadacId string, siteId string) ApAPIGetAllApBriefInfosBySiteRequest
+	GetAllApBriefInfosBySite(ctx context.Context, omadacId string, siteId string) APAPIGetAllApBriefInfosBySiteRequest
 
 	// GetAllApBriefInfosBySiteExecute executes the request
 	//  @return OperationResponseListApBriefInfo
-	GetAllApBriefInfosBySiteExecute(r ApAPIGetAllApBriefInfosBySiteRequest) (*OperationResponseListApBriefInfo, *http.Response, error)
+	// Deprecated
+	GetAllApBriefInfosBySiteExecute(r APAPIGetAllApBriefInfosBySiteRequest) (*OperationResponseListApBriefInfo, *http.Response, error)
+
+	/*
+	GetAllApBriefInfosBySiteDeprecatedByVersionHeader Get lock to AP brief APs V2
+
+	Get lock to AP brief APs. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return APAPIGetAllApBriefInfosBySiteDeprecatedByVersionHeaderRequest
+	*/
+	GetAllApBriefInfosBySiteDeprecatedByVersionHeader(ctx context.Context, omadacId string, siteId string) APAPIGetAllApBriefInfosBySiteDeprecatedByVersionHeaderRequest
+
+	// GetAllApBriefInfosBySiteDeprecatedByVersionHeaderExecute executes the request
+	//  @return OperationResponseListApBriefInfo
+	GetAllApBriefInfosBySiteDeprecatedByVersionHeaderExecute(r APAPIGetAllApBriefInfosBySiteDeprecatedByVersionHeaderRequest) (*OperationResponseListApBriefInfo, *http.Response, error)
 
 	/*
 	GetAntSwitchConfig Get AP antSwitch setting
 
-	Get AP antSwitch setting<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	Get AP antSwitch setting<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIGetAntSwitchConfigRequest
+	@return APAPIGetAntSwitchConfigRequest
 	*/
-	GetAntSwitchConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetAntSwitchConfigRequest
+	GetAntSwitchConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetAntSwitchConfigRequest
 
 	// GetAntSwitchConfigExecute executes the request
 	//  @return OperationResponseApAntSwitchConfigOpenApiVO
-	GetAntSwitchConfigExecute(r ApAPIGetAntSwitchConfigRequest) (*OperationResponseApAntSwitchConfigOpenApiVO, *http.Response, error)
+	GetAntSwitchConfigExecute(r APAPIGetAntSwitchConfigRequest) (*OperationResponseApAntSwitchConfigOpenApiVO, *http.Response, error)
 
 	/*
 	GetAntennaGainConfig Get AP antenna gain config
 
-	Get AP antenna gain config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.<br/>-44205  -  The device does not support this feature.
+	Get AP antenna gain config.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.<br/>-44205  -  The device does not support this feature.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIGetAntennaGainConfigRequest
+	@return APAPIGetAntennaGainConfigRequest
 	*/
-	GetAntennaGainConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetAntennaGainConfigRequest
+	GetAntennaGainConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetAntennaGainConfigRequest
 
 	// GetAntennaGainConfigExecute executes the request
 	//  @return OperationResponseApAnteGainConfig
-	GetAntennaGainConfigExecute(r ApAPIGetAntennaGainConfigRequest) (*OperationResponseApAnteGainConfig, *http.Response, error)
+	GetAntennaGainConfigExecute(r APAPIGetAntennaGainConfigRequest) (*OperationResponseApAnteGainConfig, *http.Response, error)
 
 	/*
 	GetApBridgeInfo Get P2P bridge config
 
-	Get P2P bridge config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+	Get P2P bridge config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIGetApBridgeInfoRequest
+	@return APAPIGetApBridgeInfoRequest
 	*/
-	GetApBridgeInfo(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetApBridgeInfoRequest
+	GetApBridgeInfo(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetApBridgeInfoRequest
 
 	// GetApBridgeInfoExecute executes the request
 	//  @return OperationResponseApBridgeInfo
-	GetApBridgeInfoExecute(r ApAPIGetApBridgeInfoRequest) (*OperationResponseApBridgeInfo, *http.Response, error)
+	GetApBridgeInfoExecute(r APAPIGetApBridgeInfoRequest) (*OperationResponseApBridgeInfo, *http.Response, error)
 
 	/*
 	GetApL3AccessConfig Get AP l3Access config
 
-	Get AP l3Access config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	Get AP l3Access config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIGetApL3AccessConfigRequest
+	@return APAPIGetApL3AccessConfigRequest
 	*/
-	GetApL3AccessConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetApL3AccessConfigRequest
+	GetApL3AccessConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetApL3AccessConfigRequest
 
 	// GetApL3AccessConfigExecute executes the request
 	//  @return OperationResponseApL3AccessConfigOpenApiVO
-	GetApL3AccessConfigExecute(r ApAPIGetApL3AccessConfigRequest) (*OperationResponseApL3AccessConfigOpenApiVO, *http.Response, error)
+	GetApL3AccessConfigExecute(r APAPIGetApL3AccessConfigRequest) (*OperationResponseApL3AccessConfigOpenApiVO, *http.Response, error)
 
 	/*
-	GetApLagConfig Get AP lag config
+	GetApLagConfig Get AP LAG config
 
-	Get AP lag config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	Get AP lag config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIGetApLagConfigRequest
+	@return APAPIGetApLagConfigRequest
 	*/
-	GetApLagConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetApLagConfigRequest
+	GetApLagConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetApLagConfigRequest
 
 	// GetApLagConfigExecute executes the request
 	//  @return OperationResponseApTrunkSettingOpenApiVO
-	GetApLagConfigExecute(r ApAPIGetApLagConfigRequest) (*OperationResponseApTrunkSettingOpenApiVO, *http.Response, error)
+	GetApLagConfigExecute(r APAPIGetApLagConfigRequest) (*OperationResponseApTrunkSettingOpenApiVO, *http.Response, error)
 
 	/*
-	GetApListChannelInfo Get ap list channel info.
+	GetApListChannelInfo Query AP list channel info
 
-	Get ap list channel info.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+	Query aggregated channel information for the AP MAC list in the request body.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@return ApAPIGetApListChannelInfoRequest
+	@return APAPIGetApListChannelInfoRequest
 	*/
-	GetApListChannelInfo(ctx context.Context, omadacId string, siteId string) ApAPIGetApListChannelInfoRequest
+	GetApListChannelInfo(ctx context.Context, omadacId string, siteId string) APAPIGetApListChannelInfoRequest
 
 	// GetApListChannelInfoExecute executes the request
-	//  @return ApChannelInfoOpenApiVO
-	GetApListChannelInfoExecute(r ApAPIGetApListChannelInfoRequest) (*ApChannelInfoOpenApiVO, *http.Response, error)
+	//  @return OperationResponseApChannelInfoOpenApiVO
+	GetApListChannelInfoExecute(r APAPIGetApListChannelInfoRequest) (*OperationResponseApChannelInfoOpenApiVO, *http.Response, error)
 
 	/*
-	GetApLldpConfig Get AP lldp config
+	GetApLldpConfig Get AP LLDP config
 
-	Get AP lldp config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	Get AP lldp config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIGetApLldpConfigRequest
+	@return APAPIGetApLldpConfigRequest
 	*/
-	GetApLldpConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetApLldpConfigRequest
+	GetApLldpConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetApLldpConfigRequest
 
 	// GetApLldpConfigExecute executes the request
 	//  @return OperationResponseApLldpConfigOpenApiVO
-	GetApLldpConfigExecute(r ApAPIGetApLldpConfigRequest) (*OperationResponseApLldpConfigOpenApiVO, *http.Response, error)
+	GetApLldpConfigExecute(r APAPIGetApLldpConfigRequest) (*OperationResponseApLldpConfigOpenApiVO, *http.Response, error)
 
 	/*
 	GetApLoadBalanceConfig Get AP load balance config
 
-	Get AP load balance config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	Get AP load balance config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIGetApLoadBalanceConfigRequest
+	@return APAPIGetApLoadBalanceConfigRequest
 	*/
-	GetApLoadBalanceConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetApLoadBalanceConfigRequest
+	GetApLoadBalanceConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetApLoadBalanceConfigRequest
 
 	// GetApLoadBalanceConfigExecute executes the request
 	//  @return OperationResponseApAdvancedLoadBalanceOpenApiVO
-	GetApLoadBalanceConfigExecute(r ApAPIGetApLoadBalanceConfigRequest) (*OperationResponseApAdvancedLoadBalanceOpenApiVO, *http.Response, error)
+	GetApLoadBalanceConfigExecute(r APAPIGetApLoadBalanceConfigRequest) (*OperationResponseApAdvancedLoadBalanceOpenApiVO, *http.Response, error)
 
 	/*
-	GetApManagementSsidConfig Get AP management ssid config
+	GetApManagementSsidConfig Get AP management SSID config
 
-	Get AP management ssid config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+	Get AP management SSID config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIGetApManagementSsidConfigRequest
+	@return APAPIGetApManagementSsidConfigRequest
 	*/
-	GetApManagementSsidConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetApManagementSsidConfigRequest
+	GetApManagementSsidConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetApManagementSsidConfigRequest
 
 	// GetApManagementSsidConfigExecute executes the request
 	//  @return OperationResponseApManagementSsidConfig
-	GetApManagementSsidConfigExecute(r ApAPIGetApManagementSsidConfigRequest) (*OperationResponseApManagementSsidConfig, *http.Response, error)
+	GetApManagementSsidConfigExecute(r APAPIGetApManagementSsidConfigRequest) (*OperationResponseApManagementSsidConfig, *http.Response, error)
 
 	/*
 	GetApOfdmaConfig Get AP OFDMA config
 
-	Get AP OFDMA config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+	Get AP OFDMA config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIGetApOfdmaConfigRequest
+	@return APAPIGetApOfdmaConfigRequest
 	*/
-	GetApOfdmaConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetApOfdmaConfigRequest
+	GetApOfdmaConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetApOfdmaConfigRequest
 
 	// GetApOfdmaConfigExecute executes the request
 	//  @return OperationResponseApOfdmaConfigOpenApiVO
-	GetApOfdmaConfigExecute(r ApAPIGetApOfdmaConfigRequest) (*OperationResponseApOfdmaConfigOpenApiVO, *http.Response, error)
+	GetApOfdmaConfigExecute(r APAPIGetApOfdmaConfigRequest) (*OperationResponseApOfdmaConfigOpenApiVO, *http.Response, error)
 
 	/*
 	GetApP2pInfo Get P2P bridge group info
 
-	Get P2P bridge group info<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	Get P2P bridge group info<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIGetApP2pInfoRequest
+	@return APAPIGetApP2pInfoRequest
+
+	Deprecated
 	*/
-	GetApP2pInfo(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetApP2pInfoRequest
+	GetApP2pInfo(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetApP2pInfoRequest
 
 	// GetApP2pInfoExecute executes the request
 	//  @return OperationResponseApP2pInfo
-	GetApP2pInfoExecute(r ApAPIGetApP2pInfoRequest) (*OperationResponseApP2pInfo, *http.Response, error)
+	// Deprecated
+	GetApP2pInfoExecute(r APAPIGetApP2pInfoRequest) (*OperationResponseApP2pInfo, *http.Response, error)
 
 	/*
 	GetApPortList Get AP port list
 
-	Get AP port list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	Get AP port list<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIGetApPortListRequest
+	@return APAPIGetApPortListRequest
 	*/
-	GetApPortList(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetApPortListRequest
+	GetApPortList(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetApPortListRequest
 
 	// GetApPortListExecute executes the request
-	//  @return OperationResponseListAPLANPortList
-	GetApPortListExecute(r ApAPIGetApPortListRequest) (*OperationResponseListAPLANPortList, *http.Response, error)
+	//  @return OperationResponseListApPortListOpenApiVO
+	GetApPortListExecute(r APAPIGetApPortListRequest) (*OperationResponseListApPortListOpenApiVO, *http.Response, error)
 
 	/*
-	GetApPortVlans Get AP current vlans config
+	GetApPortVlans Get AP current VLANs config
 
-	get AP current vlans config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+	get AP current VLANs config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIGetApPortVlansRequest
+	@return APAPIGetApPortVlansRequest
 	*/
-	GetApPortVlans(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetApPortVlansRequest
+	GetApPortVlans(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetApPortVlansRequest
 
 	// GetApPortVlansExecute executes the request
 	//  @return OperationResponseGridVOApVlansVO
-	GetApPortVlansExecute(r ApAPIGetApPortVlansRequest) (*OperationResponseGridVOApVlansVO, *http.Response, error)
+	GetApPortVlansExecute(r APAPIGetApPortVlansRequest) (*OperationResponseGridVOApVlansVO, *http.Response, error)
 
 	/*
-	GetApQoSConfig Get AP qos config
+	GetApQoSConfig Get AP QoS config
 
-	Get AP qos config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	Get AP QoS config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIGetApQoSConfigRequest
+	@return APAPIGetApQoSConfigRequest
 	*/
-	GetApQoSConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetApQoSConfigRequest
+	GetApQoSConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetApQoSConfigRequest
 
 	// GetApQoSConfigExecute executes the request
 	//  @return OperationResponseApAdvancedQosOpenApiVO
-	GetApQoSConfigExecute(r ApAPIGetApQoSConfigRequest) (*OperationResponseApAdvancedQosOpenApiVO, *http.Response, error)
+	GetApQoSConfigExecute(r APAPIGetApQoSConfigRequest) (*OperationResponseApAdvancedQosOpenApiVO, *http.Response, error)
 
 	/*
-	GetApSnmpConfig Get AP snmp config
+	GetApSnmpConfig Get AP SNMP config
 
-	Get AP snmp config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	Get AP SNMP config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIGetApSnmpConfigRequest
+	@return APAPIGetApSnmpConfigRequest
 	*/
-	GetApSnmpConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetApSnmpConfigRequest
+	GetApSnmpConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetApSnmpConfigRequest
 
 	// GetApSnmpConfigExecute executes the request
 	//  @return OperationResponseApSnmpConfigOpenApiVO
-	GetApSnmpConfigExecute(r ApAPIGetApSnmpConfigRequest) (*OperationResponseApSnmpConfigOpenApiVO, *http.Response, error)
+	GetApSnmpConfigExecute(r APAPIGetApSnmpConfigRequest) (*OperationResponseApSnmpConfigOpenApiVO, *http.Response, error)
 
 	/*
 	GetApTrunkSettingConfig Get AP trunk setting config
 
-	Get AP trunk setting (LAG) config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	Get AP trunk setting (LAG) config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIGetApTrunkSettingConfigRequest
+	@return APAPIGetApTrunkSettingConfigRequest
 	*/
-	GetApTrunkSettingConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetApTrunkSettingConfigRequest
+	GetApTrunkSettingConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetApTrunkSettingConfigRequest
 
 	// GetApTrunkSettingConfigExecute executes the request
 	//  @return OperationResponseApTrunkSettingOpenApiVO
-	GetApTrunkSettingConfigExecute(r ApAPIGetApTrunkSettingConfigRequest) (*OperationResponseApTrunkSettingOpenApiVO, *http.Response, error)
+	GetApTrunkSettingConfigExecute(r APAPIGetApTrunkSettingConfigRequest) (*OperationResponseApTrunkSettingOpenApiVO, *http.Response, error)
 
 	/*
 	GetApUplinkConfig Get AP uplink config
 
-	Get AP uplink config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	Get AP uplink config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIGetApUplinkConfigRequest
+	@return APAPIGetApUplinkConfigRequest
 	*/
-	GetApUplinkConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetApUplinkConfigRequest
+	GetApUplinkConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetApUplinkConfigRequest
 
 	// GetApUplinkConfigExecute executes the request
-	//  @return OperationResponseListApUplinkConfigOpenApiVO
-	GetApUplinkConfigExecute(r ApAPIGetApUplinkConfigRequest) (*OperationResponseListApUplinkConfigOpenApiVO, *http.Response, error)
-
-	/*
-	GetApVlanConfig Get AP vlan config
-
-	Get AP vlan config. This interface has been deprecated. Please use the following interface instead: Get AP vlan config v2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param omadacId Omada ID
-	@param siteId Site ID
-	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIGetApVlanConfigRequest
-
-	Deprecated
-	*/
-	GetApVlanConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetApVlanConfigRequest
-
-	// GetApVlanConfigExecute executes the request
-	//  @return OperationResponseApVlanConfigOpenApiVO
-	// Deprecated
-	GetApVlanConfigExecute(r ApAPIGetApVlanConfigRequest) (*OperationResponseApVlanConfigOpenApiVO, *http.Response, error)
+	//  @return OperationResponseApUplinkConfigOpenApiVO
+	GetApUplinkConfigExecute(r APAPIGetApUplinkConfigRequest) (*OperationResponseApUplinkConfigOpenApiVO, *http.Response, error)
 
 	/*
 	GetApVlanConfigV2 Get AP vlan config v2
 
-	Get AP vlan config v2<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	Get AP vlan config v2<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIGetApVlanConfigV2Request
+	@return APAPIGetApVlanConfigV2Request
+
+	Deprecated
 	*/
-	GetApVlanConfigV2(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetApVlanConfigV2Request
+	GetApVlanConfigV2(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetApVlanConfigV2Request
 
 	// GetApVlanConfigV2Execute executes the request
 	//  @return OperationResponseApVlanConfigV2OpenApiVO
-	GetApVlanConfigV2Execute(r ApAPIGetApVlanConfigV2Request) (*OperationResponseApVlanConfigV2OpenApiVO, *http.Response, error)
+	// Deprecated
+	GetApVlanConfigV2Execute(r APAPIGetApVlanConfigV2Request) (*OperationResponseApVlanConfigV2OpenApiVO, *http.Response, error)
+
+	/*
+	GetApVlanConfigV2ByVersionHeader Get AP VLAN config V2
+
+	Get AP VLAN config. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
+	@return APAPIGetApVlanConfigV2ByVersionHeaderRequest
+	*/
+	GetApVlanConfigV2ByVersionHeader(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetApVlanConfigV2ByVersionHeaderRequest
+
+	// GetApVlanConfigV2ByVersionHeaderExecute executes the request
+	//  @return OperationResponseApVlanConfigV2OpenApiVO
+	GetApVlanConfigV2ByVersionHeaderExecute(r APAPIGetApVlanConfigV2ByVersionHeaderRequest) (*OperationResponseApVlanConfigV2OpenApiVO, *http.Response, error)
+
+	/*
+	GetAps Get lock to AP brief APs
+
+	Get lock to AP brief APs<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return APAPIGetApsRequest
+	*/
+	GetAps(ctx context.Context, omadacId string, siteId string) APAPIGetApsRequest
+
+	// GetApsExecute executes the request
+	//  @return OperationResponseListApBriefInfo
+	GetApsExecute(r APAPIGetApsRequest) (*OperationResponseListApBriefInfo, *http.Response, error)
 
 	/*
 	GetAvailableChannelOfAp Get available channel list of AP
 
-	Get available channel list of AP<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.<br/>-60004  -  The device is not activated.
+	Get available channel list of AP<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.<br/>-60004  -  The device is not activated.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIGetAvailableChannelOfApRequest
+	@return APAPIGetAvailableChannelOfApRequest
 	*/
-	GetAvailableChannelOfAp(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetAvailableChannelOfApRequest
+	GetAvailableChannelOfAp(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetAvailableChannelOfApRequest
 
 	// GetAvailableChannelOfApExecute executes the request
 	//  @return OperationResponseListApAvailableChannelOpenApiVO
-	GetAvailableChannelOfApExecute(r ApAPIGetAvailableChannelOfApRequest) (*OperationResponseListApAvailableChannelOpenApiVO, *http.Response, error)
+	GetAvailableChannelOfApExecute(r APAPIGetAvailableChannelOfApRequest) (*OperationResponseListApAvailableChannelOpenApiVO, *http.Response, error)
+
+	/*
+	GetCandiParents Get the candidate parent AP of the mesh AP
+
+	Get the candidate parent AP of the mesh AP, call before adoption.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-39321  -  The candidate uplink AP does not exist. Please refresh the page and choose another one.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
+	@return APAPIGetCandiParentsRequest
+	*/
+	GetCandiParents(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetCandiParentsRequest
+
+	// GetCandiParentsExecute executes the request
+	//  @return OperationResponseGridVOCandidateParentForAdoptOpenApiVO
+	GetCandiParentsExecute(r APAPIGetCandiParentsRequest) (*OperationResponseGridVOCandidateParentForAdoptOpenApiVO, *http.Response, error)
 
 	/*
 	GetChannelLimitConfig Get AP channel limit config
 
-	Get AP channel limit config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+	Get AP channel limit config.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIGetChannelLimitConfigRequest
+	@return APAPIGetChannelLimitConfigRequest
 	*/
-	GetChannelLimitConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetChannelLimitConfigRequest
+	GetChannelLimitConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetChannelLimitConfigRequest
 
 	// GetChannelLimitConfigExecute executes the request
 	//  @return OperationResponseChannelLimitConfigOpenApiVO
-	GetChannelLimitConfigExecute(r ApAPIGetChannelLimitConfigRequest) (*OperationResponseChannelLimitConfigOpenApiVO, *http.Response, error)
+	GetChannelLimitConfigExecute(r APAPIGetChannelLimitConfigRequest) (*OperationResponseChannelLimitConfigOpenApiVO, *http.Response, error)
 
 	/*
 	GetDownlinkWiredDevices Get AP downlink(wired) device list
 
-	Get AP downlink(wired) device list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1005  -  Operation forbidden.<br/>-39303  -  AP does not exist.
+	Get AP downlink(wired) device list<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1005  -  Operation forbidden.<br/>-39303  -  AP does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIGetDownlinkWiredDevicesRequest
+	@return APAPIGetDownlinkWiredDevicesRequest
 	*/
-	GetDownlinkWiredDevices(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetDownlinkWiredDevicesRequest
+	GetDownlinkWiredDevices(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetDownlinkWiredDevicesRequest
 
 	// GetDownlinkWiredDevicesExecute executes the request
 	//  @return OperationResponseApWiredDownlink
-	GetDownlinkWiredDevicesExecute(r ApAPIGetDownlinkWiredDevicesRequest) (*OperationResponseApWiredDownlink, *http.Response, error)
+	GetDownlinkWiredDevicesExecute(r APAPIGetDownlinkWiredDevicesRequest) (*OperationResponseApWiredDownlink, *http.Response, error)
 
 	/*
 	GetGeneralConfig2 Get AP general config
 
-	Get AP general config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+	Get AP general config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIGetGeneralConfig2Request
+	@return APAPIGetGeneralConfig2Request
 	*/
-	GetGeneralConfig2(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetGeneralConfig2Request
+	GetGeneralConfig2(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetGeneralConfig2Request
 
 	// GetGeneralConfig2Execute executes the request
 	//  @return OperationResponseApGeneralConfig
-	GetGeneralConfig2Execute(r ApAPIGetGeneralConfig2Request) (*OperationResponseApGeneralConfig, *http.Response, error)
+	GetGeneralConfig2Execute(r APAPIGetGeneralConfig2Request) (*OperationResponseApGeneralConfig, *http.Response, error)
 
 	/*
 	GetGridMeshCandiParentsForAdopt Get the candidate parent AP of the mesh AP
 
-	Get the candidate parent AP of the mesh AP, call before adoption.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-39321  -  The candidate uplink AP does not exist. Please refresh the page and choose another one.
+	Get the candidate parent AP of the mesh AP, call before adoption.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-39321  -  The candidate uplink AP does not exist. Please refresh the page and choose another one.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIGetGridMeshCandiParentsForAdoptRequest
+	@return APAPIGetGridMeshCandiParentsForAdoptRequest
+
+	Deprecated
 	*/
-	GetGridMeshCandiParentsForAdopt(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetGridMeshCandiParentsForAdoptRequest
+	GetGridMeshCandiParentsForAdopt(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetGridMeshCandiParentsForAdoptRequest
 
 	// GetGridMeshCandiParentsForAdoptExecute executes the request
 	//  @return OperationResponseGridVOCandidateParentForAdoptOpenApiVO
-	GetGridMeshCandiParentsForAdoptExecute(r ApAPIGetGridMeshCandiParentsForAdoptRequest) (*OperationResponseGridVOCandidateParentForAdoptOpenApiVO, *http.Response, error)
+	// Deprecated
+	GetGridMeshCandiParentsForAdoptExecute(r APAPIGetGridMeshCandiParentsForAdoptRequest) (*OperationResponseGridVOCandidateParentForAdoptOpenApiVO, *http.Response, error)
 
 	/*
-	GetIpSettingConfig Get AP ip setting
+	GetIpSettingConfig Get AP IP setting
 
-	Get AP IP setting<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+	Get AP IP setting<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIGetIpSettingConfigRequest
+	@return APAPIGetIpSettingConfigRequest
 	*/
-	GetIpSettingConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetIpSettingConfigRequest
+	GetIpSettingConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetIpSettingConfigRequest
 
 	// GetIpSettingConfigExecute executes the request
 	//  @return OperationResponseApIPSetting
-	GetIpSettingConfigExecute(r ApAPIGetIpSettingConfigRequest) (*OperationResponseApIPSetting, *http.Response, error)
+	GetIpSettingConfigExecute(r APAPIGetIpSettingConfigRequest) (*OperationResponseApIPSetting, *http.Response, error)
 
 	/*
-	GetIpv6SettingConfig Get AP ipv6 setting
+	GetIpv4AndIpv6SettingConfig Get AP ipv4 and ipv6 setting
 
-	Get AP ipv6 setting, the AP should support ipv6<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+	Get AP ipv4 and ipv6 setting<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIGetIpv6SettingConfigRequest
+	@return APAPIGetIpv4AndIpv6SettingConfigRequest
 	*/
-	GetIpv6SettingConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetIpv6SettingConfigRequest
+	GetIpv4AndIpv6SettingConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetIpv4AndIpv6SettingConfigRequest
+
+	// GetIpv4AndIpv6SettingConfigExecute executes the request
+	//  @return OperationResponseApIpv4AndIpv6SettingsConfig
+	GetIpv4AndIpv6SettingConfigExecute(r APAPIGetIpv4AndIpv6SettingConfigRequest) (*OperationResponseApIpv4AndIpv6SettingsConfig, *http.Response, error)
+
+	/*
+	GetIpv6SettingConfig Get AP IPv6 setting
+
+	Get AP ipv6 setting, the AP should support ipv6<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
+	@return APAPIGetIpv6SettingConfigRequest
+	*/
+	GetIpv6SettingConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetIpv6SettingConfigRequest
 
 	// GetIpv6SettingConfigExecute executes the request
 	//  @return OperationResponseApIPv6Setting
-	GetIpv6SettingConfigExecute(r ApAPIGetIpv6SettingConfigRequest) (*OperationResponseApIPv6Setting, *http.Response, error)
+	GetIpv6SettingConfigExecute(r APAPIGetIpv6SettingConfigRequest) (*OperationResponseApIPv6Setting, *http.Response, error)
 
 	/*
-	GetLanDetail Get AP lan traffic info
+	GetLanDetail Get AP LAN traffic info
 
-	Get AP lan traffic info<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+	Get AP LAN traffic info<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIGetLanDetailRequest
+	@return APAPIGetLanDetailRequest
 	*/
-	GetLanDetail(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetLanDetailRequest
+	GetLanDetail(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetLanDetailRequest
 
 	// GetLanDetailExecute executes the request
 	//  @return OperationResponseApLanTraffic
-	GetLanDetailExecute(r ApAPIGetLanDetailRequest) (*OperationResponseApLanTraffic, *http.Response, error)
+	GetLanDetailExecute(r APAPIGetLanDetailRequest) (*OperationResponseApLanTraffic, *http.Response, error)
 
 	/*
 	GetMeshStatistics Get AP mesh statistics
 
-	Get AP mesh statistics<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	Get AP mesh statistics<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIGetMeshStatisticsRequest
+	@return APAPIGetMeshStatisticsRequest
 	*/
-	GetMeshStatistics(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetMeshStatisticsRequest
+	GetMeshStatistics(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetMeshStatisticsRequest
 
 	// GetMeshStatisticsExecute executes the request
 	//  @return OperationResponseApMeshStatisticsOpenApiVO
-	GetMeshStatisticsExecute(r ApAPIGetMeshStatisticsRequest) (*OperationResponseApMeshStatisticsOpenApiVO, *http.Response, error)
+	GetMeshStatisticsExecute(r APAPIGetMeshStatisticsRequest) (*OperationResponseApMeshStatisticsOpenApiVO, *http.Response, error)
 
 	/*
-	GetMeshStatisticsForMsp Get AP mesh statistics for MSP view
+	GetMultiApPortList Get multiple APs port list
 
-	Get AP mesh statistics for MSP view<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param mspId MSP ID
-	@param customerId Customer ID
-	@param siteId Site ID
-	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIGetMeshStatisticsForMspRequest
-	*/
-	GetMeshStatisticsForMsp(ctx context.Context, mspId string, customerId string, siteId string, apMac string) ApAPIGetMeshStatisticsForMspRequest
-
-	// GetMeshStatisticsForMspExecute executes the request
-	//  @return OperationResponseApMeshStatisticsOpenApiVO
-	GetMeshStatisticsForMspExecute(r ApAPIGetMeshStatisticsForMspRequest) (*OperationResponseApMeshStatisticsOpenApiVO, *http.Response, error)
-
-	/*
-	GetMultiApPortList Get multiple APs port capability
-
-	Get port capability information for multiple APs. This interface has been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39050  -  This device does not exist.<br/>-39749  -  To modify AP port configurations in batches, select APs of the same model.
+	Get multiple APs Port List.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39050  -  This device does not exist.<br/>-39749  -  To modify AP port configurations in batches, select APs of the same model.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@return ApAPIGetMultiApPortListRequest
+	@return APAPIGetMultiApPortListRequest
 
 	Deprecated
 	*/
-	GetMultiApPortList(ctx context.Context, omadacId string, siteId string) ApAPIGetMultiApPortListRequest
+	GetMultiApPortList(ctx context.Context, omadacId string, siteId string) APAPIGetMultiApPortListRequest
 
 	// GetMultiApPortListExecute executes the request
-	//  @return OperationResponseListAPLANPortList
+	//  @return OperationResponseListApPortListOpenApiVO
 	// Deprecated
-	GetMultiApPortListExecute(r ApAPIGetMultiApPortListRequest) (*OperationResponseListAPLANPortList, *http.Response, error)
+	GetMultiApPortListExecute(r APAPIGetMultiApPortListRequest) (*OperationResponseListApPortListOpenApiVO, *http.Response, error)
 
 	/*
 	GetOverviewDetail Get AP info
 
-	Get AP info<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+	Get AP info<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIGetOverviewDetailRequest
+	@return APAPIGetOverviewDetailRequest
 	*/
-	GetOverviewDetail(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetOverviewDetailRequest
+	GetOverviewDetail(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetOverviewDetailRequest
 
 	// GetOverviewDetailExecute executes the request
 	//  @return OperationResponseApOverviewInfo
-	GetOverviewDetailExecute(r ApAPIGetOverviewDetailRequest) (*OperationResponseApOverviewInfo, *http.Response, error)
+	GetOverviewDetailExecute(r APAPIGetOverviewDetailRequest) (*OperationResponseApOverviewInfo, *http.Response, error)
+
+	/*
+	GetP2pInfo Get P2P bridge group info
+
+	Get P2P bridge group info<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
+	@return APAPIGetP2pInfoRequest
+	*/
+	GetP2pInfo(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetP2pInfoRequest
+
+	// GetP2pInfoExecute executes the request
+	//  @return OperationResponseApP2pInfo
+	GetP2pInfoExecute(r APAPIGetP2pInfoRequest) (*OperationResponseApP2pInfo, *http.Response, error)
+
+	/*
+	GetPairingWindowResult Get Pairing Window result
+
+	Get Pairing Window Result<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
+	@return APAPIGetPairingWindowResultRequest
+	*/
+	GetPairingWindowResult(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetPairingWindowResultRequest
+
+	// GetPairingWindowResultExecute executes the request
+	//  @return OperationResponseAPBridgeParingWindowResult
+	GetPairingWindowResultExecute(r APAPIGetPairingWindowResultRequest) (*OperationResponseAPBridgeParingWindowResult, *http.Response, error)
 
 	/*
 	GetParingWindowResult Get Paring Window Result
 
-	Get Paring Window Result<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+	Get Paring Window Result<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIGetParingWindowResultRequest
+	@return APAPIGetParingWindowResultRequest
+
+	Deprecated
 	*/
-	GetParingWindowResult(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetParingWindowResultRequest
+	GetParingWindowResult(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetParingWindowResultRequest
 
 	// GetParingWindowResultExecute executes the request
 	//  @return OperationResponseAPBridgeParingWindowResult
-	GetParingWindowResultExecute(r ApAPIGetParingWindowResultRequest) (*OperationResponseAPBridgeParingWindowResult, *http.Response, error)
+	// Deprecated
+	GetParingWindowResultExecute(r APAPIGetParingWindowResultRequest) (*OperationResponseAPBridgeParingWindowResult, *http.Response, error)
 
 	/*
 	GetPowerSavingConfig Get AP power saving config
 
-	Get AP power saving config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+	Get AP power saving config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIGetPowerSavingConfigRequest
+	@return APAPIGetPowerSavingConfigRequest
 	*/
-	GetPowerSavingConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetPowerSavingConfigRequest
+	GetPowerSavingConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetPowerSavingConfigRequest
 
 	// GetPowerSavingConfigExecute executes the request
 	//  @return OperationResponseApPowerSavingConfigOpenApiVO
-	GetPowerSavingConfigExecute(r ApAPIGetPowerSavingConfigRequest) (*OperationResponseApPowerSavingConfigOpenApiVO, *http.Response, error)
+	GetPowerSavingConfigExecute(r APAPIGetPowerSavingConfigRequest) (*OperationResponseApPowerSavingConfigOpenApiVO, *http.Response, error)
 
 	/*
-	GetRFScanResult Get rf scan result
+	GetRFScanResultV2 Get channel scanning result v2
 
-	Get rf scan result. This interface has been deprecated. Please use the following interface instead: Get rf scan result v2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34808  -  This AP is not connected.
+	Get channel scanning result v2<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34808  -  This AP is not connected.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIGetRFScanResultRequest
+	@return APAPIGetRFScanResultV2Request
 
 	Deprecated
 	*/
-	GetRFScanResult(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetRFScanResultRequest
+	GetRFScanResultV2(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetRFScanResultV2Request
 
-	// GetRFScanResultExecute executes the request
-	//  @return OperationResponseApRFScanInfo
+	// GetRFScanResultV2Execute executes the request
+	//  @return OperationResponseApRFScanResult
 	// Deprecated
-	GetRFScanResultExecute(r ApAPIGetRFScanResultRequest) (*OperationResponseApRFScanInfo, *http.Response, error)
+	GetRFScanResultV2Execute(r APAPIGetRFScanResultV2Request) (*OperationResponseApRFScanResult, *http.Response, error)
 
 	/*
-	GetRFScanResultV2 Get rf scan result v2
+	GetRFScanResultV2ByVersionHeader Get channel scanning result V2
 
-	Get rf scan result v2<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34808  -  This AP is not connected.
+	Get channel scanning result. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34808  -  This AP is not connected.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIGetRFScanResultV2Request
+	@return APAPIGetRFScanResultV2ByVersionHeaderRequest
 	*/
-	GetRFScanResultV2(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetRFScanResultV2Request
+	GetRFScanResultV2ByVersionHeader(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetRFScanResultV2ByVersionHeaderRequest
 
-	// GetRFScanResultV2Execute executes the request
+	// GetRFScanResultV2ByVersionHeaderExecute executes the request
 	//  @return OperationResponseApRFScanResult
-	GetRFScanResultV2Execute(r ApAPIGetRFScanResultV2Request) (*OperationResponseApRFScanResult, *http.Response, error)
+	GetRFScanResultV2ByVersionHeaderExecute(r APAPIGetRFScanResultV2ByVersionHeaderRequest) (*OperationResponseApRFScanResult, *http.Response, error)
 
 	/*
 	GetRadiosConfig Get AP radio config
 
-	Get AP radio config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+	Get AP radio config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIGetRadiosConfigRequest
+	@return APAPIGetRadiosConfigRequest
 	*/
-	GetRadiosConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetRadiosConfigRequest
+	GetRadiosConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetRadiosConfigRequest
 
 	// GetRadiosConfigExecute executes the request
 	//  @return OperationResponseApRadiosConfig
-	GetRadiosConfigExecute(r ApAPIGetRadiosConfigRequest) (*OperationResponseApRadiosConfig, *http.Response, error)
+	GetRadiosConfigExecute(r APAPIGetRadiosConfigRequest) (*OperationResponseApRadiosConfig, *http.Response, error)
 
 	/*
 	GetRadiosDetail Get AP radio detail
 
-	Get AP radio detail<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+	Get AP radio detail<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIGetRadiosDetailRequest
+	@return APAPIGetRadiosDetailRequest
 	*/
-	GetRadiosDetail(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetRadiosDetailRequest
+	GetRadiosDetail(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetRadiosDetailRequest
 
 	// GetRadiosDetailExecute executes the request
 	//  @return OperationResponseApRadiosDetail
-	GetRadiosDetailExecute(r ApAPIGetRadiosDetailRequest) (*OperationResponseApRadiosDetail, *http.Response, error)
+	GetRadiosDetailExecute(r APAPIGetRadiosDetailRequest) (*OperationResponseApRadiosDetail, *http.Response, error)
 
 	/*
 	GetSpeedTestResults Get speed test result
 
-	Get the test results of the speed from device [apMac].(Only for P2P device)<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39360  -  The current AP’s firmware does not support the link speed test. Please update its firmware and try again.
+	Get the test results of the speed from device [apMac].(Only for P2P device)<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39360  -  The current AP’s firmware does not support the link speed test. Please update its firmware and try again.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIGetSpeedTestResultsRequest
+	@return APAPIGetSpeedTestResultsRequest
 	*/
-	GetSpeedTestResults(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetSpeedTestResultsRequest
+	GetSpeedTestResults(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetSpeedTestResultsRequest
 
 	// GetSpeedTestResultsExecute executes the request
 	//  @return OperationResponseApSpeedTestResultsOpenApiVO
-	GetSpeedTestResultsExecute(r ApAPIGetSpeedTestResultsRequest) (*OperationResponseApSpeedTestResultsOpenApiVO, *http.Response, error)
+	GetSpeedTestResultsExecute(r APAPIGetSpeedTestResultsRequest) (*OperationResponseApSpeedTestResultsOpenApiVO, *http.Response, error)
+
+	/*
+	GetSsidOverrideV2ByVersionHeader Get AP wlans override config V2
+
+	Get AP WLANs override config. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
+	@return APAPIGetSsidOverrideV2ByVersionHeaderRequest
+	*/
+	GetSsidOverrideV2ByVersionHeader(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetSsidOverrideV2ByVersionHeaderRequest
+
+	// GetSsidOverrideV2ByVersionHeaderExecute executes the request
+	//  @return OperationResponseApSsidWlansOpenApiV2VO
+	GetSsidOverrideV2ByVersionHeaderExecute(r APAPIGetSsidOverrideV2ByVersionHeaderRequest) (*OperationResponseApSsidWlansOpenApiV2VO, *http.Response, error)
 
 	/*
 	GetUplinkWiredDetail Get AP uplink(wired) detail
 
-	Get AP uplink(wired) detail<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+	Get AP uplink(wired) detail<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIGetUplinkWiredDetailRequest
+	@return APAPIGetUplinkWiredDetailRequest
 	*/
-	GetUplinkWiredDetail(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetUplinkWiredDetailRequest
+	GetUplinkWiredDetail(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetUplinkWiredDetailRequest
 
 	// GetUplinkWiredDetailExecute executes the request
 	//  @return OperationResponseApWiredUplink
-	GetUplinkWiredDetailExecute(r ApAPIGetUplinkWiredDetailRequest) (*OperationResponseApWiredUplink, *http.Response, error)
+	GetUplinkWiredDetailExecute(r APAPIGetUplinkWiredDetailRequest) (*OperationResponseApWiredUplink, *http.Response, error)
 
 	/*
 	GetWlansConfigV2 Get AP WLANs override config V2
 
-	Get AP WLANs override config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+	Get AP WLANs override config.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIGetWlansConfigV2Request
+	@return APAPIGetWlansConfigV2Request
+
+	Deprecated
 	*/
-	GetWlansConfigV2(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetWlansConfigV2Request
+	GetWlansConfigV2(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetWlansConfigV2Request
 
 	// GetWlansConfigV2Execute executes the request
 	//  @return OperationResponseApSsidWlansOpenApiV2VO
-	GetWlansConfigV2Execute(r ApAPIGetWlansConfigV2Request) (*OperationResponseApSsidWlansOpenApiV2VO, *http.Response, error)
+	// Deprecated
+	GetWlansConfigV2Execute(r APAPIGetWlansConfigV2Request) (*OperationResponseApSsidWlansOpenApiV2VO, *http.Response, error)
 
 	/*
 	ModifyAfcConfig Modify AP AFC config
 
-	Modify AP AFC config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+	Modify AP AFC config.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIModifyAfcConfigRequest
+	@return APAPIModifyAfcConfigRequest
 	*/
-	ModifyAfcConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIModifyAfcConfigRequest
+	ModifyAfcConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIModifyAfcConfigRequest
 
 	// ModifyAfcConfigExecute executes the request
 	//  @return OperationResponseWithoutResult
-	ModifyAfcConfigExecute(r ApAPIModifyAfcConfigRequest) (*OperationResponseWithoutResult, *http.Response, error)
+	ModifyAfcConfigExecute(r APAPIModifyAfcConfigRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	ModifyAntSwitchConfig Modify AP antSwitch setting
 
-	Modify AP antSwitch setting<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+	Modify AP antSwitch setting<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIModifyAntSwitchConfigRequest
+	@return APAPIModifyAntSwitchConfigRequest
 	*/
-	ModifyAntSwitchConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIModifyAntSwitchConfigRequest
+	ModifyAntSwitchConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIModifyAntSwitchConfigRequest
 
 	// ModifyAntSwitchConfigExecute executes the request
 	//  @return OperationResponseWithoutResult
-	ModifyAntSwitchConfigExecute(r ApAPIModifyAntSwitchConfigRequest) (*OperationResponseWithoutResult, *http.Response, error)
+	ModifyAntSwitchConfigExecute(r APAPIModifyAntSwitchConfigRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	ModifyAntennaGainConfig Modify AP antenna gain config
 
-	Modify AP antenna gain config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39303  -  AP does not exist.<br/>-44205  -  The device does not support this feature.
+	Modify AP antenna gain config.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39303  -  AP does not exist.<br/>-44205  -  The device does not support this feature.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIModifyAntennaGainConfigRequest
+	@return APAPIModifyAntennaGainConfigRequest
 	*/
-	ModifyAntennaGainConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIModifyAntennaGainConfigRequest
+	ModifyAntennaGainConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIModifyAntennaGainConfigRequest
 
 	// ModifyAntennaGainConfigExecute executes the request
 	//  @return OperationResponseWithoutResult
-	ModifyAntennaGainConfigExecute(r ApAPIModifyAntennaGainConfigRequest) (*OperationResponseWithoutResult, *http.Response, error)
+	ModifyAntennaGainConfigExecute(r APAPIModifyAntennaGainConfigRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	ModifyApBridgeInfo Modify P2P bridge config
 
-	Modify P2P bridge config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+	Modify P2P bridge config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIModifyApBridgeInfoRequest
+	@return APAPIModifyApBridgeInfoRequest
 	*/
-	ModifyApBridgeInfo(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIModifyApBridgeInfoRequest
+	ModifyApBridgeInfo(ctx context.Context, omadacId string, siteId string, apMac string) APAPIModifyApBridgeInfoRequest
 
 	// ModifyApBridgeInfoExecute executes the request
 	//  @return OperationResponseWithoutResult
-	ModifyApBridgeInfoExecute(r ApAPIModifyApBridgeInfoRequest) (*OperationResponseWithoutResult, *http.Response, error)
+	ModifyApBridgeInfoExecute(r APAPIModifyApBridgeInfoRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	ModifyApChannelConfig Modify AP channel config
 
-	Modify AP channel config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+	Modify AP channel config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIModifyApChannelConfigRequest
+	@return APAPIModifyApChannelConfigRequest
 	*/
-	ModifyApChannelConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIModifyApChannelConfigRequest
+	ModifyApChannelConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIModifyApChannelConfigRequest
 
 	// ModifyApChannelConfigExecute executes the request
 	//  @return OperationResponseWithoutResult
-	ModifyApChannelConfigExecute(r ApAPIModifyApChannelConfigRequest) (*OperationResponseWithoutResult, *http.Response, error)
+	ModifyApChannelConfigExecute(r APAPIModifyApChannelConfigRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	ModifyApLagConfig Modify AP lag config
+	ModifyApLagConfig Modify AP LAG config
 
-	Modify AP lag config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
+	Modify AP lag config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIModifyApLagConfigRequest
+	@return APAPIModifyApLagConfigRequest
 	*/
-	ModifyApLagConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIModifyApLagConfigRequest
+	ModifyApLagConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIModifyApLagConfigRequest
 
 	// ModifyApLagConfigExecute executes the request
 	//  @return OperationResponseWithoutResult
-	ModifyApLagConfigExecute(r ApAPIModifyApLagConfigRequest) (*OperationResponseWithoutResult, *http.Response, error)
+	ModifyApLagConfigExecute(r APAPIModifyApLagConfigRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	ModifyApLoadBalanceConfig Modify AP load balance config
 
-	Modify AP load balance config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
+	Modify AP load balance config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIModifyApLoadBalanceConfigRequest
+	@return APAPIModifyApLoadBalanceConfigRequest
 	*/
-	ModifyApLoadBalanceConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIModifyApLoadBalanceConfigRequest
+	ModifyApLoadBalanceConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIModifyApLoadBalanceConfigRequest
 
 	// ModifyApLoadBalanceConfigExecute executes the request
 	//  @return OperationResponseWithoutResult
-	ModifyApLoadBalanceConfigExecute(r ApAPIModifyApLoadBalanceConfigRequest) (*OperationResponseWithoutResult, *http.Response, error)
+	ModifyApLoadBalanceConfigExecute(r APAPIModifyApLoadBalanceConfigRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	ModifyApManagementSsidConfig Modify AP management ssid config
+	ModifyApManagementSsidConfig Modify AP management SSID config
 
-	Modify AP management ssid config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+	Modify AP management SSID config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIModifyApManagementSsidConfigRequest
+	@return APAPIModifyApManagementSsidConfigRequest
 	*/
-	ModifyApManagementSsidConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIModifyApManagementSsidConfigRequest
+	ModifyApManagementSsidConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIModifyApManagementSsidConfigRequest
 
 	// ModifyApManagementSsidConfigExecute executes the request
 	//  @return OperationResponseWithoutResult
-	ModifyApManagementSsidConfigExecute(r ApAPIModifyApManagementSsidConfigRequest) (*OperationResponseWithoutResult, *http.Response, error)
+	ModifyApManagementSsidConfigExecute(r APAPIModifyApManagementSsidConfigRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	ModifyApOfdmaConfig Modify AP OFDMA config
 
-	Modify AP OFDMA config; If the device does not support this feature, it cannot be modified successfully.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+	Modify AP OFDMA config; If the device does not support this feature, it cannot be modified successfully.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIModifyApOfdmaConfigRequest
+	@return APAPIModifyApOfdmaConfigRequest
 	*/
-	ModifyApOfdmaConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIModifyApOfdmaConfigRequest
+	ModifyApOfdmaConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIModifyApOfdmaConfigRequest
 
 	// ModifyApOfdmaConfigExecute executes the request
 	//  @return OperationResponseWithoutResult
-	ModifyApOfdmaConfigExecute(r ApAPIModifyApOfdmaConfigRequest) (*OperationResponseWithoutResult, *http.Response, error)
+	ModifyApOfdmaConfigExecute(r APAPIModifyApOfdmaConfigRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	ModifyApPort Modify AP port config
 
-	Modify AP port config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.<br/>-39348  -  This AP port vlanId can not be same as the exist default LanNetwork profile.
+	Modify AP port config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.<br/>-39348  -  This AP port vlanId can not be same as the exist default LanNetwork profile.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@param port ap port
-	@return ApAPIModifyApPortRequest
+	@param port Port ID
+	@return APAPIModifyApPortRequest
 	*/
-	ModifyApPort(ctx context.Context, omadacId string, siteId string, apMac string, port string) ApAPIModifyApPortRequest
+	ModifyApPort(ctx context.Context, omadacId string, siteId string, apMac string, port string) APAPIModifyApPortRequest
 
 	// ModifyApPortExecute executes the request
 	//  @return OperationResponseWithoutResult
-	ModifyApPortExecute(r ApAPIModifyApPortRequest) (*OperationResponseWithoutResult, *http.Response, error)
+	ModifyApPortExecute(r APAPIModifyApPortRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	ModifyApQosConfig Modify AP qos config
+	ModifyApQosConfig Modify AP QoS config
 
-	Modify AP qos config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
+	Modify AP QoS config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIModifyApQosConfigRequest
+	@return APAPIModifyApQosConfigRequest
 	*/
-	ModifyApQosConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIModifyApQosConfigRequest
+	ModifyApQosConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIModifyApQosConfigRequest
 
 	// ModifyApQosConfigExecute executes the request
 	//  @return OperationResponseWithoutResult
-	ModifyApQosConfigExecute(r ApAPIModifyApQosConfigRequest) (*OperationResponseWithoutResult, *http.Response, error)
+	ModifyApQosConfigExecute(r APAPIModifyApQosConfigRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	ModifyApServicesConfig Modify AP service config
 
-	Modify AP service config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.<br/>-44205  -  The device does not support this feature.<br/>-60004  -  The device is not activated.
+	Modify AP service config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.<br/>-44205  -  The device does not support this feature.<br/>-60004  -  The device is not activated.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIModifyApServicesConfigRequest
+	@return APAPIModifyApServicesConfigRequest
 	*/
-	ModifyApServicesConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIModifyApServicesConfigRequest
+	ModifyApServicesConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIModifyApServicesConfigRequest
 
 	// ModifyApServicesConfigExecute executes the request
 	//  @return OperationResponseWithoutResult
-	ModifyApServicesConfigExecute(r ApAPIModifyApServicesConfigRequest) (*OperationResponseWithoutResult, *http.Response, error)
+	ModifyApServicesConfigExecute(r APAPIModifyApServicesConfigRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	ModifyApTrunkSettingConfig Modify AP trunk setting config
 
-	Modify AP trunk setting (LAG) config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
+	Modify AP trunk setting (LAG) config.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIModifyApTrunkSettingConfigRequest
+	@return APAPIModifyApTrunkSettingConfigRequest
 	*/
-	ModifyApTrunkSettingConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIModifyApTrunkSettingConfigRequest
+	ModifyApTrunkSettingConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIModifyApTrunkSettingConfigRequest
 
 	// ModifyApTrunkSettingConfigExecute executes the request
 	//  @return OperationResponseWithoutResult
-	ModifyApTrunkSettingConfigExecute(r ApAPIModifyApTrunkSettingConfigRequest) (*OperationResponseWithoutResult, *http.Response, error)
+	ModifyApTrunkSettingConfigExecute(r APAPIModifyApTrunkSettingConfigRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	ModifyApUpLinkConfig Modify AP uplink config
 
-	Modify AP uplink config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.
+	Modify AP uplink config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIModifyApUpLinkConfigRequest
+	@return APAPIModifyApUpLinkConfigRequest
 	*/
-	ModifyApUpLinkConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIModifyApUpLinkConfigRequest
+	ModifyApUpLinkConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIModifyApUpLinkConfigRequest
 
 	// ModifyApUpLinkConfigExecute executes the request
-	//  @return ApUplinkConfigOpenApiVO
-	ModifyApUpLinkConfigExecute(r ApAPIModifyApUpLinkConfigRequest) (*ApUplinkConfigOpenApiVO, *http.Response, error)
+	//  @return OperationResponseApUplinkConfigOpenApiVO
+	ModifyApUpLinkConfigExecute(r APAPIModifyApUpLinkConfigRequest) (*OperationResponseApUplinkConfigOpenApiVO, *http.Response, error)
 
 	/*
 	ModifyApVlanConfig Modify AP vlan config
 
-	Modify AP vlan config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.<br/>-39346  -  The default LanNetwork cannot be selected for AP management vlan configuration.
+	Modify AP vlan config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.<br/>-39346  -  The default LanNetwork cannot be selected for AP management vlan configuration.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIModifyApVlanConfigRequest
+	@return APAPIModifyApVlanConfigRequest
+
+	Deprecated
 	*/
-	ModifyApVlanConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIModifyApVlanConfigRequest
+	ModifyApVlanConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIModifyApVlanConfigRequest
 
 	// ModifyApVlanConfigExecute executes the request
 	//  @return OperationResponseApVlanConfigV2OpenApiVO
-	ModifyApVlanConfigExecute(r ApAPIModifyApVlanConfigRequest) (*OperationResponseApVlanConfigV2OpenApiVO, *http.Response, error)
+	// Deprecated
+	ModifyApVlanConfigExecute(r APAPIModifyApVlanConfigRequest) (*OperationResponseApVlanConfigV2OpenApiVO, *http.Response, error)
 
 	/*
-	ModifyApWlanGroup Switch AP's wlan group
+	ModifyApVlanConfigByVersionHeader Modify AP VLAN config V2
 
-	Switch AP's wlan group<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+	Modify AP VLAN config. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.<br/>-39346  -  The default LanNetwork cannot be selected for AP management vlan configuration.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIModifyApWlanGroupRequest
+	@return APAPIModifyApVlanConfigByVersionHeaderRequest
 	*/
-	ModifyApWlanGroup(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIModifyApWlanGroupRequest
+	ModifyApVlanConfigByVersionHeader(ctx context.Context, omadacId string, siteId string, apMac string) APAPIModifyApVlanConfigByVersionHeaderRequest
+
+	// ModifyApVlanConfigByVersionHeaderExecute executes the request
+	//  @return OperationResponseApVlanConfigV2OpenApiVO
+	ModifyApVlanConfigByVersionHeaderExecute(r APAPIModifyApVlanConfigByVersionHeaderRequest) (*OperationResponseApVlanConfigV2OpenApiVO, *http.Response, error)
+
+	/*
+	ModifyApWlanGroup Switch AP's WLAN group
+
+	Switch AP's WLAN group<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
+	@return APAPIModifyApWlanGroupRequest
+	*/
+	ModifyApWlanGroup(ctx context.Context, omadacId string, siteId string, apMac string) APAPIModifyApWlanGroupRequest
 
 	// ModifyApWlanGroupExecute executes the request
 	//  @return OperationResponseWithoutResult
-	ModifyApWlanGroupExecute(r ApAPIModifyApWlanGroupRequest) (*OperationResponseWithoutResult, *http.Response, error)
+	ModifyApWlanGroupExecute(r APAPIModifyApWlanGroupRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	ModifyChannelLimitConfig Modify AP channel limit config
 
-	Modify AP channel limit config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+	Modify AP channel limit config.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIModifyChannelLimitConfigRequest
+	@return APAPIModifyChannelLimitConfigRequest
 	*/
-	ModifyChannelLimitConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIModifyChannelLimitConfigRequest
+	ModifyChannelLimitConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIModifyChannelLimitConfigRequest
 
 	// ModifyChannelLimitConfigExecute executes the request
 	//  @return OperationResponseWithoutResult
-	ModifyChannelLimitConfigExecute(r ApAPIModifyChannelLimitConfigRequest) (*OperationResponseWithoutResult, *http.Response, error)
+	ModifyChannelLimitConfigExecute(r APAPIModifyChannelLimitConfigRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	ModifyGeneralConfig2 Modify AP general config
 
-	Modify AP general config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+	Modify AP general config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIModifyGeneralConfig2Request
+	@return APAPIModifyGeneralConfig2Request
 	*/
-	ModifyGeneralConfig2(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIModifyGeneralConfig2Request
+	ModifyGeneralConfig2(ctx context.Context, omadacId string, siteId string, apMac string) APAPIModifyGeneralConfig2Request
 
 	// ModifyGeneralConfig2Execute executes the request
 	//  @return OperationResponseWithoutResult
-	ModifyGeneralConfig2Execute(r ApAPIModifyGeneralConfig2Request) (*OperationResponseWithoutResult, *http.Response, error)
+	ModifyGeneralConfig2Execute(r APAPIModifyGeneralConfig2Request) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	ModifyIpSettingConfig Modify AP ip setting
+	ModifyIpSettingConfig Modify AP IP setting
 
-	Modify AP IP setting<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+	Modify AP IP setting<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIModifyIpSettingConfigRequest
+	@return APAPIModifyIpSettingConfigRequest
 	*/
-	ModifyIpSettingConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIModifyIpSettingConfigRequest
+	ModifyIpSettingConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIModifyIpSettingConfigRequest
 
 	// ModifyIpSettingConfigExecute executes the request
 	//  @return OperationResponseWithoutResult
-	ModifyIpSettingConfigExecute(r ApAPIModifyIpSettingConfigRequest) (*OperationResponseWithoutResult, *http.Response, error)
+	ModifyIpSettingConfigExecute(r APAPIModifyIpSettingConfigRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	ModifyIpv6SettingConfig Modify AP ipv6 setting
+	ModifyIpv6SettingConfig Modify AP IPv6 setting
 
-	Modify AP ipv6 setting, the AP should support ipv6. Ensure the configuration is correct. Otherwise the device may be unable to connect to the Controller and require a factory reset.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+	Modify AP ipv6 setting, the AP should support ipv6. Ensure the configuration is correct. Otherwise the device may be unable to connect to the Controller and require a factory reset.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIModifyIpv6SettingConfigRequest
+	@return APAPIModifyIpv6SettingConfigRequest
 	*/
-	ModifyIpv6SettingConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIModifyIpv6SettingConfigRequest
+	ModifyIpv6SettingConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIModifyIpv6SettingConfigRequest
 
 	// ModifyIpv6SettingConfigExecute executes the request
 	//  @return OperationResponseWithoutResult
-	ModifyIpv6SettingConfigExecute(r ApAPIModifyIpv6SettingConfigRequest) (*OperationResponseWithoutResult, *http.Response, error)
+	ModifyIpv6SettingConfigExecute(r APAPIModifyIpv6SettingConfigRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	ModifyPowerSavingConfig Modify AP power saving config
 
-	Modify AP power saving config; If the device does not support this feature, it cannot be modified successfully.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.<br/>-44205  -  The device does not support this feature.
+	Modify AP power saving config; If the device does not support this feature, it cannot be modified successfully.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.<br/>-44205  -  The device does not support this feature.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIModifyPowerSavingConfigRequest
+	@return APAPIModifyPowerSavingConfigRequest
 	*/
-	ModifyPowerSavingConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIModifyPowerSavingConfigRequest
+	ModifyPowerSavingConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIModifyPowerSavingConfigRequest
 
 	// ModifyPowerSavingConfigExecute executes the request
 	//  @return OperationResponseWithoutResult
-	ModifyPowerSavingConfigExecute(r ApAPIModifyPowerSavingConfigRequest) (*OperationResponseWithoutResult, *http.Response, error)
+	ModifyPowerSavingConfigExecute(r APAPIModifyPowerSavingConfigRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	ModifyRadiosConfig Modify AP radio config
 
-	Modify AP radio config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+	Modify AP radio config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIModifyRadiosConfigRequest
+	@return APAPIModifyRadiosConfigRequest
 	*/
-	ModifyRadiosConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIModifyRadiosConfigRequest
+	ModifyRadiosConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIModifyRadiosConfigRequest
 
 	// ModifyRadiosConfigExecute executes the request
 	//  @return OperationResponseWithoutResult
-	ModifyRadiosConfigExecute(r ApAPIModifyRadiosConfigRequest) (*OperationResponseWithoutResult, *http.Response, error)
+	ModifyRadiosConfigExecute(r APAPIModifyRadiosConfigRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	ModifySsidOverrideV2ByVersionHeader Modify AP wlans override config V2
+
+	Modify AP WLANs override config. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33224  -  Operation failed. Please ensure that the security mode of this SSID is the same as that of the existing SSID.<br/>-39303  -  AP does not exist.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
+	@return APAPIModifySsidOverrideV2ByVersionHeaderRequest
+	*/
+	ModifySsidOverrideV2ByVersionHeader(ctx context.Context, omadacId string, siteId string, apMac string) APAPIModifySsidOverrideV2ByVersionHeaderRequest
+
+	// ModifySsidOverrideV2ByVersionHeaderExecute executes the request
+	//  @return OperationResponseWithoutResult
+	ModifySsidOverrideV2ByVersionHeaderExecute(r APAPIModifySsidOverrideV2ByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	ModifyWlansConfigV2 Modify AP WLANs override config V2
 
-	Modify AP WLANs override config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+	Modify AP WLANs override config.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33224  -  Operation failed. Please ensure that the security mode of this SSID is the same as that of the existing SSID.<br/>-39303  -  AP does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIModifyWlansConfigV2Request
+	@return APAPIModifyWlansConfigV2Request
+
+	Deprecated
 	*/
-	ModifyWlansConfigV2(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIModifyWlansConfigV2Request
+	ModifyWlansConfigV2(ctx context.Context, omadacId string, siteId string, apMac string) APAPIModifyWlansConfigV2Request
 
 	// ModifyWlansConfigV2Execute executes the request
 	//  @return OperationResponseWithoutResult
-	ModifyWlansConfigV2Execute(r ApAPIModifyWlansConfigV2Request) (*OperationResponseWithoutResult, *http.Response, error)
+	// Deprecated
+	ModifyWlansConfigV2Execute(r APAPIModifyWlansConfigV2Request) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	MspMoveToCustomer3 Move site to target customer
+	QueryMultiApPortList Query multiple APs port list
 
-	Move site to target customer<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33421  -  The gateway model in the target site is different from the gateway model configured in the WAN Settings Overrides in the original site.<br/>-39034  -  Failed to move this site because the devices are upgrading.<br/>-39035  -  Failed to move this site because the devices are rebooting.<br/>-39036  -  Failed to move this site because the devices are synchronizing configurations.<br/>-39037  -  Failed to move this site because the devices are provisioning.<br/>-39050  -  This device does not exist.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
+	Query complete ports information for multiple APs.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39050  -  This device does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param mspId MSP ID
-	@param customerId Customer ID
+	@param omadacId Omada ID
 	@param siteId Site ID
-	@return ApAPIMspMoveToCustomer3Request
+	@return APAPIQueryMultiApPortListRequest
 	*/
-	MspMoveToCustomer3(ctx context.Context, mspId string, customerId string, siteId string) ApAPIMspMoveToCustomer3Request
+	QueryMultiApPortList(ctx context.Context, omadacId string, siteId string) APAPIQueryMultiApPortListRequest
 
-	// MspMoveToCustomer3Execute executes the request
-	//  @return OperationResponseWithoutResult
-	MspMoveToCustomer3Execute(r ApAPIMspMoveToCustomer3Request) (*OperationResponseWithoutResult, *http.Response, error)
+	// QueryMultiApPortListExecute executes the request
+	//  @return OperationResponseListAPMacPortList
+	QueryMultiApPortListExecute(r APAPIQueryMultiApPortListRequest) (*OperationResponseListAPMacPortList, *http.Response, error)
+
+	/*
+	StartPairingWindow Bridge AP Start Pairing Window
+
+	Bridge AP Start Pairing Window<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
+	@return APAPIStartPairingWindowRequest
+	*/
+	StartPairingWindow(ctx context.Context, omadacId string, siteId string, apMac string) APAPIStartPairingWindowRequest
+
+	// StartPairingWindowExecute executes the request
+	//  @return ApPairingWindowResponse
+	StartPairingWindowExecute(r APAPIStartPairingWindowRequest) (*ApPairingWindowResponse, *http.Response, error)
 
 	/*
 	StartParingWindow Bridge AP Start Paring Window
 
-	Bridge AP Start Paring Window<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+	Bridge AP Start Pairing Window<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIStartParingWindowRequest
+	@return APAPIStartParingWindowRequest
+
+	Deprecated
 	*/
-	StartParingWindow(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIStartParingWindowRequest
+	StartParingWindow(ctx context.Context, omadacId string, siteId string, apMac string) APAPIStartParingWindowRequest
 
 	// StartParingWindowExecute executes the request
-	//  @return OperationResponseWithoutResult
-	StartParingWindowExecute(r ApAPIStartParingWindowRequest) (*OperationResponseWithoutResult, *http.Response, error)
+	//  @return ApPairingWindowResponse
+	// Deprecated
+	StartParingWindowExecute(r APAPIStartParingWindowRequest) (*ApPairingWindowResponse, *http.Response, error)
+
+	/*
+	StopPairingWindow Bridge AP Stop Pairing Window
+
+	Bridge AP Stop Pairing Window<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
+	@return APAPIStopPairingWindowRequest
+	*/
+	StopPairingWindow(ctx context.Context, omadacId string, siteId string, apMac string) APAPIStopPairingWindowRequest
+
+	// StopPairingWindowExecute executes the request
+	//  @return ApPairingWindowResponse
+	StopPairingWindowExecute(r APAPIStopPairingWindowRequest) (*ApPairingWindowResponse, *http.Response, error)
 
 	/*
 	StopParingWindow Bridge AP Stop Paring Window
 
-	Bridge AP Stop Paring Window<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+	Bridge AP Stop Pairing Window<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIStopParingWindowRequest
-	*/
-	StopParingWindow(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIStopParingWindowRequest
-
-	// StopParingWindowExecute executes the request
-	//  @return OperationResponseWithoutResult
-	StopParingWindowExecute(r ApAPIStopParingWindowRequest) (*OperationResponseWithoutResult, *http.Response, error)
-
-	/*
-	TriggerRadioFrequencyScan Start rf scan
-
-	Wi-Fi connection will lost for several minutes during the scanning. Please select a spare time of network to start scanning. This interface has been deprecated. Please use the following interface instead: Start rf scan v2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34800  -  No SSIDs are configured on the corresponding radio band.<br/>-34802  -  RF scan failed. Please turn on the radio.<br/>-34803  -  The AP is performing WLAN optimization. Please try again later.<br/>-34808  -  This AP is not connected.<br/>-34809  -  This AP does not support RF Scanning.<br/>-34810  -  Mesh APs do not support RF Scanning.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param omadacId Omada ID
-	@param siteId Site ID
-	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPITriggerRadioFrequencyScanRequest
+	@return APAPIStopParingWindowRequest
 
 	Deprecated
 	*/
-	TriggerRadioFrequencyScan(ctx context.Context, omadacId string, siteId string, apMac string) ApAPITriggerRadioFrequencyScanRequest
+	StopParingWindow(ctx context.Context, omadacId string, siteId string, apMac string) APAPIStopParingWindowRequest
 
-	// TriggerRadioFrequencyScanExecute executes the request
-	//  @return OperationResponseWithoutResult
+	// StopParingWindowExecute executes the request
+	//  @return ApPairingWindowResponse
 	// Deprecated
-	TriggerRadioFrequencyScanExecute(r ApAPITriggerRadioFrequencyScanRequest) (*OperationResponseWithoutResult, *http.Response, error)
+	StopParingWindowExecute(r APAPIStopParingWindowRequest) (*ApPairingWindowResponse, *http.Response, error)
 
 	/*
-	TriggerRadioFrequencyScanV2 Start rf scan v2
+	TriggerRadioFrequencyScanV2 Start channel scanning v2
 
-	Wi-Fi connection will lost for several minutes during the scanning. Please select a spare time of network to start scanning.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34800  -  No SSIDs are configured on the corresponding radio band.<br/>-34802  -  RF scan failed. Please turn on the radio.<br/>-34803  -  The AP is performing WLAN optimization. Please try again later.<br/>-34808  -  This AP is not connected.<br/>-34809  -  This AP does not support RF Scanning.<br/>-34810  -  Mesh APs do not support RF Scanning.<br/>-34824  -  Rogue AP scanning... Please wait.
+	Wi-Fi connection will lost for several minutes during the scanning. Please select a spare time of network to start scanning.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34800  -  No SSIDs are configured on the corresponding radio band.<br/>-34802  -  Channel Scanning failed. Please turn on the radio.<br/>-34803  -  Optimizing WLAN... Please wait.<br/>-34808  -  This AP is not connected.<br/>-34809  -  This AP does not support Channel Scanning.<br/>-34810  -  Mesh APs do not support Channel Scanning.<br/>-34824  -  Rogue AP scanning... Please wait.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPITriggerRadioFrequencyScanV2Request
+	@return APAPITriggerRadioFrequencyScanV2Request
+
+	Deprecated
 	*/
-	TriggerRadioFrequencyScanV2(ctx context.Context, omadacId string, siteId string, apMac string) ApAPITriggerRadioFrequencyScanV2Request
+	TriggerRadioFrequencyScanV2(ctx context.Context, omadacId string, siteId string, apMac string) APAPITriggerRadioFrequencyScanV2Request
 
 	// TriggerRadioFrequencyScanV2Execute executes the request
 	//  @return OperationResponseWithoutResult
-	TriggerRadioFrequencyScanV2Execute(r ApAPITriggerRadioFrequencyScanV2Request) (*OperationResponseWithoutResult, *http.Response, error)
+	// Deprecated
+	TriggerRadioFrequencyScanV2Execute(r APAPITriggerRadioFrequencyScanV2Request) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	TriggerRadioFrequencyScanV2ByVersionHeader Start channel scanning V2
+
+	Wi-Fi connection will lost for several minutes during the scanning. Please select a spare time of network to start scanning. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34800  -  No SSIDs are configured on the corresponding radio band.<br/>-34802  -  Channel Scanning failed. Please turn on the radio.<br/>-34803  -  Optimizing WLAN... Please wait.<br/>-34808  -  This AP is not connected.<br/>-34809  -  This AP does not support Channel Scanning.<br/>-34810  -  Mesh APs do not support Channel Scanning.<br/>-34824  -  Rogue AP scanning... Please wait.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
+	@return APAPITriggerRadioFrequencyScanV2ByVersionHeaderRequest
+	*/
+	TriggerRadioFrequencyScanV2ByVersionHeader(ctx context.Context, omadacId string, siteId string, apMac string) APAPITriggerRadioFrequencyScanV2ByVersionHeaderRequest
+
+	// TriggerRadioFrequencyScanV2ByVersionHeaderExecute executes the request
+	//  @return OperationResponseWithoutResult
+	TriggerRadioFrequencyScanV2ByVersionHeaderExecute(r APAPITriggerRadioFrequencyScanV2ByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	TriggerSpeedTest Start speed test
 
-	The speed test is initiated by device [apMac]. Different MAC addresses indicates a different speed test.(Only for P2P device)<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34817  -  Failed to start speedTest, the Main AP is not in CONNECTED, The device connection is unstable.<br/>-34818  -  Failed to start speedTest, the Client AP is not in CONNECTED, The device connection is unstable.<br/>-39344  -  The Main AP already in speed testing.<br/>-39360  -  The current AP’s firmware does not support the link speed test. Please update its firmware and try again.<br/>-39362  -  Mesh configurations of the device is lost. Please try to forget and then adopt it again.<br/>-39365  -  The Client AP’s firmware does not support the link speed test.(From the Main to the Client) Please update its firmware and try again.<br/>-39366  -  The Main AP’s firmware does not support the link speed test.(From Client to Main) Please update its firmware and try again.
+	The speed test is initiated by device [apMac]. Different MAC addresses indicates a different speed test.(Only for P2P device)<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34817  -  Failed to start speedTest, root AP is not connected.<br/>-34818  -  Failed to start speedTest, child AP is not connected.<br/>-39344  -  This parent AP already in speed testing.<br/>-39360  -  The current AP’s firmware does not support the link speed test. Please update its firmware and try again.<br/>-39362  -  Mesh configurations of the device is lost. Please try to forget and then adopt it again.<br/>-39365  -  The Client AP’s firmware does not support the link speed test.(From the Main to the Client) Please update its firmware and try again.<br/>-39366  -  The Main AP’s firmware does not support the link speed test.(From Client to Main) Please update its firmware and try again.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPITriggerSpeedTestRequest
+	@return APAPITriggerSpeedTestRequest
+
+	Deprecated
 	*/
-	TriggerSpeedTest(ctx context.Context, omadacId string, siteId string, apMac string) ApAPITriggerSpeedTestRequest
+	TriggerSpeedTest(ctx context.Context, omadacId string, siteId string, apMac string) APAPITriggerSpeedTestRequest
 
 	// TriggerSpeedTestExecute executes the request
 	//  @return OperationResponseWithoutResult
-	TriggerSpeedTestExecute(r ApAPITriggerSpeedTestRequest) (*OperationResponseWithoutResult, *http.Response, error)
+	// Deprecated
+	TriggerSpeedTestExecute(r APAPITriggerSpeedTestRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	UpdateApLocationUseGps Update AP location info use GPS
 
-	Update AP location info use GPS, only support gps function aps can get valid data.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-39358  -  The AP failed to get valid location information from the GPS module.
+	Update AP location info use GPS, only support gps function APs can get valid data.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-39358  -  The AP failed to get valid location information from the GPS module.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
-	@return ApAPIUpdateApLocationUseGpsRequest
+	@return APAPIUpdateApLocationUseGpsRequest
+
+	Deprecated
 	*/
-	UpdateApLocationUseGps(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIUpdateApLocationUseGpsRequest
+	UpdateApLocationUseGps(ctx context.Context, omadacId string, siteId string, apMac string) APAPIUpdateApLocationUseGpsRequest
 
 	// UpdateApLocationUseGpsExecute executes the request
 	//  @return OperationResponseApLocationConfigOpenApiVO
-	UpdateApLocationUseGpsExecute(r ApAPIUpdateApLocationUseGpsRequest) (*OperationResponseApLocationConfigOpenApiVO, *http.Response, error)
+	// Deprecated
+	UpdateApLocationUseGpsExecute(r APAPIUpdateApLocationUseGpsRequest) (*OperationResponseApLocationConfigOpenApiVO, *http.Response, error)
 }
 
-// ApAPIService ApAPI service
-type ApAPIService service
+// APAPIService APAPI service
+type APAPIService service
 
-type ApAPIBatchModifyAntSwitchConfigRequest struct {
+type APAPIBatchModifyAntSwitchConfigRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	batchUpdateApAntSwitchOpenApiVO *BatchUpdateApAntSwitchOpenApiVO
 }
 
-func (r ApAPIBatchModifyAntSwitchConfigRequest) BatchUpdateApAntSwitchOpenApiVO(batchUpdateApAntSwitchOpenApiVO BatchUpdateApAntSwitchOpenApiVO) ApAPIBatchModifyAntSwitchConfigRequest {
+func (r APAPIBatchModifyAntSwitchConfigRequest) BatchUpdateApAntSwitchOpenApiVO(batchUpdateApAntSwitchOpenApiVO BatchUpdateApAntSwitchOpenApiVO) APAPIBatchModifyAntSwitchConfigRequest {
 	r.batchUpdateApAntSwitchOpenApiVO = &batchUpdateApAntSwitchOpenApiVO
 	return r
 }
 
-func (r ApAPIBatchModifyAntSwitchConfigRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+func (r APAPIBatchModifyAntSwitchConfigRequest) Execute() (*OperationResponseApBatchConfigResultVO, *http.Response, error) {
 	return r.ApiService.BatchModifyAntSwitchConfigExecute(r)
 }
 
 /*
 BatchModifyAntSwitchConfig Batch modify AP antSwitch setting
 
-Batch modify AP antSwitch setting<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-60004  -  The device is not activated.
+Batch modify AP antSwitch setting<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-60004  -  The device is not activated.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @return ApAPIBatchModifyAntSwitchConfigRequest
+ @return APAPIBatchModifyAntSwitchConfigRequest
 */
-func (a *ApAPIService) BatchModifyAntSwitchConfig(ctx context.Context, omadacId string, siteId string) ApAPIBatchModifyAntSwitchConfigRequest {
-	return ApAPIBatchModifyAntSwitchConfigRequest{
+func (a *APAPIService) BatchModifyAntSwitchConfig(ctx context.Context, omadacId string, siteId string) APAPIBatchModifyAntSwitchConfigRequest {
+	return APAPIBatchModifyAntSwitchConfigRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -1411,16 +1682,16 @@ func (a *ApAPIService) BatchModifyAntSwitchConfig(ctx context.Context, omadacId 
 }
 
 // Execute executes the request
-//  @return OperationResponseWithoutResult
-func (a *ApAPIService) BatchModifyAntSwitchConfigExecute(r ApAPIBatchModifyAntSwitchConfigRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+//  @return OperationResponseApBatchConfigResultVO
+func (a *APAPIService) BatchModifyAntSwitchConfigExecute(r APAPIBatchModifyAntSwitchConfigRequest) (*OperationResponseApBatchConfigResultVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponseWithoutResult
+		localVarReturnValue  *OperationResponseApBatchConfigResultVO
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.BatchModifyAntSwitchConfig")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.BatchModifyAntSwitchConfig")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -1506,35 +1777,35 @@ func (a *ApAPIService) BatchModifyAntSwitchConfigExecute(r ApAPIBatchModifyAntSw
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIBatchModifyApLagConfigRequest struct {
+type APAPIBatchModifyApLagConfigRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	batchUpdateApLagOpenApiVO *BatchUpdateApLagOpenApiVO
 }
 
-func (r ApAPIBatchModifyApLagConfigRequest) BatchUpdateApLagOpenApiVO(batchUpdateApLagOpenApiVO BatchUpdateApLagOpenApiVO) ApAPIBatchModifyApLagConfigRequest {
+func (r APAPIBatchModifyApLagConfigRequest) BatchUpdateApLagOpenApiVO(batchUpdateApLagOpenApiVO BatchUpdateApLagOpenApiVO) APAPIBatchModifyApLagConfigRequest {
 	r.batchUpdateApLagOpenApiVO = &batchUpdateApLagOpenApiVO
 	return r
 }
 
-func (r ApAPIBatchModifyApLagConfigRequest) Execute() (*OperationResponseApBatchConfigResultVO, *http.Response, error) {
+func (r APAPIBatchModifyApLagConfigRequest) Execute() (*OperationResponseApBatchConfigResultVO, *http.Response, error) {
 	return r.ApiService.BatchModifyApLagConfigExecute(r)
 }
 
 /*
-BatchModifyApLagConfig Batch modify AP lag config
+BatchModifyApLagConfig Batch modify AP LAG config
 
-Batch modify AP lag config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.<br/>-44205  -  The device does not support this feature.<br/>-60004  -  The device is not activated.
+Batch modify AP lag config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.<br/>-44205  -  The device does not support this feature.<br/>-60004  -  The device is not activated.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @return ApAPIBatchModifyApLagConfigRequest
+ @return APAPIBatchModifyApLagConfigRequest
 */
-func (a *ApAPIService) BatchModifyApLagConfig(ctx context.Context, omadacId string, siteId string) ApAPIBatchModifyApLagConfigRequest {
-	return ApAPIBatchModifyApLagConfigRequest{
+func (a *APAPIService) BatchModifyApLagConfig(ctx context.Context, omadacId string, siteId string) APAPIBatchModifyApLagConfigRequest {
+	return APAPIBatchModifyApLagConfigRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -1544,7 +1815,7 @@ func (a *ApAPIService) BatchModifyApLagConfig(ctx context.Context, omadacId stri
 
 // Execute executes the request
 //  @return OperationResponseApBatchConfigResultVO
-func (a *ApAPIService) BatchModifyApLagConfigExecute(r ApAPIBatchModifyApLagConfigRequest) (*OperationResponseApBatchConfigResultVO, *http.Response, error) {
+func (a *APAPIService) BatchModifyApLagConfigExecute(r APAPIBatchModifyApLagConfigRequest) (*OperationResponseApBatchConfigResultVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
 		localVarPostBody     interface{}
@@ -1552,7 +1823,7 @@ func (a *ApAPIService) BatchModifyApLagConfigExecute(r ApAPIBatchModifyApLagConf
 		localVarReturnValue  *OperationResponseApBatchConfigResultVO
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.BatchModifyApLagConfig")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.BatchModifyApLagConfig")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -1638,35 +1909,37 @@ func (a *ApAPIService) BatchModifyApLagConfigExecute(r ApAPIBatchModifyApLagConf
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIBatchModifyApVlanConfigRequest struct {
+type APAPIBatchModifyApVlanConfigRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	batchUpdateApVlanOpenApiVO *BatchUpdateApVlanOpenApiVO
 }
 
-func (r ApAPIBatchModifyApVlanConfigRequest) BatchUpdateApVlanOpenApiVO(batchUpdateApVlanOpenApiVO BatchUpdateApVlanOpenApiVO) ApAPIBatchModifyApVlanConfigRequest {
+func (r APAPIBatchModifyApVlanConfigRequest) BatchUpdateApVlanOpenApiVO(batchUpdateApVlanOpenApiVO BatchUpdateApVlanOpenApiVO) APAPIBatchModifyApVlanConfigRequest {
 	r.batchUpdateApVlanOpenApiVO = &batchUpdateApVlanOpenApiVO
 	return r
 }
 
-func (r ApAPIBatchModifyApVlanConfigRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+func (r APAPIBatchModifyApVlanConfigRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
 	return r.ApiService.BatchModifyApVlanConfigExecute(r)
 }
 
 /*
 BatchModifyApVlanConfig Batch modify AP vlan config
 
-Batch modify AP vlan config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.<br/>-39346  -  The default LanNetwork cannot be selected for AP management vlan configuration.
+Batch modify AP vlan config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.<br/>-39346  -  The default LanNetwork cannot be selected for AP management vlan configuration.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @return ApAPIBatchModifyApVlanConfigRequest
+ @return APAPIBatchModifyApVlanConfigRequest
+
+Deprecated
 */
-func (a *ApAPIService) BatchModifyApVlanConfig(ctx context.Context, omadacId string, siteId string) ApAPIBatchModifyApVlanConfigRequest {
-	return ApAPIBatchModifyApVlanConfigRequest{
+func (a *APAPIService) BatchModifyApVlanConfig(ctx context.Context, omadacId string, siteId string) APAPIBatchModifyApVlanConfigRequest {
+	return APAPIBatchModifyApVlanConfigRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -1676,7 +1949,8 @@ func (a *ApAPIService) BatchModifyApVlanConfig(ctx context.Context, omadacId str
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
-func (a *ApAPIService) BatchModifyApVlanConfigExecute(r ApAPIBatchModifyApVlanConfigRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+// Deprecated
+func (a *APAPIService) BatchModifyApVlanConfigExecute(r APAPIBatchModifyApVlanConfigRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
 		localVarPostBody     interface{}
@@ -1684,7 +1958,7 @@ func (a *ApAPIService) BatchModifyApVlanConfigExecute(r ApAPIBatchModifyApVlanCo
 		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.BatchModifyApVlanConfig")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.BatchModifyApVlanConfig")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -1770,35 +2044,42 @@ func (a *ApAPIService) BatchModifyApVlanConfigExecute(r ApAPIBatchModifyApVlanCo
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIBatchModifyMultiApPortsRequest struct {
+type APAPIBatchModifyApVlanConfigByVersionHeaderRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
-	batchUpdateMultiApPortsOpenApiVO *BatchUpdateMultiApPortsOpenApiVO
+	apiVersion *string
+	batchUpdateApVlanOpenApiVO *BatchUpdateApVlanOpenApiVO
 }
 
-func (r ApAPIBatchModifyMultiApPortsRequest) BatchUpdateMultiApPortsOpenApiVO(batchUpdateMultiApPortsOpenApiVO BatchUpdateMultiApPortsOpenApiVO) ApAPIBatchModifyMultiApPortsRequest {
-	r.batchUpdateMultiApPortsOpenApiVO = &batchUpdateMultiApPortsOpenApiVO
+// API version. Must be set to v2 for this endpoint.
+func (r APAPIBatchModifyApVlanConfigByVersionHeaderRequest) ApiVersion(apiVersion string) APAPIBatchModifyApVlanConfigByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
 	return r
 }
 
-func (r ApAPIBatchModifyMultiApPortsRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.BatchModifyMultiApPortsExecute(r)
+func (r APAPIBatchModifyApVlanConfigByVersionHeaderRequest) BatchUpdateApVlanOpenApiVO(batchUpdateApVlanOpenApiVO BatchUpdateApVlanOpenApiVO) APAPIBatchModifyApVlanConfigByVersionHeaderRequest {
+	r.batchUpdateApVlanOpenApiVO = &batchUpdateApVlanOpenApiVO
+	return r
+}
+
+func (r APAPIBatchModifyApVlanConfigByVersionHeaderRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.BatchModifyApVlanConfigByVersionHeaderExecute(r)
 }
 
 /*
-BatchModifyMultiApPorts Batch modify multiple APs port config
+BatchModifyApVlanConfigByVersionHeader Batch modify AP VLAN config V2
 
-Batch modify multiple APs port config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.<br/>-39348  -  This AP port vlanId can not be same as the exist default LanNetwork profile.<br/>-39759  -  Cannot batch configure AP ports since one or several selected APs do not have a downlink port.
+Batch modify AP VLAN config. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.<br/>-39346  -  The default LanNetwork cannot be selected for AP management vlan configuration.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @return ApAPIBatchModifyMultiApPortsRequest
+ @return APAPIBatchModifyApVlanConfigByVersionHeaderRequest
 */
-func (a *ApAPIService) BatchModifyMultiApPorts(ctx context.Context, omadacId string, siteId string) ApAPIBatchModifyMultiApPortsRequest {
-	return ApAPIBatchModifyMultiApPortsRequest{
+func (a *APAPIService) BatchModifyApVlanConfigByVersionHeader(ctx context.Context, omadacId string, siteId string) APAPIBatchModifyApVlanConfigByVersionHeaderRequest {
+	return APAPIBatchModifyApVlanConfigByVersionHeaderRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -1808,7 +2089,143 @@ func (a *ApAPIService) BatchModifyMultiApPorts(ctx context.Context, omadacId str
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
-func (a *ApAPIService) BatchModifyMultiApPortsExecute(r ApAPIBatchModifyMultiApPortsRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+func (a *APAPIService) BatchModifyApVlanConfigByVersionHeaderExecute(r APAPIBatchModifyApVlanConfigByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPut
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.BatchModifyApVlanConfigByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/aps/vlan"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+	if r.batchUpdateApVlanOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("batchUpdateApVlanOpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	// body params
+	localVarPostBody = r.batchUpdateApVlanOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type APAPIBatchModifyMultiApPortsRequest struct {
+	ctx context.Context
+	ApiService APAPI
+	omadacId string
+	siteId string
+	batchUpdateMultiApPortsOpenApiVO *BatchUpdateMultiApPortsOpenApiVO
+}
+
+func (r APAPIBatchModifyMultiApPortsRequest) BatchUpdateMultiApPortsOpenApiVO(batchUpdateMultiApPortsOpenApiVO BatchUpdateMultiApPortsOpenApiVO) APAPIBatchModifyMultiApPortsRequest {
+	r.batchUpdateMultiApPortsOpenApiVO = &batchUpdateMultiApPortsOpenApiVO
+	return r
+}
+
+func (r APAPIBatchModifyMultiApPortsRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.BatchModifyMultiApPortsExecute(r)
+}
+
+/*
+BatchModifyMultiApPorts Batch modify multiple APs port config
+
+Batch modify multiple APs port config.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1  -  Something went wrong. Please try again later or contact our technical support.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.<br/>-39348  -  This AP port vlanId can not be same as the exist default LanNetwork profile.<br/>-39759  -  Cannot batch configure AP ports since one or several selected APs do not have a downlink port.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return APAPIBatchModifyMultiApPortsRequest
+*/
+func (a *APAPIService) BatchModifyMultiApPorts(ctx context.Context, omadacId string, siteId string) APAPIBatchModifyMultiApPortsRequest {
+	return APAPIBatchModifyMultiApPortsRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *APAPIService) BatchModifyMultiApPortsExecute(r APAPIBatchModifyMultiApPortsRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
@@ -1816,7 +2233,7 @@ func (a *ApAPIService) BatchModifyMultiApPortsExecute(r ApAPIBatchModifyMultiApP
 		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.BatchModifyMultiApPorts")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.BatchModifyMultiApPorts")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -1902,35 +2319,35 @@ func (a *ApAPIService) BatchModifyMultiApPortsExecute(r ApAPIBatchModifyMultiApP
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIBatchModifyPowerSavingConfigRequest struct {
+type APAPIBatchModifyPowerSavingConfigRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	batchUpdateApPowerSavingConfigOpenApiVO *BatchUpdateApPowerSavingConfigOpenApiVO
 }
 
-func (r ApAPIBatchModifyPowerSavingConfigRequest) BatchUpdateApPowerSavingConfigOpenApiVO(batchUpdateApPowerSavingConfigOpenApiVO BatchUpdateApPowerSavingConfigOpenApiVO) ApAPIBatchModifyPowerSavingConfigRequest {
+func (r APAPIBatchModifyPowerSavingConfigRequest) BatchUpdateApPowerSavingConfigOpenApiVO(batchUpdateApPowerSavingConfigOpenApiVO BatchUpdateApPowerSavingConfigOpenApiVO) APAPIBatchModifyPowerSavingConfigRequest {
 	r.batchUpdateApPowerSavingConfigOpenApiVO = &batchUpdateApPowerSavingConfigOpenApiVO
 	return r
 }
 
-func (r ApAPIBatchModifyPowerSavingConfigRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+func (r APAPIBatchModifyPowerSavingConfigRequest) Execute() (*OperationResponseApBatchConfigResultVO, *http.Response, error) {
 	return r.ApiService.BatchModifyPowerSavingConfigExecute(r)
 }
 
 /*
-BatchModifyPowerSavingConfig Batch Modify ap power saving config
+BatchModifyPowerSavingConfig Batch modify AP power saving config
 
-Batch Modify ap power saving config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39303  -  AP does not exist.<br/>-60004  -  The device is not activated.
+Batch modify AP power saving config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39303  -  AP does not exist.<br/>-60004  -  The device is not activated.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @return ApAPIBatchModifyPowerSavingConfigRequest
+ @return APAPIBatchModifyPowerSavingConfigRequest
 */
-func (a *ApAPIService) BatchModifyPowerSavingConfig(ctx context.Context, omadacId string, siteId string) ApAPIBatchModifyPowerSavingConfigRequest {
-	return ApAPIBatchModifyPowerSavingConfigRequest{
+func (a *APAPIService) BatchModifyPowerSavingConfig(ctx context.Context, omadacId string, siteId string) APAPIBatchModifyPowerSavingConfigRequest {
+	return APAPIBatchModifyPowerSavingConfigRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -1939,16 +2356,16 @@ func (a *ApAPIService) BatchModifyPowerSavingConfig(ctx context.Context, omadacI
 }
 
 // Execute executes the request
-//  @return OperationResponseWithoutResult
-func (a *ApAPIService) BatchModifyPowerSavingConfigExecute(r ApAPIBatchModifyPowerSavingConfigRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+//  @return OperationResponseApBatchConfigResultVO
+func (a *APAPIService) BatchModifyPowerSavingConfigExecute(r APAPIBatchModifyPowerSavingConfigRequest) (*OperationResponseApBatchConfigResultVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponseWithoutResult
+		localVarReturnValue  *OperationResponseApBatchConfigResultVO
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.BatchModifyPowerSavingConfig")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.BatchModifyPowerSavingConfig")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -2034,35 +2451,37 @@ func (a *ApAPIService) BatchModifyPowerSavingConfigExecute(r ApAPIBatchModifyPow
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIChangeP2pRoleRequest struct {
+type APAPIChangeP2pRoleRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	changeP2pRole *ChangeP2pRole
 }
 
-func (r ApAPIChangeP2pRoleRequest) ChangeP2pRole(changeP2pRole ChangeP2pRole) ApAPIChangeP2pRoleRequest {
+func (r APAPIChangeP2pRoleRequest) ChangeP2pRole(changeP2pRole ChangeP2pRole) APAPIChangeP2pRoleRequest {
 	r.changeP2pRole = &changeP2pRole
 	return r
 }
 
-func (r ApAPIChangeP2pRoleRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+func (r APAPIChangeP2pRoleRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
 	return r.ApiService.ChangeP2pRoleExecute(r)
 }
 
 /*
 ChangeP2pRole Change p2p AP role
 
-Switch p2p AP role from main to client or client to main.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39050  -  This device does not exist.<br/>-39352  -  The current firmware of the Main AP does not support role changing.<br/>-39354  -  Cannot change roles when multiple Client APs are connected to the Main AP.
+Switch p2p AP role from main to client or client to main.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-39050  -  This device does not exist.<br/>-39352  -  The current firmware of the Main AP does not support role changing.<br/>-39354  -  Cannot change roles when multiple Client APs are connected to the Main AP.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @return ApAPIChangeP2pRoleRequest
+ @return APAPIChangeP2pRoleRequest
+
+Deprecated
 */
-func (a *ApAPIService) ChangeP2pRole(ctx context.Context, omadacId string, siteId string) ApAPIChangeP2pRoleRequest {
-	return ApAPIChangeP2pRoleRequest{
+func (a *APAPIService) ChangeP2pRole(ctx context.Context, omadacId string, siteId string) APAPIChangeP2pRoleRequest {
+	return APAPIChangeP2pRoleRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -2072,7 +2491,8 @@ func (a *ApAPIService) ChangeP2pRole(ctx context.Context, omadacId string, siteI
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
-func (a *ApAPIService) ChangeP2pRoleExecute(r ApAPIChangeP2pRoleRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+// Deprecated
+func (a *APAPIService) ChangeP2pRoleExecute(r APAPIChangeP2pRoleRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
@@ -2080,7 +2500,7 @@ func (a *ApAPIService) ChangeP2pRoleExecute(r ApAPIChangeP2pRoleRequest) (*Opera
 		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.ChangeP2pRole")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.ChangeP2pRole")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -2166,31 +2586,424 @@ func (a *ApAPIService) ChangeP2pRoleExecute(r ApAPIChangeP2pRoleRequest) (*Opera
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIGetAfcConfigRequest struct {
+type APAPICreateChangeRoleRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
+	omadacId string
+	siteId string
+	changeP2pRole *ChangeP2pRole
+}
+
+func (r APAPICreateChangeRoleRequest) ChangeP2pRole(changeP2pRole ChangeP2pRole) APAPICreateChangeRoleRequest {
+	r.changeP2pRole = &changeP2pRole
+	return r
+}
+
+func (r APAPICreateChangeRoleRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.CreateChangeRoleExecute(r)
+}
+
+/*
+CreateChangeRole Change P2P AP role
+
+Switch p2p AP role from main to client or client to main.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-39050  -  This device does not exist.<br/>-39352  -  The current firmware of the Main AP does not support role changing.<br/>-39354  -  Cannot change roles when multiple Client APs are connected to the Main AP.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return APAPICreateChangeRoleRequest
+*/
+func (a *APAPIService) CreateChangeRole(ctx context.Context, omadacId string, siteId string) APAPICreateChangeRoleRequest {
+	return APAPICreateChangeRoleRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *APAPIService) CreateChangeRoleExecute(r APAPICreateChangeRoleRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.CreateChangeRole")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/cmd/aps/change-role"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.changeP2pRole == nil {
+		return localVarReturnValue, nil, reportError("changeP2pRole is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.changeP2pRole
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type APAPICreateLocationGpsRequest struct {
+	ctx context.Context
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
 }
 
-func (r ApAPIGetAfcConfigRequest) Execute() (*OperationResponseAfcConfigOpenApiVO, *http.Response, error) {
+func (r APAPICreateLocationGpsRequest) Execute() (*OperationResponseApLocationConfigOpenApiVO, *http.Response, error) {
+	return r.ApiService.CreateLocationGpsExecute(r)
+}
+
+/*
+CreateLocationGps Update AP location info use GPS
+
+Update AP location info use GPS, only support gps function APs can get valid data.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-39358  -  The AP failed to get valid location information from the GPS module.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
+ @return APAPICreateLocationGpsRequest
+*/
+func (a *APAPIService) CreateLocationGps(ctx context.Context, omadacId string, siteId string, apMac string) APAPICreateLocationGpsRequest {
+	return APAPICreateLocationGpsRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		apMac: apMac,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseApLocationConfigOpenApiVO
+func (a *APAPIService) CreateLocationGpsExecute(r APAPICreateLocationGpsRequest) (*OperationResponseApLocationConfigOpenApiVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseApLocationConfigOpenApiVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.CreateLocationGps")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/cmd/aps/{apMac}/location-gps"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"apMac"+"}", url.PathEscape(parameterValueToString(r.apMac, "apMac")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type APAPICreateStartSpeedTestRequest struct {
+	ctx context.Context
+	ApiService APAPI
+	omadacId string
+	siteId string
+	apMac string
+	speedTestCommand *SpeedTestCommand
+}
+
+func (r APAPICreateStartSpeedTestRequest) SpeedTestCommand(speedTestCommand SpeedTestCommand) APAPICreateStartSpeedTestRequest {
+	r.speedTestCommand = &speedTestCommand
+	return r
+}
+
+func (r APAPICreateStartSpeedTestRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.CreateStartSpeedTestExecute(r)
+}
+
+/*
+CreateStartSpeedTest Start speed test
+
+The speed test is initiated by device [apMac]. Different MAC addresses indicates a different speed test.(Only for P2P device)<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34817  -  Failed to start speedTest, root AP is not connected.<br/>-34818  -  Failed to start speedTest, child AP is not connected.<br/>-39344  -  This parent AP already in speed testing.<br/>-39360  -  The current AP’s firmware does not support the link speed test. Please update its firmware and try again.<br/>-39362  -  Mesh configurations of the device is lost. Please try to forget and then adopt it again.<br/>-39365  -  The Client AP’s firmware does not support the link speed test.(From the Main to the Client) Please update its firmware and try again.<br/>-39366  -  The Main AP’s firmware does not support the link speed test.(From Client to Main) Please update its firmware and try again.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
+ @return APAPICreateStartSpeedTestRequest
+*/
+func (a *APAPIService) CreateStartSpeedTest(ctx context.Context, omadacId string, siteId string, apMac string) APAPICreateStartSpeedTestRequest {
+	return APAPICreateStartSpeedTestRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		apMac: apMac,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *APAPIService) CreateStartSpeedTestExecute(r APAPICreateStartSpeedTestRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.CreateStartSpeedTest")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/cmd/aps/{apMac}/start-speed-test"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"apMac"+"}", url.PathEscape(parameterValueToString(r.apMac, "apMac")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.speedTestCommand == nil {
+		return localVarReturnValue, nil, reportError("speedTestCommand is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.speedTestCommand
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type APAPIGetAfcConfigRequest struct {
+	ctx context.Context
+	ApiService APAPI
+	omadacId string
+	siteId string
+	apMac string
+}
+
+func (r APAPIGetAfcConfigRequest) Execute() (*OperationResponseAfcConfigOpenApiVO, *http.Response, error) {
 	return r.ApiService.GetAfcConfigExecute(r)
 }
 
 /*
 GetAfcConfig Get AP AFC config
 
-Get AP AFC config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+Get AP AFC config.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIGetAfcConfigRequest
+ @return APAPIGetAfcConfigRequest
 */
-func (a *ApAPIService) GetAfcConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetAfcConfigRequest {
-	return ApAPIGetAfcConfigRequest{
+func (a *APAPIService) GetAfcConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetAfcConfigRequest {
+	return APAPIGetAfcConfigRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -2201,7 +3014,7 @@ func (a *ApAPIService) GetAfcConfig(ctx context.Context, omadacId string, siteId
 
 // Execute executes the request
 //  @return OperationResponseAfcConfigOpenApiVO
-func (a *ApAPIService) GetAfcConfigExecute(r ApAPIGetAfcConfigRequest) (*OperationResponseAfcConfigOpenApiVO, *http.Response, error) {
+func (a *APAPIService) GetAfcConfigExecute(r APAPIGetAfcConfigRequest) (*OperationResponseAfcConfigOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -2209,7 +3022,7 @@ func (a *ApAPIService) GetAfcConfigExecute(r ApAPIGetAfcConfigRequest) (*Operati
 		localVarReturnValue  *OperationResponseAfcConfigOpenApiVO
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.GetAfcConfig")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.GetAfcConfig")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -2291,31 +3104,31 @@ func (a *ApAPIService) GetAfcConfigExecute(r ApAPIGetAfcConfigRequest) (*Operati
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIGetAfcInfoRequest struct {
+type APAPIGetAfcInfoRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
 }
 
-func (r ApAPIGetAfcInfoRequest) Execute() (*OperationResponseApAfcInfoOpenApiVO, *http.Response, error) {
+func (r APAPIGetAfcInfoRequest) Execute() (*OperationResponseApAfcInfoOpenApiVO, *http.Response, error) {
 	return r.ApiService.GetAfcInfoExecute(r)
 }
 
 /*
-GetAfcInfo Get AP AFC Status Info
+GetAfcInfo Get AP AFC status info
 
-Get AP AFC Status Info.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+Get AP AFC Status Info.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIGetAfcInfoRequest
+ @return APAPIGetAfcInfoRequest
 */
-func (a *ApAPIService) GetAfcInfo(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetAfcInfoRequest {
-	return ApAPIGetAfcInfoRequest{
+func (a *APAPIService) GetAfcInfo(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetAfcInfoRequest {
+	return APAPIGetAfcInfoRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -2326,7 +3139,7 @@ func (a *ApAPIService) GetAfcInfo(ctx context.Context, omadacId string, siteId s
 
 // Execute executes the request
 //  @return OperationResponseApAfcInfoOpenApiVO
-func (a *ApAPIService) GetAfcInfoExecute(r ApAPIGetAfcInfoRequest) (*OperationResponseApAfcInfoOpenApiVO, *http.Response, error) {
+func (a *APAPIService) GetAfcInfoExecute(r APAPIGetAfcInfoRequest) (*OperationResponseApAfcInfoOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -2334,7 +3147,7 @@ func (a *ApAPIService) GetAfcInfoExecute(r ApAPIGetAfcInfoRequest) (*OperationRe
 		localVarReturnValue  *OperationResponseApAfcInfoOpenApiVO
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.GetAfcInfo")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.GetAfcInfo")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -2416,29 +3229,31 @@ func (a *ApAPIService) GetAfcInfoExecute(r ApAPIGetAfcInfoRequest) (*OperationRe
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIGetAllApBriefInfosBySiteRequest struct {
+type APAPIGetAllApBriefInfosBySiteRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 }
 
-func (r ApAPIGetAllApBriefInfosBySiteRequest) Execute() (*OperationResponseListApBriefInfo, *http.Response, error) {
+func (r APAPIGetAllApBriefInfosBySiteRequest) Execute() (*OperationResponseListApBriefInfo, *http.Response, error) {
 	return r.ApiService.GetAllApBriefInfosBySiteExecute(r)
 }
 
 /*
 GetAllApBriefInfosBySite Get lock to AP brief APs
 
-Get lock to AP brief APs<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+Get lock to AP brief APs.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @return ApAPIGetAllApBriefInfosBySiteRequest
+ @return APAPIGetAllApBriefInfosBySiteRequest
+
+Deprecated
 */
-func (a *ApAPIService) GetAllApBriefInfosBySite(ctx context.Context, omadacId string, siteId string) ApAPIGetAllApBriefInfosBySiteRequest {
-	return ApAPIGetAllApBriefInfosBySiteRequest{
+func (a *APAPIService) GetAllApBriefInfosBySite(ctx context.Context, omadacId string, siteId string) APAPIGetAllApBriefInfosBySiteRequest {
+	return APAPIGetAllApBriefInfosBySiteRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -2448,7 +3263,8 @@ func (a *ApAPIService) GetAllApBriefInfosBySite(ctx context.Context, omadacId st
 
 // Execute executes the request
 //  @return OperationResponseListApBriefInfo
-func (a *ApAPIService) GetAllApBriefInfosBySiteExecute(r ApAPIGetAllApBriefInfosBySiteRequest) (*OperationResponseListApBriefInfo, *http.Response, error) {
+// Deprecated
+func (a *APAPIService) GetAllApBriefInfosBySiteExecute(r APAPIGetAllApBriefInfosBySiteRequest) (*OperationResponseListApBriefInfo, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -2456,7 +3272,7 @@ func (a *ApAPIService) GetAllApBriefInfosBySiteExecute(r ApAPIGetAllApBriefInfos
 		localVarReturnValue  *OperationResponseListApBriefInfo
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.GetAllApBriefInfosBySite")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.GetAllApBriefInfosBySite")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -2537,31 +3353,163 @@ func (a *ApAPIService) GetAllApBriefInfosBySiteExecute(r ApAPIGetAllApBriefInfos
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIGetAntSwitchConfigRequest struct {
+type APAPIGetAllApBriefInfosBySiteDeprecatedByVersionHeaderRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
+	omadacId string
+	siteId string
+	apiVersion *string
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r APAPIGetAllApBriefInfosBySiteDeprecatedByVersionHeaderRequest) ApiVersion(apiVersion string) APAPIGetAllApBriefInfosBySiteDeprecatedByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r APAPIGetAllApBriefInfosBySiteDeprecatedByVersionHeaderRequest) Execute() (*OperationResponseListApBriefInfo, *http.Response, error) {
+	return r.ApiService.GetAllApBriefInfosBySiteDeprecatedByVersionHeaderExecute(r)
+}
+
+/*
+GetAllApBriefInfosBySiteDeprecatedByVersionHeader Get lock to AP brief APs V2
+
+Get lock to AP brief APs. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return APAPIGetAllApBriefInfosBySiteDeprecatedByVersionHeaderRequest
+*/
+func (a *APAPIService) GetAllApBriefInfosBySiteDeprecatedByVersionHeader(ctx context.Context, omadacId string, siteId string) APAPIGetAllApBriefInfosBySiteDeprecatedByVersionHeaderRequest {
+	return APAPIGetAllApBriefInfosBySiteDeprecatedByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseListApBriefInfo
+func (a *APAPIService) GetAllApBriefInfosBySiteDeprecatedByVersionHeaderExecute(r APAPIGetAllApBriefInfosBySiteDeprecatedByVersionHeaderRequest) (*OperationResponseListApBriefInfo, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseListApBriefInfo
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.GetAllApBriefInfosBySiteDeprecatedByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/lockToAp/aps"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type APAPIGetAntSwitchConfigRequest struct {
+	ctx context.Context
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
 }
 
-func (r ApAPIGetAntSwitchConfigRequest) Execute() (*OperationResponseApAntSwitchConfigOpenApiVO, *http.Response, error) {
+func (r APAPIGetAntSwitchConfigRequest) Execute() (*OperationResponseApAntSwitchConfigOpenApiVO, *http.Response, error) {
 	return r.ApiService.GetAntSwitchConfigExecute(r)
 }
 
 /*
 GetAntSwitchConfig Get AP antSwitch setting
 
-Get AP antSwitch setting<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+Get AP antSwitch setting<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIGetAntSwitchConfigRequest
+ @return APAPIGetAntSwitchConfigRequest
 */
-func (a *ApAPIService) GetAntSwitchConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetAntSwitchConfigRequest {
-	return ApAPIGetAntSwitchConfigRequest{
+func (a *APAPIService) GetAntSwitchConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetAntSwitchConfigRequest {
+	return APAPIGetAntSwitchConfigRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -2572,7 +3520,7 @@ func (a *ApAPIService) GetAntSwitchConfig(ctx context.Context, omadacId string, 
 
 // Execute executes the request
 //  @return OperationResponseApAntSwitchConfigOpenApiVO
-func (a *ApAPIService) GetAntSwitchConfigExecute(r ApAPIGetAntSwitchConfigRequest) (*OperationResponseApAntSwitchConfigOpenApiVO, *http.Response, error) {
+func (a *APAPIService) GetAntSwitchConfigExecute(r APAPIGetAntSwitchConfigRequest) (*OperationResponseApAntSwitchConfigOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -2580,7 +3528,7 @@ func (a *ApAPIService) GetAntSwitchConfigExecute(r ApAPIGetAntSwitchConfigReques
 		localVarReturnValue  *OperationResponseApAntSwitchConfigOpenApiVO
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.GetAntSwitchConfig")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.GetAntSwitchConfig")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -2662,31 +3610,31 @@ func (a *ApAPIService) GetAntSwitchConfigExecute(r ApAPIGetAntSwitchConfigReques
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIGetAntennaGainConfigRequest struct {
+type APAPIGetAntennaGainConfigRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
 }
 
-func (r ApAPIGetAntennaGainConfigRequest) Execute() (*OperationResponseApAnteGainConfig, *http.Response, error) {
+func (r APAPIGetAntennaGainConfigRequest) Execute() (*OperationResponseApAnteGainConfig, *http.Response, error) {
 	return r.ApiService.GetAntennaGainConfigExecute(r)
 }
 
 /*
 GetAntennaGainConfig Get AP antenna gain config
 
-Get AP antenna gain config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.<br/>-44205  -  The device does not support this feature.
+Get AP antenna gain config.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.<br/>-44205  -  The device does not support this feature.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIGetAntennaGainConfigRequest
+ @return APAPIGetAntennaGainConfigRequest
 */
-func (a *ApAPIService) GetAntennaGainConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetAntennaGainConfigRequest {
-	return ApAPIGetAntennaGainConfigRequest{
+func (a *APAPIService) GetAntennaGainConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetAntennaGainConfigRequest {
+	return APAPIGetAntennaGainConfigRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -2697,7 +3645,7 @@ func (a *ApAPIService) GetAntennaGainConfig(ctx context.Context, omadacId string
 
 // Execute executes the request
 //  @return OperationResponseApAnteGainConfig
-func (a *ApAPIService) GetAntennaGainConfigExecute(r ApAPIGetAntennaGainConfigRequest) (*OperationResponseApAnteGainConfig, *http.Response, error) {
+func (a *APAPIService) GetAntennaGainConfigExecute(r APAPIGetAntennaGainConfigRequest) (*OperationResponseApAnteGainConfig, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -2705,7 +3653,7 @@ func (a *ApAPIService) GetAntennaGainConfigExecute(r ApAPIGetAntennaGainConfigRe
 		localVarReturnValue  *OperationResponseApAnteGainConfig
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.GetAntennaGainConfig")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.GetAntennaGainConfig")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -2787,31 +3735,31 @@ func (a *ApAPIService) GetAntennaGainConfigExecute(r ApAPIGetAntennaGainConfigRe
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIGetApBridgeInfoRequest struct {
+type APAPIGetApBridgeInfoRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
 }
 
-func (r ApAPIGetApBridgeInfoRequest) Execute() (*OperationResponseApBridgeInfo, *http.Response, error) {
+func (r APAPIGetApBridgeInfoRequest) Execute() (*OperationResponseApBridgeInfo, *http.Response, error) {
 	return r.ApiService.GetApBridgeInfoExecute(r)
 }
 
 /*
 GetApBridgeInfo Get P2P bridge config
 
-Get P2P bridge config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+Get P2P bridge config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIGetApBridgeInfoRequest
+ @return APAPIGetApBridgeInfoRequest
 */
-func (a *ApAPIService) GetApBridgeInfo(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetApBridgeInfoRequest {
-	return ApAPIGetApBridgeInfoRequest{
+func (a *APAPIService) GetApBridgeInfo(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetApBridgeInfoRequest {
+	return APAPIGetApBridgeInfoRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -2822,7 +3770,7 @@ func (a *ApAPIService) GetApBridgeInfo(ctx context.Context, omadacId string, sit
 
 // Execute executes the request
 //  @return OperationResponseApBridgeInfo
-func (a *ApAPIService) GetApBridgeInfoExecute(r ApAPIGetApBridgeInfoRequest) (*OperationResponseApBridgeInfo, *http.Response, error) {
+func (a *APAPIService) GetApBridgeInfoExecute(r APAPIGetApBridgeInfoRequest) (*OperationResponseApBridgeInfo, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -2830,7 +3778,7 @@ func (a *ApAPIService) GetApBridgeInfoExecute(r ApAPIGetApBridgeInfoRequest) (*O
 		localVarReturnValue  *OperationResponseApBridgeInfo
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.GetApBridgeInfo")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.GetApBridgeInfo")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -2912,31 +3860,31 @@ func (a *ApAPIService) GetApBridgeInfoExecute(r ApAPIGetApBridgeInfoRequest) (*O
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIGetApL3AccessConfigRequest struct {
+type APAPIGetApL3AccessConfigRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
 }
 
-func (r ApAPIGetApL3AccessConfigRequest) Execute() (*OperationResponseApL3AccessConfigOpenApiVO, *http.Response, error) {
+func (r APAPIGetApL3AccessConfigRequest) Execute() (*OperationResponseApL3AccessConfigOpenApiVO, *http.Response, error) {
 	return r.ApiService.GetApL3AccessConfigExecute(r)
 }
 
 /*
 GetApL3AccessConfig Get AP l3Access config
 
-Get AP l3Access config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+Get AP l3Access config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIGetApL3AccessConfigRequest
+ @return APAPIGetApL3AccessConfigRequest
 */
-func (a *ApAPIService) GetApL3AccessConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetApL3AccessConfigRequest {
-	return ApAPIGetApL3AccessConfigRequest{
+func (a *APAPIService) GetApL3AccessConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetApL3AccessConfigRequest {
+	return APAPIGetApL3AccessConfigRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -2947,7 +3895,7 @@ func (a *ApAPIService) GetApL3AccessConfig(ctx context.Context, omadacId string,
 
 // Execute executes the request
 //  @return OperationResponseApL3AccessConfigOpenApiVO
-func (a *ApAPIService) GetApL3AccessConfigExecute(r ApAPIGetApL3AccessConfigRequest) (*OperationResponseApL3AccessConfigOpenApiVO, *http.Response, error) {
+func (a *APAPIService) GetApL3AccessConfigExecute(r APAPIGetApL3AccessConfigRequest) (*OperationResponseApL3AccessConfigOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -2955,7 +3903,7 @@ func (a *ApAPIService) GetApL3AccessConfigExecute(r ApAPIGetApL3AccessConfigRequ
 		localVarReturnValue  *OperationResponseApL3AccessConfigOpenApiVO
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.GetApL3AccessConfig")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.GetApL3AccessConfig")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -3037,31 +3985,31 @@ func (a *ApAPIService) GetApL3AccessConfigExecute(r ApAPIGetApL3AccessConfigRequ
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIGetApLagConfigRequest struct {
+type APAPIGetApLagConfigRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
 }
 
-func (r ApAPIGetApLagConfigRequest) Execute() (*OperationResponseApTrunkSettingOpenApiVO, *http.Response, error) {
+func (r APAPIGetApLagConfigRequest) Execute() (*OperationResponseApTrunkSettingOpenApiVO, *http.Response, error) {
 	return r.ApiService.GetApLagConfigExecute(r)
 }
 
 /*
-GetApLagConfig Get AP lag config
+GetApLagConfig Get AP LAG config
 
-Get AP lag config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+Get AP lag config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIGetApLagConfigRequest
+ @return APAPIGetApLagConfigRequest
 */
-func (a *ApAPIService) GetApLagConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetApLagConfigRequest {
-	return ApAPIGetApLagConfigRequest{
+func (a *APAPIService) GetApLagConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetApLagConfigRequest {
+	return APAPIGetApLagConfigRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -3072,7 +4020,7 @@ func (a *ApAPIService) GetApLagConfig(ctx context.Context, omadacId string, site
 
 // Execute executes the request
 //  @return OperationResponseApTrunkSettingOpenApiVO
-func (a *ApAPIService) GetApLagConfigExecute(r ApAPIGetApLagConfigRequest) (*OperationResponseApTrunkSettingOpenApiVO, *http.Response, error) {
+func (a *APAPIService) GetApLagConfigExecute(r APAPIGetApLagConfigRequest) (*OperationResponseApTrunkSettingOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -3080,7 +4028,7 @@ func (a *ApAPIService) GetApLagConfigExecute(r ApAPIGetApLagConfigRequest) (*Ope
 		localVarReturnValue  *OperationResponseApTrunkSettingOpenApiVO
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.GetApLagConfig")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.GetApLagConfig")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -3162,35 +4110,35 @@ func (a *ApAPIService) GetApLagConfigExecute(r ApAPIGetApLagConfigRequest) (*Ope
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIGetApListChannelInfoRequest struct {
+type APAPIGetApListChannelInfoRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	aPMACList *APMACList
 }
 
-func (r ApAPIGetApListChannelInfoRequest) APMACList(aPMACList APMACList) ApAPIGetApListChannelInfoRequest {
+func (r APAPIGetApListChannelInfoRequest) APMACList(aPMACList APMACList) APAPIGetApListChannelInfoRequest {
 	r.aPMACList = &aPMACList
 	return r
 }
 
-func (r ApAPIGetApListChannelInfoRequest) Execute() (*ApChannelInfoOpenApiVO, *http.Response, error) {
+func (r APAPIGetApListChannelInfoRequest) Execute() (*OperationResponseApChannelInfoOpenApiVO, *http.Response, error) {
 	return r.ApiService.GetApListChannelInfoExecute(r)
 }
 
 /*
-GetApListChannelInfo Get ap list channel info.
+GetApListChannelInfo Query AP list channel info
 
-Get ap list channel info.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
+Query aggregated channel information for the AP MAC list in the request body.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @return ApAPIGetApListChannelInfoRequest
+ @return APAPIGetApListChannelInfoRequest
 */
-func (a *ApAPIService) GetApListChannelInfo(ctx context.Context, omadacId string, siteId string) ApAPIGetApListChannelInfoRequest {
-	return ApAPIGetApListChannelInfoRequest{
+func (a *APAPIService) GetApListChannelInfo(ctx context.Context, omadacId string, siteId string) APAPIGetApListChannelInfoRequest {
+	return APAPIGetApListChannelInfoRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -3199,16 +4147,16 @@ func (a *ApAPIService) GetApListChannelInfo(ctx context.Context, omadacId string
 }
 
 // Execute executes the request
-//  @return ApChannelInfoOpenApiVO
-func (a *ApAPIService) GetApListChannelInfoExecute(r ApAPIGetApListChannelInfoRequest) (*ApChannelInfoOpenApiVO, *http.Response, error) {
+//  @return OperationResponseApChannelInfoOpenApiVO
+func (a *APAPIService) GetApListChannelInfoExecute(r APAPIGetApListChannelInfoRequest) (*OperationResponseApChannelInfoOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *ApChannelInfoOpenApiVO
+		localVarReturnValue  *OperationResponseApChannelInfoOpenApiVO
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.GetApListChannelInfo")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.GetApListChannelInfo")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -3294,31 +4242,31 @@ func (a *ApAPIService) GetApListChannelInfoExecute(r ApAPIGetApListChannelInfoRe
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIGetApLldpConfigRequest struct {
+type APAPIGetApLldpConfigRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
 }
 
-func (r ApAPIGetApLldpConfigRequest) Execute() (*OperationResponseApLldpConfigOpenApiVO, *http.Response, error) {
+func (r APAPIGetApLldpConfigRequest) Execute() (*OperationResponseApLldpConfigOpenApiVO, *http.Response, error) {
 	return r.ApiService.GetApLldpConfigExecute(r)
 }
 
 /*
-GetApLldpConfig Get AP lldp config
+GetApLldpConfig Get AP LLDP config
 
-Get AP lldp config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+Get AP lldp config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIGetApLldpConfigRequest
+ @return APAPIGetApLldpConfigRequest
 */
-func (a *ApAPIService) GetApLldpConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetApLldpConfigRequest {
-	return ApAPIGetApLldpConfigRequest{
+func (a *APAPIService) GetApLldpConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetApLldpConfigRequest {
+	return APAPIGetApLldpConfigRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -3329,7 +4277,7 @@ func (a *ApAPIService) GetApLldpConfig(ctx context.Context, omadacId string, sit
 
 // Execute executes the request
 //  @return OperationResponseApLldpConfigOpenApiVO
-func (a *ApAPIService) GetApLldpConfigExecute(r ApAPIGetApLldpConfigRequest) (*OperationResponseApLldpConfigOpenApiVO, *http.Response, error) {
+func (a *APAPIService) GetApLldpConfigExecute(r APAPIGetApLldpConfigRequest) (*OperationResponseApLldpConfigOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -3337,7 +4285,7 @@ func (a *ApAPIService) GetApLldpConfigExecute(r ApAPIGetApLldpConfigRequest) (*O
 		localVarReturnValue  *OperationResponseApLldpConfigOpenApiVO
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.GetApLldpConfig")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.GetApLldpConfig")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -3419,31 +4367,31 @@ func (a *ApAPIService) GetApLldpConfigExecute(r ApAPIGetApLldpConfigRequest) (*O
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIGetApLoadBalanceConfigRequest struct {
+type APAPIGetApLoadBalanceConfigRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
 }
 
-func (r ApAPIGetApLoadBalanceConfigRequest) Execute() (*OperationResponseApAdvancedLoadBalanceOpenApiVO, *http.Response, error) {
+func (r APAPIGetApLoadBalanceConfigRequest) Execute() (*OperationResponseApAdvancedLoadBalanceOpenApiVO, *http.Response, error) {
 	return r.ApiService.GetApLoadBalanceConfigExecute(r)
 }
 
 /*
 GetApLoadBalanceConfig Get AP load balance config
 
-Get AP load balance config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+Get AP load balance config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIGetApLoadBalanceConfigRequest
+ @return APAPIGetApLoadBalanceConfigRequest
 */
-func (a *ApAPIService) GetApLoadBalanceConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetApLoadBalanceConfigRequest {
-	return ApAPIGetApLoadBalanceConfigRequest{
+func (a *APAPIService) GetApLoadBalanceConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetApLoadBalanceConfigRequest {
+	return APAPIGetApLoadBalanceConfigRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -3454,7 +4402,7 @@ func (a *ApAPIService) GetApLoadBalanceConfig(ctx context.Context, omadacId stri
 
 // Execute executes the request
 //  @return OperationResponseApAdvancedLoadBalanceOpenApiVO
-func (a *ApAPIService) GetApLoadBalanceConfigExecute(r ApAPIGetApLoadBalanceConfigRequest) (*OperationResponseApAdvancedLoadBalanceOpenApiVO, *http.Response, error) {
+func (a *APAPIService) GetApLoadBalanceConfigExecute(r APAPIGetApLoadBalanceConfigRequest) (*OperationResponseApAdvancedLoadBalanceOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -3462,7 +4410,7 @@ func (a *ApAPIService) GetApLoadBalanceConfigExecute(r ApAPIGetApLoadBalanceConf
 		localVarReturnValue  *OperationResponseApAdvancedLoadBalanceOpenApiVO
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.GetApLoadBalanceConfig")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.GetApLoadBalanceConfig")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -3544,31 +4492,31 @@ func (a *ApAPIService) GetApLoadBalanceConfigExecute(r ApAPIGetApLoadBalanceConf
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIGetApManagementSsidConfigRequest struct {
+type APAPIGetApManagementSsidConfigRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
 }
 
-func (r ApAPIGetApManagementSsidConfigRequest) Execute() (*OperationResponseApManagementSsidConfig, *http.Response, error) {
+func (r APAPIGetApManagementSsidConfigRequest) Execute() (*OperationResponseApManagementSsidConfig, *http.Response, error) {
 	return r.ApiService.GetApManagementSsidConfigExecute(r)
 }
 
 /*
-GetApManagementSsidConfig Get AP management ssid config
+GetApManagementSsidConfig Get AP management SSID config
 
-Get AP management ssid config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+Get AP management SSID config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIGetApManagementSsidConfigRequest
+ @return APAPIGetApManagementSsidConfigRequest
 */
-func (a *ApAPIService) GetApManagementSsidConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetApManagementSsidConfigRequest {
-	return ApAPIGetApManagementSsidConfigRequest{
+func (a *APAPIService) GetApManagementSsidConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetApManagementSsidConfigRequest {
+	return APAPIGetApManagementSsidConfigRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -3579,7 +4527,7 @@ func (a *ApAPIService) GetApManagementSsidConfig(ctx context.Context, omadacId s
 
 // Execute executes the request
 //  @return OperationResponseApManagementSsidConfig
-func (a *ApAPIService) GetApManagementSsidConfigExecute(r ApAPIGetApManagementSsidConfigRequest) (*OperationResponseApManagementSsidConfig, *http.Response, error) {
+func (a *APAPIService) GetApManagementSsidConfigExecute(r APAPIGetApManagementSsidConfigRequest) (*OperationResponseApManagementSsidConfig, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -3587,7 +4535,7 @@ func (a *ApAPIService) GetApManagementSsidConfigExecute(r ApAPIGetApManagementSs
 		localVarReturnValue  *OperationResponseApManagementSsidConfig
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.GetApManagementSsidConfig")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.GetApManagementSsidConfig")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -3669,31 +4617,31 @@ func (a *ApAPIService) GetApManagementSsidConfigExecute(r ApAPIGetApManagementSs
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIGetApOfdmaConfigRequest struct {
+type APAPIGetApOfdmaConfigRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
 }
 
-func (r ApAPIGetApOfdmaConfigRequest) Execute() (*OperationResponseApOfdmaConfigOpenApiVO, *http.Response, error) {
+func (r APAPIGetApOfdmaConfigRequest) Execute() (*OperationResponseApOfdmaConfigOpenApiVO, *http.Response, error) {
 	return r.ApiService.GetApOfdmaConfigExecute(r)
 }
 
 /*
 GetApOfdmaConfig Get AP OFDMA config
 
-Get AP OFDMA config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+Get AP OFDMA config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIGetApOfdmaConfigRequest
+ @return APAPIGetApOfdmaConfigRequest
 */
-func (a *ApAPIService) GetApOfdmaConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetApOfdmaConfigRequest {
-	return ApAPIGetApOfdmaConfigRequest{
+func (a *APAPIService) GetApOfdmaConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetApOfdmaConfigRequest {
+	return APAPIGetApOfdmaConfigRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -3704,7 +4652,7 @@ func (a *ApAPIService) GetApOfdmaConfig(ctx context.Context, omadacId string, si
 
 // Execute executes the request
 //  @return OperationResponseApOfdmaConfigOpenApiVO
-func (a *ApAPIService) GetApOfdmaConfigExecute(r ApAPIGetApOfdmaConfigRequest) (*OperationResponseApOfdmaConfigOpenApiVO, *http.Response, error) {
+func (a *APAPIService) GetApOfdmaConfigExecute(r APAPIGetApOfdmaConfigRequest) (*OperationResponseApOfdmaConfigOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -3712,7 +4660,7 @@ func (a *ApAPIService) GetApOfdmaConfigExecute(r ApAPIGetApOfdmaConfigRequest) (
 		localVarReturnValue  *OperationResponseApOfdmaConfigOpenApiVO
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.GetApOfdmaConfig")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.GetApOfdmaConfig")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -3794,31 +4742,33 @@ func (a *ApAPIService) GetApOfdmaConfigExecute(r ApAPIGetApOfdmaConfigRequest) (
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIGetApP2pInfoRequest struct {
+type APAPIGetApP2pInfoRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
 }
 
-func (r ApAPIGetApP2pInfoRequest) Execute() (*OperationResponseApP2pInfo, *http.Response, error) {
+func (r APAPIGetApP2pInfoRequest) Execute() (*OperationResponseApP2pInfo, *http.Response, error) {
 	return r.ApiService.GetApP2pInfoExecute(r)
 }
 
 /*
 GetApP2pInfo Get P2P bridge group info
 
-Get P2P bridge group info<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+Get P2P bridge group info<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIGetApP2pInfoRequest
+ @return APAPIGetApP2pInfoRequest
+
+Deprecated
 */
-func (a *ApAPIService) GetApP2pInfo(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetApP2pInfoRequest {
-	return ApAPIGetApP2pInfoRequest{
+func (a *APAPIService) GetApP2pInfo(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetApP2pInfoRequest {
+	return APAPIGetApP2pInfoRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -3829,7 +4779,8 @@ func (a *ApAPIService) GetApP2pInfo(ctx context.Context, omadacId string, siteId
 
 // Execute executes the request
 //  @return OperationResponseApP2pInfo
-func (a *ApAPIService) GetApP2pInfoExecute(r ApAPIGetApP2pInfoRequest) (*OperationResponseApP2pInfo, *http.Response, error) {
+// Deprecated
+func (a *APAPIService) GetApP2pInfoExecute(r APAPIGetApP2pInfoRequest) (*OperationResponseApP2pInfo, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -3837,7 +4788,7 @@ func (a *ApAPIService) GetApP2pInfoExecute(r ApAPIGetApP2pInfoRequest) (*Operati
 		localVarReturnValue  *OperationResponseApP2pInfo
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.GetApP2pInfo")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.GetApP2pInfo")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -3919,31 +4870,31 @@ func (a *ApAPIService) GetApP2pInfoExecute(r ApAPIGetApP2pInfoRequest) (*Operati
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIGetApPortListRequest struct {
+type APAPIGetApPortListRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
 }
 
-func (r ApAPIGetApPortListRequest) Execute() (*OperationResponseListAPLANPortList, *http.Response, error) {
+func (r APAPIGetApPortListRequest) Execute() (*OperationResponseListApPortListOpenApiVO, *http.Response, error) {
 	return r.ApiService.GetApPortListExecute(r)
 }
 
 /*
 GetApPortList Get AP port list
 
-Get AP port list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+Get AP port list<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIGetApPortListRequest
+ @return APAPIGetApPortListRequest
 */
-func (a *ApAPIService) GetApPortList(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetApPortListRequest {
-	return ApAPIGetApPortListRequest{
+func (a *APAPIService) GetApPortList(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetApPortListRequest {
+	return APAPIGetApPortListRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -3953,16 +4904,16 @@ func (a *ApAPIService) GetApPortList(ctx context.Context, omadacId string, siteI
 }
 
 // Execute executes the request
-//  @return OperationResponseListAPLANPortList
-func (a *ApAPIService) GetApPortListExecute(r ApAPIGetApPortListRequest) (*OperationResponseListAPLANPortList, *http.Response, error) {
+//  @return OperationResponseListApPortListOpenApiVO
+func (a *APAPIService) GetApPortListExecute(r APAPIGetApPortListRequest) (*OperationResponseListApPortListOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponseListAPLANPortList
+		localVarReturnValue  *OperationResponseListApPortListOpenApiVO
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.GetApPortList")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.GetApPortList")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -4044,9 +4995,9 @@ func (a *ApAPIService) GetApPortListExecute(r ApAPIGetApPortListRequest) (*Opera
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIGetApPortVlansRequest struct {
+type APAPIGetApPortVlansRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
@@ -4054,35 +5005,35 @@ type ApAPIGetApPortVlansRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
-func (r ApAPIGetApPortVlansRequest) Page(page int32) ApAPIGetApPortVlansRequest {
+// Start page number. Start from 1. Defaults to 1.
+func (r APAPIGetApPortVlansRequest) Page(page int32) APAPIGetApPortVlansRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
-func (r ApAPIGetApPortVlansRequest) PageSize(pageSize int32) ApAPIGetApPortVlansRequest {
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
+func (r APAPIGetApPortVlansRequest) PageSize(pageSize int32) APAPIGetApPortVlansRequest {
 	r.pageSize = &pageSize
 	return r
 }
 
-func (r ApAPIGetApPortVlansRequest) Execute() (*OperationResponseGridVOApVlansVO, *http.Response, error) {
+func (r APAPIGetApPortVlansRequest) Execute() (*OperationResponseGridVOApVlansVO, *http.Response, error) {
 	return r.ApiService.GetApPortVlansExecute(r)
 }
 
 /*
-GetApPortVlans Get AP current vlans config
+GetApPortVlans Get AP current VLANs config
 
-get AP current vlans config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+get AP current VLANs config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIGetApPortVlansRequest
+ @return APAPIGetApPortVlansRequest
 */
-func (a *ApAPIService) GetApPortVlans(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetApPortVlansRequest {
-	return ApAPIGetApPortVlansRequest{
+func (a *APAPIService) GetApPortVlans(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetApPortVlansRequest {
+	return APAPIGetApPortVlansRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -4093,7 +5044,7 @@ func (a *ApAPIService) GetApPortVlans(ctx context.Context, omadacId string, site
 
 // Execute executes the request
 //  @return OperationResponseGridVOApVlansVO
-func (a *ApAPIService) GetApPortVlansExecute(r ApAPIGetApPortVlansRequest) (*OperationResponseGridVOApVlansVO, *http.Response, error) {
+func (a *APAPIService) GetApPortVlansExecute(r APAPIGetApPortVlansRequest) (*OperationResponseGridVOApVlansVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -4101,7 +5052,7 @@ func (a *ApAPIService) GetApPortVlansExecute(r ApAPIGetApPortVlansRequest) (*Ope
 		localVarReturnValue  *OperationResponseGridVOApVlansVO
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.GetApPortVlans")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.GetApPortVlans")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -4114,15 +5065,21 @@ func (a *ApAPIService) GetApPortVlansExecute(r ApAPIGetApPortVlansRequest) (*Ope
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -4191,31 +5148,31 @@ func (a *ApAPIService) GetApPortVlansExecute(r ApAPIGetApPortVlansRequest) (*Ope
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIGetApQoSConfigRequest struct {
+type APAPIGetApQoSConfigRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
 }
 
-func (r ApAPIGetApQoSConfigRequest) Execute() (*OperationResponseApAdvancedQosOpenApiVO, *http.Response, error) {
+func (r APAPIGetApQoSConfigRequest) Execute() (*OperationResponseApAdvancedQosOpenApiVO, *http.Response, error) {
 	return r.ApiService.GetApQoSConfigExecute(r)
 }
 
 /*
-GetApQoSConfig Get AP qos config
+GetApQoSConfig Get AP QoS config
 
-Get AP qos config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+Get AP QoS config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIGetApQoSConfigRequest
+ @return APAPIGetApQoSConfigRequest
 */
-func (a *ApAPIService) GetApQoSConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetApQoSConfigRequest {
-	return ApAPIGetApQoSConfigRequest{
+func (a *APAPIService) GetApQoSConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetApQoSConfigRequest {
+	return APAPIGetApQoSConfigRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -4226,7 +5183,7 @@ func (a *ApAPIService) GetApQoSConfig(ctx context.Context, omadacId string, site
 
 // Execute executes the request
 //  @return OperationResponseApAdvancedQosOpenApiVO
-func (a *ApAPIService) GetApQoSConfigExecute(r ApAPIGetApQoSConfigRequest) (*OperationResponseApAdvancedQosOpenApiVO, *http.Response, error) {
+func (a *APAPIService) GetApQoSConfigExecute(r APAPIGetApQoSConfigRequest) (*OperationResponseApAdvancedQosOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -4234,7 +5191,7 @@ func (a *ApAPIService) GetApQoSConfigExecute(r ApAPIGetApQoSConfigRequest) (*Ope
 		localVarReturnValue  *OperationResponseApAdvancedQosOpenApiVO
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.GetApQoSConfig")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.GetApQoSConfig")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -4316,31 +5273,31 @@ func (a *ApAPIService) GetApQoSConfigExecute(r ApAPIGetApQoSConfigRequest) (*Ope
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIGetApSnmpConfigRequest struct {
+type APAPIGetApSnmpConfigRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
 }
 
-func (r ApAPIGetApSnmpConfigRequest) Execute() (*OperationResponseApSnmpConfigOpenApiVO, *http.Response, error) {
+func (r APAPIGetApSnmpConfigRequest) Execute() (*OperationResponseApSnmpConfigOpenApiVO, *http.Response, error) {
 	return r.ApiService.GetApSnmpConfigExecute(r)
 }
 
 /*
-GetApSnmpConfig Get AP snmp config
+GetApSnmpConfig Get AP SNMP config
 
-Get AP snmp config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+Get AP SNMP config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIGetApSnmpConfigRequest
+ @return APAPIGetApSnmpConfigRequest
 */
-func (a *ApAPIService) GetApSnmpConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetApSnmpConfigRequest {
-	return ApAPIGetApSnmpConfigRequest{
+func (a *APAPIService) GetApSnmpConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetApSnmpConfigRequest {
+	return APAPIGetApSnmpConfigRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -4351,7 +5308,7 @@ func (a *ApAPIService) GetApSnmpConfig(ctx context.Context, omadacId string, sit
 
 // Execute executes the request
 //  @return OperationResponseApSnmpConfigOpenApiVO
-func (a *ApAPIService) GetApSnmpConfigExecute(r ApAPIGetApSnmpConfigRequest) (*OperationResponseApSnmpConfigOpenApiVO, *http.Response, error) {
+func (a *APAPIService) GetApSnmpConfigExecute(r APAPIGetApSnmpConfigRequest) (*OperationResponseApSnmpConfigOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -4359,7 +5316,7 @@ func (a *ApAPIService) GetApSnmpConfigExecute(r ApAPIGetApSnmpConfigRequest) (*O
 		localVarReturnValue  *OperationResponseApSnmpConfigOpenApiVO
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.GetApSnmpConfig")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.GetApSnmpConfig")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -4441,31 +5398,31 @@ func (a *ApAPIService) GetApSnmpConfigExecute(r ApAPIGetApSnmpConfigRequest) (*O
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIGetApTrunkSettingConfigRequest struct {
+type APAPIGetApTrunkSettingConfigRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
 }
 
-func (r ApAPIGetApTrunkSettingConfigRequest) Execute() (*OperationResponseApTrunkSettingOpenApiVO, *http.Response, error) {
+func (r APAPIGetApTrunkSettingConfigRequest) Execute() (*OperationResponseApTrunkSettingOpenApiVO, *http.Response, error) {
 	return r.ApiService.GetApTrunkSettingConfigExecute(r)
 }
 
 /*
 GetApTrunkSettingConfig Get AP trunk setting config
 
-Get AP trunk setting (LAG) config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+Get AP trunk setting (LAG) config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIGetApTrunkSettingConfigRequest
+ @return APAPIGetApTrunkSettingConfigRequest
 */
-func (a *ApAPIService) GetApTrunkSettingConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetApTrunkSettingConfigRequest {
-	return ApAPIGetApTrunkSettingConfigRequest{
+func (a *APAPIService) GetApTrunkSettingConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetApTrunkSettingConfigRequest {
+	return APAPIGetApTrunkSettingConfigRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -4476,7 +5433,7 @@ func (a *ApAPIService) GetApTrunkSettingConfig(ctx context.Context, omadacId str
 
 // Execute executes the request
 //  @return OperationResponseApTrunkSettingOpenApiVO
-func (a *ApAPIService) GetApTrunkSettingConfigExecute(r ApAPIGetApTrunkSettingConfigRequest) (*OperationResponseApTrunkSettingOpenApiVO, *http.Response, error) {
+func (a *APAPIService) GetApTrunkSettingConfigExecute(r APAPIGetApTrunkSettingConfigRequest) (*OperationResponseApTrunkSettingOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -4484,7 +5441,7 @@ func (a *ApAPIService) GetApTrunkSettingConfigExecute(r ApAPIGetApTrunkSettingCo
 		localVarReturnValue  *OperationResponseApTrunkSettingOpenApiVO
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.GetApTrunkSettingConfig")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.GetApTrunkSettingConfig")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -4566,31 +5523,31 @@ func (a *ApAPIService) GetApTrunkSettingConfigExecute(r ApAPIGetApTrunkSettingCo
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIGetApUplinkConfigRequest struct {
+type APAPIGetApUplinkConfigRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
 }
 
-func (r ApAPIGetApUplinkConfigRequest) Execute() (*OperationResponseListApUplinkConfigOpenApiVO, *http.Response, error) {
+func (r APAPIGetApUplinkConfigRequest) Execute() (*OperationResponseApUplinkConfigOpenApiVO, *http.Response, error) {
 	return r.ApiService.GetApUplinkConfigExecute(r)
 }
 
 /*
 GetApUplinkConfig Get AP uplink config
 
-Get AP uplink config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+Get AP uplink config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIGetApUplinkConfigRequest
+ @return APAPIGetApUplinkConfigRequest
 */
-func (a *ApAPIService) GetApUplinkConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetApUplinkConfigRequest {
-	return ApAPIGetApUplinkConfigRequest{
+func (a *APAPIService) GetApUplinkConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetApUplinkConfigRequest {
+	return APAPIGetApUplinkConfigRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -4600,16 +5557,16 @@ func (a *ApAPIService) GetApUplinkConfig(ctx context.Context, omadacId string, s
 }
 
 // Execute executes the request
-//  @return OperationResponseListApUplinkConfigOpenApiVO
-func (a *ApAPIService) GetApUplinkConfigExecute(r ApAPIGetApUplinkConfigRequest) (*OperationResponseListApUplinkConfigOpenApiVO, *http.Response, error) {
+//  @return OperationResponseApUplinkConfigOpenApiVO
+func (a *APAPIService) GetApUplinkConfigExecute(r APAPIGetApUplinkConfigRequest) (*OperationResponseApUplinkConfigOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponseListApUplinkConfigOpenApiVO
+		localVarReturnValue  *OperationResponseApUplinkConfigOpenApiVO
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.GetApUplinkConfig")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.GetApUplinkConfig")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -4691,159 +5648,33 @@ func (a *ApAPIService) GetApUplinkConfigExecute(r ApAPIGetApUplinkConfigRequest)
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIGetApVlanConfigRequest struct {
+type APAPIGetApVlanConfigV2Request struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
 }
 
-func (r ApAPIGetApVlanConfigRequest) Execute() (*OperationResponseApVlanConfigOpenApiVO, *http.Response, error) {
-	return r.ApiService.GetApVlanConfigExecute(r)
-}
-
-/*
-GetApVlanConfig Get AP vlan config
-
-Get AP vlan config. This interface has been deprecated. Please use the following interface instead: Get AP vlan config v2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param omadacId Omada ID
- @param siteId Site ID
- @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIGetApVlanConfigRequest
-
-Deprecated
-*/
-func (a *ApAPIService) GetApVlanConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetApVlanConfigRequest {
-	return ApAPIGetApVlanConfigRequest{
-		ApiService: a,
-		ctx: ctx,
-		omadacId: omadacId,
-		siteId: siteId,
-		apMac: apMac,
-	}
-}
-
-// Execute executes the request
-//  @return OperationResponseApVlanConfigOpenApiVO
-// Deprecated
-func (a *ApAPIService) GetApVlanConfigExecute(r ApAPIGetApVlanConfigRequest) (*OperationResponseApVlanConfigOpenApiVO, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OperationResponseApVlanConfigOpenApiVO
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.GetApVlanConfig")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/vlan"
-	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"apMac"+"}", url.PathEscape(parameterValueToString(r.apMac, "apMac")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type ApAPIGetApVlanConfigV2Request struct {
-	ctx context.Context
-	ApiService ApAPI
-	omadacId string
-	siteId string
-	apMac string
-}
-
-func (r ApAPIGetApVlanConfigV2Request) Execute() (*OperationResponseApVlanConfigV2OpenApiVO, *http.Response, error) {
+func (r APAPIGetApVlanConfigV2Request) Execute() (*OperationResponseApVlanConfigV2OpenApiVO, *http.Response, error) {
 	return r.ApiService.GetApVlanConfigV2Execute(r)
 }
 
 /*
 GetApVlanConfigV2 Get AP vlan config v2
 
-Get AP vlan config v2<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+Get AP vlan config v2<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIGetApVlanConfigV2Request
+ @return APAPIGetApVlanConfigV2Request
+
+Deprecated
 */
-func (a *ApAPIService) GetApVlanConfigV2(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetApVlanConfigV2Request {
-	return ApAPIGetApVlanConfigV2Request{
+func (a *APAPIService) GetApVlanConfigV2(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetApVlanConfigV2Request {
+	return APAPIGetApVlanConfigV2Request{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -4854,7 +5685,8 @@ func (a *ApAPIService) GetApVlanConfigV2(ctx context.Context, omadacId string, s
 
 // Execute executes the request
 //  @return OperationResponseApVlanConfigV2OpenApiVO
-func (a *ApAPIService) GetApVlanConfigV2Execute(r ApAPIGetApVlanConfigV2Request) (*OperationResponseApVlanConfigV2OpenApiVO, *http.Response, error) {
+// Deprecated
+func (a *APAPIService) GetApVlanConfigV2Execute(r APAPIGetApVlanConfigV2Request) (*OperationResponseApVlanConfigV2OpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -4862,7 +5694,7 @@ func (a *ApAPIService) GetApVlanConfigV2Execute(r ApAPIGetApVlanConfigV2Request)
 		localVarReturnValue  *OperationResponseApVlanConfigV2OpenApiVO
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.GetApVlanConfigV2")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.GetApVlanConfigV2")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -4944,31 +5776,288 @@ func (a *ApAPIService) GetApVlanConfigV2Execute(r ApAPIGetApVlanConfigV2Request)
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIGetAvailableChannelOfApRequest struct {
+type APAPIGetApVlanConfigV2ByVersionHeaderRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
+	omadacId string
+	siteId string
+	apMac string
+	apiVersion *string
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r APAPIGetApVlanConfigV2ByVersionHeaderRequest) ApiVersion(apiVersion string) APAPIGetApVlanConfigV2ByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r APAPIGetApVlanConfigV2ByVersionHeaderRequest) Execute() (*OperationResponseApVlanConfigV2OpenApiVO, *http.Response, error) {
+	return r.ApiService.GetApVlanConfigV2ByVersionHeaderExecute(r)
+}
+
+/*
+GetApVlanConfigV2ByVersionHeader Get AP VLAN config V2
+
+Get AP VLAN config. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
+ @return APAPIGetApVlanConfigV2ByVersionHeaderRequest
+*/
+func (a *APAPIService) GetApVlanConfigV2ByVersionHeader(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetApVlanConfigV2ByVersionHeaderRequest {
+	return APAPIGetApVlanConfigV2ByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		apMac: apMac,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseApVlanConfigV2OpenApiVO
+func (a *APAPIService) GetApVlanConfigV2ByVersionHeaderExecute(r APAPIGetApVlanConfigV2ByVersionHeaderRequest) (*OperationResponseApVlanConfigV2OpenApiVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseApVlanConfigV2OpenApiVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.GetApVlanConfigV2ByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/vlan"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"apMac"+"}", url.PathEscape(parameterValueToString(r.apMac, "apMac")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type APAPIGetApsRequest struct {
+	ctx context.Context
+	ApiService APAPI
+	omadacId string
+	siteId string
+}
+
+func (r APAPIGetApsRequest) Execute() (*OperationResponseListApBriefInfo, *http.Response, error) {
+	return r.ApiService.GetApsExecute(r)
+}
+
+/*
+GetAps Get lock to AP brief APs
+
+Get lock to AP brief APs<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return APAPIGetApsRequest
+*/
+func (a *APAPIService) GetAps(ctx context.Context, omadacId string, siteId string) APAPIGetApsRequest {
+	return APAPIGetApsRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseListApBriefInfo
+func (a *APAPIService) GetApsExecute(r APAPIGetApsRequest) (*OperationResponseListApBriefInfo, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseListApBriefInfo
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.GetAps")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/lock-to-ap/aps"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type APAPIGetAvailableChannelOfApRequest struct {
+	ctx context.Context
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
 }
 
-func (r ApAPIGetAvailableChannelOfApRequest) Execute() (*OperationResponseListApAvailableChannelOpenApiVO, *http.Response, error) {
+func (r APAPIGetAvailableChannelOfApRequest) Execute() (*OperationResponseListApAvailableChannelOpenApiVO, *http.Response, error) {
 	return r.ApiService.GetAvailableChannelOfApExecute(r)
 }
 
 /*
 GetAvailableChannelOfAp Get available channel list of AP
 
-Get available channel list of AP<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.<br/>-60004  -  The device is not activated.
+Get available channel list of AP<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.<br/>-60004  -  The device is not activated.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIGetAvailableChannelOfApRequest
+ @return APAPIGetAvailableChannelOfApRequest
 */
-func (a *ApAPIService) GetAvailableChannelOfAp(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetAvailableChannelOfApRequest {
-	return ApAPIGetAvailableChannelOfApRequest{
+func (a *APAPIService) GetAvailableChannelOfAp(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetAvailableChannelOfApRequest {
+	return APAPIGetAvailableChannelOfApRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -4979,7 +6068,7 @@ func (a *ApAPIService) GetAvailableChannelOfAp(ctx context.Context, omadacId str
 
 // Execute executes the request
 //  @return OperationResponseListApAvailableChannelOpenApiVO
-func (a *ApAPIService) GetAvailableChannelOfApExecute(r ApAPIGetAvailableChannelOfApRequest) (*OperationResponseListApAvailableChannelOpenApiVO, *http.Response, error) {
+func (a *APAPIService) GetAvailableChannelOfApExecute(r APAPIGetAvailableChannelOfApRequest) (*OperationResponseListApAvailableChannelOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -4987,7 +6076,7 @@ func (a *ApAPIService) GetAvailableChannelOfApExecute(r ApAPIGetAvailableChannel
 		localVarReturnValue  *OperationResponseListApAvailableChannelOpenApiVO
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.GetAvailableChannelOfAp")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.GetAvailableChannelOfAp")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -5069,31 +6158,184 @@ func (a *ApAPIService) GetAvailableChannelOfApExecute(r ApAPIGetAvailableChannel
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIGetChannelLimitConfigRequest struct {
+type APAPIGetCandiParentsRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
+	omadacId string
+	siteId string
+	apMac string
+	page *int32
+	pageSize *int32
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r APAPIGetCandiParentsRequest) Page(page int32) APAPIGetCandiParentsRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
+func (r APAPIGetCandiParentsRequest) PageSize(pageSize int32) APAPIGetCandiParentsRequest {
+	r.pageSize = &pageSize
+	return r
+}
+
+func (r APAPIGetCandiParentsRequest) Execute() (*OperationResponseGridVOCandidateParentForAdoptOpenApiVO, *http.Response, error) {
+	return r.ApiService.GetCandiParentsExecute(r)
+}
+
+/*
+GetCandiParents Get the candidate parent AP of the mesh AP
+
+Get the candidate parent AP of the mesh AP, call before adoption.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-39321  -  The candidate uplink AP does not exist. Please refresh the page and choose another one.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
+ @return APAPIGetCandiParentsRequest
+*/
+func (a *APAPIService) GetCandiParents(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetCandiParentsRequest {
+	return APAPIGetCandiParentsRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		apMac: apMac,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseGridVOCandidateParentForAdoptOpenApiVO
+func (a *APAPIService) GetCandiParentsExecute(r APAPIGetCandiParentsRequest) (*OperationResponseGridVOCandidateParentForAdoptOpenApiVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseGridVOCandidateParentForAdoptOpenApiVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.GetCandiParents")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/grid/mesh/candi-parents"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"apMac"+"}", url.PathEscape(parameterValueToString(r.apMac, "apMac")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type APAPIGetChannelLimitConfigRequest struct {
+	ctx context.Context
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
 }
 
-func (r ApAPIGetChannelLimitConfigRequest) Execute() (*OperationResponseChannelLimitConfigOpenApiVO, *http.Response, error) {
+func (r APAPIGetChannelLimitConfigRequest) Execute() (*OperationResponseChannelLimitConfigOpenApiVO, *http.Response, error) {
 	return r.ApiService.GetChannelLimitConfigExecute(r)
 }
 
 /*
 GetChannelLimitConfig Get AP channel limit config
 
-Get AP channel limit config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+Get AP channel limit config.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIGetChannelLimitConfigRequest
+ @return APAPIGetChannelLimitConfigRequest
 */
-func (a *ApAPIService) GetChannelLimitConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetChannelLimitConfigRequest {
-	return ApAPIGetChannelLimitConfigRequest{
+func (a *APAPIService) GetChannelLimitConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetChannelLimitConfigRequest {
+	return APAPIGetChannelLimitConfigRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -5104,7 +6346,7 @@ func (a *ApAPIService) GetChannelLimitConfig(ctx context.Context, omadacId strin
 
 // Execute executes the request
 //  @return OperationResponseChannelLimitConfigOpenApiVO
-func (a *ApAPIService) GetChannelLimitConfigExecute(r ApAPIGetChannelLimitConfigRequest) (*OperationResponseChannelLimitConfigOpenApiVO, *http.Response, error) {
+func (a *APAPIService) GetChannelLimitConfigExecute(r APAPIGetChannelLimitConfigRequest) (*OperationResponseChannelLimitConfigOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -5112,7 +6354,7 @@ func (a *ApAPIService) GetChannelLimitConfigExecute(r ApAPIGetChannelLimitConfig
 		localVarReturnValue  *OperationResponseChannelLimitConfigOpenApiVO
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.GetChannelLimitConfig")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.GetChannelLimitConfig")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -5194,31 +6436,31 @@ func (a *ApAPIService) GetChannelLimitConfigExecute(r ApAPIGetChannelLimitConfig
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIGetDownlinkWiredDevicesRequest struct {
+type APAPIGetDownlinkWiredDevicesRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
 }
 
-func (r ApAPIGetDownlinkWiredDevicesRequest) Execute() (*OperationResponseApWiredDownlink, *http.Response, error) {
+func (r APAPIGetDownlinkWiredDevicesRequest) Execute() (*OperationResponseApWiredDownlink, *http.Response, error) {
 	return r.ApiService.GetDownlinkWiredDevicesExecute(r)
 }
 
 /*
 GetDownlinkWiredDevices Get AP downlink(wired) device list
 
-Get AP downlink(wired) device list<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1005  -  Operation forbidden.<br/>-39303  -  AP does not exist.
+Get AP downlink(wired) device list<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1005  -  Operation forbidden.<br/>-39303  -  AP does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIGetDownlinkWiredDevicesRequest
+ @return APAPIGetDownlinkWiredDevicesRequest
 */
-func (a *ApAPIService) GetDownlinkWiredDevices(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetDownlinkWiredDevicesRequest {
-	return ApAPIGetDownlinkWiredDevicesRequest{
+func (a *APAPIService) GetDownlinkWiredDevices(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetDownlinkWiredDevicesRequest {
+	return APAPIGetDownlinkWiredDevicesRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -5229,7 +6471,7 @@ func (a *ApAPIService) GetDownlinkWiredDevices(ctx context.Context, omadacId str
 
 // Execute executes the request
 //  @return OperationResponseApWiredDownlink
-func (a *ApAPIService) GetDownlinkWiredDevicesExecute(r ApAPIGetDownlinkWiredDevicesRequest) (*OperationResponseApWiredDownlink, *http.Response, error) {
+func (a *APAPIService) GetDownlinkWiredDevicesExecute(r APAPIGetDownlinkWiredDevicesRequest) (*OperationResponseApWiredDownlink, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -5237,7 +6479,7 @@ func (a *ApAPIService) GetDownlinkWiredDevicesExecute(r ApAPIGetDownlinkWiredDev
 		localVarReturnValue  *OperationResponseApWiredDownlink
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.GetDownlinkWiredDevices")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.GetDownlinkWiredDevices")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -5319,31 +6561,31 @@ func (a *ApAPIService) GetDownlinkWiredDevicesExecute(r ApAPIGetDownlinkWiredDev
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIGetGeneralConfig2Request struct {
+type APAPIGetGeneralConfig2Request struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
 }
 
-func (r ApAPIGetGeneralConfig2Request) Execute() (*OperationResponseApGeneralConfig, *http.Response, error) {
+func (r APAPIGetGeneralConfig2Request) Execute() (*OperationResponseApGeneralConfig, *http.Response, error) {
 	return r.ApiService.GetGeneralConfig2Execute(r)
 }
 
 /*
 GetGeneralConfig2 Get AP general config
 
-Get AP general config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+Get AP general config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIGetGeneralConfig2Request
+ @return APAPIGetGeneralConfig2Request
 */
-func (a *ApAPIService) GetGeneralConfig2(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetGeneralConfig2Request {
-	return ApAPIGetGeneralConfig2Request{
+func (a *APAPIService) GetGeneralConfig2(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetGeneralConfig2Request {
+	return APAPIGetGeneralConfig2Request{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -5354,7 +6596,7 @@ func (a *ApAPIService) GetGeneralConfig2(ctx context.Context, omadacId string, s
 
 // Execute executes the request
 //  @return OperationResponseApGeneralConfig
-func (a *ApAPIService) GetGeneralConfig2Execute(r ApAPIGetGeneralConfig2Request) (*OperationResponseApGeneralConfig, *http.Response, error) {
+func (a *APAPIService) GetGeneralConfig2Execute(r APAPIGetGeneralConfig2Request) (*OperationResponseApGeneralConfig, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -5362,7 +6604,7 @@ func (a *ApAPIService) GetGeneralConfig2Execute(r ApAPIGetGeneralConfig2Request)
 		localVarReturnValue  *OperationResponseApGeneralConfig
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.GetGeneralConfig2")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.GetGeneralConfig2")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -5444,9 +6686,9 @@ func (a *ApAPIService) GetGeneralConfig2Execute(r ApAPIGetGeneralConfig2Request)
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIGetGridMeshCandiParentsForAdoptRequest struct {
+type APAPIGetGridMeshCandiParentsForAdoptRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
@@ -5454,35 +6696,37 @@ type ApAPIGetGridMeshCandiParentsForAdoptRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
-func (r ApAPIGetGridMeshCandiParentsForAdoptRequest) Page(page int32) ApAPIGetGridMeshCandiParentsForAdoptRequest {
+// Start page number. Start from 1. Defaults to 1.
+func (r APAPIGetGridMeshCandiParentsForAdoptRequest) Page(page int32) APAPIGetGridMeshCandiParentsForAdoptRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
-func (r ApAPIGetGridMeshCandiParentsForAdoptRequest) PageSize(pageSize int32) ApAPIGetGridMeshCandiParentsForAdoptRequest {
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
+func (r APAPIGetGridMeshCandiParentsForAdoptRequest) PageSize(pageSize int32) APAPIGetGridMeshCandiParentsForAdoptRequest {
 	r.pageSize = &pageSize
 	return r
 }
 
-func (r ApAPIGetGridMeshCandiParentsForAdoptRequest) Execute() (*OperationResponseGridVOCandidateParentForAdoptOpenApiVO, *http.Response, error) {
+func (r APAPIGetGridMeshCandiParentsForAdoptRequest) Execute() (*OperationResponseGridVOCandidateParentForAdoptOpenApiVO, *http.Response, error) {
 	return r.ApiService.GetGridMeshCandiParentsForAdoptExecute(r)
 }
 
 /*
 GetGridMeshCandiParentsForAdopt Get the candidate parent AP of the mesh AP
 
-Get the candidate parent AP of the mesh AP, call before adoption.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-39321  -  The candidate uplink AP does not exist. Please refresh the page and choose another one.
+Get the candidate parent AP of the mesh AP, call before adoption.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-39321  -  The candidate uplink AP does not exist. Please refresh the page and choose another one.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIGetGridMeshCandiParentsForAdoptRequest
+ @return APAPIGetGridMeshCandiParentsForAdoptRequest
+
+Deprecated
 */
-func (a *ApAPIService) GetGridMeshCandiParentsForAdopt(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetGridMeshCandiParentsForAdoptRequest {
-	return ApAPIGetGridMeshCandiParentsForAdoptRequest{
+func (a *APAPIService) GetGridMeshCandiParentsForAdopt(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetGridMeshCandiParentsForAdoptRequest {
+	return APAPIGetGridMeshCandiParentsForAdoptRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -5493,7 +6737,8 @@ func (a *ApAPIService) GetGridMeshCandiParentsForAdopt(ctx context.Context, omad
 
 // Execute executes the request
 //  @return OperationResponseGridVOCandidateParentForAdoptOpenApiVO
-func (a *ApAPIService) GetGridMeshCandiParentsForAdoptExecute(r ApAPIGetGridMeshCandiParentsForAdoptRequest) (*OperationResponseGridVOCandidateParentForAdoptOpenApiVO, *http.Response, error) {
+// Deprecated
+func (a *APAPIService) GetGridMeshCandiParentsForAdoptExecute(r APAPIGetGridMeshCandiParentsForAdoptRequest) (*OperationResponseGridVOCandidateParentForAdoptOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -5501,7 +6746,7 @@ func (a *ApAPIService) GetGridMeshCandiParentsForAdoptExecute(r ApAPIGetGridMesh
 		localVarReturnValue  *OperationResponseGridVOCandidateParentForAdoptOpenApiVO
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.GetGridMeshCandiParentsForAdopt")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.GetGridMeshCandiParentsForAdopt")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -5514,15 +6759,21 @@ func (a *ApAPIService) GetGridMeshCandiParentsForAdoptExecute(r ApAPIGetGridMesh
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -5591,31 +6842,31 @@ func (a *ApAPIService) GetGridMeshCandiParentsForAdoptExecute(r ApAPIGetGridMesh
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIGetIpSettingConfigRequest struct {
+type APAPIGetIpSettingConfigRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
 }
 
-func (r ApAPIGetIpSettingConfigRequest) Execute() (*OperationResponseApIPSetting, *http.Response, error) {
+func (r APAPIGetIpSettingConfigRequest) Execute() (*OperationResponseApIPSetting, *http.Response, error) {
 	return r.ApiService.GetIpSettingConfigExecute(r)
 }
 
 /*
-GetIpSettingConfig Get AP ip setting
+GetIpSettingConfig Get AP IP setting
 
-Get AP IP setting<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+Get AP IP setting<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIGetIpSettingConfigRequest
+ @return APAPIGetIpSettingConfigRequest
 */
-func (a *ApAPIService) GetIpSettingConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetIpSettingConfigRequest {
-	return ApAPIGetIpSettingConfigRequest{
+func (a *APAPIService) GetIpSettingConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetIpSettingConfigRequest {
+	return APAPIGetIpSettingConfigRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -5626,7 +6877,7 @@ func (a *ApAPIService) GetIpSettingConfig(ctx context.Context, omadacId string, 
 
 // Execute executes the request
 //  @return OperationResponseApIPSetting
-func (a *ApAPIService) GetIpSettingConfigExecute(r ApAPIGetIpSettingConfigRequest) (*OperationResponseApIPSetting, *http.Response, error) {
+func (a *APAPIService) GetIpSettingConfigExecute(r APAPIGetIpSettingConfigRequest) (*OperationResponseApIPSetting, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -5634,7 +6885,7 @@ func (a *ApAPIService) GetIpSettingConfigExecute(r ApAPIGetIpSettingConfigReques
 		localVarReturnValue  *OperationResponseApIPSetting
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.GetIpSettingConfig")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.GetIpSettingConfig")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -5716,31 +6967,156 @@ func (a *ApAPIService) GetIpSettingConfigExecute(r ApAPIGetIpSettingConfigReques
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIGetIpv6SettingConfigRequest struct {
+type APAPIGetIpv4AndIpv6SettingConfigRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
 }
 
-func (r ApAPIGetIpv6SettingConfigRequest) Execute() (*OperationResponseApIPv6Setting, *http.Response, error) {
-	return r.ApiService.GetIpv6SettingConfigExecute(r)
+func (r APAPIGetIpv4AndIpv6SettingConfigRequest) Execute() (*OperationResponseApIpv4AndIpv6SettingsConfig, *http.Response, error) {
+	return r.ApiService.GetIpv4AndIpv6SettingConfigExecute(r)
 }
 
 /*
-GetIpv6SettingConfig Get AP ipv6 setting
+GetIpv4AndIpv6SettingConfig Get AP ipv4 and ipv6 setting
 
-Get AP ipv6 setting, the AP should support ipv6<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+Get AP ipv4 and ipv6 setting<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIGetIpv6SettingConfigRequest
+ @return APAPIGetIpv4AndIpv6SettingConfigRequest
 */
-func (a *ApAPIService) GetIpv6SettingConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetIpv6SettingConfigRequest {
-	return ApAPIGetIpv6SettingConfigRequest{
+func (a *APAPIService) GetIpv4AndIpv6SettingConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetIpv4AndIpv6SettingConfigRequest {
+	return APAPIGetIpv4AndIpv6SettingConfigRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		apMac: apMac,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseApIpv4AndIpv6SettingsConfig
+func (a *APAPIService) GetIpv4AndIpv6SettingConfigExecute(r APAPIGetIpv4AndIpv6SettingConfigRequest) (*OperationResponseApIpv4AndIpv6SettingsConfig, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseApIpv4AndIpv6SettingsConfig
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.GetIpv4AndIpv6SettingConfig")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/ip-settings"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"apMac"+"}", url.PathEscape(parameterValueToString(r.apMac, "apMac")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type APAPIGetIpv6SettingConfigRequest struct {
+	ctx context.Context
+	ApiService APAPI
+	omadacId string
+	siteId string
+	apMac string
+}
+
+func (r APAPIGetIpv6SettingConfigRequest) Execute() (*OperationResponseApIPv6Setting, *http.Response, error) {
+	return r.ApiService.GetIpv6SettingConfigExecute(r)
+}
+
+/*
+GetIpv6SettingConfig Get AP IPv6 setting
+
+Get AP ipv6 setting, the AP should support ipv6<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
+ @return APAPIGetIpv6SettingConfigRequest
+*/
+func (a *APAPIService) GetIpv6SettingConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetIpv6SettingConfigRequest {
+	return APAPIGetIpv6SettingConfigRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -5751,7 +7127,7 @@ func (a *ApAPIService) GetIpv6SettingConfig(ctx context.Context, omadacId string
 
 // Execute executes the request
 //  @return OperationResponseApIPv6Setting
-func (a *ApAPIService) GetIpv6SettingConfigExecute(r ApAPIGetIpv6SettingConfigRequest) (*OperationResponseApIPv6Setting, *http.Response, error) {
+func (a *APAPIService) GetIpv6SettingConfigExecute(r APAPIGetIpv6SettingConfigRequest) (*OperationResponseApIPv6Setting, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -5759,7 +7135,7 @@ func (a *ApAPIService) GetIpv6SettingConfigExecute(r ApAPIGetIpv6SettingConfigRe
 		localVarReturnValue  *OperationResponseApIPv6Setting
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.GetIpv6SettingConfig")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.GetIpv6SettingConfig")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -5841,31 +7217,31 @@ func (a *ApAPIService) GetIpv6SettingConfigExecute(r ApAPIGetIpv6SettingConfigRe
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIGetLanDetailRequest struct {
+type APAPIGetLanDetailRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
 }
 
-func (r ApAPIGetLanDetailRequest) Execute() (*OperationResponseApLanTraffic, *http.Response, error) {
+func (r APAPIGetLanDetailRequest) Execute() (*OperationResponseApLanTraffic, *http.Response, error) {
 	return r.ApiService.GetLanDetailExecute(r)
 }
 
 /*
-GetLanDetail Get AP lan traffic info
+GetLanDetail Get AP LAN traffic info
 
-Get AP lan traffic info<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+Get AP LAN traffic info<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIGetLanDetailRequest
+ @return APAPIGetLanDetailRequest
 */
-func (a *ApAPIService) GetLanDetail(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetLanDetailRequest {
-	return ApAPIGetLanDetailRequest{
+func (a *APAPIService) GetLanDetail(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetLanDetailRequest {
+	return APAPIGetLanDetailRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -5876,7 +7252,7 @@ func (a *ApAPIService) GetLanDetail(ctx context.Context, omadacId string, siteId
 
 // Execute executes the request
 //  @return OperationResponseApLanTraffic
-func (a *ApAPIService) GetLanDetailExecute(r ApAPIGetLanDetailRequest) (*OperationResponseApLanTraffic, *http.Response, error) {
+func (a *APAPIService) GetLanDetailExecute(r APAPIGetLanDetailRequest) (*OperationResponseApLanTraffic, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -5884,7 +7260,7 @@ func (a *ApAPIService) GetLanDetailExecute(r ApAPIGetLanDetailRequest) (*Operati
 		localVarReturnValue  *OperationResponseApLanTraffic
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.GetLanDetail")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.GetLanDetail")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -5966,31 +7342,31 @@ func (a *ApAPIService) GetLanDetailExecute(r ApAPIGetLanDetailRequest) (*Operati
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIGetMeshStatisticsRequest struct {
+type APAPIGetMeshStatisticsRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
 }
 
-func (r ApAPIGetMeshStatisticsRequest) Execute() (*OperationResponseApMeshStatisticsOpenApiVO, *http.Response, error) {
+func (r APAPIGetMeshStatisticsRequest) Execute() (*OperationResponseApMeshStatisticsOpenApiVO, *http.Response, error) {
 	return r.ApiService.GetMeshStatisticsExecute(r)
 }
 
 /*
 GetMeshStatistics Get AP mesh statistics
 
-Get AP mesh statistics<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+Get AP mesh statistics<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIGetMeshStatisticsRequest
+ @return APAPIGetMeshStatisticsRequest
 */
-func (a *ApAPIService) GetMeshStatistics(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetMeshStatisticsRequest {
-	return ApAPIGetMeshStatisticsRequest{
+func (a *APAPIService) GetMeshStatistics(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetMeshStatisticsRequest {
+	return APAPIGetMeshStatisticsRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -6001,7 +7377,7 @@ func (a *ApAPIService) GetMeshStatistics(ctx context.Context, omadacId string, s
 
 // Execute executes the request
 //  @return OperationResponseApMeshStatisticsOpenApiVO
-func (a *ApAPIService) GetMeshStatisticsExecute(r ApAPIGetMeshStatisticsRequest) (*OperationResponseApMeshStatisticsOpenApiVO, *http.Response, error) {
+func (a *APAPIService) GetMeshStatisticsExecute(r APAPIGetMeshStatisticsRequest) (*OperationResponseApMeshStatisticsOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -6009,7 +7385,7 @@ func (a *ApAPIService) GetMeshStatisticsExecute(r ApAPIGetMeshStatisticsRequest)
 		localVarReturnValue  *OperationResponseApMeshStatisticsOpenApiVO
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.GetMeshStatistics")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.GetMeshStatistics")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -6091,166 +7467,37 @@ func (a *ApAPIService) GetMeshStatisticsExecute(r ApAPIGetMeshStatisticsRequest)
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIGetMeshStatisticsForMspRequest struct {
+type APAPIGetMultiApPortListRequest struct {
 	ctx context.Context
-	ApiService ApAPI
-	mspId string
-	customerId string
-	siteId string
-	apMac string
-}
-
-func (r ApAPIGetMeshStatisticsForMspRequest) Execute() (*OperationResponseApMeshStatisticsOpenApiVO, *http.Response, error) {
-	return r.ApiService.GetMeshStatisticsForMspExecute(r)
-}
-
-/*
-GetMeshStatisticsForMsp Get AP mesh statistics for MSP view
-
-Get AP mesh statistics for MSP view<br/><br/>The interface requires one of the permissions: <br/>MSP Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param mspId MSP ID
- @param customerId Customer ID
- @param siteId Site ID
- @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIGetMeshStatisticsForMspRequest
-*/
-func (a *ApAPIService) GetMeshStatisticsForMsp(ctx context.Context, mspId string, customerId string, siteId string, apMac string) ApAPIGetMeshStatisticsForMspRequest {
-	return ApAPIGetMeshStatisticsForMspRequest{
-		ApiService: a,
-		ctx: ctx,
-		mspId: mspId,
-		customerId: customerId,
-		siteId: siteId,
-		apMac: apMac,
-	}
-}
-
-// Execute executes the request
-//  @return OperationResponseApMeshStatisticsOpenApiVO
-func (a *ApAPIService) GetMeshStatisticsForMspExecute(r ApAPIGetMeshStatisticsForMspRequest) (*OperationResponseApMeshStatisticsOpenApiVO, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OperationResponseApMeshStatisticsOpenApiVO
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.GetMeshStatisticsForMsp")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/aps/{apMac}/mesh/statistics"
-	localVarPath = strings.Replace(localVarPath, "{"+"mspId"+"}", url.PathEscape(parameterValueToString(r.mspId, "mspId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"customerId"+"}", url.PathEscape(parameterValueToString(r.customerId, "customerId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"apMac"+"}", url.PathEscape(parameterValueToString(r.apMac, "apMac")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type ApAPIGetMultiApPortListRequest struct {
-	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	multiApPortCapOpenApiVO *MultiApPortCapOpenApiVO
 }
 
-func (r ApAPIGetMultiApPortListRequest) MultiApPortCapOpenApiVO(multiApPortCapOpenApiVO MultiApPortCapOpenApiVO) ApAPIGetMultiApPortListRequest {
+func (r APAPIGetMultiApPortListRequest) MultiApPortCapOpenApiVO(multiApPortCapOpenApiVO MultiApPortCapOpenApiVO) APAPIGetMultiApPortListRequest {
 	r.multiApPortCapOpenApiVO = &multiApPortCapOpenApiVO
 	return r
 }
 
-func (r ApAPIGetMultiApPortListRequest) Execute() (*OperationResponseListAPLANPortList, *http.Response, error) {
+func (r APAPIGetMultiApPortListRequest) Execute() (*OperationResponseListApPortListOpenApiVO, *http.Response, error) {
 	return r.ApiService.GetMultiApPortListExecute(r)
 }
 
 /*
-GetMultiApPortList Get multiple APs port capability
+GetMultiApPortList Get multiple APs port list
 
-Get port capability information for multiple APs. This interface has been deprecated.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39050  -  This device does not exist.<br/>-39749  -  To modify AP port configurations in batches, select APs of the same model.
+Get multiple APs Port List.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39050  -  This device does not exist.<br/>-39749  -  To modify AP port configurations in batches, select APs of the same model.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @return ApAPIGetMultiApPortListRequest
+ @return APAPIGetMultiApPortListRequest
 
 Deprecated
 */
-func (a *ApAPIService) GetMultiApPortList(ctx context.Context, omadacId string, siteId string) ApAPIGetMultiApPortListRequest {
-	return ApAPIGetMultiApPortListRequest{
+func (a *APAPIService) GetMultiApPortList(ctx context.Context, omadacId string, siteId string) APAPIGetMultiApPortListRequest {
+	return APAPIGetMultiApPortListRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -6259,17 +7506,17 @@ func (a *ApAPIService) GetMultiApPortList(ctx context.Context, omadacId string, 
 }
 
 // Execute executes the request
-//  @return OperationResponseListAPLANPortList
+//  @return OperationResponseListApPortListOpenApiVO
 // Deprecated
-func (a *ApAPIService) GetMultiApPortListExecute(r ApAPIGetMultiApPortListRequest) (*OperationResponseListAPLANPortList, *http.Response, error) {
+func (a *APAPIService) GetMultiApPortListExecute(r APAPIGetMultiApPortListRequest) (*OperationResponseListApPortListOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponseListAPLANPortList
+		localVarReturnValue  *OperationResponseListApPortListOpenApiVO
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.GetMultiApPortList")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.GetMultiApPortList")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -6355,31 +7602,31 @@ func (a *ApAPIService) GetMultiApPortListExecute(r ApAPIGetMultiApPortListReques
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIGetOverviewDetailRequest struct {
+type APAPIGetOverviewDetailRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
 }
 
-func (r ApAPIGetOverviewDetailRequest) Execute() (*OperationResponseApOverviewInfo, *http.Response, error) {
+func (r APAPIGetOverviewDetailRequest) Execute() (*OperationResponseApOverviewInfo, *http.Response, error) {
 	return r.ApiService.GetOverviewDetailExecute(r)
 }
 
 /*
 GetOverviewDetail Get AP info
 
-Get AP info<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+Get AP info<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIGetOverviewDetailRequest
+ @return APAPIGetOverviewDetailRequest
 */
-func (a *ApAPIService) GetOverviewDetail(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetOverviewDetailRequest {
-	return ApAPIGetOverviewDetailRequest{
+func (a *APAPIService) GetOverviewDetail(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetOverviewDetailRequest {
+	return APAPIGetOverviewDetailRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -6390,7 +7637,7 @@ func (a *ApAPIService) GetOverviewDetail(ctx context.Context, omadacId string, s
 
 // Execute executes the request
 //  @return OperationResponseApOverviewInfo
-func (a *ApAPIService) GetOverviewDetailExecute(r ApAPIGetOverviewDetailRequest) (*OperationResponseApOverviewInfo, *http.Response, error) {
+func (a *APAPIService) GetOverviewDetailExecute(r APAPIGetOverviewDetailRequest) (*OperationResponseApOverviewInfo, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -6398,7 +7645,7 @@ func (a *ApAPIService) GetOverviewDetailExecute(r ApAPIGetOverviewDetailRequest)
 		localVarReturnValue  *OperationResponseApOverviewInfo
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.GetOverviewDetail")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.GetOverviewDetail")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -6480,31 +7727,156 @@ func (a *ApAPIService) GetOverviewDetailExecute(r ApAPIGetOverviewDetailRequest)
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIGetParingWindowResultRequest struct {
+type APAPIGetP2pInfoRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
 }
 
-func (r ApAPIGetParingWindowResultRequest) Execute() (*OperationResponseAPBridgeParingWindowResult, *http.Response, error) {
-	return r.ApiService.GetParingWindowResultExecute(r)
+func (r APAPIGetP2pInfoRequest) Execute() (*OperationResponseApP2pInfo, *http.Response, error) {
+	return r.ApiService.GetP2pInfoExecute(r)
 }
 
 /*
-GetParingWindowResult Get Paring Window Result
+GetP2pInfo Get P2P bridge group info
 
-Get Paring Window Result<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+Get P2P bridge group info<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIGetParingWindowResultRequest
+ @return APAPIGetP2pInfoRequest
 */
-func (a *ApAPIService) GetParingWindowResult(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetParingWindowResultRequest {
-	return ApAPIGetParingWindowResultRequest{
+func (a *APAPIService) GetP2pInfo(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetP2pInfoRequest {
+	return APAPIGetP2pInfoRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		apMac: apMac,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseApP2pInfo
+func (a *APAPIService) GetP2pInfoExecute(r APAPIGetP2pInfoRequest) (*OperationResponseApP2pInfo, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseApP2pInfo
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.GetP2pInfo")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/p2p-info"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"apMac"+"}", url.PathEscape(parameterValueToString(r.apMac, "apMac")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type APAPIGetPairingWindowResultRequest struct {
+	ctx context.Context
+	ApiService APAPI
+	omadacId string
+	siteId string
+	apMac string
+}
+
+func (r APAPIGetPairingWindowResultRequest) Execute() (*OperationResponseAPBridgeParingWindowResult, *http.Response, error) {
+	return r.ApiService.GetPairingWindowResultExecute(r)
+}
+
+/*
+GetPairingWindowResult Get Pairing Window result
+
+Get Pairing Window Result<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
+ @return APAPIGetPairingWindowResultRequest
+*/
+func (a *APAPIService) GetPairingWindowResult(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetPairingWindowResultRequest {
+	return APAPIGetPairingWindowResultRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -6515,7 +7887,7 @@ func (a *ApAPIService) GetParingWindowResult(ctx context.Context, omadacId strin
 
 // Execute executes the request
 //  @return OperationResponseAPBridgeParingWindowResult
-func (a *ApAPIService) GetParingWindowResultExecute(r ApAPIGetParingWindowResultRequest) (*OperationResponseAPBridgeParingWindowResult, *http.Response, error) {
+func (a *APAPIService) GetPairingWindowResultExecute(r APAPIGetPairingWindowResultRequest) (*OperationResponseAPBridgeParingWindowResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -6523,7 +7895,135 @@ func (a *ApAPIService) GetParingWindowResultExecute(r ApAPIGetParingWindowResult
 		localVarReturnValue  *OperationResponseAPBridgeParingWindowResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.GetParingWindowResult")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.GetPairingWindowResult")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/pairing-window-result"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"apMac"+"}", url.PathEscape(parameterValueToString(r.apMac, "apMac")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type APAPIGetParingWindowResultRequest struct {
+	ctx context.Context
+	ApiService APAPI
+	omadacId string
+	siteId string
+	apMac string
+}
+
+func (r APAPIGetParingWindowResultRequest) Execute() (*OperationResponseAPBridgeParingWindowResult, *http.Response, error) {
+	return r.ApiService.GetParingWindowResultExecute(r)
+}
+
+/*
+GetParingWindowResult Get Paring Window Result
+
+Get Paring Window Result<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
+ @return APAPIGetParingWindowResultRequest
+
+Deprecated
+*/
+func (a *APAPIService) GetParingWindowResult(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetParingWindowResultRequest {
+	return APAPIGetParingWindowResultRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		apMac: apMac,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseAPBridgeParingWindowResult
+// Deprecated
+func (a *APAPIService) GetParingWindowResultExecute(r APAPIGetParingWindowResultRequest) (*OperationResponseAPBridgeParingWindowResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseAPBridgeParingWindowResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.GetParingWindowResult")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -6605,31 +8105,31 @@ func (a *ApAPIService) GetParingWindowResultExecute(r ApAPIGetParingWindowResult
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIGetPowerSavingConfigRequest struct {
+type APAPIGetPowerSavingConfigRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
 }
 
-func (r ApAPIGetPowerSavingConfigRequest) Execute() (*OperationResponseApPowerSavingConfigOpenApiVO, *http.Response, error) {
+func (r APAPIGetPowerSavingConfigRequest) Execute() (*OperationResponseApPowerSavingConfigOpenApiVO, *http.Response, error) {
 	return r.ApiService.GetPowerSavingConfigExecute(r)
 }
 
 /*
 GetPowerSavingConfig Get AP power saving config
 
-Get AP power saving config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+Get AP power saving config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIGetPowerSavingConfigRequest
+ @return APAPIGetPowerSavingConfigRequest
 */
-func (a *ApAPIService) GetPowerSavingConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetPowerSavingConfigRequest {
-	return ApAPIGetPowerSavingConfigRequest{
+func (a *APAPIService) GetPowerSavingConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetPowerSavingConfigRequest {
+	return APAPIGetPowerSavingConfigRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -6640,7 +8140,7 @@ func (a *ApAPIService) GetPowerSavingConfig(ctx context.Context, omadacId string
 
 // Execute executes the request
 //  @return OperationResponseApPowerSavingConfigOpenApiVO
-func (a *ApAPIService) GetPowerSavingConfigExecute(r ApAPIGetPowerSavingConfigRequest) (*OperationResponseApPowerSavingConfigOpenApiVO, *http.Response, error) {
+func (a *APAPIService) GetPowerSavingConfigExecute(r APAPIGetPowerSavingConfigRequest) (*OperationResponseApPowerSavingConfigOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -6648,7 +8148,7 @@ func (a *ApAPIService) GetPowerSavingConfigExecute(r ApAPIGetPowerSavingConfigRe
 		localVarReturnValue  *OperationResponseApPowerSavingConfigOpenApiVO
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.GetPowerSavingConfig")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.GetPowerSavingConfig")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -6730,159 +8230,33 @@ func (a *ApAPIService) GetPowerSavingConfigExecute(r ApAPIGetPowerSavingConfigRe
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIGetRFScanResultRequest struct {
+type APAPIGetRFScanResultV2Request struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
 }
 
-func (r ApAPIGetRFScanResultRequest) Execute() (*OperationResponseApRFScanInfo, *http.Response, error) {
-	return r.ApiService.GetRFScanResultExecute(r)
-}
-
-/*
-GetRFScanResult Get rf scan result
-
-Get rf scan result. This interface has been deprecated. Please use the following interface instead: Get rf scan result v2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34808  -  This AP is not connected.
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param omadacId Omada ID
- @param siteId Site ID
- @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIGetRFScanResultRequest
-
-Deprecated
-*/
-func (a *ApAPIService) GetRFScanResult(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetRFScanResultRequest {
-	return ApAPIGetRFScanResultRequest{
-		ApiService: a,
-		ctx: ctx,
-		omadacId: omadacId,
-		siteId: siteId,
-		apMac: apMac,
-	}
-}
-
-// Execute executes the request
-//  @return OperationResponseApRFScanInfo
-// Deprecated
-func (a *ApAPIService) GetRFScanResultExecute(r ApAPIGetRFScanResultRequest) (*OperationResponseApRFScanInfo, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OperationResponseApRFScanInfo
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.GetRFScanResult")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/rf-scan-result"
-	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"apMac"+"}", url.PathEscape(parameterValueToString(r.apMac, "apMac")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type ApAPIGetRFScanResultV2Request struct {
-	ctx context.Context
-	ApiService ApAPI
-	omadacId string
-	siteId string
-	apMac string
-}
-
-func (r ApAPIGetRFScanResultV2Request) Execute() (*OperationResponseApRFScanResult, *http.Response, error) {
+func (r APAPIGetRFScanResultV2Request) Execute() (*OperationResponseApRFScanResult, *http.Response, error) {
 	return r.ApiService.GetRFScanResultV2Execute(r)
 }
 
 /*
-GetRFScanResultV2 Get rf scan result v2
+GetRFScanResultV2 Get channel scanning result v2
 
-Get rf scan result v2<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34808  -  This AP is not connected.
+Get channel scanning result v2<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34808  -  This AP is not connected.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIGetRFScanResultV2Request
+ @return APAPIGetRFScanResultV2Request
+
+Deprecated
 */
-func (a *ApAPIService) GetRFScanResultV2(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetRFScanResultV2Request {
-	return ApAPIGetRFScanResultV2Request{
+func (a *APAPIService) GetRFScanResultV2(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetRFScanResultV2Request {
+	return APAPIGetRFScanResultV2Request{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -6893,7 +8267,8 @@ func (a *ApAPIService) GetRFScanResultV2(ctx context.Context, omadacId string, s
 
 // Execute executes the request
 //  @return OperationResponseApRFScanResult
-func (a *ApAPIService) GetRFScanResultV2Execute(r ApAPIGetRFScanResultV2Request) (*OperationResponseApRFScanResult, *http.Response, error) {
+// Deprecated
+func (a *APAPIService) GetRFScanResultV2Execute(r APAPIGetRFScanResultV2Request) (*OperationResponseApRFScanResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -6901,7 +8276,7 @@ func (a *ApAPIService) GetRFScanResultV2Execute(r ApAPIGetRFScanResultV2Request)
 		localVarReturnValue  *OperationResponseApRFScanResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.GetRFScanResultV2")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.GetRFScanResultV2")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -6983,31 +8358,167 @@ func (a *ApAPIService) GetRFScanResultV2Execute(r ApAPIGetRFScanResultV2Request)
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIGetRadiosConfigRequest struct {
+type APAPIGetRFScanResultV2ByVersionHeaderRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
+	omadacId string
+	siteId string
+	apMac string
+	apiVersion *string
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r APAPIGetRFScanResultV2ByVersionHeaderRequest) ApiVersion(apiVersion string) APAPIGetRFScanResultV2ByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r APAPIGetRFScanResultV2ByVersionHeaderRequest) Execute() (*OperationResponseApRFScanResult, *http.Response, error) {
+	return r.ApiService.GetRFScanResultV2ByVersionHeaderExecute(r)
+}
+
+/*
+GetRFScanResultV2ByVersionHeader Get channel scanning result V2
+
+Get channel scanning result. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34808  -  This AP is not connected.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
+ @return APAPIGetRFScanResultV2ByVersionHeaderRequest
+*/
+func (a *APAPIService) GetRFScanResultV2ByVersionHeader(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetRFScanResultV2ByVersionHeaderRequest {
+	return APAPIGetRFScanResultV2ByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		apMac: apMac,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseApRFScanResult
+func (a *APAPIService) GetRFScanResultV2ByVersionHeaderExecute(r APAPIGetRFScanResultV2ByVersionHeaderRequest) (*OperationResponseApRFScanResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseApRFScanResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.GetRFScanResultV2ByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/rf-scan-result"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"apMac"+"}", url.PathEscape(parameterValueToString(r.apMac, "apMac")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type APAPIGetRadiosConfigRequest struct {
+	ctx context.Context
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
 }
 
-func (r ApAPIGetRadiosConfigRequest) Execute() (*OperationResponseApRadiosConfig, *http.Response, error) {
+func (r APAPIGetRadiosConfigRequest) Execute() (*OperationResponseApRadiosConfig, *http.Response, error) {
 	return r.ApiService.GetRadiosConfigExecute(r)
 }
 
 /*
 GetRadiosConfig Get AP radio config
 
-Get AP radio config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+Get AP radio config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIGetRadiosConfigRequest
+ @return APAPIGetRadiosConfigRequest
 */
-func (a *ApAPIService) GetRadiosConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetRadiosConfigRequest {
-	return ApAPIGetRadiosConfigRequest{
+func (a *APAPIService) GetRadiosConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetRadiosConfigRequest {
+	return APAPIGetRadiosConfigRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -7018,7 +8529,7 @@ func (a *ApAPIService) GetRadiosConfig(ctx context.Context, omadacId string, sit
 
 // Execute executes the request
 //  @return OperationResponseApRadiosConfig
-func (a *ApAPIService) GetRadiosConfigExecute(r ApAPIGetRadiosConfigRequest) (*OperationResponseApRadiosConfig, *http.Response, error) {
+func (a *APAPIService) GetRadiosConfigExecute(r APAPIGetRadiosConfigRequest) (*OperationResponseApRadiosConfig, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -7026,7 +8537,7 @@ func (a *ApAPIService) GetRadiosConfigExecute(r ApAPIGetRadiosConfigRequest) (*O
 		localVarReturnValue  *OperationResponseApRadiosConfig
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.GetRadiosConfig")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.GetRadiosConfig")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -7108,31 +8619,31 @@ func (a *ApAPIService) GetRadiosConfigExecute(r ApAPIGetRadiosConfigRequest) (*O
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIGetRadiosDetailRequest struct {
+type APAPIGetRadiosDetailRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
 }
 
-func (r ApAPIGetRadiosDetailRequest) Execute() (*OperationResponseApRadiosDetail, *http.Response, error) {
+func (r APAPIGetRadiosDetailRequest) Execute() (*OperationResponseApRadiosDetail, *http.Response, error) {
 	return r.ApiService.GetRadiosDetailExecute(r)
 }
 
 /*
 GetRadiosDetail Get AP radio detail
 
-Get AP radio detail<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+Get AP radio detail<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIGetRadiosDetailRequest
+ @return APAPIGetRadiosDetailRequest
 */
-func (a *ApAPIService) GetRadiosDetail(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetRadiosDetailRequest {
-	return ApAPIGetRadiosDetailRequest{
+func (a *APAPIService) GetRadiosDetail(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetRadiosDetailRequest {
+	return APAPIGetRadiosDetailRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -7143,7 +8654,7 @@ func (a *ApAPIService) GetRadiosDetail(ctx context.Context, omadacId string, sit
 
 // Execute executes the request
 //  @return OperationResponseApRadiosDetail
-func (a *ApAPIService) GetRadiosDetailExecute(r ApAPIGetRadiosDetailRequest) (*OperationResponseApRadiosDetail, *http.Response, error) {
+func (a *APAPIService) GetRadiosDetailExecute(r APAPIGetRadiosDetailRequest) (*OperationResponseApRadiosDetail, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -7151,7 +8662,7 @@ func (a *ApAPIService) GetRadiosDetailExecute(r ApAPIGetRadiosDetailRequest) (*O
 		localVarReturnValue  *OperationResponseApRadiosDetail
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.GetRadiosDetail")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.GetRadiosDetail")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -7233,31 +8744,31 @@ func (a *ApAPIService) GetRadiosDetailExecute(r ApAPIGetRadiosDetailRequest) (*O
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIGetSpeedTestResultsRequest struct {
+type APAPIGetSpeedTestResultsRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
 }
 
-func (r ApAPIGetSpeedTestResultsRequest) Execute() (*OperationResponseApSpeedTestResultsOpenApiVO, *http.Response, error) {
+func (r APAPIGetSpeedTestResultsRequest) Execute() (*OperationResponseApSpeedTestResultsOpenApiVO, *http.Response, error) {
 	return r.ApiService.GetSpeedTestResultsExecute(r)
 }
 
 /*
 GetSpeedTestResults Get speed test result
 
-Get the test results of the speed from device [apMac].(Only for P2P device)<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39360  -  The current AP’s firmware does not support the link speed test. Please update its firmware and try again.
+Get the test results of the speed from device [apMac].(Only for P2P device)<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39360  -  The current AP’s firmware does not support the link speed test. Please update its firmware and try again.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIGetSpeedTestResultsRequest
+ @return APAPIGetSpeedTestResultsRequest
 */
-func (a *ApAPIService) GetSpeedTestResults(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetSpeedTestResultsRequest {
-	return ApAPIGetSpeedTestResultsRequest{
+func (a *APAPIService) GetSpeedTestResults(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetSpeedTestResultsRequest {
+	return APAPIGetSpeedTestResultsRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -7268,7 +8779,7 @@ func (a *ApAPIService) GetSpeedTestResults(ctx context.Context, omadacId string,
 
 // Execute executes the request
 //  @return OperationResponseApSpeedTestResultsOpenApiVO
-func (a *ApAPIService) GetSpeedTestResultsExecute(r ApAPIGetSpeedTestResultsRequest) (*OperationResponseApSpeedTestResultsOpenApiVO, *http.Response, error) {
+func (a *APAPIService) GetSpeedTestResultsExecute(r APAPIGetSpeedTestResultsRequest) (*OperationResponseApSpeedTestResultsOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -7276,7 +8787,7 @@ func (a *ApAPIService) GetSpeedTestResultsExecute(r ApAPIGetSpeedTestResultsRequ
 		localVarReturnValue  *OperationResponseApSpeedTestResultsOpenApiVO
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.GetSpeedTestResults")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.GetSpeedTestResults")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -7358,31 +8869,167 @@ func (a *ApAPIService) GetSpeedTestResultsExecute(r ApAPIGetSpeedTestResultsRequ
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIGetUplinkWiredDetailRequest struct {
+type APAPIGetSsidOverrideV2ByVersionHeaderRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
+	omadacId string
+	siteId string
+	apMac string
+	apiVersion *string
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r APAPIGetSsidOverrideV2ByVersionHeaderRequest) ApiVersion(apiVersion string) APAPIGetSsidOverrideV2ByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r APAPIGetSsidOverrideV2ByVersionHeaderRequest) Execute() (*OperationResponseApSsidWlansOpenApiV2VO, *http.Response, error) {
+	return r.ApiService.GetSsidOverrideV2ByVersionHeaderExecute(r)
+}
+
+/*
+GetSsidOverrideV2ByVersionHeader Get AP wlans override config V2
+
+Get AP WLANs override config. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
+ @return APAPIGetSsidOverrideV2ByVersionHeaderRequest
+*/
+func (a *APAPIService) GetSsidOverrideV2ByVersionHeader(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetSsidOverrideV2ByVersionHeaderRequest {
+	return APAPIGetSsidOverrideV2ByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		apMac: apMac,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseApSsidWlansOpenApiV2VO
+func (a *APAPIService) GetSsidOverrideV2ByVersionHeaderExecute(r APAPIGetSsidOverrideV2ByVersionHeaderRequest) (*OperationResponseApSsidWlansOpenApiV2VO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseApSsidWlansOpenApiV2VO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.GetSsidOverrideV2ByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/override"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"apMac"+"}", url.PathEscape(parameterValueToString(r.apMac, "apMac")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type APAPIGetUplinkWiredDetailRequest struct {
+	ctx context.Context
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
 }
 
-func (r ApAPIGetUplinkWiredDetailRequest) Execute() (*OperationResponseApWiredUplink, *http.Response, error) {
+func (r APAPIGetUplinkWiredDetailRequest) Execute() (*OperationResponseApWiredUplink, *http.Response, error) {
 	return r.ApiService.GetUplinkWiredDetailExecute(r)
 }
 
 /*
 GetUplinkWiredDetail Get AP uplink(wired) detail
 
-Get AP uplink(wired) detail<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+Get AP uplink(wired) detail<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIGetUplinkWiredDetailRequest
+ @return APAPIGetUplinkWiredDetailRequest
 */
-func (a *ApAPIService) GetUplinkWiredDetail(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetUplinkWiredDetailRequest {
-	return ApAPIGetUplinkWiredDetailRequest{
+func (a *APAPIService) GetUplinkWiredDetail(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetUplinkWiredDetailRequest {
+	return APAPIGetUplinkWiredDetailRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -7393,7 +9040,7 @@ func (a *ApAPIService) GetUplinkWiredDetail(ctx context.Context, omadacId string
 
 // Execute executes the request
 //  @return OperationResponseApWiredUplink
-func (a *ApAPIService) GetUplinkWiredDetailExecute(r ApAPIGetUplinkWiredDetailRequest) (*OperationResponseApWiredUplink, *http.Response, error) {
+func (a *APAPIService) GetUplinkWiredDetailExecute(r APAPIGetUplinkWiredDetailRequest) (*OperationResponseApWiredUplink, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -7401,7 +9048,7 @@ func (a *ApAPIService) GetUplinkWiredDetailExecute(r ApAPIGetUplinkWiredDetailRe
 		localVarReturnValue  *OperationResponseApWiredUplink
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.GetUplinkWiredDetail")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.GetUplinkWiredDetail")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -7483,31 +9130,33 @@ func (a *ApAPIService) GetUplinkWiredDetailExecute(r ApAPIGetUplinkWiredDetailRe
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIGetWlansConfigV2Request struct {
+type APAPIGetWlansConfigV2Request struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
 }
 
-func (r ApAPIGetWlansConfigV2Request) Execute() (*OperationResponseApSsidWlansOpenApiV2VO, *http.Response, error) {
+func (r APAPIGetWlansConfigV2Request) Execute() (*OperationResponseApSsidWlansOpenApiV2VO, *http.Response, error) {
 	return r.ApiService.GetWlansConfigV2Execute(r)
 }
 
 /*
 GetWlansConfigV2 Get AP WLANs override config V2
 
-Get AP WLANs override config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+Get AP WLANs override config.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIGetWlansConfigV2Request
+ @return APAPIGetWlansConfigV2Request
+
+Deprecated
 */
-func (a *ApAPIService) GetWlansConfigV2(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIGetWlansConfigV2Request {
-	return ApAPIGetWlansConfigV2Request{
+func (a *APAPIService) GetWlansConfigV2(ctx context.Context, omadacId string, siteId string, apMac string) APAPIGetWlansConfigV2Request {
+	return APAPIGetWlansConfigV2Request{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -7518,7 +9167,8 @@ func (a *ApAPIService) GetWlansConfigV2(ctx context.Context, omadacId string, si
 
 // Execute executes the request
 //  @return OperationResponseApSsidWlansOpenApiV2VO
-func (a *ApAPIService) GetWlansConfigV2Execute(r ApAPIGetWlansConfigV2Request) (*OperationResponseApSsidWlansOpenApiV2VO, *http.Response, error) {
+// Deprecated
+func (a *APAPIService) GetWlansConfigV2Execute(r APAPIGetWlansConfigV2Request) (*OperationResponseApSsidWlansOpenApiV2VO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -7526,7 +9176,7 @@ func (a *ApAPIService) GetWlansConfigV2Execute(r ApAPIGetWlansConfigV2Request) (
 		localVarReturnValue  *OperationResponseApSsidWlansOpenApiV2VO
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.GetWlansConfigV2")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.GetWlansConfigV2")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -7608,37 +9258,37 @@ func (a *ApAPIService) GetWlansConfigV2Execute(r ApAPIGetWlansConfigV2Request) (
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIModifyAfcConfigRequest struct {
+type APAPIModifyAfcConfigRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
 	updateAfcConfigOpenApiVO *UpdateAfcConfigOpenApiVO
 }
 
-func (r ApAPIModifyAfcConfigRequest) UpdateAfcConfigOpenApiVO(updateAfcConfigOpenApiVO UpdateAfcConfigOpenApiVO) ApAPIModifyAfcConfigRequest {
+func (r APAPIModifyAfcConfigRequest) UpdateAfcConfigOpenApiVO(updateAfcConfigOpenApiVO UpdateAfcConfigOpenApiVO) APAPIModifyAfcConfigRequest {
 	r.updateAfcConfigOpenApiVO = &updateAfcConfigOpenApiVO
 	return r
 }
 
-func (r ApAPIModifyAfcConfigRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+func (r APAPIModifyAfcConfigRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
 	return r.ApiService.ModifyAfcConfigExecute(r)
 }
 
 /*
 ModifyAfcConfig Modify AP AFC config
 
-Modify AP AFC config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+Modify AP AFC config.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIModifyAfcConfigRequest
+ @return APAPIModifyAfcConfigRequest
 */
-func (a *ApAPIService) ModifyAfcConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIModifyAfcConfigRequest {
-	return ApAPIModifyAfcConfigRequest{
+func (a *APAPIService) ModifyAfcConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIModifyAfcConfigRequest {
+	return APAPIModifyAfcConfigRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -7649,7 +9299,7 @@ func (a *ApAPIService) ModifyAfcConfig(ctx context.Context, omadacId string, sit
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
-func (a *ApAPIService) ModifyAfcConfigExecute(r ApAPIModifyAfcConfigRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+func (a *APAPIService) ModifyAfcConfigExecute(r APAPIModifyAfcConfigRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
 		localVarPostBody     interface{}
@@ -7657,7 +9307,7 @@ func (a *ApAPIService) ModifyAfcConfigExecute(r ApAPIModifyAfcConfigRequest) (*O
 		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.ModifyAfcConfig")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.ModifyAfcConfig")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -7744,37 +9394,37 @@ func (a *ApAPIService) ModifyAfcConfigExecute(r ApAPIModifyAfcConfigRequest) (*O
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIModifyAntSwitchConfigRequest struct {
+type APAPIModifyAntSwitchConfigRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
 	updateApAntSwitchConfig *UpdateApAntSwitchConfig
 }
 
-func (r ApAPIModifyAntSwitchConfigRequest) UpdateApAntSwitchConfig(updateApAntSwitchConfig UpdateApAntSwitchConfig) ApAPIModifyAntSwitchConfigRequest {
+func (r APAPIModifyAntSwitchConfigRequest) UpdateApAntSwitchConfig(updateApAntSwitchConfig UpdateApAntSwitchConfig) APAPIModifyAntSwitchConfigRequest {
 	r.updateApAntSwitchConfig = &updateApAntSwitchConfig
 	return r
 }
 
-func (r ApAPIModifyAntSwitchConfigRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+func (r APAPIModifyAntSwitchConfigRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
 	return r.ApiService.ModifyAntSwitchConfigExecute(r)
 }
 
 /*
 ModifyAntSwitchConfig Modify AP antSwitch setting
 
-Modify AP antSwitch setting<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
+Modify AP antSwitch setting<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIModifyAntSwitchConfigRequest
+ @return APAPIModifyAntSwitchConfigRequest
 */
-func (a *ApAPIService) ModifyAntSwitchConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIModifyAntSwitchConfigRequest {
-	return ApAPIModifyAntSwitchConfigRequest{
+func (a *APAPIService) ModifyAntSwitchConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIModifyAntSwitchConfigRequest {
+	return APAPIModifyAntSwitchConfigRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -7785,7 +9435,7 @@ func (a *ApAPIService) ModifyAntSwitchConfig(ctx context.Context, omadacId strin
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
-func (a *ApAPIService) ModifyAntSwitchConfigExecute(r ApAPIModifyAntSwitchConfigRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+func (a *APAPIService) ModifyAntSwitchConfigExecute(r APAPIModifyAntSwitchConfigRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
 		localVarPostBody     interface{}
@@ -7793,7 +9443,7 @@ func (a *ApAPIService) ModifyAntSwitchConfigExecute(r ApAPIModifyAntSwitchConfig
 		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.ModifyAntSwitchConfig")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.ModifyAntSwitchConfig")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -7880,37 +9530,37 @@ func (a *ApAPIService) ModifyAntSwitchConfigExecute(r ApAPIModifyAntSwitchConfig
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIModifyAntennaGainConfigRequest struct {
+type APAPIModifyAntennaGainConfigRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
 	updateApAnteGainConfig *UpdateApAnteGainConfig
 }
 
-func (r ApAPIModifyAntennaGainConfigRequest) UpdateApAnteGainConfig(updateApAnteGainConfig UpdateApAnteGainConfig) ApAPIModifyAntennaGainConfigRequest {
+func (r APAPIModifyAntennaGainConfigRequest) UpdateApAnteGainConfig(updateApAnteGainConfig UpdateApAnteGainConfig) APAPIModifyAntennaGainConfigRequest {
 	r.updateApAnteGainConfig = &updateApAnteGainConfig
 	return r
 }
 
-func (r ApAPIModifyAntennaGainConfigRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+func (r APAPIModifyAntennaGainConfigRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
 	return r.ApiService.ModifyAntennaGainConfigExecute(r)
 }
 
 /*
 ModifyAntennaGainConfig Modify AP antenna gain config
 
-Modify AP antenna gain config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39303  -  AP does not exist.<br/>-44205  -  The device does not support this feature.
+Modify AP antenna gain config.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39303  -  AP does not exist.<br/>-44205  -  The device does not support this feature.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIModifyAntennaGainConfigRequest
+ @return APAPIModifyAntennaGainConfigRequest
 */
-func (a *ApAPIService) ModifyAntennaGainConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIModifyAntennaGainConfigRequest {
-	return ApAPIModifyAntennaGainConfigRequest{
+func (a *APAPIService) ModifyAntennaGainConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIModifyAntennaGainConfigRequest {
+	return APAPIModifyAntennaGainConfigRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -7921,7 +9571,7 @@ func (a *ApAPIService) ModifyAntennaGainConfig(ctx context.Context, omadacId str
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
-func (a *ApAPIService) ModifyAntennaGainConfigExecute(r ApAPIModifyAntennaGainConfigRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+func (a *APAPIService) ModifyAntennaGainConfigExecute(r APAPIModifyAntennaGainConfigRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPatch
 		localVarPostBody     interface{}
@@ -7929,7 +9579,7 @@ func (a *ApAPIService) ModifyAntennaGainConfigExecute(r ApAPIModifyAntennaGainCo
 		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.ModifyAntennaGainConfig")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.ModifyAntennaGainConfig")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -8016,37 +9666,37 @@ func (a *ApAPIService) ModifyAntennaGainConfigExecute(r ApAPIModifyAntennaGainCo
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIModifyApBridgeInfoRequest struct {
+type APAPIModifyApBridgeInfoRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
 	apBridgeConfig *ApBridgeConfig
 }
 
-func (r ApAPIModifyApBridgeInfoRequest) ApBridgeConfig(apBridgeConfig ApBridgeConfig) ApAPIModifyApBridgeInfoRequest {
+func (r APAPIModifyApBridgeInfoRequest) ApBridgeConfig(apBridgeConfig ApBridgeConfig) APAPIModifyApBridgeInfoRequest {
 	r.apBridgeConfig = &apBridgeConfig
 	return r
 }
 
-func (r ApAPIModifyApBridgeInfoRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+func (r APAPIModifyApBridgeInfoRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
 	return r.ApiService.ModifyApBridgeInfoExecute(r)
 }
 
 /*
 ModifyApBridgeInfo Modify P2P bridge config
 
-Modify P2P bridge config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+Modify P2P bridge config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIModifyApBridgeInfoRequest
+ @return APAPIModifyApBridgeInfoRequest
 */
-func (a *ApAPIService) ModifyApBridgeInfo(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIModifyApBridgeInfoRequest {
-	return ApAPIModifyApBridgeInfoRequest{
+func (a *APAPIService) ModifyApBridgeInfo(ctx context.Context, omadacId string, siteId string, apMac string) APAPIModifyApBridgeInfoRequest {
+	return APAPIModifyApBridgeInfoRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -8057,7 +9707,7 @@ func (a *ApAPIService) ModifyApBridgeInfo(ctx context.Context, omadacId string, 
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
-func (a *ApAPIService) ModifyApBridgeInfoExecute(r ApAPIModifyApBridgeInfoRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+func (a *APAPIService) ModifyApBridgeInfoExecute(r APAPIModifyApBridgeInfoRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPatch
 		localVarPostBody     interface{}
@@ -8065,7 +9715,7 @@ func (a *ApAPIService) ModifyApBridgeInfoExecute(r ApAPIModifyApBridgeInfoReques
 		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.ModifyApBridgeInfo")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.ModifyApBridgeInfo")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -8152,37 +9802,37 @@ func (a *ApAPIService) ModifyApBridgeInfoExecute(r ApAPIModifyApBridgeInfoReques
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIModifyApChannelConfigRequest struct {
+type APAPIModifyApChannelConfigRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
 	updateApChannelConfigOpenApiVO *UpdateApChannelConfigOpenApiVO
 }
 
-func (r ApAPIModifyApChannelConfigRequest) UpdateApChannelConfigOpenApiVO(updateApChannelConfigOpenApiVO UpdateApChannelConfigOpenApiVO) ApAPIModifyApChannelConfigRequest {
+func (r APAPIModifyApChannelConfigRequest) UpdateApChannelConfigOpenApiVO(updateApChannelConfigOpenApiVO UpdateApChannelConfigOpenApiVO) APAPIModifyApChannelConfigRequest {
 	r.updateApChannelConfigOpenApiVO = &updateApChannelConfigOpenApiVO
 	return r
 }
 
-func (r ApAPIModifyApChannelConfigRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+func (r APAPIModifyApChannelConfigRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
 	return r.ApiService.ModifyApChannelConfigExecute(r)
 }
 
 /*
 ModifyApChannelConfig Modify AP channel config
 
-Modify AP channel config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+Modify AP channel config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIModifyApChannelConfigRequest
+ @return APAPIModifyApChannelConfigRequest
 */
-func (a *ApAPIService) ModifyApChannelConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIModifyApChannelConfigRequest {
-	return ApAPIModifyApChannelConfigRequest{
+func (a *APAPIService) ModifyApChannelConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIModifyApChannelConfigRequest {
+	return APAPIModifyApChannelConfigRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -8193,7 +9843,7 @@ func (a *ApAPIService) ModifyApChannelConfig(ctx context.Context, omadacId strin
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
-func (a *ApAPIService) ModifyApChannelConfigExecute(r ApAPIModifyApChannelConfigRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+func (a *APAPIService) ModifyApChannelConfigExecute(r APAPIModifyApChannelConfigRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
 		localVarPostBody     interface{}
@@ -8201,7 +9851,7 @@ func (a *ApAPIService) ModifyApChannelConfigExecute(r ApAPIModifyApChannelConfig
 		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.ModifyApChannelConfig")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.ModifyApChannelConfig")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -8288,37 +9938,37 @@ func (a *ApAPIService) ModifyApChannelConfigExecute(r ApAPIModifyApChannelConfig
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIModifyApLagConfigRequest struct {
+type APAPIModifyApLagConfigRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
 	updateApTrunkSettingOpenApiVO *UpdateApTrunkSettingOpenApiVO
 }
 
-func (r ApAPIModifyApLagConfigRequest) UpdateApTrunkSettingOpenApiVO(updateApTrunkSettingOpenApiVO UpdateApTrunkSettingOpenApiVO) ApAPIModifyApLagConfigRequest {
+func (r APAPIModifyApLagConfigRequest) UpdateApTrunkSettingOpenApiVO(updateApTrunkSettingOpenApiVO UpdateApTrunkSettingOpenApiVO) APAPIModifyApLagConfigRequest {
 	r.updateApTrunkSettingOpenApiVO = &updateApTrunkSettingOpenApiVO
 	return r
 }
 
-func (r ApAPIModifyApLagConfigRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+func (r APAPIModifyApLagConfigRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
 	return r.ApiService.ModifyApLagConfigExecute(r)
 }
 
 /*
-ModifyApLagConfig Modify AP lag config
+ModifyApLagConfig Modify AP LAG config
 
-Modify AP lag config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
+Modify AP lag config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIModifyApLagConfigRequest
+ @return APAPIModifyApLagConfigRequest
 */
-func (a *ApAPIService) ModifyApLagConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIModifyApLagConfigRequest {
-	return ApAPIModifyApLagConfigRequest{
+func (a *APAPIService) ModifyApLagConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIModifyApLagConfigRequest {
+	return APAPIModifyApLagConfigRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -8329,7 +9979,7 @@ func (a *ApAPIService) ModifyApLagConfig(ctx context.Context, omadacId string, s
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
-func (a *ApAPIService) ModifyApLagConfigExecute(r ApAPIModifyApLagConfigRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+func (a *APAPIService) ModifyApLagConfigExecute(r APAPIModifyApLagConfigRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
 		localVarPostBody     interface{}
@@ -8337,7 +9987,7 @@ func (a *ApAPIService) ModifyApLagConfigExecute(r ApAPIModifyApLagConfigRequest)
 		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.ModifyApLagConfig")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.ModifyApLagConfig")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -8424,37 +10074,37 @@ func (a *ApAPIService) ModifyApLagConfigExecute(r ApAPIModifyApLagConfigRequest)
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIModifyApLoadBalanceConfigRequest struct {
+type APAPIModifyApLoadBalanceConfigRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
 	updateApAdvancedLoadBalanceOpenApiVO *UpdateApAdvancedLoadBalanceOpenApiVO
 }
 
-func (r ApAPIModifyApLoadBalanceConfigRequest) UpdateApAdvancedLoadBalanceOpenApiVO(updateApAdvancedLoadBalanceOpenApiVO UpdateApAdvancedLoadBalanceOpenApiVO) ApAPIModifyApLoadBalanceConfigRequest {
+func (r APAPIModifyApLoadBalanceConfigRequest) UpdateApAdvancedLoadBalanceOpenApiVO(updateApAdvancedLoadBalanceOpenApiVO UpdateApAdvancedLoadBalanceOpenApiVO) APAPIModifyApLoadBalanceConfigRequest {
 	r.updateApAdvancedLoadBalanceOpenApiVO = &updateApAdvancedLoadBalanceOpenApiVO
 	return r
 }
 
-func (r ApAPIModifyApLoadBalanceConfigRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+func (r APAPIModifyApLoadBalanceConfigRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
 	return r.ApiService.ModifyApLoadBalanceConfigExecute(r)
 }
 
 /*
 ModifyApLoadBalanceConfig Modify AP load balance config
 
-Modify AP load balance config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
+Modify AP load balance config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIModifyApLoadBalanceConfigRequest
+ @return APAPIModifyApLoadBalanceConfigRequest
 */
-func (a *ApAPIService) ModifyApLoadBalanceConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIModifyApLoadBalanceConfigRequest {
-	return ApAPIModifyApLoadBalanceConfigRequest{
+func (a *APAPIService) ModifyApLoadBalanceConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIModifyApLoadBalanceConfigRequest {
+	return APAPIModifyApLoadBalanceConfigRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -8465,7 +10115,7 @@ func (a *ApAPIService) ModifyApLoadBalanceConfig(ctx context.Context, omadacId s
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
-func (a *ApAPIService) ModifyApLoadBalanceConfigExecute(r ApAPIModifyApLoadBalanceConfigRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+func (a *APAPIService) ModifyApLoadBalanceConfigExecute(r APAPIModifyApLoadBalanceConfigRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPatch
 		localVarPostBody     interface{}
@@ -8473,7 +10123,7 @@ func (a *ApAPIService) ModifyApLoadBalanceConfigExecute(r ApAPIModifyApLoadBalan
 		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.ModifyApLoadBalanceConfig")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.ModifyApLoadBalanceConfig")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -8560,37 +10210,37 @@ func (a *ApAPIService) ModifyApLoadBalanceConfigExecute(r ApAPIModifyApLoadBalan
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIModifyApManagementSsidConfigRequest struct {
+type APAPIModifyApManagementSsidConfigRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
 	apManagementSsidConfig *ApManagementSsidConfig
 }
 
-func (r ApAPIModifyApManagementSsidConfigRequest) ApManagementSsidConfig(apManagementSsidConfig ApManagementSsidConfig) ApAPIModifyApManagementSsidConfigRequest {
+func (r APAPIModifyApManagementSsidConfigRequest) ApManagementSsidConfig(apManagementSsidConfig ApManagementSsidConfig) APAPIModifyApManagementSsidConfigRequest {
 	r.apManagementSsidConfig = &apManagementSsidConfig
 	return r
 }
 
-func (r ApAPIModifyApManagementSsidConfigRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+func (r APAPIModifyApManagementSsidConfigRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
 	return r.ApiService.ModifyApManagementSsidConfigExecute(r)
 }
 
 /*
-ModifyApManagementSsidConfig Modify AP management ssid config
+ModifyApManagementSsidConfig Modify AP management SSID config
 
-Modify AP management ssid config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+Modify AP management SSID config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIModifyApManagementSsidConfigRequest
+ @return APAPIModifyApManagementSsidConfigRequest
 */
-func (a *ApAPIService) ModifyApManagementSsidConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIModifyApManagementSsidConfigRequest {
-	return ApAPIModifyApManagementSsidConfigRequest{
+func (a *APAPIService) ModifyApManagementSsidConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIModifyApManagementSsidConfigRequest {
+	return APAPIModifyApManagementSsidConfigRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -8601,7 +10251,7 @@ func (a *ApAPIService) ModifyApManagementSsidConfig(ctx context.Context, omadacI
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
-func (a *ApAPIService) ModifyApManagementSsidConfigExecute(r ApAPIModifyApManagementSsidConfigRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+func (a *APAPIService) ModifyApManagementSsidConfigExecute(r APAPIModifyApManagementSsidConfigRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
 		localVarPostBody     interface{}
@@ -8609,7 +10259,7 @@ func (a *ApAPIService) ModifyApManagementSsidConfigExecute(r ApAPIModifyApManage
 		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.ModifyApManagementSsidConfig")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.ModifyApManagementSsidConfig")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -8696,37 +10346,37 @@ func (a *ApAPIService) ModifyApManagementSsidConfigExecute(r ApAPIModifyApManage
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIModifyApOfdmaConfigRequest struct {
+type APAPIModifyApOfdmaConfigRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
 	updateApOfdmaConfigOpenApiVO *UpdateApOfdmaConfigOpenApiVO
 }
 
-func (r ApAPIModifyApOfdmaConfigRequest) UpdateApOfdmaConfigOpenApiVO(updateApOfdmaConfigOpenApiVO UpdateApOfdmaConfigOpenApiVO) ApAPIModifyApOfdmaConfigRequest {
+func (r APAPIModifyApOfdmaConfigRequest) UpdateApOfdmaConfigOpenApiVO(updateApOfdmaConfigOpenApiVO UpdateApOfdmaConfigOpenApiVO) APAPIModifyApOfdmaConfigRequest {
 	r.updateApOfdmaConfigOpenApiVO = &updateApOfdmaConfigOpenApiVO
 	return r
 }
 
-func (r ApAPIModifyApOfdmaConfigRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+func (r APAPIModifyApOfdmaConfigRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
 	return r.ApiService.ModifyApOfdmaConfigExecute(r)
 }
 
 /*
 ModifyApOfdmaConfig Modify AP OFDMA config
 
-Modify AP OFDMA config; If the device does not support this feature, it cannot be modified successfully.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+Modify AP OFDMA config; If the device does not support this feature, it cannot be modified successfully.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIModifyApOfdmaConfigRequest
+ @return APAPIModifyApOfdmaConfigRequest
 */
-func (a *ApAPIService) ModifyApOfdmaConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIModifyApOfdmaConfigRequest {
-	return ApAPIModifyApOfdmaConfigRequest{
+func (a *APAPIService) ModifyApOfdmaConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIModifyApOfdmaConfigRequest {
+	return APAPIModifyApOfdmaConfigRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -8737,7 +10387,7 @@ func (a *ApAPIService) ModifyApOfdmaConfig(ctx context.Context, omadacId string,
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
-func (a *ApAPIService) ModifyApOfdmaConfigExecute(r ApAPIModifyApOfdmaConfigRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+func (a *APAPIService) ModifyApOfdmaConfigExecute(r APAPIModifyApOfdmaConfigRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPatch
 		localVarPostBody     interface{}
@@ -8745,7 +10395,7 @@ func (a *ApAPIService) ModifyApOfdmaConfigExecute(r ApAPIModifyApOfdmaConfigRequ
 		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.ModifyApOfdmaConfig")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.ModifyApOfdmaConfig")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -8832,39 +10482,39 @@ func (a *ApAPIService) ModifyApOfdmaConfigExecute(r ApAPIModifyApOfdmaConfigRequ
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIModifyApPortRequest struct {
+type APAPIModifyApPortRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
 	port string
-	modifyAPLANPort *ModifyAPLANPort
+	updateApPortOpenApiVO *UpdateApPortOpenApiVO
 }
 
-func (r ApAPIModifyApPortRequest) ModifyAPLANPort(modifyAPLANPort ModifyAPLANPort) ApAPIModifyApPortRequest {
-	r.modifyAPLANPort = &modifyAPLANPort
+func (r APAPIModifyApPortRequest) UpdateApPortOpenApiVO(updateApPortOpenApiVO UpdateApPortOpenApiVO) APAPIModifyApPortRequest {
+	r.updateApPortOpenApiVO = &updateApPortOpenApiVO
 	return r
 }
 
-func (r ApAPIModifyApPortRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+func (r APAPIModifyApPortRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
 	return r.ApiService.ModifyApPortExecute(r)
 }
 
 /*
 ModifyApPort Modify AP port config
 
-Modify AP port config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.<br/>-39348  -  This AP port vlanId can not be same as the exist default LanNetwork profile.
+Modify AP port config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.<br/>-39348  -  This AP port vlanId can not be same as the exist default LanNetwork profile.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @param port ap port
- @return ApAPIModifyApPortRequest
+ @param port Port ID
+ @return APAPIModifyApPortRequest
 */
-func (a *ApAPIService) ModifyApPort(ctx context.Context, omadacId string, siteId string, apMac string, port string) ApAPIModifyApPortRequest {
-	return ApAPIModifyApPortRequest{
+func (a *APAPIService) ModifyApPort(ctx context.Context, omadacId string, siteId string, apMac string, port string) APAPIModifyApPortRequest {
+	return APAPIModifyApPortRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -8876,7 +10526,7 @@ func (a *ApAPIService) ModifyApPort(ctx context.Context, omadacId string, siteId
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
-func (a *ApAPIService) ModifyApPortExecute(r ApAPIModifyApPortRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+func (a *APAPIService) ModifyApPortExecute(r APAPIModifyApPortRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPatch
 		localVarPostBody     interface{}
@@ -8884,7 +10534,7 @@ func (a *ApAPIService) ModifyApPortExecute(r ApAPIModifyApPortRequest) (*Operati
 		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.ModifyApPort")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.ModifyApPort")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -8898,8 +10548,8 @@ func (a *ApAPIService) ModifyApPortExecute(r ApAPIModifyApPortRequest) (*Operati
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.modifyAPLANPort == nil {
-		return localVarReturnValue, nil, reportError("modifyAPLANPort is required and must be specified")
+	if r.updateApPortOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("updateApPortOpenApiVO is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -8920,7 +10570,7 @@ func (a *ApAPIService) ModifyApPortExecute(r ApAPIModifyApPortRequest) (*Operati
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.modifyAPLANPort
+	localVarPostBody = r.updateApPortOpenApiVO
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -8972,37 +10622,37 @@ func (a *ApAPIService) ModifyApPortExecute(r ApAPIModifyApPortRequest) (*Operati
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIModifyApQosConfigRequest struct {
+type APAPIModifyApQosConfigRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
 	modifyApAdvancedQosOpenApiVO *ModifyApAdvancedQosOpenApiVO
 }
 
-func (r ApAPIModifyApQosConfigRequest) ModifyApAdvancedQosOpenApiVO(modifyApAdvancedQosOpenApiVO ModifyApAdvancedQosOpenApiVO) ApAPIModifyApQosConfigRequest {
+func (r APAPIModifyApQosConfigRequest) ModifyApAdvancedQosOpenApiVO(modifyApAdvancedQosOpenApiVO ModifyApAdvancedQosOpenApiVO) APAPIModifyApQosConfigRequest {
 	r.modifyApAdvancedQosOpenApiVO = &modifyApAdvancedQosOpenApiVO
 	return r
 }
 
-func (r ApAPIModifyApQosConfigRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+func (r APAPIModifyApQosConfigRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
 	return r.ApiService.ModifyApQosConfigExecute(r)
 }
 
 /*
-ModifyApQosConfig Modify AP qos config
+ModifyApQosConfig Modify AP QoS config
 
-Modify AP qos config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
+Modify AP QoS config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIModifyApQosConfigRequest
+ @return APAPIModifyApQosConfigRequest
 */
-func (a *ApAPIService) ModifyApQosConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIModifyApQosConfigRequest {
-	return ApAPIModifyApQosConfigRequest{
+func (a *APAPIService) ModifyApQosConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIModifyApQosConfigRequest {
+	return APAPIModifyApQosConfigRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -9013,7 +10663,7 @@ func (a *ApAPIService) ModifyApQosConfig(ctx context.Context, omadacId string, s
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
-func (a *ApAPIService) ModifyApQosConfigExecute(r ApAPIModifyApQosConfigRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+func (a *APAPIService) ModifyApQosConfigExecute(r APAPIModifyApQosConfigRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPatch
 		localVarPostBody     interface{}
@@ -9021,7 +10671,7 @@ func (a *ApAPIService) ModifyApQosConfigExecute(r ApAPIModifyApQosConfigRequest)
 		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.ModifyApQosConfig")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.ModifyApQosConfig")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -9108,37 +10758,37 @@ func (a *ApAPIService) ModifyApQosConfigExecute(r ApAPIModifyApQosConfigRequest)
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIModifyApServicesConfigRequest struct {
+type APAPIModifyApServicesConfigRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
 	apServicesConfigOpenApiVO *ApServicesConfigOpenApiVO
 }
 
-func (r ApAPIModifyApServicesConfigRequest) ApServicesConfigOpenApiVO(apServicesConfigOpenApiVO ApServicesConfigOpenApiVO) ApAPIModifyApServicesConfigRequest {
+func (r APAPIModifyApServicesConfigRequest) ApServicesConfigOpenApiVO(apServicesConfigOpenApiVO ApServicesConfigOpenApiVO) APAPIModifyApServicesConfigRequest {
 	r.apServicesConfigOpenApiVO = &apServicesConfigOpenApiVO
 	return r
 }
 
-func (r ApAPIModifyApServicesConfigRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+func (r APAPIModifyApServicesConfigRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
 	return r.ApiService.ModifyApServicesConfigExecute(r)
 }
 
 /*
 ModifyApServicesConfig Modify AP service config
 
-Modify AP service config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.<br/>-44205  -  The device does not support this feature.<br/>-60004  -  The device is not activated.
+Modify AP service config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.<br/>-44205  -  The device does not support this feature.<br/>-60004  -  The device is not activated.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIModifyApServicesConfigRequest
+ @return APAPIModifyApServicesConfigRequest
 */
-func (a *ApAPIService) ModifyApServicesConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIModifyApServicesConfigRequest {
-	return ApAPIModifyApServicesConfigRequest{
+func (a *APAPIService) ModifyApServicesConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIModifyApServicesConfigRequest {
+	return APAPIModifyApServicesConfigRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -9149,7 +10799,7 @@ func (a *ApAPIService) ModifyApServicesConfig(ctx context.Context, omadacId stri
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
-func (a *ApAPIService) ModifyApServicesConfigExecute(r ApAPIModifyApServicesConfigRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+func (a *APAPIService) ModifyApServicesConfigExecute(r APAPIModifyApServicesConfigRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPatch
 		localVarPostBody     interface{}
@@ -9157,7 +10807,7 @@ func (a *ApAPIService) ModifyApServicesConfigExecute(r ApAPIModifyApServicesConf
 		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.ModifyApServicesConfig")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.ModifyApServicesConfig")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -9244,37 +10894,37 @@ func (a *ApAPIService) ModifyApServicesConfigExecute(r ApAPIModifyApServicesConf
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIModifyApTrunkSettingConfigRequest struct {
+type APAPIModifyApTrunkSettingConfigRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
 	updateApTrunkSettingOpenApiVO *UpdateApTrunkSettingOpenApiVO
 }
 
-func (r ApAPIModifyApTrunkSettingConfigRequest) UpdateApTrunkSettingOpenApiVO(updateApTrunkSettingOpenApiVO UpdateApTrunkSettingOpenApiVO) ApAPIModifyApTrunkSettingConfigRequest {
+func (r APAPIModifyApTrunkSettingConfigRequest) UpdateApTrunkSettingOpenApiVO(updateApTrunkSettingOpenApiVO UpdateApTrunkSettingOpenApiVO) APAPIModifyApTrunkSettingConfigRequest {
 	r.updateApTrunkSettingOpenApiVO = &updateApTrunkSettingOpenApiVO
 	return r
 }
 
-func (r ApAPIModifyApTrunkSettingConfigRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+func (r APAPIModifyApTrunkSettingConfigRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
 	return r.ApiService.ModifyApTrunkSettingConfigExecute(r)
 }
 
 /*
 ModifyApTrunkSettingConfig Modify AP trunk setting config
 
-Modify AP trunk setting (LAG) config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
+Modify AP trunk setting (LAG) config.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-44405  -  The configuration has been overridden.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIModifyApTrunkSettingConfigRequest
+ @return APAPIModifyApTrunkSettingConfigRequest
 */
-func (a *ApAPIService) ModifyApTrunkSettingConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIModifyApTrunkSettingConfigRequest {
-	return ApAPIModifyApTrunkSettingConfigRequest{
+func (a *APAPIService) ModifyApTrunkSettingConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIModifyApTrunkSettingConfigRequest {
+	return APAPIModifyApTrunkSettingConfigRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -9285,7 +10935,7 @@ func (a *ApAPIService) ModifyApTrunkSettingConfig(ctx context.Context, omadacId 
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
-func (a *ApAPIService) ModifyApTrunkSettingConfigExecute(r ApAPIModifyApTrunkSettingConfigRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+func (a *APAPIService) ModifyApTrunkSettingConfigExecute(r APAPIModifyApTrunkSettingConfigRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPatch
 		localVarPostBody     interface{}
@@ -9293,7 +10943,7 @@ func (a *ApAPIService) ModifyApTrunkSettingConfigExecute(r ApAPIModifyApTrunkSet
 		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.ModifyApTrunkSettingConfig")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.ModifyApTrunkSettingConfig")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -9380,37 +11030,37 @@ func (a *ApAPIService) ModifyApTrunkSettingConfigExecute(r ApAPIModifyApTrunkSet
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIModifyApUpLinkConfigRequest struct {
+type APAPIModifyApUpLinkConfigRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
 	apUplinkConfigOpenApiVO *ApUplinkConfigOpenApiVO
 }
 
-func (r ApAPIModifyApUpLinkConfigRequest) ApUplinkConfigOpenApiVO(apUplinkConfigOpenApiVO ApUplinkConfigOpenApiVO) ApAPIModifyApUpLinkConfigRequest {
+func (r APAPIModifyApUpLinkConfigRequest) ApUplinkConfigOpenApiVO(apUplinkConfigOpenApiVO ApUplinkConfigOpenApiVO) APAPIModifyApUpLinkConfigRequest {
 	r.apUplinkConfigOpenApiVO = &apUplinkConfigOpenApiVO
 	return r
 }
 
-func (r ApAPIModifyApUpLinkConfigRequest) Execute() (*ApUplinkConfigOpenApiVO, *http.Response, error) {
+func (r APAPIModifyApUpLinkConfigRequest) Execute() (*OperationResponseApUplinkConfigOpenApiVO, *http.Response, error) {
 	return r.ApiService.ModifyApUpLinkConfigExecute(r)
 }
 
 /*
 ModifyApUpLinkConfig Modify AP uplink config
 
-Modify AP uplink config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.
+Modify AP uplink config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIModifyApUpLinkConfigRequest
+ @return APAPIModifyApUpLinkConfigRequest
 */
-func (a *ApAPIService) ModifyApUpLinkConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIModifyApUpLinkConfigRequest {
-	return ApAPIModifyApUpLinkConfigRequest{
+func (a *APAPIService) ModifyApUpLinkConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIModifyApUpLinkConfigRequest {
+	return APAPIModifyApUpLinkConfigRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -9420,16 +11070,16 @@ func (a *ApAPIService) ModifyApUpLinkConfig(ctx context.Context, omadacId string
 }
 
 // Execute executes the request
-//  @return ApUplinkConfigOpenApiVO
-func (a *ApAPIService) ModifyApUpLinkConfigExecute(r ApAPIModifyApUpLinkConfigRequest) (*ApUplinkConfigOpenApiVO, *http.Response, error) {
+//  @return OperationResponseApUplinkConfigOpenApiVO
+func (a *APAPIService) ModifyApUpLinkConfigExecute(r APAPIModifyApUpLinkConfigRequest) (*OperationResponseApUplinkConfigOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *ApUplinkConfigOpenApiVO
+		localVarReturnValue  *OperationResponseApUplinkConfigOpenApiVO
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.ModifyApUpLinkConfig")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.ModifyApUpLinkConfig")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -9516,37 +11166,39 @@ func (a *ApAPIService) ModifyApUpLinkConfigExecute(r ApAPIModifyApUpLinkConfigRe
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIModifyApVlanConfigRequest struct {
+type APAPIModifyApVlanConfigRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
 	updateApVlanOpenApiVO *UpdateApVlanOpenApiVO
 }
 
-func (r ApAPIModifyApVlanConfigRequest) UpdateApVlanOpenApiVO(updateApVlanOpenApiVO UpdateApVlanOpenApiVO) ApAPIModifyApVlanConfigRequest {
+func (r APAPIModifyApVlanConfigRequest) UpdateApVlanOpenApiVO(updateApVlanOpenApiVO UpdateApVlanOpenApiVO) APAPIModifyApVlanConfigRequest {
 	r.updateApVlanOpenApiVO = &updateApVlanOpenApiVO
 	return r
 }
 
-func (r ApAPIModifyApVlanConfigRequest) Execute() (*OperationResponseApVlanConfigV2OpenApiVO, *http.Response, error) {
+func (r APAPIModifyApVlanConfigRequest) Execute() (*OperationResponseApVlanConfigV2OpenApiVO, *http.Response, error) {
 	return r.ApiService.ModifyApVlanConfigExecute(r)
 }
 
 /*
 ModifyApVlanConfig Modify AP vlan config
 
-Modify AP vlan config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.<br/>-39346  -  The default LanNetwork cannot be selected for AP management vlan configuration.
+Modify AP vlan config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.<br/>-39346  -  The default LanNetwork cannot be selected for AP management vlan configuration.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIModifyApVlanConfigRequest
+ @return APAPIModifyApVlanConfigRequest
+
+Deprecated
 */
-func (a *ApAPIService) ModifyApVlanConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIModifyApVlanConfigRequest {
-	return ApAPIModifyApVlanConfigRequest{
+func (a *APAPIService) ModifyApVlanConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIModifyApVlanConfigRequest {
+	return APAPIModifyApVlanConfigRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -9557,7 +11209,8 @@ func (a *ApAPIService) ModifyApVlanConfig(ctx context.Context, omadacId string, 
 
 // Execute executes the request
 //  @return OperationResponseApVlanConfigV2OpenApiVO
-func (a *ApAPIService) ModifyApVlanConfigExecute(r ApAPIModifyApVlanConfigRequest) (*OperationResponseApVlanConfigV2OpenApiVO, *http.Response, error) {
+// Deprecated
+func (a *APAPIService) ModifyApVlanConfigExecute(r APAPIModifyApVlanConfigRequest) (*OperationResponseApVlanConfigV2OpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
 		localVarPostBody     interface{}
@@ -9565,7 +11218,7 @@ func (a *ApAPIService) ModifyApVlanConfigExecute(r ApAPIModifyApVlanConfigReques
 		localVarReturnValue  *OperationResponseApVlanConfigV2OpenApiVO
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.ModifyApVlanConfig")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.ModifyApVlanConfig")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -9652,37 +11305,184 @@ func (a *ApAPIService) ModifyApVlanConfigExecute(r ApAPIModifyApVlanConfigReques
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIModifyApWlanGroupRequest struct {
+type APAPIModifyApVlanConfigByVersionHeaderRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
+	omadacId string
+	siteId string
+	apMac string
+	apiVersion *string
+	updateApVlanOpenApiVO *UpdateApVlanOpenApiVO
+}
+
+// API version. Must be set to v2 for this endpoint.
+func (r APAPIModifyApVlanConfigByVersionHeaderRequest) ApiVersion(apiVersion string) APAPIModifyApVlanConfigByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r APAPIModifyApVlanConfigByVersionHeaderRequest) UpdateApVlanOpenApiVO(updateApVlanOpenApiVO UpdateApVlanOpenApiVO) APAPIModifyApVlanConfigByVersionHeaderRequest {
+	r.updateApVlanOpenApiVO = &updateApVlanOpenApiVO
+	return r
+}
+
+func (r APAPIModifyApVlanConfigByVersionHeaderRequest) Execute() (*OperationResponseApVlanConfigV2OpenApiVO, *http.Response, error) {
+	return r.ApiService.ModifyApVlanConfigByVersionHeaderExecute(r)
+}
+
+/*
+ModifyApVlanConfigByVersionHeader Modify AP VLAN config V2
+
+Modify AP VLAN config. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39051  -  Operation failed. Please try again later.<br/>-39303  -  AP does not exist.<br/>-39346  -  The default LanNetwork cannot be selected for AP management vlan configuration.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
+ @return APAPIModifyApVlanConfigByVersionHeaderRequest
+*/
+func (a *APAPIService) ModifyApVlanConfigByVersionHeader(ctx context.Context, omadacId string, siteId string, apMac string) APAPIModifyApVlanConfigByVersionHeaderRequest {
+	return APAPIModifyApVlanConfigByVersionHeaderRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		apMac: apMac,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseApVlanConfigV2OpenApiVO
+func (a *APAPIService) ModifyApVlanConfigByVersionHeaderExecute(r APAPIModifyApVlanConfigByVersionHeaderRequest) (*OperationResponseApVlanConfigV2OpenApiVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPut
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseApVlanConfigV2OpenApiVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.ModifyApVlanConfigByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/vlan"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"apMac"+"}", url.PathEscape(parameterValueToString(r.apMac, "apMac")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+	if r.updateApVlanOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("updateApVlanOpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	// body params
+	localVarPostBody = r.updateApVlanOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type APAPIModifyApWlanGroupRequest struct {
+	ctx context.Context
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
 	apUpdateWlanGroupOpenApiVO *ApUpdateWlanGroupOpenApiVO
 }
 
-func (r ApAPIModifyApWlanGroupRequest) ApUpdateWlanGroupOpenApiVO(apUpdateWlanGroupOpenApiVO ApUpdateWlanGroupOpenApiVO) ApAPIModifyApWlanGroupRequest {
+func (r APAPIModifyApWlanGroupRequest) ApUpdateWlanGroupOpenApiVO(apUpdateWlanGroupOpenApiVO ApUpdateWlanGroupOpenApiVO) APAPIModifyApWlanGroupRequest {
 	r.apUpdateWlanGroupOpenApiVO = &apUpdateWlanGroupOpenApiVO
 	return r
 }
 
-func (r ApAPIModifyApWlanGroupRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+func (r APAPIModifyApWlanGroupRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
 	return r.ApiService.ModifyApWlanGroupExecute(r)
 }
 
 /*
-ModifyApWlanGroup Switch AP's wlan group
+ModifyApWlanGroup Switch AP's WLAN group
 
-Switch AP's wlan group<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+Switch AP's WLAN group<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIModifyApWlanGroupRequest
+ @return APAPIModifyApWlanGroupRequest
 */
-func (a *ApAPIService) ModifyApWlanGroup(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIModifyApWlanGroupRequest {
-	return ApAPIModifyApWlanGroupRequest{
+func (a *APAPIService) ModifyApWlanGroup(ctx context.Context, omadacId string, siteId string, apMac string) APAPIModifyApWlanGroupRequest {
+	return APAPIModifyApWlanGroupRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -9693,7 +11493,7 @@ func (a *ApAPIService) ModifyApWlanGroup(ctx context.Context, omadacId string, s
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
-func (a *ApAPIService) ModifyApWlanGroupExecute(r ApAPIModifyApWlanGroupRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+func (a *APAPIService) ModifyApWlanGroupExecute(r APAPIModifyApWlanGroupRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPatch
 		localVarPostBody     interface{}
@@ -9701,7 +11501,7 @@ func (a *ApAPIService) ModifyApWlanGroupExecute(r ApAPIModifyApWlanGroupRequest)
 		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.ModifyApWlanGroup")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.ModifyApWlanGroup")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -9788,37 +11588,37 @@ func (a *ApAPIService) ModifyApWlanGroupExecute(r ApAPIModifyApWlanGroupRequest)
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIModifyChannelLimitConfigRequest struct {
+type APAPIModifyChannelLimitConfigRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
 	updateChannelLimitConfigOpenApiVO *UpdateChannelLimitConfigOpenApiVO
 }
 
-func (r ApAPIModifyChannelLimitConfigRequest) UpdateChannelLimitConfigOpenApiVO(updateChannelLimitConfigOpenApiVO UpdateChannelLimitConfigOpenApiVO) ApAPIModifyChannelLimitConfigRequest {
+func (r APAPIModifyChannelLimitConfigRequest) UpdateChannelLimitConfigOpenApiVO(updateChannelLimitConfigOpenApiVO UpdateChannelLimitConfigOpenApiVO) APAPIModifyChannelLimitConfigRequest {
 	r.updateChannelLimitConfigOpenApiVO = &updateChannelLimitConfigOpenApiVO
 	return r
 }
 
-func (r ApAPIModifyChannelLimitConfigRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+func (r APAPIModifyChannelLimitConfigRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
 	return r.ApiService.ModifyChannelLimitConfigExecute(r)
 }
 
 /*
 ModifyChannelLimitConfig Modify AP channel limit config
 
-Modify AP channel limit config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+Modify AP channel limit config.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIModifyChannelLimitConfigRequest
+ @return APAPIModifyChannelLimitConfigRequest
 */
-func (a *ApAPIService) ModifyChannelLimitConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIModifyChannelLimitConfigRequest {
-	return ApAPIModifyChannelLimitConfigRequest{
+func (a *APAPIService) ModifyChannelLimitConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIModifyChannelLimitConfigRequest {
+	return APAPIModifyChannelLimitConfigRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -9829,7 +11629,7 @@ func (a *ApAPIService) ModifyChannelLimitConfig(ctx context.Context, omadacId st
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
-func (a *ApAPIService) ModifyChannelLimitConfigExecute(r ApAPIModifyChannelLimitConfigRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+func (a *APAPIService) ModifyChannelLimitConfigExecute(r APAPIModifyChannelLimitConfigRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
 		localVarPostBody     interface{}
@@ -9837,7 +11637,7 @@ func (a *ApAPIService) ModifyChannelLimitConfigExecute(r ApAPIModifyChannelLimit
 		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.ModifyChannelLimitConfig")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.ModifyChannelLimitConfig")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -9924,37 +11724,37 @@ func (a *ApAPIService) ModifyChannelLimitConfigExecute(r ApAPIModifyChannelLimit
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIModifyGeneralConfig2Request struct {
+type APAPIModifyGeneralConfig2Request struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
 	apGeneralConfig *ApGeneralConfig
 }
 
-func (r ApAPIModifyGeneralConfig2Request) ApGeneralConfig(apGeneralConfig ApGeneralConfig) ApAPIModifyGeneralConfig2Request {
+func (r APAPIModifyGeneralConfig2Request) ApGeneralConfig(apGeneralConfig ApGeneralConfig) APAPIModifyGeneralConfig2Request {
 	r.apGeneralConfig = &apGeneralConfig
 	return r
 }
 
-func (r ApAPIModifyGeneralConfig2Request) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+func (r APAPIModifyGeneralConfig2Request) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
 	return r.ApiService.ModifyGeneralConfig2Execute(r)
 }
 
 /*
 ModifyGeneralConfig2 Modify AP general config
 
-Modify AP general config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+Modify AP general config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIModifyGeneralConfig2Request
+ @return APAPIModifyGeneralConfig2Request
 */
-func (a *ApAPIService) ModifyGeneralConfig2(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIModifyGeneralConfig2Request {
-	return ApAPIModifyGeneralConfig2Request{
+func (a *APAPIService) ModifyGeneralConfig2(ctx context.Context, omadacId string, siteId string, apMac string) APAPIModifyGeneralConfig2Request {
+	return APAPIModifyGeneralConfig2Request{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -9965,7 +11765,7 @@ func (a *ApAPIService) ModifyGeneralConfig2(ctx context.Context, omadacId string
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
-func (a *ApAPIService) ModifyGeneralConfig2Execute(r ApAPIModifyGeneralConfig2Request) (*OperationResponseWithoutResult, *http.Response, error) {
+func (a *APAPIService) ModifyGeneralConfig2Execute(r APAPIModifyGeneralConfig2Request) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPatch
 		localVarPostBody     interface{}
@@ -9973,7 +11773,7 @@ func (a *ApAPIService) ModifyGeneralConfig2Execute(r ApAPIModifyGeneralConfig2Re
 		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.ModifyGeneralConfig2")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.ModifyGeneralConfig2")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -10060,37 +11860,37 @@ func (a *ApAPIService) ModifyGeneralConfig2Execute(r ApAPIModifyGeneralConfig2Re
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIModifyIpSettingConfigRequest struct {
+type APAPIModifyIpSettingConfigRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
 	apIPSetting *ApIPSetting
 }
 
-func (r ApAPIModifyIpSettingConfigRequest) ApIPSetting(apIPSetting ApIPSetting) ApAPIModifyIpSettingConfigRequest {
+func (r APAPIModifyIpSettingConfigRequest) ApIPSetting(apIPSetting ApIPSetting) APAPIModifyIpSettingConfigRequest {
 	r.apIPSetting = &apIPSetting
 	return r
 }
 
-func (r ApAPIModifyIpSettingConfigRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+func (r APAPIModifyIpSettingConfigRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
 	return r.ApiService.ModifyIpSettingConfigExecute(r)
 }
 
 /*
-ModifyIpSettingConfig Modify AP ip setting
+ModifyIpSettingConfig Modify AP IP setting
 
-Modify AP IP setting<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+Modify AP IP setting<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIModifyIpSettingConfigRequest
+ @return APAPIModifyIpSettingConfigRequest
 */
-func (a *ApAPIService) ModifyIpSettingConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIModifyIpSettingConfigRequest {
-	return ApAPIModifyIpSettingConfigRequest{
+func (a *APAPIService) ModifyIpSettingConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIModifyIpSettingConfigRequest {
+	return APAPIModifyIpSettingConfigRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -10101,7 +11901,7 @@ func (a *ApAPIService) ModifyIpSettingConfig(ctx context.Context, omadacId strin
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
-func (a *ApAPIService) ModifyIpSettingConfigExecute(r ApAPIModifyIpSettingConfigRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+func (a *APAPIService) ModifyIpSettingConfigExecute(r APAPIModifyIpSettingConfigRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPatch
 		localVarPostBody     interface{}
@@ -10109,7 +11909,7 @@ func (a *ApAPIService) ModifyIpSettingConfigExecute(r ApAPIModifyIpSettingConfig
 		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.ModifyIpSettingConfig")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.ModifyIpSettingConfig")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -10196,37 +11996,37 @@ func (a *ApAPIService) ModifyIpSettingConfigExecute(r ApAPIModifyIpSettingConfig
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIModifyIpv6SettingConfigRequest struct {
+type APAPIModifyIpv6SettingConfigRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
 	apIPv6Setting *ApIPv6Setting
 }
 
-func (r ApAPIModifyIpv6SettingConfigRequest) ApIPv6Setting(apIPv6Setting ApIPv6Setting) ApAPIModifyIpv6SettingConfigRequest {
+func (r APAPIModifyIpv6SettingConfigRequest) ApIPv6Setting(apIPv6Setting ApIPv6Setting) APAPIModifyIpv6SettingConfigRequest {
 	r.apIPv6Setting = &apIPv6Setting
 	return r
 }
 
-func (r ApAPIModifyIpv6SettingConfigRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+func (r APAPIModifyIpv6SettingConfigRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
 	return r.ApiService.ModifyIpv6SettingConfigExecute(r)
 }
 
 /*
-ModifyIpv6SettingConfig Modify AP ipv6 setting
+ModifyIpv6SettingConfig Modify AP IPv6 setting
 
-Modify AP ipv6 setting, the AP should support ipv6. Ensure the configuration is correct. Otherwise the device may be unable to connect to the Controller and require a factory reset.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+Modify AP ipv6 setting, the AP should support ipv6. Ensure the configuration is correct. Otherwise the device may be unable to connect to the Controller and require a factory reset.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIModifyIpv6SettingConfigRequest
+ @return APAPIModifyIpv6SettingConfigRequest
 */
-func (a *ApAPIService) ModifyIpv6SettingConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIModifyIpv6SettingConfigRequest {
-	return ApAPIModifyIpv6SettingConfigRequest{
+func (a *APAPIService) ModifyIpv6SettingConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIModifyIpv6SettingConfigRequest {
+	return APAPIModifyIpv6SettingConfigRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -10237,7 +12037,7 @@ func (a *ApAPIService) ModifyIpv6SettingConfig(ctx context.Context, omadacId str
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
-func (a *ApAPIService) ModifyIpv6SettingConfigExecute(r ApAPIModifyIpv6SettingConfigRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+func (a *APAPIService) ModifyIpv6SettingConfigExecute(r APAPIModifyIpv6SettingConfigRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPatch
 		localVarPostBody     interface{}
@@ -10245,7 +12045,7 @@ func (a *ApAPIService) ModifyIpv6SettingConfigExecute(r ApAPIModifyIpv6SettingCo
 		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.ModifyIpv6SettingConfig")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.ModifyIpv6SettingConfig")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -10332,37 +12132,37 @@ func (a *ApAPIService) ModifyIpv6SettingConfigExecute(r ApAPIModifyIpv6SettingCo
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIModifyPowerSavingConfigRequest struct {
+type APAPIModifyPowerSavingConfigRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
 	updateApPowerSavingConfigOpenApiVO *UpdateApPowerSavingConfigOpenApiVO
 }
 
-func (r ApAPIModifyPowerSavingConfigRequest) UpdateApPowerSavingConfigOpenApiVO(updateApPowerSavingConfigOpenApiVO UpdateApPowerSavingConfigOpenApiVO) ApAPIModifyPowerSavingConfigRequest {
+func (r APAPIModifyPowerSavingConfigRequest) UpdateApPowerSavingConfigOpenApiVO(updateApPowerSavingConfigOpenApiVO UpdateApPowerSavingConfigOpenApiVO) APAPIModifyPowerSavingConfigRequest {
 	r.updateApPowerSavingConfigOpenApiVO = &updateApPowerSavingConfigOpenApiVO
 	return r
 }
 
-func (r ApAPIModifyPowerSavingConfigRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+func (r APAPIModifyPowerSavingConfigRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
 	return r.ApiService.ModifyPowerSavingConfigExecute(r)
 }
 
 /*
 ModifyPowerSavingConfig Modify AP power saving config
 
-Modify AP power saving config; If the device does not support this feature, it cannot be modified successfully.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.<br/>-44205  -  The device does not support this feature.
+Modify AP power saving config; If the device does not support this feature, it cannot be modified successfully.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.<br/>-44205  -  The device does not support this feature.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIModifyPowerSavingConfigRequest
+ @return APAPIModifyPowerSavingConfigRequest
 */
-func (a *ApAPIService) ModifyPowerSavingConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIModifyPowerSavingConfigRequest {
-	return ApAPIModifyPowerSavingConfigRequest{
+func (a *APAPIService) ModifyPowerSavingConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIModifyPowerSavingConfigRequest {
+	return APAPIModifyPowerSavingConfigRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -10373,7 +12173,7 @@ func (a *ApAPIService) ModifyPowerSavingConfig(ctx context.Context, omadacId str
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
-func (a *ApAPIService) ModifyPowerSavingConfigExecute(r ApAPIModifyPowerSavingConfigRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+func (a *APAPIService) ModifyPowerSavingConfigExecute(r APAPIModifyPowerSavingConfigRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
 		localVarPostBody     interface{}
@@ -10381,7 +12181,7 @@ func (a *ApAPIService) ModifyPowerSavingConfigExecute(r ApAPIModifyPowerSavingCo
 		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.ModifyPowerSavingConfig")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.ModifyPowerSavingConfig")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -10468,37 +12268,37 @@ func (a *ApAPIService) ModifyPowerSavingConfigExecute(r ApAPIModifyPowerSavingCo
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIModifyRadiosConfigRequest struct {
+type APAPIModifyRadiosConfigRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
 	apRadiosConfig *ApRadiosConfig
 }
 
-func (r ApAPIModifyRadiosConfigRequest) ApRadiosConfig(apRadiosConfig ApRadiosConfig) ApAPIModifyRadiosConfigRequest {
+func (r APAPIModifyRadiosConfigRequest) ApRadiosConfig(apRadiosConfig ApRadiosConfig) APAPIModifyRadiosConfigRequest {
 	r.apRadiosConfig = &apRadiosConfig
 	return r
 }
 
-func (r ApAPIModifyRadiosConfigRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+func (r APAPIModifyRadiosConfigRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
 	return r.ApiService.ModifyRadiosConfigExecute(r)
 }
 
 /*
 ModifyRadiosConfig Modify AP radio config
 
-Modify AP radio config<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+Modify AP radio config<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIModifyRadiosConfigRequest
+ @return APAPIModifyRadiosConfigRequest
 */
-func (a *ApAPIService) ModifyRadiosConfig(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIModifyRadiosConfigRequest {
-	return ApAPIModifyRadiosConfigRequest{
+func (a *APAPIService) ModifyRadiosConfig(ctx context.Context, omadacId string, siteId string, apMac string) APAPIModifyRadiosConfigRequest {
+	return APAPIModifyRadiosConfigRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -10509,7 +12309,7 @@ func (a *ApAPIService) ModifyRadiosConfig(ctx context.Context, omadacId string, 
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
-func (a *ApAPIService) ModifyRadiosConfigExecute(r ApAPIModifyRadiosConfigRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+func (a *APAPIService) ModifyRadiosConfigExecute(r APAPIModifyRadiosConfigRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPatch
 		localVarPostBody     interface{}
@@ -10517,7 +12317,7 @@ func (a *ApAPIService) ModifyRadiosConfigExecute(r ApAPIModifyRadiosConfigReques
 		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.ModifyRadiosConfig")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.ModifyRadiosConfig")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -10604,37 +12404,44 @@ func (a *ApAPIService) ModifyRadiosConfigExecute(r ApAPIModifyRadiosConfigReques
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIModifyWlansConfigV2Request struct {
+type APAPIModifySsidOverrideV2ByVersionHeaderRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
+	apiVersion *string
 	apSsidOverrideOpenApiV2VO *ApSsidOverrideOpenApiV2VO
 }
 
-func (r ApAPIModifyWlansConfigV2Request) ApSsidOverrideOpenApiV2VO(apSsidOverrideOpenApiV2VO ApSsidOverrideOpenApiV2VO) ApAPIModifyWlansConfigV2Request {
+// API version. Must be set to v2 for this endpoint.
+func (r APAPIModifySsidOverrideV2ByVersionHeaderRequest) ApiVersion(apiVersion string) APAPIModifySsidOverrideV2ByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r APAPIModifySsidOverrideV2ByVersionHeaderRequest) ApSsidOverrideOpenApiV2VO(apSsidOverrideOpenApiV2VO ApSsidOverrideOpenApiV2VO) APAPIModifySsidOverrideV2ByVersionHeaderRequest {
 	r.apSsidOverrideOpenApiV2VO = &apSsidOverrideOpenApiV2VO
 	return r
 }
 
-func (r ApAPIModifyWlansConfigV2Request) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.ModifyWlansConfigV2Execute(r)
+func (r APAPIModifySsidOverrideV2ByVersionHeaderRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.ModifySsidOverrideV2ByVersionHeaderExecute(r)
 }
 
 /*
-ModifyWlansConfigV2 Modify AP WLANs override config V2
+ModifySsidOverrideV2ByVersionHeader Modify AP wlans override config V2
 
-Modify AP WLANs override config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39303  -  AP does not exist.
+Modify AP WLANs override config. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33224  -  Operation failed. Please ensure that the security mode of this SSID is the same as that of the existing SSID.<br/>-39303  -  AP does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIModifyWlansConfigV2Request
+ @return APAPIModifySsidOverrideV2ByVersionHeaderRequest
 */
-func (a *ApAPIService) ModifyWlansConfigV2(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIModifyWlansConfigV2Request {
-	return ApAPIModifyWlansConfigV2Request{
+func (a *APAPIService) ModifySsidOverrideV2ByVersionHeader(ctx context.Context, omadacId string, siteId string, apMac string) APAPIModifySsidOverrideV2ByVersionHeaderRequest {
+	return APAPIModifySsidOverrideV2ByVersionHeaderRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -10645,7 +12452,7 @@ func (a *ApAPIService) ModifyWlansConfigV2(ctx context.Context, omadacId string,
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
-func (a *ApAPIService) ModifyWlansConfigV2Execute(r ApAPIModifyWlansConfigV2Request) (*OperationResponseWithoutResult, *http.Response, error) {
+func (a *APAPIService) ModifySsidOverrideV2ByVersionHeaderExecute(r APAPIModifySsidOverrideV2ByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPatch
 		localVarPostBody     interface{}
@@ -10653,7 +12460,150 @@ func (a *ApAPIService) ModifyWlansConfigV2Execute(r ApAPIModifyWlansConfigV2Requ
 		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.ModifyWlansConfigV2")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.ModifySsidOverrideV2ByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/override"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"apMac"+"}", url.PathEscape(parameterValueToString(r.apMac, "apMac")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+	if r.apSsidOverrideOpenApiV2VO == nil {
+		return localVarReturnValue, nil, reportError("apSsidOverrideOpenApiV2VO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	// body params
+	localVarPostBody = r.apSsidOverrideOpenApiV2VO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type APAPIModifyWlansConfigV2Request struct {
+	ctx context.Context
+	ApiService APAPI
+	omadacId string
+	siteId string
+	apMac string
+	apSsidOverrideOpenApiV2VO *ApSsidOverrideOpenApiV2VO
+}
+
+func (r APAPIModifyWlansConfigV2Request) ApSsidOverrideOpenApiV2VO(apSsidOverrideOpenApiV2VO ApSsidOverrideOpenApiV2VO) APAPIModifyWlansConfigV2Request {
+	r.apSsidOverrideOpenApiV2VO = &apSsidOverrideOpenApiV2VO
+	return r
+}
+
+func (r APAPIModifyWlansConfigV2Request) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.ModifyWlansConfigV2Execute(r)
+}
+
+/*
+ModifyWlansConfigV2 Modify AP WLANs override config V2
+
+Modify AP WLANs override config.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33224  -  Operation failed. Please ensure that the security mode of this SSID is the same as that of the existing SSID.<br/>-39303  -  AP does not exist.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
+ @return APAPIModifyWlansConfigV2Request
+
+Deprecated
+*/
+func (a *APAPIService) ModifyWlansConfigV2(ctx context.Context, omadacId string, siteId string, apMac string) APAPIModifyWlansConfigV2Request {
+	return APAPIModifyWlansConfigV2Request{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		apMac: apMac,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+// Deprecated
+func (a *APAPIService) ModifyWlansConfigV2Execute(r APAPIModifyWlansConfigV2Request) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPatch
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.ModifyWlansConfigV2")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -10740,70 +12690,66 @@ func (a *ApAPIService) ModifyWlansConfigV2Execute(r ApAPIModifyWlansConfigV2Requ
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIMspMoveToCustomer3Request struct {
+type APAPIQueryMultiApPortListRequest struct {
 	ctx context.Context
-	ApiService ApAPI
-	mspId string
-	customerId string
+	ApiService APAPI
+	omadacId string
 	siteId string
-	moveToCustomerOpenApiVO *MoveToCustomerOpenApiVO
+	aPMACListV2 *APMACListV2
 }
 
-func (r ApAPIMspMoveToCustomer3Request) MoveToCustomerOpenApiVO(moveToCustomerOpenApiVO MoveToCustomerOpenApiVO) ApAPIMspMoveToCustomer3Request {
-	r.moveToCustomerOpenApiVO = &moveToCustomerOpenApiVO
+func (r APAPIQueryMultiApPortListRequest) APMACListV2(aPMACListV2 APMACListV2) APAPIQueryMultiApPortListRequest {
+	r.aPMACListV2 = &aPMACListV2
 	return r
 }
 
-func (r ApAPIMspMoveToCustomer3Request) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.MspMoveToCustomer3Execute(r)
+func (r APAPIQueryMultiApPortListRequest) Execute() (*OperationResponseListAPMacPortList, *http.Response, error) {
+	return r.ApiService.QueryMultiApPortListExecute(r)
 }
 
 /*
-MspMoveToCustomer3 Move site to target customer
+QueryMultiApPortList Query multiple APs port list
 
-Move site to target customer<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33421  -  The gateway model in the target site is different from the gateway model configured in the WAN Settings Overrides in the original site.<br/>-39034  -  Failed to move this site because the devices are upgrading.<br/>-39035  -  Failed to move this site because the devices are rebooting.<br/>-39036  -  Failed to move this site because the devices are synchronizing configurations.<br/>-39037  -  Failed to move this site because the devices are provisioning.<br/>-39050  -  This device does not exist.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
+Query complete ports information for multiple APs.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-39050  -  This device does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param mspId MSP ID
- @param customerId Customer ID
+ @param omadacId Omada ID
  @param siteId Site ID
- @return ApAPIMspMoveToCustomer3Request
+ @return APAPIQueryMultiApPortListRequest
 */
-func (a *ApAPIService) MspMoveToCustomer3(ctx context.Context, mspId string, customerId string, siteId string) ApAPIMspMoveToCustomer3Request {
-	return ApAPIMspMoveToCustomer3Request{
+func (a *APAPIService) QueryMultiApPortList(ctx context.Context, omadacId string, siteId string) APAPIQueryMultiApPortListRequest {
+	return APAPIQueryMultiApPortListRequest{
 		ApiService: a,
 		ctx: ctx,
-		mspId: mspId,
-		customerId: customerId,
+		omadacId: omadacId,
 		siteId: siteId,
 	}
 }
 
 // Execute executes the request
-//  @return OperationResponseWithoutResult
-func (a *ApAPIService) MspMoveToCustomer3Execute(r ApAPIMspMoveToCustomer3Request) (*OperationResponseWithoutResult, *http.Response, error) {
+//  @return OperationResponseListAPMacPortList
+func (a *APAPIService) QueryMultiApPortListExecute(r APAPIQueryMultiApPortListRequest) (*OperationResponseListAPMacPortList, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponseWithoutResult
+		localVarReturnValue  *OperationResponseListAPMacPortList
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.MspMoveToCustomer3")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.QueryMultiApPortList")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/cmd/aps/move"
-	localVarPath = strings.Replace(localVarPath, "{"+"mspId"+"}", url.PathEscape(parameterValueToString(r.mspId, "mspId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"customerId"+"}", url.PathEscape(parameterValueToString(r.customerId, "customerId")), -1)
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/aps/ports"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.moveToCustomerOpenApiVO == nil {
-		return localVarReturnValue, nil, reportError("moveToCustomerOpenApiVO is required and must be specified")
+	if r.aPMACListV2 == nil {
+		return localVarReturnValue, nil, reportError("aPMACListV2 is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -10824,7 +12770,7 @@ func (a *ApAPIService) MspMoveToCustomer3Execute(r ApAPIMspMoveToCustomer3Reques
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.moveToCustomerOpenApiVO
+	localVarPostBody = r.aPMACListV2
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -10876,31 +12822,31 @@ func (a *ApAPIService) MspMoveToCustomer3Execute(r ApAPIMspMoveToCustomer3Reques
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIStartParingWindowRequest struct {
+type APAPIStartPairingWindowRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
 }
 
-func (r ApAPIStartParingWindowRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.StartParingWindowExecute(r)
+func (r APAPIStartPairingWindowRequest) Execute() (*ApPairingWindowResponse, *http.Response, error) {
+	return r.ApiService.StartPairingWindowExecute(r)
 }
 
 /*
-StartParingWindow Bridge AP Start Paring Window
+StartPairingWindow Bridge AP Start Pairing Window
 
-Bridge AP Start Paring Window<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+Bridge AP Start Pairing Window<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIStartParingWindowRequest
+ @return APAPIStartPairingWindowRequest
 */
-func (a *ApAPIService) StartParingWindow(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIStartParingWindowRequest {
-	return ApAPIStartParingWindowRequest{
+func (a *APAPIService) StartPairingWindow(ctx context.Context, omadacId string, siteId string, apMac string) APAPIStartPairingWindowRequest {
+	return APAPIStartPairingWindowRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -10910,16 +12856,144 @@ func (a *ApAPIService) StartParingWindow(ctx context.Context, omadacId string, s
 }
 
 // Execute executes the request
-//  @return OperationResponseWithoutResult
-func (a *ApAPIService) StartParingWindowExecute(r ApAPIStartParingWindowRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+//  @return ApPairingWindowResponse
+func (a *APAPIService) StartPairingWindowExecute(r APAPIStartPairingWindowRequest) (*ApPairingWindowResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponseWithoutResult
+		localVarReturnValue  *ApPairingWindowResponse
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.StartParingWindow")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.StartPairingWindow")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/cmd/aps/{apMac}/start-pairing-window"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"apMac"+"}", url.PathEscape(parameterValueToString(r.apMac, "apMac")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type APAPIStartParingWindowRequest struct {
+	ctx context.Context
+	ApiService APAPI
+	omadacId string
+	siteId string
+	apMac string
+}
+
+func (r APAPIStartParingWindowRequest) Execute() (*ApPairingWindowResponse, *http.Response, error) {
+	return r.ApiService.StartParingWindowExecute(r)
+}
+
+/*
+StartParingWindow Bridge AP Start Paring Window
+
+Bridge AP Start Pairing Window<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
+ @return APAPIStartParingWindowRequest
+
+Deprecated
+*/
+func (a *APAPIService) StartParingWindow(ctx context.Context, omadacId string, siteId string, apMac string) APAPIStartParingWindowRequest {
+	return APAPIStartParingWindowRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		apMac: apMac,
+	}
+}
+
+// Execute executes the request
+//  @return ApPairingWindowResponse
+// Deprecated
+func (a *APAPIService) StartParingWindowExecute(r APAPIStartParingWindowRequest) (*ApPairingWindowResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *ApPairingWindowResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.StartParingWindow")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -11001,31 +13075,31 @@ func (a *ApAPIService) StartParingWindowExecute(r ApAPIStartParingWindowRequest)
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIStopParingWindowRequest struct {
+type APAPIStopPairingWindowRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
 }
 
-func (r ApAPIStopParingWindowRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.StopParingWindowExecute(r)
+func (r APAPIStopPairingWindowRequest) Execute() (*ApPairingWindowResponse, *http.Response, error) {
+	return r.ApiService.StopPairingWindowExecute(r)
 }
 
 /*
-StopParingWindow Bridge AP Stop Paring Window
+StopPairingWindow Bridge AP Stop Pairing Window
 
-Bridge AP Stop Paring Window<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+Bridge AP Stop Pairing Window<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIStopParingWindowRequest
+ @return APAPIStopPairingWindowRequest
 */
-func (a *ApAPIService) StopParingWindow(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIStopParingWindowRequest {
-	return ApAPIStopParingWindowRequest{
+func (a *APAPIService) StopPairingWindow(ctx context.Context, omadacId string, siteId string, apMac string) APAPIStopPairingWindowRequest {
+	return APAPIStopPairingWindowRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -11035,16 +13109,144 @@ func (a *ApAPIService) StopParingWindow(ctx context.Context, omadacId string, si
 }
 
 // Execute executes the request
-//  @return OperationResponseWithoutResult
-func (a *ApAPIService) StopParingWindowExecute(r ApAPIStopParingWindowRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+//  @return ApPairingWindowResponse
+func (a *APAPIService) StopPairingWindowExecute(r APAPIStopPairingWindowRequest) (*ApPairingWindowResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponseWithoutResult
+		localVarReturnValue  *ApPairingWindowResponse
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.StopParingWindow")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.StopPairingWindow")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/cmd/aps/{apMac}/stop-pairing-window"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"apMac"+"}", url.PathEscape(parameterValueToString(r.apMac, "apMac")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type APAPIStopParingWindowRequest struct {
+	ctx context.Context
+	ApiService APAPI
+	omadacId string
+	siteId string
+	apMac string
+}
+
+func (r APAPIStopParingWindowRequest) Execute() (*ApPairingWindowResponse, *http.Response, error) {
+	return r.ApiService.StopParingWindowExecute(r)
+}
+
+/*
+StopParingWindow Bridge AP Stop Paring Window
+
+Bridge AP Stop Pairing Window<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
+ @return APAPIStopParingWindowRequest
+
+Deprecated
+*/
+func (a *APAPIService) StopParingWindow(ctx context.Context, omadacId string, siteId string, apMac string) APAPIStopParingWindowRequest {
+	return APAPIStopParingWindowRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		apMac: apMac,
+	}
+}
+
+// Execute executes the request
+//  @return ApPairingWindowResponse
+// Deprecated
+func (a *APAPIService) StopParingWindowExecute(r APAPIStopParingWindowRequest) (*ApPairingWindowResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *ApPairingWindowResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.StopParingWindow")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -11126,33 +13328,39 @@ func (a *ApAPIService) StopParingWindowExecute(r ApAPIStopParingWindowRequest) (
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPITriggerRadioFrequencyScanRequest struct {
+type APAPITriggerRadioFrequencyScanV2Request struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
+	rFScanCommand *RFScanCommand
 }
 
-func (r ApAPITriggerRadioFrequencyScanRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.TriggerRadioFrequencyScanExecute(r)
+func (r APAPITriggerRadioFrequencyScanV2Request) RFScanCommand(rFScanCommand RFScanCommand) APAPITriggerRadioFrequencyScanV2Request {
+	r.rFScanCommand = &rFScanCommand
+	return r
+}
+
+func (r APAPITriggerRadioFrequencyScanV2Request) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.TriggerRadioFrequencyScanV2Execute(r)
 }
 
 /*
-TriggerRadioFrequencyScan Start rf scan
+TriggerRadioFrequencyScanV2 Start channel scanning v2
 
-Wi-Fi connection will lost for several minutes during the scanning. Please select a spare time of network to start scanning. This interface has been deprecated. Please use the following interface instead: Start rf scan v2.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34800  -  No SSIDs are configured on the corresponding radio band.<br/>-34802  -  RF scan failed. Please turn on the radio.<br/>-34803  -  The AP is performing WLAN optimization. Please try again later.<br/>-34808  -  This AP is not connected.<br/>-34809  -  This AP does not support RF Scanning.<br/>-34810  -  Mesh APs do not support RF Scanning.
+Wi-Fi connection will lost for several minutes during the scanning. Please select a spare time of network to start scanning.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34800  -  No SSIDs are configured on the corresponding radio band.<br/>-34802  -  Channel Scanning failed. Please turn on the radio.<br/>-34803  -  Optimizing WLAN... Please wait.<br/>-34808  -  This AP is not connected.<br/>-34809  -  This AP does not support Channel Scanning.<br/>-34810  -  Mesh APs do not support Channel Scanning.<br/>-34824  -  Rogue AP scanning... Please wait.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPITriggerRadioFrequencyScanRequest
+ @return APAPITriggerRadioFrequencyScanV2Request
 
 Deprecated
 */
-func (a *ApAPIService) TriggerRadioFrequencyScan(ctx context.Context, omadacId string, siteId string, apMac string) ApAPITriggerRadioFrequencyScanRequest {
-	return ApAPITriggerRadioFrequencyScanRequest{
+func (a *APAPIService) TriggerRadioFrequencyScanV2(ctx context.Context, omadacId string, siteId string, apMac string) APAPITriggerRadioFrequencyScanV2Request {
+	return APAPITriggerRadioFrequencyScanV2Request{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -11164,7 +13372,7 @@ func (a *ApAPIService) TriggerRadioFrequencyScan(ctx context.Context, omadacId s
 // Execute executes the request
 //  @return OperationResponseWithoutResult
 // Deprecated
-func (a *ApAPIService) TriggerRadioFrequencyScanExecute(r ApAPITriggerRadioFrequencyScanRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+func (a *APAPIService) TriggerRadioFrequencyScanV2Execute(r APAPITriggerRadioFrequencyScanV2Request) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
@@ -11172,138 +13380,7 @@ func (a *ApAPIService) TriggerRadioFrequencyScanExecute(r ApAPITriggerRadioFrequ
 		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.TriggerRadioFrequencyScan")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/start-rf-scan"
-	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"apMac"+"}", url.PathEscape(parameterValueToString(r.apMac, "apMac")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type ApAPITriggerRadioFrequencyScanV2Request struct {
-	ctx context.Context
-	ApiService ApAPI
-	omadacId string
-	siteId string
-	apMac string
-	rFScanCommand *RFScanCommand
-}
-
-func (r ApAPITriggerRadioFrequencyScanV2Request) RFScanCommand(rFScanCommand RFScanCommand) ApAPITriggerRadioFrequencyScanV2Request {
-	r.rFScanCommand = &rFScanCommand
-	return r
-}
-
-func (r ApAPITriggerRadioFrequencyScanV2Request) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.TriggerRadioFrequencyScanV2Execute(r)
-}
-
-/*
-TriggerRadioFrequencyScanV2 Start rf scan v2
-
-Wi-Fi connection will lost for several minutes during the scanning. Please select a spare time of network to start scanning.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34800  -  No SSIDs are configured on the corresponding radio band.<br/>-34802  -  RF scan failed. Please turn on the radio.<br/>-34803  -  The AP is performing WLAN optimization. Please try again later.<br/>-34808  -  This AP is not connected.<br/>-34809  -  This AP does not support RF Scanning.<br/>-34810  -  Mesh APs do not support RF Scanning.<br/>-34824  -  Rogue AP scanning... Please wait.
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param omadacId Omada ID
- @param siteId Site ID
- @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPITriggerRadioFrequencyScanV2Request
-*/
-func (a *ApAPIService) TriggerRadioFrequencyScanV2(ctx context.Context, omadacId string, siteId string, apMac string) ApAPITriggerRadioFrequencyScanV2Request {
-	return ApAPITriggerRadioFrequencyScanV2Request{
-		ApiService: a,
-		ctx: ctx,
-		omadacId: omadacId,
-		siteId: siteId,
-		apMac: apMac,
-	}
-}
-
-// Execute executes the request
-//  @return OperationResponseWithoutResult
-func (a *ApAPIService) TriggerRadioFrequencyScanV2Execute(r ApAPITriggerRadioFrequencyScanV2Request) (*OperationResponseWithoutResult, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OperationResponseWithoutResult
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.TriggerRadioFrequencyScanV2")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.TriggerRadioFrequencyScanV2")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -11390,37 +13467,44 @@ func (a *ApAPIService) TriggerRadioFrequencyScanV2Execute(r ApAPITriggerRadioFre
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPITriggerSpeedTestRequest struct {
+type APAPITriggerRadioFrequencyScanV2ByVersionHeaderRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
-	speedTestCommand *SpeedTestCommand
+	apiVersion *string
+	rFScanCommand *RFScanCommand
 }
 
-func (r ApAPITriggerSpeedTestRequest) SpeedTestCommand(speedTestCommand SpeedTestCommand) ApAPITriggerSpeedTestRequest {
-	r.speedTestCommand = &speedTestCommand
+// API version. Must be set to v2 for this endpoint.
+func (r APAPITriggerRadioFrequencyScanV2ByVersionHeaderRequest) ApiVersion(apiVersion string) APAPITriggerRadioFrequencyScanV2ByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
 	return r
 }
 
-func (r ApAPITriggerSpeedTestRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.TriggerSpeedTestExecute(r)
+func (r APAPITriggerRadioFrequencyScanV2ByVersionHeaderRequest) RFScanCommand(rFScanCommand RFScanCommand) APAPITriggerRadioFrequencyScanV2ByVersionHeaderRequest {
+	r.rFScanCommand = &rFScanCommand
+	return r
+}
+
+func (r APAPITriggerRadioFrequencyScanV2ByVersionHeaderRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.TriggerRadioFrequencyScanV2ByVersionHeaderExecute(r)
 }
 
 /*
-TriggerSpeedTest Start speed test
+TriggerRadioFrequencyScanV2ByVersionHeader Start channel scanning V2
 
-The speed test is initiated by device [apMac]. Different MAC addresses indicates a different speed test.(Only for P2P device)<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34817  -  Failed to start speedTest, the Main AP is not in CONNECTED, The device connection is unstable.<br/>-34818  -  Failed to start speedTest, the Client AP is not in CONNECTED, The device connection is unstable.<br/>-39344  -  The Main AP already in speed testing.<br/>-39360  -  The current AP’s firmware does not support the link speed test. Please update its firmware and try again.<br/>-39362  -  Mesh configurations of the device is lost. Please try to forget and then adopt it again.<br/>-39365  -  The Client AP’s firmware does not support the link speed test.(From the Main to the Client) Please update its firmware and try again.<br/>-39366  -  The Main AP’s firmware does not support the link speed test.(From Client to Main) Please update its firmware and try again.
+Wi-Fi connection will lost for several minutes during the scanning. Please select a spare time of network to start scanning. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34800  -  No SSIDs are configured on the corresponding radio band.<br/>-34802  -  Channel Scanning failed. Please turn on the radio.<br/>-34803  -  Optimizing WLAN... Please wait.<br/>-34808  -  This AP is not connected.<br/>-34809  -  This AP does not support Channel Scanning.<br/>-34810  -  Mesh APs do not support Channel Scanning.<br/>-34824  -  Rogue AP scanning... Please wait.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPITriggerSpeedTestRequest
+ @return APAPITriggerRadioFrequencyScanV2ByVersionHeaderRequest
 */
-func (a *ApAPIService) TriggerSpeedTest(ctx context.Context, omadacId string, siteId string, apMac string) ApAPITriggerSpeedTestRequest {
-	return ApAPITriggerSpeedTestRequest{
+func (a *APAPIService) TriggerRadioFrequencyScanV2ByVersionHeader(ctx context.Context, omadacId string, siteId string, apMac string) APAPITriggerRadioFrequencyScanV2ByVersionHeaderRequest {
+	return APAPITriggerRadioFrequencyScanV2ByVersionHeaderRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -11431,7 +13515,7 @@ func (a *ApAPIService) TriggerSpeedTest(ctx context.Context, omadacId string, si
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
-func (a *ApAPIService) TriggerSpeedTestExecute(r ApAPITriggerSpeedTestRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+func (a *APAPIService) TriggerRadioFrequencyScanV2ByVersionHeaderExecute(r APAPITriggerRadioFrequencyScanV2ByVersionHeaderRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
@@ -11439,7 +13523,150 @@ func (a *ApAPIService) TriggerSpeedTestExecute(r ApAPITriggerSpeedTestRequest) (
 		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.TriggerSpeedTest")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.TriggerRadioFrequencyScanV2ByVersionHeader")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/aps/{apMac}/start-rf-scan"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"apMac"+"}", url.PathEscape(parameterValueToString(r.apMac, "apMac")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
+	if r.rFScanCommand == nil {
+		return localVarReturnValue, nil, reportError("rFScanCommand is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
+	// body params
+	localVarPostBody = r.rFScanCommand
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type APAPITriggerSpeedTestRequest struct {
+	ctx context.Context
+	ApiService APAPI
+	omadacId string
+	siteId string
+	apMac string
+	speedTestCommand *SpeedTestCommand
+}
+
+func (r APAPITriggerSpeedTestRequest) SpeedTestCommand(speedTestCommand SpeedTestCommand) APAPITriggerSpeedTestRequest {
+	r.speedTestCommand = &speedTestCommand
+	return r
+}
+
+func (r APAPITriggerSpeedTestRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.TriggerSpeedTestExecute(r)
+}
+
+/*
+TriggerSpeedTest Start speed test
+
+The speed test is initiated by device [apMac]. Different MAC addresses indicates a different speed test.(Only for P2P device)<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34817  -  Failed to start speedTest, root AP is not connected.<br/>-34818  -  Failed to start speedTest, child AP is not connected.<br/>-39344  -  This parent AP already in speed testing.<br/>-39360  -  The current AP’s firmware does not support the link speed test. Please update its firmware and try again.<br/>-39362  -  Mesh configurations of the device is lost. Please try to forget and then adopt it again.<br/>-39365  -  The Client AP’s firmware does not support the link speed test.(From the Main to the Client) Please update its firmware and try again.<br/>-39366  -  The Main AP’s firmware does not support the link speed test.(From Client to Main) Please update its firmware and try again.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
+ @return APAPITriggerSpeedTestRequest
+
+Deprecated
+*/
+func (a *APAPIService) TriggerSpeedTest(ctx context.Context, omadacId string, siteId string, apMac string) APAPITriggerSpeedTestRequest {
+	return APAPITriggerSpeedTestRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		apMac: apMac,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+// Deprecated
+func (a *APAPIService) TriggerSpeedTestExecute(r APAPITriggerSpeedTestRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.TriggerSpeedTest")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -11526,31 +13753,33 @@ func (a *ApAPIService) TriggerSpeedTestExecute(r ApAPITriggerSpeedTestRequest) (
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApAPIUpdateApLocationUseGpsRequest struct {
+type APAPIUpdateApLocationUseGpsRequest struct {
 	ctx context.Context
-	ApiService ApAPI
+	ApiService APAPI
 	omadacId string
 	siteId string
 	apMac string
 }
 
-func (r ApAPIUpdateApLocationUseGpsRequest) Execute() (*OperationResponseApLocationConfigOpenApiVO, *http.Response, error) {
+func (r APAPIUpdateApLocationUseGpsRequest) Execute() (*OperationResponseApLocationConfigOpenApiVO, *http.Response, error) {
 	return r.ApiService.UpdateApLocationUseGpsExecute(r)
 }
 
 /*
 UpdateApLocationUseGps Update AP location info use GPS
 
-Update AP location info use GPS, only support gps function aps can get valid data.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-39358  -  The AP failed to get valid location information from the GPS module.
+Update AP location info use GPS, only support gps function APs can get valid data.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39303  -  AP does not exist.<br/>-39358  -  The AP failed to get valid location information from the GPS module.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param apMac AP MAC address, like AA-BB-CC-DD-EE-FF
- @return ApAPIUpdateApLocationUseGpsRequest
+ @return APAPIUpdateApLocationUseGpsRequest
+
+Deprecated
 */
-func (a *ApAPIService) UpdateApLocationUseGps(ctx context.Context, omadacId string, siteId string, apMac string) ApAPIUpdateApLocationUseGpsRequest {
-	return ApAPIUpdateApLocationUseGpsRequest{
+func (a *APAPIService) UpdateApLocationUseGps(ctx context.Context, omadacId string, siteId string, apMac string) APAPIUpdateApLocationUseGpsRequest {
+	return APAPIUpdateApLocationUseGpsRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -11561,7 +13790,8 @@ func (a *ApAPIService) UpdateApLocationUseGps(ctx context.Context, omadacId stri
 
 // Execute executes the request
 //  @return OperationResponseApLocationConfigOpenApiVO
-func (a *ApAPIService) UpdateApLocationUseGpsExecute(r ApAPIUpdateApLocationUseGpsRequest) (*OperationResponseApLocationConfigOpenApiVO, *http.Response, error) {
+// Deprecated
+func (a *APAPIService) UpdateApLocationUseGpsExecute(r APAPIUpdateApLocationUseGpsRequest) (*OperationResponseApLocationConfigOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
@@ -11569,7 +13799,7 @@ func (a *ApAPIService) UpdateApLocationUseGpsExecute(r ApAPIUpdateApLocationUseG
 		localVarReturnValue  *OperationResponseApLocationConfigOpenApiVO
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ApAPIService.UpdateApLocationUseGps")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "APAPIService.UpdateApLocationUseGps")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}

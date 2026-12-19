@@ -4,10 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**LagId** | Pointer to **int32** |  | [optional] 
-**MlagEnable** | Pointer to **bool** |  | [optional] 
-**Name** | Pointer to **string** |  | [optional] 
-**Ports** | Pointer to **[]int32** |  | [optional] 
+**Id** | Pointer to **int32** | Lag ID. | [optional] 
+**LagId** | Pointer to **int32** | Lag ID. This field will be removed in a future release; use id instead. | [optional] 
+**MlagEnable** | Pointer to **bool** | Whether MLAG is enabled on the LAG. | [optional] 
+**Name** | Pointer to **string** | The name of the LAG. | [optional] 
+**Ports** | Pointer to **[]int32** | The member ports of the LAG. | [optional] 
 
 ## Methods
 
@@ -27,6 +28,31 @@ will change when the set of required properties is changed
 NewLagInfoVOWithDefaults instantiates a new LagInfoVO object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetId
+
+`func (o *LagInfoVO) GetId() int32`
+
+GetId returns the Id field if non-nil, zero value otherwise.
+
+### GetIdOk
+
+`func (o *LagInfoVO) GetIdOk() (*int32, bool)`
+
+GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetId
+
+`func (o *LagInfoVO) SetId(v int32)`
+
+SetId sets Id field to given value.
+
+### HasId
+
+`func (o *LagInfoVO) HasId() bool`
+
+HasId returns a boolean if a field has been set.
 
 ### GetLagId
 

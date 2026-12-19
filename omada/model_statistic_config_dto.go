@@ -19,9 +19,9 @@ var _ MappedNullable = &StatisticConfigDTO{}
 
 // StatisticConfigDTO struct for StatisticConfigDTO
 type StatisticConfigDTO struct {
-	// AutoRefresh should be a value as follows:DISABLE,ENABLE
+	// AutoRefresh should be a value as follows:DISABLE,ENABLE.
 	AutoRefresh *string `json:"autoRefresh,omitempty"`
-	// RefreshInterval should be within the range of 3 to 300
+	// RefreshInterval should be within the range of 3 to 300. Unit: second.
 	RefreshInterval *int32 `json:"refreshInterval,omitempty"`
 }
 

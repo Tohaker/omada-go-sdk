@@ -19,9 +19,13 @@ var _ MappedNullable = &OsgLtePinSettingVO{}
 
 // OsgLtePinSettingVO struct for OsgLtePinSettingVO
 type OsgLtePinSettingVO struct {
+	// SIM PIN automatic unlock enabled status.
 	AutoUnLock *bool `json:"autoUnLock,omitempty"`
+	// SIM card status.
 	CardStatus *int32 `json:"cardStatus,omitempty"`
+	// SIM PIN lock enabled status.
 	PinLock *bool `json:"pinLock,omitempty"`
+	// Currently active SIM card for dual-SIM single-standby devices.
 	SimCardUsed *int32 `json:"simCardUsed,omitempty"`
 }
 

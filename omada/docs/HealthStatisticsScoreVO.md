@@ -5,6 +5,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AverageCount** | Pointer to **int32** | The number of average level device or client, whose health score is between 4 and 7 | [optional] 
+**CalculatingCount** | Pointer to **int32** | The number of calculating level device or client, whose health score is -4 | [optional] 
+**DisconnectedCount** | Pointer to **int32** | The number of disconnected level device or client, whose health score is -3 | [optional] 
 **GoodCount** | Pointer to **int32** | The number of good level device or client, whose health score is between 8 and 10 | [optional] 
 **NoDataCount** | Pointer to **int32** | The number of noData level device or client, whose health score is 0 | [optional] 
 **PoorCount** | Pointer to **int32** | The number of good poor device or client, whose health score is between 1 and 3 | [optional] 
@@ -52,6 +54,56 @@ SetAverageCount sets AverageCount field to given value.
 `func (o *HealthStatisticsScoreVO) HasAverageCount() bool`
 
 HasAverageCount returns a boolean if a field has been set.
+
+### GetCalculatingCount
+
+`func (o *HealthStatisticsScoreVO) GetCalculatingCount() int32`
+
+GetCalculatingCount returns the CalculatingCount field if non-nil, zero value otherwise.
+
+### GetCalculatingCountOk
+
+`func (o *HealthStatisticsScoreVO) GetCalculatingCountOk() (*int32, bool)`
+
+GetCalculatingCountOk returns a tuple with the CalculatingCount field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCalculatingCount
+
+`func (o *HealthStatisticsScoreVO) SetCalculatingCount(v int32)`
+
+SetCalculatingCount sets CalculatingCount field to given value.
+
+### HasCalculatingCount
+
+`func (o *HealthStatisticsScoreVO) HasCalculatingCount() bool`
+
+HasCalculatingCount returns a boolean if a field has been set.
+
+### GetDisconnectedCount
+
+`func (o *HealthStatisticsScoreVO) GetDisconnectedCount() int32`
+
+GetDisconnectedCount returns the DisconnectedCount field if non-nil, zero value otherwise.
+
+### GetDisconnectedCountOk
+
+`func (o *HealthStatisticsScoreVO) GetDisconnectedCountOk() (*int32, bool)`
+
+GetDisconnectedCountOk returns a tuple with the DisconnectedCount field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDisconnectedCount
+
+`func (o *HealthStatisticsScoreVO) SetDisconnectedCount(v int32)`
+
+SetDisconnectedCount sets DisconnectedCount field to given value.
+
+### HasDisconnectedCount
+
+`func (o *HealthStatisticsScoreVO) HasDisconnectedCount() bool`
+
+HasDisconnectedCount returns a boolean if a field has been set.
 
 ### GetGoodCount
 

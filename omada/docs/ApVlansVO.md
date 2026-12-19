@@ -8,9 +8,9 @@ Name | Type | Description | Notes
 **LocalVlanId** | Pointer to **int32** | Vlan ID | [optional] 
 **LocalVlanNetworkId** | Pointer to **string** | Network ID | [optional] 
 **Name** | Pointer to **string** | Network Name | [optional] 
-**NativePort** | Pointer to **[]string** | Native Port List | [optional] 
-**TagPort** | Pointer to **[]string** | Tag Port List | [optional] 
-**UntagPort** | Pointer to **[]string** | Untag Port List | [optional] 
+**NativePorts** | Pointer to **[]string** | Native Port List | [optional] 
+**TagPorts** | Pointer to **[]string** | Tag Port List | [optional] 
+**UntagPorts** | Pointer to **[]string** | Untag Port List | [optional] 
 
 ## Methods
 
@@ -131,80 +131,80 @@ SetName sets Name field to given value.
 
 HasName returns a boolean if a field has been set.
 
-### GetNativePort
+### GetNativePorts
 
-`func (o *ApVlansVO) GetNativePort() []string`
+`func (o *ApVlansVO) GetNativePorts() []string`
 
-GetNativePort returns the NativePort field if non-nil, zero value otherwise.
+GetNativePorts returns the NativePorts field if non-nil, zero value otherwise.
 
-### GetNativePortOk
+### GetNativePortsOk
 
-`func (o *ApVlansVO) GetNativePortOk() (*[]string, bool)`
+`func (o *ApVlansVO) GetNativePortsOk() (*[]string, bool)`
 
-GetNativePortOk returns a tuple with the NativePort field if it's non-nil, zero value otherwise
+GetNativePortsOk returns a tuple with the NativePorts field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetNativePort
+### SetNativePorts
 
-`func (o *ApVlansVO) SetNativePort(v []string)`
+`func (o *ApVlansVO) SetNativePorts(v []string)`
 
-SetNativePort sets NativePort field to given value.
+SetNativePorts sets NativePorts field to given value.
 
-### HasNativePort
+### HasNativePorts
 
-`func (o *ApVlansVO) HasNativePort() bool`
+`func (o *ApVlansVO) HasNativePorts() bool`
 
-HasNativePort returns a boolean if a field has been set.
+HasNativePorts returns a boolean if a field has been set.
 
-### GetTagPort
+### GetTagPorts
 
-`func (o *ApVlansVO) GetTagPort() []string`
+`func (o *ApVlansVO) GetTagPorts() []string`
 
-GetTagPort returns the TagPort field if non-nil, zero value otherwise.
+GetTagPorts returns the TagPorts field if non-nil, zero value otherwise.
 
-### GetTagPortOk
+### GetTagPortsOk
 
-`func (o *ApVlansVO) GetTagPortOk() (*[]string, bool)`
+`func (o *ApVlansVO) GetTagPortsOk() (*[]string, bool)`
 
-GetTagPortOk returns a tuple with the TagPort field if it's non-nil, zero value otherwise
+GetTagPortsOk returns a tuple with the TagPorts field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetTagPort
+### SetTagPorts
 
-`func (o *ApVlansVO) SetTagPort(v []string)`
+`func (o *ApVlansVO) SetTagPorts(v []string)`
 
-SetTagPort sets TagPort field to given value.
+SetTagPorts sets TagPorts field to given value.
 
-### HasTagPort
+### HasTagPorts
 
-`func (o *ApVlansVO) HasTagPort() bool`
+`func (o *ApVlansVO) HasTagPorts() bool`
 
-HasTagPort returns a boolean if a field has been set.
+HasTagPorts returns a boolean if a field has been set.
 
-### GetUntagPort
+### GetUntagPorts
 
-`func (o *ApVlansVO) GetUntagPort() []string`
+`func (o *ApVlansVO) GetUntagPorts() []string`
 
-GetUntagPort returns the UntagPort field if non-nil, zero value otherwise.
+GetUntagPorts returns the UntagPorts field if non-nil, zero value otherwise.
 
-### GetUntagPortOk
+### GetUntagPortsOk
 
-`func (o *ApVlansVO) GetUntagPortOk() (*[]string, bool)`
+`func (o *ApVlansVO) GetUntagPortsOk() (*[]string, bool)`
 
-GetUntagPortOk returns a tuple with the UntagPort field if it's non-nil, zero value otherwise
+GetUntagPortsOk returns a tuple with the UntagPorts field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetUntagPort
+### SetUntagPorts
 
-`func (o *ApVlansVO) SetUntagPort(v []string)`
+`func (o *ApVlansVO) SetUntagPorts(v []string)`
 
-SetUntagPort sets UntagPort field to given value.
+SetUntagPorts sets UntagPorts field to given value.
 
-### HasUntagPort
+### HasUntagPorts
 
-`func (o *ApVlansVO) HasUntagPort() bool`
+`func (o *ApVlansVO) HasUntagPorts() bool`
 
-HasUntagPort returns a boolean if a field has been set.
+HasUntagPorts returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

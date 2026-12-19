@@ -4,9 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**IsMaster** | Pointer to **bool** |  | [optional] 
-**VrrpId** | Pointer to **int32** |  | [optional] 
-**VrrpName** | Pointer to **string** |  | [optional] 
+**IsMaster** | Pointer to **bool** | Whether the VRRP member is the master for this group. | [optional] 
+**VlanId** | Pointer to **int32** | vlan interface Id of VRRP | [optional] 
+**VrrpId** | Pointer to **int32** | VRRP group ID. | [optional] 
+**VrrpName** | Pointer to **string** | VRRP group name. | [optional] 
 
 ## Methods
 
@@ -51,6 +52,31 @@ SetIsMaster sets IsMaster field to given value.
 `func (o *VrrpGroupDTO) HasIsMaster() bool`
 
 HasIsMaster returns a boolean if a field has been set.
+
+### GetVlanId
+
+`func (o *VrrpGroupDTO) GetVlanId() int32`
+
+GetVlanId returns the VlanId field if non-nil, zero value otherwise.
+
+### GetVlanIdOk
+
+`func (o *VrrpGroupDTO) GetVlanIdOk() (*int32, bool)`
+
+GetVlanIdOk returns a tuple with the VlanId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetVlanId
+
+`func (o *VrrpGroupDTO) SetVlanId(v int32)`
+
+SetVlanId sets VlanId field to given value.
+
+### HasVlanId
+
+`func (o *VrrpGroupDTO) HasVlanId() bool`
+
+HasVlanId returns a boolean if a field has been set.
 
 ### GetVrrpId
 

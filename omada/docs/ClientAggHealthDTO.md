@@ -4,10 +4,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Fair** | Pointer to **int32** | The Quantity of Fair Clients | [optional] 
-**Good** | Pointer to **int32** | The Quantity of Good Clients | [optional] 
-**NoData** | Pointer to **int32** | The Quantity of noData Clients | [optional] 
-**Poor** | Pointer to **int32** | The Quantity of Poor Clients | [optional] 
+**Fair** | Pointer to **int32** | Number of clients with fair health. | [optional] 
+**Good** | Pointer to **int32** | Number of clients with good health. | [optional] 
+**NoData** | Pointer to **int32** | Number of clients without health data. | [optional] 
+**Poor** | Pointer to **int32** | Number of clients with poor health. | [optional] 
 
 ## Methods
 

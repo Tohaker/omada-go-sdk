@@ -26,7 +26,7 @@ type SwitchAPI interface {
 	/*
 	AddPortTag Create new switch port label
 
-	Create new switch port label.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify
+	Create new switch port label. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/>Device Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -36,13 +36,13 @@ type SwitchAPI interface {
 	AddPortTag(ctx context.Context, omadacId string, siteId string) SwitchAPIAddPortTagRequest
 
 	// AddPortTagExecute executes the request
-	//  @return PortTagOpenApiVO
-	AddPortTagExecute(r SwitchAPIAddPortTagRequest) (*PortTagOpenApiVO, *http.Response, error)
+	//  @return OperationResponseCreatePortTagResVO
+	AddPortTagExecute(r SwitchAPIAddPortTagRequest) (*OperationResponseCreatePortTagResVO, *http.Response, error)
 
 	/*
-	BatchApplySwitchNetwork Batch modify switch vlan interfaces.
+	BatchApplySwitchNetwork Batch modify switch VLAN interfaces
 
-	Batch modify switch vlan interfaces.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33538  -  The number of VLAN Interface entries has reached the limit.<br/>-33549  -  Only one VLAN interface can be enabled for the switches in a LAN network whose VLAN Type is Multiple.<br/>-39700  -  Switch does not exist
+	Batch modify switch VLAN interfaces.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33538  -  The number of VLAN Interface entries has reached the limit.<br/>-33549  -  Only one VLAN interface can be enabled for the switches in a LAN network whose VLAN Type is Multiple.<br/>-39700  -  Switch does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -57,9 +57,9 @@ type SwitchAPI interface {
 	BatchApplySwitchNetworkExecute(r SwitchAPIBatchApplySwitchNetworkRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	BatchModifyESLoopbackControl Batch modify switch loopback control (Agile Series)
+	BatchModifyESLoopbackControl Batch modify switch loopback control (Agile series)
 
-	Batch modify Agile Series switch loopback control.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39743  -  The Non-Agile Series switch should use the corresponding path.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
+	Batch modify Agile Series switch loopback control.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-39743  -  The Non-Agile Series Switch should use the corresponding path.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -75,7 +75,7 @@ type SwitchAPI interface {
 	/*
 	BatchModifyLoopbackControl Batch modify switch loopback control
 
-	Batch modify switch loopback control.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39742  -  The Agile Series Switch should use the corresponding path.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
+	Batch modify switch loopback control.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-39742  -  The Agile Series Switch should use the corresponding path.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -91,7 +91,7 @@ type SwitchAPI interface {
 	/*
 	BatchModifySwitchPort Batch modify switch port
 
-	Batch modify switch port.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
+	Batch modify switch port.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -108,7 +108,7 @@ type SwitchAPI interface {
 	/*
 	BatchModifySwitchesPortLag Batch modify switches ports and lags
 
-	Batch modify switches ports and lags.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify
+	Batch modify switches ports and lags.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/>Device Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -122,9 +122,9 @@ type SwitchAPI interface {
 	BatchModifySwitchesPortLagExecute(r SwitchAPIBatchModifySwitchesPortLagRequest) (*OperationResponseString, *http.Response, error)
 
 	/*
-	BatchPortPoERecovery Switch port poe recovery.
+	BatchPortPoERecovery Switch port PoE recovery
 
-	Switch port poe recovery.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39051  -  Operation failed. Please try again later.<br/>-39700  -  Switch does not exist<br/>-60004  -  The device is not activated.
+	Switch port PoE recovery.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-39051  -  Operation failed. Please try again later.<br/>-39700  -  Switch does not exist.<br/>-60004  -  The device is not activated.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -141,7 +141,7 @@ type SwitchAPI interface {
 	/*
 	BatchSetNameForGivenPorts1 Batch set name for given ports
 
-	Batch set name for given ports.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
+	Batch set name for given ports.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  Port does not exist.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -156,9 +156,9 @@ type SwitchAPI interface {
 	BatchSetNameForGivenPorts1Execute(r SwitchAPIBatchSetNameForGivenPorts1Request) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	BatchSetPoeModeForGivenPorts1 Batch set poe mode for given ports
+	BatchSetPoeModeForGivenPorts1 Batch set PoE mode for given ports
 
-	Batch set poe mode for given ports. Please enable profile override first to use this interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-39737  -  Profile override setting is disabled.<br/>-39747  -  This switch does not support PoE.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
+	Batch set PoE mode for given ports. Please enable profile override first to use this interface.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  Port does not exist.<br/>-39737  -  Profile override setting is disabled.<br/>-39747  -  This switch does not support PoE.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -175,7 +175,7 @@ type SwitchAPI interface {
 	/*
 	BatchSetPortStatusForGivenPorts1 Batch set status for given ports
 
-	Batch set status for given ports. <br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-39723  -  Cannot choose mirroring or aggregating ports to batch modify.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
+	Batch set status for given ports. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  Port does not exist.<br/>-39723  -  Cannot choose mirroring or aggregating ports to batch modify.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -192,7 +192,7 @@ type SwitchAPI interface {
 	/*
 	BatchSetProfileOverrideForGivenPorts1 Batch set profile-override for given ports
 
-	Batch set profile-override for given ports.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
+	Batch set profile-override for given ports.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  Port does not exist.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -209,7 +209,7 @@ type SwitchAPI interface {
 	/*
 	CancelCableTest Cancel cable test
 
-	Cancel cable test.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+	Cancel cable test.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -226,7 +226,7 @@ type SwitchAPI interface {
 	/*
 	ClearOswPortCounters Clear the switches ports counters
 
-	Clear the switches ports counters.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify
+	Clear the switches ports counters.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/>Device Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -240,9 +240,9 @@ type SwitchAPI interface {
 	ClearOswPortCountersExecute(r SwitchAPIClearOswPortCountersRequest) (*OperationResponseString, *http.Response, error)
 
 	/*
-	CreateLoopbackInterface Create Loopback Interface
+	CreateLoopbackInterface Create loopback interface
 
-	Create Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+	Create Loopback Interface. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -259,7 +259,7 @@ type SwitchAPI interface {
 	/*
 	CreateOswVrf Create new vrf
 
-	Create new vrf.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39945  -  This switch VRF name is reserved for device management purposes, please use a different name.<br/>-39970  -  The number of VRF entries in this switch has reached the limit.<br/>-39971  -  This switch VRF Name already exists.
+	Create new vrf. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-39945  -  This switch VRF name is reserved for device management purposes, please use a different name.<br/>-39970  -  The number of VRF entries in this switch has reached the limit.<br/>-39971  -  This switch VRF Name already exists.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -276,24 +276,44 @@ type SwitchAPI interface {
 	/*
 	CreateStaticRouting Create switch staticRouting
 
-	Create switch staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+	Create switch staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param switchMac Switch MAC address, like AA-BB-CC-DD-EE-FF
 	@return SwitchAPICreateStaticRoutingRequest
+
+	Deprecated
 	*/
 	CreateStaticRouting(ctx context.Context, omadacId string, siteId string, switchMac string) SwitchAPICreateStaticRoutingRequest
 
 	// CreateStaticRoutingExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	CreateStaticRoutingExecute(r SwitchAPICreateStaticRoutingRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	DeleteLoopbackInterface Delete Loopback Interface
+	CreateSwitchStaticRouting Create switch staticRouting
 
-	Delete Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+	Create switch staticRouting. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param switchMac Switch MAC address, like AA-BB-CC-DD-EE-FF
+	@return SwitchAPICreateSwitchStaticRoutingRequest
+	*/
+	CreateSwitchStaticRouting(ctx context.Context, omadacId string, siteId string, switchMac string) SwitchAPICreateSwitchStaticRoutingRequest
+
+	// CreateSwitchStaticRoutingExecute executes the request
+	//  @return OperationResponseWithoutResult
+	CreateSwitchStaticRoutingExecute(r SwitchAPICreateSwitchStaticRoutingRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	DeleteLoopbackInterface Delete loopback interface
+
+	Delete Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -311,7 +331,7 @@ type SwitchAPI interface {
 	/*
 	DeleteOswVrf Delete vrf
 
-	Delete vrf.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39947  -  The default VRF cannot be deleted.<br/>-39972  -  This VRF in use cannot be deleted.<br/>-39975  -  Switch VRF does not exist.
+	Delete vrf.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-39947  -  The default VRF cannot be deleted.<br/>-39972  -  This VRF in use cannot be deleted.<br/>-39975  -  Switch VRF does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -329,23 +349,26 @@ type SwitchAPI interface {
 	/*
 	DeletePortTag Delete an existing switch port label
 
-	Delete an existing switch port label.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify
+	Delete an existing switch port label.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/>Device Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return SwitchAPIDeletePortTagRequest
+
+	Deprecated
 	*/
 	DeletePortTag(ctx context.Context, omadacId string, siteId string) SwitchAPIDeletePortTagRequest
 
 	// DeletePortTagExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	DeletePortTagExecute(r SwitchAPIDeletePortTagRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	DeleteStaticRouting Delete switch staticRouting
 
-	Delete switch staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+	Delete switch staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -353,23 +376,26 @@ type SwitchAPI interface {
 	@param switchMac Switch MAC address, like AA-BB-CC-DD-EE-FF
 	@param staticRoutingId Static routing ID
 	@return SwitchAPIDeleteStaticRoutingRequest
+
+	Deprecated
 	*/
 	DeleteStaticRouting(ctx context.Context, omadacId string, siteId string, switchMac string, staticRoutingId string) SwitchAPIDeleteStaticRoutingRequest
 
 	// DeleteStaticRoutingExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	DeleteStaticRoutingExecute(r SwitchAPIDeleteStaticRoutingRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	DeleteSwitchLag Delete switch lag
+	DeleteSwitchLag Delete switch LAG
 
-	Delete switch lag.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
+	Delete switch lag.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param switchMac Switch MAC address, like AA-BB-CC-DD-EE-FF
-	@param lagId Lag ID
+	@param lagId LAG ID
 	@return SwitchAPIDeleteSwitchLagRequest
 	*/
 	DeleteSwitchLag(ctx context.Context, omadacId string, siteId string, switchMac string, lagId string) SwitchAPIDeleteSwitchLagRequest
@@ -379,9 +405,44 @@ type SwitchAPI interface {
 	DeleteSwitchLagExecute(r SwitchAPIDeleteSwitchLagRequest) (*OperationResponseString, *http.Response, error)
 
 	/*
-	GetBatchRpvstInstances Get Batch Rpvst Instances
+	DeleteSwitchPortTag Delete an existing switch port label
 
-	Get Batch Rpvst Instances.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+	Delete an existing switch port label.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/>Device Config Page Modify
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param tagId Tag ID
+	@return SwitchAPIDeleteSwitchPortTagRequest
+	*/
+	DeleteSwitchPortTag(ctx context.Context, omadacId string, siteId string, tagId string) SwitchAPIDeleteSwitchPortTagRequest
+
+	// DeleteSwitchPortTagExecute executes the request
+	//  @return OperationResponseWithoutResult
+	DeleteSwitchPortTagExecute(r SwitchAPIDeleteSwitchPortTagRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	DeleteSwitchStaticRouting Delete switch staticRouting
+
+	Delete switch staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param switchMac Switch MAC address, like AA-BB-CC-DD-EE-FF
+	@param staticRoutingId Static routing ID
+	@return SwitchAPIDeleteSwitchStaticRoutingRequest
+	*/
+	DeleteSwitchStaticRouting(ctx context.Context, omadacId string, siteId string, switchMac string, staticRoutingId string) SwitchAPIDeleteSwitchStaticRoutingRequest
+
+	// DeleteSwitchStaticRoutingExecute executes the request
+	//  @return OperationResponseWithoutResult
+	DeleteSwitchStaticRoutingExecute(r SwitchAPIDeleteSwitchStaticRoutingRequest) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	GetBatchRpvstInstances Query batch Rpvst Instances
+
+	Query Batch Rpvst Instances.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -391,13 +452,13 @@ type SwitchAPI interface {
 	GetBatchRpvstInstances(ctx context.Context, omadacId string, siteId string) SwitchAPIGetBatchRpvstInstancesRequest
 
 	// GetBatchRpvstInstancesExecute executes the request
-	//  @return OperationResponse
-	GetBatchRpvstInstancesExecute(r SwitchAPIGetBatchRpvstInstancesRequest) (*OperationResponse, *http.Response, error)
+	//  @return OperationResponseListOswRpvstInstanceVO
+	GetBatchRpvstInstancesExecute(r SwitchAPIGetBatchRpvstInstancesRequest) (*OperationResponseListOswRpvstInstanceVO, *http.Response, error)
 
 	/*
-	GetBatchSelectOswDetailsView Get the switches and ports detail in batches
+	GetBatchSelectOswDetailsView Query the switches and ports detail in batches
 
-	Get the switches and ports detail in batches.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Device Config Page View Only
+	Query the switches and ports detail in batches.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Device Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -411,9 +472,9 @@ type SwitchAPI interface {
 	GetBatchSelectOswDetailsViewExecute(r SwitchAPIGetBatchSelectOswDetailsViewRequest) (*OperationResponseListOswDetailBatchSelectedVO, *http.Response, error)
 
 	/*
-	GetBatchSwitchExistNetworks Get the networks intersections existing on multiple switches
+	GetBatchSwitchExistNetworks Query the networks intersections existing on multiple switches
 
-	Get the networks intersections existing on multiple switches.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+	Query the networks intersections existing on multiple switches.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -423,13 +484,13 @@ type SwitchAPI interface {
 	GetBatchSwitchExistNetworks(ctx context.Context, omadacId string, siteId string) SwitchAPIGetBatchSwitchExistNetworksRequest
 
 	// GetBatchSwitchExistNetworksExecute executes the request
-	//  @return OperationResponseLanNetworkOpenApiV2GridVOLanNetworkSplitOpenApiVO
-	GetBatchSwitchExistNetworksExecute(r SwitchAPIGetBatchSwitchExistNetworksRequest) (*OperationResponseLanNetworkOpenApiV2GridVOLanNetworkSplitOpenApiVO, *http.Response, error)
+	//  @return OperationResponseOpenApiListVOLanNetworkSplitOpenApiVO
+	GetBatchSwitchExistNetworksExecute(r SwitchAPIGetBatchSwitchExistNetworksRequest) (*OperationResponseOpenApiListVOLanNetworkSplitOpenApiVO, *http.Response, error)
 
 	/*
 	GetCableTestFullResults Get the cable test full results
 
-	Get the cable test full results.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+	Get the cable test full results.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -446,7 +507,7 @@ type SwitchAPI interface {
 	/*
 	GetCableTestIncrementResults Get the cable test increment results
 
-	Get the cable test increment results.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+	Get the cable test increment results.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -463,7 +524,7 @@ type SwitchAPI interface {
 	/*
 	GetCableTestLogs Get the cable test logs
 
-	Get the cable test logs.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+	Get the cable test logs.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -480,7 +541,7 @@ type SwitchAPI interface {
 	/*
 	GetCableTestOswPorts Get the port list used for cable test
 
-	Get the port list used for cable test.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+	Get the port list used for cable test.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -495,9 +556,9 @@ type SwitchAPI interface {
 	GetCableTestOswPortsExecute(r SwitchAPIGetCableTestOswPortsRequest) (*OperationResponseListOswCableTestPortVO, *http.Response, error)
 
 	/*
-	GetESGeneralConfig Get switch general config (Agile Series )
+	GetESGeneralConfig Get switch general config (Agile series )
 
-	Get Agile Series switch general config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39743  -  The Non-Agile Series switch should use the corresponding path.
+	Get Agile Series switch general config.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-39743  -  The Non-Agile Series Switch should use the corresponding path.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -512,9 +573,9 @@ type SwitchAPI interface {
 	GetESGeneralConfigExecute(r SwitchAPIGetESGeneralConfigRequest) (*OperationResponseEasyManagedSwitchGeneralConfigDetail, *http.Response, error)
 
 	/*
-	GetESInfo Get switch info (Agile Series)
+	GetESInfo Get switch info (Agile series)
 
-	Get Agile Series switch info.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39743  -  The Non-Agile Series switch should use the corresponding path.
+	Get Agile Series switch info.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39743  -  The Non-Agile Series Switch should use the corresponding path.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -529,9 +590,9 @@ type SwitchAPI interface {
 	GetESInfoExecute(r SwitchAPIGetESInfoRequest) (*OperationResponseEasyManageOverviewInfo, *http.Response, error)
 
 	/*
-	GetESNetworkOverview Query Agile Series switch valid network
+	GetESNetworkOverview Query Agile series switch valid network
 
-	Query Agile Series switch valid network.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39748  -  This request is only for the Agile Series Switch.
+	Query Agile Series switch valid network.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-39748  -  This request is only for the Agile Series Switch.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -548,7 +609,7 @@ type SwitchAPI interface {
 	/*
 	GetGeneralConfig Get switch general config
 
-	Get switch general config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39742  -  The Agile Series Switch should use the corresponding path.
+	Get switch general config.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-39742  -  The Agile Series Switch should use the corresponding path.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -563,9 +624,9 @@ type SwitchAPI interface {
 	GetGeneralConfigExecute(r SwitchAPIGetGeneralConfigRequest) (*OperationResponseSwitchGeneralConfig, *http.Response, error)
 
 	/*
-	GetGridDhcpUserList Get switch dhcp user list
+	GetGridDhcpUserList Get switch DHCP user list
 
-	Get switch dhcp user list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Settings Manager View Only<br/>Network Config Page View Only
+	Get switch DHCP user list.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -580,9 +641,9 @@ type SwitchAPI interface {
 	GetGridDhcpUserListExecute(r SwitchAPIGetGridDhcpUserListRequest) (*OperationResponseDhcpUserGridVODhcpUserVO, *http.Response, error)
 
 	/*
-	GetGridLldpNeighborTable Get switch lldp neighbor table
+	GetGridLldpNeighborTable Get switch LLDP neighbor table
 
-	Get switch lldp neighbor table.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+	Get switch lldp neighbor table.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -597,9 +658,9 @@ type SwitchAPI interface {
 	GetGridLldpNeighborTableExecute(r SwitchAPIGetGridLldpNeighborTableRequest) (*OperationResponseGridVOOswLldpNeighborVO, *http.Response, error)
 
 	/*
-	GetGridOspfNeighborTable Get switch ospf neighbor table
+	GetGridOspfNeighborTable Get switch OSPF neighbor table
 
-	Get switch ospf neighbor table.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+	Get switch OSPF neighbor table.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -614,9 +675,9 @@ type SwitchAPI interface {
 	GetGridOspfNeighborTableExecute(r SwitchAPIGetGridOspfNeighborTableRequest) (*OperationResponseOswOspfNeighborGridVOOswOspfNeighborVO, *http.Response, error)
 
 	/*
-	GetGridPortAndLagNetworks1 Get the networks used on switch's ports and LAGs
+	GetGridPortAndLagNetworks1 Get the networks used on switch's ports and lags
 
-	Get the networks used on switch's ports and LAGs.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+	Get the networks used on switch's ports and LAGs.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -627,13 +688,13 @@ type SwitchAPI interface {
 	GetGridPortAndLagNetworks1(ctx context.Context, omadacId string, siteId string, switchMac string) SwitchAPIGetGridPortAndLagNetworks1Request
 
 	// GetGridPortAndLagNetworks1Execute executes the request
-	//  @return GridVOOswNetworkBriefInfoOpenApiVO
-	GetGridPortAndLagNetworks1Execute(r SwitchAPIGetGridPortAndLagNetworks1Request) (*GridVOOswNetworkBriefInfoOpenApiVO, *http.Response, error)
+	//  @return OperationResponseGridVOOswNetworkBriefInfoOpenApiVO
+	GetGridPortAndLagNetworks1Execute(r SwitchAPIGetGridPortAndLagNetworks1Request) (*OperationResponseGridVOOswNetworkBriefInfoOpenApiVO, *http.Response, error)
 
 	/*
-	GetGridPortAndLagNetworksDetail Get the networks detail (including the vlan related ports and lags info) used on switch's ports and LAGs
+	GetGridPortAndLagNetworksDetail Get the networks detail (including the VLAN related ports and lags info) used on switch's ports and lags
 
-	Get the networks detail (including the vlan related ports and lags info) used on switch's ports and LAGs.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+	Get the networks detail (including the VLAN related ports and lags info) used on switch's ports and LAGs.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -644,30 +705,50 @@ type SwitchAPI interface {
 	GetGridPortAndLagNetworksDetail(ctx context.Context, omadacId string, siteId string, switchMac string) SwitchAPIGetGridPortAndLagNetworksDetailRequest
 
 	// GetGridPortAndLagNetworksDetailExecute executes the request
-	//  @return GridVOOswNetworkDetailInfoOpenApiVO
-	GetGridPortAndLagNetworksDetailExecute(r SwitchAPIGetGridPortAndLagNetworksDetailRequest) (*GridVOOswNetworkDetailInfoOpenApiVO, *http.Response, error)
+	//  @return OperationResponseGridVOOswNetworkDetailInfoOpenApiVO
+	GetGridPortAndLagNetworksDetailExecute(r SwitchAPIGetGridPortAndLagNetworksDetailRequest) (*OperationResponseGridVOOswNetworkDetailInfoOpenApiVO, *http.Response, error)
 
 	/*
 	GetGridStaticRouting Get grid switch staticRouting
 
-	Get grid switch staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+	Get grid switch staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param switchMac Switch MAC address, like AA-BB-CC-DD-EE-FF
 	@return SwitchAPIGetGridStaticRoutingRequest
+
+	Deprecated
 	*/
 	GetGridStaticRouting(ctx context.Context, omadacId string, siteId string, switchMac string) SwitchAPIGetGridStaticRoutingRequest
 
 	// GetGridStaticRoutingExecute executes the request
 	//  @return OperationResponseOswStaticRoutingGridVOOswStaticRoutingVO
+	// Deprecated
 	GetGridStaticRoutingExecute(r SwitchAPIGetGridStaticRoutingRequest) (*OperationResponseOswStaticRoutingGridVOOswStaticRoutingVO, *http.Response, error)
+
+	/*
+	GetGridSwitchStaticRouting Get grid switch staticRouting
+
+	Get grid switch staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param switchMac Switch MAC address, like AA-BB-CC-DD-EE-FF
+	@return SwitchAPIGetGridSwitchStaticRoutingRequest
+	*/
+	GetGridSwitchStaticRouting(ctx context.Context, omadacId string, siteId string, switchMac string) SwitchAPIGetGridSwitchStaticRoutingRequest
+
+	// GetGridSwitchStaticRoutingExecute executes the request
+	//  @return OperationResponseOswStaticRoutingGridVOOswStaticRoutingVO
+	GetGridSwitchStaticRoutingExecute(r SwitchAPIGetGridSwitchStaticRoutingRequest) (*OperationResponseOswStaticRoutingGridVOOswStaticRoutingVO, *http.Response, error)
 
 	/*
 	GetGridSwitchesPortsCounters Get the switches ports counters information
 
-	Get the switches ports information.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Device Config Page View Only
+	Get the switches ports information.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Device Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -683,7 +764,7 @@ type SwitchAPI interface {
 	/*
 	GetGridSwitchesPortsOverview Get the switches ports overview
 
-	Get the switches ports overview.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Device Config Page View Only
+	Get the switches ports overview.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Device Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -697,9 +778,9 @@ type SwitchAPI interface {
 	GetGridSwitchesPortsOverviewExecute(r SwitchAPIGetGridSwitchesPortsOverviewRequest) (*OperationResponseGridVOOswPortsSettingOverviewVO, *http.Response, error)
 
 	/*
-	GetGridSwitchesPortsPoe Get the switches ports poe information
+	GetGridSwitchesPortsPoe Get the switches ports PoE information
 
-	Get the switches ports poe information.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Device Config Page View Only
+	Get the switches ports PoE information.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Device Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -715,7 +796,7 @@ type SwitchAPI interface {
 	/*
 	GetGridVrf Get the vrfs on the switch
 
-	Get the vrfs on the switch.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+	Get the vrfs on the switch.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -732,7 +813,7 @@ type SwitchAPI interface {
 	/*
 	GetL3SwitchUsedSdmNum Get the used sdm template num on the campus series switches
 
-	Get the used template num on the campus series switches.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+	Get the used template num on the campus series switches.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -747,9 +828,9 @@ type SwitchAPI interface {
 	GetL3SwitchUsedSdmNumExecute(r SwitchAPIGetL3SwitchUsedSdmNumRequest) (*OperationResponseOswL3SdmApplicationVO, *http.Response, error)
 
 	/*
-	GetOswDDMInfo Get osw ddm info.
+	GetOswDDMInfo Get OSW DDM info
 
-	Get osw ddm info.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+	Get OSW ddm info.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -766,7 +847,7 @@ type SwitchAPI interface {
 	/*
 	GetOswDetailInfoListForPortsView Get the switches detail for ports view
 
-	Get the switches detail for ports view.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Device Config Page View Only
+	Get the switches detail for ports view.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Device Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -780,27 +861,27 @@ type SwitchAPI interface {
 	GetOswDetailInfoListForPortsViewExecute(r SwitchAPIGetOswDetailInfoListForPortsViewRequest) (*OperationResponseListOswDetailForPortsViewVO, *http.Response, error)
 
 	/*
-	GetOswForGivenLanNetworkIdAndVlan Get the paging query for the osws with given network id and vlan
+	GetOswForGivenLanNetworkIdAndVlan Get the paging query for the osws with given network ID and VLAN
 
-	Get the paging query for the osws with given network id and vlan<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33503  -  This network does not exist.
+	Get the paging query for the osws with given network id and VLAN<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33503  -  This network does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@param networkId networkId
-	@param vlan vlan
+	@param networkId Network ID
+	@param vlan VLAN ID
 	@return SwitchAPIGetOswForGivenLanNetworkIdAndVlanRequest
 	*/
 	GetOswForGivenLanNetworkIdAndVlan(ctx context.Context, omadacId string, siteId string, networkId string, vlan string) SwitchAPIGetOswForGivenLanNetworkIdAndVlanRequest
 
 	// GetOswForGivenLanNetworkIdAndVlanExecute executes the request
-	//  @return OperationResponse
-	GetOswForGivenLanNetworkIdAndVlanExecute(r SwitchAPIGetOswForGivenLanNetworkIdAndVlanRequest) (*OperationResponse, *http.Response, error)
+	//  @return OperationResponseGridVOOswDataVO
+	GetOswForGivenLanNetworkIdAndVlanExecute(r SwitchAPIGetOswForGivenLanNetworkIdAndVlanRequest) (*OperationResponseGridVOOswDataVO, *http.Response, error)
 
 	/*
-	GetOswsDetails Get the details of osws with given omadacid, siteid and macs and stackIds.
+	GetOswsDetails Query the details of osws with given omadacid, siteid and MACs and stackIds
 
-	Get the details of osws with given omadacid, siteid and macs and stackIds.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+	Query the details of osws with given omadacid, siteid and macs and stackIds.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -810,64 +891,70 @@ type SwitchAPI interface {
 	GetOswsDetails(ctx context.Context, omadacId string, siteId string) SwitchAPIGetOswsDetailsRequest
 
 	// GetOswsDetailsExecute executes the request
-	//  @return OperationResponse
-	GetOswsDetailsExecute(r SwitchAPIGetOswsDetailsRequest) (*OperationResponse, *http.Response, error)
+	//  @return OperationResponseListOswDataVO
+	GetOswsDetailsExecute(r SwitchAPIGetOswsDetailsRequest) (*OperationResponseListOswDataVO, *http.Response, error)
 
 	/*
 	GetOswsSupportArpDetect Get the paging query for the osws that support arp detect.
 
-	Get the paging query for the osws that support arp detect.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Network Config Page View Only
+	Get the paging query for the osws that support arp detect.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return SwitchAPIGetOswsSupportArpDetectRequest
+
+	Deprecated
 	*/
 	GetOswsSupportArpDetect(ctx context.Context, omadacId string, siteId string) SwitchAPIGetOswsSupportArpDetectRequest
 
 	// GetOswsSupportArpDetectExecute executes the request
 	//  @return OperationResponse
+	// Deprecated
 	GetOswsSupportArpDetectExecute(r SwitchAPIGetOswsSupportArpDetectRequest) (*OperationResponse, *http.Response, error)
 
 	/*
 	GetOswsSupportDhcpSnoop Get the paging query for the osws that support dhcp snoop.
 
-	Get the paging query for the osws that support dhcp snoop.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Network Config Page View Only
+	Get the paging query for the osws that support dhcp snoop.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@return SwitchAPIGetOswsSupportDhcpSnoopRequest
+
+	Deprecated
 	*/
 	GetOswsSupportDhcpSnoop(ctx context.Context, omadacId string, siteId string) SwitchAPIGetOswsSupportDhcpSnoopRequest
 
 	// GetOswsSupportDhcpSnoopExecute executes the request
 	//  @return OperationResponse
+	// Deprecated
 	GetOswsSupportDhcpSnoopExecute(r SwitchAPIGetOswsSupportDhcpSnoopRequest) (*OperationResponse, *http.Response, error)
 
 	/*
-	GetPortAndLagNetwork1 Get the switch's ports and LAGs that the network affects
+	GetPortAndLagNetwork1 Get the switch's ports and lags that the network affects
 
-	Get the switch's ports and LAGs that the network affects.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33503  -  This network does not exist.<br/>-39700  -  Switch does not exist
+	Get the switch's ports and LAGs that the network affects.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33503  -  This network does not exist.<br/>-39700  -  Switch does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param switchMac Switch MAC address, like AA-BB-CC-DD-EE-FF
-	@param networkId Switch network ID.
-	@param vlan VLAN.
+	@param networkId Network ID
+	@param vlan VLAN ID
 	@return SwitchAPIGetPortAndLagNetwork1Request
 	*/
 	GetPortAndLagNetwork1(ctx context.Context, omadacId string, siteId string, switchMac string, networkId string, vlan string) SwitchAPIGetPortAndLagNetwork1Request
 
 	// GetPortAndLagNetwork1Execute executes the request
-	//  @return OswPortAndLagNetworkVO
-	GetPortAndLagNetwork1Execute(r SwitchAPIGetPortAndLagNetwork1Request) (*OswPortAndLagNetworkVO, *http.Response, error)
+	//  @return OperationResponseOswPortAndLagNetworkVO
+	GetPortAndLagNetwork1Execute(r SwitchAPIGetPortAndLagNetwork1Request) (*OperationResponseOswPortAndLagNetworkVO, *http.Response, error)
 
 	/*
 	GetPortTags Get switch port label list
 
-	Get switch port label list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Device Config Page View Only<br/>Network Config Page View Only
+	Get switch port label list.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Device Config Page View Only<br/>Network Config Page View Only
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -877,13 +964,13 @@ type SwitchAPI interface {
 	GetPortTags(ctx context.Context, omadacId string, siteId string) SwitchAPIGetPortTagsRequest
 
 	// GetPortTagsExecute executes the request
-	//  @return []PortTagOpenApiVO
-	GetPortTagsExecute(r SwitchAPIGetPortTagsRequest) ([]PortTagOpenApiVO, *http.Response, error)
+	//  @return OperationResponseListPortTagOpenApiVO
+	GetPortTagsExecute(r SwitchAPIGetPortTagsRequest) (*OperationResponseListPortTagOpenApiVO, *http.Response, error)
 
 	/*
 	GetRpvstInstances Get Rpvst Instances
 
-	Get Rpvst Instances.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+	Get Rpvst Instances.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -894,13 +981,13 @@ type SwitchAPI interface {
 	GetRpvstInstances(ctx context.Context, omadacId string, siteId string, switchMac string) SwitchAPIGetRpvstInstancesRequest
 
 	// GetRpvstInstancesExecute executes the request
-	//  @return OperationResponse
-	GetRpvstInstancesExecute(r SwitchAPIGetRpvstInstancesRequest) (*OperationResponse, *http.Response, error)
+	//  @return OperationResponseListOswRpvstInstanceVO
+	GetRpvstInstancesExecute(r SwitchAPIGetRpvstInstancesRequest) (*OperationResponseListOswRpvstInstanceVO, *http.Response, error)
 
 	/*
-	GetStpInstancesDetail Get StpInstanceDetail
+	GetStpInstancesDetail Query StpInstanceDetail
 
-	Get StpInstanceDetail.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+	Query StpInstanceDetail.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -911,13 +998,45 @@ type SwitchAPI interface {
 	GetStpInstancesDetail(ctx context.Context, omadacId string, siteId string, switchMac string) SwitchAPIGetStpInstancesDetailRequest
 
 	// GetStpInstancesDetailExecute executes the request
-	//  @return OperationResponse
-	GetStpInstancesDetailExecute(r SwitchAPIGetStpInstancesDetailRequest) (*OperationResponse, *http.Response, error)
+	//  @return OperationResponseStpInstanceDetailResponseVO
+	GetStpInstancesDetailExecute(r SwitchAPIGetStpInstancesDetailRequest) (*OperationResponseStpInstanceDetailResponseVO, *http.Response, error)
+
+	/*
+	GetSupportArpDetect Get the paging query for the osws that support ARP detect
+
+	Get the paging query for the osws that support arp detect.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Network Config Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return SwitchAPIGetSupportArpDetectRequest
+	*/
+	GetSupportArpDetect(ctx context.Context, omadacId string, siteId string) SwitchAPIGetSupportArpDetectRequest
+
+	// GetSupportArpDetectExecute executes the request
+	//  @return OperationResponseGridVOOswDataVO
+	GetSupportArpDetectExecute(r SwitchAPIGetSupportArpDetectRequest) (*OperationResponseGridVOOswDataVO, *http.Response, error)
+
+	/*
+	GetSupportDhcpSnoop Get the paging query for the osws that support DHCP snoop
+
+	Get the paging query for the osws that support DHCP snoop.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Network Config Page View Only
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@return SwitchAPIGetSupportDhcpSnoopRequest
+	*/
+	GetSupportDhcpSnoop(ctx context.Context, omadacId string, siteId string) SwitchAPIGetSupportDhcpSnoopRequest
+
+	// GetSupportDhcpSnoopExecute executes the request
+	//  @return OperationResponseGridVOOswDataVO
+	GetSupportDhcpSnoopExecute(r SwitchAPIGetSupportDhcpSnoopRequest) (*OperationResponseGridVOOswDataVO, *http.Response, error)
 
 	/*
 	GetSwitchExistNetworks Get the networks existing on the switch
 
-	Get the networks existing on the switch.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+	Get the networks existing on the switch.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -928,13 +1047,13 @@ type SwitchAPI interface {
 	GetSwitchExistNetworks(ctx context.Context, omadacId string, siteId string, switchMac string) SwitchAPIGetSwitchExistNetworksRequest
 
 	// GetSwitchExistNetworksExecute executes the request
-	//  @return OperationResponseLanNetworkOpenApiV2GridVOLanNetworkSplitOpenApiVO
-	GetSwitchExistNetworksExecute(r SwitchAPIGetSwitchExistNetworksRequest) (*OperationResponseLanNetworkOpenApiV2GridVOLanNetworkSplitOpenApiVO, *http.Response, error)
+	//  @return OperationResponseOpenApiListVOLanNetworkSplitOpenApiVO
+	GetSwitchExistNetworksExecute(r SwitchAPIGetSwitchExistNetworksRequest) (*OperationResponseOpenApiListVOLanNetworkSplitOpenApiVO, *http.Response, error)
 
 	/*
 	GetSwitchInfo Get switch info
 
-	Get switch info.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39742  -  The Agile Series Switch should use the corresponding path.
+	Get switch info.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39742  -  The Agile Series Switch should use the corresponding path.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -949,9 +1068,27 @@ type SwitchAPI interface {
 	GetSwitchInfoExecute(r SwitchAPIGetSwitchInfoRequest) (*OperationResponseSwitchOverviewInfo, *http.Response, error)
 
 	/*
+	GetSwitchLagUsedFunctions List functions using the specified LAG
+
+	Get the list of functions that reference the specified switch lag, for example: [SWITCH-ACL, SWITCH-QOS]<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-39704  -  Invalid LAG ID.<br/>-39712  -  LAG does not exist.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param switchMac Switch MAC address, like AA-BB-CC-DD-EE-FF
+	@param lagId LAG ID
+	@return SwitchAPIGetSwitchLagUsedFunctionsRequest
+	*/
+	GetSwitchLagUsedFunctions(ctx context.Context, omadacId string, siteId string, switchMac string, lagId string) SwitchAPIGetSwitchLagUsedFunctionsRequest
+
+	// GetSwitchLagUsedFunctionsExecute executes the request
+	//  @return OperationResponseListString
+	GetSwitchLagUsedFunctionsExecute(r SwitchAPIGetSwitchLagUsedFunctionsRequest) (*OperationResponseListString, *http.Response, error)
+
+	/*
 	GetSwitchUsedSdmNum Get the used sdm template num on the switch
 
-	Get the used template num on the switch.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+	Get the used template num on the switch.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -966,9 +1103,9 @@ type SwitchAPI interface {
 	GetSwitchUsedSdmNumExecute(r SwitchAPIGetSwitchUsedSdmNumRequest) (*OperationResponseOswSdmApplicationVO, *http.Response, error)
 
 	/*
-	ListSwitchBriefInterfaces List Switch Brief Interfaces
+	ListSwitchBriefInterfaces List switch brief interfaces
 
-	List Switch Brief Interfaces for OSPF Configurations, include VLAN Interface and Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+	List Switch Brief Interfaces for OSPF Configurations, include VLAN Interface and Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -983,9 +1120,26 @@ type SwitchAPI interface {
 	ListSwitchBriefInterfacesExecute(r SwitchAPIListSwitchBriefInterfacesRequest) (*OperationResponseListOswInterfaceBriefVO, *http.Response, error)
 
 	/*
-	ListSwitchInterfaces List Switch Interfaces
+	ListSwitchInterfaceRuntime List switch interface runtime information
 
-	List Switch Interfaces, include VLAN Interface and Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+	List runtime information for Switch VLAN Interfaces and Loopback Interfaces.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param switchMac Switch MAC address, like AA-BB-CC-DD-EE-FF
+	@return SwitchAPIListSwitchInterfaceRuntimeRequest
+	*/
+	ListSwitchInterfaceRuntime(ctx context.Context, omadacId string, siteId string, switchMac string) SwitchAPIListSwitchInterfaceRuntimeRequest
+
+	// ListSwitchInterfaceRuntimeExecute executes the request
+	//  @return OperationResponseListOswInterfaceOpenApi
+	ListSwitchInterfaceRuntimeExecute(r SwitchAPIListSwitchInterfaceRuntimeRequest) (*OperationResponseListOswInterfaceOpenApi, *http.Response, error)
+
+	/*
+	ListSwitchInterfaces List switch interfaces
+
+	List Switch Interfaces, include VLAN Interface and Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1000,9 +1154,9 @@ type SwitchAPI interface {
 	ListSwitchInterfacesExecute(r SwitchAPIListSwitchInterfacesRequest) (*OperationResponseOswInterfaceGridOswInterfaceOpenApi, *http.Response, error)
 
 	/*
-	ListSwitchNetworks Query switch vlan interface infos.
+	ListSwitchNetworks Query switch VLAN interface infos
 
-	Query switch vlan interface infos.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-44402  -  Device template does not exist.
+	Query switch VLAN interface infos.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-44402  -  Device template does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1017,9 +1171,9 @@ type SwitchAPI interface {
 	ListSwitchNetworksExecute(r SwitchAPIListSwitchNetworksRequest) (*OperationResponseOswNetworkGridOswNetworkOpenApi, *http.Response, error)
 
 	/*
-	ModfiyLoopbackInterface Modify Loopback Interface
+	ModfiyLoopbackInterface Modify loopback interface
 
-	Modify Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+	Modify Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1035,9 +1189,9 @@ type SwitchAPI interface {
 	ModfiyLoopbackInterfaceExecute(r SwitchAPIModfiyLoopbackInterfaceRequest) (*OperationResponse, *http.Response, error)
 
 	/*
-	ModifyESGeneralConfig Modify switch general config (Agile Series)
+	ModifyESGeneralConfig Modify switch general config (Agile series)
 
-	Modify Agile Series switch general config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39743  -  The Non-Agile Series switch should use the corresponding path.
+	Modify Agile Series switch general config.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-39743  -  The Non-Agile Series Switch should use the corresponding path.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1052,9 +1206,9 @@ type SwitchAPI interface {
 	ModifyESGeneralConfigExecute(r SwitchAPIModifyESGeneralConfigRequest) (*OperationResponseESDetailVO, *http.Response, error)
 
 	/*
-	ModifyESLoopbackControl Modify switch loopback control (Agile Series)
+	ModifyESLoopbackControl Modify switch loopback control (Agile series)
 
-	Modify Agile Series switch loopback control.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39743  -  The Non-Agile Series switch should use the corresponding path.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
+	Modify Agile Series switch loopback control.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-39743  -  The Non-Agile Series Switch should use the corresponding path.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1071,7 +1225,7 @@ type SwitchAPI interface {
 	/*
 	ModifyGeneralConfig Modify switch general config
 
-	Modify switch general config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39742  -  The Agile Series Switch should use the corresponding path.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
+	Modify switch general config.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-39742  -  The Agile Series Switch should use the corresponding path.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1088,7 +1242,7 @@ type SwitchAPI interface {
 	/*
 	ModifyLoopbackControl Modify switch loopback control
 
-	Modify switch loopback control.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39742  -  The Agile Series Switch should use the corresponding path.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
+	Modify switch loopback control.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-39742  -  The Agile Series Switch should use the corresponding path.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1105,7 +1259,7 @@ type SwitchAPI interface {
 	/*
 	ModifyOswVrf Modify vrf
 
-	Modify vrf.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39948  -  The default VRF cannot be edited.<br/>-39971  -  This switch VRF Name already exists.<br/>-39973  -  This VRF is being used by other IPv6 functions and the IPv6 address-family cannot be disabled.<br/>-39975  -  Switch VRF does not exist.
+	Modify vrf.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-39948  -  The default VRF cannot be edited.<br/>-39971  -  This switch VRF Name already exists.<br/>-39973  -  This VRF is being used by other IPv6 functions and the IPv6 address-family cannot be disabled.<br/>-39975  -  Switch VRF does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1121,9 +1275,9 @@ type SwitchAPI interface {
 	ModifyOswVrfExecute(r SwitchAPIModifyOswVrfRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	ModifyPmtudStatus1 Modify Path MTU Discovery
+	ModifyPmtudStatus1 Modify Path MTU discovery
 
-	modify Path MTU Discovery.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+	modify Path MTU Discovery.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1140,7 +1294,7 @@ type SwitchAPI interface {
 	/*
 	ModifyPortTag Modify an existing switch port label
 
-	Modify an existing switch port label.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify
+	Modify an existing switch port label.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/>Device Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1156,7 +1310,7 @@ type SwitchAPI interface {
 	/*
 	ModifyStaticRouting Modify switch staticRouting
 
-	Modify switch staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+	Modify switch staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1164,23 +1318,26 @@ type SwitchAPI interface {
 	@param switchMac Switch MAC address, like AA-BB-CC-DD-EE-FF
 	@param staticRoutingId Static routing ID
 	@return SwitchAPIModifyStaticRoutingRequest
+
+	Deprecated
 	*/
 	ModifyStaticRouting(ctx context.Context, omadacId string, siteId string, switchMac string, staticRoutingId string) SwitchAPIModifyStaticRoutingRequest
 
 	// ModifyStaticRoutingExecute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	ModifyStaticRoutingExecute(r SwitchAPIModifyStaticRoutingRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	ModifySwitchLag Modify switch lag
+	ModifySwitchLag Modify switch LAG
 
-	Modify switch lag.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
+	Modify switch lag.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param switchMac Switch MAC address, like AA-BB-CC-DD-EE-FF
-	@param lagId Lag ID
+	@param lagId LAG ID
 	@return SwitchAPIModifySwitchLagRequest
 	*/
 	ModifySwitchLag(ctx context.Context, omadacId string, siteId string, switchMac string, lagId string) SwitchAPIModifySwitchLagRequest
@@ -1190,15 +1347,15 @@ type SwitchAPI interface {
 	ModifySwitchLagExecute(r SwitchAPIModifySwitchLagRequest) (*OperationResponseString, *http.Response, error)
 
 	/*
-	ModifySwitchNetwork Modify switch network config.
+	ModifySwitchNetwork Modify switch network config
 
-	Modify switch network config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33529  -  The network cannot be disabled because it has been configured as the Management VLAN.<br/>-33538  -  The number of VLAN Interface entries has reached the limit.<br/>-33549  -  Only one VLAN interface can be enabled for the switches in a LAN network whose VLAN Type is Multiple.<br/>-33555  -  The IP range you set for the VLAN Interface conflicts with the IP range of another VLAN Interface.<br/>-35207  -  IP address is null or invalid.<br/>-39700  -  Switch does not exist<br/>-39710  -  Management VLAN does not exist.
+	Modify switch network config.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33538  -  The number of VLAN Interface entries has reached the limit.<br/>-33549  -  Only one VLAN interface can be enabled for the switches in a LAN network whose VLAN Type is Multiple.<br/>-33555  -  The IP range you set for the VLAN Interface conflicts with the IP range of another VLAN Interface.<br/>-33572  -  This VLAN interface cannot be unset as the management VLAN.<br/>-35207  -  IP address is null or invalid.<br/>-39700  -  Switch does not exist.<br/>-39710  -  Management VLAN does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param switchMac Switch MAC address, like AA-BB-CC-DD-EE-FF
-	@param networkId Switch network ID.
+	@param networkId Network ID
 	@return SwitchAPIModifySwitchNetworkRequest
 	*/
 	ModifySwitchNetwork(ctx context.Context, omadacId string, siteId string, switchMac string, networkId string) SwitchAPIModifySwitchNetworkRequest
@@ -1210,7 +1367,7 @@ type SwitchAPI interface {
 	/*
 	ModifySwitchPort Modify switch port
 
-	Modify switch port.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
+	Modify switch port.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1226,26 +1383,27 @@ type SwitchAPI interface {
 	ModifySwitchPortExecute(r SwitchAPIModifySwitchPortRequest) (*OperationResponseString, *http.Response, error)
 
 	/*
-	MspMoveToCustomer Move site to target customer
+	ModifySwitchStaticRouting Modify switch staticRouting
 
-	Move site to target customer<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33421  -  The gateway model in the target site is different from the gateway model configured in the WAN Settings Overrides in the original site.<br/>-39034  -  Failed to move this site because the devices are upgrading.<br/>-39035  -  Failed to move this site because the devices are rebooting.<br/>-39036  -  Failed to move this site because the devices are synchronizing configurations.<br/>-39037  -  Failed to move this site because the devices are provisioning.<br/>-39050  -  This device does not exist.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
+	Modify switch staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param mspId MSP ID
-	@param customerId Customer ID
+	@param omadacId Omada ID
 	@param siteId Site ID
-	@return SwitchAPIMspMoveToCustomerRequest
+	@param switchMac Switch MAC address, like AA-BB-CC-DD-EE-FF
+	@param staticRoutingId Static routing ID
+	@return SwitchAPIModifySwitchStaticRoutingRequest
 	*/
-	MspMoveToCustomer(ctx context.Context, mspId string, customerId string, siteId string) SwitchAPIMspMoveToCustomerRequest
+	ModifySwitchStaticRouting(ctx context.Context, omadacId string, siteId string, switchMac string, staticRoutingId string) SwitchAPIModifySwitchStaticRoutingRequest
 
-	// MspMoveToCustomerExecute executes the request
+	// ModifySwitchStaticRoutingExecute executes the request
 	//  @return OperationResponseWithoutResult
-	MspMoveToCustomerExecute(r SwitchAPIMspMoveToCustomerRequest) (*OperationResponseWithoutResult, *http.Response, error)
+	ModifySwitchStaticRoutingExecute(r SwitchAPIModifySwitchStaticRoutingRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	SetNameForGivenPort1 Set name for given port
 
-	Set name for given port.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
+	Set name for given port.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  Port does not exist.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1261,15 +1419,15 @@ type SwitchAPI interface {
 	SetNameForGivenPort1Execute(r SwitchAPISetNameForGivenPort1Request) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	SetPoeModeForGivenPort1 Set poe mode for given port
+	SetPoeModeForGivenPort1 Set PoE mode for given port
 
-	Set poe mode for given port. Please enable profile override first to use this interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-39737  -  Profile override setting is disabled.<br/>-39747  -  This switch does not support PoE.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
+	Set PoE mode for given port. Please enable profile override first to use this interface.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  Port does not exist.<br/>-39737  -  Profile override setting is disabled.<br/>-39747  -  This switch does not support PoE.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param switchMac Switch MAC address, like AA-BB-CC-DD-EE-FF
-	@param port Port
+	@param port Port ID
 	@return SwitchAPISetPoeModeForGivenPort1Request
 	*/
 	SetPoeModeForGivenPort1(ctx context.Context, omadacId string, siteId string, switchMac string, port string) SwitchAPISetPoeModeForGivenPort1Request
@@ -1281,13 +1439,13 @@ type SwitchAPI interface {
 	/*
 	SetPortModeForGivenPort1 Set port status for given port
 
-	Set port status for given port. <br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-39738  -  Cannot choose mirroring or aggregating port to modify status.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
+	Set port status for given port. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  Port does not exist.<br/>-39738  -  Cannot choose mirroring or aggregating port to modify status.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
 	@param switchMac Switch MAC address, like AA-BB-CC-DD-EE-FF
-	@param port Port
+	@param port Port ID
 	@return SwitchAPISetPortModeForGivenPort1Request
 	*/
 	SetPortModeForGivenPort1(ctx context.Context, omadacId string, siteId string, switchMac string, port string) SwitchAPISetPortModeForGivenPort1Request
@@ -1299,7 +1457,7 @@ type SwitchAPI interface {
 	/*
 	SetProfileForGivenPort1 Set profile for given port
 
-	Set profile for given port.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33507  -  This profile does not exist.<br/>-33558  -  The profile does not support the Agile Series Switch.<br/>-33564  -  The number of VLANs has reached the limit of the Agile Series Switch.<br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
+	Set profile for given port.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33507  -  This Profile does not exist.<br/>-33558  -  The profile does not support the Agile Series Switch.<br/>-33564  -  The number of VLANs has reached the limit of the Agile Series Switch.<br/>-39050  -  This device does not exist.<br/>-39701  -  Port does not exist.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1307,17 +1465,38 @@ type SwitchAPI interface {
 	@param switchMac Switch MAC address, like AA-BB-CC-DD-EE-FF
 	@param port Port ID
 	@return SwitchAPISetProfileForGivenPort1Request
+
+	Deprecated
 	*/
 	SetProfileForGivenPort1(ctx context.Context, omadacId string, siteId string, switchMac string, port string) SwitchAPISetProfileForGivenPort1Request
 
 	// SetProfileForGivenPort1Execute executes the request
 	//  @return OperationResponseWithoutResult
+	// Deprecated
 	SetProfileForGivenPort1Execute(r SwitchAPISetProfileForGivenPort1Request) (*OperationResponseWithoutResult, *http.Response, error)
+
+	/*
+	SetProfileForGivenPortV2 Set profile for given port
+
+	Set profile for given port.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33507  -  This Profile does not exist.<br/>-33558  -  The profile does not support the Agile Series Switch.<br/>-33564  -  The number of VLANs has reached the limit of the Agile Series Switch.<br/>-39050  -  This device does not exist.<br/>-39701  -  Port does not exist.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@param siteId Site ID
+	@param switchMac Switch MAC address, like AA-BB-CC-DD-EE-FF
+	@param port Port ID
+	@return SwitchAPISetProfileForGivenPortV2Request
+	*/
+	SetProfileForGivenPortV2(ctx context.Context, omadacId string, siteId string, switchMac string, port string) SwitchAPISetProfileForGivenPortV2Request
+
+	// SetProfileForGivenPortV2Execute executes the request
+	//  @return OperationResponseWithoutResult
+	SetProfileForGivenPortV2Execute(r SwitchAPISetProfileForGivenPortV2Request) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
 	SetProfileOverrideForGivenPort1 Set profile-override for given port
 
-	Set profile-override for given port.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
+	Set profile-override for given port.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  Port does not exist.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1335,7 +1514,7 @@ type SwitchAPI interface {
 	/*
 	StartCableTest Start cable test
 
-	Start cable test.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+	Start cable test.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1366,14 +1545,14 @@ func (r SwitchAPIAddPortTagRequest) CreatePortTagOpenApiVO(createPortTagOpenApiV
 	return r
 }
 
-func (r SwitchAPIAddPortTagRequest) Execute() (*PortTagOpenApiVO, *http.Response, error) {
+func (r SwitchAPIAddPortTagRequest) Execute() (*OperationResponseCreatePortTagResVO, *http.Response, error) {
 	return r.ApiService.AddPortTagExecute(r)
 }
 
 /*
 AddPortTag Create new switch port label
 
-Create new switch port label.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify
+Create new switch port label. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/>Device Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1390,13 +1569,13 @@ func (a *SwitchAPIService) AddPortTag(ctx context.Context, omadacId string, site
 }
 
 // Execute executes the request
-//  @return PortTagOpenApiVO
-func (a *SwitchAPIService) AddPortTagExecute(r SwitchAPIAddPortTagRequest) (*PortTagOpenApiVO, *http.Response, error) {
+//  @return OperationResponseCreatePortTagResVO
+func (a *SwitchAPIService) AddPortTagExecute(r SwitchAPIAddPortTagRequest) (*OperationResponseCreatePortTagResVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *PortTagOpenApiVO
+		localVarReturnValue  *OperationResponseCreatePortTagResVO
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SwitchAPIService.AddPortTag")
@@ -1504,9 +1683,9 @@ func (r SwitchAPIBatchApplySwitchNetworkRequest) Execute() (*OperationResponseWi
 }
 
 /*
-BatchApplySwitchNetwork Batch modify switch vlan interfaces.
+BatchApplySwitchNetwork Batch modify switch VLAN interfaces
 
-Batch modify switch vlan interfaces.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33538  -  The number of VLAN Interface entries has reached the limit.<br/>-33549  -  Only one VLAN interface can be enabled for the switches in a LAN network whose VLAN Type is Multiple.<br/>-39700  -  Switch does not exist
+Batch modify switch VLAN interfaces.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33538  -  The number of VLAN Interface entries has reached the limit.<br/>-33549  -  Only one VLAN interface can be enabled for the switches in a LAN network whose VLAN Type is Multiple.<br/>-39700  -  Switch does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1639,9 +1818,9 @@ func (r SwitchAPIBatchModifyESLoopbackControlRequest) Execute() (*OperationRespo
 }
 
 /*
-BatchModifyESLoopbackControl Batch modify switch loopback control (Agile Series)
+BatchModifyESLoopbackControl Batch modify switch loopback control (Agile series)
 
-Batch modify Agile Series switch loopback control.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39743  -  The Non-Agile Series switch should use the corresponding path.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
+Batch modify Agile Series switch loopback control.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-39743  -  The Non-Agile Series Switch should use the corresponding path.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1773,7 +1952,7 @@ func (r SwitchAPIBatchModifyLoopbackControlRequest) Execute() (*OperationRespons
 /*
 BatchModifyLoopbackControl Batch modify switch loopback control
 
-Batch modify switch loopback control.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39742  -  The Agile Series Switch should use the corresponding path.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
+Batch modify switch loopback control.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-39742  -  The Agile Series Switch should use the corresponding path.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1906,7 +2085,7 @@ func (r SwitchAPIBatchModifySwitchPortRequest) Execute() (*OperationResponseStri
 /*
 BatchModifySwitchPort Batch modify switch port
 
-Batch modify switch port.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
+Batch modify switch port.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2041,7 +2220,7 @@ func (r SwitchAPIBatchModifySwitchesPortLagRequest) Execute() (*OperationRespons
 /*
 BatchModifySwitchesPortLag Batch modify switches ports and lags
 
-Batch modify switches ports and lags.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify
+Batch modify switches ports and lags.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/>Device Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2172,9 +2351,9 @@ func (r SwitchAPIBatchPortPoERecoveryRequest) Execute() (*OperationResponseOswPo
 }
 
 /*
-BatchPortPoERecovery Switch port poe recovery.
+BatchPortPoERecovery Switch port PoE recovery
 
-Switch port poe recovery.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations (site copying, restoring, template synchronizing, etc.) are being performed on this site. Please wait and try again later.<br/>-39051  -  Operation failed. Please try again later.<br/>-39700  -  Switch does not exist<br/>-60004  -  The device is not activated.
+Switch port PoE recovery.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-39051  -  Operation failed. Please try again later.<br/>-39700  -  Switch does not exist.<br/>-60004  -  The device is not activated.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2310,7 +2489,7 @@ func (r SwitchAPIBatchSetNameForGivenPorts1Request) Execute() (*OperationRespons
 /*
 BatchSetNameForGivenPorts1 Batch set name for given ports
 
-Batch set name for given ports.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
+Batch set name for given ports.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  Port does not exist.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2444,9 +2623,9 @@ func (r SwitchAPIBatchSetPoeModeForGivenPorts1Request) Execute() (*OperationResp
 }
 
 /*
-BatchSetPoeModeForGivenPorts1 Batch set poe mode for given ports
+BatchSetPoeModeForGivenPorts1 Batch set PoE mode for given ports
 
-Batch set poe mode for given ports. Please enable profile override first to use this interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-39737  -  Profile override setting is disabled.<br/>-39747  -  This switch does not support PoE.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
+Batch set PoE mode for given ports. Please enable profile override first to use this interface.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  Port does not exist.<br/>-39737  -  Profile override setting is disabled.<br/>-39747  -  This switch does not support PoE.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2582,7 +2761,7 @@ func (r SwitchAPIBatchSetPortStatusForGivenPorts1Request) Execute() (*OperationR
 /*
 BatchSetPortStatusForGivenPorts1 Batch set status for given ports
 
-Batch set status for given ports. <br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-39723  -  Cannot choose mirroring or aggregating ports to batch modify.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
+Batch set status for given ports. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  Port does not exist.<br/>-39723  -  Cannot choose mirroring or aggregating ports to batch modify.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2718,7 +2897,7 @@ func (r SwitchAPIBatchSetProfileOverrideForGivenPorts1Request) Execute() (*Opera
 /*
 BatchSetProfileOverrideForGivenPorts1 Batch set profile-override for given ports
 
-Batch set profile-override for given ports.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
+Batch set profile-override for given ports.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  Port does not exist.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2848,7 +3027,7 @@ func (r SwitchAPICancelCableTestRequest) Execute() (*OperationResponseWithoutRes
 /*
 CancelCableTest Cancel cable test
 
-Cancel cable test.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+Cancel cable test.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2978,7 +3157,7 @@ func (r SwitchAPIClearOswPortCountersRequest) Execute() (*OperationResponseStrin
 /*
 ClearOswPortCounters Clear the switches ports counters
 
-Clear the switches ports counters.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify
+Clear the switches ports counters.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/>Device Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3109,9 +3288,9 @@ func (r SwitchAPICreateLoopbackInterfaceRequest) Execute() (*OperationResponseOs
 }
 
 /*
-CreateLoopbackInterface Create Loopback Interface
+CreateLoopbackInterface Create loopback interface
 
-Create Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+Create Loopback Interface. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3247,7 +3426,7 @@ func (r SwitchAPICreateOswVrfRequest) Execute() (*OperationResponseResponseIdVO,
 /*
 CreateOswVrf Create new vrf
 
-Create new vrf.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39945  -  This switch VRF name is reserved for device management purposes, please use a different name.<br/>-39970  -  The number of VRF entries in this switch has reached the limit.<br/>-39971  -  This switch VRF Name already exists.
+Create new vrf. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-39945  -  This switch VRF name is reserved for device management purposes, please use a different name.<br/>-39970  -  The number of VRF entries in this switch has reached the limit.<br/>-39971  -  This switch VRF Name already exists.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3383,13 +3562,15 @@ func (r SwitchAPICreateStaticRoutingRequest) Execute() (*OperationResponseWithou
 /*
 CreateStaticRouting Create switch staticRouting
 
-Create switch staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+Create switch staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param switchMac Switch MAC address, like AA-BB-CC-DD-EE-FF
  @return SwitchAPICreateStaticRoutingRequest
+
+Deprecated
 */
 func (a *SwitchAPIService) CreateStaticRouting(ctx context.Context, omadacId string, siteId string, switchMac string) SwitchAPICreateStaticRoutingRequest {
 	return SwitchAPICreateStaticRoutingRequest{
@@ -3403,6 +3584,7 @@ func (a *SwitchAPIService) CreateStaticRouting(ctx context.Context, omadacId str
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *SwitchAPIService) CreateStaticRoutingExecute(r SwitchAPICreateStaticRoutingRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
@@ -3498,6 +3680,142 @@ func (a *SwitchAPIService) CreateStaticRoutingExecute(r SwitchAPICreateStaticRou
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type SwitchAPICreateSwitchStaticRoutingRequest struct {
+	ctx context.Context
+	ApiService SwitchAPI
+	omadacId string
+	siteId string
+	switchMac string
+	oswStaticRoutingConfigOpenApiVO *OswStaticRoutingConfigOpenApiVO
+}
+
+func (r SwitchAPICreateSwitchStaticRoutingRequest) OswStaticRoutingConfigOpenApiVO(oswStaticRoutingConfigOpenApiVO OswStaticRoutingConfigOpenApiVO) SwitchAPICreateSwitchStaticRoutingRequest {
+	r.oswStaticRoutingConfigOpenApiVO = &oswStaticRoutingConfigOpenApiVO
+	return r
+}
+
+func (r SwitchAPICreateSwitchStaticRoutingRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.CreateSwitchStaticRoutingExecute(r)
+}
+
+/*
+CreateSwitchStaticRouting Create switch staticRouting
+
+Create switch staticRouting. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param switchMac Switch MAC address, like AA-BB-CC-DD-EE-FF
+ @return SwitchAPICreateSwitchStaticRoutingRequest
+*/
+func (a *SwitchAPIService) CreateSwitchStaticRouting(ctx context.Context, omadacId string, siteId string, switchMac string) SwitchAPICreateSwitchStaticRoutingRequest {
+	return SwitchAPICreateSwitchStaticRoutingRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		switchMac: switchMac,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *SwitchAPIService) CreateSwitchStaticRoutingExecute(r SwitchAPICreateSwitchStaticRoutingRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SwitchAPIService.CreateSwitchStaticRouting")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/static-routings"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"switchMac"+"}", url.PathEscape(parameterValueToString(r.switchMac, "switchMac")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.oswStaticRoutingConfigOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("oswStaticRoutingConfigOpenApiVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.oswStaticRoutingConfigOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type SwitchAPIDeleteLoopbackInterfaceRequest struct {
 	ctx context.Context
 	ApiService SwitchAPI
@@ -3512,9 +3830,9 @@ func (r SwitchAPIDeleteLoopbackInterfaceRequest) Execute() (*OperationResponse, 
 }
 
 /*
-DeleteLoopbackInterface Delete Loopback Interface
+DeleteLoopbackInterface Delete loopback interface
 
-Delete Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+Delete Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3643,7 +3961,7 @@ func (r SwitchAPIDeleteOswVrfRequest) Execute() (*OperationResponseWithoutResult
 /*
 DeleteOswVrf Delete vrf
 
-Delete vrf.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39947  -  The default VRF cannot be deleted.<br/>-39972  -  This VRF in use cannot be deleted.<br/>-39975  -  Switch VRF does not exist.
+Delete vrf.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-39947  -  The default VRF cannot be deleted.<br/>-39972  -  This VRF in use cannot be deleted.<br/>-39975  -  Switch VRF does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3776,12 +4094,14 @@ func (r SwitchAPIDeletePortTagRequest) Execute() (*OperationResponseWithoutResul
 /*
 DeletePortTag Delete an existing switch port label
 
-Delete an existing switch port label.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify
+Delete an existing switch port label.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/>Device Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return SwitchAPIDeletePortTagRequest
+
+Deprecated
 */
 func (a *SwitchAPIService) DeletePortTag(ctx context.Context, omadacId string, siteId string) SwitchAPIDeletePortTagRequest {
 	return SwitchAPIDeletePortTagRequest{
@@ -3794,6 +4114,7 @@ func (a *SwitchAPIService) DeletePortTag(ctx context.Context, omadacId string, s
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *SwitchAPIService) DeletePortTagExecute(r SwitchAPIDeletePortTagRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
@@ -3904,7 +4225,7 @@ func (r SwitchAPIDeleteStaticRoutingRequest) Execute() (*OperationResponseWithou
 /*
 DeleteStaticRouting Delete switch staticRouting
 
-Delete switch staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+Delete switch staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3912,6 +4233,8 @@ Delete switch staticRouting.<br/><br/>The interface requires one of the permissi
  @param switchMac Switch MAC address, like AA-BB-CC-DD-EE-FF
  @param staticRoutingId Static routing ID
  @return SwitchAPIDeleteStaticRoutingRequest
+
+Deprecated
 */
 func (a *SwitchAPIService) DeleteStaticRouting(ctx context.Context, omadacId string, siteId string, switchMac string, staticRoutingId string) SwitchAPIDeleteStaticRoutingRequest {
 	return SwitchAPIDeleteStaticRoutingRequest{
@@ -3926,6 +4249,7 @@ func (a *SwitchAPIService) DeleteStaticRouting(ctx context.Context, omadacId str
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *SwitchAPIService) DeleteStaticRoutingExecute(r SwitchAPIDeleteStaticRoutingRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
@@ -4031,15 +4355,15 @@ func (r SwitchAPIDeleteSwitchLagRequest) Execute() (*OperationResponseString, *h
 }
 
 /*
-DeleteSwitchLag Delete switch lag
+DeleteSwitchLag Delete switch LAG
 
-Delete switch lag.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
+Delete switch lag.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param switchMac Switch MAC address, like AA-BB-CC-DD-EE-FF
- @param lagId Lag ID
+ @param lagId LAG ID
  @return SwitchAPIDeleteSwitchLagRequest
 */
 func (a *SwitchAPIService) DeleteSwitchLag(ctx context.Context, omadacId string, siteId string, switchMac string, lagId string) SwitchAPIDeleteSwitchLagRequest {
@@ -4146,27 +4470,281 @@ func (a *SwitchAPIService) DeleteSwitchLagExecute(r SwitchAPIDeleteSwitchLagRequ
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type SwitchAPIDeleteSwitchPortTagRequest struct {
+	ctx context.Context
+	ApiService SwitchAPI
+	omadacId string
+	siteId string
+	tagId string
+}
+
+func (r SwitchAPIDeleteSwitchPortTagRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.DeleteSwitchPortTagExecute(r)
+}
+
+/*
+DeleteSwitchPortTag Delete an existing switch port label
+
+Delete an existing switch port label.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/>Device Config Page Modify
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param tagId Tag ID
+ @return SwitchAPIDeleteSwitchPortTagRequest
+*/
+func (a *SwitchAPIService) DeleteSwitchPortTag(ctx context.Context, omadacId string, siteId string, tagId string) SwitchAPIDeleteSwitchPortTagRequest {
+	return SwitchAPIDeleteSwitchPortTagRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		tagId: tagId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *SwitchAPIService) DeleteSwitchPortTagExecute(r SwitchAPIDeleteSwitchPortTagRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodDelete
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SwitchAPIService.DeleteSwitchPortTag")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/switches/port-tag/{tagId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"tagId"+"}", url.PathEscape(parameterValueToString(r.tagId, "tagId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type SwitchAPIDeleteSwitchStaticRoutingRequest struct {
+	ctx context.Context
+	ApiService SwitchAPI
+	omadacId string
+	siteId string
+	switchMac string
+	staticRoutingId string
+}
+
+func (r SwitchAPIDeleteSwitchStaticRoutingRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.DeleteSwitchStaticRoutingExecute(r)
+}
+
+/*
+DeleteSwitchStaticRouting Delete switch staticRouting
+
+Delete switch staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param switchMac Switch MAC address, like AA-BB-CC-DD-EE-FF
+ @param staticRoutingId Static routing ID
+ @return SwitchAPIDeleteSwitchStaticRoutingRequest
+*/
+func (a *SwitchAPIService) DeleteSwitchStaticRouting(ctx context.Context, omadacId string, siteId string, switchMac string, staticRoutingId string) SwitchAPIDeleteSwitchStaticRoutingRequest {
+	return SwitchAPIDeleteSwitchStaticRoutingRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		switchMac: switchMac,
+		staticRoutingId: staticRoutingId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *SwitchAPIService) DeleteSwitchStaticRoutingExecute(r SwitchAPIDeleteSwitchStaticRoutingRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodDelete
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SwitchAPIService.DeleteSwitchStaticRouting")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/static-routings/{staticRoutingId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"switchMac"+"}", url.PathEscape(parameterValueToString(r.switchMac, "switchMac")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"staticRoutingId"+"}", url.PathEscape(parameterValueToString(r.staticRoutingId, "staticRoutingId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type SwitchAPIGetBatchRpvstInstancesRequest struct {
 	ctx context.Context
 	ApiService SwitchAPI
 	omadacId string
 	siteId string
-	requestBody *[]string
+	oswMacListVO *OswMacListVO
 }
 
-func (r SwitchAPIGetBatchRpvstInstancesRequest) RequestBody(requestBody []string) SwitchAPIGetBatchRpvstInstancesRequest {
-	r.requestBody = &requestBody
+func (r SwitchAPIGetBatchRpvstInstancesRequest) OswMacListVO(oswMacListVO OswMacListVO) SwitchAPIGetBatchRpvstInstancesRequest {
+	r.oswMacListVO = &oswMacListVO
 	return r
 }
 
-func (r SwitchAPIGetBatchRpvstInstancesRequest) Execute() (*OperationResponse, *http.Response, error) {
+func (r SwitchAPIGetBatchRpvstInstancesRequest) Execute() (*OperationResponseListOswRpvstInstanceVO, *http.Response, error) {
 	return r.ApiService.GetBatchRpvstInstancesExecute(r)
 }
 
 /*
-GetBatchRpvstInstances Get Batch Rpvst Instances
+GetBatchRpvstInstances Query batch Rpvst Instances
 
-Get Batch Rpvst Instances.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+Query Batch Rpvst Instances.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4183,13 +4761,13 @@ func (a *SwitchAPIService) GetBatchRpvstInstances(ctx context.Context, omadacId 
 }
 
 // Execute executes the request
-//  @return OperationResponse
-func (a *SwitchAPIService) GetBatchRpvstInstancesExecute(r SwitchAPIGetBatchRpvstInstancesRequest) (*OperationResponse, *http.Response, error) {
+//  @return OperationResponseListOswRpvstInstanceVO
+func (a *SwitchAPIService) GetBatchRpvstInstancesExecute(r SwitchAPIGetBatchRpvstInstancesRequest) (*OperationResponseListOswRpvstInstanceVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponse
+		localVarReturnValue  *OperationResponseListOswRpvstInstanceVO
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SwitchAPIService.GetBatchRpvstInstances")
@@ -4204,8 +4782,8 @@ func (a *SwitchAPIService) GetBatchRpvstInstancesExecute(r SwitchAPIGetBatchRpvs
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.requestBody == nil {
-		return localVarReturnValue, nil, reportError("requestBody is required and must be specified")
+	if r.oswMacListVO == nil {
+		return localVarReturnValue, nil, reportError("oswMacListVO is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -4226,7 +4804,7 @@ func (a *SwitchAPIService) GetBatchRpvstInstancesExecute(r SwitchAPIGetBatchRpvs
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.requestBody
+	localVarPostBody = r.oswMacListVO
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -4296,9 +4874,9 @@ func (r SwitchAPIGetBatchSelectOswDetailsViewRequest) Execute() (*OperationRespo
 }
 
 /*
-GetBatchSelectOswDetailsView Get the switches and ports detail in batches
+GetBatchSelectOswDetailsView Query the switches and ports detail in batches
 
-Get the switches and ports detail in batches.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Device Config Page View Only
+Query the switches and ports detail in batches.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Device Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4423,14 +5001,14 @@ func (r SwitchAPIGetBatchSwitchExistNetworksRequest) OswMacListVO(oswMacListVO O
 	return r
 }
 
-func (r SwitchAPIGetBatchSwitchExistNetworksRequest) Execute() (*OperationResponseLanNetworkOpenApiV2GridVOLanNetworkSplitOpenApiVO, *http.Response, error) {
+func (r SwitchAPIGetBatchSwitchExistNetworksRequest) Execute() (*OperationResponseOpenApiListVOLanNetworkSplitOpenApiVO, *http.Response, error) {
 	return r.ApiService.GetBatchSwitchExistNetworksExecute(r)
 }
 
 /*
-GetBatchSwitchExistNetworks Get the networks intersections existing on multiple switches
+GetBatchSwitchExistNetworks Query the networks intersections existing on multiple switches
 
-Get the networks intersections existing on multiple switches.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+Query the networks intersections existing on multiple switches.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4447,13 +5025,13 @@ func (a *SwitchAPIService) GetBatchSwitchExistNetworks(ctx context.Context, omad
 }
 
 // Execute executes the request
-//  @return OperationResponseLanNetworkOpenApiV2GridVOLanNetworkSplitOpenApiVO
-func (a *SwitchAPIService) GetBatchSwitchExistNetworksExecute(r SwitchAPIGetBatchSwitchExistNetworksRequest) (*OperationResponseLanNetworkOpenApiV2GridVOLanNetworkSplitOpenApiVO, *http.Response, error) {
+//  @return OperationResponseOpenApiListVOLanNetworkSplitOpenApiVO
+func (a *SwitchAPIService) GetBatchSwitchExistNetworksExecute(r SwitchAPIGetBatchSwitchExistNetworksRequest) (*OperationResponseOpenApiListVOLanNetworkSplitOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponseLanNetworkOpenApiV2GridVOLanNetworkSplitOpenApiVO
+		localVarReturnValue  *OperationResponseOpenApiListVOLanNetworkSplitOpenApiVO
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SwitchAPIService.GetBatchSwitchExistNetworks")
@@ -4557,7 +5135,7 @@ func (r SwitchAPIGetCableTestFullResultsRequest) Execute() (*OperationResponseOs
 /*
 GetCableTestFullResults Get the cable test full results
 
-Get the cable test full results.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+Get the cable test full results.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4682,7 +5260,7 @@ func (r SwitchAPIGetCableTestIncrementResultsRequest) Execute() (*OperationRespo
 /*
 GetCableTestIncrementResults Get the cable test increment results
 
-Get the cable test increment results.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+Get the cable test increment results.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4807,7 +5385,7 @@ func (r SwitchAPIGetCableTestLogsRequest) Execute() (*OperationResponseListOswCa
 /*
 GetCableTestLogs Get the cable test logs
 
-Get the cable test logs.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+Get the cable test logs.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4932,7 +5510,7 @@ func (r SwitchAPIGetCableTestOswPortsRequest) Execute() (*OperationResponseListO
 /*
 GetCableTestOswPorts Get the port list used for cable test
 
-Get the port list used for cable test.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+Get the port list used for cable test.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -5055,9 +5633,9 @@ func (r SwitchAPIGetESGeneralConfigRequest) Execute() (*OperationResponseEasyMan
 }
 
 /*
-GetESGeneralConfig Get switch general config (Agile Series )
+GetESGeneralConfig Get switch general config (Agile series )
 
-Get Agile Series switch general config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39743  -  The Non-Agile Series switch should use the corresponding path.
+Get Agile Series switch general config.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-39743  -  The Non-Agile Series Switch should use the corresponding path.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -5180,9 +5758,9 @@ func (r SwitchAPIGetESInfoRequest) Execute() (*OperationResponseEasyManageOvervi
 }
 
 /*
-GetESInfo Get switch info (Agile Series)
+GetESInfo Get switch info (Agile series)
 
-Get Agile Series switch info.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39743  -  The Non-Agile Series switch should use the corresponding path.
+Get Agile Series switch info.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39743  -  The Non-Agile Series Switch should use the corresponding path.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -5305,9 +5883,9 @@ func (r SwitchAPIGetESNetworkOverviewRequest) Execute() (*OperationResponseListN
 }
 
 /*
-GetESNetworkOverview Query Agile Series switch valid network
+GetESNetworkOverview Query Agile series switch valid network
 
-Query Agile Series switch valid network.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39748  -  This request is only for the Agile Series Switch.
+Query Agile Series switch valid network.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-39748  -  This request is only for the Agile Series Switch.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -5432,7 +6010,7 @@ func (r SwitchAPIGetGeneralConfigRequest) Execute() (*OperationResponseSwitchGen
 /*
 GetGeneralConfig Get switch general config
 
-Get switch general config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39742  -  The Agile Series Switch should use the corresponding path.
+Get switch general config.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-39742  -  The Agile Series Switch should use the corresponding path.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -5552,13 +6130,13 @@ type SwitchAPIGetGridDhcpUserListRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r SwitchAPIGetGridDhcpUserListRequest) Page(page int32) SwitchAPIGetGridDhcpUserListRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r SwitchAPIGetGridDhcpUserListRequest) PageSize(pageSize int32) SwitchAPIGetGridDhcpUserListRequest {
 	r.pageSize = &pageSize
 	return r
@@ -5569,9 +6147,9 @@ func (r SwitchAPIGetGridDhcpUserListRequest) Execute() (*OperationResponseDhcpUs
 }
 
 /*
-GetGridDhcpUserList Get switch dhcp user list
+GetGridDhcpUserList Get switch DHCP user list
 
-Get switch dhcp user list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Site Settings Manager View Only<br/>Network Config Page View Only
+Get switch DHCP user list.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Site Network Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -5612,15 +6190,21 @@ func (a *SwitchAPIService) GetGridDhcpUserListExecute(r SwitchAPIGetGridDhcpUser
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -5701,13 +6285,13 @@ type SwitchAPIGetGridLldpNeighborTableRequest struct {
 	searchKey *string
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r SwitchAPIGetGridLldpNeighborTableRequest) Page(page int32) SwitchAPIGetGridLldpNeighborTableRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r SwitchAPIGetGridLldpNeighborTableRequest) PageSize(pageSize int32) SwitchAPIGetGridLldpNeighborTableRequest {
 	r.pageSize = &pageSize
 	return r
@@ -5730,9 +6314,9 @@ func (r SwitchAPIGetGridLldpNeighborTableRequest) Execute() (*OperationResponseG
 }
 
 /*
-GetGridLldpNeighborTable Get switch lldp neighbor table
+GetGridLldpNeighborTable Get switch LLDP neighbor table
 
-Get switch lldp neighbor table.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+Get switch lldp neighbor table.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -5773,15 +6357,21 @@ func (a *SwitchAPIService) GetGridLldpNeighborTableExecute(r SwitchAPIGetGridLld
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.sortsPortId != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.portId", r.sortsPortId, "form", "")
 	}
@@ -5870,13 +6460,13 @@ type SwitchAPIGetGridOspfNeighborTableRequest struct {
 	searchKey *string
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r SwitchAPIGetGridOspfNeighborTableRequest) Page(page int32) SwitchAPIGetGridOspfNeighborTableRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r SwitchAPIGetGridOspfNeighborTableRequest) PageSize(pageSize int32) SwitchAPIGetGridOspfNeighborTableRequest {
 	r.pageSize = &pageSize
 	return r
@@ -5911,9 +6501,9 @@ func (r SwitchAPIGetGridOspfNeighborTableRequest) Execute() (*OperationResponseO
 }
 
 /*
-GetGridOspfNeighborTable Get switch ospf neighbor table
+GetGridOspfNeighborTable Get switch OSPF neighbor table
 
-Get switch ospf neighbor table.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+Get switch OSPF neighbor table.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -5954,15 +6544,21 @@ func (a *SwitchAPIService) GetGridOspfNeighborTableExecute(r SwitchAPIGetGridOsp
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	if r.sortsNeighborInterface != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sorts.neighborInterface", r.sortsNeighborInterface, "form", "")
 	}
@@ -6061,26 +6657,26 @@ type SwitchAPIGetGridPortAndLagNetworks1Request struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r SwitchAPIGetGridPortAndLagNetworks1Request) Page(page int32) SwitchAPIGetGridPortAndLagNetworks1Request {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r SwitchAPIGetGridPortAndLagNetworks1Request) PageSize(pageSize int32) SwitchAPIGetGridPortAndLagNetworks1Request {
 	r.pageSize = &pageSize
 	return r
 }
 
-func (r SwitchAPIGetGridPortAndLagNetworks1Request) Execute() (*GridVOOswNetworkBriefInfoOpenApiVO, *http.Response, error) {
+func (r SwitchAPIGetGridPortAndLagNetworks1Request) Execute() (*OperationResponseGridVOOswNetworkBriefInfoOpenApiVO, *http.Response, error) {
 	return r.ApiService.GetGridPortAndLagNetworks1Execute(r)
 }
 
 /*
-GetGridPortAndLagNetworks1 Get the networks used on switch's ports and LAGs
+GetGridPortAndLagNetworks1 Get the networks used on switch's ports and lags
 
-Get the networks used on switch's ports and LAGs.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+Get the networks used on switch's ports and LAGs.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -6099,13 +6695,13 @@ func (a *SwitchAPIService) GetGridPortAndLagNetworks1(ctx context.Context, omada
 }
 
 // Execute executes the request
-//  @return GridVOOswNetworkBriefInfoOpenApiVO
-func (a *SwitchAPIService) GetGridPortAndLagNetworks1Execute(r SwitchAPIGetGridPortAndLagNetworks1Request) (*GridVOOswNetworkBriefInfoOpenApiVO, *http.Response, error) {
+//  @return OperationResponseGridVOOswNetworkBriefInfoOpenApiVO
+func (a *SwitchAPIService) GetGridPortAndLagNetworks1Execute(r SwitchAPIGetGridPortAndLagNetworks1Request) (*OperationResponseGridVOOswNetworkBriefInfoOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *GridVOOswNetworkBriefInfoOpenApiVO
+		localVarReturnValue  *OperationResponseGridVOOswNetworkBriefInfoOpenApiVO
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SwitchAPIService.GetGridPortAndLagNetworks1")
@@ -6121,15 +6717,21 @@ func (a *SwitchAPIService) GetGridPortAndLagNetworks1Execute(r SwitchAPIGetGridP
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -6208,26 +6810,26 @@ type SwitchAPIGetGridPortAndLagNetworksDetailRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r SwitchAPIGetGridPortAndLagNetworksDetailRequest) Page(page int32) SwitchAPIGetGridPortAndLagNetworksDetailRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r SwitchAPIGetGridPortAndLagNetworksDetailRequest) PageSize(pageSize int32) SwitchAPIGetGridPortAndLagNetworksDetailRequest {
 	r.pageSize = &pageSize
 	return r
 }
 
-func (r SwitchAPIGetGridPortAndLagNetworksDetailRequest) Execute() (*GridVOOswNetworkDetailInfoOpenApiVO, *http.Response, error) {
+func (r SwitchAPIGetGridPortAndLagNetworksDetailRequest) Execute() (*OperationResponseGridVOOswNetworkDetailInfoOpenApiVO, *http.Response, error) {
 	return r.ApiService.GetGridPortAndLagNetworksDetailExecute(r)
 }
 
 /*
-GetGridPortAndLagNetworksDetail Get the networks detail (including the vlan related ports and lags info) used on switch's ports and LAGs
+GetGridPortAndLagNetworksDetail Get the networks detail (including the VLAN related ports and lags info) used on switch's ports and lags
 
-Get the networks detail (including the vlan related ports and lags info) used on switch's ports and LAGs.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+Get the networks detail (including the VLAN related ports and lags info) used on switch's ports and LAGs.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -6246,13 +6848,13 @@ func (a *SwitchAPIService) GetGridPortAndLagNetworksDetail(ctx context.Context, 
 }
 
 // Execute executes the request
-//  @return GridVOOswNetworkDetailInfoOpenApiVO
-func (a *SwitchAPIService) GetGridPortAndLagNetworksDetailExecute(r SwitchAPIGetGridPortAndLagNetworksDetailRequest) (*GridVOOswNetworkDetailInfoOpenApiVO, *http.Response, error) {
+//  @return OperationResponseGridVOOswNetworkDetailInfoOpenApiVO
+func (a *SwitchAPIService) GetGridPortAndLagNetworksDetailExecute(r SwitchAPIGetGridPortAndLagNetworksDetailRequest) (*OperationResponseGridVOOswNetworkDetailInfoOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *GridVOOswNetworkDetailInfoOpenApiVO
+		localVarReturnValue  *OperationResponseGridVOOswNetworkDetailInfoOpenApiVO
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SwitchAPIService.GetGridPortAndLagNetworksDetail")
@@ -6268,15 +6870,21 @@ func (a *SwitchAPIService) GetGridPortAndLagNetworksDetailExecute(r SwitchAPIGet
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -6355,13 +6963,13 @@ type SwitchAPIGetGridStaticRoutingRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r SwitchAPIGetGridStaticRoutingRequest) Page(page int32) SwitchAPIGetGridStaticRoutingRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r SwitchAPIGetGridStaticRoutingRequest) PageSize(pageSize int32) SwitchAPIGetGridStaticRoutingRequest {
 	r.pageSize = &pageSize
 	return r
@@ -6374,13 +6982,15 @@ func (r SwitchAPIGetGridStaticRoutingRequest) Execute() (*OperationResponseOswSt
 /*
 GetGridStaticRouting Get grid switch staticRouting
 
-Get grid switch staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+Get grid switch staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param switchMac Switch MAC address, like AA-BB-CC-DD-EE-FF
  @return SwitchAPIGetGridStaticRoutingRequest
+
+Deprecated
 */
 func (a *SwitchAPIService) GetGridStaticRouting(ctx context.Context, omadacId string, siteId string, switchMac string) SwitchAPIGetGridStaticRoutingRequest {
 	return SwitchAPIGetGridStaticRoutingRequest{
@@ -6394,6 +7004,7 @@ func (a *SwitchAPIService) GetGridStaticRouting(ctx context.Context, omadacId st
 
 // Execute executes the request
 //  @return OperationResponseOswStaticRoutingGridVOOswStaticRoutingVO
+// Deprecated
 func (a *SwitchAPIService) GetGridStaticRoutingExecute(r SwitchAPIGetGridStaticRoutingRequest) (*OperationResponseOswStaticRoutingGridVOOswStaticRoutingVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -6415,15 +7026,174 @@ func (a *SwitchAPIService) GetGridStaticRoutingExecute(r SwitchAPIGetGridStaticR
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
+
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
 	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
 	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type SwitchAPIGetGridSwitchStaticRoutingRequest struct {
+	ctx context.Context
+	ApiService SwitchAPI
+	omadacId string
+	siteId string
+	switchMac string
+	page *int32
+	pageSize *int32
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r SwitchAPIGetGridSwitchStaticRoutingRequest) Page(page int32) SwitchAPIGetGridSwitchStaticRoutingRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
+func (r SwitchAPIGetGridSwitchStaticRoutingRequest) PageSize(pageSize int32) SwitchAPIGetGridSwitchStaticRoutingRequest {
+	r.pageSize = &pageSize
+	return r
+}
+
+func (r SwitchAPIGetGridSwitchStaticRoutingRequest) Execute() (*OperationResponseOswStaticRoutingGridVOOswStaticRoutingVO, *http.Response, error) {
+	return r.ApiService.GetGridSwitchStaticRoutingExecute(r)
+}
+
+/*
+GetGridSwitchStaticRouting Get grid switch staticRouting
+
+Get grid switch staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param switchMac Switch MAC address, like AA-BB-CC-DD-EE-FF
+ @return SwitchAPIGetGridSwitchStaticRoutingRequest
+*/
+func (a *SwitchAPIService) GetGridSwitchStaticRouting(ctx context.Context, omadacId string, siteId string, switchMac string) SwitchAPIGetGridSwitchStaticRoutingRequest {
+	return SwitchAPIGetGridSwitchStaticRoutingRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		switchMac: switchMac,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseOswStaticRoutingGridVOOswStaticRoutingVO
+func (a *SwitchAPIService) GetGridSwitchStaticRoutingExecute(r SwitchAPIGetGridSwitchStaticRoutingRequest) (*OperationResponseOswStaticRoutingGridVOOswStaticRoutingVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseOswStaticRoutingGridVOOswStaticRoutingVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SwitchAPIService.GetGridSwitchStaticRouting")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/static-routings"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"switchMac"+"}", url.PathEscape(parameterValueToString(r.switchMac, "switchMac")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -6501,13 +7271,13 @@ type SwitchAPIGetGridSwitchesPortsCountersRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r SwitchAPIGetGridSwitchesPortsCountersRequest) Page(page int32) SwitchAPIGetGridSwitchesPortsCountersRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r SwitchAPIGetGridSwitchesPortsCountersRequest) PageSize(pageSize int32) SwitchAPIGetGridSwitchesPortsCountersRequest {
 	r.pageSize = &pageSize
 	return r
@@ -6520,7 +7290,7 @@ func (r SwitchAPIGetGridSwitchesPortsCountersRequest) Execute() (*OperationRespo
 /*
 GetGridSwitchesPortsCounters Get the switches ports counters information
 
-Get the switches ports information.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Device Config Page View Only
+Get the switches ports information.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Device Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -6558,15 +7328,21 @@ func (a *SwitchAPIService) GetGridSwitchesPortsCountersExecute(r SwitchAPIGetGri
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -6644,13 +7420,13 @@ type SwitchAPIGetGridSwitchesPortsOverviewRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r SwitchAPIGetGridSwitchesPortsOverviewRequest) Page(page int32) SwitchAPIGetGridSwitchesPortsOverviewRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r SwitchAPIGetGridSwitchesPortsOverviewRequest) PageSize(pageSize int32) SwitchAPIGetGridSwitchesPortsOverviewRequest {
 	r.pageSize = &pageSize
 	return r
@@ -6663,7 +7439,7 @@ func (r SwitchAPIGetGridSwitchesPortsOverviewRequest) Execute() (*OperationRespo
 /*
 GetGridSwitchesPortsOverview Get the switches ports overview
 
-Get the switches ports overview.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Device Config Page View Only
+Get the switches ports overview.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Device Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -6701,15 +7477,21 @@ func (a *SwitchAPIService) GetGridSwitchesPortsOverviewExecute(r SwitchAPIGetGri
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -6787,13 +7569,13 @@ type SwitchAPIGetGridSwitchesPortsPoeRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r SwitchAPIGetGridSwitchesPortsPoeRequest) Page(page int32) SwitchAPIGetGridSwitchesPortsPoeRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r SwitchAPIGetGridSwitchesPortsPoeRequest) PageSize(pageSize int32) SwitchAPIGetGridSwitchesPortsPoeRequest {
 	r.pageSize = &pageSize
 	return r
@@ -6804,9 +7586,9 @@ func (r SwitchAPIGetGridSwitchesPortsPoeRequest) Execute() (*OperationResponseGr
 }
 
 /*
-GetGridSwitchesPortsPoe Get the switches ports poe information
+GetGridSwitchesPortsPoe Get the switches ports PoE information
 
-Get the switches ports poe information.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Device Config Page View Only
+Get the switches ports PoE information.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Device Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -6844,15 +7626,21 @@ func (a *SwitchAPIService) GetGridSwitchesPortsPoeExecute(r SwitchAPIGetGridSwit
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -6931,13 +7719,13 @@ type SwitchAPIGetGridVrfRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r SwitchAPIGetGridVrfRequest) Page(page int32) SwitchAPIGetGridVrfRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r SwitchAPIGetGridVrfRequest) PageSize(pageSize int32) SwitchAPIGetGridVrfRequest {
 	r.pageSize = &pageSize
 	return r
@@ -6950,7 +7738,7 @@ func (r SwitchAPIGetGridVrfRequest) Execute() (*OperationResponseGridVOOswVrfOpe
 /*
 GetGridVrf Get the vrfs on the switch
 
-Get the vrfs on the switch.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+Get the vrfs on the switch.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -6991,15 +7779,21 @@ func (a *SwitchAPIService) GetGridVrfExecute(r SwitchAPIGetGridVrfRequest) (*Ope
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -7083,7 +7877,7 @@ func (r SwitchAPIGetL3SwitchUsedSdmNumRequest) Execute() (*OperationResponseOswL
 /*
 GetL3SwitchUsedSdmNum Get the used sdm template num on the campus series switches
 
-Get the used template num on the campus series switches.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+Get the used template num on the campus series switches.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -7206,9 +8000,9 @@ func (r SwitchAPIGetOswDDMInfoRequest) Execute() (*OperationResponseListOswDDMIn
 }
 
 /*
-GetOswDDMInfo Get osw ddm info.
+GetOswDDMInfo Get OSW DDM info
 
-Get osw ddm info.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+Get OSW ddm info.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -7332,7 +8126,7 @@ func (r SwitchAPIGetOswDetailInfoListForPortsViewRequest) Execute() (*OperationR
 /*
 GetOswDetailInfoListForPortsView Get the switches detail for ports view
 
-Get the switches detail for ports view.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Device Config Page View Only
+Get the switches detail for ports view.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Device Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -7442,40 +8236,40 @@ func (a *SwitchAPIService) GetOswDetailInfoListForPortsViewExecute(r SwitchAPIGe
 type SwitchAPIGetOswForGivenLanNetworkIdAndVlanRequest struct {
 	ctx context.Context
 	ApiService SwitchAPI
-	page *int32
-	pageSize *int32
 	omadacId string
 	siteId string
 	networkId string
 	vlan string
+	page *int32
+	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r SwitchAPIGetOswForGivenLanNetworkIdAndVlanRequest) Page(page int32) SwitchAPIGetOswForGivenLanNetworkIdAndVlanRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r SwitchAPIGetOswForGivenLanNetworkIdAndVlanRequest) PageSize(pageSize int32) SwitchAPIGetOswForGivenLanNetworkIdAndVlanRequest {
 	r.pageSize = &pageSize
 	return r
 }
 
-func (r SwitchAPIGetOswForGivenLanNetworkIdAndVlanRequest) Execute() (*OperationResponse, *http.Response, error) {
+func (r SwitchAPIGetOswForGivenLanNetworkIdAndVlanRequest) Execute() (*OperationResponseGridVOOswDataVO, *http.Response, error) {
 	return r.ApiService.GetOswForGivenLanNetworkIdAndVlanExecute(r)
 }
 
 /*
-GetOswForGivenLanNetworkIdAndVlan Get the paging query for the osws with given network id and vlan
+GetOswForGivenLanNetworkIdAndVlan Get the paging query for the osws with given network ID and VLAN
 
-Get the paging query for the osws with given network id and vlan<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33503  -  This network does not exist.
+Get the paging query for the osws with given network id and VLAN<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33503  -  This network does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @param networkId networkId
- @param vlan vlan
+ @param networkId Network ID
+ @param vlan VLAN ID
  @return SwitchAPIGetOswForGivenLanNetworkIdAndVlanRequest
 */
 func (a *SwitchAPIService) GetOswForGivenLanNetworkIdAndVlan(ctx context.Context, omadacId string, siteId string, networkId string, vlan string) SwitchAPIGetOswForGivenLanNetworkIdAndVlanRequest {
@@ -7490,13 +8284,13 @@ func (a *SwitchAPIService) GetOswForGivenLanNetworkIdAndVlan(ctx context.Context
 }
 
 // Execute executes the request
-//  @return OperationResponse
-func (a *SwitchAPIService) GetOswForGivenLanNetworkIdAndVlanExecute(r SwitchAPIGetOswForGivenLanNetworkIdAndVlanRequest) (*OperationResponse, *http.Response, error) {
+//  @return OperationResponseGridVOOswDataVO
+func (a *SwitchAPIService) GetOswForGivenLanNetworkIdAndVlanExecute(r SwitchAPIGetOswForGivenLanNetworkIdAndVlanRequest) (*OperationResponseGridVOOswDataVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponse
+		localVarReturnValue  *OperationResponseGridVOOswDataVO
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SwitchAPIService.GetOswForGivenLanNetworkIdAndVlan")
@@ -7513,15 +8307,21 @@ func (a *SwitchAPIService) GetOswForGivenLanNetworkIdAndVlanExecute(r SwitchAPIG
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -7603,14 +8403,14 @@ func (r SwitchAPIGetOswsDetailsRequest) OswDetailOpenApiVO(oswDetailOpenApiVO Os
 	return r
 }
 
-func (r SwitchAPIGetOswsDetailsRequest) Execute() (*OperationResponse, *http.Response, error) {
+func (r SwitchAPIGetOswsDetailsRequest) Execute() (*OperationResponseListOswDataVO, *http.Response, error) {
 	return r.ApiService.GetOswsDetailsExecute(r)
 }
 
 /*
-GetOswsDetails Get the details of osws with given omadacid, siteid and macs and stackIds.
+GetOswsDetails Query the details of osws with given omadacid, siteid and MACs and stackIds
 
-Get the details of osws with given omadacid, siteid and macs and stackIds.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only
+Query the details of osws with given omadacid, siteid and macs and stackIds.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -7627,13 +8427,13 @@ func (a *SwitchAPIService) GetOswsDetails(ctx context.Context, omadacId string, 
 }
 
 // Execute executes the request
-//  @return OperationResponse
-func (a *SwitchAPIService) GetOswsDetailsExecute(r SwitchAPIGetOswsDetailsRequest) (*OperationResponse, *http.Response, error) {
+//  @return OperationResponseListOswDataVO
+func (a *SwitchAPIService) GetOswsDetailsExecute(r SwitchAPIGetOswsDetailsRequest) (*OperationResponseListOswDataVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponse
+		localVarReturnValue  *OperationResponseListOswDataVO
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SwitchAPIService.GetOswsDetails")
@@ -7725,19 +8525,19 @@ func (a *SwitchAPIService) GetOswsDetailsExecute(r SwitchAPIGetOswsDetailsReques
 type SwitchAPIGetOswsSupportArpDetectRequest struct {
 	ctx context.Context
 	ApiService SwitchAPI
-	page *int32
-	pageSize *int32
 	omadacId string
 	siteId string
+	page *int32
+	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r SwitchAPIGetOswsSupportArpDetectRequest) Page(page int32) SwitchAPIGetOswsSupportArpDetectRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r SwitchAPIGetOswsSupportArpDetectRequest) PageSize(pageSize int32) SwitchAPIGetOswsSupportArpDetectRequest {
 	r.pageSize = &pageSize
 	return r
@@ -7750,12 +8550,14 @@ func (r SwitchAPIGetOswsSupportArpDetectRequest) Execute() (*OperationResponse, 
 /*
 GetOswsSupportArpDetect Get the paging query for the osws that support arp detect.
 
-Get the paging query for the osws that support arp detect.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Network Config Page View Only
+Get the paging query for the osws that support arp detect.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return SwitchAPIGetOswsSupportArpDetectRequest
+
+Deprecated
 */
 func (a *SwitchAPIService) GetOswsSupportArpDetect(ctx context.Context, omadacId string, siteId string) SwitchAPIGetOswsSupportArpDetectRequest {
 	return SwitchAPIGetOswsSupportArpDetectRequest{
@@ -7768,6 +8570,7 @@ func (a *SwitchAPIService) GetOswsSupportArpDetect(ctx context.Context, omadacId
 
 // Execute executes the request
 //  @return OperationResponse
+// Deprecated
 func (a *SwitchAPIService) GetOswsSupportArpDetectExecute(r SwitchAPIGetOswsSupportArpDetectRequest) (*OperationResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -7788,15 +8591,21 @@ func (a *SwitchAPIService) GetOswsSupportArpDetectExecute(r SwitchAPIGetOswsSupp
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -7868,19 +8677,19 @@ func (a *SwitchAPIService) GetOswsSupportArpDetectExecute(r SwitchAPIGetOswsSupp
 type SwitchAPIGetOswsSupportDhcpSnoopRequest struct {
 	ctx context.Context
 	ApiService SwitchAPI
-	page *int32
-	pageSize *int32
 	omadacId string
 	siteId string
+	page *int32
+	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r SwitchAPIGetOswsSupportDhcpSnoopRequest) Page(page int32) SwitchAPIGetOswsSupportDhcpSnoopRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r SwitchAPIGetOswsSupportDhcpSnoopRequest) PageSize(pageSize int32) SwitchAPIGetOswsSupportDhcpSnoopRequest {
 	r.pageSize = &pageSize
 	return r
@@ -7893,12 +8702,14 @@ func (r SwitchAPIGetOswsSupportDhcpSnoopRequest) Execute() (*OperationResponse, 
 /*
 GetOswsSupportDhcpSnoop Get the paging query for the osws that support dhcp snoop.
 
-Get the paging query for the osws that support dhcp snoop.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Network Config Page View Only
+Get the paging query for the osws that support dhcp snoop.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @return SwitchAPIGetOswsSupportDhcpSnoopRequest
+
+Deprecated
 */
 func (a *SwitchAPIService) GetOswsSupportDhcpSnoop(ctx context.Context, omadacId string, siteId string) SwitchAPIGetOswsSupportDhcpSnoopRequest {
 	return SwitchAPIGetOswsSupportDhcpSnoopRequest{
@@ -7911,6 +8722,7 @@ func (a *SwitchAPIService) GetOswsSupportDhcpSnoop(ctx context.Context, omadacId
 
 // Execute executes the request
 //  @return OperationResponse
+// Deprecated
 func (a *SwitchAPIService) GetOswsSupportDhcpSnoopExecute(r SwitchAPIGetOswsSupportDhcpSnoopRequest) (*OperationResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
@@ -7931,15 +8743,21 @@ func (a *SwitchAPIService) GetOswsSupportDhcpSnoopExecute(r SwitchAPIGetOswsSupp
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -8018,21 +8836,21 @@ type SwitchAPIGetPortAndLagNetwork1Request struct {
 	vlan string
 }
 
-func (r SwitchAPIGetPortAndLagNetwork1Request) Execute() (*OswPortAndLagNetworkVO, *http.Response, error) {
+func (r SwitchAPIGetPortAndLagNetwork1Request) Execute() (*OperationResponseOswPortAndLagNetworkVO, *http.Response, error) {
 	return r.ApiService.GetPortAndLagNetwork1Execute(r)
 }
 
 /*
-GetPortAndLagNetwork1 Get the switch's ports and LAGs that the network affects
+GetPortAndLagNetwork1 Get the switch's ports and lags that the network affects
 
-Get the switch's ports and LAGs that the network affects.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33503  -  This network does not exist.<br/>-39700  -  Switch does not exist
+Get the switch's ports and LAGs that the network affects.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33503  -  This network does not exist.<br/>-39700  -  Switch does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param switchMac Switch MAC address, like AA-BB-CC-DD-EE-FF
- @param networkId Switch network ID.
- @param vlan VLAN.
+ @param networkId Network ID
+ @param vlan VLAN ID
  @return SwitchAPIGetPortAndLagNetwork1Request
 */
 func (a *SwitchAPIService) GetPortAndLagNetwork1(ctx context.Context, omadacId string, siteId string, switchMac string, networkId string, vlan string) SwitchAPIGetPortAndLagNetwork1Request {
@@ -8048,13 +8866,13 @@ func (a *SwitchAPIService) GetPortAndLagNetwork1(ctx context.Context, omadacId s
 }
 
 // Execute executes the request
-//  @return OswPortAndLagNetworkVO
-func (a *SwitchAPIService) GetPortAndLagNetwork1Execute(r SwitchAPIGetPortAndLagNetwork1Request) (*OswPortAndLagNetworkVO, *http.Response, error) {
+//  @return OperationResponseOswPortAndLagNetworkVO
+func (a *SwitchAPIService) GetPortAndLagNetwork1Execute(r SwitchAPIGetPortAndLagNetwork1Request) (*OperationResponseOswPortAndLagNetworkVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OswPortAndLagNetworkVO
+		localVarReturnValue  *OperationResponseOswPortAndLagNetworkVO
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SwitchAPIService.GetPortAndLagNetwork1")
@@ -8148,14 +8966,14 @@ type SwitchAPIGetPortTagsRequest struct {
 	siteId string
 }
 
-func (r SwitchAPIGetPortTagsRequest) Execute() ([]PortTagOpenApiVO, *http.Response, error) {
+func (r SwitchAPIGetPortTagsRequest) Execute() (*OperationResponseListPortTagOpenApiVO, *http.Response, error) {
 	return r.ApiService.GetPortTagsExecute(r)
 }
 
 /*
 GetPortTags Get switch port label list
 
-Get switch port label list.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/>Device Config Page View Only<br/>Network Config Page View Only
+Get switch port label list.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Device Config Page View Only<br/>Network Config Page View Only
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -8172,13 +8990,13 @@ func (a *SwitchAPIService) GetPortTags(ctx context.Context, omadacId string, sit
 }
 
 // Execute executes the request
-//  @return []PortTagOpenApiVO
-func (a *SwitchAPIService) GetPortTagsExecute(r SwitchAPIGetPortTagsRequest) ([]PortTagOpenApiVO, *http.Response, error) {
+//  @return OperationResponseListPortTagOpenApiVO
+func (a *SwitchAPIService) GetPortTagsExecute(r SwitchAPIGetPortTagsRequest) (*OperationResponseListPortTagOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  []PortTagOpenApiVO
+		localVarReturnValue  *OperationResponseListPortTagOpenApiVO
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SwitchAPIService.GetPortTags")
@@ -8270,14 +9088,14 @@ type SwitchAPIGetRpvstInstancesRequest struct {
 	switchMac string
 }
 
-func (r SwitchAPIGetRpvstInstancesRequest) Execute() (*OperationResponse, *http.Response, error) {
+func (r SwitchAPIGetRpvstInstancesRequest) Execute() (*OperationResponseListOswRpvstInstanceVO, *http.Response, error) {
 	return r.ApiService.GetRpvstInstancesExecute(r)
 }
 
 /*
 GetRpvstInstances Get Rpvst Instances
 
-Get Rpvst Instances.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+Get Rpvst Instances.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -8296,13 +9114,13 @@ func (a *SwitchAPIService) GetRpvstInstances(ctx context.Context, omadacId strin
 }
 
 // Execute executes the request
-//  @return OperationResponse
-func (a *SwitchAPIService) GetRpvstInstancesExecute(r SwitchAPIGetRpvstInstancesRequest) (*OperationResponse, *http.Response, error) {
+//  @return OperationResponseListOswRpvstInstanceVO
+func (a *SwitchAPIService) GetRpvstInstancesExecute(r SwitchAPIGetRpvstInstancesRequest) (*OperationResponseListOswRpvstInstanceVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponse
+		localVarReturnValue  *OperationResponseListOswRpvstInstanceVO
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SwitchAPIService.GetRpvstInstances")
@@ -8401,14 +9219,14 @@ func (r SwitchAPIGetStpInstancesDetailRequest) StpInstanceDetailVO(stpInstanceDe
 	return r
 }
 
-func (r SwitchAPIGetStpInstancesDetailRequest) Execute() (*OperationResponse, *http.Response, error) {
+func (r SwitchAPIGetStpInstancesDetailRequest) Execute() (*OperationResponseStpInstanceDetailResponseVO, *http.Response, error) {
 	return r.ApiService.GetStpInstancesDetailExecute(r)
 }
 
 /*
-GetStpInstancesDetail Get StpInstanceDetail
+GetStpInstancesDetail Query StpInstanceDetail
 
-Get StpInstanceDetail.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+Query StpInstanceDetail.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -8427,13 +9245,13 @@ func (a *SwitchAPIService) GetStpInstancesDetail(ctx context.Context, omadacId s
 }
 
 // Execute executes the request
-//  @return OperationResponse
-func (a *SwitchAPIService) GetStpInstancesDetailExecute(r SwitchAPIGetStpInstancesDetailRequest) (*OperationResponse, *http.Response, error) {
+//  @return OperationResponseStpInstanceDetailResponseVO
+func (a *SwitchAPIService) GetStpInstancesDetailExecute(r SwitchAPIGetStpInstancesDetailRequest) (*OperationResponseStpInstanceDetailResponseVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponse
+		localVarReturnValue  *OperationResponseStpInstanceDetailResponseVO
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SwitchAPIService.GetStpInstancesDetail")
@@ -8523,6 +9341,304 @@ func (a *SwitchAPIService) GetStpInstancesDetailExecute(r SwitchAPIGetStpInstanc
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type SwitchAPIGetSupportArpDetectRequest struct {
+	ctx context.Context
+	ApiService SwitchAPI
+	omadacId string
+	siteId string
+	page *int32
+	pageSize *int32
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r SwitchAPIGetSupportArpDetectRequest) Page(page int32) SwitchAPIGetSupportArpDetectRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
+func (r SwitchAPIGetSupportArpDetectRequest) PageSize(pageSize int32) SwitchAPIGetSupportArpDetectRequest {
+	r.pageSize = &pageSize
+	return r
+}
+
+func (r SwitchAPIGetSupportArpDetectRequest) Execute() (*OperationResponseGridVOOswDataVO, *http.Response, error) {
+	return r.ApiService.GetSupportArpDetectExecute(r)
+}
+
+/*
+GetSupportArpDetect Get the paging query for the osws that support ARP detect
+
+Get the paging query for the osws that support arp detect.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Network Config Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return SwitchAPIGetSupportArpDetectRequest
+*/
+func (a *SwitchAPIService) GetSupportArpDetect(ctx context.Context, omadacId string, siteId string) SwitchAPIGetSupportArpDetectRequest {
+	return SwitchAPIGetSupportArpDetectRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseGridVOOswDataVO
+func (a *SwitchAPIService) GetSupportArpDetectExecute(r SwitchAPIGetSupportArpDetectRequest) (*OperationResponseGridVOOswDataVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseGridVOOswDataVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SwitchAPIService.GetSupportArpDetect")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/switches/support-arp-detect"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type SwitchAPIGetSupportDhcpSnoopRequest struct {
+	ctx context.Context
+	ApiService SwitchAPI
+	omadacId string
+	siteId string
+	page *int32
+	pageSize *int32
+}
+
+// Start page number. Start from 1. Defaults to 1.
+func (r SwitchAPIGetSupportDhcpSnoopRequest) Page(page int32) SwitchAPIGetSupportDhcpSnoopRequest {
+	r.page = &page
+	return r
+}
+
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
+func (r SwitchAPIGetSupportDhcpSnoopRequest) PageSize(pageSize int32) SwitchAPIGetSupportDhcpSnoopRequest {
+	r.pageSize = &pageSize
+	return r
+}
+
+func (r SwitchAPIGetSupportDhcpSnoopRequest) Execute() (*OperationResponseGridVOOswDataVO, *http.Response, error) {
+	return r.ApiService.GetSupportDhcpSnoopExecute(r)
+}
+
+/*
+GetSupportDhcpSnoop Get the paging query for the osws that support DHCP snoop
+
+Get the paging query for the osws that support DHCP snoop.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Network Config Page View Only
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @return SwitchAPIGetSupportDhcpSnoopRequest
+*/
+func (a *SwitchAPIService) GetSupportDhcpSnoop(ctx context.Context, omadacId string, siteId string) SwitchAPIGetSupportDhcpSnoopRequest {
+	return SwitchAPIGetSupportDhcpSnoopRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseGridVOOswDataVO
+func (a *SwitchAPIService) GetSupportDhcpSnoopExecute(r SwitchAPIGetSupportDhcpSnoopRequest) (*OperationResponseGridVOOswDataVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseGridVOOswDataVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SwitchAPIService.GetSupportDhcpSnoop")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/switches/support-dhcp-snoop"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type SwitchAPIGetSwitchExistNetworksRequest struct {
 	ctx context.Context
 	ApiService SwitchAPI
@@ -8531,14 +9647,14 @@ type SwitchAPIGetSwitchExistNetworksRequest struct {
 	switchMac string
 }
 
-func (r SwitchAPIGetSwitchExistNetworksRequest) Execute() (*OperationResponseLanNetworkOpenApiV2GridVOLanNetworkSplitOpenApiVO, *http.Response, error) {
+func (r SwitchAPIGetSwitchExistNetworksRequest) Execute() (*OperationResponseOpenApiListVOLanNetworkSplitOpenApiVO, *http.Response, error) {
 	return r.ApiService.GetSwitchExistNetworksExecute(r)
 }
 
 /*
 GetSwitchExistNetworks Get the networks existing on the switch
 
-Get the networks existing on the switch.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+Get the networks existing on the switch.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -8557,13 +9673,13 @@ func (a *SwitchAPIService) GetSwitchExistNetworks(ctx context.Context, omadacId 
 }
 
 // Execute executes the request
-//  @return OperationResponseLanNetworkOpenApiV2GridVOLanNetworkSplitOpenApiVO
-func (a *SwitchAPIService) GetSwitchExistNetworksExecute(r SwitchAPIGetSwitchExistNetworksRequest) (*OperationResponseLanNetworkOpenApiV2GridVOLanNetworkSplitOpenApiVO, *http.Response, error) {
+//  @return OperationResponseOpenApiListVOLanNetworkSplitOpenApiVO
+func (a *SwitchAPIService) GetSwitchExistNetworksExecute(r SwitchAPIGetSwitchExistNetworksRequest) (*OperationResponseOpenApiListVOLanNetworkSplitOpenApiVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *OperationResponseLanNetworkOpenApiV2GridVOLanNetworkSplitOpenApiVO
+		localVarReturnValue  *OperationResponseOpenApiListVOLanNetworkSplitOpenApiVO
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SwitchAPIService.GetSwitchExistNetworks")
@@ -8663,7 +9779,7 @@ func (r SwitchAPIGetSwitchInfoRequest) Execute() (*OperationResponseSwitchOvervi
 /*
 GetSwitchInfo Get switch info
 
-Get switch info.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39742  -  The Agile Series Switch should use the corresponding path.
+Get switch info.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39742  -  The Agile Series Switch should use the corresponding path.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -8773,6 +9889,135 @@ func (a *SwitchAPIService) GetSwitchInfoExecute(r SwitchAPIGetSwitchInfoRequest)
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type SwitchAPIGetSwitchLagUsedFunctionsRequest struct {
+	ctx context.Context
+	ApiService SwitchAPI
+	omadacId string
+	siteId string
+	switchMac string
+	lagId string
+}
+
+func (r SwitchAPIGetSwitchLagUsedFunctionsRequest) Execute() (*OperationResponseListString, *http.Response, error) {
+	return r.ApiService.GetSwitchLagUsedFunctionsExecute(r)
+}
+
+/*
+GetSwitchLagUsedFunctions List functions using the specified LAG
+
+Get the list of functions that reference the specified switch lag, for example: [SWITCH-ACL, SWITCH-QOS]<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-39704  -  Invalid LAG ID.<br/>-39712  -  LAG does not exist.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param switchMac Switch MAC address, like AA-BB-CC-DD-EE-FF
+ @param lagId LAG ID
+ @return SwitchAPIGetSwitchLagUsedFunctionsRequest
+*/
+func (a *SwitchAPIService) GetSwitchLagUsedFunctions(ctx context.Context, omadacId string, siteId string, switchMac string, lagId string) SwitchAPIGetSwitchLagUsedFunctionsRequest {
+	return SwitchAPIGetSwitchLagUsedFunctionsRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		switchMac: switchMac,
+		lagId: lagId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseListString
+func (a *SwitchAPIService) GetSwitchLagUsedFunctionsExecute(r SwitchAPIGetSwitchLagUsedFunctionsRequest) (*OperationResponseListString, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseListString
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SwitchAPIService.GetSwitchLagUsedFunctions")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/lags/{lagId}/used-functions"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"switchMac"+"}", url.PathEscape(parameterValueToString(r.switchMac, "switchMac")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"lagId"+"}", url.PathEscape(parameterValueToString(r.lagId, "lagId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type SwitchAPIGetSwitchUsedSdmNumRequest struct {
 	ctx context.Context
 	ApiService SwitchAPI
@@ -8788,7 +10033,7 @@ func (r SwitchAPIGetSwitchUsedSdmNumRequest) Execute() (*OperationResponseOswSdm
 /*
 GetSwitchUsedSdmNum Get the used sdm template num on the switch
 
-Get the used template num on the switch.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+Get the used template num on the switch.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -8911,9 +10156,9 @@ func (r SwitchAPIListSwitchBriefInterfacesRequest) Execute() (*OperationResponse
 }
 
 /*
-ListSwitchBriefInterfaces List Switch Brief Interfaces
+ListSwitchBriefInterfaces List switch brief interfaces
 
-List Switch Brief Interfaces for OSPF Configurations, include VLAN Interface and Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+List Switch Brief Interfaces for OSPF Configurations, include VLAN Interface and Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -9023,6 +10268,142 @@ func (a *SwitchAPIService) ListSwitchBriefInterfacesExecute(r SwitchAPIListSwitc
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type SwitchAPIListSwitchInterfaceRuntimeRequest struct {
+	ctx context.Context
+	ApiService SwitchAPI
+	omadacId string
+	siteId string
+	switchMac string
+	interfaceRelatedIdsRequestVO *InterfaceRelatedIdsRequestVO
+}
+
+func (r SwitchAPIListSwitchInterfaceRuntimeRequest) InterfaceRelatedIdsRequestVO(interfaceRelatedIdsRequestVO InterfaceRelatedIdsRequestVO) SwitchAPIListSwitchInterfaceRuntimeRequest {
+	r.interfaceRelatedIdsRequestVO = &interfaceRelatedIdsRequestVO
+	return r
+}
+
+func (r SwitchAPIListSwitchInterfaceRuntimeRequest) Execute() (*OperationResponseListOswInterfaceOpenApi, *http.Response, error) {
+	return r.ApiService.ListSwitchInterfaceRuntimeExecute(r)
+}
+
+/*
+ListSwitchInterfaceRuntime List switch interface runtime information
+
+List runtime information for Switch VLAN Interfaces and Loopback Interfaces.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param switchMac Switch MAC address, like AA-BB-CC-DD-EE-FF
+ @return SwitchAPIListSwitchInterfaceRuntimeRequest
+*/
+func (a *SwitchAPIService) ListSwitchInterfaceRuntime(ctx context.Context, omadacId string, siteId string, switchMac string) SwitchAPIListSwitchInterfaceRuntimeRequest {
+	return SwitchAPIListSwitchInterfaceRuntimeRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		switchMac: switchMac,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseListOswInterfaceOpenApi
+func (a *SwitchAPIService) ListSwitchInterfaceRuntimeExecute(r SwitchAPIListSwitchInterfaceRuntimeRequest) (*OperationResponseListOswInterfaceOpenApi, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseListOswInterfaceOpenApi
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SwitchAPIService.ListSwitchInterfaceRuntime")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/interfaces/runtime"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"switchMac"+"}", url.PathEscape(parameterValueToString(r.switchMac, "switchMac")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.interfaceRelatedIdsRequestVO == nil {
+		return localVarReturnValue, nil, reportError("interfaceRelatedIdsRequestVO is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.interfaceRelatedIdsRequestVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type SwitchAPIListSwitchInterfacesRequest struct {
 	ctx context.Context
 	ApiService SwitchAPI
@@ -9033,13 +10414,13 @@ type SwitchAPIListSwitchInterfacesRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r SwitchAPIListSwitchInterfacesRequest) Page(page int32) SwitchAPIListSwitchInterfacesRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r SwitchAPIListSwitchInterfacesRequest) PageSize(pageSize int32) SwitchAPIListSwitchInterfacesRequest {
 	r.pageSize = &pageSize
 	return r
@@ -9050,9 +10431,9 @@ func (r SwitchAPIListSwitchInterfacesRequest) Execute() (*OperationResponseOswIn
 }
 
 /*
-ListSwitchInterfaces List Switch Interfaces
+ListSwitchInterfaces List switch interfaces
 
-List Switch Interfaces, include VLAN Interface and Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+List Switch Interfaces, include VLAN Interface and Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -9093,15 +10474,21 @@ func (a *SwitchAPIService) ListSwitchInterfacesExecute(r SwitchAPIListSwitchInte
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -9180,13 +10567,13 @@ type SwitchAPIListSwitchNetworksRequest struct {
 	pageSize *int32
 }
 
-// Start page number. Start from 1.
+// Start page number. Start from 1. Defaults to 1.
 func (r SwitchAPIListSwitchNetworksRequest) Page(page int32) SwitchAPIListSwitchNetworksRequest {
 	r.page = &page
 	return r
 }
 
-// Number of entries per page. It should be within the range of 1–1000.
+// Number of entries per page. It should be within the range of 1–1000. Defaults to 20.
 func (r SwitchAPIListSwitchNetworksRequest) PageSize(pageSize int32) SwitchAPIListSwitchNetworksRequest {
 	r.pageSize = &pageSize
 	return r
@@ -9197,9 +10584,9 @@ func (r SwitchAPIListSwitchNetworksRequest) Execute() (*OperationResponseOswNetw
 }
 
 /*
-ListSwitchNetworks Query switch vlan interface infos.
+ListSwitchNetworks Query switch VLAN interface infos
 
-Query switch vlan interface infos.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-44402  -  Device template does not exist.
+Query switch VLAN interface infos.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-44402  -  Device template does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -9240,15 +10627,21 @@ func (a *SwitchAPIService) ListSwitchNetworksExecute(r SwitchAPIListSwitchNetwor
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.page == nil {
-		return localVarReturnValue, nil, reportError("page is required and must be specified")
-	}
-	if r.pageSize == nil {
-		return localVarReturnValue, nil, reportError("pageSize is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
-	parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	} else {
+		var defaultValue int32 = 1
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", defaultValue, "form", "")
+		r.page = &defaultValue
+	}
+	if r.pageSize != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", r.pageSize, "form", "")
+	} else {
+		var defaultValue int32 = 20
+		parameterAddToHeaderOrQuery(localVarQueryParams, "pageSize", defaultValue, "form", "")
+		r.pageSize = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -9337,9 +10730,9 @@ func (r SwitchAPIModfiyLoopbackInterfaceRequest) Execute() (*OperationResponse, 
 }
 
 /*
-ModfiyLoopbackInterface Modify Loopback Interface
+ModfiyLoopbackInterface Modify loopback interface
 
-Modify Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+Modify Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -9476,9 +10869,9 @@ func (r SwitchAPIModifyESGeneralConfigRequest) Execute() (*OperationResponseESDe
 }
 
 /*
-ModifyESGeneralConfig Modify switch general config (Agile Series)
+ModifyESGeneralConfig Modify switch general config (Agile series)
 
-Modify Agile Series switch general config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39743  -  The Non-Agile Series switch should use the corresponding path.
+Modify Agile Series switch general config.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-39743  -  The Non-Agile Series Switch should use the corresponding path.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -9612,9 +11005,9 @@ func (r SwitchAPIModifyESLoopbackControlRequest) Execute() (*OperationResponseWi
 }
 
 /*
-ModifyESLoopbackControl Modify switch loopback control (Agile Series)
+ModifyESLoopbackControl Modify switch loopback control (Agile series)
 
-Modify Agile Series switch loopback control.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39743  -  The Non-Agile Series switch should use the corresponding path.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
+Modify Agile Series switch loopback control.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-39743  -  The Non-Agile Series Switch should use the corresponding path.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -9750,7 +11143,7 @@ func (r SwitchAPIModifyGeneralConfigRequest) Execute() (*OperationResponseOswDet
 /*
 ModifyGeneralConfig Modify switch general config
 
-Modify switch general config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39742  -  The Agile Series Switch should use the corresponding path.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
+Modify switch general config.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-39742  -  The Agile Series Switch should use the corresponding path.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -9886,7 +11279,7 @@ func (r SwitchAPIModifyLoopbackControlRequest) Execute() (*OperationResponseWith
 /*
 ModifyLoopbackControl Modify switch loopback control
 
-Modify switch loopback control.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39742  -  The Agile Series Switch should use the corresponding path.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
+Modify switch loopback control.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-39742  -  The Agile Series Switch should use the corresponding path.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -10023,7 +11416,7 @@ func (r SwitchAPIModifyOswVrfRequest) Execute() (*OperationResponseWithoutResult
 /*
 ModifyOswVrf Modify vrf
 
-Modify vrf.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist<br/>-39948  -  The default VRF cannot be edited.<br/>-39971  -  This switch VRF Name already exists.<br/>-39973  -  This VRF is being used by other IPv6 functions and the IPv6 address-family cannot be disabled.<br/>-39975  -  Switch VRF does not exist.
+Modify vrf.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-39948  -  The default VRF cannot be edited.<br/>-39971  -  This switch VRF Name already exists.<br/>-39973  -  This VRF is being used by other IPv6 functions and the IPv6 address-family cannot be disabled.<br/>-39975  -  Switch VRF does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -10160,9 +11553,9 @@ func (r SwitchAPIModifyPmtudStatus1Request) Execute() (*OperationResponse, *http
 }
 
 /*
-ModifyPmtudStatus1 Modify Path MTU Discovery
+ModifyPmtudStatus1 Modify Path MTU discovery
 
-modify Path MTU Discovery.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+modify Path MTU Discovery.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -10297,7 +11690,7 @@ func (r SwitchAPIModifyPortTagRequest) Execute() (*OperationResponseWithoutResul
 /*
 ModifyPortTag Modify an existing switch port label
 
-Modify an existing switch port label.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/>Device Config Page Modify
+Modify an existing switch port label.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/>Device Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -10431,7 +11824,7 @@ func (r SwitchAPIModifyStaticRoutingRequest) Execute() (*OperationResponseWithou
 /*
 ModifyStaticRouting Modify switch staticRouting
 
-Modify switch staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+Modify switch staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -10439,6 +11832,8 @@ Modify switch staticRouting.<br/><br/>The interface requires one of the permissi
  @param switchMac Switch MAC address, like AA-BB-CC-DD-EE-FF
  @param staticRoutingId Static routing ID
  @return SwitchAPIModifyStaticRoutingRequest
+
+Deprecated
 */
 func (a *SwitchAPIService) ModifyStaticRouting(ctx context.Context, omadacId string, siteId string, switchMac string, staticRoutingId string) SwitchAPIModifyStaticRoutingRequest {
 	return SwitchAPIModifyStaticRoutingRequest{
@@ -10453,6 +11848,7 @@ func (a *SwitchAPIService) ModifyStaticRouting(ctx context.Context, omadacId str
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *SwitchAPIService) ModifyStaticRoutingExecute(r SwitchAPIModifyStaticRoutingRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
@@ -10569,15 +11965,15 @@ func (r SwitchAPIModifySwitchLagRequest) Execute() (*OperationResponseString, *h
 }
 
 /*
-ModifySwitchLag Modify switch lag
+ModifySwitchLag Modify switch LAG
 
-Modify switch lag.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
+Modify switch lag.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param switchMac Switch MAC address, like AA-BB-CC-DD-EE-FF
- @param lagId Lag ID
+ @param lagId LAG ID
  @return SwitchAPIModifySwitchLagRequest
 */
 func (a *SwitchAPIService) ModifySwitchLag(ctx context.Context, omadacId string, siteId string, switchMac string, lagId string) SwitchAPIModifySwitchLagRequest {
@@ -10709,15 +12105,15 @@ func (r SwitchAPIModifySwitchNetworkRequest) Execute() (*OperationResponseRespon
 }
 
 /*
-ModifySwitchNetwork Modify switch network config.
+ModifySwitchNetwork Modify switch network config
 
-Modify switch network config.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33529  -  The network cannot be disabled because it has been configured as the Management VLAN.<br/>-33538  -  The number of VLAN Interface entries has reached the limit.<br/>-33549  -  Only one VLAN interface can be enabled for the switches in a LAN network whose VLAN Type is Multiple.<br/>-33555  -  The IP range you set for the VLAN Interface conflicts with the IP range of another VLAN Interface.<br/>-35207  -  IP address is null or invalid.<br/>-39700  -  Switch does not exist<br/>-39710  -  Management VLAN does not exist.
+Modify switch network config.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33538  -  The number of VLAN Interface entries has reached the limit.<br/>-33549  -  Only one VLAN interface can be enabled for the switches in a LAN network whose VLAN Type is Multiple.<br/>-33555  -  The IP range you set for the VLAN Interface conflicts with the IP range of another VLAN Interface.<br/>-33572  -  This VLAN interface cannot be unset as the management VLAN.<br/>-35207  -  IP address is null or invalid.<br/>-39700  -  Switch does not exist.<br/>-39710  -  Management VLAN does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param switchMac Switch MAC address, like AA-BB-CC-DD-EE-FF
- @param networkId Switch network ID.
+ @param networkId Network ID
  @return SwitchAPIModifySwitchNetworkRequest
 */
 func (a *SwitchAPIService) ModifySwitchNetwork(ctx context.Context, omadacId string, siteId string, switchMac string, networkId string) SwitchAPIModifySwitchNetworkRequest {
@@ -10851,7 +12247,7 @@ func (r SwitchAPIModifySwitchPortRequest) Execute() (*OperationResponseString, *
 /*
 ModifySwitchPort Modify switch port
 
-Modify switch port.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify
+Modify switch port.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -10969,70 +12365,74 @@ func (a *SwitchAPIService) ModifySwitchPortExecute(r SwitchAPIModifySwitchPortRe
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type SwitchAPIMspMoveToCustomerRequest struct {
+type SwitchAPIModifySwitchStaticRoutingRequest struct {
 	ctx context.Context
 	ApiService SwitchAPI
-	mspId string
-	customerId string
+	omadacId string
 	siteId string
-	moveToCustomerOpenApiVO *MoveToCustomerOpenApiVO
+	switchMac string
+	staticRoutingId string
+	oswStaticRoutingConfigOpenApiVO *OswStaticRoutingConfigOpenApiVO
 }
 
-func (r SwitchAPIMspMoveToCustomerRequest) MoveToCustomerOpenApiVO(moveToCustomerOpenApiVO MoveToCustomerOpenApiVO) SwitchAPIMspMoveToCustomerRequest {
-	r.moveToCustomerOpenApiVO = &moveToCustomerOpenApiVO
+func (r SwitchAPIModifySwitchStaticRoutingRequest) OswStaticRoutingConfigOpenApiVO(oswStaticRoutingConfigOpenApiVO OswStaticRoutingConfigOpenApiVO) SwitchAPIModifySwitchStaticRoutingRequest {
+	r.oswStaticRoutingConfigOpenApiVO = &oswStaticRoutingConfigOpenApiVO
 	return r
 }
 
-func (r SwitchAPIMspMoveToCustomerRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
-	return r.ApiService.MspMoveToCustomerExecute(r)
+func (r SwitchAPIModifySwitchStaticRoutingRequest) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.ModifySwitchStaticRoutingExecute(r)
 }
 
 /*
-MspMoveToCustomer Move site to target customer
+ModifySwitchStaticRouting Modify switch staticRouting
 
-Move site to target customer<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33421  -  The gateway model in the target site is different from the gateway model configured in the WAN Settings Overrides in the original site.<br/>-39034  -  Failed to move this site because the devices are upgrading.<br/>-39035  -  Failed to move this site because the devices are rebooting.<br/>-39036  -  Failed to move this site because the devices are synchronizing configurations.<br/>-39037  -  Failed to move this site because the devices are provisioning.<br/>-39050  -  This device does not exist.<br/>-44261  -  The device does not support cluster and can only be adopted to its own site.
+Modify switch staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param mspId MSP ID
- @param customerId Customer ID
+ @param omadacId Omada ID
  @param siteId Site ID
- @return SwitchAPIMspMoveToCustomerRequest
+ @param switchMac Switch MAC address, like AA-BB-CC-DD-EE-FF
+ @param staticRoutingId Static routing ID
+ @return SwitchAPIModifySwitchStaticRoutingRequest
 */
-func (a *SwitchAPIService) MspMoveToCustomer(ctx context.Context, mspId string, customerId string, siteId string) SwitchAPIMspMoveToCustomerRequest {
-	return SwitchAPIMspMoveToCustomerRequest{
+func (a *SwitchAPIService) ModifySwitchStaticRouting(ctx context.Context, omadacId string, siteId string, switchMac string, staticRoutingId string) SwitchAPIModifySwitchStaticRoutingRequest {
+	return SwitchAPIModifySwitchStaticRoutingRequest{
 		ApiService: a,
 		ctx: ctx,
-		mspId: mspId,
-		customerId: customerId,
+		omadacId: omadacId,
 		siteId: siteId,
+		switchMac: switchMac,
+		staticRoutingId: staticRoutingId,
 	}
 }
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
-func (a *SwitchAPIService) MspMoveToCustomerExecute(r SwitchAPIMspMoveToCustomerRequest) (*OperationResponseWithoutResult, *http.Response, error) {
+func (a *SwitchAPIService) ModifySwitchStaticRoutingExecute(r SwitchAPIModifySwitchStaticRoutingRequest) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
+		localVarHTTPMethod   = http.MethodPut
 		localVarPostBody     interface{}
 		formFiles            []formFile
 		localVarReturnValue  *OperationResponseWithoutResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SwitchAPIService.MspMoveToCustomer")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SwitchAPIService.ModifySwitchStaticRouting")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/openapi/v1/msp/{mspId}/customers/{customerId}/sites/{siteId}/cmd/switches/move"
-	localVarPath = strings.Replace(localVarPath, "{"+"mspId"+"}", url.PathEscape(parameterValueToString(r.mspId, "mspId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"customerId"+"}", url.PathEscape(parameterValueToString(r.customerId, "customerId")), -1)
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/static-routings/{staticRoutingId}"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"switchMac"+"}", url.PathEscape(parameterValueToString(r.switchMac, "switchMac")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"staticRoutingId"+"}", url.PathEscape(parameterValueToString(r.staticRoutingId, "staticRoutingId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.moveToCustomerOpenApiVO == nil {
-		return localVarReturnValue, nil, reportError("moveToCustomerOpenApiVO is required and must be specified")
+	if r.oswStaticRoutingConfigOpenApiVO == nil {
+		return localVarReturnValue, nil, reportError("oswStaticRoutingConfigOpenApiVO is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -11053,7 +12453,7 @@ func (a *SwitchAPIService) MspMoveToCustomerExecute(r SwitchAPIMspMoveToCustomer
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.moveToCustomerOpenApiVO
+	localVarPostBody = r.oswStaticRoutingConfigOpenApiVO
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -11127,7 +12527,7 @@ func (r SwitchAPISetNameForGivenPort1Request) Execute() (*OperationResponseWitho
 /*
 SetNameForGivenPort1 Set name for given port
 
-Set name for given port.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
+Set name for given port.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  Port does not exist.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -11265,15 +12665,15 @@ func (r SwitchAPISetPoeModeForGivenPort1Request) Execute() (*OperationResponseWi
 }
 
 /*
-SetPoeModeForGivenPort1 Set poe mode for given port
+SetPoeModeForGivenPort1 Set PoE mode for given port
 
-Set poe mode for given port. Please enable profile override first to use this interface.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-39737  -  Profile override setting is disabled.<br/>-39747  -  This switch does not support PoE.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
+Set PoE mode for given port. Please enable profile override first to use this interface.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  Port does not exist.<br/>-39737  -  Profile override setting is disabled.<br/>-39747  -  This switch does not support PoE.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param switchMac Switch MAC address, like AA-BB-CC-DD-EE-FF
- @param port Port
+ @param port Port ID
  @return SwitchAPISetPoeModeForGivenPort1Request
 */
 func (a *SwitchAPIService) SetPoeModeForGivenPort1(ctx context.Context, omadacId string, siteId string, switchMac string, port string) SwitchAPISetPoeModeForGivenPort1Request {
@@ -11407,13 +12807,13 @@ func (r SwitchAPISetPortModeForGivenPort1Request) Execute() (*OperationResponseW
 /*
 SetPortModeForGivenPort1 Set port status for given port
 
-Set port status for given port. <br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-39738  -  Cannot choose mirroring or aggregating port to modify status.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
+Set port status for given port. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  Port does not exist.<br/>-39738  -  Cannot choose mirroring or aggregating port to modify status.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
  @param switchMac Switch MAC address, like AA-BB-CC-DD-EE-FF
- @param port Port
+ @param port Port ID
  @return SwitchAPISetPortModeForGivenPort1Request
 */
 func (a *SwitchAPIService) SetPortModeForGivenPort1(ctx context.Context, omadacId string, siteId string, switchMac string, port string) SwitchAPISetPortModeForGivenPort1Request {
@@ -11547,7 +12947,7 @@ func (r SwitchAPISetProfileForGivenPort1Request) Execute() (*OperationResponseWi
 /*
 SetProfileForGivenPort1 Set profile for given port
 
-Set profile for given port.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33507  -  This profile does not exist.<br/>-33558  -  The profile does not support the Agile Series Switch.<br/>-33564  -  The number of VLANs has reached the limit of the Agile Series Switch.<br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
+Set profile for given port.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33507  -  This Profile does not exist.<br/>-33558  -  The profile does not support the Agile Series Switch.<br/>-33564  -  The number of VLANs has reached the limit of the Agile Series Switch.<br/>-39050  -  This device does not exist.<br/>-39701  -  Port does not exist.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -11555,6 +12955,8 @@ Set profile for given port.<br/><br/>The interface requires one of the permissio
  @param switchMac Switch MAC address, like AA-BB-CC-DD-EE-FF
  @param port Port ID
  @return SwitchAPISetProfileForGivenPort1Request
+
+Deprecated
 */
 func (a *SwitchAPIService) SetProfileForGivenPort1(ctx context.Context, omadacId string, siteId string, switchMac string, port string) SwitchAPISetProfileForGivenPort1Request {
 	return SwitchAPISetProfileForGivenPort1Request{
@@ -11569,6 +12971,7 @@ func (a *SwitchAPIService) SetProfileForGivenPort1(ctx context.Context, omadacId
 
 // Execute executes the request
 //  @return OperationResponseWithoutResult
+// Deprecated
 func (a *SwitchAPIService) SetProfileForGivenPort1Execute(r SwitchAPISetProfileForGivenPort1Request) (*OperationResponseWithoutResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPut
@@ -11583,6 +12986,146 @@ func (a *SwitchAPIService) SetProfileForGivenPort1Execute(r SwitchAPISetProfileF
 	}
 
 	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/ports/{port}/profile"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"switchMac"+"}", url.PathEscape(parameterValueToString(r.switchMac, "switchMac")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"port"+"}", url.PathEscape(parameterValueToString(r.port, "port")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.switchProfileID == nil {
+		return localVarReturnValue, nil, reportError("switchProfileID is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.switchProfileID
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type SwitchAPISetProfileForGivenPortV2Request struct {
+	ctx context.Context
+	ApiService SwitchAPI
+	omadacId string
+	siteId string
+	switchMac string
+	port string
+	switchProfileID *SwitchProfileID
+}
+
+func (r SwitchAPISetProfileForGivenPortV2Request) SwitchProfileID(switchProfileID SwitchProfileID) SwitchAPISetProfileForGivenPortV2Request {
+	r.switchProfileID = &switchProfileID
+	return r
+}
+
+func (r SwitchAPISetProfileForGivenPortV2Request) Execute() (*OperationResponseWithoutResult, *http.Response, error) {
+	return r.ApiService.SetProfileForGivenPortV2Execute(r)
+}
+
+/*
+SetProfileForGivenPortV2 Set profile for given port
+
+Set profile for given port.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33507  -  This Profile does not exist.<br/>-33558  -  The profile does not support the Agile Series Switch.<br/>-33564  -  The number of VLANs has reached the limit of the Agile Series Switch.<br/>-39050  -  This device does not exist.<br/>-39701  -  Port does not exist.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @param siteId Site ID
+ @param switchMac Switch MAC address, like AA-BB-CC-DD-EE-FF
+ @param port Port ID
+ @return SwitchAPISetProfileForGivenPortV2Request
+*/
+func (a *SwitchAPIService) SetProfileForGivenPortV2(ctx context.Context, omadacId string, siteId string, switchMac string, port string) SwitchAPISetProfileForGivenPortV2Request {
+	return SwitchAPISetProfileForGivenPortV2Request{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+		siteId: siteId,
+		switchMac: switchMac,
+		port: port,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseWithoutResult
+func (a *SwitchAPIService) SetProfileForGivenPortV2Execute(r SwitchAPISetProfileForGivenPortV2Request) (*OperationResponseWithoutResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPut
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseWithoutResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SwitchAPIService.SetProfileForGivenPortV2")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/ports/{port}/profiles"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"switchMac"+"}", url.PathEscape(parameterValueToString(r.switchMac, "switchMac")), -1)
@@ -11687,7 +13230,7 @@ func (r SwitchAPISetProfileOverrideForGivenPort1Request) Execute() (*OperationRe
 /*
 SetProfileOverrideForGivenPort1 Set profile-override for given port
 
-Set profile-override for given port.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  This port does not exist<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
+Set profile-override for given port.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39050  -  This device does not exist.<br/>-39701  -  Port does not exist.<br/>-40205  -  The device has been added to the stack group and related configurations cannot be modified.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -11826,7 +13369,7 @@ func (r SwitchAPIStartCableTestRequest) Execute() (*OperationResponseWithoutResu
 /*
 StartCableTest Start cable test
 
-Start cable test.<br/><br/>The interface requires one of the permissions: <br/>Site Device Manager Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist
+Start cable test.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID

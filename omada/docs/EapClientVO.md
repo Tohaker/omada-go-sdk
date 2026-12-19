@@ -4,17 +4,17 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Clients2g** | Pointer to **int32** |  | [optional] 
-**Clients5g** | Pointer to **int32** |  | [optional] 
-**Clients6g** | Pointer to **int32** |  | [optional] 
-**Distribution2g** | Pointer to **float64** |  | [optional] 
-**Distribution5g** | Pointer to **float64** |  | [optional] 
-**Distribution6g** | Pointer to **float64** |  | [optional] 
-**Name** | Pointer to **string** |  | [optional] 
-**TotalClients** | Pointer to **int32** |  | [optional] 
-**TotalDistribution** | Pointer to **float64** |  | [optional] 
-**WiredClients** | Pointer to **int32** |  | [optional] 
-**WiredDistribution** | Pointer to **float64** |  | [optional] 
+**Clients2g** | Pointer to **int32** | Number of clients on the 2.4 GHz band of this AP. | [optional] 
+**Clients5g** | Pointer to **int32** | Number of clients on the 5 GHz band of this AP. | [optional] 
+**Clients6g** | Pointer to **int32** | Number of clients on the 6 GHz band of this AP. | [optional] 
+**Distribution2g** | Pointer to **float64** | Percentage of this AP&#39;s clients on the 2.4 GHz band. | [optional] 
+**Distribution5g** | Pointer to **float64** | Percentage of this AP&#39;s clients on the 5 GHz band. | [optional] 
+**Distribution6g** | Pointer to **float64** | Percentage of this AP&#39;s clients on the 6 GHz band. | [optional] 
+**Name** | Pointer to **string** | Device name. | [optional] 
+**TotalClients** | Pointer to **int32** | Number of clients on this device. | [optional] 
+**TotalDistribution** | Pointer to **float64** | Percentage of this device&#39;s clients among all clients on devices of the same type. | [optional] 
+**WiredClients** | Pointer to **int32** | Number of wired clients on this AP. | [optional] 
+**WiredDistribution** | Pointer to **float64** | Percentage of this AP&#39;s clients that are wired. | [optional] 
 
 ## Methods
 

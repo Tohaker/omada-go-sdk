@@ -23,7 +23,7 @@ type GlobalUnknownDeviceOpenApiVO struct {
 	DeviceSeriesType *int32 `json:"deviceSeriesType,omitempty"`
 	// Device IP
 	Ip *string `json:"ip,omitempty"`
-	// Device lastSeen, unit: ms
+	// Last time the device was seen, as a Unix timestamp in milliseconds.
 	LastSeen *int64 `json:"lastSeen,omitempty"`
 	// Device MAC
 	Mac *string `json:"mac,omitempty"`
@@ -37,7 +37,7 @@ type GlobalUnknownDeviceOpenApiVO struct {
 	Subtype *string `json:"subtype,omitempty"`
 	// Device type
 	Type *string `json:"type,omitempty"`
-	// Device uptime
+	// Device running duration in a human-readable format, for example: 0 days 00:44:09.
 	Uptime *string `json:"uptime,omitempty"`
 }
 
