@@ -1,0 +1,51 @@
+# GatewayCustomAclIndexOpenApiVO
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**Indexes** | **map[string]int32** | The order in which custom ACLs take effect. The map key is the custom ACL ID, and the map value is the index to set. | 
+
+## Methods
+
+### NewGatewayCustomAclIndexOpenApiVO
+
+`func NewGatewayCustomAclIndexOpenApiVO(indexes map[string]int32, ) *GatewayCustomAclIndexOpenApiVO`
+
+NewGatewayCustomAclIndexOpenApiVO instantiates a new GatewayCustomAclIndexOpenApiVO object
+This constructor will assign default values to properties that have it defined,
+and makes sure properties required by API are set, but the set of arguments
+will change when the set of required properties is changed
+
+### NewGatewayCustomAclIndexOpenApiVOWithDefaults
+
+`func NewGatewayCustomAclIndexOpenApiVOWithDefaults() *GatewayCustomAclIndexOpenApiVO`
+
+NewGatewayCustomAclIndexOpenApiVOWithDefaults instantiates a new GatewayCustomAclIndexOpenApiVO object
+This constructor will only assign default values to properties that have it defined,
+but it doesn't guarantee that properties required by API are set
+
+### GetIndexes
+
+`func (o *GatewayCustomAclIndexOpenApiVO) GetIndexes() map[string]int32`
+
+GetIndexes returns the Indexes field if non-nil, zero value otherwise.
+
+### GetIndexesOk
+
+`func (o *GatewayCustomAclIndexOpenApiVO) GetIndexesOk() (*map[string]int32, bool)`
+
+GetIndexesOk returns a tuple with the Indexes field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIndexes
+
+`func (o *GatewayCustomAclIndexOpenApiVO) SetIndexes(v map[string]int32)`
+
+SetIndexes sets Indexes field to given value.
+
+
+
+[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+

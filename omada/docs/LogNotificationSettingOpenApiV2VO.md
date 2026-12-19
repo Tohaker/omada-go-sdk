@@ -1,0 +1,160 @@
+# LogNotificationSettingOpenApiV2VO
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**AlertEmailSetting** | Pointer to [**LogAlertEmailOpenApiVO**](LogAlertEmailOpenApiVO.md) | Log Alert Email (This config applies to the log site view). MSP/Global Alert is not supported on [CBC, Windows software controllers], For unsupported controller models, alert-related fields may be absent from the response or returned as null. | [optional] 
+**AlertNotifications** | Pointer to [**[]LogNotificationOpenApiV2VO**](LogNotificationOpenApiV2VO.md) | Alert Notification List. MSP/Global Alert is not supported on [CBC, Windows software controllers], For unsupported controller models, alert-related fields may be absent from the response or returned as null. | [optional] 
+**EventEmailSetting** | Pointer to [**LogAlertEmailOpenApiVO**](LogAlertEmailOpenApiVO.md) | Log Event Email (This config applies to the log site view) | [optional] 
+**EventNotifications** | Pointer to [**[]LogNotificationOpenApiV2VO**](LogNotificationOpenApiV2VO.md) | Event Notification List | [optional] 
+**WebhookConfig** | Pointer to [**WebhookConfigOpenApiVO**](WebhookConfigOpenApiVO.md) | Log Notification Webhook Config | [optional] 
+
+## Methods
+
+### NewLogNotificationSettingOpenApiV2VO
+
+`func NewLogNotificationSettingOpenApiV2VO() *LogNotificationSettingOpenApiV2VO`
+
+NewLogNotificationSettingOpenApiV2VO instantiates a new LogNotificationSettingOpenApiV2VO object
+This constructor will assign default values to properties that have it defined,
+and makes sure properties required by API are set, but the set of arguments
+will change when the set of required properties is changed
+
+### NewLogNotificationSettingOpenApiV2VOWithDefaults
+
+`func NewLogNotificationSettingOpenApiV2VOWithDefaults() *LogNotificationSettingOpenApiV2VO`
+
+NewLogNotificationSettingOpenApiV2VOWithDefaults instantiates a new LogNotificationSettingOpenApiV2VO object
+This constructor will only assign default values to properties that have it defined,
+but it doesn't guarantee that properties required by API are set
+
+### GetAlertEmailSetting
+
+`func (o *LogNotificationSettingOpenApiV2VO) GetAlertEmailSetting() LogAlertEmailOpenApiVO`
+
+GetAlertEmailSetting returns the AlertEmailSetting field if non-nil, zero value otherwise.
+
+### GetAlertEmailSettingOk
+
+`func (o *LogNotificationSettingOpenApiV2VO) GetAlertEmailSettingOk() (*LogAlertEmailOpenApiVO, bool)`
+
+GetAlertEmailSettingOk returns a tuple with the AlertEmailSetting field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAlertEmailSetting
+
+`func (o *LogNotificationSettingOpenApiV2VO) SetAlertEmailSetting(v LogAlertEmailOpenApiVO)`
+
+SetAlertEmailSetting sets AlertEmailSetting field to given value.
+
+### HasAlertEmailSetting
+
+`func (o *LogNotificationSettingOpenApiV2VO) HasAlertEmailSetting() bool`
+
+HasAlertEmailSetting returns a boolean if a field has been set.
+
+### GetAlertNotifications
+
+`func (o *LogNotificationSettingOpenApiV2VO) GetAlertNotifications() []LogNotificationOpenApiV2VO`
+
+GetAlertNotifications returns the AlertNotifications field if non-nil, zero value otherwise.
+
+### GetAlertNotificationsOk
+
+`func (o *LogNotificationSettingOpenApiV2VO) GetAlertNotificationsOk() (*[]LogNotificationOpenApiV2VO, bool)`
+
+GetAlertNotificationsOk returns a tuple with the AlertNotifications field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAlertNotifications
+
+`func (o *LogNotificationSettingOpenApiV2VO) SetAlertNotifications(v []LogNotificationOpenApiV2VO)`
+
+SetAlertNotifications sets AlertNotifications field to given value.
+
+### HasAlertNotifications
+
+`func (o *LogNotificationSettingOpenApiV2VO) HasAlertNotifications() bool`
+
+HasAlertNotifications returns a boolean if a field has been set.
+
+### GetEventEmailSetting
+
+`func (o *LogNotificationSettingOpenApiV2VO) GetEventEmailSetting() LogAlertEmailOpenApiVO`
+
+GetEventEmailSetting returns the EventEmailSetting field if non-nil, zero value otherwise.
+
+### GetEventEmailSettingOk
+
+`func (o *LogNotificationSettingOpenApiV2VO) GetEventEmailSettingOk() (*LogAlertEmailOpenApiVO, bool)`
+
+GetEventEmailSettingOk returns a tuple with the EventEmailSetting field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEventEmailSetting
+
+`func (o *LogNotificationSettingOpenApiV2VO) SetEventEmailSetting(v LogAlertEmailOpenApiVO)`
+
+SetEventEmailSetting sets EventEmailSetting field to given value.
+
+### HasEventEmailSetting
+
+`func (o *LogNotificationSettingOpenApiV2VO) HasEventEmailSetting() bool`
+
+HasEventEmailSetting returns a boolean if a field has been set.
+
+### GetEventNotifications
+
+`func (o *LogNotificationSettingOpenApiV2VO) GetEventNotifications() []LogNotificationOpenApiV2VO`
+
+GetEventNotifications returns the EventNotifications field if non-nil, zero value otherwise.
+
+### GetEventNotificationsOk
+
+`func (o *LogNotificationSettingOpenApiV2VO) GetEventNotificationsOk() (*[]LogNotificationOpenApiV2VO, bool)`
+
+GetEventNotificationsOk returns a tuple with the EventNotifications field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEventNotifications
+
+`func (o *LogNotificationSettingOpenApiV2VO) SetEventNotifications(v []LogNotificationOpenApiV2VO)`
+
+SetEventNotifications sets EventNotifications field to given value.
+
+### HasEventNotifications
+
+`func (o *LogNotificationSettingOpenApiV2VO) HasEventNotifications() bool`
+
+HasEventNotifications returns a boolean if a field has been set.
+
+### GetWebhookConfig
+
+`func (o *LogNotificationSettingOpenApiV2VO) GetWebhookConfig() WebhookConfigOpenApiVO`
+
+GetWebhookConfig returns the WebhookConfig field if non-nil, zero value otherwise.
+
+### GetWebhookConfigOk
+
+`func (o *LogNotificationSettingOpenApiV2VO) GetWebhookConfigOk() (*WebhookConfigOpenApiVO, bool)`
+
+GetWebhookConfigOk returns a tuple with the WebhookConfig field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetWebhookConfig
+
+`func (o *LogNotificationSettingOpenApiV2VO) SetWebhookConfig(v WebhookConfigOpenApiVO)`
+
+SetWebhookConfig sets WebhookConfig field to given value.
+
+### HasWebhookConfig
+
+`func (o *LogNotificationSettingOpenApiV2VO) HasWebhookConfig() bool`
+
+HasWebhookConfig returns a boolean if a field has been set.
+
+
+[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+
