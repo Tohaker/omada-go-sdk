@@ -75,8 +75,62 @@ func TestStripUnexpectedMetadata(t *testing.T) {
 	}
 }
 
+func TestDeduplicateSchemaEnums(t *testing.T) {
+	input := `{
+		"components": {
+			"schemas": {
+				"Query": {
+					"type": "object",
+					"properties": {
+						"sorts": {"additionalProperties": {"type": "string", "enum": ["asc", "desc", "asc", "desc"]}},
+						"enum": {"type": "string", "enum": ["x", "x", "y"]},
+						"objects": {"items": {"enum": [{"a": 1}, {"a": 1}, {"a": 2}]}},
+						"composed": {"oneOf": [{"enum": [1, 1, 2]}]}
+					},
+					"example": {"enum": ["keep", "keep"]}
+				}
+			}
+		},
+		"paths": {"/test": {"get": {"parameters": [
+			{"schema": {"enum": ["a", "a", "b"]}, "example": {"enum": [1, 1]}}
+		]}}}
+	}`
+	want := `{
+		"components": {
+			"schemas": {
+				"Query": {
+					"type": "object",
+					"properties": {
+						"sorts": {"additionalProperties": {"type": "string", "enum": ["asc", "desc"]}},
+						"enum": {"type": "string", "enum": ["x", "y"]},
+						"objects": {"items": {"enum": [{"a": 1}, {"a": 2}]}},
+						"composed": {"oneOf": [{"enum": [1, 2]}]}
+					},
+					"example": {"enum": ["keep", "keep"]}
+				}
+			}
+		},
+		"paths": {"/test": {"get": {"parameters": [
+			{"schema": {"enum": ["a", "b"]}, "example": {"enum": [1, 1]}}
+		]}}}
+	}`
+	var got, expected map[string]interface{}
+	if err := json.Unmarshal([]byte(input), &got); err != nil {
+		t.Fatal(err)
+	}
+	if err := json.Unmarshal([]byte(want), &expected); err != nil {
+		t.Fatal(err)
+	}
+	if removed := deduplicateSchemaEnums(got); removed != 6 {
+		t.Fatalf("removed %d duplicate enum values, want 6", removed)
+	}
+	if !reflect.DeepEqual(got, expected) {
+		t.Fatalf("unexpected result:\ngot  %#v\nwant %#v", got, expected)
+	}
+}
+
 func TestFixSpecAddsMissingPathParameter(t *testing.T) {
-	raw := []byte(`{"openapi":"3.0.1","paths":{"/sites/{siteId}":{"get":{"parameters":[{"name":"filter","in":"query","schema":{"type":"string","types":["string"],"exampleSetFlag":false}}]}}},"components":{"schemas":{}}}`)
+	raw := []byte(`{"openapi":"3.0.1","paths":{"/sites/{siteId}":{"get":{"parameters":[{"name":"filter","in":"query","schema":{"type":"string","types":["string"],"exampleSetFlag":false,"enum":["a","a","b"]}}]}}},"components":{"schemas":{}}}`)
 	fixed, err := fixSpec(raw)
 	if err != nil {
 		t.Fatal(err)
@@ -100,7 +154,7 @@ func TestFixSpecAddsMissingPathParameter(t *testing.T) {
 	if len(params) != 2 || params[1].Name != "siteId" || params[1].In != "path" || !params[1].Required {
 		t.Fatalf("unexpected parameters: %#v", params)
 	}
-	if !reflect.DeepEqual(params[0].Schema, map[string]interface{}{"type": "string"}) {
+	if !reflect.DeepEqual(params[0].Schema, map[string]interface{}{"type": "string", "enum": []interface{}{"a", "b"}}) {
 		t.Fatalf("unexpected filter schema: %#v", params[0].Schema)
 	}
 }

@@ -18,6 +18,7 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
+	"reflect"
 	"regexp"
 	"sort"
 	"strings"
@@ -165,11 +166,98 @@ func fixSpec(raw []byte) ([]byte, error) {
 	// Merge all patch specs into the main spec.
 	mergePatchSpecs(parsed)
 
+	removedEnums := deduplicateSchemaEnums(parsed)
+	if removedEnums > 0 {
+		log.Printf("removed %d duplicate schema enum values", removedEnums)
+	}
+
 	out, err := json.MarshalIndent(parsed, "", "  ")
 	if err != nil {
 		return nil, fmt.Errorf("marshal spec: %w", err)
 	}
 	return out, nil
+}
+
+// deduplicateSchemaEnums visits schema objects without modifying example data.
+func deduplicateSchemaEnums(spec map[string]interface{}) int {
+	removed := 0
+	var visitSchema func(interface{})
+	visitSchema = func(v interface{}) {
+		schema, ok := v.(map[string]interface{})
+		if !ok {
+			return
+		}
+		if values, ok := schema["enum"].([]interface{}); ok {
+			unique := make([]interface{}, 0, len(values))
+			for _, value := range values {
+				duplicate := false
+				for _, previous := range unique {
+					if reflect.DeepEqual(value, previous) {
+						duplicate = true
+						break
+					}
+				}
+				if duplicate {
+					removed++
+				} else {
+					unique = append(unique, value)
+				}
+			}
+			schema["enum"] = unique
+		}
+		if properties, ok := schema["properties"].(map[string]interface{}); ok {
+			for _, property := range properties {
+				visitSchema(property)
+			}
+		}
+		for _, key := range []string{"items", "additionalProperties", "not"} {
+			visitSchema(schema[key])
+		}
+		for _, key := range []string{"allOf", "anyOf", "oneOf"} {
+			if schemas, ok := schema[key].([]interface{}); ok {
+				for _, child := range schemas {
+					visitSchema(child)
+				}
+			}
+		}
+	}
+
+	var visitDocument func(interface{})
+	visitDocument = func(v interface{}) {
+		switch val := v.(type) {
+		case map[string]interface{}:
+			for key, child := range val {
+				switch key {
+				case "example", "examples", "default", "enum":
+					continue
+				case "schema":
+					visitSchema(child)
+				case "components":
+					if components, ok := child.(map[string]interface{}); ok {
+						for componentKey, component := range components {
+							if componentKey == "schemas" {
+								if schemas, ok := component.(map[string]interface{}); ok {
+									for _, schema := range schemas {
+										visitSchema(schema)
+									}
+								}
+							} else {
+								visitDocument(component)
+							}
+						}
+					}
+				default:
+					visitDocument(child)
+				}
+			}
+		case []interface{}:
+			for _, child := range val {
+				visitDocument(child)
+			}
+		}
+	}
+	visitDocument(spec)
+	return removed
 }
 
 // stripUnexpectedMetadata removes serializer fields from schema and media

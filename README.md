@@ -132,7 +132,7 @@ Changeset files are committed under `.changeset/` and consumed automatically by 
 
 ## How It Works
 
-1. **`tools/fix_spec.go`** fetches the upstream OpenAPI spec and fixes known issues, including invalid metadata and missing path parameters
+1. **`tools/fix_spec.go`** fetches the upstream OpenAPI spec and fixes known issues, including invalid metadata, missing path parameters, and duplicate schema enum values
 2. Patch specs from `generator/patches/` are merged into the fixed upstream spec (including auth endpoints)
 3. **`openapi-generator-cli`** generates the Go client SDK from the fixed spec
 4. The result is a single `omada` Go package in the `omada/` subdirectory
