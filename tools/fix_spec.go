@@ -5,7 +5,8 @@
 //
 //	go run tools/fix_spec.go
 //
-// Set OMADA_OPENAPI_URL to override the upstream spec URL.
+// Set OMADA_OPENAPI_VERSION to select a documentation version, or
+// OMADA_OPENAPI_URL to override the upstream spec URL entirely.
 package main
 
 import (
@@ -25,13 +26,10 @@ import (
 	"gopkg.in/yaml.v3"
 )
 
-const defaultSpecURL = "https://use1-omada-northbound.tplinkcloud.com/v3/api-docs/00%20All"
+const defaultSpecVersion = "6.4.0"
 
 func main() {
-	specURL := os.Getenv("OMADA_OPENAPI_URL")
-	if specURL == "" {
-		specURL = defaultSpecURL
-	}
+	specURL := configuredSpecURL()
 
 	log.Printf("fetching spec from %s", specURL)
 	raw, err := fetchSpec(specURL)
@@ -46,12 +44,26 @@ func main() {
 
 	// Parse with ordered-key-safe approach: work on raw text to handle
 	// duplicate JSON keys (which Go's encoding/json silently deduplicates).
-	fixed := fixSpec(raw)
+	fixed, err := fixSpec(raw)
+	if err != nil {
+		log.Fatalf("fix spec: %v", err)
+	}
 
 	if err := os.WriteFile("tools/all-fixed.json", fixed, 0644); err != nil {
 		log.Fatalf("write all-fixed.json: %v", err)
 	}
 	log.Printf("wrote tools/all-fixed.json (%d bytes)", len(fixed))
+}
+
+func configuredSpecURL() string {
+	if specURL := os.Getenv("OMADA_OPENAPI_URL"); specURL != "" {
+		return specURL
+	}
+	version := os.Getenv("OMADA_OPENAPI_VERSION")
+	if version == "" {
+		version = defaultSpecVersion
+	}
+	return fmt.Sprintf("https://omada-northbound-docs.tplinkcloud.com/api/documents/by-doc/doc_oc_network_%s/openapi-bundle.json", url.PathEscape(version))
 }
 
 func fetchSpec(specURL string) ([]byte, error) {
@@ -77,13 +89,41 @@ func fetchSpec(specURL string) ([]byte, error) {
 	if err != nil {
 		return nil, fmt.Errorf("read body: %w", err)
 	}
-	return body, nil
+	return extractSpec(body)
+}
+
+// extractSpec accepts either a direct OpenAPI document or the documentation
+// API's response envelope. RawMessage preserves the original document's keys.
+func extractSpec(body []byte) ([]byte, error) {
+	var response map[string]json.RawMessage
+	if err := json.Unmarshal(body, &response); err != nil {
+		return nil, fmt.Errorf("decode response: %w", err)
+	}
+	if _, ok := response["openapi"]; ok {
+		return body, nil
+	}
+
+	var code string
+	if err := json.Unmarshal(response["code"], &code); err != nil {
+		return nil, fmt.Errorf("decode response code: %w", err)
+	}
+	if code != "OK" {
+		return nil, fmt.Errorf("upstream API returned code %q", code)
+	}
+	var spec map[string]json.RawMessage
+	if err := json.Unmarshal(response["data"], &spec); err != nil {
+		return nil, fmt.Errorf("decode response data: %w", err)
+	}
+	if _, ok := spec["openapi"]; !ok {
+		return nil, fmt.Errorf("response data is not an OpenAPI document")
+	}
+	return response["data"], nil
 }
 
 // fixSpec applies all transformations to the raw spec JSON.
 // It uses a text-based approach to handle duplicate keys that Go's JSON
 // decoder would silently merge.
-func fixSpec(raw []byte) []byte {
+func fixSpec(raw []byte) ([]byte, error) {
 	text := string(raw)
 
 	// Build a mapping of old schema names to new (sanitized) names.
@@ -103,10 +143,10 @@ func fixSpec(raw []byte) []byte {
 	// Pretty-print the result.
 	var parsed map[string]interface{}
 	if err := json.Unmarshal([]byte(text), &parsed); err != nil {
-		// If we can't parse (e.g., due to remaining duplicate keys), return as-is.
-		log.Printf("warning: could not re-parse JSON for pretty-printing: %v", err)
-		return []byte(text)
+		return nil, fmt.Errorf("parse spec: %w", err)
 	}
+
+	stripUnexpectedMetadata(parsed)
 
 	// Fix missing path parameters (must operate on parsed structure).
 	fixMissingPathParams(parsed)
@@ -127,9 +167,39 @@ func fixSpec(raw []byte) []byte {
 
 	out, err := json.MarshalIndent(parsed, "", "  ")
 	if err != nil {
-		return []byte(text)
+		return nil, fmt.Errorf("marshal spec: %w", err)
 	}
-	return out
+	return out, nil
+}
+
+// stripUnexpectedMetadata removes serializer fields from schema and media
+// objects without touching property definitions or example values.
+func stripUnexpectedMetadata(v interface{}) {
+	switch val := v.(type) {
+	case map[string]interface{}:
+		if schema, ok := val["schema"].(map[string]interface{}); ok {
+			delete(schema, "exampleSetFlag")
+			delete(schema, "types")
+		}
+		if content, ok := val["content"].(map[string]interface{}); ok {
+			for _, media := range content {
+				if media, ok := media.(map[string]interface{}); ok {
+					delete(media, "exampleSetFlag")
+				}
+			}
+		}
+		for key, child := range val {
+			switch key {
+			case "example", "examples", "default", "enum":
+				continue
+			}
+			stripUnexpectedMetadata(child)
+		}
+	case []interface{}:
+		for _, child := range val {
+			stripUnexpectedMetadata(child)
+		}
+	}
 }
 
 // buildSchemaNameMap scans the spec text for schema references and builds a

@@ -11,7 +11,7 @@ generate: clean
 	docker run --rm \
 		-w /local \
 		-v "${PWD}:/local" \
-		"openapitools/openapi-generator-cli:v7.21.0" \
+		"openapitools/openapi-generator-cli:latest" \
 		batch generator/batch.yaml
 
 tidy:
