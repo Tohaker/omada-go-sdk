@@ -137673,8 +137673,6 @@ components:
             enum:
             - asc
             - desc
-            - asc
-            - desc
             type: string
           description: "Sort rules in key/value form. The map key is a sortable field\
             \ name, and the map value is the sort direction (asc or desc)."
