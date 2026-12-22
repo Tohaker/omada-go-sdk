@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Dmz** | **bool** | With DMZ enabled, all ports are open and the traffic from external network will be forwarded to the specific destination IP in the LAN. | 
+**DMZ** | Pointer to **bool** | With DMZ enabled, all ports are open and the traffic from external network will be forwarded to the specific destination IP in the LAN. | [optional] 
 **ExistVirtualWan** | Pointer to **bool** | true: exist virtual WAN config | [optional] 
 **ExistWanIp** | Pointer to **bool** | true: exist WAN IP config | [optional] 
 **ExternalPort** | Pointer to **string** | External port corresponds with source port in web. ExternalPort should be within the range of 1–65535. | [optional] 
@@ -26,7 +26,7 @@ Name | Type | Description | Notes
 
 ### NewPortForwardingInfo
 
-`func NewPortForwardingInfo(dmz bool, forwardIp string, from int32, interfaceWanPortId []string, name string, status bool, ) *PortForwardingInfo`
+`func NewPortForwardingInfo(forwardIp string, from int32, interfaceWanPortId []string, name string, status bool, ) *PortForwardingInfo`
 
 NewPortForwardingInfo instantiates a new PortForwardingInfo object
 This constructor will assign default values to properties that have it defined,
@@ -41,25 +41,30 @@ NewPortForwardingInfoWithDefaults instantiates a new PortForwardingInfo object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
 
-### GetDmz
+### GetDMZ
 
-`func (o *PortForwardingInfo) GetDmz() bool`
+`func (o *PortForwardingInfo) GetDMZ() bool`
 
-GetDmz returns the Dmz field if non-nil, zero value otherwise.
+GetDMZ returns the DMZ field if non-nil, zero value otherwise.
 
-### GetDmzOk
+### GetDMZOk
 
-`func (o *PortForwardingInfo) GetDmzOk() (*bool, bool)`
+`func (o *PortForwardingInfo) GetDMZOk() (*bool, bool)`
 
-GetDmzOk returns a tuple with the Dmz field if it's non-nil, zero value otherwise
+GetDMZOk returns a tuple with the DMZ field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetDmz
+### SetDMZ
 
-`func (o *PortForwardingInfo) SetDmz(v bool)`
+`func (o *PortForwardingInfo) SetDMZ(v bool)`
 
-SetDmz sets Dmz field to given value.
+SetDMZ sets DMZ field to given value.
 
+### HasDMZ
+
+`func (o *PortForwardingInfo) HasDMZ() bool`
+
+HasDMZ returns a boolean if a field has been set.
 
 ### GetExistVirtualWan
 

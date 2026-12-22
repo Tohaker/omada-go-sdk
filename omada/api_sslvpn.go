@@ -95,7 +95,7 @@ type SSLVPNAPI interface {
 	/*
 	CreateLockedSslVpnTunnuel Create locked SSL VPN tunnel
 
-	Create locked SSL VPN tunnel. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43007  -  IP already exists.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43009  -  Username already exists.<br/>-43013  -  The number of locks has reached the limit.
+	Create locked SSL VPN tunnel.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43007  -  IP already exists.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43009  -  Username already exists.<br/>-43013  -  The number of locks has reached the limit.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -111,7 +111,7 @@ type SSLVPNAPI interface {
 	/*
 	CreateLockedSslVpnUser Create SSL VPN locked user
 
-	Create SSL VPN locked user. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43007  -  IP already exists.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43009  -  Username already exists.<br/>-43013  -  The number of locks has reached the limit.
+	Create SSL VPN locked user.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43007  -  IP already exists.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43009  -  Username already exists.<br/>-43013  -  The number of locks has reached the limit.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -127,7 +127,7 @@ type SSLVPNAPI interface {
 	/*
 	CreateSslVpnResource Create SSL VPN resource
 
-	Create SSL VPN tunnel resource. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43004  -  The number of resources has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
+	Create SSL VPN tunnel resource.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43004  -  The number of resources has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -143,7 +143,7 @@ type SSLVPNAPI interface {
 	/*
 	CreateSslVpnResourceGroup Create SSL VPN resource group
 
-	Create SSL VPN tunnel resource group. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43005  -  The number of resource groups has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
+	Create SSL VPN tunnel resource group.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43005  -  The number of resource groups has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -159,7 +159,7 @@ type SSLVPNAPI interface {
 	/*
 	CreateSslVpnUser Create SSL VPN user
 
-	Create SSL VPN user. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43002  -  The number of users has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
+	Create SSL VPN user.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43002  -  The number of users has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -175,7 +175,7 @@ type SSLVPNAPI interface {
 	/*
 	CreateSslVpnUserGroup Create SSL VPN user group
 
-	Create SSL VPN user group. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43003  -  The number of user groups has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
+	Create SSL VPN user group.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43003  -  The number of user groups has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1242,7 +1242,7 @@ func (r SSLVPNAPICreateLockedSslVpnTunnuelRequest) Execute() (*OperationResponse
 /*
 CreateLockedSslVpnTunnuel Create locked SSL VPN tunnel
 
-Create locked SSL VPN tunnel. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43007  -  IP already exists.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43009  -  Username already exists.<br/>-43013  -  The number of locks has reached the limit.
+Create locked SSL VPN tunnel.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43007  -  IP already exists.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43009  -  Username already exists.<br/>-43013  -  The number of locks has reached the limit.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1374,7 +1374,7 @@ func (r SSLVPNAPICreateLockedSslVpnUserRequest) Execute() (*OperationResponseWit
 /*
 CreateLockedSslVpnUser Create SSL VPN locked user
 
-Create SSL VPN locked user. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43007  -  IP already exists.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43009  -  Username already exists.<br/>-43013  -  The number of locks has reached the limit.
+Create SSL VPN locked user.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-43007  -  IP already exists.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.<br/>-43009  -  Username already exists.<br/>-43013  -  The number of locks has reached the limit.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1506,7 +1506,7 @@ func (r SSLVPNAPICreateSslVpnResourceRequest) Execute() (*OperationResponseWitho
 /*
 CreateSslVpnResource Create SSL VPN resource
 
-Create SSL VPN tunnel resource. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43004  -  The number of resources has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
+Create SSL VPN tunnel resource.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43004  -  The number of resources has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1638,7 +1638,7 @@ func (r SSLVPNAPICreateSslVpnResourceGroupRequest) Execute() (*OperationResponse
 /*
 CreateSslVpnResourceGroup Create SSL VPN resource group
 
-Create SSL VPN tunnel resource group. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43005  -  The number of resource groups has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
+Create SSL VPN tunnel resource group.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43005  -  The number of resource groups has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1770,7 +1770,7 @@ func (r SSLVPNAPICreateSslVpnUserRequest) Execute() (*OperationResponseWithoutRe
 /*
 CreateSslVpnUser Create SSL VPN user
 
-Create SSL VPN user. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43002  -  The number of users has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
+Create SSL VPN user.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43002  -  The number of users has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1902,7 +1902,7 @@ func (r SSLVPNAPICreateSslVpnUserGroupRequest) Execute() (*OperationResponseWith
 /*
 CreateSslVpnUserGroup Create SSL VPN user group
 
-Create SSL VPN user group. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43003  -  The number of user groups has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
+Create SSL VPN user group.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43003  -  The number of user groups has reached the limit.<br/>-43008  -  The current gateway model or firmware version does not support SSL VPN configuration.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID

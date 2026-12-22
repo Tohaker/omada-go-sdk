@@ -25,7 +25,7 @@ type MACFilteringAPI interface {
 	/*
 	CreateMacFiltering Create MAC filtering
 
-	Create MAC filtering. This operation is not idempotent.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33628  -  The current gateway does not support mac filter configuration, please update the gateway to the latest firmware version.<br/>-33629  -  The number of Mac has reached the limit.<br/>-33777  -  This MAC Filtering name already exists.
+	Create MAC filtering.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33628  -  The current gateway does not support mac filter configuration, please update the gateway to the latest firmware version.<br/>-33629  -  The number of Mac has reached the limit.<br/>-33777  -  This MAC Filtering name already exists.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -160,7 +160,7 @@ func (r MACFilteringAPICreateMacFilteringRequest) Execute() (*OperationResponseW
 /*
 CreateMacFiltering Create MAC filtering
 
-Create MAC filtering. This operation is not idempotent.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33628  -  The current gateway does not support mac filter configuration, please update the gateway to the latest firmware version.<br/>-33629  -  The number of Mac has reached the limit.<br/>-33777  -  This MAC Filtering name already exists.
+Create MAC filtering.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33628  -  The current gateway does not support mac filter configuration, please update the gateway to the latest firmware version.<br/>-33629  -  The number of Mac has reached the limit.<br/>-33777  -  This MAC Filtering name already exists.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID

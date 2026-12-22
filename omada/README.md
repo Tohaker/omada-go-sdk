@@ -318,6 +318,7 @@ Class | Method | HTTP request | Description
 *BackupAndRestoreAPI* | [**DeleteBackupFiles**](docs/BackupAndRestoreAPI.md#deletebackupfiles) | **Post** /openapi/v1/{omadacId}/maintenance/server/backup-file/batch-delete | Batch delete existing backup files
 *BackupAndRestoreAPI* | [**DownloadBackupFile**](docs/BackupAndRestoreAPI.md#downloadbackupfile) | **Post** /openapi/v1/{omadacId}/files/maintenance/server/backup-file | Download backup file
 *BackupAndRestoreAPI* | [**ExecuteCloudBackupRestore**](docs/BackupAndRestoreAPI.md#executecloudbackuprestore) | **Post** /openapi/v1/{omadacId}/maintenance/cloud-backups/restore | Execute cloud backup restore
+*BackupAndRestoreAPI* | [**GetBackupPreCheckResults**](docs/BackupAndRestoreAPI.md#getbackupprecheckresults) | **Get** /openapi/v1/{omadacId}/maintenance/backup/pre-checks | Run backup pre-checks
 *BackupAndRestoreAPI* | [**GetControllerBackupResult**](docs/BackupAndRestoreAPI.md#getcontrollerbackupresult) | **Get** /openapi/v1/{omadacId}/maintenance/backup/result | Get controller backup result V2
 *BackupAndRestoreAPI* | [**GetLocalDiskBackupFileList**](docs/BackupAndRestoreAPI.md#getlocaldiskbackupfilelist) | **Get** /openapi/v1/{omadacId}/maintenance/local-backups | Get controller backup file list in local disk
 *BackupAndRestoreAPI* | [**GetManualBackupFileList**](docs/BackupAndRestoreAPI.md#getmanualbackupfilelist) | **Get** /openapi/v1/{omadacId}/maintenance/backup/file-list | Get manual backup file list of controller level
@@ -635,6 +636,7 @@ Class | Method | HTTP request | Description
 *DeviceAPI* | [**GetBatchDeviceAdoptResult**](docs/DeviceAPI.md#getbatchdeviceadoptresult) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/cmd/devices/batch-adopt-result | Get batch adopt result
 *DeviceAPI* | [**GetCheckFirmwareTaskResult**](docs/DeviceAPI.md#getcheckfirmwaretaskresult) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/all-devices/check-latest-firmware-tasks/{taskId} | Get the result of the given check latest firmware task
 *DeviceAPI* | [**GetDeviceAdoptResult**](docs/DeviceAPI.md#getdeviceadoptresult) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/devices/{deviceMac}/adopt-result | Get device adopt result
+*DeviceAPI* | [**GetDeviceBatchConfigCapability**](docs/DeviceAPI.md#getdevicebatchconfigcapability) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/devices/batch-config | Get device batch config capability
 *DeviceAPI* | [**GetDeviceIncidentCounts**](docs/DeviceAPI.md#getdeviceincidentcounts) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/devices/incidents | Query site device incident counts
 *DeviceAPI* | [**GetDeviceList**](docs/DeviceAPI.md#getdevicelist) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/devices | Get site device list
 *DeviceAPI* | [**GetDeviceRememberMe**](docs/DeviceAPI.md#getdevicerememberme) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/devices/{deviceMac}/remember | Get device remember config
@@ -752,7 +754,6 @@ Class | Method | HTTP request | Description
 *FirmwareAPI* | [**UploadUpgradeFirmware**](docs/FirmwareAPI.md#uploadupgradefirmware) | **Post** /openapi/v1/{omadacId}/files/upgrade/firmware | Upload upgrade firmware
 *FirmwareTasksAPI* | [**DeleteAdvancedTask**](docs/FirmwareTasksAPI.md#deleteadvancedtask) | **Delete** /openapi/v1/{omadacId}/firmware/advance/task | Delete advanced task
 *FirmwareTasksAPI* | [**ExecuteTaskNow**](docs/FirmwareTasksAPI.md#executetasknow) | **Post** /openapi/v1/{omadacId}/firmware/task/do-now | Execute task now
-*FirmwareTasksAPI* | [**ExistsUpdateTaskWithLocalFirmware**](docs/FirmwareTasksAPI.md#existsupdatetaskwithlocalfirmware) | **Get** /openapi/v1/{omadacId}/firmware/task/local-firmware | Get whether there is any update task using local uploaded firmware
 *FirmwareTasksAPI* | [**GetAdvancedTaskDetail**](docs/FirmwareTasksAPI.md#getadvancedtaskdetail) | **Get** /openapi/v1/{omadacId}/firmware/advance/task | Get advanced task detail
 *FirmwareTasksAPI* | [**GetControllerModelAll**](docs/FirmwareTasksAPI.md#getcontrollermodelall) | **Get** /openapi/v1/{omadacId}/firmware/model/all | Get all model info of managed devices in the controller
 *FirmwareTasksAPI* | [**GetEapAdvanceTaskStats**](docs/FirmwareTasksAPI.md#geteapadvancetaskstats) | **Get** /openapi/v1/{omadacId}/firmware/advance/eap-tasks | Get EAP tasks statistics info in the controller
@@ -1692,7 +1693,6 @@ Class | Method | HTTP request | Description
 *StackAPI* | [**GetStackPortAndLagNetwork**](docs/StackAPI.md#getstackportandlagnetwork) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/port-lag-networks/{networkId}/vlan/{vlan} | Get the stack&#39;s ports and lags that the network affects
 *StackAPI* | [**GetStackRememberMe**](docs/StackAPI.md#getstackrememberme) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/remember | Get stack remember config
 *StackAPI* | [**GetStackRpvstInstances**](docs/StackAPI.md#getstackrpvstinstances) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/stack/{stackId}/rpvst-instances | Get Stack Rpvst Instances
-*StackAPI* | [**GetStackTopology**](docs/StackAPI.md#getstacktopology) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/topology | Get stack topology
 *StackAPI* | [**GetStackUsedSdmNum**](docs/StackAPI.md#getstackusedsdmnum) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/stack/{stackId}/sdm-used | Get the used sdm template num on the stack
 *StackAPI* | [**GetStackableSwitches**](docs/StackAPI.md#getstackableswitches) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/stacks/switches | Get stackable switches
 *StackAPI* | [**GetStacksRpvstInstances**](docs/StackAPI.md#getstacksrpvstinstances) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/rpvst-instances | Get stack Rpvst Instances
@@ -1756,7 +1756,7 @@ Class | Method | HTTP request | Description
 *SwitchAPI* | [**DeleteSwitchLag**](docs/SwitchAPI.md#deleteswitchlag) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/lags/{lagId} | Delete switch LAG
 *SwitchAPI* | [**DeleteSwitchPortTag**](docs/SwitchAPI.md#deleteswitchporttag) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/switches/port-tag/{tagId} | Delete an existing switch port label
 *SwitchAPI* | [**DeleteSwitchStaticRouting**](docs/SwitchAPI.md#deleteswitchstaticrouting) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/static-routings/{staticRoutingId} | Delete switch staticRouting
-*SwitchAPI* | [**GetBatchRpvstInstances**](docs/SwitchAPI.md#getbatchrpvstinstances) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/switches/rpvst-instances | Query batch Rpvst Instances
+*SwitchAPI* | [**GetBatchRpvstInstancesByVersionHeader**](docs/SwitchAPI.md#getbatchrpvstinstancesbyversionheader) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/switches/rpvst-instances | Query batch Rpvst Instances V2
 *SwitchAPI* | [**GetBatchSelectOswDetailsView**](docs/SwitchAPI.md#getbatchselectoswdetailsview) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/switches/ports/select | Query the switches and ports detail in batches
 *SwitchAPI* | [**GetBatchSwitchExistNetworks**](docs/SwitchAPI.md#getbatchswitchexistnetworks) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/switches/exist-network | Query the networks intersections existing on multiple switches
 *SwitchAPI* | [**GetCableTestFullResults**](docs/SwitchAPI.md#getcabletestfullresults) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/cable-test/switches/{switchMac}/full-results | Get the cable test full results
@@ -2344,6 +2344,7 @@ Class | Method | HTTP request | Description
  - [ALGSetting](docs/ALGSetting.md)
  - [APBridgeParingWindowResult](docs/APBridgeParingWindowResult.md)
  - [APInfo](docs/APInfo.md)
+ - [APLagModeVO](docs/APLagModeVO.md)
  - [APMACList](docs/APMACList.md)
  - [APMACListV2](docs/APMACListV2.md)
  - [APMacPortList](docs/APMacPortList.md)
@@ -2447,6 +2448,8 @@ Class | Method | HTTP request | Description
  - [ApDensityItemOpenApiVO](docs/ApDensityItemOpenApiVO.md)
  - [ApDensityTrendDetailOpenApiVO](docs/ApDensityTrendDetailOpenApiVO.md)
  - [ApDetailCciInfoOpenApiOpenApiVO](docs/ApDetailCciInfoOpenApiOpenApiVO.md)
+ - [ApDevCapVO](docs/ApDevCapVO.md)
+ - [ApDeviceMiscVO](docs/ApDeviceMiscVO.md)
  - [ApDownLinkStatusVO](docs/ApDownLinkStatusVO.md)
  - [ApExist6GOpenApiVO](docs/ApExist6GOpenApiVO.md)
  - [ApFeatureLimitVO](docs/ApFeatureLimitVO.md)
@@ -2605,6 +2608,7 @@ Class | Method | HTTP request | Description
  - [BackupFileRestoreOpenApiVO](docs/BackupFileRestoreOpenApiVO.md)
  - [BackupFileResultVO](docs/BackupFileResultVO.md)
  - [BackupFileServerOpenApiVO](docs/BackupFileServerOpenApiVO.md)
+ - [BackupPreCheckResultsOpenApiVO](docs/BackupPreCheckResultsOpenApiVO.md)
  - [BackupResultOpenApiV2VO](docs/BackupResultOpenApiV2VO.md)
  - [BackupResultOpenApiVO](docs/BackupResultOpenApiVO.md)
  - [BackupSelfServerOpenApiVO](docs/BackupSelfServerOpenApiVO.md)
@@ -2988,6 +2992,7 @@ Class | Method | HTTP request | Description
  - [DeviceAccountSettingVO](docs/DeviceAccountSettingVO.md)
  - [DeviceAddProcessRespVO](docs/DeviceAddProcessRespVO.md)
  - [DeviceAddRespOpenApiVO](docs/DeviceAddRespOpenApiVO.md)
+ - [DeviceBatchConfigCapability](docs/DeviceBatchConfigCapability.md)
  - [DeviceBriefVO](docs/DeviceBriefVO.md)
  - [DeviceCapacity](docs/DeviceCapacity.md)
  - [DeviceCaptureInfo](docs/DeviceCaptureInfo.md)
@@ -3228,7 +3233,6 @@ Class | Method | HTTP request | Description
  - [FwHistoryInfoDetailOpenApiVO](docs/FwHistoryInfoDetailOpenApiVO.md)
  - [FwHistoryInfoOpenApiVO](docs/FwHistoryInfoOpenApiVO.md)
  - [FwLogDetailWithStatAndDataOpenApiVO](docs/FwLogDetailWithStatAndDataOpenApiVO.md)
- - [FwUpdateTaskLocalFirmwareExistOpenApiVO](docs/FwUpdateTaskLocalFirmwareExistOpenApiVO.md)
  - [FwUpgradeLogDetailDataOpenApiVO](docs/FwUpgradeLogDetailDataOpenApiVO.md)
  - [FwUpgradeLogDetailOpenApiVO](docs/FwUpgradeLogDetailOpenApiVO.md)
  - [FwUpgradeLogDetailStatOpenApiVO](docs/FwUpgradeLogDetailStatOpenApiVO.md)
@@ -3916,6 +3920,7 @@ Class | Method | HTTP request | Description
  - [OperationResponseAvailableVlanVO](docs/OperationResponseAvailableVlanVO.md)
  - [OperationResponseAvailableWanResultOpenApiVO](docs/OperationResponseAvailableWanResultOpenApiVO.md)
  - [OperationResponseBackupFileListVO](docs/OperationResponseBackupFileListVO.md)
+ - [OperationResponseBackupPreCheckResultsOpenApiVO](docs/OperationResponseBackupPreCheckResultsOpenApiVO.md)
  - [OperationResponseBackupResultOpenApiV2VO](docs/OperationResponseBackupResultOpenApiV2VO.md)
  - [OperationResponseBackupResultOpenApiVO](docs/OperationResponseBackupResultOpenApiVO.md)
  - [OperationResponseBandScanResultOpenApiVO](docs/OperationResponseBandScanResultOpenApiVO.md)
@@ -4003,6 +4008,7 @@ Class | Method | HTTP request | Description
  - [OperationResponseDeviceAccountSettingOpenApiVO](docs/OperationResponseDeviceAccountSettingOpenApiVO.md)
  - [OperationResponseDeviceAddProcessRespVO](docs/OperationResponseDeviceAddProcessRespVO.md)
  - [OperationResponseDeviceAddRespOpenApiVO](docs/OperationResponseDeviceAddRespOpenApiVO.md)
+ - [OperationResponseDeviceBatchConfigCapability](docs/OperationResponseDeviceBatchConfigCapability.md)
  - [OperationResponseDeviceCaptureInfo](docs/OperationResponseDeviceCaptureInfo.md)
  - [OperationResponseDeviceFirmwareInfo](docs/OperationResponseDeviceFirmwareInfo.md)
  - [OperationResponseDeviceIncidentCountResultOpenApiVO](docs/OperationResponseDeviceIncidentCountResultOpenApiVO.md)
@@ -4071,7 +4077,6 @@ Class | Method | HTTP request | Description
  - [OperationResponseFormAuthResultOpenApiVO](docs/OperationResponseFormAuthResultOpenApiVO.md)
  - [OperationResponseFunctionOpenApiVO](docs/OperationResponseFunctionOpenApiVO.md)
  - [OperationResponseFwHistoryInfoOpenApiVO](docs/OperationResponseFwHistoryInfoOpenApiVO.md)
- - [OperationResponseFwUpdateTaskLocalFirmwareExistOpenApiVO](docs/OperationResponseFwUpdateTaskLocalFirmwareExistOpenApiVO.md)
  - [OperationResponseFwUpgradeLogDetailOpenApiVO](docs/OperationResponseFwUpgradeLogDetailOpenApiVO.md)
  - [OperationResponseFwUpgradeLogsOpenApiVOFwUpgradeLogItemOpenApiVO](docs/OperationResponseFwUpgradeLogsOpenApiVOFwUpgradeLogItemOpenApiVO.md)
  - [OperationResponseFwUpgradeStatusOpenApiVO](docs/OperationResponseFwUpgradeStatusOpenApiVO.md)
@@ -4503,7 +4508,6 @@ Class | Method | HTTP request | Description
  - [OperationResponseOswStackSwitchVO](docs/OperationResponseOswStackSwitchVO.md)
  - [OperationResponseOswStatOpenApiVO](docs/OperationResponseOswStatOpenApiVO.md)
  - [OperationResponseOswStaticRoutingGridVOOswStaticRoutingVO](docs/OperationResponseOswStaticRoutingGridVOOswStaticRoutingVO.md)
- - [OperationResponseOswTopologyOpenApiVO](docs/OperationResponseOswTopologyOpenApiVO.md)
  - [OperationResponseOtoNatOpenApiGridVO](docs/OperationResponseOtoNatOpenApiGridVO.md)
  - [OperationResponseOuiBasedVlanDeviceAutoAddVlanVO](docs/OperationResponseOuiBasedVlanDeviceAutoAddVlanVO.md)
  - [OperationResponseOuiBasedVlanGridVOSwitchDataVO](docs/OperationResponseOuiBasedVlanGridVOSwitchDataVO.md)
@@ -4978,7 +4982,6 @@ Class | Method | HTTP request | Description
  - [OswStpRegionConfigOpenApiVO](docs/OswStpRegionConfigOpenApiVO.md)
  - [OswStpRpvstInstanceVO](docs/OswStpRpvstInstanceVO.md)
  - [OswStpRpvstVO](docs/OswStpRpvstVO.md)
- - [OswTopologyOpenApiVO](docs/OswTopologyOpenApiVO.md)
  - [OswUpInfo](docs/OswUpInfo.md)
  - [OswUplinkVO](docs/OswUplinkVO.md)
  - [OswVO](docs/OswVO.md)

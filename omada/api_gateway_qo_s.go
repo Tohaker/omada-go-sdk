@@ -25,7 +25,7 @@ type GatewayQoSAPI interface {
 	/*
 	CreateBwCtrl Create new bandwidth control rule
 
-	Create new bandwidth control rule. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43310  -  The WAN Port is being used by other bandwidths.
+	Create new bandwidth control rule.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43310  -  The WAN Port is being used by other bandwidths.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -41,7 +41,7 @@ type GatewayQoSAPI interface {
 	/*
 	CreateClassRule Create new class rule
 
-	Create new class rule. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43301  -  The service type does not exist.<br/>-43305  -  The number of class rules has reached the limit.<br/>-43307  -  The IP group does not exist.<br/>-43308  -  The value of DSCP is invalid.
+	Create new class rule.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43301  -  The service type does not exist.<br/>-43305  -  The number of class rules has reached the limit.<br/>-43307  -  The IP group does not exist.<br/>-43308  -  The value of DSCP is invalid.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -274,7 +274,7 @@ func (r GatewayQoSAPICreateBwCtrlRequest) Execute() (*OperationResponseResponseI
 /*
 CreateBwCtrl Create new bandwidth control rule
 
-Create new bandwidth control rule. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43310  -  The WAN Port is being used by other bandwidths.
+Create new bandwidth control rule.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43310  -  The WAN Port is being used by other bandwidths.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -406,7 +406,7 @@ func (r GatewayQoSAPICreateClassRuleRequest) Execute() (*OperationResponseRespon
 /*
 CreateClassRule Create new class rule
 
-Create new class rule. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43301  -  The service type does not exist.<br/>-43305  -  The number of class rules has reached the limit.<br/>-43307  -  The IP group does not exist.<br/>-43308  -  The value of DSCP is invalid.
+Create new class rule.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-34265  -  The adopted or preconfigured gateway does not support QoS.<br/>-43301  -  The service type does not exist.<br/>-43305  -  The number of class rules has reached the limit.<br/>-43307  -  The IP group does not exist.<br/>-43308  -  The value of DSCP is invalid.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID

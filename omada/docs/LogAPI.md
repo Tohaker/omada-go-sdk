@@ -1796,7 +1796,7 @@ import (
 
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
-	logNotificationSettingEditOpenApiV2VO := *openapiclient.NewLogNotificationSettingEditOpenApiV2VO() // LogNotificationSettingEditOpenApiV2VO | 
+	logNotificationSettingEditOpenApiV2VO := *openapiclient.NewLogNotificationSettingEditOpenApiV2VO(*openapiclient.NewWebhookConfigEditOpenApiVO(false)) // LogNotificationSettingEditOpenApiV2VO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1869,7 +1869,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
-	logNotificationSettingEditOpenApiV2VO := *openapiclient.NewLogNotificationSettingEditOpenApiV2VO() // LogNotificationSettingEditOpenApiV2VO | 
+	logNotificationSettingEditOpenApiV2VO := *openapiclient.NewLogNotificationSettingEditOpenApiV2VO(*openapiclient.NewWebhookConfigEditOpenApiVO(false)) // LogNotificationSettingEditOpenApiV2VO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -1943,7 +1943,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	logNotificationSettingEditOpenApiV2VO := *openapiclient.NewLogNotificationSettingEditOpenApiV2VO() // LogNotificationSettingEditOpenApiV2VO | 
+	logNotificationSettingEditOpenApiV2VO := *openapiclient.NewLogNotificationSettingEditOpenApiV2VO(*openapiclient.NewWebhookConfigEditOpenApiVO(false)) // LogNotificationSettingEditOpenApiV2VO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -2019,7 +2019,7 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
-	logNotificationSettingEditOpenApiV2VO := *openapiclient.NewLogNotificationSettingEditOpenApiV2VO() // LogNotificationSettingEditOpenApiV2VO | 
+	logNotificationSettingEditOpenApiV2VO := *openapiclient.NewLogNotificationSettingEditOpenApiV2VO(*openapiclient.NewWebhookConfigEditOpenApiVO(false)) // LogNotificationSettingEditOpenApiV2VO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)

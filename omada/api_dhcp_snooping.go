@@ -44,7 +44,7 @@ type DhcpSnoopingAPI interface {
 	/*
 	CreateDhcpSnoopsDhcpSnoop Create new DHCP snoops
 
-	Create new DHCP snoops. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+	Create new DHCP snoops.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -414,7 +414,7 @@ func (r DhcpSnoopingAPICreateDhcpSnoopsDhcpSnoopRequest) Execute() (*OperationRe
 /*
 CreateDhcpSnoopsDhcpSnoop Create new DHCP snoops
 
-Create new DHCP snoops. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+Create new DHCP snoops.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>0  -  Success.<br/>-1001  -  Invalid request parameters.<br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID

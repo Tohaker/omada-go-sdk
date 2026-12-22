@@ -8,13 +8,13 @@ Name | Type | Description | Notes
 **AlertNotifications** | Pointer to [**[]LogNotificationEditOpenApiV2VO**](LogNotificationEditOpenApiV2VO.md) | Alert Notification List. MSP/Global Alert is not supported on [CBC, Windows software controllers]. For unsupported controller models, these fields should not be provided. | [optional] 
 **EventEmailSetting** | Pointer to [**LogAlertEmailOpenApiVO**](LogAlertEmailOpenApiVO.md) | Log Event Email (This config applies to the log site view) | [optional] 
 **EventNotifications** | Pointer to [**[]LogNotificationEditOpenApiV2VO**](LogNotificationEditOpenApiV2VO.md) | Event Notification List | [optional] 
-**WebhookConfig** | Pointer to [**WebhookConfigEditOpenApiVO**](WebhookConfigEditOpenApiVO.md) | Log Notification Webhook Config | [optional] 
+**WebhookConfig** | [**WebhookConfigEditOpenApiVO**](WebhookConfigEditOpenApiVO.md) | Log Notification Webhook Config | 
 
 ## Methods
 
 ### NewLogNotificationSettingEditOpenApiV2VO
 
-`func NewLogNotificationSettingEditOpenApiV2VO() *LogNotificationSettingEditOpenApiV2VO`
+`func NewLogNotificationSettingEditOpenApiV2VO(webhookConfig WebhookConfigEditOpenApiVO, ) *LogNotificationSettingEditOpenApiV2VO`
 
 NewLogNotificationSettingEditOpenApiV2VO instantiates a new LogNotificationSettingEditOpenApiV2VO object
 This constructor will assign default values to properties that have it defined,
@@ -148,11 +148,6 @@ and a boolean to check if the value has been set.
 
 SetWebhookConfig sets WebhookConfig field to given value.
 
-### HasWebhookConfig
-
-`func (o *LogNotificationSettingEditOpenApiV2VO) HasWebhookConfig() bool`
-
-HasWebhookConfig returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

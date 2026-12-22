@@ -44,7 +44,7 @@ type RemoteAccessAPI interface {
 	/*
 	CreateTunnels Create new remote access tunnel
 
-	Create new remote access tunnel. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page Modify<br/>Site Network Tools Page Modify
+	Create new remote access tunnel.<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page Modify<br/>Site Network Tools Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -508,7 +508,7 @@ func (r RemoteAccessAPICreateTunnelsRequest) Execute() (*OperationResponseWithou
 /*
 CreateTunnels Create new remote access tunnel
 
-Create new remote access tunnel. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page Modify<br/>Site Network Tools Page Modify
+Create new remote access tunnel.<br/><br/>The interface requires one of the permissions: <br/>Site Network Tools Page Modify<br/>Site Network Tools Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID

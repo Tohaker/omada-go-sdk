@@ -405,14 +405,14 @@ func Test_omada_SwitchAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test SwitchAPIService GetBatchRpvstInstances", func(t *testing.T) {
+	t.Run("Test SwitchAPIService GetBatchRpvstInstancesByVersionHeader", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var omadacId string
 		var siteId string
 
-		resp, httpRes, err := apiClient.SwitchAPI.GetBatchRpvstInstances(context.Background(), omadacId, siteId).Execute()
+		resp, httpRes, err := apiClient.SwitchAPI.GetBatchRpvstInstancesByVersionHeader(context.Background(), omadacId, siteId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

@@ -133,7 +133,7 @@ type OLTONURegisterAPI interface {
 	/*
 	CreateAuthentications Create authentication config
 
-	Create authentication config. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
+	Create authentication config.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -150,7 +150,7 @@ type OLTONURegisterAPI interface {
 	/*
 	CreateRules Create ONU auto authentication rule
 
-	Create ONU auto authentication rule. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
+	Create ONU auto authentication rule.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1366,7 +1366,7 @@ func (r OLTONURegisterAPICreateAuthenticationsRequest) Execute() (*OperationResp
 /*
 CreateAuthentications Create authentication config
 
-Create authentication config. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
+Create authentication config.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1502,7 +1502,7 @@ func (r OLTONURegisterAPICreateRulesRequest) Execute() (*OperationResponseDevice
 /*
 CreateRules Create ONU auto authentication rule
 
-Create ONU auto authentication rule. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
+Create ONU auto authentication rule.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-45000  -  This OLT does not exist.<br/>-45001  -  The OLT is offline. Please reconnect.<br/>-45002  -  OLT updating. Can not manage the device now.<br/>-45003  -  OLT rebooting. Can not manage the device now.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID

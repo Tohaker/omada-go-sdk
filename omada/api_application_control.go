@@ -44,7 +44,7 @@ type ApplicationControlAPI interface {
 	/*
 	AddAssignRestrictionV2 Create new restriction assigned to LAN network
 
-	Create new restriction assigned to LAN network. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35108  -  Dpi restrictions reach entry limits.<br/>-35111  -  Restriction has applied to this lan network.
+	Create new restriction assigned to LAN network.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35108  -  Dpi restrictions reach entry limits.<br/>-35111  -  Restriction has applied to this lan network.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -60,7 +60,7 @@ type ApplicationControlAPI interface {
 	/*
 	AddFilter Create new filter
 
-	Create new filter. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35103  -  Rules should not be empty.<br/>-35104  -  Filter name already exist.<br/>-35109  -  Dpi filters reach entry limits.<br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
+	Create new filter.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35103  -  Rules should not be empty.<br/>-35104  -  Filter name already exist.<br/>-35109  -  Dpi filters reach entry limits.<br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -79,7 +79,7 @@ type ApplicationControlAPI interface {
 	/*
 	AddFilterV2 Create new filter
 
-	Create new filter. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35103  -  Rules should not be empty.<br/>-35104  -  Filter name already exist.<br/>-35109  -  Dpi filters reach entry limits.<br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
+	Create new filter.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35103  -  Rules should not be empty.<br/>-35104  -  Filter name already exist.<br/>-35109  -  Dpi filters reach entry limits.<br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -114,7 +114,7 @@ type ApplicationControlAPI interface {
 	/*
 	AddRuleV2 Create new rule
 
-	Create new rule. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35102  -  Applications should not be empty.<br/>-35105  -  Rule name already exist.<br/>-35110  -  Dpi rules reach entry limits.<br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
+	Create new rule.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35102  -  Applications should not be empty.<br/>-35105  -  Rule name already exist.<br/>-35110  -  Dpi rules reach entry limits.<br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1251,7 +1251,7 @@ func (r ApplicationControlAPIAddAssignRestrictionV2Request) Execute() (*Operatio
 /*
 AddAssignRestrictionV2 Create new restriction assigned to LAN network
 
-Create new restriction assigned to LAN network. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35108  -  Dpi restrictions reach entry limits.<br/>-35111  -  Restriction has applied to this lan network.
+Create new restriction assigned to LAN network.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35108  -  Dpi restrictions reach entry limits.<br/>-35111  -  Restriction has applied to this lan network.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1383,7 +1383,7 @@ func (r ApplicationControlAPIAddFilterRequest) Execute() (*OperationResponseFilt
 /*
 AddFilter Create new filter
 
-Create new filter. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35103  -  Rules should not be empty.<br/>-35104  -  Filter name already exist.<br/>-35109  -  Dpi filters reach entry limits.<br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
+Create new filter.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35103  -  Rules should not be empty.<br/>-35104  -  Filter name already exist.<br/>-35109  -  Dpi filters reach entry limits.<br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1518,7 +1518,7 @@ func (r ApplicationControlAPIAddFilterV2Request) Execute() (*OperationResponseFi
 /*
 AddFilterV2 Create new filter
 
-Create new filter. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35103  -  Rules should not be empty.<br/>-35104  -  Filter name already exist.<br/>-35109  -  Dpi filters reach entry limits.<br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
+Create new filter.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35103  -  Rules should not be empty.<br/>-35104  -  Filter name already exist.<br/>-35109  -  Dpi filters reach entry limits.<br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1785,7 +1785,7 @@ func (r ApplicationControlAPIAddRuleV2Request) Execute() (*OperationResponseRule
 /*
 AddRuleV2 Create new rule
 
-Create new rule. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35102  -  Applications should not be empty.<br/>-35105  -  Rule name already exist.<br/>-35110  -  Dpi rules reach entry limits.<br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
+Create new rule.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35102  -  Applications should not be empty.<br/>-35105  -  Rule name already exist.<br/>-35110  -  Dpi rules reach entry limits.<br/>-35112  -  Gateway is not existed.<br/>-35113  -  Gateway does not support dpi.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID

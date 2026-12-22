@@ -184,7 +184,7 @@ type BluetoothAPI interface {
 	/*
 	CreateBtIbeaconConfigV2ByVersionHeader Create Bluetooth Advertising V2
 
-	Create Bluetooth Advertising. The request must carry the api-version header set to v2. This operation is not idempotent. Duplicate requests may create multiple resources. Note that the upper limit of the parameter [advInterval] has been changed from 10240 to 10000.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
+	Create Bluetooth Advertising. The request must carry the api-version header set to v2. Note that the upper limit of the parameter [advInterval] has been changed from 10240 to 10000.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -200,7 +200,7 @@ type BluetoothAPI interface {
 	/*
 	CreateIotServer Create IoT Transport Stream
 
-	Create IoT Transport Stream setting. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
+	Create IoT Transport Stream setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1730,7 +1730,7 @@ func (r BluetoothAPICreateBtIbeaconConfigV2ByVersionHeaderRequest) Execute() (*O
 /*
 CreateBtIbeaconConfigV2ByVersionHeader Create Bluetooth Advertising V2
 
-Create Bluetooth Advertising. The request must carry the api-version header set to v2. This operation is not idempotent. Duplicate requests may create multiple resources. Note that the upper limit of the parameter [advInterval] has been changed from 10240 to 10000.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
+Create Bluetooth Advertising. The request must carry the api-version header set to v2. Note that the upper limit of the parameter [advInterval] has been changed from 10240 to 10000.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1866,7 +1866,7 @@ func (r BluetoothAPICreateIotServerRequest) Execute() (*OperationResponseWithout
 /*
 CreateIotServer Create IoT Transport Stream
 
-Create IoT Transport Stream setting. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
+Create IoT Transport Stream setting.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID

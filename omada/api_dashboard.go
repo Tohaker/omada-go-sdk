@@ -60,7 +60,7 @@ type DashboardAPI interface {
 	/*
 	CreateTab Create new tab
 
-	Create tab. This operation is not idempotent. Duplicate requests may create multiple resources. This API has no replacement and is scheduled for removal on the specified date.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.<br/>-34702  -  This tab name already exists.<br/>-34703  -  The number of tabs has reached the limit.
+	Create tab. This API has no replacement and is scheduled for removal on the specified date.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.<br/>-34702  -  This tab name already exists.<br/>-34703  -  The number of tabs has reached the limit.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -940,7 +940,7 @@ func (r DashboardAPICreateTabRequest) Execute() (*OperationResponseWithoutResult
 /*
 CreateTab Create new tab
 
-Create tab. This operation is not idempotent. Duplicate requests may create multiple resources. This API has no replacement and is scheduled for removal on the specified date.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.<br/>-34702  -  This tab name already exists.<br/>-34703  -  The number of tabs has reached the limit.
+Create tab. This API has no replacement and is scheduled for removal on the specified date.<br/><br/>The interface requires one of the permissions: <br/>Site Dashboard Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34700  -  The dashboard page does not exist in current site.<br/>-34702  -  This tab name already exists.<br/>-34703  -  The number of tabs has reached the limit.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID

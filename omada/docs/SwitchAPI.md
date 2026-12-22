@@ -28,7 +28,7 @@ Method | HTTP request | Description
 [**DeleteSwitchLag**](SwitchAPI.md#deleteswitchlag) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/lags/{lagId} | Delete switch LAG
 [**DeleteSwitchPortTag**](SwitchAPI.md#deleteswitchporttag) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/switches/port-tag/{tagId} | Delete an existing switch port label
 [**DeleteSwitchStaticRouting**](SwitchAPI.md#deleteswitchstaticrouting) | **Delete** /openapi/v1/{omadacId}/sites/{siteId}/switches/{switchMac}/static-routings/{staticRoutingId} | Delete switch staticRouting
-[**GetBatchRpvstInstances**](SwitchAPI.md#getbatchrpvstinstances) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/switches/rpvst-instances | Query batch Rpvst Instances
+[**GetBatchRpvstInstancesByVersionHeader**](SwitchAPI.md#getbatchrpvstinstancesbyversionheader) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/switches/rpvst-instances | Query batch Rpvst Instances V2
 [**GetBatchSelectOswDetailsView**](SwitchAPI.md#getbatchselectoswdetailsview) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/switches/ports/select | Query the switches and ports detail in batches
 [**GetBatchSwitchExistNetworks**](SwitchAPI.md#getbatchswitchexistnetworks) | **Post** /openapi/v1/{omadacId}/sites/{siteId}/switches/exist-network | Query the networks intersections existing on multiple switches
 [**GetCableTestFullResults**](SwitchAPI.md#getcabletestfullresults) | **Get** /openapi/v1/{omadacId}/sites/{siteId}/cable-test/switches/{switchMac}/full-results | Get the cable test full results
@@ -1949,11 +1949,11 @@ Name | Type | Description  | Notes
 [[Back to README]](../README.md)
 
 
-## GetBatchRpvstInstances
+## GetBatchRpvstInstancesByVersionHeader
 
-> OperationResponseListOswRpvstInstanceVO GetBatchRpvstInstances(ctx, omadacId, siteId).OswMacListVO(oswMacListVO).Execute()
+> OperationResponseListOswRpvstInstanceVO GetBatchRpvstInstancesByVersionHeader(ctx, omadacId, siteId).ApiVersion(apiVersion).OswMacListVO(oswMacListVO).Execute()
 
-Query batch Rpvst Instances
+Query batch Rpvst Instances V2
 
 
 
@@ -1972,17 +1972,18 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
+	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
 	oswMacListVO := *openapiclient.NewOswMacListVO([]string{"SwitchMacList_example"}) // OswMacListVO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.SwitchAPI.GetBatchRpvstInstances(context.Background(), omadacId, siteId).OswMacListVO(oswMacListVO).Execute()
+	resp, r, err := apiClient.SwitchAPI.GetBatchRpvstInstancesByVersionHeader(context.Background(), omadacId, siteId).ApiVersion(apiVersion).OswMacListVO(oswMacListVO).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `SwitchAPI.GetBatchRpvstInstances``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `SwitchAPI.GetBatchRpvstInstancesByVersionHeader``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `GetBatchRpvstInstances`: OperationResponseListOswRpvstInstanceVO
-	fmt.Fprintf(os.Stdout, "Response from `SwitchAPI.GetBatchRpvstInstances`: %v\n", resp)
+	// response from `GetBatchRpvstInstancesByVersionHeader`: OperationResponseListOswRpvstInstanceVO
+	fmt.Fprintf(os.Stdout, "Response from `SwitchAPI.GetBatchRpvstInstancesByVersionHeader`: %v\n", resp)
 }
 ```
 
@@ -1997,13 +1998,14 @@ Name | Type | Description  | Notes
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiGetBatchRpvstInstancesRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiGetBatchRpvstInstancesByVersionHeaderRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
 
+ **apiVersion** | **string** | API version. Must be set to v2 for this endpoint. | 
  **oswMacListVO** | [**OswMacListVO**](OswMacListVO.md) |  | 
 
 ### Return type

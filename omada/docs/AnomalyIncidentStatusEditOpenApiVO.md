@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Category** | Pointer to **string** | Event category filter, comma-separated. Required when selectAll is true. 11: Access, 12: Authentication, 13: Roaming, 14: Wireless Network, 15: Wired Network, 16: Link, 17: WAN and Services, 18: Device Status, 19: Security. | [optional] 
 **EndTime** | **int64** | End time in milliseconds (Unix timestamp). unit: millisecond | 
-**Incidents** | [**[]AnomalyBriefQueryVO**](AnomalyBriefQueryVO.md) | List of anomaly event objects to operate on, identified by anomaly code and MAC. | 
+**Incidents** | Pointer to [**[]AnomalyBriefQueryVO**](AnomalyBriefQueryVO.md) | List of anomaly event objects to operate on, identified by anomaly code and MAC. Optional when &#39;selectAll&#39; is true; required (non-empty) when &#39;selectAll&#39; is not true. | [optional] 
 **Level** | Pointer to **int32** | Event severity level filter. 0: Critical, 1: Error, 2: Warning, 3: Info. | [optional] 
 **ObjectType** | Pointer to **string** | Object type filter, comma-separated (e.g. &#39;ap,wirelessClient&#39;). Required when selectAll is true. | [optional] 
 **SearchKey** | Pointer to **string** | Search keyword for event content, device name/MAC/IP. Required when selectAll is true. | [optional] 
@@ -19,7 +19,7 @@ Name | Type | Description | Notes
 
 ### NewAnomalyIncidentStatusEditOpenApiVO
 
-`func NewAnomalyIncidentStatusEditOpenApiVO(endTime int64, incidents []AnomalyBriefQueryVO, startTime int64, status int32, targetStatus int32, ) *AnomalyIncidentStatusEditOpenApiVO`
+`func NewAnomalyIncidentStatusEditOpenApiVO(endTime int64, startTime int64, status int32, targetStatus int32, ) *AnomalyIncidentStatusEditOpenApiVO`
 
 NewAnomalyIncidentStatusEditOpenApiVO instantiates a new AnomalyIncidentStatusEditOpenApiVO object
 This constructor will assign default values to properties that have it defined,
@@ -98,6 +98,11 @@ and a boolean to check if the value has been set.
 
 SetIncidents sets Incidents field to given value.
 
+### HasIncidents
+
+`func (o *AnomalyIncidentStatusEditOpenApiVO) HasIncidents() bool`
+
+HasIncidents returns a boolean if a field has been set.
 
 ### GetLevel
 

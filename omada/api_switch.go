@@ -26,7 +26,7 @@ type SwitchAPI interface {
 	/*
 	AddPortTag Create new switch port label
 
-	Create new switch port label. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/>Device Config Page Modify
+	Create new switch port label.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/>Device Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -242,7 +242,7 @@ type SwitchAPI interface {
 	/*
 	CreateLoopbackInterface Create loopback interface
 
-	Create Loopback Interface. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
+	Create Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -259,7 +259,7 @@ type SwitchAPI interface {
 	/*
 	CreateOswVrf Create new vrf
 
-	Create new vrf. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-39945  -  This switch VRF name is reserved for device management purposes, please use a different name.<br/>-39970  -  The number of VRF entries in this switch has reached the limit.<br/>-39971  -  This switch VRF Name already exists.
+	Create new vrf.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-39945  -  This switch VRF name is reserved for device management purposes, please use a different name.<br/>-39970  -  The number of VRF entries in this switch has reached the limit.<br/>-39971  -  This switch VRF Name already exists.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -296,7 +296,7 @@ type SwitchAPI interface {
 	/*
 	CreateSwitchStaticRouting Create switch staticRouting
 
-	Create switch staticRouting. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
+	Create switch staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -440,20 +440,20 @@ type SwitchAPI interface {
 	DeleteSwitchStaticRoutingExecute(r SwitchAPIDeleteSwitchStaticRoutingRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
-	GetBatchRpvstInstances Query batch Rpvst Instances
+	GetBatchRpvstInstancesByVersionHeader Query batch Rpvst Instances V2
 
-	Query Batch Rpvst Instances.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
+	Query Batch Rpvst Instances. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@param siteId Site ID
-	@return SwitchAPIGetBatchRpvstInstancesRequest
+	@return SwitchAPIGetBatchRpvstInstancesByVersionHeaderRequest
 	*/
-	GetBatchRpvstInstances(ctx context.Context, omadacId string, siteId string) SwitchAPIGetBatchRpvstInstancesRequest
+	GetBatchRpvstInstancesByVersionHeader(ctx context.Context, omadacId string, siteId string) SwitchAPIGetBatchRpvstInstancesByVersionHeaderRequest
 
-	// GetBatchRpvstInstancesExecute executes the request
+	// GetBatchRpvstInstancesByVersionHeaderExecute executes the request
 	//  @return OperationResponseListOswRpvstInstanceVO
-	GetBatchRpvstInstancesExecute(r SwitchAPIGetBatchRpvstInstancesRequest) (*OperationResponseListOswRpvstInstanceVO, *http.Response, error)
+	GetBatchRpvstInstancesByVersionHeaderExecute(r SwitchAPIGetBatchRpvstInstancesByVersionHeaderRequest) (*OperationResponseListOswRpvstInstanceVO, *http.Response, error)
 
 	/*
 	GetBatchSelectOswDetailsView Query the switches and ports detail in batches
@@ -1552,7 +1552,7 @@ func (r SwitchAPIAddPortTagRequest) Execute() (*OperationResponseCreatePortTagRe
 /*
 AddPortTag Create new switch port label
 
-Create new switch port label. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/>Device Config Page Modify
+Create new switch port label.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/>Device Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3290,7 +3290,7 @@ func (r SwitchAPICreateLoopbackInterfaceRequest) Execute() (*OperationResponseOs
 /*
 CreateLoopbackInterface Create loopback interface
 
-Create Loopback Interface. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
+Create Loopback Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3426,7 +3426,7 @@ func (r SwitchAPICreateOswVrfRequest) Execute() (*OperationResponseResponseIdVO,
 /*
 CreateOswVrf Create new vrf
 
-Create new vrf. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-39945  -  This switch VRF name is reserved for device management purposes, please use a different name.<br/>-39970  -  The number of VRF entries in this switch has reached the limit.<br/>-39971  -  This switch VRF Name already exists.
+Create new vrf.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-39945  -  This switch VRF name is reserved for device management purposes, please use a different name.<br/>-39970  -  The number of VRF entries in this switch has reached the limit.<br/>-39971  -  This switch VRF Name already exists.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3701,7 +3701,7 @@ func (r SwitchAPICreateSwitchStaticRoutingRequest) Execute() (*OperationResponse
 /*
 CreateSwitchStaticRouting Create switch staticRouting
 
-Create switch staticRouting. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
+Create switch staticRouting.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4724,35 +4724,42 @@ func (a *SwitchAPIService) DeleteSwitchStaticRoutingExecute(r SwitchAPIDeleteSwi
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type SwitchAPIGetBatchRpvstInstancesRequest struct {
+type SwitchAPIGetBatchRpvstInstancesByVersionHeaderRequest struct {
 	ctx context.Context
 	ApiService SwitchAPI
 	omadacId string
 	siteId string
+	apiVersion *string
 	oswMacListVO *OswMacListVO
 }
 
-func (r SwitchAPIGetBatchRpvstInstancesRequest) OswMacListVO(oswMacListVO OswMacListVO) SwitchAPIGetBatchRpvstInstancesRequest {
+// API version. Must be set to v2 for this endpoint.
+func (r SwitchAPIGetBatchRpvstInstancesByVersionHeaderRequest) ApiVersion(apiVersion string) SwitchAPIGetBatchRpvstInstancesByVersionHeaderRequest {
+	r.apiVersion = &apiVersion
+	return r
+}
+
+func (r SwitchAPIGetBatchRpvstInstancesByVersionHeaderRequest) OswMacListVO(oswMacListVO OswMacListVO) SwitchAPIGetBatchRpvstInstancesByVersionHeaderRequest {
 	r.oswMacListVO = &oswMacListVO
 	return r
 }
 
-func (r SwitchAPIGetBatchRpvstInstancesRequest) Execute() (*OperationResponseListOswRpvstInstanceVO, *http.Response, error) {
-	return r.ApiService.GetBatchRpvstInstancesExecute(r)
+func (r SwitchAPIGetBatchRpvstInstancesByVersionHeaderRequest) Execute() (*OperationResponseListOswRpvstInstanceVO, *http.Response, error) {
+	return r.ApiService.GetBatchRpvstInstancesByVersionHeaderExecute(r)
 }
 
 /*
-GetBatchRpvstInstances Query batch Rpvst Instances
+GetBatchRpvstInstancesByVersionHeader Query batch Rpvst Instances V2
 
-Query Batch Rpvst Instances.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
+Query Batch Rpvst Instances. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @param siteId Site ID
- @return SwitchAPIGetBatchRpvstInstancesRequest
+ @return SwitchAPIGetBatchRpvstInstancesByVersionHeaderRequest
 */
-func (a *SwitchAPIService) GetBatchRpvstInstances(ctx context.Context, omadacId string, siteId string) SwitchAPIGetBatchRpvstInstancesRequest {
-	return SwitchAPIGetBatchRpvstInstancesRequest{
+func (a *SwitchAPIService) GetBatchRpvstInstancesByVersionHeader(ctx context.Context, omadacId string, siteId string) SwitchAPIGetBatchRpvstInstancesByVersionHeaderRequest {
+	return SwitchAPIGetBatchRpvstInstancesByVersionHeaderRequest{
 		ApiService: a,
 		ctx: ctx,
 		omadacId: omadacId,
@@ -4762,7 +4769,7 @@ func (a *SwitchAPIService) GetBatchRpvstInstances(ctx context.Context, omadacId 
 
 // Execute executes the request
 //  @return OperationResponseListOswRpvstInstanceVO
-func (a *SwitchAPIService) GetBatchRpvstInstancesExecute(r SwitchAPIGetBatchRpvstInstancesRequest) (*OperationResponseListOswRpvstInstanceVO, *http.Response, error) {
+func (a *SwitchAPIService) GetBatchRpvstInstancesByVersionHeaderExecute(r SwitchAPIGetBatchRpvstInstancesByVersionHeaderRequest) (*OperationResponseListOswRpvstInstanceVO, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
@@ -4770,7 +4777,7 @@ func (a *SwitchAPIService) GetBatchRpvstInstancesExecute(r SwitchAPIGetBatchRpvs
 		localVarReturnValue  *OperationResponseListOswRpvstInstanceVO
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SwitchAPIService.GetBatchRpvstInstances")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SwitchAPIService.GetBatchRpvstInstancesByVersionHeader")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
@@ -4782,6 +4789,9 @@ func (a *SwitchAPIService) GetBatchRpvstInstancesExecute(r SwitchAPIGetBatchRpvs
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.apiVersion == nil {
+		return localVarReturnValue, nil, reportError("apiVersion is required and must be specified")
+	}
 	if r.oswMacListVO == nil {
 		return localVarReturnValue, nil, reportError("oswMacListVO is required and must be specified")
 	}
@@ -4803,6 +4813,7 @@ func (a *SwitchAPIService) GetBatchRpvstInstancesExecute(r SwitchAPIGetBatchRpvs
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "api-version", r.apiVersion, "simple", "")
 	// body params
 	localVarPostBody = r.oswMacListVO
 	if r.ctx != nil {

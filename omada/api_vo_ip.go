@@ -25,7 +25,7 @@ type VoIPAPI interface {
 	/*
 	AddCallForwardingRule1 Add call forwarding rules
 
-	Add call forwarding rules. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
+	Add call forwarding rules.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -189,7 +189,7 @@ type VoIPAPI interface {
 	/*
 	CreateCallBlockingProfile1 Create new call blocking profile
 
-	Create new call blocking profile. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
+	Create new call blocking profile.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -205,7 +205,7 @@ type VoIPAPI interface {
 	/*
 	CreateDigitMapProfile Create new digit map profile
 
-	Create new digit map profile. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
+	Create new digit map profile.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -221,7 +221,7 @@ type VoIPAPI interface {
 	/*
 	CreateProviderProfile1 Create new provider profile
 
-	Create new provider profile. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
+	Create new provider profile.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -237,7 +237,7 @@ type VoIPAPI interface {
 	/*
 	CreateVoipTelephoneBook Create new contact Person
 
-	Create New Contact Person. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35615  -  The number of Telephone book has reached the limit.<br/>-35616  -  The contact person's number combination already exists.
+	Create New Contact Person.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35615  -  The number of Telephone book has reached the limit.<br/>-35616  -  The contact person's number combination already exists.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1047,7 +1047,7 @@ func (r VoIPAPIAddCallForwardingRule1Request) Execute() (*OperationResponseAddCa
 /*
 AddCallForwardingRule1 Add call forwarding rules
 
-Add call forwarding rules. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
+Add call forwarding rules.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2363,7 +2363,7 @@ func (r VoIPAPICreateCallBlockingProfile1Request) Execute() (*OperationResponseW
 /*
 CreateCallBlockingProfile1 Create new call blocking profile
 
-Create new call blocking profile. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
+Create new call blocking profile.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2495,7 +2495,7 @@ func (r VoIPAPICreateDigitMapProfileRequest) Execute() (*OperationResponseWithou
 /*
 CreateDigitMapProfile Create new digit map profile
 
-Create new digit map profile. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
+Create new digit map profile.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2627,7 +2627,7 @@ func (r VoIPAPICreateProviderProfile1Request) Execute() (*OperationResponseWitho
 /*
 CreateProviderProfile1 Create new provider profile
 
-Create new provider profile. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
+Create new provider profile.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2759,7 +2759,7 @@ func (r VoIPAPICreateVoipTelephoneBookRequest) Execute() (*OperationResponseWith
 /*
 CreateVoipTelephoneBook Create new contact Person
 
-Create New Contact Person. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35615  -  The number of Telephone book has reached the limit.<br/>-35616  -  The contact person's number combination already exists.
+Create New Contact Person.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35615  -  The number of Telephone book has reached the limit.<br/>-35616  -  The contact person's number combination already exists.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID

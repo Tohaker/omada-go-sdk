@@ -25,7 +25,7 @@ type SwitchQoSNewUIQoSRuleWithGlobalDSCPMappingAndGlobalQueueSchedulingAPI inter
 	/*
 	CreateQosRule Create switch QoS rule
 
-	Create switch QoS rule. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
+	Create switch QoS rule.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -74,7 +74,7 @@ type SwitchQoSNewUIQoSRuleWithGlobalDSCPMappingAndGlobalQueueSchedulingAPI inter
 	/*
 	GetDscpMapping Get switch QoS DSCP mapping
 
-	Get switch QoS dscp mapping.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-40007  -  The dscp mapping does not exist.
+	Get switch QoS dscp mapping.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/>Device Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-40007  -  The dscp mapping does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -90,7 +90,7 @@ type SwitchQoSNewUIQoSRuleWithGlobalDSCPMappingAndGlobalQueueSchedulingAPI inter
 	/*
 	GetOswQosMode Get switch QoS mode
 
-	Get switch QoS mode.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+	Get switch QoS mode.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/>Device Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -324,7 +324,7 @@ func (r SwitchQoSNewUIQoSRuleWithGlobalDSCPMappingAndGlobalQueueSchedulingAPICre
 /*
 CreateQosRule Create switch QoS rule
 
-Create switch QoS rule. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
+Create switch QoS rule.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -717,7 +717,7 @@ func (r SwitchQoSNewUIQoSRuleWithGlobalDSCPMappingAndGlobalQueueSchedulingAPIGet
 /*
 GetDscpMapping Get switch QoS DSCP mapping
 
-Get switch QoS dscp mapping.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-40007  -  The dscp mapping does not exist.
+Get switch QoS dscp mapping.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/>Device Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-40007  -  The dscp mapping does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -838,7 +838,7 @@ func (r SwitchQoSNewUIQoSRuleWithGlobalDSCPMappingAndGlobalQueueSchedulingAPIGet
 /*
 GetOswQosMode Get switch QoS mode
 
-Get switch QoS mode.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/>Device Config Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
+Get switch QoS mode.<br/><br/>The interface requires one of the permissions: <br/>Network Config Page View Only<br/>Device Config Page View Only<br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID

@@ -73,7 +73,7 @@ type ACLAPI interface {
 	/*
 	CreateEapAcl Create new EAP ACL
 
-	Create new EAP ACL. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
+	Create new EAP ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -105,7 +105,7 @@ type ACLAPI interface {
 	/*
 	CreateOswAcl Create new switch ACL
 
-	Create new switch ACL. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
+	Create new switch ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -809,7 +809,7 @@ func (r ACLAPICreateEapAclRequest) Execute() (*OperationResponseWithoutResult, *
 /*
 CreateEapAcl Create new EAP ACL
 
-Create new EAP ACL. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
+Create new EAP ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1073,7 +1073,7 @@ func (r ACLAPICreateOswAclRequest) Execute() (*OperationResponseWithoutResult, *
 /*
 CreateOswAcl Create new switch ACL
 
-Create new switch ACL. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
+Create new switch ACL.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID

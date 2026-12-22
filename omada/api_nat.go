@@ -25,7 +25,7 @@ type NATAPI interface {
 	/*
 	CreateOneToOneNat Create new One-to-One NAT
 
-	Create new One-to-One NAT. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
+	Create new One-to-One NAT.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -60,7 +60,7 @@ type NATAPI interface {
 	/*
 	CreatePortForwarding Create new port forwarding
 
-	Create new port forwarding. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34201  -  Only one DMZ rule is allowed for one WAN port.<br/>-34209  -  The source port already exists for the chosen interface(s). Please change the source port.<br/>-34245  -  The limited IP address range conflict.<br/>-34259  -  The Gateway does not support WAN IP in Portforwarding.<br/>-34260  -  The Gateway does not support select Virtual WAN in Portforwarding.<br/>-34261  -  The source port already exists for the chosen interface(s). Please change the source port.
+	Create new port forwarding.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34201  -  Only one DMZ rule is allowed for one WAN port.<br/>-34209  -  The source port already exists for the chosen interface(s). Please change the source port.<br/>-34245  -  The limited IP address range conflict.<br/>-34259  -  The Gateway does not support WAN IP in Portforwarding.<br/>-34260  -  The Gateway does not support select Virtual WAN in Portforwarding.<br/>-34261  -  The source port already exists for the chosen interface(s). Please change the source port.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -288,7 +288,7 @@ func (r NATAPICreateOneToOneNatRequest) Execute() (*OperationResponseWithoutResu
 /*
 CreateOneToOneNat Create new One-to-One NAT
 
-Create new One-to-One NAT. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
+Create new One-to-One NAT.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -555,7 +555,7 @@ func (r NATAPICreatePortForwardingRequest) Execute() (*OperationResponseWithoutR
 /*
 CreatePortForwarding Create new port forwarding
 
-Create new port forwarding. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34201  -  Only one DMZ rule is allowed for one WAN port.<br/>-34209  -  The source port already exists for the chosen interface(s). Please change the source port.<br/>-34245  -  The limited IP address range conflict.<br/>-34259  -  The Gateway does not support WAN IP in Portforwarding.<br/>-34260  -  The Gateway does not support select Virtual WAN in Portforwarding.<br/>-34261  -  The source port already exists for the chosen interface(s). Please change the source port.
+Create new port forwarding.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.<br/>-34201  -  Only one DMZ rule is allowed for one WAN port.<br/>-34209  -  The source port already exists for the chosen interface(s). Please change the source port.<br/>-34245  -  The limited IP address range conflict.<br/>-34259  -  The Gateway does not support WAN IP in Portforwarding.<br/>-34260  -  The Gateway does not support select Virtual WAN in Portforwarding.<br/>-34261  -  The source port already exists for the chosen interface(s). Please change the source port.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID

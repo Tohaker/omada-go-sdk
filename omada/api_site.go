@@ -25,7 +25,7 @@ type SiteAPI interface {
 	/*
 	AddScenario Create new scenario
 
-	Create new scenario. This interface is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
+	Create new scenario.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -40,7 +40,7 @@ type SiteAPI interface {
 	/*
 	AddSiteTag Create new site tag
 
-	Create new site tag. This interface is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Page Modify
+	Create new site tag.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -85,7 +85,7 @@ type SiteAPI interface {
 	/*
 	CreateNewSite Create new site
 
-	Create new site. This interface is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33101  -  This name already exists. Please enter another name for this site.<br/>-33104  -  The number of sites has reached the limit.
+	Create new site.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33101  -  This name already exists. Please enter another name for this site.<br/>-33104  -  The number of sites has reached the limit.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -436,7 +436,7 @@ func (r SiteAPIAddScenarioRequest) Execute() (*ScenarioListResponse, *http.Respo
 /*
 AddScenario Create new scenario
 
-Create new scenario. This interface is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
+Create new scenario.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -564,7 +564,7 @@ func (r SiteAPIAddSiteTagRequest) Execute() (*OperationResponseCreateSiteTagResV
 /*
 AddSiteTag Create new site tag
 
-Create new site tag. This interface is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Page Modify
+Create new site tag.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -948,7 +948,7 @@ func (r SiteAPICreateNewSiteRequest) Execute() (*CreateNewSiteResponse, *http.Re
 /*
 CreateNewSite Create new site
 
-Create new site. This interface is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33101  -  This name already exists. Please enter another name for this site.<br/>-33104  -  The number of sites has reached the limit.
+Create new site.<br/><br/>The interface requires one of the permissions: <br/>Global Dashboard Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33101  -  This name already exists. Please enter another name for this site.<br/>-33104  -  The number of sites has reached the limit.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID

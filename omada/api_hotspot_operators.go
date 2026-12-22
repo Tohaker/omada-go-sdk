@@ -25,7 +25,7 @@ type HotspotOperatorsAPI interface {
 	/*
 	CreateHotspotOperator Create a new hotspot operator
 
-	Create a new hotspot operator. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+	Create a new hotspot operator.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -129,7 +129,7 @@ func (r HotspotOperatorsAPICreateHotspotOperatorRequest) Execute() (*OperationRe
 /*
 CreateHotspotOperator Create a new hotspot operator
 
-Create a new hotspot operator. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
+Create a new hotspot operator.<br/><br/>The interface requires one of the permissions: <br/>Site Hotspot Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33000  -  This site does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID

@@ -241,7 +241,7 @@ type VPNAPI interface {
 	/*
 	CreateS2SAutoVpnByVersionHeader Create site-to-site VPN by auto V2
 
-	Create site-to-site VPN by auto. The request must carry the api-version header set to v2. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
+	Create site-to-site VPN by auto. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -276,7 +276,7 @@ type VPNAPI interface {
 	/*
 	CreateS2SManualVpnByVersionHeader Create site-to-site VPN by manual V2
 
-	Create site-to-site VPN by manual. The request must carry the api-version header set to v2. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
+	Create site-to-site VPN by manual. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -311,7 +311,7 @@ type VPNAPI interface {
 	/*
 	CreateVpnClientByVersionHeader Create client-to-site VPN client V2
 
-	Create client-to-site VPN client. The request must carry the api-version header set to v2. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
+	Create client-to-site VPN client. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -346,7 +346,7 @@ type VPNAPI interface {
 	/*
 	CreateVpnServerByVersionHeader Create client-to-site VPN server V2
 
-	Create client-to-site VPN server. The request must carry the api-version header set to v2. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
+	Create client-to-site VPN server. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -381,7 +381,7 @@ type VPNAPI interface {
 	/*
 	CreateVpnUserV2ByVersionHeader Create VPN user V2
 
-	Create VPN user. The request must carry the api-version header set to v2. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34601  -  Invalid IP address.<br/>-34602  -  This VPN policy does not exist.<br/>-34609  -  This VPN user already exists. Please add a VPN user with a different username.<br/>-34654  -  Missing parameters.<br/>-35702  -  VPN user configuration requires VPN server configuration.<br/>-35716  -  The device does not support configuring local IP address for VPN user.<br/>-35717  -  This device does not support configuring OpenVPN users.<br/>-35719  -  The device does not support configuring VPN users.
+	Create VPN user. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34601  -  Invalid IP address.<br/>-34602  -  This VPN policy does not exist.<br/>-34609  -  This VPN user already exists. Please add a VPN user with a different username.<br/>-34654  -  Missing parameters.<br/>-35702  -  VPN user configuration requires VPN server configuration.<br/>-35716  -  The device does not support configuring local IP address for VPN user.<br/>-35717  -  This device does not support configuring OpenVPN users.<br/>-35719  -  The device does not support configuring VPN users.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -3092,7 +3092,7 @@ func (r VPNAPICreateS2SAutoVpnByVersionHeaderRequest) Execute() (*OperationRespo
 /*
 CreateS2SAutoVpnByVersionHeader Create site-to-site VPN by auto V2
 
-Create site-to-site VPN by auto. The request must carry the api-version header set to v2. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
+Create site-to-site VPN by auto. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3370,7 +3370,7 @@ func (r VPNAPICreateS2SManualVpnByVersionHeaderRequest) Execute() (*OperationRes
 /*
 CreateS2SManualVpnByVersionHeader Create site-to-site VPN by manual V2
 
-Create site-to-site VPN by manual. The request must carry the api-version header set to v2. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
+Create site-to-site VPN by manual. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3648,7 +3648,7 @@ func (r VPNAPICreateVpnClientByVersionHeaderRequest) Execute() (*OperationRespon
 /*
 CreateVpnClientByVersionHeader Create client-to-site VPN client V2
 
-Create client-to-site VPN client. The request must carry the api-version header set to v2. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
+Create client-to-site VPN client. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3926,7 +3926,7 @@ func (r VPNAPICreateVpnServerByVersionHeaderRequest) Execute() (*OperationRespon
 /*
 CreateVpnServerByVersionHeader Create client-to-site VPN server V2
 
-Create client-to-site VPN server. The request must carry the api-version header set to v2. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
+Create client-to-site VPN server. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33474  -  This feature is not supported for the DS-Lite or Map-E WAN connection types.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4204,7 +4204,7 @@ func (r VPNAPICreateVpnUserV2ByVersionHeaderRequest) Execute() (*OperationRespon
 /*
 CreateVpnUserV2ByVersionHeader Create VPN user V2
 
-Create VPN user. The request must carry the api-version header set to v2. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34601  -  Invalid IP address.<br/>-34602  -  This VPN policy does not exist.<br/>-34609  -  This VPN user already exists. Please add a VPN user with a different username.<br/>-34654  -  Missing parameters.<br/>-35702  -  VPN user configuration requires VPN server configuration.<br/>-35716  -  The device does not support configuring local IP address for VPN user.<br/>-35717  -  This device does not support configuring OpenVPN users.<br/>-35719  -  The device does not support configuring VPN users.
+Create VPN user. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34601  -  Invalid IP address.<br/>-34602  -  This VPN policy does not exist.<br/>-34609  -  This VPN user already exists. Please add a VPN user with a different username.<br/>-34654  -  Missing parameters.<br/>-35702  -  VPN user configuration requires VPN server configuration.<br/>-35716  -  The device does not support configuring local IP address for VPN user.<br/>-35717  -  This device does not support configuring OpenVPN users.<br/>-35719  -  The device does not support configuring VPN users.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID

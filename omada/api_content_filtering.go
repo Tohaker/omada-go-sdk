@@ -25,7 +25,7 @@ type ContentFilteringAPI interface {
 	/*
 	CreateUrlFilteringRule Create URL filtering rule
 
-	Create URL filtering rule. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33664  -  The gateway does not support configuring Keywords as URL mode.<br/>-33665  -  The gateway does not support URL Category mode.<br/>-33671  -  The gateway does not support configuring time schedule in Content Filter.
+	Create URL filtering rule.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33664  -  The gateway does not support configuring Keywords as URL mode.<br/>-33665  -  The gateway does not support URL Category mode.<br/>-33671  -  The gateway does not support configuring time schedule in Content Filter.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -192,7 +192,7 @@ func (r ContentFilteringAPICreateUrlFilteringRuleRequest) Execute() (*OperationR
 /*
 CreateUrlFilteringRule Create URL filtering rule
 
-Create URL filtering rule. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33664  -  The gateway does not support configuring Keywords as URL mode.<br/>-33665  -  The gateway does not support URL Category mode.<br/>-33671  -  The gateway does not support configuring time schedule in Content Filter.
+Create URL filtering rule.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33664  -  The gateway does not support configuring Keywords as URL mode.<br/>-33665  -  The gateway does not support URL Category mode.<br/>-33671  -  The gateway does not support configuring time schedule in Content Filter.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID

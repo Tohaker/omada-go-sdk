@@ -25,16 +25,19 @@ type BatchOpenAPIAPI interface {
 	/*
 	BatchController Batch Processing OpenAPIs
 
-	Batch processing of multiple OpenAPIs under the same Omada controller through this OpenAPI.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1600  -  Unsupported path or API version does not exist.<br/>-1619  -  Execution has been interrupted due to unsuccessful execution of the pre action request.<br/>-1620  -  Error occurred while executing action.<br/>-44112  -  The Access Token has expired.<br/>-44113  -  The Access Token is Invalid.<br/>-7132  -  Our server is receiving too many requests now. Please try again later.
+	Batch processing of multiple OpenAPIs under the same Omada controller through this OpenAPI. This API has no replacement and is scheduled for removal on the specified date.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1600  -  Unsupported path or API version does not exist.<br/>-1619  -  Execution has been interrupted due to unsuccessful execution of the pre action request.<br/>-1620  -  Error occurred while executing action.<br/>-44112  -  The Access Token has expired.<br/>-44113  -  The Access Token is Invalid.<br/>-7132  -  Our server is receiving too many requests now. Please try again later.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
 	@return BatchOpenAPIAPIBatchControllerRequest
+
+	Deprecated
 	*/
 	BatchController(ctx context.Context, omadacId string) BatchOpenAPIAPIBatchControllerRequest
 
 	// BatchControllerExecute executes the request
 	//  @return OperationResponseBatchResponseEntity
+	// Deprecated
 	BatchControllerExecute(r BatchOpenAPIAPIBatchControllerRequest) (*OperationResponseBatchResponseEntity, *http.Response, error)
 }
 
@@ -60,11 +63,13 @@ func (r BatchOpenAPIAPIBatchControllerRequest) Execute() (*OperationResponseBatc
 /*
 BatchController Batch Processing OpenAPIs
 
-Batch processing of multiple OpenAPIs under the same Omada controller through this OpenAPI.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1600  -  Unsupported path or API version does not exist.<br/>-1619  -  Execution has been interrupted due to unsuccessful execution of the pre action request.<br/>-1620  -  Error occurred while executing action.<br/>-44112  -  The Access Token has expired.<br/>-44113  -  The Access Token is Invalid.<br/>-7132  -  Our server is receiving too many requests now. Please try again later.
+Batch processing of multiple OpenAPIs under the same Omada controller through this OpenAPI. This API has no replacement and is scheduled for removal on the specified date.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-1600  -  Unsupported path or API version does not exist.<br/>-1619  -  Execution has been interrupted due to unsuccessful execution of the pre action request.<br/>-1620  -  Error occurred while executing action.<br/>-44112  -  The Access Token has expired.<br/>-44113  -  The Access Token is Invalid.<br/>-7132  -  Our server is receiving too many requests now. Please try again later.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
  @return BatchOpenAPIAPIBatchControllerRequest
+
+Deprecated
 */
 func (a *BatchOpenAPIAPIService) BatchController(ctx context.Context, omadacId string) BatchOpenAPIAPIBatchControllerRequest {
 	return BatchOpenAPIAPIBatchControllerRequest{
@@ -76,6 +81,7 @@ func (a *BatchOpenAPIAPIService) BatchController(ctx context.Context, omadacId s
 
 // Execute executes the request
 //  @return OperationResponseBatchResponseEntity
+// Deprecated
 func (a *BatchOpenAPIAPIService) BatchControllerExecute(r BatchOpenAPIAPIBatchControllerRequest) (*OperationResponseBatchResponseEntity, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost

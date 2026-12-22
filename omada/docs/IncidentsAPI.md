@@ -2067,7 +2067,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	anomalyIncidentStatusEditOpenApiVO := *openapiclient.NewAnomalyIncidentStatusEditOpenApiVO(int64(123), []openapiclient.AnomalyBriefQueryVO{*openapiclient.NewAnomalyBriefQueryVO("01001001", []string{"Object_example"})}, int64(123), int32(123), int32(123)) // AnomalyIncidentStatusEditOpenApiVO | 
+	anomalyIncidentStatusEditOpenApiVO := *openapiclient.NewAnomalyIncidentStatusEditOpenApiVO(int64(123), int64(123), int32(123), int32(123)) // AnomalyIncidentStatusEditOpenApiVO | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)

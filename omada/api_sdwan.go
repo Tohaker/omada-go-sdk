@@ -136,7 +136,7 @@ type SDWANAPI interface {
 	/*
 	CreateSdWanGroup Create SD-WAN group
 
-	Create SD-WAN Group. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Global SD-WAN Page Modify
+	Create SD-WAN Group.<br/><br/>The interface requires one of the permissions: <br/>Global SD-WAN Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1247,7 +1247,7 @@ func (r SDWANAPICreateSdWanGroupRequest) Execute() (*OperationResponseWithoutRes
 /*
 CreateSdWanGroup Create SD-WAN group
 
-Create SD-WAN Group. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Global SD-WAN Page Modify
+Create SD-WAN Group.<br/><br/>The interface requires one of the permissions: <br/>Global SD-WAN Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID

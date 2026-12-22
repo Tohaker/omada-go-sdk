@@ -152,7 +152,7 @@ type ProfilesAPI interface {
 	/*
 	CreateApnProfile Create a new APN profile
 
-	Create a new APN profile with the given params. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-33506  -  This Profile name already exists.<br/>-33553  -  The LTE WAN port is configured with IPv6 network. Please re-select the APN Profile of IPv6 mode.<br/>-33798  -  The number of APN Profile has reached the limit.
+	Create a new APN profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-33506  -  This Profile name already exists.<br/>-33553  -  The LTE WAN port is configured with IPv6 network. Please re-select the APN Profile of IPv6 mode.<br/>-33798  -  The number of APN Profile has reached the limit.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -168,7 +168,7 @@ type ProfilesAPI interface {
 	/*
 	CreateApnProfileByMac Create a new APN profile by MAC
 
-	Create a new APN profile by mac with the given params. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Site Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-33506  -  This Profile name already exists.<br/>-33553  -  The LTE WAN port is configured with IPv6 network. Please re-select the APN Profile of IPv6 mode.<br/>-33798  -  The number of APN Profile has reached the limit.
+	Create a new APN profile by mac with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Site Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-33506  -  This Profile name already exists.<br/>-33553  -  The LTE WAN port is configured with IPv6 network. Please re-select the APN Profile of IPv6 mode.<br/>-33798  -  The number of APN Profile has reached the limit.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -185,7 +185,7 @@ type ProfilesAPI interface {
 	/*
 	CreateGoogleLdapProfile Create a new google LDAP profile
 
-	Create a new google LDAP profile with the given params. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-43401  -  The LDAP profile does not exist.<br/>-43402  -  The profile name already exists.<br/>-43412  -  The gateway does not support Google LDAP profile.<br/>-43413  -  Cannot parse the Google LDAP authentication file. The file may be incorrect or damaged.
+	Create a new google LDAP profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-43401  -  The LDAP profile does not exist.<br/>-43402  -  The profile name already exists.<br/>-43412  -  The gateway does not support Google LDAP profile.<br/>-43413  -  Cannot parse the Google LDAP authentication file. The file may be incorrect or damaged.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -201,7 +201,7 @@ type ProfilesAPI interface {
 	/*
 	CreateGroupProfile Create a new group profile
 
-	Create a new group profile with the given params. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-33702  -  This group name already exists.<br/>-33706  -  The number of rules has reached the limit.<br/>-33707  -  This MAC List already exists.<br/>-33708  -  The number of addresses has reached the limit.<br/>-33724  -  The number of IpGroups has reached the limit.<br/>-33725  -  The number of IpPortGroups has reached the limit.<br/>-33726  -  The number of Ips has reached the limit of IpGroup.<br/>-33727  -  The number of Ips has reached the limit of IpPortGroup.<br/>-33728  -  The number of Ports has reached the limit of IpPortGroup.<br/>-33749  -  Duplicate MAC addresses exist in the MAC address list of the MAC group.<br/>-33760  -  The number of IP addresses in the IPv6 group has reached the limit.<br/>-33761  -  The number of IPv6 groups has reached the limit.<br/>-33765  -  The number of IP addresses in the IPv6 Port group has reached the limit.<br/>-33766  -  The number of Ports has reached the limit of Ipv6PortGroup.<br/>-33767  -  The number of IPv6 port groups has reached the limit.<br/>-33770  -  The number of Country groups has reached the limit.<br/>-33815  -  The number of domain groups has reached the limit.<br/>-33817  -  The number of domain names has reached the limit of domain group.<br/>-33819  -  This domain group has wrong type of domain.<br/>-33822  -  This domain group has wrong domain or invalid format port.
+	Create a new group profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-33702  -  This group name already exists.<br/>-33706  -  The number of rules has reached the limit.<br/>-33707  -  This MAC List already exists.<br/>-33708  -  The number of addresses has reached the limit.<br/>-33724  -  The number of IpGroups has reached the limit.<br/>-33725  -  The number of IpPortGroups has reached the limit.<br/>-33726  -  The number of Ips has reached the limit of IpGroup.<br/>-33727  -  The number of Ips has reached the limit of IpPortGroup.<br/>-33728  -  The number of Ports has reached the limit of IpPortGroup.<br/>-33749  -  Duplicate MAC addresses exist in the MAC address list of the MAC group.<br/>-33760  -  The number of IP addresses in the IPv6 group has reached the limit.<br/>-33761  -  The number of IPv6 groups has reached the limit.<br/>-33765  -  The number of IP addresses in the IPv6 Port group has reached the limit.<br/>-33766  -  The number of Ports has reached the limit of Ipv6PortGroup.<br/>-33767  -  The number of IPv6 port groups has reached the limit.<br/>-33770  -  The number of Country groups has reached the limit.<br/>-33815  -  The number of domain groups has reached the limit.<br/>-33817  -  The number of domain names has reached the limit of domain group.<br/>-33819  -  This domain group has wrong type of domain.<br/>-33822  -  This domain group has wrong domain or invalid format port.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -217,7 +217,7 @@ type ProfilesAPI interface {
 	/*
 	CreateLdapProfile Create a new LDAP profile
 
-	Create a new LDAP profile with the given params. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-43401  -  The LDAP profile does not exist.<br/>-43402  -  The profile name already exists.
+	Create a new LDAP profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-43401  -  The LDAP profile does not exist.<br/>-43402  -  The profile name already exists.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -233,7 +233,7 @@ type ProfilesAPI interface {
 	/*
 	CreateMdnsProfile Create new Bonjour service
 
-	Create new Bonjour Service. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33756  -  This Bonjour Service name already exists.<br/>-33757  -  The number of custom Bonjour Service has reached the limit.
+	Create new Bonjour Service.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33756  -  This Bonjour Service name already exists.<br/>-33757  -  The number of custom Bonjour Service has reached the limit.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -249,7 +249,7 @@ type ProfilesAPI interface {
 	/*
 	CreateOuiProfile Create OUI profile
 
-	Create OUI profile. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33781  -  This OUI profile already exists.<br/>-33782  -  The number of OUIs has reached the limit.<br/>-33784  -  The OUI profile has duplicate OUIs.
+	Create OUI profile.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33781  -  This OUI profile already exists.<br/>-33782  -  The number of OUIs has reached the limit.<br/>-33784  -  The OUI profile has duplicate OUIs.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -265,7 +265,7 @@ type ProfilesAPI interface {
 	/*
 	CreatePPSKProfileByVersionHeader Create PPSK profile V2
 
-	Create PPSK profile. The request must carry the api-version header set to v2. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
+	Create PPSK profile. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -300,7 +300,7 @@ type ProfilesAPI interface {
 	/*
 	CreateRadiusProfile Create a new RADIUS profile
 
-	Create a new RADIUS profile with the given params. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-34000  -  Interim Update Interval ranges from 60 to 86400.<br/>-34002  -  Accounting port number ranges from 60 to 86400.<br/>-34003  -  Enter the shared secret key of the accounting server using 1-128 printable ASCII characters (including the space).<br/>-34004  -  This RADIUS profile already exists.<br/>-34011  -  Invalid IP address of the RADIUS server.<br/>-34011  -  Invalid IP address of the RADIUS server.<br/>-34014  -  The number of RADIUS profiles has reached the limit.
+	Create a new RADIUS profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-34000  -  Interim Update Interval ranges from 60 to 86400.<br/>-34002  -  Accounting port number ranges from 60 to 86400.<br/>-34003  -  Enter the shared secret key of the accounting server using 1-128 printable ASCII characters (including the space).<br/>-34004  -  This RADIUS profile already exists.<br/>-34011  -  Invalid IP address of the RADIUS server.<br/>-34011  -  Invalid IP address of the RADIUS server.<br/>-34014  -  The number of RADIUS profiles has reached the limit.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -316,7 +316,7 @@ type ProfilesAPI interface {
 	/*
 	CreateRadiusUser Create a new Build-in RADIUS profile user
 
-	This operation is not idempotent. Duplicate requests may create multiple resources.Cloud Based Controller does not support built-in radius function, you cannot call this interface through OpenAPI on Cloud Based Controller.<br/><br/>This interface is unavailable on ER7212P V2, OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34024  -  The RADIUS user name already exists.<br/>-34025  -  The number of RADIUS users has reached the limit.<br/>-34030  -  The RADIUS user name exists in other sites. Please contact the administrator if necessary.
+	Cloud Based Controller does not support built-in radius function, you cannot call this interface through OpenAPI on Cloud Based Controller.<br/><br/>This interface is unavailable on ER7212P V2, OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34024  -  The RADIUS user name already exists.<br/>-34025  -  The number of RADIUS users has reached the limit.<br/>-34030  -  The RADIUS user name exists in other sites. Please contact the administrator if necessary.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -332,7 +332,7 @@ type ProfilesAPI interface {
 	/*
 	CreateRateLimitProfile Create rate limit profile
 
-	Create rate limit profile. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33733  -  This Rate Limit profile already exists.<br/>-33734  -  The number of Rate Limit profiles has reached the limit.
+	Create rate limit profile.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33733  -  This Rate Limit profile already exists.<br/>-33734  -  The number of Rate Limit profiles has reached the limit.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -348,7 +348,7 @@ type ProfilesAPI interface {
 	/*
 	CreateServiceType Create new gateway QoS service
 
-	Create new Gateway QoS Service. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43300  -  The number of service types has reached the limit.
+	Create new Gateway QoS Service.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43300  -  The number of service types has reached the limit.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -364,7 +364,7 @@ type ProfilesAPI interface {
 	/*
 	CreateTimeRangeProfile Create time range profile
 
-	Create time range profile. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33709  -  This profile already exists.<br/>-33716  -  End time should be later than start time.<br/>-33723  -  The number of profiles has reached the limit.<br/>-33731  -  Time range is not allowed to be empty.<br/>-33748  -  The number of time range per entry has reached the limit.<br/>-33799  -  Invalid schedule time param of time range profile.
+	Create time range profile.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33709  -  This profile already exists.<br/>-33716  -  End time should be later than start time.<br/>-33723  -  The number of profiles has reached the limit.<br/>-33731  -  Time range is not allowed to be empty.<br/>-33748  -  The number of time range per entry has reached the limit.<br/>-33799  -  Invalid schedule time param of time range profile.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -380,7 +380,7 @@ type ProfilesAPI interface {
 	/*
 	CreateWifiCallingProfile Create a new Wi-Fi calling profile
 
-	Create a new Wi-Fi calling profile with the given params. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44900  -  The Wi-Fi calling profile already exists.<br/>-44901  -  The number of ePDGs has exceeded the limit.
+	Create a new Wi-Fi calling profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44900  -  The Wi-Fi calling profile already exists.<br/>-44901  -  The number of ePDGs has exceeded the limit.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -2163,7 +2163,7 @@ func (r ProfilesAPICreateApnProfileRequest) Execute() (*OperationResponseResIdOp
 /*
 CreateApnProfile Create a new APN profile
 
-Create a new APN profile with the given params. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-33506  -  This Profile name already exists.<br/>-33553  -  The LTE WAN port is configured with IPv6 network. Please re-select the APN Profile of IPv6 mode.<br/>-33798  -  The number of APN Profile has reached the limit.
+Create a new APN profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-33506  -  This Profile name already exists.<br/>-33553  -  The LTE WAN port is configured with IPv6 network. Please re-select the APN Profile of IPv6 mode.<br/>-33798  -  The number of APN Profile has reached the limit.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2296,7 +2296,7 @@ func (r ProfilesAPICreateApnProfileByMacRequest) Execute() (*OperationResponseRe
 /*
 CreateApnProfileByMac Create a new APN profile by MAC
 
-Create a new APN profile by mac with the given params. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Site Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-33506  -  This Profile name already exists.<br/>-33553  -  The LTE WAN port is configured with IPv6 network. Please re-select the APN Profile of IPv6 mode.<br/>-33798  -  The number of APN Profile has reached the limit.
+Create a new APN profile by mac with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/>Site Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-33506  -  This Profile name already exists.<br/>-33553  -  The LTE WAN port is configured with IPv6 network. Please re-select the APN Profile of IPv6 mode.<br/>-33798  -  The number of APN Profile has reached the limit.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2438,7 +2438,7 @@ func (r ProfilesAPICreateGoogleLdapProfileRequest) Execute() (*OperationResponse
 /*
 CreateGoogleLdapProfile Create a new google LDAP profile
 
-Create a new google LDAP profile with the given params. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-43401  -  The LDAP profile does not exist.<br/>-43402  -  The profile name already exists.<br/>-43412  -  The gateway does not support Google LDAP profile.<br/>-43413  -  Cannot parse the Google LDAP authentication file. The file may be incorrect or damaged.
+Create a new google LDAP profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-43401  -  The LDAP profile does not exist.<br/>-43402  -  The profile name already exists.<br/>-43412  -  The gateway does not support Google LDAP profile.<br/>-43413  -  Cannot parse the Google LDAP authentication file. The file may be incorrect or damaged.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2587,7 +2587,7 @@ func (r ProfilesAPICreateGroupProfileRequest) Execute() (*OperationResponseResId
 /*
 CreateGroupProfile Create a new group profile
 
-Create a new group profile with the given params. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-33702  -  This group name already exists.<br/>-33706  -  The number of rules has reached the limit.<br/>-33707  -  This MAC List already exists.<br/>-33708  -  The number of addresses has reached the limit.<br/>-33724  -  The number of IpGroups has reached the limit.<br/>-33725  -  The number of IpPortGroups has reached the limit.<br/>-33726  -  The number of Ips has reached the limit of IpGroup.<br/>-33727  -  The number of Ips has reached the limit of IpPortGroup.<br/>-33728  -  The number of Ports has reached the limit of IpPortGroup.<br/>-33749  -  Duplicate MAC addresses exist in the MAC address list of the MAC group.<br/>-33760  -  The number of IP addresses in the IPv6 group has reached the limit.<br/>-33761  -  The number of IPv6 groups has reached the limit.<br/>-33765  -  The number of IP addresses in the IPv6 Port group has reached the limit.<br/>-33766  -  The number of Ports has reached the limit of Ipv6PortGroup.<br/>-33767  -  The number of IPv6 port groups has reached the limit.<br/>-33770  -  The number of Country groups has reached the limit.<br/>-33815  -  The number of domain groups has reached the limit.<br/>-33817  -  The number of domain names has reached the limit of domain group.<br/>-33819  -  This domain group has wrong type of domain.<br/>-33822  -  This domain group has wrong domain or invalid format port.
+Create a new group profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-33702  -  This group name already exists.<br/>-33706  -  The number of rules has reached the limit.<br/>-33707  -  This MAC List already exists.<br/>-33708  -  The number of addresses has reached the limit.<br/>-33724  -  The number of IpGroups has reached the limit.<br/>-33725  -  The number of IpPortGroups has reached the limit.<br/>-33726  -  The number of Ips has reached the limit of IpGroup.<br/>-33727  -  The number of Ips has reached the limit of IpPortGroup.<br/>-33728  -  The number of Ports has reached the limit of IpPortGroup.<br/>-33749  -  Duplicate MAC addresses exist in the MAC address list of the MAC group.<br/>-33760  -  The number of IP addresses in the IPv6 group has reached the limit.<br/>-33761  -  The number of IPv6 groups has reached the limit.<br/>-33765  -  The number of IP addresses in the IPv6 Port group has reached the limit.<br/>-33766  -  The number of Ports has reached the limit of Ipv6PortGroup.<br/>-33767  -  The number of IPv6 port groups has reached the limit.<br/>-33770  -  The number of Country groups has reached the limit.<br/>-33815  -  The number of domain groups has reached the limit.<br/>-33817  -  The number of domain names has reached the limit of domain group.<br/>-33819  -  This domain group has wrong type of domain.<br/>-33822  -  This domain group has wrong domain or invalid format port.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2719,7 +2719,7 @@ func (r ProfilesAPICreateLdapProfileRequest) Execute() (*OperationResponseResIdO
 /*
 CreateLdapProfile Create a new LDAP profile
 
-Create a new LDAP profile with the given params. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-43401  -  The LDAP profile does not exist.<br/>-43402  -  The profile name already exists.
+Create a new LDAP profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-43401  -  The LDAP profile does not exist.<br/>-43402  -  The profile name already exists.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2851,7 +2851,7 @@ func (r ProfilesAPICreateMdnsProfileRequest) Execute() (*OperationResponseRespon
 /*
 CreateMdnsProfile Create new Bonjour service
 
-Create new Bonjour Service. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33756  -  This Bonjour Service name already exists.<br/>-33757  -  The number of custom Bonjour Service has reached the limit.
+Create new Bonjour Service.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1001  -  Invalid request parameters.<br/>-33756  -  This Bonjour Service name already exists.<br/>-33757  -  The number of custom Bonjour Service has reached the limit.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2983,7 +2983,7 @@ func (r ProfilesAPICreateOuiProfileRequest) Execute() (*OperationResponseRespons
 /*
 CreateOuiProfile Create OUI profile
 
-Create OUI profile. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33781  -  This OUI profile already exists.<br/>-33782  -  The number of OUIs has reached the limit.<br/>-33784  -  The OUI profile has duplicate OUIs.
+Create OUI profile.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33781  -  This OUI profile already exists.<br/>-33782  -  The number of OUIs has reached the limit.<br/>-33784  -  The OUI profile has duplicate OUIs.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3122,7 +3122,7 @@ func (r ProfilesAPICreatePPSKProfileByVersionHeaderRequest) Execute() (*Operatio
 /*
 CreatePPSKProfileByVersionHeader Create PPSK profile V2
 
-Create PPSK profile. The request must carry the api-version header set to v2. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
+Create PPSK profile. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3393,7 +3393,7 @@ func (r ProfilesAPICreateRadiusProfileRequest) Execute() (*OperationResponseResp
 /*
 CreateRadiusProfile Create a new RADIUS profile
 
-Create a new RADIUS profile with the given params. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-34000  -  Interim Update Interval ranges from 60 to 86400.<br/>-34002  -  Accounting port number ranges from 60 to 86400.<br/>-34003  -  Enter the shared secret key of the accounting server using 1-128 printable ASCII characters (including the space).<br/>-34004  -  This RADIUS profile already exists.<br/>-34011  -  Invalid IP address of the RADIUS server.<br/>-34011  -  Invalid IP address of the RADIUS server.<br/>-34014  -  The number of RADIUS profiles has reached the limit.
+Create a new RADIUS profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-34000  -  Interim Update Interval ranges from 60 to 86400.<br/>-34002  -  Accounting port number ranges from 60 to 86400.<br/>-34003  -  Enter the shared secret key of the accounting server using 1-128 printable ASCII characters (including the space).<br/>-34004  -  This RADIUS profile already exists.<br/>-34011  -  Invalid IP address of the RADIUS server.<br/>-34011  -  Invalid IP address of the RADIUS server.<br/>-34014  -  The number of RADIUS profiles has reached the limit.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3525,7 +3525,7 @@ func (r ProfilesAPICreateRadiusUserRequest) Execute() (*OperationResponseResIdOp
 /*
 CreateRadiusUser Create a new Build-in RADIUS profile user
 
-This operation is not idempotent. Duplicate requests may create multiple resources.Cloud Based Controller does not support built-in radius function, you cannot call this interface through OpenAPI on Cloud Based Controller.<br/><br/>This interface is unavailable on ER7212P V2, OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34024  -  The RADIUS user name already exists.<br/>-34025  -  The number of RADIUS users has reached the limit.<br/>-34030  -  The RADIUS user name exists in other sites. Please contact the administrator if necessary.
+Cloud Based Controller does not support built-in radius function, you cannot call this interface through OpenAPI on Cloud Based Controller.<br/><br/>This interface is unavailable on ER7212P V2, OC200 V1 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34024  -  The RADIUS user name already exists.<br/>-34025  -  The number of RADIUS users has reached the limit.<br/>-34030  -  The RADIUS user name exists in other sites. Please contact the administrator if necessary.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3657,7 +3657,7 @@ func (r ProfilesAPICreateRateLimitProfileRequest) Execute() (*OperationResponseW
 /*
 CreateRateLimitProfile Create rate limit profile
 
-Create rate limit profile. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33733  -  This Rate Limit profile already exists.<br/>-33734  -  The number of Rate Limit profiles has reached the limit.
+Create rate limit profile.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33733  -  This Rate Limit profile already exists.<br/>-33734  -  The number of Rate Limit profiles has reached the limit.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3789,7 +3789,7 @@ func (r ProfilesAPICreateServiceTypeRequest) Execute() (*OperationResponseRespon
 /*
 CreateServiceType Create new gateway QoS service
 
-Create new Gateway QoS Service. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43300  -  The number of service types has reached the limit.
+Create new Gateway QoS Service.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-43300  -  The number of service types has reached the limit.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3921,7 +3921,7 @@ func (r ProfilesAPICreateTimeRangeProfileRequest) Execute() (*OperationResponseW
 /*
 CreateTimeRangeProfile Create time range profile
 
-Create time range profile. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33709  -  This profile already exists.<br/>-33716  -  End time should be later than start time.<br/>-33723  -  The number of profiles has reached the limit.<br/>-33731  -  Time range is not allowed to be empty.<br/>-33748  -  The number of time range per entry has reached the limit.<br/>-33799  -  Invalid schedule time param of time range profile.
+Create time range profile.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33709  -  This profile already exists.<br/>-33716  -  End time should be later than start time.<br/>-33723  -  The number of profiles has reached the limit.<br/>-33731  -  Time range is not allowed to be empty.<br/>-33748  -  The number of time range per entry has reached the limit.<br/>-33799  -  Invalid schedule time param of time range profile.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -4053,7 +4053,7 @@ func (r ProfilesAPICreateWifiCallingProfileRequest) Execute() (*OperationRespons
 /*
 CreateWifiCallingProfile Create a new Wi-Fi calling profile
 
-Create a new Wi-Fi calling profile with the given params. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44900  -  The Wi-Fi calling profile already exists.<br/>-44901  -  The number of ePDGs has exceeded the limit.
+Create a new Wi-Fi calling profile with the given params.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Device Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33004  -  Operation failed because other operations are being performed on this site. Please wait and try again later.<br/>-44900  -  The Wi-Fi calling profile already exists.<br/>-44901  -  The number of ePDGs has exceeded the limit.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID

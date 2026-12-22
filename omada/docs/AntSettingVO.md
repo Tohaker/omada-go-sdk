@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **AntMode** | Pointer to **int32** | antenna mode | [optional] 
 **AntPattern** | Pointer to **int32** | antenna pattern,0 is built-In and 1 is External. | [optional] 
 **CustomGainLimit** | Pointer to **int32** | custom antMode max antenna gain. | [optional] 
+**DefaultBuiltInGain** | Pointer to **int32** | default Built-In Antenna Mode gain. | [optional] 
 **DefaultOmniGain** | Pointer to **int32** | default Omni Antenna Mode gain. | [optional] 
 
 ## Methods
@@ -128,6 +129,31 @@ SetCustomGainLimit sets CustomGainLimit field to given value.
 `func (o *AntSettingVO) HasCustomGainLimit() bool`
 
 HasCustomGainLimit returns a boolean if a field has been set.
+
+### GetDefaultBuiltInGain
+
+`func (o *AntSettingVO) GetDefaultBuiltInGain() int32`
+
+GetDefaultBuiltInGain returns the DefaultBuiltInGain field if non-nil, zero value otherwise.
+
+### GetDefaultBuiltInGainOk
+
+`func (o *AntSettingVO) GetDefaultBuiltInGainOk() (*int32, bool)`
+
+GetDefaultBuiltInGainOk returns a tuple with the DefaultBuiltInGain field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDefaultBuiltInGain
+
+`func (o *AntSettingVO) SetDefaultBuiltInGain(v int32)`
+
+SetDefaultBuiltInGain sets DefaultBuiltInGain field to given value.
+
+### HasDefaultBuiltInGain
+
+`func (o *AntSettingVO) HasDefaultBuiltInGain() bool`
+
+HasDefaultBuiltInGain returns a boolean if a field has been set.
 
 ### GetDefaultOmniGain
 

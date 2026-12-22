@@ -25,7 +25,7 @@ type MlagAPI interface {
 	/*
 	CreateMlagGroup Create M-LAG group
 
-	Create M-LAG group. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-40058  -  This switch does not support MLAG.<br/>-40069  -  This MLAG Group Name already exists.
+	Create M-LAG group.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-40058  -  This switch does not support MLAG.<br/>-40069  -  This MLAG Group Name already exists.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -180,7 +180,7 @@ func (r MlagAPICreateMlagGroupRequest) Execute() (*OperationResponseWithoutResul
 /*
 CreateMlagGroup Create M-LAG group
 
-Create M-LAG group. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-40058  -  This switch does not support MLAG.<br/>-40069  -  This MLAG Group Name already exists.
+Create M-LAG group.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-40058  -  This switch does not support MLAG.<br/>-40069  -  This MLAG Group Name already exists.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID

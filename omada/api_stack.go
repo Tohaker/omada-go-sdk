@@ -188,7 +188,7 @@ type StackAPI interface {
 	/*
 	CreateOswStack Create switch stack
 
-	Create Switch Stack. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34686  -  This service port is already in use, please choose another port.<br/>-39093  -  The length of the device name exceeds the limit.<br/>-39098  -  The number of members exceeds the maximum member limit allowed by the controller.<br/>-39700  -  Switch does not exist.<br/>-39715  -  The member port in the LAG is invalid.<br/>-40201  -  Incompatible stack device exists. Please check the stack compatibility.
+	Create Switch Stack.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34686  -  This service port is already in use, please choose another port.<br/>-39093  -  The length of the device name exceeds the limit.<br/>-39098  -  The number of members exceeds the maximum member limit allowed by the controller.<br/>-39700  -  Switch does not exist.<br/>-39715  -  The member port in the LAG is invalid.<br/>-40201  -  Incompatible stack device exists. Please check the stack compatibility.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -204,7 +204,7 @@ type StackAPI interface {
 	/*
 	CreateStackLoopbackInterface Create stack loopback interface
 
-	Create Stack Loopback Interface. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
+	Create Stack Loopback Interface.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -241,7 +241,7 @@ type StackAPI interface {
 	/*
 	CreateStackStaticRoutingNew Create stack static routing
 
-	Create stack static routing. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+	Create stack static routing.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -258,7 +258,7 @@ type StackAPI interface {
 	/*
 	CreateStackVrf Create new stack vrf
 
-	Create new stack vrf. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-39970  -  The number of VRF entries in this switch has reached the limit.<br/>-39971  -  This switch VRF Name already exists.<br/>-40200  -  This switch stack is not existed.
+	Create new stack vrf.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-39970  -  The number of VRF entries in this switch has reached the limit.<br/>-39971  -  This switch VRF Name already exists.<br/>-40200  -  This switch stack is not existed.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -1083,23 +1083,6 @@ type StackAPI interface {
 	//  @return OperationResponseListOswRpvstInstanceVO
 	// Deprecated
 	GetStackRpvstInstancesExecute(r StackAPIGetStackRpvstInstancesRequest) (*OperationResponseListOswRpvstInstanceVO, *http.Response, error)
-
-	/*
-	GetStackTopology Get stack topology
-
-	Get the uplink and downlink Omada devices of the stack.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param omadacId Omada ID
-	@param siteId Site ID
-	@param stackId Stack ID
-	@return StackAPIGetStackTopologyRequest
-	*/
-	GetStackTopology(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIGetStackTopologyRequest
-
-	// GetStackTopologyExecute executes the request
-	//  @return OperationResponseOswTopologyOpenApiVO
-	GetStackTopologyExecute(r StackAPIGetStackTopologyRequest) (*OperationResponseOswTopologyOpenApiVO, *http.Response, error)
 
 	/*
 	GetStackUsedSdmNum Get the used sdm template num on the stack
@@ -2819,7 +2802,7 @@ func (r StackAPICreateOswStackRequest) Execute() (*OperationResponseWithoutResul
 /*
 CreateOswStack Create switch stack
 
-Create Switch Stack. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34686  -  This service port is already in use, please choose another port.<br/>-39093  -  The length of the device name exceeds the limit.<br/>-39098  -  The number of members exceeds the maximum member limit allowed by the controller.<br/>-39700  -  Switch does not exist.<br/>-39715  -  The member port in the LAG is invalid.<br/>-40201  -  Incompatible stack device exists. Please check the stack compatibility.
+Create Switch Stack.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-34686  -  This service port is already in use, please choose another port.<br/>-39093  -  The length of the device name exceeds the limit.<br/>-39098  -  The number of members exceeds the maximum member limit allowed by the controller.<br/>-39700  -  Switch does not exist.<br/>-39715  -  The member port in the LAG is invalid.<br/>-40201  -  Incompatible stack device exists. Please check the stack compatibility.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -2952,7 +2935,7 @@ func (r StackAPICreateStackLoopbackInterfaceRequest) Execute() (*OperationRespon
 /*
 CreateStackLoopbackInterface Create stack loopback interface
 
-Create Stack Loopback Interface. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
+Create Stack Loopback Interface.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3227,7 +3210,7 @@ func (r StackAPICreateStackStaticRoutingNewRequest) Execute() (*OperationRespons
 /*
 CreateStackStaticRoutingNew Create stack static routing
 
-Create stack static routing. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
+Create stack static routing.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -3363,7 +3346,7 @@ func (r StackAPICreateStackVrfRequest) Execute() (*OperationResponseResponseIdVO
 /*
 CreateStackVrf Create new stack vrf
 
-Create new stack vrf. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-39970  -  The number of VRF entries in this switch has reached the limit.<br/>-39971  -  This switch VRF Name already exists.<br/>-40200  -  This switch stack is not existed.
+Create new stack vrf.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-39970  -  The number of VRF entries in this switch has reached the limit.<br/>-39971  -  This switch VRF Name already exists.<br/>-40200  -  This switch stack is not existed.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -9628,131 +9611,6 @@ func (a *StackAPIService) GetStackRpvstInstancesExecute(r StackAPIGetStackRpvstI
 	}
 
 	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/stack/{stackId}/rpvst-instances"
-	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"stackId"+"}", url.PathEscape(parameterValueToString(r.stackId, "stackId")), -1)
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"*/*"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	if r.ctx != nil {
-		// API Key Authentication
-		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
-			if apiKey, ok := auth["AccessToken"]; ok {
-				var key string
-				if apiKey.Prefix != "" {
-					key = apiKey.Prefix + " " + apiKey.Key
-				} else {
-					key = apiKey.Key
-				}
-				localVarHeaderParams["Authorization"] = key
-			}
-		}
-	}
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type StackAPIGetStackTopologyRequest struct {
-	ctx context.Context
-	ApiService StackAPI
-	omadacId string
-	siteId string
-	stackId string
-}
-
-func (r StackAPIGetStackTopologyRequest) Execute() (*OperationResponseOswTopologyOpenApiVO, *http.Response, error) {
-	return r.ApiService.GetStackTopologyExecute(r)
-}
-
-/*
-GetStackTopology Get stack topology
-
-Get the uplink and downlink Omada devices of the stack.<br/><br/>This interface is unavailable on ER7212P V2 and is available on other controller models. <br/><br/>The interface requires one of the permissions: <br/>Site Devices Page View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-40200  -  This switch stack is not existed.
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param omadacId Omada ID
- @param siteId Site ID
- @param stackId Stack ID
- @return StackAPIGetStackTopologyRequest
-*/
-func (a *StackAPIService) GetStackTopology(ctx context.Context, omadacId string, siteId string, stackId string) StackAPIGetStackTopologyRequest {
-	return StackAPIGetStackTopologyRequest{
-		ApiService: a,
-		ctx: ctx,
-		omadacId: omadacId,
-		siteId: siteId,
-		stackId: stackId,
-	}
-}
-
-// Execute executes the request
-//  @return OperationResponseOswTopologyOpenApiVO
-func (a *StackAPIService) GetStackTopologyExecute(r StackAPIGetStackTopologyRequest) (*OperationResponseOswTopologyOpenApiVO, *http.Response, error) {
-	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *OperationResponseOswTopologyOpenApiVO
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StackAPIService.GetStackTopology")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/openapi/v1/{omadacId}/sites/{siteId}/stacks/{stackId}/topology"
 	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"siteId"+"}", url.PathEscape(parameterValueToString(r.siteId, "siteId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"stackId"+"}", url.PathEscape(parameterValueToString(r.stackId, "stackId")), -1)

@@ -122,6 +122,7 @@ docs/ALGSetting.md
 docs/APAPI.md
 docs/APBridgeParingWindowResult.md
 docs/APInfo.md
+docs/APLagModeVO.md
 docs/APMACList.md
 docs/APMACListV2.md
 docs/APMacPortList.md
@@ -226,6 +227,8 @@ docs/ApDensityInfoOpenApiVO.md
 docs/ApDensityItemOpenApiVO.md
 docs/ApDensityTrendDetailOpenApiVO.md
 docs/ApDetailCciInfoOpenApiOpenApiVO.md
+docs/ApDevCapVO.md
+docs/ApDeviceMiscVO.md
 docs/ApDownLinkStatusVO.md
 docs/ApExist6GOpenApiVO.md
 docs/ApFeatureLimitVO.md
@@ -391,6 +394,7 @@ docs/BackupFileListVO.md
 docs/BackupFileRestoreOpenApiVO.md
 docs/BackupFileResultVO.md
 docs/BackupFileServerOpenApiVO.md
+docs/BackupPreCheckResultsOpenApiVO.md
 docs/BackupResultOpenApiV2VO.md
 docs/BackupResultOpenApiVO.md
 docs/BackupScheduleAPI.md
@@ -791,6 +795,7 @@ docs/DeviceAccountSettingOpenApiVO.md
 docs/DeviceAccountSettingVO.md
 docs/DeviceAddProcessRespVO.md
 docs/DeviceAddRespOpenApiVO.md
+docs/DeviceBatchConfigCapability.md
 docs/DeviceBriefVO.md
 docs/DeviceCapacity.md
 docs/DeviceCaptureInfo.md
@@ -1039,7 +1044,6 @@ docs/FunctionOpenApiVO.md
 docs/FwHistoryInfoDetailOpenApiVO.md
 docs/FwHistoryInfoOpenApiVO.md
 docs/FwLogDetailWithStatAndDataOpenApiVO.md
-docs/FwUpdateTaskLocalFirmwareExistOpenApiVO.md
 docs/FwUpgradeLogDetailDataOpenApiVO.md
 docs/FwUpgradeLogDetailOpenApiVO.md
 docs/FwUpgradeLogDetailStatOpenApiVO.md
@@ -1768,6 +1772,7 @@ docs/OperationResponseAutofindConfigDTO.md
 docs/OperationResponseAvailableVlanVO.md
 docs/OperationResponseAvailableWanResultOpenApiVO.md
 docs/OperationResponseBackupFileListVO.md
+docs/OperationResponseBackupPreCheckResultsOpenApiVO.md
 docs/OperationResponseBackupResultOpenApiV2VO.md
 docs/OperationResponseBackupResultOpenApiVO.md
 docs/OperationResponseBandScanResultOpenApiVO.md
@@ -1855,6 +1860,7 @@ docs/OperationResponseDeviceAccessManagementVO.md
 docs/OperationResponseDeviceAccountSettingOpenApiVO.md
 docs/OperationResponseDeviceAddProcessRespVO.md
 docs/OperationResponseDeviceAddRespOpenApiVO.md
+docs/OperationResponseDeviceBatchConfigCapability.md
 docs/OperationResponseDeviceCaptureInfo.md
 docs/OperationResponseDeviceFirmwareInfo.md
 docs/OperationResponseDeviceIncidentCountResultOpenApiVO.md
@@ -1923,7 +1929,6 @@ docs/OperationResponseFormAuthOpenApiVO.md
 docs/OperationResponseFormAuthResultOpenApiVO.md
 docs/OperationResponseFunctionOpenApiVO.md
 docs/OperationResponseFwHistoryInfoOpenApiVO.md
-docs/OperationResponseFwUpdateTaskLocalFirmwareExistOpenApiVO.md
 docs/OperationResponseFwUpgradeLogDetailOpenApiVO.md
 docs/OperationResponseFwUpgradeLogsOpenApiVOFwUpgradeLogItemOpenApiVO.md
 docs/OperationResponseFwUpgradeStatusOpenApiVO.md
@@ -2355,7 +2360,6 @@ docs/OperationResponseOswStackSdmApplicationVO.md
 docs/OperationResponseOswStackSwitchVO.md
 docs/OperationResponseOswStatOpenApiVO.md
 docs/OperationResponseOswStaticRoutingGridVOOswStaticRoutingVO.md
-docs/OperationResponseOswTopologyOpenApiVO.md
 docs/OperationResponseOtoNatOpenApiGridVO.md
 docs/OperationResponseOuiBasedVlanDeviceAutoAddVlanVO.md
 docs/OperationResponseOuiBasedVlanGridVOSwitchDataVO.md
@@ -2831,7 +2835,6 @@ docs/OswStpRegionConfig.md
 docs/OswStpRegionConfigOpenApiVO.md
 docs/OswStpRpvstInstanceVO.md
 docs/OswStpRpvstVO.md
-docs/OswTopologyOpenApiVO.md
 docs/OswUpInfo.md
 docs/OswUplinkVO.md
 docs/OswVO.md
@@ -3879,6 +3882,8 @@ model_ap_density_info_open_api_vo.go
 model_ap_density_item_open_api_vo.go
 model_ap_density_trend_detail_open_api_vo.go
 model_ap_detail_cci_info_open_api_open_api_vo.go
+model_ap_dev_cap_vo.go
+model_ap_device_misc_vo.go
 model_ap_down_link_status_vo.go
 model_ap_exist6_g_open_api_vo.go
 model_ap_feature_limit_vo.go
@@ -3901,6 +3906,7 @@ model_ap_ipv4_and_ipv6_settings_config.go
 model_ap_ipv6_setting.go
 model_ap_l3_access_config_open_api_vo.go
 model_ap_l3_access_vo.go
+model_ap_lag_mode_vo.go
 model_ap_lan_multi_ipv4_traffic.go
 model_ap_lan_multi_ipv6_traffic.go
 model_ap_lan_multi_traffic.go
@@ -4043,6 +4049,7 @@ model_backup_file_list_vo.go
 model_backup_file_restore_open_api_vo.go
 model_backup_file_result_vo.go
 model_backup_file_server_open_api_vo.go
+model_backup_pre_check_results_open_api_vo.go
 model_backup_result_open_api_v2_vo.go
 model_backup_result_open_api_vo.go
 model_backup_self_server_open_api_vo.go
@@ -4426,6 +4433,7 @@ model_device_account_setting_open_api_vo.go
 model_device_account_setting_vo.go
 model_device_add_process_resp_vo.go
 model_device_add_resp_open_api_vo.go
+model_device_batch_config_capability.go
 model_device_brief_vo.go
 model_device_capacity.go
 model_device_capture_info.go
@@ -4666,7 +4674,6 @@ model_function_open_api_vo.go
 model_fw_history_info_detail_open_api_vo.go
 model_fw_history_info_open_api_vo.go
 model_fw_log_detail_with_stat_and_data_open_api_vo.go
-model_fw_update_task_local_firmware_exist_open_api_vo.go
 model_fw_upgrade_log_detail_data_open_api_vo.go
 model_fw_upgrade_log_detail_open_api_vo.go
 model_fw_upgrade_log_detail_stat_open_api_vo.go
@@ -5353,6 +5360,7 @@ model_operation_response_autofind_config_dto.go
 model_operation_response_available_vlan_vo.go
 model_operation_response_available_wan_result_open_api_vo.go
 model_operation_response_backup_file_list_vo.go
+model_operation_response_backup_pre_check_results_open_api_vo.go
 model_operation_response_backup_result_open_api_v2_vo.go
 model_operation_response_backup_result_open_api_vo.go
 model_operation_response_band_scan_result_open_api_vo.go
@@ -5440,6 +5448,7 @@ model_operation_response_device_access_management_vo.go
 model_operation_response_device_account_setting_open_api_vo.go
 model_operation_response_device_add_process_resp_vo.go
 model_operation_response_device_add_resp_open_api_vo.go
+model_operation_response_device_batch_config_capability.go
 model_operation_response_device_capture_info.go
 model_operation_response_device_firmware_info.go
 model_operation_response_device_incident_count_result_open_api_vo.go
@@ -5508,7 +5517,6 @@ model_operation_response_form_auth_open_api_vo.go
 model_operation_response_form_auth_result_open_api_vo.go
 model_operation_response_function_open_api_vo.go
 model_operation_response_fw_history_info_open_api_vo.go
-model_operation_response_fw_update_task_local_firmware_exist_open_api_vo.go
 model_operation_response_fw_upgrade_log_detail_open_api_vo.go
 model_operation_response_fw_upgrade_logs_open_api_vofw_upgrade_log_item_open_api_vo.go
 model_operation_response_fw_upgrade_status_open_api_vo.go
@@ -5940,7 +5948,6 @@ model_operation_response_osw_stack_sdm_application_vo.go
 model_operation_response_osw_stack_switch_vo.go
 model_operation_response_osw_stat_open_api_vo.go
 model_operation_response_osw_static_routing_grid_vo_osw_static_routing_vo.go
-model_operation_response_osw_topology_open_api_vo.go
 model_operation_response_oto_nat_open_api_grid_vo.go
 model_operation_response_oui_based_vlan_device_auto_add_vlan_vo.go
 model_operation_response_oui_based_vlan_grid_vo_switch_data_vo.go
@@ -6415,7 +6422,6 @@ model_osw_stp_region_config.go
 model_osw_stp_region_config_open_api_vo.go
 model_osw_stp_rpvst_instance_vo.go
 model_osw_stp_rpvst_vo.go
-model_osw_topology_open_api_vo.go
 model_osw_up_info.go
 model_osw_uplink_vo.go
 model_osw_vlan_interface_info_vo.go

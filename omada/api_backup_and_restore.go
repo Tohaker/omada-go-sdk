@@ -174,6 +174,21 @@ type BackupAndRestoreAPI interface {
 	ExecuteCloudBackupRestoreExecute(r BackupAndRestoreAPIExecuteCloudBackupRestoreRequest) (*OperationResponseWithoutResult, *http.Response, error)
 
 	/*
+	GetBackupPreCheckResults Run backup pre-checks
+
+	Run all registered backup pre-checks. A true value means the client should show a prompt.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param omadacId Omada ID
+	@return BackupAndRestoreAPIGetBackupPreCheckResultsRequest
+	*/
+	GetBackupPreCheckResults(ctx context.Context, omadacId string) BackupAndRestoreAPIGetBackupPreCheckResultsRequest
+
+	// GetBackupPreCheckResultsExecute executes the request
+	//  @return OperationResponseBackupPreCheckResultsOpenApiVO
+	GetBackupPreCheckResultsExecute(r BackupAndRestoreAPIGetBackupPreCheckResultsRequest) (*OperationResponseBackupPreCheckResultsOpenApiVO, *http.Response, error)
+
+	/*
 	GetControllerBackupResult Get controller backup result V2
 
 	Get controller backup result. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting View Only<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.<br/>-30309  -  Failed to back up the configurations.
@@ -1660,6 +1675,123 @@ func (a *BackupAndRestoreAPIService) ExecuteCloudBackupRestoreExecute(r BackupAn
 	}
 	// body params
 	localVarPostBody = r.cloudBackupRestoreOpenApiVO
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["AccessToken"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type BackupAndRestoreAPIGetBackupPreCheckResultsRequest struct {
+	ctx context.Context
+	ApiService BackupAndRestoreAPI
+	omadacId string
+}
+
+func (r BackupAndRestoreAPIGetBackupPreCheckResultsRequest) Execute() (*OperationResponseBackupPreCheckResultsOpenApiVO, *http.Response, error) {
+	return r.ApiService.GetBackupPreCheckResultsExecute(r)
+}
+
+/*
+GetBackupPreCheckResults Run backup pre-checks
+
+Run all registered backup pre-checks. A true value means the client should show a prompt.<br/><br/>The interface requires one of the permissions: <br/>Global Other Setting Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-30028  -  Operation failed because other operations (backuping, site copying, customer copying, etc.) are being performed on this organization. Please wait and try again later.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param omadacId Omada ID
+ @return BackupAndRestoreAPIGetBackupPreCheckResultsRequest
+*/
+func (a *BackupAndRestoreAPIService) GetBackupPreCheckResults(ctx context.Context, omadacId string) BackupAndRestoreAPIGetBackupPreCheckResultsRequest {
+	return BackupAndRestoreAPIGetBackupPreCheckResultsRequest{
+		ApiService: a,
+		ctx: ctx,
+		omadacId: omadacId,
+	}
+}
+
+// Execute executes the request
+//  @return OperationResponseBackupPreCheckResultsOpenApiVO
+func (a *BackupAndRestoreAPIService) GetBackupPreCheckResultsExecute(r BackupAndRestoreAPIGetBackupPreCheckResultsRequest) (*OperationResponseBackupPreCheckResultsOpenApiVO, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *OperationResponseBackupPreCheckResultsOpenApiVO
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "BackupAndRestoreAPIService.GetBackupPreCheckResults")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/openapi/v1/{omadacId}/maintenance/backup/pre-checks"
+	localVarPath = strings.Replace(localVarPath, "{"+"omadacId"+"}", url.PathEscape(parameterValueToString(r.omadacId, "omadacId")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"*/*"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
