@@ -162,6 +162,20 @@ func Test_omada_BackupAndRestoreAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test BackupAndRestoreAPIService GetBackupPreCheckResults", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var omadacId string
+
+		resp, httpRes, err := apiClient.BackupAndRestoreAPI.GetBackupPreCheckResults(context.Background(), omadacId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test BackupAndRestoreAPIService GetControllerBackupResult", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test

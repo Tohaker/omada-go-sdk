@@ -2729,7 +2729,7 @@ import (
 func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
-	topologyRootNode := *openapiclient.NewTopologyRootNode("Type_example") // TopologyRootNode | 
+	topologyRootNode := *openapiclient.NewTopologyRootNode() // TopologyRootNode | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
@@ -2805,7 +2805,7 @@ func main() {
 	omadacId := "omadacId_example" // string | Omada ID
 	siteId := "siteId_example" // string | Site ID
 	apiVersion := "apiVersion_example" // string | API version. Must be set to v2 for this endpoint.
-	topologyRootNode := *openapiclient.NewTopologyRootNode("Type_example") // TopologyRootNode | 
+	topologyRootNode := *openapiclient.NewTopologyRootNode() // TopologyRootNode | 
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)

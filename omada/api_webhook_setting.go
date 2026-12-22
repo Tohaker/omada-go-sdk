@@ -25,7 +25,7 @@ type WebhookSettingAPI interface {
 	/*
 	CreateWebhookForGlobal Create global webhook setting
 
-	Create global webhook setting. This interface is not idempotent. Duplicate requests may create multiple resources.The template of webhook message is display at OpenAPI Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhooks Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44200  -  The number of webhooks has reached the limit.<br/>-44201  -  This webhook name already exists.<br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
+	Create global webhook setting. The template of webhook message is display at OpenAPI Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhooks Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44200  -  The number of webhooks has reached the limit.<br/>-44201  -  This webhook name already exists.<br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -138,7 +138,7 @@ func (r WebhookSettingAPICreateWebhookForGlobalRequest) Execute() (*OperationRes
 /*
 CreateWebhookForGlobal Create global webhook setting
 
-Create global webhook setting. This interface is not idempotent. Duplicate requests may create multiple resources.The template of webhook message is display at OpenAPI Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhooks Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44200  -  The number of webhooks has reached the limit.<br/>-44201  -  This webhook name already exists.<br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
+Create global webhook setting. The template of webhook message is display at OpenAPI Access Guide#5.3.1 Webhook Message Template.<br/><br/>The interface requires one of the permissions: <br/>Global Webhooks Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-44200  -  The number of webhooks has reached the limit.<br/>-44201  -  This webhook name already exists.<br/>-44203  -  Webhook URL List should contain 1 to 3 URL entries. URL entries cannot be duplicated.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID

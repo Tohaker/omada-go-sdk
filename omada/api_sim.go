@@ -58,7 +58,7 @@ type SIMAPI interface {
 	/*
 	CreateMailServer Create mail server
 
-	Create mail server. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.<br/>-35502  -  The number of mail server has reached the limit.
+	Create mail server.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.<br/>-35502  -  The number of mail server has reached the limit.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -74,7 +74,7 @@ type SIMAPI interface {
 	/*
 	CreateMailServerByMac Create mail server by MAC
 
-	Create mail server by mac. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.<br/>-35502  -  The number of mail server has reached the limit.
+	Create mail server by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.<br/>-35502  -  The number of mail server has reached the limit.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -971,7 +971,7 @@ func (r SIMAPICreateMailServerRequest) Execute() (*OperationResponseWithoutResul
 /*
 CreateMailServer Create mail server
 
-Create mail server. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.<br/>-35502  -  The number of mail server has reached the limit.
+Create mail server.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.<br/>-35502  -  The number of mail server has reached the limit.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -1104,7 +1104,7 @@ func (r SIMAPICreateMailServerByMacRequest) Execute() (*OperationResponseWithout
 /*
 CreateMailServerByMac Create mail server by MAC
 
-Create mail server by mac. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.<br/>-35502  -  The number of mail server has reached the limit.
+Create mail server by mac.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-35500  -  The adopted gateway does not support mail configurations.<br/>-35502  -  The number of mail server has reached the limit.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID

@@ -29,6 +29,10 @@ type DeviceInfo struct {
 	CpuUtil *int32 `json:"cpuUtil,omitempty"`
 	// Status of device,status should be a value as follows: 0:Disconnected;1:Disconnected(Migrating);10:Provisioning;11:Configuring;12:Upgrading;13:Rebooting;14:Connected;15:Connected(Wireless);16:Connected(Migrating);17:Connected(Wireless,Migrating);20:Pending;21:Pending(Wireless);22:Adopting;23:Adopting(Wireless);24:Adopt Failed;25:Adopt Failed(Wireless);26:Managed By Others;27:Managed By Others(Wireless);30:Heartbeat Missed;31:Heartbeat Missed(Wireless);32:Heartbeat Missed(Migrating);33:Heartbeat Missed(Wireless,Migrating);40:Isolated;41:Isolated(Migrating);50:Slice Configuring;100:Repeated;101:Not Initialized;102:Unsupport Firmware
 	DetailStatus *int32 `json:"detailStatus,omitempty"`
+	// AP/Gateway capability from adopt response, only for batch config.
+	DevCap *ApDevCapVO `json:"devCap,omitempty"`
+	// AP/Gateway capability from discovery packets, only for batch config.
+	DeviceMisc *ApDeviceMiscVO `json:"deviceMisc,omitempty"`
 	// Device series type. 0 means basic, 1 means pro.
 	DeviceSeriesType *int32 `json:"deviceSeriesType,omitempty"`
 	// Device uplink port duplex mode, duplex should be a value as follows: 0: Auto; 1: Half; 2: Full.
@@ -43,6 +47,8 @@ type DeviceInfo struct {
 	Ip *string `json:"ip,omitempty"`
 	// Device IPv6 list
 	Ipv6List []string `json:"ipv6List,omitempty"`
+	// Switch LAG capability, only for batch config.
+	LagCap *LagCapVO `json:"lagCap,omitempty"`
 	// Last time the device was seen, as a Unix timestamp in milliseconds.
 	LastSeen *int64 `json:"lastSeen,omitempty"`
 	// Device license status (Only for cloud base) should be a value as follows: 0: unActive; 1: Unbind; 2: Expired; 3: active
@@ -53,18 +59,28 @@ type DeviceInfo struct {
 	Mac *string `json:"mac,omitempty"`
 	// Real-time memory utilization percentage; for example, 50 means 50%.
 	MemUtil *int32 `json:"memUtil,omitempty"`
+	// MLAG message, only for batch config.
+	MlagMsg *MlagMsgVO `json:"mlagMsg,omitempty"`
 	// Device model name with version
 	Model *string `json:"model,omitempty"`
 	// Device model name
 	ModelName *string `json:"modelName,omitempty"`
 	// Model version of device,for example:3.0
 	ModelVersion *string `json:"modelVersion,omitempty"`
+	// The range of MSTP instanceId, only for batch config.
+	MstpInsNo *int32 `json:"mstpInsNo,omitempty"`
+	// The number of MSTP instances, only for batch config.
+	MstpInsNum *int32 `json:"mstpInsNum,omitempty"`
 	// Device name
 	Name *string `json:"name,omitempty"`
 	// OSW-specific information, exists when the device type is OSW.
 	OswInfo *OswInfoOpenApiVO `json:"oswInfo,omitempty"`
 	// Device public IP
 	PublicIp *string `json:"publicIp,omitempty"`
+	// Whether the switch supports RPVST, only for batch config.
+	RpvstExtendSupport *bool `json:"rpvstExtendSupport,omitempty"`
+	// SDM template information, only for batch config.
+	Sdm *OswSdmTemplateVO `json:"sdm,omitempty"`
 	// Device serial number
 	Sn *string `json:"sn,omitempty"`
 	// Category of device status,statusCategory should be a value as follows: 0:Disconnected;1:Connected;2:Pending;3:Heartbeat Missed;4:Isolated
@@ -73,6 +89,18 @@ type DeviceInfo struct {
 	Subtype *string `json:"subtype,omitempty"`
 	// Whether the device supports AFC. true: supportAfc is supported; false: supportAfc is not supported.
 	SupportAfc *bool `json:"supportAfc,omitempty"`
+	// Whether the switch supports MSTP, only for batch config.
+	SupportExtendStp *bool `json:"supportExtendStp,omitempty"`
+	// Whether the switch supports Jumbo, only for batch config.
+	SupportJumbo *bool `json:"supportJumbo,omitempty"`
+	// Whether the switch supports power alert, only for batch config.
+	SupportPowerAlert *bool `json:"supportPowerAlert,omitempty"`
+	// Whether the switch supports SDM template, only for batch config.
+	SupportSdm *bool `json:"supportSdm,omitempty"`
+	// Whether the switch supports SNMP, only for batch config.
+	SupportSnmp *bool `json:"supportSnmp,omitempty"`
+	// Whether the switch supports STP, only for batch config.
+	SupportStp *bool `json:"supportStp,omitempty"`
 	// Whether the device can be adopted by the site. true: The device can be adopted by the site; false: The device cannot be adopted by the site.
 	SwitchConsistent *bool `json:"switchConsistent,omitempty"`
 	// Device tag name
@@ -266,6 +294,70 @@ func (o *DeviceInfo) HasDetailStatus() bool {
 // SetDetailStatus gets a reference to the given int32 and assigns it to the DetailStatus field.
 func (o *DeviceInfo) SetDetailStatus(v int32) {
 	o.DetailStatus = &v
+}
+
+// GetDevCap returns the DevCap field value if set, zero value otherwise.
+func (o *DeviceInfo) GetDevCap() ApDevCapVO {
+	if o == nil || IsNil(o.DevCap) {
+		var ret ApDevCapVO
+		return ret
+	}
+	return *o.DevCap
+}
+
+// GetDevCapOk returns a tuple with the DevCap field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceInfo) GetDevCapOk() (*ApDevCapVO, bool) {
+	if o == nil || IsNil(o.DevCap) {
+		return nil, false
+	}
+	return o.DevCap, true
+}
+
+// HasDevCap returns a boolean if a field has been set.
+func (o *DeviceInfo) HasDevCap() bool {
+	if o != nil && !IsNil(o.DevCap) {
+		return true
+	}
+
+	return false
+}
+
+// SetDevCap gets a reference to the given ApDevCapVO and assigns it to the DevCap field.
+func (o *DeviceInfo) SetDevCap(v ApDevCapVO) {
+	o.DevCap = &v
+}
+
+// GetDeviceMisc returns the DeviceMisc field value if set, zero value otherwise.
+func (o *DeviceInfo) GetDeviceMisc() ApDeviceMiscVO {
+	if o == nil || IsNil(o.DeviceMisc) {
+		var ret ApDeviceMiscVO
+		return ret
+	}
+	return *o.DeviceMisc
+}
+
+// GetDeviceMiscOk returns a tuple with the DeviceMisc field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceInfo) GetDeviceMiscOk() (*ApDeviceMiscVO, bool) {
+	if o == nil || IsNil(o.DeviceMisc) {
+		return nil, false
+	}
+	return o.DeviceMisc, true
+}
+
+// HasDeviceMisc returns a boolean if a field has been set.
+func (o *DeviceInfo) HasDeviceMisc() bool {
+	if o != nil && !IsNil(o.DeviceMisc) {
+		return true
+	}
+
+	return false
+}
+
+// SetDeviceMisc gets a reference to the given ApDeviceMiscVO and assigns it to the DeviceMisc field.
+func (o *DeviceInfo) SetDeviceMisc(v ApDeviceMiscVO) {
+	o.DeviceMisc = &v
 }
 
 // GetDeviceSeriesType returns the DeviceSeriesType field value if set, zero value otherwise.
@@ -492,6 +584,38 @@ func (o *DeviceInfo) SetIpv6List(v []string) {
 	o.Ipv6List = v
 }
 
+// GetLagCap returns the LagCap field value if set, zero value otherwise.
+func (o *DeviceInfo) GetLagCap() LagCapVO {
+	if o == nil || IsNil(o.LagCap) {
+		var ret LagCapVO
+		return ret
+	}
+	return *o.LagCap
+}
+
+// GetLagCapOk returns a tuple with the LagCap field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceInfo) GetLagCapOk() (*LagCapVO, bool) {
+	if o == nil || IsNil(o.LagCap) {
+		return nil, false
+	}
+	return o.LagCap, true
+}
+
+// HasLagCap returns a boolean if a field has been set.
+func (o *DeviceInfo) HasLagCap() bool {
+	if o != nil && !IsNil(o.LagCap) {
+		return true
+	}
+
+	return false
+}
+
+// SetLagCap gets a reference to the given LagCapVO and assigns it to the LagCap field.
+func (o *DeviceInfo) SetLagCap(v LagCapVO) {
+	o.LagCap = &v
+}
+
 // GetLastSeen returns the LastSeen field value if set, zero value otherwise.
 func (o *DeviceInfo) GetLastSeen() int64 {
 	if o == nil || IsNil(o.LastSeen) {
@@ -652,6 +776,38 @@ func (o *DeviceInfo) SetMemUtil(v int32) {
 	o.MemUtil = &v
 }
 
+// GetMlagMsg returns the MlagMsg field value if set, zero value otherwise.
+func (o *DeviceInfo) GetMlagMsg() MlagMsgVO {
+	if o == nil || IsNil(o.MlagMsg) {
+		var ret MlagMsgVO
+		return ret
+	}
+	return *o.MlagMsg
+}
+
+// GetMlagMsgOk returns a tuple with the MlagMsg field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceInfo) GetMlagMsgOk() (*MlagMsgVO, bool) {
+	if o == nil || IsNil(o.MlagMsg) {
+		return nil, false
+	}
+	return o.MlagMsg, true
+}
+
+// HasMlagMsg returns a boolean if a field has been set.
+func (o *DeviceInfo) HasMlagMsg() bool {
+	if o != nil && !IsNil(o.MlagMsg) {
+		return true
+	}
+
+	return false
+}
+
+// SetMlagMsg gets a reference to the given MlagMsgVO and assigns it to the MlagMsg field.
+func (o *DeviceInfo) SetMlagMsg(v MlagMsgVO) {
+	o.MlagMsg = &v
+}
+
 // GetModel returns the Model field value if set, zero value otherwise.
 func (o *DeviceInfo) GetModel() string {
 	if o == nil || IsNil(o.Model) {
@@ -748,6 +904,70 @@ func (o *DeviceInfo) SetModelVersion(v string) {
 	o.ModelVersion = &v
 }
 
+// GetMstpInsNo returns the MstpInsNo field value if set, zero value otherwise.
+func (o *DeviceInfo) GetMstpInsNo() int32 {
+	if o == nil || IsNil(o.MstpInsNo) {
+		var ret int32
+		return ret
+	}
+	return *o.MstpInsNo
+}
+
+// GetMstpInsNoOk returns a tuple with the MstpInsNo field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceInfo) GetMstpInsNoOk() (*int32, bool) {
+	if o == nil || IsNil(o.MstpInsNo) {
+		return nil, false
+	}
+	return o.MstpInsNo, true
+}
+
+// HasMstpInsNo returns a boolean if a field has been set.
+func (o *DeviceInfo) HasMstpInsNo() bool {
+	if o != nil && !IsNil(o.MstpInsNo) {
+		return true
+	}
+
+	return false
+}
+
+// SetMstpInsNo gets a reference to the given int32 and assigns it to the MstpInsNo field.
+func (o *DeviceInfo) SetMstpInsNo(v int32) {
+	o.MstpInsNo = &v
+}
+
+// GetMstpInsNum returns the MstpInsNum field value if set, zero value otherwise.
+func (o *DeviceInfo) GetMstpInsNum() int32 {
+	if o == nil || IsNil(o.MstpInsNum) {
+		var ret int32
+		return ret
+	}
+	return *o.MstpInsNum
+}
+
+// GetMstpInsNumOk returns a tuple with the MstpInsNum field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceInfo) GetMstpInsNumOk() (*int32, bool) {
+	if o == nil || IsNil(o.MstpInsNum) {
+		return nil, false
+	}
+	return o.MstpInsNum, true
+}
+
+// HasMstpInsNum returns a boolean if a field has been set.
+func (o *DeviceInfo) HasMstpInsNum() bool {
+	if o != nil && !IsNil(o.MstpInsNum) {
+		return true
+	}
+
+	return false
+}
+
+// SetMstpInsNum gets a reference to the given int32 and assigns it to the MstpInsNum field.
+func (o *DeviceInfo) SetMstpInsNum(v int32) {
+	o.MstpInsNum = &v
+}
+
 // GetName returns the Name field value if set, zero value otherwise.
 func (o *DeviceInfo) GetName() string {
 	if o == nil || IsNil(o.Name) {
@@ -842,6 +1062,70 @@ func (o *DeviceInfo) HasPublicIp() bool {
 // SetPublicIp gets a reference to the given string and assigns it to the PublicIp field.
 func (o *DeviceInfo) SetPublicIp(v string) {
 	o.PublicIp = &v
+}
+
+// GetRpvstExtendSupport returns the RpvstExtendSupport field value if set, zero value otherwise.
+func (o *DeviceInfo) GetRpvstExtendSupport() bool {
+	if o == nil || IsNil(o.RpvstExtendSupport) {
+		var ret bool
+		return ret
+	}
+	return *o.RpvstExtendSupport
+}
+
+// GetRpvstExtendSupportOk returns a tuple with the RpvstExtendSupport field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceInfo) GetRpvstExtendSupportOk() (*bool, bool) {
+	if o == nil || IsNil(o.RpvstExtendSupport) {
+		return nil, false
+	}
+	return o.RpvstExtendSupport, true
+}
+
+// HasRpvstExtendSupport returns a boolean if a field has been set.
+func (o *DeviceInfo) HasRpvstExtendSupport() bool {
+	if o != nil && !IsNil(o.RpvstExtendSupport) {
+		return true
+	}
+
+	return false
+}
+
+// SetRpvstExtendSupport gets a reference to the given bool and assigns it to the RpvstExtendSupport field.
+func (o *DeviceInfo) SetRpvstExtendSupport(v bool) {
+	o.RpvstExtendSupport = &v
+}
+
+// GetSdm returns the Sdm field value if set, zero value otherwise.
+func (o *DeviceInfo) GetSdm() OswSdmTemplateVO {
+	if o == nil || IsNil(o.Sdm) {
+		var ret OswSdmTemplateVO
+		return ret
+	}
+	return *o.Sdm
+}
+
+// GetSdmOk returns a tuple with the Sdm field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceInfo) GetSdmOk() (*OswSdmTemplateVO, bool) {
+	if o == nil || IsNil(o.Sdm) {
+		return nil, false
+	}
+	return o.Sdm, true
+}
+
+// HasSdm returns a boolean if a field has been set.
+func (o *DeviceInfo) HasSdm() bool {
+	if o != nil && !IsNil(o.Sdm) {
+		return true
+	}
+
+	return false
+}
+
+// SetSdm gets a reference to the given OswSdmTemplateVO and assigns it to the Sdm field.
+func (o *DeviceInfo) SetSdm(v OswSdmTemplateVO) {
+	o.Sdm = &v
 }
 
 // GetSn returns the Sn field value if set, zero value otherwise.
@@ -970,6 +1254,198 @@ func (o *DeviceInfo) HasSupportAfc() bool {
 // SetSupportAfc gets a reference to the given bool and assigns it to the SupportAfc field.
 func (o *DeviceInfo) SetSupportAfc(v bool) {
 	o.SupportAfc = &v
+}
+
+// GetSupportExtendStp returns the SupportExtendStp field value if set, zero value otherwise.
+func (o *DeviceInfo) GetSupportExtendStp() bool {
+	if o == nil || IsNil(o.SupportExtendStp) {
+		var ret bool
+		return ret
+	}
+	return *o.SupportExtendStp
+}
+
+// GetSupportExtendStpOk returns a tuple with the SupportExtendStp field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceInfo) GetSupportExtendStpOk() (*bool, bool) {
+	if o == nil || IsNil(o.SupportExtendStp) {
+		return nil, false
+	}
+	return o.SupportExtendStp, true
+}
+
+// HasSupportExtendStp returns a boolean if a field has been set.
+func (o *DeviceInfo) HasSupportExtendStp() bool {
+	if o != nil && !IsNil(o.SupportExtendStp) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportExtendStp gets a reference to the given bool and assigns it to the SupportExtendStp field.
+func (o *DeviceInfo) SetSupportExtendStp(v bool) {
+	o.SupportExtendStp = &v
+}
+
+// GetSupportJumbo returns the SupportJumbo field value if set, zero value otherwise.
+func (o *DeviceInfo) GetSupportJumbo() bool {
+	if o == nil || IsNil(o.SupportJumbo) {
+		var ret bool
+		return ret
+	}
+	return *o.SupportJumbo
+}
+
+// GetSupportJumboOk returns a tuple with the SupportJumbo field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceInfo) GetSupportJumboOk() (*bool, bool) {
+	if o == nil || IsNil(o.SupportJumbo) {
+		return nil, false
+	}
+	return o.SupportJumbo, true
+}
+
+// HasSupportJumbo returns a boolean if a field has been set.
+func (o *DeviceInfo) HasSupportJumbo() bool {
+	if o != nil && !IsNil(o.SupportJumbo) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportJumbo gets a reference to the given bool and assigns it to the SupportJumbo field.
+func (o *DeviceInfo) SetSupportJumbo(v bool) {
+	o.SupportJumbo = &v
+}
+
+// GetSupportPowerAlert returns the SupportPowerAlert field value if set, zero value otherwise.
+func (o *DeviceInfo) GetSupportPowerAlert() bool {
+	if o == nil || IsNil(o.SupportPowerAlert) {
+		var ret bool
+		return ret
+	}
+	return *o.SupportPowerAlert
+}
+
+// GetSupportPowerAlertOk returns a tuple with the SupportPowerAlert field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceInfo) GetSupportPowerAlertOk() (*bool, bool) {
+	if o == nil || IsNil(o.SupportPowerAlert) {
+		return nil, false
+	}
+	return o.SupportPowerAlert, true
+}
+
+// HasSupportPowerAlert returns a boolean if a field has been set.
+func (o *DeviceInfo) HasSupportPowerAlert() bool {
+	if o != nil && !IsNil(o.SupportPowerAlert) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportPowerAlert gets a reference to the given bool and assigns it to the SupportPowerAlert field.
+func (o *DeviceInfo) SetSupportPowerAlert(v bool) {
+	o.SupportPowerAlert = &v
+}
+
+// GetSupportSdm returns the SupportSdm field value if set, zero value otherwise.
+func (o *DeviceInfo) GetSupportSdm() bool {
+	if o == nil || IsNil(o.SupportSdm) {
+		var ret bool
+		return ret
+	}
+	return *o.SupportSdm
+}
+
+// GetSupportSdmOk returns a tuple with the SupportSdm field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceInfo) GetSupportSdmOk() (*bool, bool) {
+	if o == nil || IsNil(o.SupportSdm) {
+		return nil, false
+	}
+	return o.SupportSdm, true
+}
+
+// HasSupportSdm returns a boolean if a field has been set.
+func (o *DeviceInfo) HasSupportSdm() bool {
+	if o != nil && !IsNil(o.SupportSdm) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportSdm gets a reference to the given bool and assigns it to the SupportSdm field.
+func (o *DeviceInfo) SetSupportSdm(v bool) {
+	o.SupportSdm = &v
+}
+
+// GetSupportSnmp returns the SupportSnmp field value if set, zero value otherwise.
+func (o *DeviceInfo) GetSupportSnmp() bool {
+	if o == nil || IsNil(o.SupportSnmp) {
+		var ret bool
+		return ret
+	}
+	return *o.SupportSnmp
+}
+
+// GetSupportSnmpOk returns a tuple with the SupportSnmp field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceInfo) GetSupportSnmpOk() (*bool, bool) {
+	if o == nil || IsNil(o.SupportSnmp) {
+		return nil, false
+	}
+	return o.SupportSnmp, true
+}
+
+// HasSupportSnmp returns a boolean if a field has been set.
+func (o *DeviceInfo) HasSupportSnmp() bool {
+	if o != nil && !IsNil(o.SupportSnmp) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportSnmp gets a reference to the given bool and assigns it to the SupportSnmp field.
+func (o *DeviceInfo) SetSupportSnmp(v bool) {
+	o.SupportSnmp = &v
+}
+
+// GetSupportStp returns the SupportStp field value if set, zero value otherwise.
+func (o *DeviceInfo) GetSupportStp() bool {
+	if o == nil || IsNil(o.SupportStp) {
+		var ret bool
+		return ret
+	}
+	return *o.SupportStp
+}
+
+// GetSupportStpOk returns a tuple with the SupportStp field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeviceInfo) GetSupportStpOk() (*bool, bool) {
+	if o == nil || IsNil(o.SupportStp) {
+		return nil, false
+	}
+	return o.SupportStp, true
+}
+
+// HasSupportStp returns a boolean if a field has been set.
+func (o *DeviceInfo) HasSupportStp() bool {
+	if o != nil && !IsNil(o.SupportStp) {
+		return true
+	}
+
+	return false
+}
+
+// SetSupportStp gets a reference to the given bool and assigns it to the SupportStp field.
+func (o *DeviceInfo) SetSupportStp(v bool) {
+	o.SupportStp = &v
 }
 
 // GetSwitchConsistent returns the SwitchConsistent field value if set, zero value otherwise.
@@ -1253,6 +1729,12 @@ func (o DeviceInfo) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.DetailStatus) {
 		toSerialize["detailStatus"] = o.DetailStatus
 	}
+	if !IsNil(o.DevCap) {
+		toSerialize["devCap"] = o.DevCap
+	}
+	if !IsNil(o.DeviceMisc) {
+		toSerialize["deviceMisc"] = o.DeviceMisc
+	}
 	if !IsNil(o.DeviceSeriesType) {
 		toSerialize["deviceSeriesType"] = o.DeviceSeriesType
 	}
@@ -1274,6 +1756,9 @@ func (o DeviceInfo) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Ipv6List) {
 		toSerialize["ipv6List"] = o.Ipv6List
 	}
+	if !IsNil(o.LagCap) {
+		toSerialize["lagCap"] = o.LagCap
+	}
 	if !IsNil(o.LastSeen) {
 		toSerialize["lastSeen"] = o.LastSeen
 	}
@@ -1289,6 +1774,9 @@ func (o DeviceInfo) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.MemUtil) {
 		toSerialize["memUtil"] = o.MemUtil
 	}
+	if !IsNil(o.MlagMsg) {
+		toSerialize["mlagMsg"] = o.MlagMsg
+	}
 	if !IsNil(o.Model) {
 		toSerialize["model"] = o.Model
 	}
@@ -1298,6 +1786,12 @@ func (o DeviceInfo) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ModelVersion) {
 		toSerialize["modelVersion"] = o.ModelVersion
 	}
+	if !IsNil(o.MstpInsNo) {
+		toSerialize["mstpInsNo"] = o.MstpInsNo
+	}
+	if !IsNil(o.MstpInsNum) {
+		toSerialize["mstpInsNum"] = o.MstpInsNum
+	}
 	if !IsNil(o.Name) {
 		toSerialize["name"] = o.Name
 	}
@@ -1306,6 +1800,12 @@ func (o DeviceInfo) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.PublicIp) {
 		toSerialize["publicIp"] = o.PublicIp
+	}
+	if !IsNil(o.RpvstExtendSupport) {
+		toSerialize["rpvstExtendSupport"] = o.RpvstExtendSupport
+	}
+	if !IsNil(o.Sdm) {
+		toSerialize["sdm"] = o.Sdm
 	}
 	if !IsNil(o.Sn) {
 		toSerialize["sn"] = o.Sn
@@ -1318,6 +1818,24 @@ func (o DeviceInfo) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.SupportAfc) {
 		toSerialize["supportAfc"] = o.SupportAfc
+	}
+	if !IsNil(o.SupportExtendStp) {
+		toSerialize["supportExtendStp"] = o.SupportExtendStp
+	}
+	if !IsNil(o.SupportJumbo) {
+		toSerialize["supportJumbo"] = o.SupportJumbo
+	}
+	if !IsNil(o.SupportPowerAlert) {
+		toSerialize["supportPowerAlert"] = o.SupportPowerAlert
+	}
+	if !IsNil(o.SupportSdm) {
+		toSerialize["supportSdm"] = o.SupportSdm
+	}
+	if !IsNil(o.SupportSnmp) {
+		toSerialize["supportSnmp"] = o.SupportSnmp
+	}
+	if !IsNil(o.SupportStp) {
+		toSerialize["supportStp"] = o.SupportStp
 	}
 	if !IsNil(o.SwitchConsistent) {
 		toSerialize["switchConsistent"] = o.SwitchConsistent

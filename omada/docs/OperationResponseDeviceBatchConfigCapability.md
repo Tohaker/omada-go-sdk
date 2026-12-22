@@ -1,4 +1,4 @@
-# OperationResponseOswTopologyOpenApiVO
+# OperationResponseDeviceBatchConfigCapability
 
 ## Properties
 
@@ -6,99 +6,99 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ErrorCode** | Pointer to **int32** |  | [optional] 
 **Msg** | Pointer to **string** |  | [optional] 
-**Result** | Pointer to [**OswTopologyOpenApiVO**](OswTopologyOpenApiVO.md) |  | [optional] 
+**Result** | Pointer to [**DeviceBatchConfigCapability**](DeviceBatchConfigCapability.md) |  | [optional] 
 
 ## Methods
 
-### NewOperationResponseOswTopologyOpenApiVO
+### NewOperationResponseDeviceBatchConfigCapability
 
-`func NewOperationResponseOswTopologyOpenApiVO() *OperationResponseOswTopologyOpenApiVO`
+`func NewOperationResponseDeviceBatchConfigCapability() *OperationResponseDeviceBatchConfigCapability`
 
-NewOperationResponseOswTopologyOpenApiVO instantiates a new OperationResponseOswTopologyOpenApiVO object
+NewOperationResponseDeviceBatchConfigCapability instantiates a new OperationResponseDeviceBatchConfigCapability object
 This constructor will assign default values to properties that have it defined,
 and makes sure properties required by API are set, but the set of arguments
 will change when the set of required properties is changed
 
-### NewOperationResponseOswTopologyOpenApiVOWithDefaults
+### NewOperationResponseDeviceBatchConfigCapabilityWithDefaults
 
-`func NewOperationResponseOswTopologyOpenApiVOWithDefaults() *OperationResponseOswTopologyOpenApiVO`
+`func NewOperationResponseDeviceBatchConfigCapabilityWithDefaults() *OperationResponseDeviceBatchConfigCapability`
 
-NewOperationResponseOswTopologyOpenApiVOWithDefaults instantiates a new OperationResponseOswTopologyOpenApiVO object
+NewOperationResponseDeviceBatchConfigCapabilityWithDefaults instantiates a new OperationResponseDeviceBatchConfigCapability object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
 
 ### GetErrorCode
 
-`func (o *OperationResponseOswTopologyOpenApiVO) GetErrorCode() int32`
+`func (o *OperationResponseDeviceBatchConfigCapability) GetErrorCode() int32`
 
 GetErrorCode returns the ErrorCode field if non-nil, zero value otherwise.
 
 ### GetErrorCodeOk
 
-`func (o *OperationResponseOswTopologyOpenApiVO) GetErrorCodeOk() (*int32, bool)`
+`func (o *OperationResponseDeviceBatchConfigCapability) GetErrorCodeOk() (*int32, bool)`
 
 GetErrorCodeOk returns a tuple with the ErrorCode field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetErrorCode
 
-`func (o *OperationResponseOswTopologyOpenApiVO) SetErrorCode(v int32)`
+`func (o *OperationResponseDeviceBatchConfigCapability) SetErrorCode(v int32)`
 
 SetErrorCode sets ErrorCode field to given value.
 
 ### HasErrorCode
 
-`func (o *OperationResponseOswTopologyOpenApiVO) HasErrorCode() bool`
+`func (o *OperationResponseDeviceBatchConfigCapability) HasErrorCode() bool`
 
 HasErrorCode returns a boolean if a field has been set.
 
 ### GetMsg
 
-`func (o *OperationResponseOswTopologyOpenApiVO) GetMsg() string`
+`func (o *OperationResponseDeviceBatchConfigCapability) GetMsg() string`
 
 GetMsg returns the Msg field if non-nil, zero value otherwise.
 
 ### GetMsgOk
 
-`func (o *OperationResponseOswTopologyOpenApiVO) GetMsgOk() (*string, bool)`
+`func (o *OperationResponseDeviceBatchConfigCapability) GetMsgOk() (*string, bool)`
 
 GetMsgOk returns a tuple with the Msg field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetMsg
 
-`func (o *OperationResponseOswTopologyOpenApiVO) SetMsg(v string)`
+`func (o *OperationResponseDeviceBatchConfigCapability) SetMsg(v string)`
 
 SetMsg sets Msg field to given value.
 
 ### HasMsg
 
-`func (o *OperationResponseOswTopologyOpenApiVO) HasMsg() bool`
+`func (o *OperationResponseDeviceBatchConfigCapability) HasMsg() bool`
 
 HasMsg returns a boolean if a field has been set.
 
 ### GetResult
 
-`func (o *OperationResponseOswTopologyOpenApiVO) GetResult() OswTopologyOpenApiVO`
+`func (o *OperationResponseDeviceBatchConfigCapability) GetResult() DeviceBatchConfigCapability`
 
 GetResult returns the Result field if non-nil, zero value otherwise.
 
 ### GetResultOk
 
-`func (o *OperationResponseOswTopologyOpenApiVO) GetResultOk() (*OswTopologyOpenApiVO, bool)`
+`func (o *OperationResponseDeviceBatchConfigCapability) GetResultOk() (*DeviceBatchConfigCapability, bool)`
 
 GetResultOk returns a tuple with the Result field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetResult
 
-`func (o *OperationResponseOswTopologyOpenApiVO) SetResult(v OswTopologyOpenApiVO)`
+`func (o *OperationResponseDeviceBatchConfigCapability) SetResult(v DeviceBatchConfigCapability)`
 
 SetResult sets Result field to given value.
 
 ### HasResult
 
-`func (o *OperationResponseOswTopologyOpenApiVO) HasResult() bool`
+`func (o *OperationResponseDeviceBatchConfigCapability) HasResult() bool`
 
 HasResult returns a boolean if a field has been set.
 

@@ -42,6 +42,8 @@ Name | Type | Description | Notes
 **PortCaps** | Pointer to [**[]OswStackMemberPortCapAndStatusVO**](OswStackMemberPortCapAndStatusVO.md) | Port Information | [optional] 
 **Ports** | Pointer to [**[]OswStackMemberPortVO**](OswStackMemberPortVO.md) | Including some port configuration information and port real-time status | [optional] 
 **Priority** | **int32** | Priority of the device in the local stacking system | 
+**SfpBeginNum** | Pointer to **int32** | SFP Begin Num | [optional] 
+**SfpNum** | Pointer to **int32** | SFP Num | [optional] 
 **ShowModel** | Pointer to **string** | ShowModel | [optional] 
 **StackPortCap** | Pointer to **map[string][]string** | Stack port capability. The map key is the device MAC address; the map value is the list of standard stack ports of that device. | [optional] 
 **StackPortConfigCaps** | Pointer to [**[]OswStackPortCapVO**](OswStackPortCapVO.md) | Ports capability that support configuration as stack port | [optional] 
@@ -1013,6 +1015,56 @@ and a boolean to check if the value has been set.
 
 SetPriority sets Priority field to given value.
 
+
+### GetSfpBeginNum
+
+`func (o *OswStackMemberVO) GetSfpBeginNum() int32`
+
+GetSfpBeginNum returns the SfpBeginNum field if non-nil, zero value otherwise.
+
+### GetSfpBeginNumOk
+
+`func (o *OswStackMemberVO) GetSfpBeginNumOk() (*int32, bool)`
+
+GetSfpBeginNumOk returns a tuple with the SfpBeginNum field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSfpBeginNum
+
+`func (o *OswStackMemberVO) SetSfpBeginNum(v int32)`
+
+SetSfpBeginNum sets SfpBeginNum field to given value.
+
+### HasSfpBeginNum
+
+`func (o *OswStackMemberVO) HasSfpBeginNum() bool`
+
+HasSfpBeginNum returns a boolean if a field has been set.
+
+### GetSfpNum
+
+`func (o *OswStackMemberVO) GetSfpNum() int32`
+
+GetSfpNum returns the SfpNum field if non-nil, zero value otherwise.
+
+### GetSfpNumOk
+
+`func (o *OswStackMemberVO) GetSfpNumOk() (*int32, bool)`
+
+GetSfpNumOk returns a tuple with the SfpNum field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSfpNum
+
+`func (o *OswStackMemberVO) SetSfpNum(v int32)`
+
+SetSfpNum sets SfpNum field to given value.
+
+### HasSfpNum
+
+`func (o *OswStackMemberVO) HasSfpNum() bool`
+
+HasSfpNum returns a boolean if a field has been set.
 
 ### GetShowModel
 

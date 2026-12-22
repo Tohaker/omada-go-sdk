@@ -12,6 +12,8 @@ package omada
 
 import (
 	"encoding/json"
+	"bytes"
+	"fmt"
 )
 
 // checks if the LogNotificationSettingEditOpenApiV2VO type satisfies the MappedNullable interface at compile time
@@ -28,15 +30,18 @@ type LogNotificationSettingEditOpenApiV2VO struct {
 	// Event Notification List
 	EventNotifications []LogNotificationEditOpenApiV2VO `json:"eventNotifications,omitempty"`
 	// Log Notification Webhook Config
-	WebhookConfig *WebhookConfigEditOpenApiVO `json:"webhookConfig,omitempty"`
+	WebhookConfig WebhookConfigEditOpenApiVO `json:"webhookConfig"`
 }
+
+type _LogNotificationSettingEditOpenApiV2VO LogNotificationSettingEditOpenApiV2VO
 
 // NewLogNotificationSettingEditOpenApiV2VO instantiates a new LogNotificationSettingEditOpenApiV2VO object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewLogNotificationSettingEditOpenApiV2VO() *LogNotificationSettingEditOpenApiV2VO {
+func NewLogNotificationSettingEditOpenApiV2VO(webhookConfig WebhookConfigEditOpenApiVO) *LogNotificationSettingEditOpenApiV2VO {
 	this := LogNotificationSettingEditOpenApiV2VO{}
+	this.WebhookConfig = webhookConfig
 	return &this
 }
 
@@ -176,36 +181,28 @@ func (o *LogNotificationSettingEditOpenApiV2VO) SetEventNotifications(v []LogNot
 	o.EventNotifications = v
 }
 
-// GetWebhookConfig returns the WebhookConfig field value if set, zero value otherwise.
+// GetWebhookConfig returns the WebhookConfig field value
 func (o *LogNotificationSettingEditOpenApiV2VO) GetWebhookConfig() WebhookConfigEditOpenApiVO {
-	if o == nil || IsNil(o.WebhookConfig) {
+	if o == nil {
 		var ret WebhookConfigEditOpenApiVO
 		return ret
 	}
-	return *o.WebhookConfig
+
+	return o.WebhookConfig
 }
 
-// GetWebhookConfigOk returns a tuple with the WebhookConfig field value if set, nil otherwise
+// GetWebhookConfigOk returns a tuple with the WebhookConfig field value
 // and a boolean to check if the value has been set.
 func (o *LogNotificationSettingEditOpenApiV2VO) GetWebhookConfigOk() (*WebhookConfigEditOpenApiVO, bool) {
-	if o == nil || IsNil(o.WebhookConfig) {
+	if o == nil {
 		return nil, false
 	}
-	return o.WebhookConfig, true
+	return &o.WebhookConfig, true
 }
 
-// HasWebhookConfig returns a boolean if a field has been set.
-func (o *LogNotificationSettingEditOpenApiV2VO) HasWebhookConfig() bool {
-	if o != nil && !IsNil(o.WebhookConfig) {
-		return true
-	}
-
-	return false
-}
-
-// SetWebhookConfig gets a reference to the given WebhookConfigEditOpenApiVO and assigns it to the WebhookConfig field.
+// SetWebhookConfig sets field value
 func (o *LogNotificationSettingEditOpenApiV2VO) SetWebhookConfig(v WebhookConfigEditOpenApiVO) {
-	o.WebhookConfig = &v
+	o.WebhookConfig = v
 }
 
 func (o LogNotificationSettingEditOpenApiV2VO) MarshalJSON() ([]byte, error) {
@@ -230,10 +227,45 @@ func (o LogNotificationSettingEditOpenApiV2VO) ToMap() (map[string]interface{}, 
 	if !IsNil(o.EventNotifications) {
 		toSerialize["eventNotifications"] = o.EventNotifications
 	}
-	if !IsNil(o.WebhookConfig) {
-		toSerialize["webhookConfig"] = o.WebhookConfig
-	}
+	toSerialize["webhookConfig"] = o.WebhookConfig
 	return toSerialize, nil
+}
+
+func (o *LogNotificationSettingEditOpenApiV2VO) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"webhookConfig",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varLogNotificationSettingEditOpenApiV2VO := _LogNotificationSettingEditOpenApiV2VO{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varLogNotificationSettingEditOpenApiV2VO)
+
+	if err != nil {
+		return err
+	}
+
+	*o = LogNotificationSettingEditOpenApiV2VO(varLogNotificationSettingEditOpenApiV2VO)
+
+	return err
 }
 
 type NullableLogNotificationSettingEditOpenApiV2VO struct {

@@ -25,7 +25,7 @@ type SessionLimitAPI interface {
 	/*
 	CreateSessionLimitRule Create session limit rule
 
-	Create session limit rule. This interface is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33600  -  Invalid Source Type.<br/>-34206  -  The number of Session Limit rules has reached the limit.<br/>-34263  -  The gateway does not support the IP Address rule.
+	Create session limit rule.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33600  -  Invalid Source Type.<br/>-34206  -  The number of Session Limit rules has reached the limit.<br/>-34263  -  The gateway does not support the IP Address rule.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -163,7 +163,7 @@ func (r SessionLimitAPICreateSessionLimitRuleRequest) Execute() (*OperationRespo
 /*
 CreateSessionLimitRule Create session limit rule
 
-Create session limit rule. This interface is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33600  -  Invalid Source Type.<br/>-34206  -  The number of Session Limit rules has reached the limit.<br/>-34263  -  The gateway does not support the IP Address rule.
+Create session limit rule.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-33006  -  This name already exists in this site.<br/>-33600  -  Invalid Source Type.<br/>-34206  -  The number of Session Limit rules has reached the limit.<br/>-34263  -  The gateway does not support the IP Address rule.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID

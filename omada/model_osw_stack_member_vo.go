@@ -97,6 +97,10 @@ type OswStackMemberVO struct {
 	Ports []OswStackMemberPortVO `json:"ports,omitempty"`
 	// Priority of the device in the local stacking system
 	Priority int32 `json:"priority"`
+	// SFP Begin Num
+	SfpBeginNum *int32 `json:"sfpBeginNum,omitempty"`
+	// SFP Num
+	SfpNum *int32 `json:"sfpNum,omitempty"`
 	// ShowModel
 	ShowModel *string `json:"showModel,omitempty"`
 	// Stack port capability. The map key is the device MAC address; the map value is the list of standard stack ports of that device.
@@ -1346,6 +1350,70 @@ func (o *OswStackMemberVO) SetPriority(v int32) {
 	o.Priority = v
 }
 
+// GetSfpBeginNum returns the SfpBeginNum field value if set, zero value otherwise.
+func (o *OswStackMemberVO) GetSfpBeginNum() int32 {
+	if o == nil || IsNil(o.SfpBeginNum) {
+		var ret int32
+		return ret
+	}
+	return *o.SfpBeginNum
+}
+
+// GetSfpBeginNumOk returns a tuple with the SfpBeginNum field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswStackMemberVO) GetSfpBeginNumOk() (*int32, bool) {
+	if o == nil || IsNil(o.SfpBeginNum) {
+		return nil, false
+	}
+	return o.SfpBeginNum, true
+}
+
+// HasSfpBeginNum returns a boolean if a field has been set.
+func (o *OswStackMemberVO) HasSfpBeginNum() bool {
+	if o != nil && !IsNil(o.SfpBeginNum) {
+		return true
+	}
+
+	return false
+}
+
+// SetSfpBeginNum gets a reference to the given int32 and assigns it to the SfpBeginNum field.
+func (o *OswStackMemberVO) SetSfpBeginNum(v int32) {
+	o.SfpBeginNum = &v
+}
+
+// GetSfpNum returns the SfpNum field value if set, zero value otherwise.
+func (o *OswStackMemberVO) GetSfpNum() int32 {
+	if o == nil || IsNil(o.SfpNum) {
+		var ret int32
+		return ret
+	}
+	return *o.SfpNum
+}
+
+// GetSfpNumOk returns a tuple with the SfpNum field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OswStackMemberVO) GetSfpNumOk() (*int32, bool) {
+	if o == nil || IsNil(o.SfpNum) {
+		return nil, false
+	}
+	return o.SfpNum, true
+}
+
+// HasSfpNum returns a boolean if a field has been set.
+func (o *OswStackMemberVO) HasSfpNum() bool {
+	if o != nil && !IsNil(o.SfpNum) {
+		return true
+	}
+
+	return false
+}
+
+// SetSfpNum gets a reference to the given int32 and assigns it to the SfpNum field.
+func (o *OswStackMemberVO) SetSfpNum(v int32) {
+	o.SfpNum = &v
+}
+
 // GetShowModel returns the ShowModel field value if set, zero value otherwise.
 func (o *OswStackMemberVO) GetShowModel() string {
 	if o == nil || IsNil(o.ShowModel) {
@@ -1834,6 +1902,12 @@ func (o OswStackMemberVO) ToMap() (map[string]interface{}, error) {
 		toSerialize["ports"] = o.Ports
 	}
 	toSerialize["priority"] = o.Priority
+	if !IsNil(o.SfpBeginNum) {
+		toSerialize["sfpBeginNum"] = o.SfpBeginNum
+	}
+	if !IsNil(o.SfpNum) {
+		toSerialize["sfpNum"] = o.SfpNum
+	}
 	if !IsNil(o.ShowModel) {
 		toSerialize["showModel"] = o.ShowModel
 	}

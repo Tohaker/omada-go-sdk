@@ -49,6 +49,8 @@ type MlagAdoptOswVO struct {
 	ModelVersion *string `json:"modelVersion,omitempty"`
 	// Device name,default value is the mac address of device
 	Name *string `json:"name,omitempty"`
+	// Reason why the device cannot join an MLAG, 0:The device unit ID must be 1.
+	NotSupportedReason *int32 `json:"notSupportedReason,omitempty"`
 	// M-LAG group device ports.
 	Ports []OswMlagPortVO `json:"ports,omitempty"`
 	// Device public IP.
@@ -562,6 +564,38 @@ func (o *MlagAdoptOswVO) SetName(v string) {
 	o.Name = &v
 }
 
+// GetNotSupportedReason returns the NotSupportedReason field value if set, zero value otherwise.
+func (o *MlagAdoptOswVO) GetNotSupportedReason() int32 {
+	if o == nil || IsNil(o.NotSupportedReason) {
+		var ret int32
+		return ret
+	}
+	return *o.NotSupportedReason
+}
+
+// GetNotSupportedReasonOk returns a tuple with the NotSupportedReason field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *MlagAdoptOswVO) GetNotSupportedReasonOk() (*int32, bool) {
+	if o == nil || IsNil(o.NotSupportedReason) {
+		return nil, false
+	}
+	return o.NotSupportedReason, true
+}
+
+// HasNotSupportedReason returns a boolean if a field has been set.
+func (o *MlagAdoptOswVO) HasNotSupportedReason() bool {
+	if o != nil && !IsNil(o.NotSupportedReason) {
+		return true
+	}
+
+	return false
+}
+
+// SetNotSupportedReason gets a reference to the given int32 and assigns it to the NotSupportedReason field.
+func (o *MlagAdoptOswVO) SetNotSupportedReason(v int32) {
+	o.NotSupportedReason = &v
+}
+
 // GetPorts returns the Ports field value if set, zero value otherwise.
 func (o *MlagAdoptOswVO) GetPorts() []OswMlagPortVO {
 	if o == nil || IsNil(o.Ports) {
@@ -840,6 +874,9 @@ func (o MlagAdoptOswVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Name) {
 		toSerialize["name"] = o.Name
+	}
+	if !IsNil(o.NotSupportedReason) {
+		toSerialize["notSupportedReason"] = o.NotSupportedReason
 	}
 	if !IsNil(o.Ports) {
 		toSerialize["ports"] = o.Ports

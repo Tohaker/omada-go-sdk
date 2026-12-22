@@ -27,6 +27,8 @@ type AntSettingVO struct {
 	AntPattern *int32 `json:"antPattern,omitempty"`
 	// custom antMode max antenna gain.
 	CustomGainLimit *int32 `json:"customGainLimit,omitempty"`
+	// default Built-In Antenna Mode gain.
+	DefaultBuiltInGain *int32 `json:"defaultBuiltInGain,omitempty"`
 	// default Omni Antenna Mode gain.
 	DefaultOmniGain *int32 `json:"defaultOmniGain,omitempty"`
 }
@@ -176,6 +178,38 @@ func (o *AntSettingVO) SetCustomGainLimit(v int32) {
 	o.CustomGainLimit = &v
 }
 
+// GetDefaultBuiltInGain returns the DefaultBuiltInGain field value if set, zero value otherwise.
+func (o *AntSettingVO) GetDefaultBuiltInGain() int32 {
+	if o == nil || IsNil(o.DefaultBuiltInGain) {
+		var ret int32
+		return ret
+	}
+	return *o.DefaultBuiltInGain
+}
+
+// GetDefaultBuiltInGainOk returns a tuple with the DefaultBuiltInGain field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AntSettingVO) GetDefaultBuiltInGainOk() (*int32, bool) {
+	if o == nil || IsNil(o.DefaultBuiltInGain) {
+		return nil, false
+	}
+	return o.DefaultBuiltInGain, true
+}
+
+// HasDefaultBuiltInGain returns a boolean if a field has been set.
+func (o *AntSettingVO) HasDefaultBuiltInGain() bool {
+	if o != nil && !IsNil(o.DefaultBuiltInGain) {
+		return true
+	}
+
+	return false
+}
+
+// SetDefaultBuiltInGain gets a reference to the given int32 and assigns it to the DefaultBuiltInGain field.
+func (o *AntSettingVO) SetDefaultBuiltInGain(v int32) {
+	o.DefaultBuiltInGain = &v
+}
+
 // GetDefaultOmniGain returns the DefaultOmniGain field value if set, zero value otherwise.
 func (o *AntSettingVO) GetDefaultOmniGain() int32 {
 	if o == nil || IsNil(o.DefaultOmniGain) {
@@ -229,6 +263,9 @@ func (o AntSettingVO) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.CustomGainLimit) {
 		toSerialize["customGainLimit"] = o.CustomGainLimit
+	}
+	if !IsNil(o.DefaultBuiltInGain) {
+		toSerialize["defaultBuiltInGain"] = o.DefaultBuiltInGain
 	}
 	if !IsNil(o.DefaultOmniGain) {
 		toSerialize["defaultOmniGain"] = o.DefaultOmniGain

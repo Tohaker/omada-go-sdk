@@ -57,7 +57,7 @@ type OSPFAPI interface {
 	/*
 	CreateOspfInterface Create OSPF interface
 
-	Create OSPF Interface. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-43904  -  The interface ID already exists.<br/>-43916  -  The device does not support OSPF.<br/>-43917  -  The device does not support loopback interface.<br/>-43921  -  The Dead Interval cannot be smaller than or equal to the Hello Interval.
+	Create OSPF Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-43904  -  The interface ID already exists.<br/>-43916  -  The device does not support OSPF.<br/>-43917  -  The device does not support loopback interface.<br/>-43921  -  The Dead Interval cannot be smaller than or equal to the Hello Interval.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -73,7 +73,7 @@ type OSPFAPI interface {
 	/*
 	CreateOspfProcess Create OSPF process
 
-	Create OSPF Process. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-43900  -  The number of device OSPF Process has reached the upper limit.<br/>-43901  -  The process ID already exists.<br/>-43912  -  The OSPF process has duplicate networks.<br/>-43913  -  The OSPF process router ID is invalid.<br/>-43915  -  The OSPF process has invalid network IP.<br/>-43916  -  The device does not support OSPF.<br/>-43918  -  The OSPF process area type is invalid.<br/>-43920  -  The area ID cannot be duplicated.
+	Create OSPF Process.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-43900  -  The number of device OSPF Process has reached the upper limit.<br/>-43901  -  The process ID already exists.<br/>-43912  -  The OSPF process has duplicate networks.<br/>-43913  -  The OSPF process router ID is invalid.<br/>-43915  -  The OSPF process has invalid network IP.<br/>-43916  -  The device does not support OSPF.<br/>-43918  -  The OSPF process area type is invalid.<br/>-43920  -  The area ID cannot be duplicated.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -581,7 +581,7 @@ func (r OSPFAPICreateOspfInterfaceRequest) Execute() (*OperationResponseWithoutR
 /*
 CreateOspfInterface Create OSPF interface
 
-Create OSPF Interface. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-43904  -  The interface ID already exists.<br/>-43916  -  The device does not support OSPF.<br/>-43917  -  The device does not support loopback interface.<br/>-43921  -  The Dead Interval cannot be smaller than or equal to the Hello Interval.
+Create OSPF Interface.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-43904  -  The interface ID already exists.<br/>-43916  -  The device does not support OSPF.<br/>-43917  -  The device does not support loopback interface.<br/>-43921  -  The Dead Interval cannot be smaller than or equal to the Hello Interval.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -713,7 +713,7 @@ func (r OSPFAPICreateOspfProcessRequest) Execute() (*OperationResponseWithoutRes
 /*
 CreateOspfProcess Create OSPF process
 
-Create OSPF Process. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-43900  -  The number of device OSPF Process has reached the upper limit.<br/>-43901  -  The process ID already exists.<br/>-43912  -  The OSPF process has duplicate networks.<br/>-43913  -  The OSPF process router ID is invalid.<br/>-43915  -  The OSPF process has invalid network IP.<br/>-43916  -  The device does not support OSPF.<br/>-43918  -  The OSPF process area type is invalid.<br/>-43920  -  The area ID cannot be duplicated.
+Create OSPF Process.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Site Devices Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-39700  -  Switch does not exist.<br/>-43900  -  The number of device OSPF Process has reached the upper limit.<br/>-43901  -  The process ID already exists.<br/>-43912  -  The OSPF process has duplicate networks.<br/>-43913  -  The OSPF process router ID is invalid.<br/>-43915  -  The OSPF process has invalid network IP.<br/>-43916  -  The device does not support OSPF.<br/>-43918  -  The OSPF process area type is invalid.<br/>-43920  -  The area ID cannot be duplicated.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID

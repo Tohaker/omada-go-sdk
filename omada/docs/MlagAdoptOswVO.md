@@ -19,6 +19,7 @@ Name | Type | Description | Notes
 **Model** | Pointer to **string** | Model of device,for example:EAP225 | [optional] 
 **ModelVersion** | Pointer to **string** | Model version of device,for example:3.0 | [optional] 
 **Name** | Pointer to **string** | Device name,default value is the mac address of device | [optional] 
+**NotSupportedReason** | Pointer to **int32** | Reason why the device cannot join an MLAG, 0:The device unit ID must be 1. | [optional] 
 **Ports** | Pointer to [**[]OswMlagPortVO**](OswMlagPortVO.md) | M-LAG group device ports. | [optional] 
 **PublicIp** | Pointer to **string** | Device public IP. | [optional] 
 **ShowModel** | Pointer to **string** | Model complex shown in the front end.Ap：model+(country)+modelVersion,EAP225(EU) v3.0  Gateway/Switch：model+modelVersion,Osg v3.0 | [optional] 
@@ -420,6 +421,31 @@ SetName sets Name field to given value.
 `func (o *MlagAdoptOswVO) HasName() bool`
 
 HasName returns a boolean if a field has been set.
+
+### GetNotSupportedReason
+
+`func (o *MlagAdoptOswVO) GetNotSupportedReason() int32`
+
+GetNotSupportedReason returns the NotSupportedReason field if non-nil, zero value otherwise.
+
+### GetNotSupportedReasonOk
+
+`func (o *MlagAdoptOswVO) GetNotSupportedReasonOk() (*int32, bool)`
+
+GetNotSupportedReasonOk returns a tuple with the NotSupportedReason field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetNotSupportedReason
+
+`func (o *MlagAdoptOswVO) SetNotSupportedReason(v int32)`
+
+SetNotSupportedReason sets NotSupportedReason field to given value.
+
+### HasNotSupportedReason
+
+`func (o *MlagAdoptOswVO) HasNotSupportedReason() bool`
+
+HasNotSupportedReason returns a boolean if a field has been set.
 
 ### GetPorts
 

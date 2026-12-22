@@ -25,7 +25,7 @@ type ScheduleAPI interface {
 	/*
 	AddPortScheduleByVersionHeader Create new PoE or port status schedule V2
 
-	Create new PoE or Port Status Schedule. The request must carry the api-version header set to v2. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request.<br/>-33000  -  This site does not exist.<br/>-33006  -  This name already exists in this site.<br/>-33603  -  Source or Destination entry does not exist.
+	Create new PoE or Port Status Schedule. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request.<br/>-33000  -  This site does not exist.<br/>-33006  -  This name already exists in this site.<br/>-33603  -  Source or Destination entry does not exist.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -60,7 +60,7 @@ type ScheduleAPI interface {
 	/*
 	CreateRebootSchedule1 Create new reboot schedule
 
-	Create new reboot schedule. This interface is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request.<br/>-33006  -  This name already exists in this site.<br/>-34501  -  The number of RebootSchedules has reached the limit.
+	Create new reboot schedule.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request.<br/>-33006  -  This name already exists in this site.<br/>-34501  -  The number of RebootSchedules has reached the limit.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -76,7 +76,7 @@ type ScheduleAPI interface {
 	/*
 	CreateUpgradeSchedule Create new upgrade schedule
 
-	Create new upgrade schedule. This interface is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request.<br/>-33006  -  This name already exists in this site.<br/>-34547  -  Please select at least one device.<br/>-34550  -  The number of update schedules has reached the limit.<br/>-34551  -  The execution time cannot be earlier than the current system time.
+	Create new upgrade schedule.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request.<br/>-33006  -  This name already exists in this site.<br/>-34547  -  Please select at least one device.<br/>-34550  -  The number of update schedules has reached the limit.<br/>-34551  -  The execution time cannot be earlier than the current system time.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param omadacId Omada ID
@@ -438,7 +438,7 @@ func (r ScheduleAPIAddPortScheduleByVersionHeaderRequest) Execute() (*OperationR
 /*
 AddPortScheduleByVersionHeader Create new PoE or port status schedule V2
 
-Create new PoE or Port Status Schedule. The request must carry the api-version header set to v2. This operation is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request.<br/>-33000  -  This site does not exist.<br/>-33006  -  This name already exists in this site.<br/>-33603  -  Source or Destination entry does not exist.
+Create new PoE or Port Status Schedule. The request must carry the api-version header set to v2.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request.<br/>-33000  -  This site does not exist.<br/>-33006  -  This name already exists in this site.<br/>-33603  -  Source or Destination entry does not exist.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -709,7 +709,7 @@ func (r ScheduleAPICreateRebootSchedule1Request) Execute() (*OperationResponseWi
 /*
 CreateRebootSchedule1 Create new reboot schedule
 
-Create new reboot schedule. This interface is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request.<br/>-33006  -  This name already exists in this site.<br/>-34501  -  The number of RebootSchedules has reached the limit.
+Create new reboot schedule.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request.<br/>-33006  -  This name already exists in this site.<br/>-34501  -  The number of RebootSchedules has reached the limit.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID
@@ -841,7 +841,7 @@ func (r ScheduleAPICreateUpgradeScheduleRequest) Execute() (*OperationResponseWi
 /*
 CreateUpgradeSchedule Create new upgrade schedule
 
-Create new upgrade schedule. This interface is not idempotent. Duplicate requests may create multiple resources.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request.<br/>-33006  -  This name already exists in this site.<br/>-34547  -  Please select at least one device.<br/>-34550  -  The number of update schedules has reached the limit.<br/>-34551  -  The execution time cannot be earlier than the current system time.
+Create new upgrade schedule.<br/><br/>The interface requires one of the permissions: <br/>Site Network Config Page Modify<br/>Network Config Page Modify<br/><br/>The possible error code for the interface in the returned body is one of the following error codes (non generic error codes): <br/>-1004  -  Invalid request.<br/>-33006  -  This name already exists in this site.<br/>-34547  -  Please select at least one device.<br/>-34550  -  The number of update schedules has reached the limit.<br/>-34551  -  The execution time cannot be earlier than the current system time.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param omadacId Omada ID

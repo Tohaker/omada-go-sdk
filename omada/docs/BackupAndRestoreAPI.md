@@ -14,6 +14,7 @@ Method | HTTP request | Description
 [**DeleteBackupFiles**](BackupAndRestoreAPI.md#deletebackupfiles) | **Post** /openapi/v1/{omadacId}/maintenance/server/backup-file/batch-delete | Batch delete existing backup files
 [**DownloadBackupFile**](BackupAndRestoreAPI.md#downloadbackupfile) | **Post** /openapi/v1/{omadacId}/files/maintenance/server/backup-file | Download backup file
 [**ExecuteCloudBackupRestore**](BackupAndRestoreAPI.md#executecloudbackuprestore) | **Post** /openapi/v1/{omadacId}/maintenance/cloud-backups/restore | Execute cloud backup restore
+[**GetBackupPreCheckResults**](BackupAndRestoreAPI.md#getbackupprecheckresults) | **Get** /openapi/v1/{omadacId}/maintenance/backup/pre-checks | Run backup pre-checks
 [**GetControllerBackupResult**](BackupAndRestoreAPI.md#getcontrollerbackupresult) | **Get** /openapi/v1/{omadacId}/maintenance/backup/result | Get controller backup result V2
 [**GetLocalDiskBackupFileList**](BackupAndRestoreAPI.md#getlocaldiskbackupfilelist) | **Get** /openapi/v1/{omadacId}/maintenance/local-backups | Get controller backup file list in local disk
 [**GetManualBackupFileList**](BackupAndRestoreAPI.md#getmanualbackupfilelist) | **Get** /openapi/v1/{omadacId}/maintenance/backup/file-list | Get manual backup file list of controller level
@@ -746,6 +747,76 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
+- **Accept**: */*
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## GetBackupPreCheckResults
+
+> OperationResponseBackupPreCheckResultsOpenApiVO GetBackupPreCheckResults(ctx, omadacId).Execute()
+
+Run backup pre-checks
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/Tohaker/omada-go-sdk/omada"
+)
+
+func main() {
+	omadacId := "omadacId_example" // string | Omada ID
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.BackupAndRestoreAPI.GetBackupPreCheckResults(context.Background(), omadacId).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `BackupAndRestoreAPI.GetBackupPreCheckResults``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `GetBackupPreCheckResults`: OperationResponseBackupPreCheckResultsOpenApiVO
+	fmt.Fprintf(os.Stdout, "Response from `BackupAndRestoreAPI.GetBackupPreCheckResults`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**omadacId** | **string** | Omada ID | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetBackupPreCheckResultsRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+[**OperationResponseBackupPreCheckResultsOpenApiVO**](OperationResponseBackupPreCheckResultsOpenApiVO.md)
+
+### Authorization
+
+[AccessToken](../README.md#accesstoken)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
 - **Accept**: */*
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

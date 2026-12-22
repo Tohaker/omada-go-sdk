@@ -25,8 +25,8 @@ type AnomalyIncidentStatusEditOpenApiVO struct {
 	Category *string `json:"category,omitempty"`
 	// End time in milliseconds (Unix timestamp). unit: millisecond
 	EndTime int64 `json:"endTime"`
-	// List of anomaly event objects to operate on, identified by anomaly code and MAC.
-	Incidents []AnomalyBriefQueryVO `json:"incidents"`
+	// List of anomaly event objects to operate on, identified by anomaly code and MAC. Optional when 'selectAll' is true; required (non-empty) when 'selectAll' is not true.
+	Incidents []AnomalyBriefQueryVO `json:"incidents,omitempty"`
 	// Event severity level filter. 0: Critical, 1: Error, 2: Warning, 3: Info.
 	Level *int32 `json:"level,omitempty"`
 	// Object type filter, comma-separated (e.g. 'ap,wirelessClient'). Required when selectAll is true.
@@ -49,10 +49,9 @@ type _AnomalyIncidentStatusEditOpenApiVO AnomalyIncidentStatusEditOpenApiVO
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAnomalyIncidentStatusEditOpenApiVO(endTime int64, incidents []AnomalyBriefQueryVO, startTime int64, status int32, targetStatus int32) *AnomalyIncidentStatusEditOpenApiVO {
+func NewAnomalyIncidentStatusEditOpenApiVO(endTime int64, startTime int64, status int32, targetStatus int32) *AnomalyIncidentStatusEditOpenApiVO {
 	this := AnomalyIncidentStatusEditOpenApiVO{}
 	this.EndTime = endTime
-	this.Incidents = incidents
 	this.StartTime = startTime
 	this.Status = status
 	this.TargetStatus = targetStatus
@@ -123,26 +122,34 @@ func (o *AnomalyIncidentStatusEditOpenApiVO) SetEndTime(v int64) {
 	o.EndTime = v
 }
 
-// GetIncidents returns the Incidents field value
+// GetIncidents returns the Incidents field value if set, zero value otherwise.
 func (o *AnomalyIncidentStatusEditOpenApiVO) GetIncidents() []AnomalyBriefQueryVO {
-	if o == nil {
+	if o == nil || IsNil(o.Incidents) {
 		var ret []AnomalyBriefQueryVO
 		return ret
 	}
-
 	return o.Incidents
 }
 
-// GetIncidentsOk returns a tuple with the Incidents field value
+// GetIncidentsOk returns a tuple with the Incidents field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *AnomalyIncidentStatusEditOpenApiVO) GetIncidentsOk() ([]AnomalyBriefQueryVO, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Incidents) {
 		return nil, false
 	}
 	return o.Incidents, true
 }
 
-// SetIncidents sets field value
+// HasIncidents returns a boolean if a field has been set.
+func (o *AnomalyIncidentStatusEditOpenApiVO) HasIncidents() bool {
+	if o != nil && !IsNil(o.Incidents) {
+		return true
+	}
+
+	return false
+}
+
+// SetIncidents gets a reference to the given []AnomalyBriefQueryVO and assigns it to the Incidents field.
 func (o *AnomalyIncidentStatusEditOpenApiVO) SetIncidents(v []AnomalyBriefQueryVO) {
 	o.Incidents = v
 }
@@ -361,7 +368,9 @@ func (o AnomalyIncidentStatusEditOpenApiVO) ToMap() (map[string]interface{}, err
 		toSerialize["category"] = o.Category
 	}
 	toSerialize["endTime"] = o.EndTime
-	toSerialize["incidents"] = o.Incidents
+	if !IsNil(o.Incidents) {
+		toSerialize["incidents"] = o.Incidents
+	}
 	if !IsNil(o.Level) {
 		toSerialize["level"] = o.Level
 	}
@@ -386,7 +395,6 @@ func (o *AnomalyIncidentStatusEditOpenApiVO) UnmarshalJSON(data []byte) (err err
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"endTime",
-		"incidents",
 		"startTime",
 		"status",
 		"targetStatus",
